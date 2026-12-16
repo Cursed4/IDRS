@@ -118,6 +118,22 @@
     var m = W < 560, n = spec.x.length, S = spec.series.length;
     var H = m ? 270 : Math.round(Math.min(320, Math.max(240, W * 0.41)));
     var L = 44, R = 10, T = 26, B = 30;
+    /* category labels (not years) are wrapped to the width of their slot, and every one is shown */
+    var labs = (m && spec.xm) ? spec.xm : spec.x;
+    var words = labs.some(function (x) { return /[A-Za-z]{2}/.test(String(x)); });
+    var cpl = Math.max(6, Math.floor(((W - L - R) / n - 6) / 6.9)), wrapped = null, maxLines = 1;
+    if (words) {
+      wrapped = labs.map(function (lab) {
+        var out = [], cur = "";
+        String(lab).split(" ").forEach(function (w) {
+          if (cur && (cur + " " + w).length > cpl) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
+        });
+        if (cur) out.push(cur);
+        if (out.length > maxLines) maxLines = out.length;
+        return out;
+      });
+      B = 14 + 16 * maxLines; H += 16 * (maxLines - 1);
+    }
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.style.height = H + "px";
     var lo = 0, hi = 0;
@@ -143,7 +159,9 @@
         svg.appendChild(el("rect", a));
         if (labelVals) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, spec.yfmt)));
       });
-      if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8, "text-anchor": "middle" }, lab));
+      if (wrapped) {
+        wrapped[j].forEach(function (ln, k) { svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - B + 20 + 16 * k, "text-anchor": "middle" }, ln)); });
+      } else if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8, "text-anchor": "middle" }, lab));
     });
     if (key) key.classList.toggle("on", S > 1);
   }

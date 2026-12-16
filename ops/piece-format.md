@@ -38,6 +38,7 @@ Companies: What it sells and to whom, How it makes money, Five years of financia
     "sub": "Units, base and period.",
     "source": "World Bank, World Development Indicators (series codes). Fetched 16 Dec 2026.",
     "alt": "One sentence for screen readers; key numbers are appended automatically.",
+    "xm": "short",                             // optional: column with shorter bar labels for phones
     "file": "chart_main.csv", "x": "year",   // x: YYYY, YYYY-MM, YYYY-MM-DD or YYYY-Qn for lines; any labels for bars
     "series": [{"col": "goods", "name": "Goods"}, {"col": "services", "name": "Services"}],
     "yfmt": {"dec": 1, "suffix": "%", "prefix": "", "plus": false},
