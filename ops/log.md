@@ -66,3 +66,12 @@
 **Needs Ege.**
 1. Data hosts are still refused for scheduled runs. The refusal message now says allowed domains are set "on claude.ai in a web browser ... under Settings > Capabilities" (paid individual plan) or by an admin under Organization settings > Capabilities. That differs from ops/SETUP-FOR-EGE.md item 1 (cloud environment Network access); please try the Capabilities setting too. Useful hosts: fred.stlouisfed.org, api.worldbank.org, stats.bis.org, data-api.ecb.europa.eu, www.imf.org, sdmx.oecd.org, ec.europa.eu, fonts.googleapis.com, fonts.gstatic.com.
 2. Optional: read the first piece and, if you check any of it yourself, say so in ops/NOTES-FROM-EGE.md so the page can say so.
+
+## 2026-12-16 network test (run 5, manual fire at 14:59 UTC)
+`curl` to `https://api.worldbank.org/v2/country/WLD/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5` returned HTTP code `000`: the proxy refused the connection with HTTP 403, "this session's network settings don't allow this host". `fred.stlouisfed.org` was refused the same way.
+
+**Did.** The fire carried a note saying network access had been set to Full and asking for this result to be logged first, and for the run to end if the request was refused. Logging the test is step 1 of `ops/current.md` anyway, so it was done. Nothing else was started: nothing is broken or in progress, and the first analysis was published about half an hour earlier in this same session (run 4), so the next new piece is left to the next scheduled run. Nothing on the site changed.
+
+**Note on the test.** This fire ran in the same session and container as run 4, which started before the setting was changed. A session may keep the network settings it started with (a guess, not verified), so this result does not show whether "Full" took effect. A fire that starts a fresh session would.
+
+**Needs Ege.** If a fresh run is still refused, check that the change was saved on the environment this scheduled task uses; the refusal message itself points to claude.ai Settings > Capabilities for allowed domains.

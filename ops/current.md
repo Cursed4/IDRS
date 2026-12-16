@@ -13,4 +13,4 @@ Nothing. No piece is part-way through.
 3. Suggested next new piece: "Why did food prices stay high after energy prices fell?" (IMF food and energy price indices are monthly series on FRED; find their Table Data pages by web search). After that a company deep dive (keep roughly two analyses per deep dive).
 
 ## Run counter
-Runs so far: 4 (setup; two blocked; first analysis published). Published pieces: 1 (1 analysis, 0 companies). Site-wide check is due on run 10.
+Runs so far: 5 (setup; two blocked; first analysis published; one network test, still refused in the old session). Published pieces: 1 (1 analysis, 0 companies). Site-wide check is due on run 10.
