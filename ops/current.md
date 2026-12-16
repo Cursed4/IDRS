@@ -22,4 +22,4 @@ The sandbox cannot download from statistics sites (see ops/lessons.md, "Data acc
 4. Publish only when section 8 passes; set `status: published`; then `python build.py --check` replaces the holding page.
 
 ## Run counter
-Runs so far: 1 (setup). Blocked runs in a row: 0. Published pieces: 0. Site-wide check is due on run 10.
+Runs so far: 2 (setup; one blocked). Blocked runs in a row: 1 (2026-12-16, run 2). Published pieces: 0. Site-wide check is due on run 10.

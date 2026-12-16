@@ -22,3 +22,12 @@
 ## 2026-12-16, correction made from Ege's setup chat (not a scheduled run)
 - GitHub Pages confirmed: `main` / `docs`, live at `https://cursed4.github.io/IDRS/`. The lowercase `/idrs/` address returns 404, so `site.json`, `worker/worker.js`, `worker/SETUP.md` and `worker/wrangler.toml` were corrected to `/IDRS/`.
 - `ops/SETUP-FOR-EGE.md` item 1 rewritten: the allowed-domains setting is the cloud environment's Network access, reached from claude.ai/code, not Settings > Capabilities.
+
+## 2026-12-16 (run 2, blocked)
+
+**Did.** Read the ops files. `ops/NOTES-FROM-EGE.md` has no instructions. Setup is unfinished, so only step 4 of first-time setup (the first analysis) was open. Re-tested data access with one request each to the World Bank, FRED, BIS, ECB, OECD and IMF: all six were refused by the sandbox network settings (403 from the proxy, hosts not allowed). Following the rule in `ops/current.md`, this is the first blocked run in a row, so no data was read through the page-reading tool and no piece was started. Nothing on the site changed; the holding page is still in place.
+
+**Checks / review.** None: no piece exists.
+
+**Needs Ege.**
+1. Allow the statistics hosts in the cloud environment's Network access (ops/SETUP-FOR-EGE.md, item 1), or write "do not wait for network access" in ops/NOTES-FROM-EGE.md. Without either, the run after next (third blocked run) goes ahead with FRED and BIS data read through the page-reading tool under the double-read rule.
