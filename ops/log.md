@@ -1,0 +1,20 @@
+# Run log
+
+## 2026-12-16 (run 1, first-time setup)
+
+**Did.** The repository held only the design reference, README and holding page, so this run did section 9 only. Built the layout, `build.py` (standard library only), templates, `site.css` and `site.js` (shared chart renderer for line and bar charts, ask box with in-browser search and optional chat endpoint), the about, data, list and 404 pages, sitemap and search index, the Cloudflare worker with its setup guide, and all `ops/` files. The holding page is untouched and nothing new is public: the build refuses to write into `docs/` until a piece is published.
+
+**Checks.** Built a scratch copy with three synthetic pieces (not committed). Automatic checks passed (links, assets, data files, sources, leftover text, titles, footer). Looked at screenshots of home, piece, company, about, data, both lists and 404 at 1440 and 390px, and measured 320px: no sideways scrolling, no text under 13px, no overlaps after fixes (bar-label overlap, a tall gap on plain pages, low-contrast legend text). Ask box search returned passages. Worker tested with a mocked API: origin check, length limit, per-visitor limit, monthly counter, error fallback; one bug found and fixed (preflight reply). No independent review this run: there is no piece to review.
+
+**Failed / blocked.** Data download. The shell is blocked from every statistics host; the page-reading tool reached FRED, BIS and Eurostat but not the World Bank, ECB or OECD APIs, and it cannot save files exactly. Details in ops/lessons.md. The first analysis was therefore not started; no numbers were fetched or written.
+
+**Choices made without asking.**
+- Byline is "IDRS research, directed by Ege Ozat", not "By Ege Ozat", so no page implies he wrote it.
+- Site address assumed to be https://cursed4.github.io/idrs/ (Pages is on; the Pages settings could not be read from here). It is in `site.json`.
+- Chat model `claude-haiku-5-5` and API version `2026-10-21`, from the Claude documentation read today. The documented `system` field could not be confirmed from the fetched text, so the instructions travel in the user message, which the quickstart example confirms.
+- Cloudflare's dashboard was not opened (no account), so button names in worker/SETUP.md are not verified click by click; the guide says so.
+- NOTES-FROM-EGE.md did not exist; created empty. Nothing to follow.
+
+**Needs Ege.**
+1. Allow the statistics hosts in the network settings (ops/SETUP-FOR-EGE.md, item 1), or write "do not wait for network access" in ops/NOTES-FROM-EGE.md.
+2. Confirm Pages serves `main` / `docs` at the assumed address (item 2).
