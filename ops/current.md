@@ -13,7 +13,7 @@
 - Step 4: the first analysis. No piece exists yet in `content/`.
 
 ## Blocker
-The sandbox cannot download from statistics sites (see ops/lessons.md, "Data access"). Ege has been asked to allow the hosts (ops/SETUP-FOR-EGE.md item 1).
+The sandbox cannot download from statistics sites (see ops/lessons.md, "Data access"). Ege has been asked to allow the hosts (ops/SETUP-FOR-EGE.md item 1, corrected 2026-12-16: the setting is the cloud environment's Network access).
 
 ## Exact next step
 1. `curl -sS -m 20 -o /dev/null -w "%{http_code}\n" "https://api.worldbank.org/v2/country/WLD/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5"`.

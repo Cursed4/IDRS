@@ -4,29 +4,34 @@
 
 The scheduled runs work in a sandbox whose network settings block the statistics websites, so a run cannot download a CSV from the World Bank, FRED and so on. Until this is changed, data has to be read through a slower page-reading tool that cannot save files exactly, which is not safe enough for a site whose rule is "no invented numbers".
 
-1. Open https://claude.ai in a web browser (not the phone app) and sign in.
-2. Open **Settings**, then **Capabilities**.
-3. Find the network access (allowed domains) setting for code execution and cloud sessions.
-4. Add these domains:
+1. Open https://claude.ai/code in a web browser and sign in.
+2. On the screen where you start a new session, select the first control in the row under the message box. This is the environment selector.
+3. Under **Cloud**, hover over your environment (usually **Default**) and select the settings icon on its right.
+4. Select **Network access** and choose **Limited**. Leave **Allow package managers** checked.
+5. In **Allowed domains**, add these, one per line:
    - `api.worldbank.org`
    - `fred.stlouisfed.org`
-   - `www.imf.org` and `dataservices.imf.org`
-   - `stats.bis.org` and `data.bis.org`
+   - `www.imf.org`
+   - `dataservices.imf.org`
+   - `stats.bis.org`
+   - `data.bis.org`
    - `sdmx.oecd.org`
    - `data-api.ecb.europa.eu`
    - `ec.europa.eu`
-   - `evds2.tcmb.gov.tr` and `data.tuik.gov.tr`
+   - `evds2.tcmb.gov.tr`
+   - `data.tuik.gov.tr`
    - `www.sec.gov`
-   - `fonts.googleapis.com` and `fonts.gstatic.com` (only so the run's test screenshots use the real fonts)
-5. Save. The next scheduled run will notice and use them.
+   - `fonts.googleapis.com`
+   - `fonts.gstatic.com` (the two font hosts are only so test screenshots use the real fonts)
+6. Select **Save changes**. The next scheduled run will notice and use them.
+
+The same Network access control also appears in the scheduled task's own editor. Reference: https://code.claude.com/docs/en/cloud-environments
 
 If you would rather not, write "do not wait for network access" in `ops/NOTES-FROM-EGE.md` and the runs will use the slower route, with every figure fetched twice independently and compared.
 
-## 2. Check GitHub Pages is serving the right folder (one minute)
+## 2. GitHub Pages (done)
 
-1. On GitHub open the repository, then **Settings**, then **Pages**.
-2. Under **Build and deployment**, Source should be **Deploy from a branch**, Branch **main**, folder **/docs**.
-3. The address shown at the top should be `https://cursed4.github.io/idrs/`. If it is different, write the real address in `ops/NOTES-FROM-EGE.md`.
+Confirmed on 16 December 2026: Pages serves branch **main**, folder **/docs**. The site address is `https://cursed4.github.io/IDRS/`. Capital letters matter: `/idrs/` does not work.
 
 ## 3. Optional: switch on the chat in the ask box
 

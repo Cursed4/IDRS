@@ -18,3 +18,7 @@
 **Needs Ege.**
 1. Allow the statistics hosts in the network settings (ops/SETUP-FOR-EGE.md, item 1), or write "do not wait for network access" in ops/NOTES-FROM-EGE.md.
 2. Confirm Pages serves `main` / `docs` at the assumed address (item 2).
+
+## 2026-12-16, correction made from Ege's setup chat (not a scheduled run)
+- GitHub Pages confirmed: `main` / `docs`, live at `https://cursed4.github.io/IDRS/`. The lowercase `/idrs/` address returns 404, so `site.json`, `worker/worker.js`, `worker/SETUP.md` and `worker/wrangler.toml` were corrected to `/IDRS/`.
+- `ops/SETUP-FOR-EGE.md` item 1 rewritten: the allowed-domains setting is the cloud environment's Network access, reached from claude.ai/code, not Settings > Capabilities.

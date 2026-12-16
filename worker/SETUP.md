@@ -39,7 +39,7 @@ The worker limits each visitor to 10 questions an hour and stops altogether at 1
 | Type | Name | Value |
 |---|---|---|
 | Text | `SITE_ORIGIN` | `https://cursed4.github.io` |
-| Text | `SITE_BASE` | `https://cursed4.github.io/idrs/` |
+| Text | `SITE_BASE` | `https://cursed4.github.io/IDRS/` |
 | **Secret** | `ANTHROPIC_API_KEY` | the key from Part 1 |
 
 3. Optional: add Text `MONTHLY_LIMIT` with a number if you want a ceiling other than 1500.

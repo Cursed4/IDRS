@@ -7,7 +7,7 @@
  * Settings (Worker > Settings > Variables and Secrets):
  *   ANTHROPIC_API_KEY  secret   your Claude API key (never put it in the repository)
  *   SITE_ORIGIN        text     https://cursed4.github.io          (who may call this worker)
- *   SITE_BASE          text     https://cursed4.github.io/idrs/    (where the site lives)
+ *   SITE_BASE          text     https://cursed4.github.io/IDRS/    (where the site lives)
  *   MONTHLY_LIMIT      text     optional, questions per calendar month, default 1500
  *   MODEL              text     optional, default claude-haiku-5-5
  * Binding (Worker > Settings > Bindings): a KV namespace bound as LIMITS.

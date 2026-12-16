@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 SITE_ORIGIN = "https://cursed4.github.io"
-SITE_BASE = "https://cursed4.github.io/idrs/"
+SITE_BASE = "https://cursed4.github.io/IDRS/"
 
 # Create a KV namespace, then put its id here:
 # [[kv_namespaces]]
