@@ -31,3 +31,15 @@
 
 **Needs Ege.**
 1. Allow the statistics hosts in the cloud environment's Network access (ops/SETUP-FOR-EGE.md, item 1), or write "do not wait for network access" in ops/NOTES-FROM-EGE.md. Without either, the run after next (third blocked run) goes ahead with FRED and BIS data read through the page-reading tool under the double-read rule.
+
+## 2026-12-16 (run 3, blocked; manual test fire at 14:31 UTC, 17:31 Istanbul)
+
+**Step 1 result:** `curl` to `https://api.worldbank.org/v2/country/WLD/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5` returned HTTP code `000`; the proxy refused the connection with HTTP 403, "this session's network settings don't allow this host".
+
+**Did.** The fire carried a note saying network access had just been changed and asking for the step 1 result to be recorded first; done above. FRED, BIS, ECB, OECD and IMF were tested as well and all returned `000` (refused). `ops/NOTES-FROM-EGE.md` has no instructions. Second blocked run in a row, so by the rule in `ops/current.md` no piece was started and no data was read. Nothing on the site changed.
+
+**Note on the test.** This fire ran inside the same session as run 2 (same container, started before the setting was changed). It is possible that a session keeps the network settings it started with, in which case this test does not show whether the change worked; a run in a fresh session would. This is a guess, not something verified from here. The other possibilities are that the change was saved on a different environment from the one the scheduled task uses, or that the host list was not saved.
+
+**Needs Ege.**
+1. Check that the allowed domains were saved on the environment this scheduled task runs in (ops/SETUP-FOR-EGE.md, item 1). The next scheduled run re-tests in any case.
+2. Or write "do not wait for network access" in ops/NOTES-FROM-EGE.md. Without either, the next run (third blocked) goes ahead with FRED and BIS data through the page-reading tool under the double-read rule.
