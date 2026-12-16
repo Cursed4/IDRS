@@ -43,3 +43,26 @@
 **Needs Ege.**
 1. Check that the allowed domains were saved on the environment this scheduled task runs in (ops/SETUP-FOR-EGE.md, item 1). The next scheduled run re-tests in any case.
 2. Or write "do not wait for network access" in ops/NOTES-FROM-EGE.md. Without either, the next run (third blocked) goes ahead with FRED and BIS data through the page-reading tool under the double-read rule.
+
+## 2026-12-16 (run 4, first analysis published; site live)
+
+**Did.** Direct data access was still refused (World Bank, FRED, BIS, ECB, IMF, OECD, Eurostat all 403 at the proxy), and this was the third blocked run in a row, so by the rule in `ops/current.md` the first analysis went ahead through the page-reading tools. Took "When the dollar strengthens, why do emerging-market currencies fall together?" through all four stages and published it. The holding page is replaced by the full site: home, the piece, both lists, data, about, 404, sitemap, search index.
+
+**Data.** 14 monthly series from FRED "Table Data" pages (Federal Reserve G.5 exchange rates and EM dollar index, H.15 two-year yield, Kansas City Fed stress index, IMF commodity index), January 2006 onwards. Each was transcribed twice by separate agents and compared by script: all 14 pairs identical in every row. Spot values agree with well-known history (e.g. yen low of October 2011, euro high of July 2008). Stored-copy dates are in SOURCES.md. The sample stops at October 2026 because the source marks November as preliminary.
+
+**Finding.** The dollar's move against the euro, yen and pound explains 28% of the variance of a seven-currency EM basket and removes 32% of the average pairwise covariance (41% in two variants); 45% of the covariance is left after stress, commodities and US yields are also removed. The first idea ("it is just the dollar") did not survive, and neither did my first wording of the alternative: reviewers showed "80% of the correlation remains" overstated it, so the lead chart and claim were rebuilt on covariance.
+
+**Review scores.** Round 1: tutor 7, FX professional 7. Round 2: tutor 8, FX professional 8. Both recomputed 15 to 20 quoted figures independently from the raw files each round; every one matched. Second-round fixes were applied after scoring (wording and two extra figures) and the build re-checked.
+
+**Checks.** Build and automatic checks pass on `docs/`. Looked at the piece and home at 1440, 390 and 320px. Fixed: bar-chart category labels overlapped on phones (labels now wrap, with optional short labels via `xm`); a tall gap above the argument strip when a piece lists many datasets (rail now shows three and links to the data page). Ask box returns passages. Fonts could not be loaded in the sandbox, so screenshots used fallback fonts.
+
+**Choices made without asking.**
+- Used the page-reading route for data (rule set in run 1). Disclosed in the piece's method section and in SOURCES.md.
+- Seven EM currencies and a euro/yen/pound average were dictated by which FRED pages could be read: the reader only opens addresses that a web search has returned, and the pages for the Mexican peso (EXMXUS) and the advanced-economy dollar index (TWEXAFEGSMTH) were not returned. Stated as limits.
+- Kept South Korea and Taiwan in the basket; leave-one-out range is reported.
+
+**Failed.** Nothing unrecovered. Two early page reads were refused (addresses not from a search), which is how the constraint above was found.
+
+**Needs Ege.**
+1. Data hosts are still refused for scheduled runs. The refusal message now says allowed domains are set "on claude.ai in a web browser ... under Settings > Capabilities" (paid individual plan) or by an admin under Organization settings > Capabilities. That differs from ops/SETUP-FOR-EGE.md item 1 (cloud environment Network access); please try the Capabilities setting too. Useful hosts: fred.stlouisfed.org, api.worldbank.org, stats.bis.org, data-api.ecb.europa.eu, www.imf.org, sdmx.oecd.org, ec.europa.eu, fonts.googleapis.com, fonts.gstatic.com.
+2. Optional: read the first piece and, if you check any of it yourself, say so in ops/NOTES-FROM-EGE.md so the page can say so.
