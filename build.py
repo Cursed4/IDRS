@@ -1,0 +1,720 @@
+#!/usr/bin/env python3
+"""Build the IDRS site. Python standard library only.
+
+    python build.py                 build published pieces into docs/
+    python build.py --drafts --out _preview
+                                    build everything, drafts included, into _preview/
+    python build.py --check         build, then run the automatic checks (links, data, leftover text)
+
+Safety: the build refuses to write into docs/ until at least one piece has `status: published`,
+so the holding page stays in place and the site never goes live empty.
+
+Sources:  content/ (pieces), templates/ (HTML parts and assets), docs/data/ (CSV files, kept in place),
+          content/pages/ (about page text), site.json (site settings).
+"""
+import csv
+import datetime as dt
+import html
+import json
+import os
+import re
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
+DATA_DIR = os.path.join(ROOT, "docs", "data")
+KINDS = {"analyses": "Analysis", "companies": "Company deep dive"}
+MINUS = "−"
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def tpl(name, **kw):
+    out = read(os.path.join(ROOT, "templates", name))
+    for k, v in kw.items():
+        out = out.replace("{{" + k + "}}", v)
+    return out
+
+
+# ---------------------------------------------------------------- dates
+
+def parse_date(s):
+    return dt.date.fromisoformat(s.strip()) if s and s.strip() else None
+
+
+def fmt_date(d, year=True):
+    return f"{d.day} {d.strftime('%b')}" + (f" {d.year}" if year else "")
+
+
+def fmt_date_long(d):
+    return f"{d.day} {d.strftime('%B')}"
+
+
+# ---------------------------------------------------------------- pieces
+
+def parse_piece(path):
+    text = read(path)
+    meta, body = {}, text
+    if text.startswith("---"):
+        _, fm, body = text.split("---", 2)
+        for line in fm.strip().splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            k, _, v = line.partition(":")
+            meta[k.strip()] = v.strip()
+    return meta, body.strip()
+
+
+class Piece:
+    def __init__(self, section, slug):
+        self.section, self.slug = section, slug
+        self.dir = os.path.join(ROOT, "content", section, slug)
+        self.meta, self.body = parse_piece(os.path.join(self.dir, "piece.md"))
+        self.kind = KINDS[section]
+        self.url = f"{section}/{slug}/"
+        self.values = self._json("values.json", {})
+        self.charts = self._json("charts.json", {})
+        self.company = self._json("company.json", None)
+        self.published = parse_date(self.meta.get("published"))
+        self.revised = parse_date(self.meta.get("revised"))
+        self.is_published = self.meta.get("status") == "published" and self.published is not None
+        for k in ("title", "standfirst", "summary", "claim", "evidence", "objection", "reply", "disproof"):
+            if not self.meta.get(k):
+                raise SystemExit(f"{section}/{slug}: front matter is missing '{k}'")
+
+    def _json(self, name, default):
+        p = os.path.join(self.dir, name)
+        return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
+
+    @property
+    def last_change(self):
+        return max(d for d in (self.published, self.revised, dt.date.min) if d)
+
+    def fill(self, s):
+        """Replace {{v:key}} with a value computed by the analysis script (values.json)."""
+        def rep(m):
+            key = m.group(1)
+            if key not in self.values:
+                raise SystemExit(f"{self.section}/{self.slug}: value '{key}' is not in values.json")
+            return str(self.values[key])
+        return re.sub(r"\{\{v:([\w.\-]+)\}\}", rep, s)
+
+    def m(self, key, default=""):
+        return self.fill(self.meta.get(key, default))
+
+    def chart(self, cid):
+        for c in self.charts.get("charts", []):
+            if c["id"] == cid:
+                return c
+        raise SystemExit(f"{self.section}/{self.slug}: chart '{cid}' is not in charts.json")
+
+    @property
+    def lead_chart(self):
+        cs = self.charts.get("charts", [])
+        if not cs:
+            return None
+        return self.chart(self.charts.get("lead", cs[0]["id"]))
+
+
+def load_pieces(drafts):
+    out = []
+    for section in KINDS:
+        base = os.path.join(ROOT, "content", section)
+        if not os.path.isdir(base):
+            continue
+        for slug in sorted(os.listdir(base)):
+            if os.path.exists(os.path.join(base, slug, "piece.md")):
+                p = Piece(section, slug)
+                if p.is_published or drafts:
+                    out.append(p)
+    out.sort(key=lambda p: (p.last_change, p.slug), reverse=True)
+    return out
+
+
+# ---------------------------------------------------------------- data and charts
+
+def load_csv(slug, name):
+    path = os.path.join(DATA_DIR, slug, name)
+    if not os.path.exists(path):
+        raise SystemExit(f"data file missing: docs/data/{slug}/{name}")
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def num(s):
+    s = (s or "").strip()
+    if s in ("", ".", "NA", "NaN", "nan", ".."):
+        return None
+    return float(s)
+
+
+def fmt_num(v, f=None):
+    f = f or {}
+    dec = f.get("dec", 1)
+    s = f"{abs(v):,.{dec}f}" if f.get("thousands") else f"{abs(v):.{dec}f}"
+    sign = MINUS if v < 0 and float(s.replace(",", "")) != 0 else ("+" if f.get("plus") and v > 0 else "")
+    return sign + f.get("prefix", "") + s + f.get("suffix", "")
+
+
+def chart_spec(piece, c):
+    rows = load_csv(piece.slug, c["file"])
+    spec = {"type": c.get("type", "line"), "x": [r[c["x"]] for r in rows], "series": []}
+    for s in c["series"]:
+        item = {"name": s["name"], "values": [num(r[s["col"]]) for r in rows]}
+        if "style" in s:
+            item["style"] = s["style"]
+        spec["series"].append(item)
+    for k in ("yfmt", "ybase", "ymin", "ymax", "highlight"):
+        if k in c:
+            spec[k] = c[k]
+    if c.get("bands"):
+        spec["bands"] = [{k: (piece.fill(v) if isinstance(v, str) else v) for k, v in b.items()} for b in c["bands"]]
+    return spec
+
+
+def describe(piece, c, spec):
+    """Text description for screen readers, computed from the data."""
+    parts = [piece.fill(c["alt"]).rstrip(".") + "."] if c.get("alt") else []
+    f = spec.get("yfmt")
+    for s in spec["series"]:
+        pts = [(x, v) for x, v in zip(spec["x"], s["values"]) if v is not None]
+        if not pts:
+            continue
+        lo, hi = min(pts, key=lambda p: p[1]), max(pts, key=lambda p: p[1])
+        if spec["type"] == "bar":
+            parts.append(f"{s['name']}: " + ", ".join(f"{x} {fmt_num(v, f)}" for x, v in pts[:12]) + ".")
+        else:
+            parts.append(f"{s['name']}: {fmt_num(pts[0][1], f)} in {pts[0][0]}, {fmt_num(pts[-1][1], f)} in {pts[-1][0]}; "
+                         f"lowest {fmt_num(lo[1], f)} in {lo[0]}, highest {fmt_num(hi[1], f)} in {hi[0]}.")
+    return " ".join(parts)
+
+
+KEY_CLASS = ["sq", "", "dash"]
+KEY_COLOR = ["#14213D", "#7A1F2B", "#8E5560"]
+
+
+def figure_html(piece, c, root, level="h2", extra_class=""):
+    spec = chart_spec(piece, c)
+    cid = f"c-{c['id']}"
+    key = ""
+    if spec["type"] == "bar" and len(spec["series"]) > 1:
+        colors = ["#14213D", "#7A869F"]
+        key = "".join(f'<span class="sq" style="color:{colors[i % 2]}"><em>{esc(s["name"])}</em></span>' for i, s in enumerate(spec["series"]))
+    elif spec["type"] != "bar":
+        for i, s in enumerate(spec["series"]):
+            st = s.get("style", i % 3)
+            last = next((v for v in reversed(s["values"]) if v is not None), None)
+            val = f' <b>{esc(fmt_num(last, spec.get("yfmt")))}</b>' if last is not None else ""
+            key += f'<span class="{KEY_CLASS[st]}" style="color:{KEY_COLOR[st]}">{esc(s["name"])}{val}</span>'
+    data_json = json.dumps(spec, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    hcls = "" if level == "h2" else ' class="ct"'
+    return (
+        f'<figure class="chart {extra_class}" data-chart>\n'
+        f'  <{level}{hcls} id="{cid}-h">{esc(piece.fill(c["title"]))}</{level}>\n'
+        f'  <p class="sub">{esc(piece.fill(c["sub"]))}</p>\n'
+        f'  <p class="key" aria-hidden="true">{key}</p>\n'
+        f'  <svg role="img" aria-labelledby="{cid}-h {cid}-d"><desc id="{cid}-d">{esc(describe(piece, c, spec))}</desc></svg>\n'
+        f'  <script type="application/json">{data_json}</script>\n'
+        f'  <figcaption><span>Source: {esc(piece.fill(c["source"]))}</span>'
+        f'<a href="{root}data/{piece.slug}/{esc(c["file"])}" download>Download the data (CSV)</a></figcaption>\n'
+        f'</figure>'
+    )
+
+
+def sparkline(piece):
+    sp = piece.charts.get("spark")
+    if not sp:
+        return ""
+    rows = load_csv(piece.slug, sp["file"])
+    pts = [(r[sp["x"]], num(r[sp["col"]])) for r in rows]
+    pts = [p for p in pts if p[1] is not None]
+    vals = [v for _, v in pts]
+    mn, mx = min(vals), max(vals)
+    rng = (mx - mn) or 1
+    yy = lambda q: 36 - (q - mn) * 30 / rng
+    n = len(pts)
+    poly = " ".join(f"{i * 272 / (n - 1):.1f},{yy(v):.1f}" for i, (_, v) in enumerate(pts))
+    cross = mn < 0 < mx
+    zero = (f'<line x1="0" x2="280" y1="{yy(0):.1f}" y2="{yy(0):.1f}" stroke="#55636B" stroke-width="1" '
+            f'stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>') if cross else ""
+    f = sp.get("fmt", {})
+    y0, y1 = pts[0][0][:4], pts[-1][0][:4]
+    return (
+        '<div class="spark"><svg viewBox="0 0 280 40" preserveAspectRatio="none" aria-hidden="true">' + zero +
+        f'<polyline fill="none" stroke="#14213D" stroke-width="1.5" vector-effect="non-scaling-stroke" points="{poly}"/>'
+        f'<circle cx="272" cy="{yy(vals[-1]):.1f}" r="3.5" fill="#7A1F2B"/></svg>'
+        f'<p class="yrs" aria-hidden="true"><span>{esc(y0)}</span><span>{esc(y1)}</span></p>'
+        f'<p><span>{esc(sp["name"])}{" (dashed: zero)" if cross else ""}</span>'
+        f'<b>{esc(fmt_num(vals[-1], f))} in {esc(y1)}, from {esc(fmt_num(vals[0], f))} in {esc(y0)}</b></p></div>'
+    )
+
+
+# ---------------------------------------------------------------- markdown (small subset)
+
+def inline(s):
+    s = esc(s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*([^*]+)\*(?![\w*])", r"<em>\1</em>", s)
+    return s
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def markdown(text, piece=None, root=""):
+    """Supports: ## and ### headings, paragraphs, - and 1. lists, pipe tables, links, bold, italic,
+    {{chart:id}} on its own line, and '> ' for a marked hypothesis paragraph."""
+    if piece:
+        text = piece.fill(text)
+    out, prose_open = [], False
+
+    def open_prose():
+        nonlocal prose_open
+        if not prose_open:
+            out.append('<div class="prose">')
+            prose_open = True
+
+    def close_prose():
+        nonlocal prose_open
+        if prose_open:
+            out.append("</div>")
+            prose_open = False
+
+    blocks = re.split(r"\n\s*\n", text.strip())
+    for b in blocks:
+        lines = [l.rstrip() for l in b.strip().splitlines()]
+        if not lines or not lines[0]:
+            continue
+        first = lines[0]
+        mchart = re.fullmatch(r"\{\{chart:([\w\-]+)\}\}", first.strip())
+        if mchart and piece:
+            close_prose()
+            out.append(figure_html(piece, piece.chart(mchart.group(1)), root, level="h3", extra_class="body-fig"))
+        elif first.startswith("### "):
+            open_prose()
+            out.append(f"<h3>{inline(first[4:])}</h3>")
+        elif first.startswith("## "):
+            open_prose()
+            out.append(f'<h2 id="{slugify(first[3:])}">{inline(first[3:])}</h2>')
+        elif all(re.match(r"\s*[-*] ", l) for l in lines):
+            open_prose()
+            out.append("<ul>" + "".join(f"<li>{inline(re.sub(r'^\s*[-*] ', '', l))}</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\s*\d+\. ", l) for l in lines):
+            open_prose()
+            out.append("<ol>" + "".join(f"<li>{inline(re.sub(r'^\s*\d+\. ', '', l))}</li>" for l in lines) + "</ol>")
+        elif first.startswith("|") and len(lines) > 2:
+            close_prose()
+            cells = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]
+            head, align = cells(lines[0]), cells(lines[1])
+            cls = [' class="n"' if a.endswith(":") else "" for a in align]
+            rows = "".join("<tr>" + "".join(f"<td{cls[i] if i < len(cls) else ''}>{inline(c)}</td>" for i, c in enumerate(cells(l))) + "</tr>" for l in lines[2:])
+            out.append('<div class="tbl"><table><thead><tr>' + "".join(f'<th scope="col"{cls[i]}>{inline(h)}</th>' for i, h in enumerate(head)) + f"</tr></thead><tbody>{rows}</tbody></table></div>")
+        elif first.startswith("> "):
+            open_prose()
+            out.append('<p class="hyp">' + inline(" ".join(l.lstrip("> ").strip() for l in lines)) + "</p>")
+        else:
+            open_prose()
+            out.append("<p>" + inline(" ".join(l.strip() for l in lines)) + "</p>")
+    close_prose()
+    return "\n".join(out)
+
+
+def plain(md_text):
+    s = re.sub(r"\{\{chart:[\w\-]+\}\}", "", md_text)
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+    s = re.sub(r"^\|[-:| ]+\|$", "", s, flags=re.M)
+    s = re.sub(r"[*#>|]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+# ---------------------------------------------------------------- shared parts
+
+def header(root, current, home):
+    cur = {f"cur_{k}": (' aria-current="page"' if current == k else "") for k in ("analyses", "companies", "data", "about")}
+    return tpl("header.html", root=root, home=home, **cur)
+
+
+def rail(root, pieces, piece=None, questions=None, compact=False):
+    qs = questions or []
+    tr = ('<ul class="try" aria-label="Example questions">\n' +
+          "".join(f'    <li><button type="button">{esc(q)}</button></li>\n' for q in qs) + "  </ul>") if qs else ""
+    recent = [] if compact else sorted(pieces, key=lambda p: (p.last_change, p.slug), reverse=True)[:3]
+    rv = ""
+    if recent:
+        items = ""
+        for p in recent:
+            d = p.last_change
+            note = p.m("revised_note") if p.revised else "first published"
+            items += (f'      <li><a href="{root}{p.url}">{esc(p.m("short_title") or p.m("title"))}</a>'
+                      f'<time datetime="{d.isoformat()}">{fmt_date_long(d)}, {esc(note)}</time></li>\n')
+        rv = f'  <div class="side">\n    <h2>Recently revised</h2>\n    <ol>\n{items}    </ol>\n  </div>'
+    data = ""
+    if piece and piece.charts.get("datasets"):
+        items = "".join(
+            f'      <li><a href="{root}data/{piece.slug}/{esc(d["file"])}" download>{esc(d["label"])}</a><span>{esc(piece.fill(d["note"]))}</span></li>\n'
+            for d in piece.charts["datasets"])
+        word = "analysis" if piece.section == "analyses" else "company"
+        data = f'  <div class="side keep" id="data">\n    <h2>Data for this {word}</h2>\n    <ol>\n{items}    </ol>\n  </div>'
+    out = tpl("rail.html", root=root, **{"try": tr, "revised": rv, "data": data})
+    if compact:  # list pages: ask box only, so the rows start close under the heading
+        out = re.sub(r'  <div class="side">\s*<h2>About</h2>.*?</div>\n', "", out, flags=re.S)
+    return out
+
+
+def page(out, rel, title, description, main, current=None):
+    depth = rel.count("/")
+    root = "../" * depth
+    home = root or "./"
+    if rel == "404.html":  # served at any address, so links must be absolute
+        root = home = SITE["base_path"]
+        main = main.replace("{{root}}", root)
+    canonical = SITE["base_url"] + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+    doc = tpl("base.html", title=esc(title), description=esc(description), canonical=esc(canonical),
+              header=header(root, current, home), footer=tpl("footer.html", root=root), main=main, root=root)
+    write(os.path.join(out, rel), doc)
+
+
+def byline(p):
+    s = f'<b>IDRS</b> research, directed by <b>{esc(SITE["author"])}</b>. Published {fmt_date(p.published)}'
+    if p.revised and p.revised != p.published:
+        s += f", revised {fmt_date(p.revised, year=p.revised.year != p.published.year)}"
+    return f'<p class="byline">{s}.</p>'
+
+
+def kind_line(p):
+    return f'<p class="kind"><b>{esc(p.kind)}</b> &nbsp;{esc(p.m("topic"))}</p>'
+
+
+def position(p, root, read_link):
+    btn = f'<a class="read" href="{root}{p.url}">Read the full {"analysis" if p.section == "analyses" else "deep dive"}</a>' if read_link else ""
+    return (
+        '<div class="position" role="group" aria-label="The argument in brief">\n'
+        f'  <div><h3>Claim</h3><p>{inline(p.m("claim"))}</p></div>\n'
+        f'  <div><h3>Evidence</h3><p>{inline(p.m("evidence"))}</p></div>\n'
+        f'  <div><h3>Strongest objection</h3><p>{inline(p.m("objection"))}</p><p class="reply">Reply: {inline(p.m("reply"))}</p></div>\n'
+        f'  <div><h3>What would disprove it</h3><p>{inline(p.m("disproof"))}</p>{btn}</div>\n'
+        '</div>'
+    )
+
+
+def row(p, root):
+    return (
+        f'<li><div><p class="meta">{esc(p.m("topic"))}, {fmt_date(p.last_change, year=False)}</p>'
+        f'<h3><a href="{root}{p.url}">{esc(p.m("title"))}</a></h3><p class="sum">{inline(p.m("summary"))}</p>'
+        f'<p class="dis"><b>Would be disproved by</b> <span>{inline(p.m("disproof_short") or p.m("disproof"))}</span></p></div>'
+        f'{sparkline(p)}</li>'
+    )
+
+
+def company_card(p, root):
+    c = p.company
+    if not c:
+        raise SystemExit(f"companies/{p.slug}: company.json is missing")
+    st = "".join(f'<div><dt>{esc(s["label"])}</dt><dd>{esc(s["value"])}<small>{esc(s["note"])}</small></dd></div>' for s in c["stats"])
+    vals = c["revenue"]["values"]
+    top = max(vals)
+    bars = ""
+    for i, v in enumerate(vals):
+        h = max(1, round(32 * v / top))
+        bars += f'<rect x="{i * 22}" y="{34 - h}" width="16" height="{h}" fill="{"#14213D" if i == len(vals) - 1 else "#7A869F"}"/>'
+    mix_cls = ["a", "b", "c"]
+    mix = "".join(f'<i class="{mix_cls[min(i, 2)]}" style="width:{m["pct"]}%"></i>' for i, m in enumerate(c["mix"]))
+    mix_txt = ", ".join((m["name"] if i else m["name"][:1].upper() + m["name"][1:]) + f' {m["pct"]}%' for i, m in enumerate(c["mix"]))
+    return (
+        f'<div class="co"><p class="sector">{esc(c["sector"])}. Revised {fmt_date(p.last_change, year=False)}</p>'
+        f'<h3><a href="{root}{p.url}">{esc(p.m("short_title") or p.m("title"))}</a></h3><p>{inline(p.m("summary"))}</p>'
+        f'<dl class="stats">{st}</dl>'
+        '<div class="foot"><div class="trend"><p class="legend lh">Revenue</p>'
+        f'<svg viewBox="0 0 104 34" aria-hidden="true">{bars}</svg>'
+        f'<p class="legend yr"><span>{esc(c["revenue"]["labels"][0])}</span><span>{esc(c["revenue"]["labels"][-1])}</span></p>'
+        f'<p class="legend">{esc(c["revenue"]["range"])}</p></div>'
+        f'<div class="mixw"><p class="legend lh">Revenue mix</p><div class="mix" aria-hidden="true">{mix}</div>'
+        f'<p class="legend">{esc(mix_txt)}</p></div></div></div>'
+    )
+
+
+def questions_of(p):
+    return [q.strip() for q in p.m("questions").split("|") if q.strip()]
+
+
+# ---------------------------------------------------------------- pages
+
+def build_piece(out, p, pieces):
+    root = "../../"
+    lead = p.lead_chart
+    fig = figure_html(p, lead, root) if lead else ""
+    lead_id = lead["id"] if lead else None
+    body = re.sub(r"\{\{chart:" + re.escape(lead_id) + r"\}\}\s*", "", p.body) if lead_id else p.body
+    main = (
+        '<div class="grid">\n<article class="lead">\n'
+        f'<p class="tag">{esc(SITE["long_name"])}</p>\n{kind_line(p)}\n<h1>{esc(p.m("title"))}</h1>\n'
+        f'<p class="standfirst">{inline(p.m("standfirst"))}</p>\n{byline(p)}\n{fig}\n</article>\n'
+        f'<div class="more">\n{position(p, root, False)}\n{markdown(body, p, root)}\n</div>\n'
+        f'{rail(root, pieces, p, questions_of(p))}\n</div>'
+    )
+    page(out, p.url + "index.html", f'{p.m("title")} | IDRS', p.m("description") or p.m("summary"), main, current=p.section)
+
+
+def build_home(out, pieces):
+    analyses = [p for p in pieces if p.section == "analyses"]
+    companies = [p for p in pieces if p.section == "companies"]
+    lead = analyses[0] if analyses else (pieces[0] if pieces else None)
+    if lead:
+        fig = figure_html(lead, lead.lead_chart, "") if lead.lead_chart else ""
+        top = (
+            '<div class="grid">\n<article class="lead">\n'
+            f'<p class="tag">{esc(SITE["long_name"])}</p>\n{kind_line(lead)}\n'
+            f'<h1><a href="{lead.url}">{esc(lead.m("title"))}</a></h1>\n'
+            f'<p class="standfirst">{inline(lead.m("standfirst"))}</p>\n{byline(lead)}\n{fig}\n</article>\n'
+            f'<div class="more">\n{position(lead, "", True)}\n</div>\n{rail("", pieces, lead, questions_of(lead))}\n</div>'
+        )
+    else:
+        top = ('<div class="grid">\n<article class="lead">\n<h1>Independent Research on World Economics</h1>\n'
+               '<p class="standfirst">The first analysis is in preparation and will appear here.</p>\n</article>\n'
+               f'{rail("", pieces)}\n</div>')
+    others = [p for p in analyses if p is not lead][:6]
+    rows = ('<ul class="rows">\n' + "\n".join(row(p, "") for p in others) + "\n</ul>") if others else \
+        '<p class="empty">Further analyses are in preparation. Each will appear here when it has passed its checks.</p>'
+    cos = ('<div class="cos">\n' + "\n".join(company_card(p, "") for p in companies[:3]) + "\n</div>") if companies else \
+        '<p class="empty">The first company deep dive is in preparation.</p>'
+    co_note = "Latest full financial year from each company's own reports, with the change on the year before. Market value at the date shown."
+    main = (
+        f'{top}\n'
+        '<section class="sec" id="analyses" aria-labelledby="h-an">\n'
+        '<div class="sec-h"><h2 id="h-an">Analyses</h2><a href="analyses/">All analyses</a>'
+        '<p class="note">Every analysis states its claim, its evidence, the strongest objection and what would disprove it.</p></div>\n'
+        f'{rows}\n</section>\n'
+        '<section class="sec" id="companies" aria-labelledby="h-co">\n'
+        f'<div class="sec-h"><h2 id="h-co">Company deep dives</h2><a href="companies/">All companies</a><p class="note">{co_note}</p></div>\n'
+        f'{cos}\n</section>'
+    )
+    page(out, "index.html", f'{SITE["name"]}: {SITE["long_name"]}', SITE["description"], main)
+
+
+def simple_page(out, rel, pieces, kind, h1, standfirst, inner, title, description, current, wide=False):
+    """wide=True puts the content full width under a compact rail (lists); otherwise it sits in the main column."""
+    root = "../" * rel.count("/")
+    head = f'<p class="kind"><b>{esc(kind)}</b></p>\n<h1>{esc(h1)}</h1>\n<p class="standfirst">{esc(standfirst)}</p>\n'
+    if wide:
+        main = (f'<div class="grid">\n<article class="lead">\n{head}</article>\n'
+                f'<div class="more">\n{inner}\n</div>\n{rail(root, pieces, compact=True)}\n</div>')
+    else:
+        main = f'<div class="grid">\n<article class="lead">\n{head}{inner}\n</article>\n{rail(root, pieces)}\n</div>'
+    page(out, rel, title, description, main, current=current)
+
+
+def build_lists(out, pieces):
+    analyses = [p for p in pieces if p.section == "analyses"]
+    companies = [p for p in pieces if p.section == "companies"]
+    rows = ('<ul class="rows">\n' + "\n".join(row(p, "../") for p in analyses) + "\n</ul>") if analyses else \
+        '<p class="empty">The first analysis is in preparation.</p>'
+    simple_page(out, "analyses/index.html", pieces, "Analyses", "All analyses",
+                "Each analysis asks one question about the world economy, answers it from published data, and says what would prove the answer wrong.",
+                '<div class="sec-h"><h2>Newest first</h2><p class="note">Every analysis states its claim, its evidence, the strongest objection and what would disprove it.</p></div>\n' + rows,
+                "All analyses | IDRS", "Every IDRS analysis of the world economy, newest first, each with the test that would disprove it.", "analyses", wide=True)
+    cos = ""
+    for i in range(0, len(companies), 3):
+        cos += '<div class="cos">\n' + "\n".join(company_card(p, "../") for p in companies[i:i + 3]) + "\n</div>\n"
+    cos = cos or '<p class="empty">The first company deep dive is in preparation.</p>'
+    simple_page(out, "companies/index.html", pieces, "Companies", "All company deep dives",
+                "One listed company at a time: what it sells, how it makes money, five years of figures from its own reports, and what could break it.",
+                '<div class="sec-h"><h2>Newest first</h2><p class="note">Latest full financial year from each company\'s own reports, with the change on the year before. Market value at the date shown.</p></div>\n' + cos,
+                "All company deep dives | IDRS", "IDRS company deep dives, built from each company's own annual reports and filings.", "companies", wide=True)
+
+
+def build_data(out, pieces):
+    inner = ""
+    for p in pieces:
+        ds = p.charts.get("datasets", [])
+        if not ds:
+            continue
+        items = "".join(f'<li><a href="{p.slug}/{esc(d["file"])}" download>{esc(d["label"])}</a><span>{esc(p.fill(d["note"]))}</span></li>\n' for d in ds)
+        items += f'<li><a href="{p.slug}/SOURCES.md">Sources for these files</a><span>Source names, series codes, links and fetch dates (plain text)</span></li>\n'
+        inner += (f'<div class="prose"><h2 id="{p.slug}">{esc(p.m("title"))}</h2>'
+                  f'<p>Used in <a href="../{p.url}">this {"analysis" if p.section == "analyses" else "deep dive"}</a>. '
+                  f'The script that turns these files into the published figures is in the repository under <code>analysis/{p.slug}/</code>.</p></div>\n'
+                  f'<ul class="dl">\n{items}</ul>\n')
+    if not inner:
+        inner = '<p class="empty">Datasets appear here as each piece is published.</p>'
+    simple_page(out, "data/index.html", pieces, "Data", "Every dataset, downloadable",
+                "Each figure on this site is computed from the files below. Download them, redo the sums, and report anything that does not match.",
+                inner, "Data | IDRS", "Download every dataset behind IDRS research as CSV, with sources, series codes and fetch dates.", "data")
+
+
+def build_about(out, pieces):
+    text = read(os.path.join(ROOT, "content", "pages", "about.md")).replace("{{repo}}", SITE["repo_url"])
+    simple_page(out, "about/index.html", pieces, "About and method", "How this research is made",
+                "What IDRS covers, the standards every piece is held to, the part AI tools play, and how to report an error.",
+                markdown(text), "About and method | IDRS",
+                "How IDRS research is produced: the standards set by the author, the role of AI tools, the evidence rules and how to report an error.", "about")
+
+
+def build_404(out, pieces):
+    main = ('<div class="grid">\n<article class="lead">\n<p class="kind"><b>Page not found</b></p>\n<h1>There is nothing at this address</h1>\n'
+            '<p class="standfirst">The page may have moved. Nothing published here is ever deleted, so it will be in one of the lists.</p>\n'
+            '<div class="prose first"><ul><li><a href="{{root}}">Home</a></li><li><a href="{{root}}analyses/">All analyses</a></li>'
+            '<li><a href="{{root}}companies/">All company deep dives</a></li><li><a href="{{root}}data/">Data</a></li></ul></div>\n</article>\n</div>')
+    page(out, "404.html", "Page not found | IDRS", "This page does not exist. Find IDRS research from the home page.", main)
+
+
+def build_index(out, pieces):
+    passages = []
+    for p in pieces:
+        title = p.m("short_title") or p.m("title")
+        arg = (f'Claim: {p.m("claim")} Evidence: {p.m("evidence")} Strongest objection: {p.m("objection")} '
+               f'Reply: {p.m("reply")} What would disprove it: {p.m("disproof")}')
+        secs = [("The argument in brief", plain(arg)), ("Summary", plain(p.m("standfirst") + " " + p.m("summary")))]
+        cur, buf = "Introduction", []
+        for block in re.split(r"\n\s*\n", p.fill(p.body)):
+            if block.startswith("## "):
+                if buf:
+                    secs.append((cur, plain("\n\n".join(buf))))
+                cur, buf = block[3:].strip(), []
+            else:
+                buf.append(block)
+        if buf:
+            secs.append((cur, plain("\n\n".join(buf))))
+        for name, text in secs:
+            if not text or name.lower() in ("sources", "revision history"):
+                continue
+            figs = re.findall(r"[−\-+]?[$€£]?\d[\d,]*(?:\.\d+)?(?:%|bn|m| pp| percentage points| per cent)?", text)
+            anchor = "" if name in ("The argument in brief", "Summary", "Introduction") else "#" + slugify(name)
+            passages.append({"title": title, "kind": p.kind, "section": name, "url": p.url + anchor,
+                             "text": text, "figures": sorted(set(f for f in figs if len(f) > 1))[:40]})
+    write(os.path.join(out, "search-index.json"),
+          json.dumps({"site": SITE["name"], "built": dt.date.today().isoformat(), "passages": passages}, ensure_ascii=False, indent=1))
+
+
+def build_sitemap(out, pieces):
+    urls = [("", None), ("analyses/", None), ("companies/", None), ("data/", None), ("about/", None)] + [(p.url, p.last_change) for p in pieces]
+    body = "".join(f"  <url><loc>{esc(SITE['base_url'] + u)}</loc>" + (f"<lastmod>{d.isoformat()}</lastmod>" if d else "") + "</url>\n" for u, d in urls)
+    write(os.path.join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
+    write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: {SITE['base_url']}sitemap.xml\n")
+
+
+def copy_assets(out):
+    dst = os.path.join(out, "assets")
+    os.makedirs(dst, exist_ok=True)
+    src = os.path.join(ROOT, "templates", "assets")
+    for name in ("site.css", "site.js"):
+        shutil.copyfile(os.path.join(src, name), os.path.join(dst, name))
+    if not os.path.exists(os.path.join(dst, "config.js")):  # never overwrite: the owner edits this file
+        shutil.copyfile(os.path.join(src, "config.js"), os.path.join(dst, "config.js"))
+    write(os.path.join(out, ".nojekyll"), "")
+    if os.path.abspath(out) != os.path.join(ROOT, "docs") and os.path.isdir(DATA_DIR):
+        shutil.copytree(DATA_DIR, os.path.join(out, "data"), dirs_exist_ok=True)
+
+
+# ---------------------------------------------------------------- checks
+
+BAD_WORDS = ["illustrative", "placeholder", "lorem", "TODO", "TBD"]
+
+
+def check(out, pieces):
+    problems = []
+    for dirpath, _, files in os.walk(out):
+        for name in files:
+            path = os.path.join(dirpath, name)
+            rel = os.path.relpath(path, out)
+            if name.endswith((".html", ".json", ".xml", ".md", ".csv", ".js", ".css")):
+                text = read(path)
+                scan = re.sub(r'placeholder="[^"]*"|::placeholder', "", text) if name.endswith((".html", ".css")) else text
+                for w in BAD_WORDS:
+                    if re.search(r"\b" + re.escape(w) + r"\b", scan, flags=re.I):
+                        problems.append(f"{rel}: contains '{w}'")
+                if "{{" in text and name.endswith(".html"):
+                    problems.append(f"{rel}: unresolved template token")
+            if not name.endswith(".html"):
+                continue
+            doc = read(path)
+            if not re.search(r"<title>[^<]+</title>", doc) or not re.search(r'<meta name="description" content="[^"]+', doc):
+                problems.append(f"{rel}: missing title or description")
+            if "Research produced with AI tools under the author's direction." not in doc:
+                problems.append(f"{rel}: footer line missing")
+            for m in re.finditer(r'(?:href|src)="([^"]+)"', doc):
+                u = m.group(1)
+                if u.startswith(("http://", "https://", "mailto:", "#", "data:")):
+                    continue
+                u = u.split("#")[0].split("?")[0]
+                if u.startswith(SITE["base_path"]):
+                    target = os.path.join(out, u[len(SITE["base_path"]):])
+                else:
+                    target = os.path.normpath(os.path.join(dirpath, u))
+                if os.path.isdir(target):
+                    target = os.path.join(target, "index.html")
+                if not os.path.exists(target):
+                    problems.append(f"{rel}: broken link {m.group(1)}")
+    for p in pieces:
+        src_path = os.path.join(DATA_DIR, p.slug, "SOURCES.md")
+        src = read(src_path) if os.path.exists(src_path) else ""
+        if not src:
+            problems.append(f"{p.slug}: docs/data/{p.slug}/SOURCES.md is missing")
+        files = {c["file"] for c in p.charts.get("charts", [])} | {d["file"] for d in p.charts.get("datasets", [])}
+        if p.charts.get("spark"):
+            files.add(p.charts["spark"]["file"])
+        for f in sorted(files):
+            if not os.path.exists(os.path.join(DATA_DIR, p.slug, f)):
+                problems.append(f"{p.slug}: data file {f} is missing")
+            if f not in src:
+                problems.append(f"{p.slug}: {f} has no entry in SOURCES.md")
+        if not p.charts.get("charts"):
+            problems.append(f"{p.slug}: no charts")
+        if not os.path.isdir(os.path.join(ROOT, "analysis", p.slug)):
+            problems.append(f"{p.slug}: analysis/{p.slug}/ script folder is missing")
+    return problems
+
+
+# ---------------------------------------------------------------- main
+
+def main(argv):
+    drafts = "--drafts" in argv
+    out = os.path.join(ROOT, "docs")
+    if "--out" in argv:
+        out = os.path.join(ROOT, argv[argv.index("--out") + 1])
+    pieces = load_pieces(drafts)
+    is_docs = os.path.abspath(out) == os.path.join(ROOT, "docs")
+    if is_docs and drafts:
+        raise SystemExit("Refusing to build drafts into docs/. Use --out _preview.")
+    if is_docs and not any(p.is_published for p in pieces):
+        print("No published piece yet: docs/ left untouched (holding page stays). Use --drafts --out _preview to preview.")
+        return 0
+    copy_assets(out)
+    for p in pieces:
+        build_piece(out, p, pieces)
+    build_home(out, pieces)
+    build_lists(out, pieces)
+    build_data(out, pieces)
+    build_about(out, pieces)
+    build_404(out, pieces)
+    build_index(out, pieces)
+    build_sitemap(out, pieces)
+    print(f"Built {len(pieces)} piece(s) into {os.path.relpath(out, ROOT)}/")
+    if "--check" in argv:
+        problems = check(out, pieces)
+        for pr in problems:
+            print("CHECK FAILED:", pr)
+        if problems:
+            return 1
+        print("Checks passed: links, assets, data files, sources, leftover text, titles and footer.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
