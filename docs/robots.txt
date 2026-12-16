@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cursed4.github.io/IDRS/sitemap.xml

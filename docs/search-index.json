@@ -1,0 +1,193 @@
+{
+ "site": "IDRS",
+ "built": "2026-12-16",
+ "passages": [
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "The argument in brief",
+   "url": "analyses/dollar-and-em-currencies/",
+   "text": "Claim: The dollar's own strength is the smaller part of the story. What the dollar does against the euro, yen and pound accounts for a third to two-fifths of the shared movement of emerging-market currencies; most of it is associated with things they have in common with each other. Evidence: Over 249 months the dollar's move against the majors explains 28% of the variance of a seven-currency basket and removes 32% of the average covariance between pairs of currencies (their correlation goes from 0.50 to 0.40). With financial stress, commodity prices and US yields added, 45% of the covariance is still left. Strongest objection: The dollar against three majors is a noisy yardstick. The euro, yen and pound have shocks of their own, and in a panic the yen rises, so the measure understates the dollar's role. Reply: It does understate it, though the variants tried do not close the gap. Dropping the yen, or entering the three majors separately, raises the explained share to 35% or 36% and the covariance removed to 41%. The claim is weaker since 2020, when the share was 49%. What would disprove it: If over 2027 to 2031 the dollar's move against the euro, yen and pound explains more than half of the basket's monthly variance, and the average pairwise correlation left after removing it is below 0.20, the claim no longer holds. The 2020 to 2026 figures, 49% and 0.25, are already close.",
+   "figures": [
+    "0.20",
+    "0.25",
+    "0.40",
+    "0.50",
+    "2020",
+    "2020,",
+    "2026",
+    "2027",
+    "2031",
+    "249",
+    "28%",
+    "32%",
+    "35%",
+    "36%",
+    "41%",
+    "45%",
+    "49%"
+   ]
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "Summary",
+   "url": "analyses/dollar-and-em-currencies/",
+   "text": "Part of the answer is arithmetic: every one of them is priced in dollars. But the dollar's own move explains little more than a quarter of the swings in a basket of seven, and accounts for a third to two-fifths of what they have in common. The dollar's move against the euro, yen and pound explains 28% of the monthly swings in a basket of seven emerging-market currencies and 32% of what they share; the rest comes from somewhere else.",
+   "figures": [
+    "28%",
+    "32%"
+   ]
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "The short answer",
+   "url": "analyses/dollar-and-em-currencies/#the-short-answer",
+   "text": "When the dollar rises sharply, emerging-market currencies do fall together. In the 29 months since 2006 in which the dollar gained more than 2% against the euro, yen and pound, it also gained against a basket of seven emerging-market currencies by 1.9% on average, and 86% of the individual currency moves in those months were falls. The usual explanation is that this is the dollar's doing. The data only half agree. The dollar's move against the major currencies accounts for 28% of the month-to-month variance of the basket. More telling, the seven currencies keep moving with each other after that move is removed. It takes away 32% of the average covariance between pairs of currencies, and their average correlation drops only from 0.50 to 0.40. Most of what makes them fall together is associated with something they share as a group, not with the dollar's strength against the other large currencies.",
+   "figures": [
+    "0.40",
+    "0.50",
+    "1.9%",
+    "2%",
+    "2006",
+    "28%",
+    "29",
+    "32%",
+    "86%"
+   ]
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "Background",
+   "url": "analyses/dollar-and-em-currencies/#background",
+   "text": "An exchange rate has two sides. If the rand, the won and the real are all quoted against the dollar, anything that lifts the dollar against everything will push all three down at once, with no need for the three economies to have anything in common. Call this the denominator explanation. It predicts that once the dollar's general move is accounted for, the three should be close to unrelated. There are rival explanations in which the currencies share something of their own. One is risk: when investors turn cautious they sell emerging-market assets as a class. A second is commodity prices, which matter to exporters such as Brazil and South Africa. A third is US interest rates: higher yields in America pull money out of higher-risk markets. These predict that the currencies will keep moving together after the dollar's general move is removed, and that measures of stress, commodity prices or yields will explain what is left.",
+   "figures": []
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "Data and method",
+   "url": "analyses/dollar-and-em-currencies/#data-and-method",
+   "text": "All series are monthly and come from FRED, the database of the Federal Reserve Bank of St. Louis, which republishes them from their original sources. - Seven emerging-market currencies against the dollar, monthly averages of daily rates from the Federal Reserve Board's G.5 release: the Brazilian real, South African rand, South Korean won, Indian rupee, Malaysian ringgit, Thai baht and Taiwan dollar. The choice was partly forced: the release also covers the Mexican peso, but its table page could not be read when this piece was made, and China is left out because its rate was closely managed for much of the period. Some classifications count South Korea and Taiwan as advanced economies; the result does not hinge on any one member, since leaving out one currency at a time moves the share of the basket's variance explained by the dollar only between 25% and 32%. - The dollar against the majors : the equal-weighted average of the dollar's change against the euro, the yen and the pound, from the same release. Using the majors keeps the yardstick free of the currencies being explained. - Rival explanations : the monthly change in the Kansas City Fed Financial Stress Index, the change in the IMF's all-commodities price index, and the change in the two-year US Treasury yield (H.15 release). Changes are log changes times 100, which are close to percentage changes. A positive number means the dollar rose against that currency. The basket is the simple average of the seven. The sample runs from February 2006 to October 2026, 249 months; November 2026 is left out because the source marks its newest month as preliminary. \"Explains\" below means the share of variance accounted for in an ordinary least squares regression (R squared). It is a statement about association, not proof of cause. To measure co-movement, each currency's change is regressed on the explanation in question, and two averages are taken across the 21 pairs of leftovers: the covariance, which measures how much shared movement is left, and the correlation. The covariance is the better guide to \"how much is left\", because the leftovers also have smaller swings, which flatters a correlation. One point on how the data were gathered. Direct download from the source was not available when this piece was made, so each series was read from its FRED table page by two separate AI page-reading passes and kept only where the two transcriptions agreed exactly, which they did for every value. The pages were stored copies dated between 7 November and 16 December 2026. The raw files and the script are on the data page.",
+   "figures": [
+    "100,",
+    "15",
+    "16",
+    "2006",
+    "2026",
+    "2026,",
+    "21",
+    "249",
+    "25%",
+    "32%"
+   ]
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "Findings",
+   "url": "analyses/dollar-and-em-currencies/#findings",
+   "text": "The pattern is real Sorting the 249 months by the dollar's move against the majors gives a staircase. In the 18 months when the dollar fell more than 2%, it fell 0.9% against the basket and 75% of individual currency moves were gains against the dollar. In the 70 months when the dollar barely moved, the basket barely moved (0.1%) and the currencies split almost evenly, 48% falling. In the 29 months when it rose more than 2%, 86% fell. Across all months, a 1% rise in the dollar against the majors goes with a 0.56% rise against the basket. The slope is 0.50 in the 127 months when the dollar rose and 0.31 in the 122 months when it fell, which hints that these currencies give up more when the dollar climbs than they get back when it drops. The gap is not statistically reliable, though (a t statistic of 1.1), so it is no more than a hint. But the dollar explains a minority of the movement The dollar's move against the majors explains 28% of the basket's variance, which leaves 72% for something else. Two of the rivals do nearly as well by themselves: financial stress explains 21% and commodity prices 24%. The change in the two-year Treasury yield explains almost nothing alone (0% to the nearest point). That is weak evidence against the simple interest-rate story, not a refutation: yields tend to fall in the same panics that hurt these currencies, which can cancel out the effect of months when yields rise, and the two-year yield misses moves in longer-dated yields. All four together reach 49%. The dollar and the rivals are not the same thing under different names. The dollar's move against the majors has a correlation of only 0.09 with the change in financial stress, and adding stress and commodities to the dollar lifts the explained share by 21 percentage points. October 2008 shows the gap. The dollar rose 2.6% against the majors that month, held back by a 6.4% rise in the yen against the dollar. The regression would predict a 1.6% rise against the emerging-market basket. The actual rise was 9.4%. In March 2020 the dollar moved 0.4% against the majors and 4.8% against the basket. The co-movement survives The lead chart is the central result. The average correlation between pairs of the seven currencies is 0.50, and the lowest of the 21 pairs is 0.37. In 51% of months at least six of the seven moved in the same direction; seven independent coin tosses would do that 12.5% of the time. If the denominator explanation were the whole story, and the majors measured the dollar exactly, removing the dollar's move would take the shared movement towards zero. It removes 32% of the average covariance, leaving 68%, and the correlation goes to 0.40. Stress, commodity prices and yields take away a further 23 points. After all four, 45% of the covariance is left and the correlation is 0.33. So the four explanations together account for a little over half of what the currencies share, and the dollar for about a third on the main measure. What is left is not a regional effect. After all four explanations are removed, the average correlation among the ten pairs of Asian currencies is 0.33, and among the ten pairs that match an Asian currency with the real or the rand it is 0.32. The real and the rand themselves have 0.46. Not every currency is equally exposed Currency Move per 1% dollar move Variance explained by the dollar South African rand 0.77 13% South Korean won 0.71 25% Brazilian real 0.66 9% Malaysian ringgit 0.55 28% Thai baht 0.49 23% Taiwan dollar 0.41 30% Indian rupee 0.29 8% The rand and the real react strongly to the dollar, yet the dollar explains little of their variance (13% and 9%), because they have large swings of their own. The Asian currencies react less but more reliably. The dollar matters more than it used to The result is not stable. In 2013 to 2019 the dollar's move explained 11% of the basket's variance and removing it left the pairwise correlation almost untouched (0.51 to 0.48). In 2020 to 2026 it explained 49% and removing it cut the correlation from 0.45 to 0.25. On the most recent third of the sample the denominator explanation does roughly half the work.",
+   "figures": [
+    "0%",
+    "0.09",
+    "0.1%",
+    "0.25",
+    "0.29",
+    "0.31",
+    "0.32",
+    "0.33",
+    "0.37",
+    "0.4%",
+    "0.40",
+    "0.41",
+    "0.45",
+    "0.46",
+    "0.48",
+    "0.49",
+    "0.50",
+    "0.51",
+    "0.55",
+    "0.56%",
+    "0.66",
+    "0.71",
+    "0.77",
+    "0.9%",
+    "1%",
+    "1.1",
+    "1.6%",
+    "11%",
+    "12.5%",
+    "122",
+    "127",
+    "13%",
+    "18",
+    "2%",
+    "2.6%",
+    "2008",
+    "2013",
+    "2019",
+    "2020",
+    "2026"
+   ]
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "The argument",
+   "url": "analyses/dollar-and-em-currencies/#the-argument",
+   "text": "The data show three things. Emerging-market currencies do fall when the dollar rises. The dollar's move against the major currencies accounts for a minority of their monthly variance over twenty years, and for about a third of their shared movement. And 45% of that shared movement is still there once the dollar, financial stress, commodity prices and US yields are all taken out. Hypothesis. The seven currencies share an emerging-market factor of their own: investors hold and sell them as one asset class, so a change in appetite for that class moves all of them at once, whatever the dollar is doing against the euro and the yen. A stronger dollar and a weaker emerging-market basket would then often arrive together because the same shocks drive both, not because one produces the other. Two pieces of evidence fit the hypothesis and count against its rivals. The leftover co-movement is as strong across regions as within Asia (0.32 against 0.33), which a story about regional trade links would not predict. And the five months in which the basket was weakest relative to what all four explanations predict, September 2011, June 2013, August 2015, September 2015 and April 2020, do not share a single trigger that these measures capture. Three of them coincide with events specific to emerging markets rather than to the dollar: the 2013 sell-off that followed talk of the Federal Reserve slowing its bond purchases, and the weeks after China's devaluation in August 2015. April 2020 may partly be late-March falls carried into the next month's average. October 2008 and March 2020 are not among the five, because the stress index accounts for those. The hypothesis is not proven by this. No series here measures investor flows, so the asset-class factor is inferred from what the other explanations fail to account for.",
+   "figures": [
+    "0.32",
+    "0.33",
+    "2008",
+    "2011,",
+    "2013",
+    "2013,",
+    "2015",
+    "2015,",
+    "2020",
+    "2020,",
+    "45%"
+   ]
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "Objections and replies",
+   "url": "analyses/dollar-and-em-currencies/#objections-and-replies",
+   "text": "The yardstick understates the dollar. This is right in direction. The euro, yen and pound have shocks of their own (the yen tends to rise in a panic), so their average is a noisy measure of the dollar, and noise in an explanatory variable pulls R squared down and leaves correlation behind even if the denominator story were true. Reply: two variants gauge the problem, though neither removes the majors' own noise. With the yen dropped, the explained share rises from 28% to 35%; with the three majors entered separately, so that each can take its own weight, it is 36%. The dollar then removes 41% and 41% of the average covariance instead of 32%, and the leftover correlations are 0.37 and 0.38. Neither reaches half, which is why the claim is put as a third to two-fifths. Two crises drive everything. Reply: leaving out September 2008 to June 2009 and February to June 2020 (15 months) gives a slope of 0.47 and an explained share of 26%, close to the full-sample 0.56 and 28%. The broad dollar is itself a gauge of global risk, so separating \"the dollar\" from \"risk\" is artificial. This is the strongest objection and it is partly right. A broad dollar index that includes emerging-market currencies would explain far more, but only because it contains the thing being explained. Measured against the majors, the dollar and financial stress are nearly unrelated month to month (correlation 0.09). The claim here is the narrower one that dollar strength against the other large currencies is not what makes emerging-market currencies move as a group. Seven currencies are not the emerging world. True, and it is a limit. As a check, the equal-weighted basket's monthly changes have a correlation of 0.88 with the Federal Reserve's own trade-weighted emerging-market dollar index, which covers more countries, and the dollar's move against the majors explains 23% of that index's variance.",
+   "figures": [
+    "0.09",
+    "0.37",
+    "0.38",
+    "0.47",
+    "0.56",
+    "0.88",
+    "15",
+    "2008",
+    "2009",
+    "2020",
+    "23%",
+    "26%",
+    "28%",
+    "32%",
+    "35%",
+    "36%",
+    "41%"
+   ]
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
+   "section": "Limits",
+   "url": "analyses/dollar-and-em-currencies/#limits",
+   "text": "- Monthly averages blur timing. A move late in one month shows up partly in the next, which lowers measured correlations and R squared for every explanation alike. - The basket has no Mexican peso, Turkish lira, Indonesian rupiah or Chinese renminbi, and four of its seven members are Asian manufacturers. - R squared describes association, and the biases run both ways. A shock that moves the dollar and emerging-market currencies together is counted as \"explained by the dollar\" even if the dollar did not cause it, which flatters the denominator explanation. Against that, the three majors measure the dollar with noise, which understates it; the variants above put the explained share at up to 36%. A broad advanced-economy dollar index would be a better yardstick and was not available for this piece. - Exchange-rate changes ignore interest earned. Nothing here says whether holding these currencies paid. - The financial stress index is built from US markets. A measure of emerging-market risk appetite would be a better test and might absorb much of the leftover. - The relationship has shifted over time. The full-sample figures should not be read as a constant of nature, and the latest period leans towards the dollar.",
+   "figures": [
+    "36%"
+   ]
+  }
+ ]
+}

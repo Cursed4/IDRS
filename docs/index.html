@@ -1,26 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IDRS: Independent Research on World Economics</title>
 <meta name="description" content="IDRS is the independent research of Ege Ozat on the world economy and the companies in it.">
+<link rel="canonical" href="https://cursed4.github.io/IDRS/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F1F3EE;color:#14213D;font-family:"Spectral",Georgia,serif;font-size:18px;line-height:1.6}
-.bar{background:#14213D;color:#F1F3EE}
-.bar div{max-width:1240px;margin:0 auto;padding:10px 28px;font-weight:600;font-size:17px;letter-spacing:.04em}
-main{max-width:1240px;margin:0 auto;padding:72px 28px}
-h1{font-weight:500;font-size:clamp(31px,3.2vw,46px);line-height:1.08;letter-spacing:-.014em;margin:0 0 14px;max-width:20ch}
-p{margin:0;max-width:56ch;color:#3A4763}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<header class="bar"><div>IDRS</div></header>
-<main>
-  <h1>Independent Research on World Economics</h1>
-  <p>The first analysis is in preparation and will appear here.</p>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="./">IDRS<span>Independent Research on World Economics</span></a>
+    <nav aria-label="Main">
+      <a href="analyses/">Analyses</a>
+      <a href="companies/">Companies</a>
+      <a href="data/">Data</a>
+      <a href="about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="grid">
+<article class="lead">
+<p class="tag">Independent Research on World Economics</p>
+<p class="kind"><b>Analysis</b> &nbsp;Currencies</p>
+<h1><a href="analyses/dollar-and-em-currencies/">When the dollar strengthens, why do emerging-market currencies fall together?</a></h1>
+<p class="standfirst">Part of the answer is arithmetic: every one of them is priced in dollars. But the dollar&#x27;s own move explains little more than a quarter of the swings in a basket of seven, and accounts for a third to two-fifths of what they have in common.</p>
+<p class="byline"><b>IDRS</b> research, directed by <b>Ege Ozat</b>. Published 16 Dec 2026.</p>
+<figure class="chart " data-chart>
+  <h2 id="c-comove-h">The dollar&#x27;s own move accounts for 32% of what the seven currencies share; 45% is left after four explanations</h2>
+  <p class="sub">Shared movement left (average covariance between pairs of seven emerging-market currencies&#x27; monthly changes against the dollar, nothing removed = 100%) after removing each explanation. 21 pairs, February 2006 to October 2026.</p>
+  <p class="key" aria-hidden="true"></p>
+  <svg role="img" aria-labelledby="c-comove-h c-comove-d"><desc id="c-comove-d">Bar chart of how much of the shared movement among seven emerging-market currencies is left after removing different explanations. Shared movement left: Nothing 100%, Dollar v majors 68%, Stress + commodities 65%, All four 45%.</desc></svg>
+  <script type="application/json">{"type":"bar","x":["Nothing","Dollar v majors","Stress + commodities","All four"],"series":[{"name":"Shared movement left","values":[100.0,68.0,65.0,45.0]}],"xm":["Nothing","USD","S+C","All"],"yfmt":{"dec":0,"suffix":"%"}}</script>
+  <figcaption><span>Source: Federal Reserve Board G.5 and H.15, Kansas City Fed and IMF series via FRED; IDRS calculations. Read 7 Nov to 16 Dec 2026.</span><a href="data/dollar-and-em-currencies/chart_comovement.csv" download>Download the data (CSV)</a></figcaption>
+</figure>
+</article>
+<div class="more">
+<div class="position" role="group" aria-label="The argument in brief">
+  <div><h3>Claim</h3><p>The dollar&#x27;s own strength is the smaller part of the story. What the dollar does against the euro, yen and pound accounts for a third to two-fifths of the shared movement of emerging-market currencies; most of it is associated with things they have in common with each other.</p></div>
+  <div><h3>Evidence</h3><p>Over 249 months the dollar&#x27;s move against the majors explains <strong>28%</strong> of the variance of a seven-currency basket and removes <strong>32%</strong> of the average covariance between pairs of currencies (their correlation goes from 0.50 to 0.40). With financial stress, commodity prices and US yields added, 45% of the covariance is still left.</p></div>
+  <div><h3>Strongest objection</h3><p>The dollar against three majors is a noisy yardstick. The euro, yen and pound have shocks of their own, and in a panic the yen rises, so the measure understates the dollar&#x27;s role.</p><p class="reply">Reply: It does understate it, though the variants tried do not close the gap. Dropping the yen, or entering the three majors separately, raises the explained share to 35% or 36% and the covariance removed to 41%. The claim is weaker since 2020, when the share was 49%.</p></div>
+  <div><h3>What would disprove it</h3><p>If over 2027 to 2031 the dollar&#x27;s move against the euro, yen and pound explains more than half of the basket&#x27;s monthly variance, and the average pairwise correlation left after removing it is below 0.20, the claim no longer holds. The 2020 to 2026 figures, 49% and 0.25, are already close.</p><a class="read" href="analyses/dollar-and-em-currencies/">Read the full analysis</a></div>
+</div>
+</div>
+<aside aria-label="Ask and latest">
+  <div class="ask">
+    <form id="askf">
+      <label for="askq">Ask about this research</label>
+      <input id="askq" type="text" placeholder="Ask about this research" autocomplete="off" maxlength="300">
+      <button type="submit">Ask</button>
+    </form>
+    <div class="thread" id="thread" aria-live="polite" aria-atomic="true"><p class="q" id="tq"></p><p class="a" id="ta"></p><ol id="tl"></ol></div>
+  </div>
+  <p class="ask-note">Answers come only from the research on this site.</p>
+<ul class="try" aria-label="Example questions">
+    <li><button type="button">How much of the fall in emerging-market currencies does the dollar explain?</button></li>
+    <li><button type="button">Which currency is most sensitive to the dollar?</button></li>
+  </ul>
+  <div class="side">
+    <h2>Recently revised</h2>
+    <ol>
+      <li><a href="analyses/dollar-and-em-currencies/">When the dollar strengthens, why do emerging-market currencies fall together?</a><time datetime="2026-12-16">16 December, first published</time></li>
+    </ol>
+  </div>
+  <div class="side keep" id="data">
+    <h2>Data for this analysis</h2>
+    <ol>
+      <li><a href="data/dollar-and-em-currencies/monthly_changes.csv" download>Monthly changes, all series</a><span>Feb 2006 to Oct 2026, CSV</span></li>
+      <li><a href="data/dollar-and-em-currencies/chart_index.csv" download>Dollar indices, majors and EM basket</a><span>Jan 2006 = 100, CSV</span></li>
+      <li><a href="data/dollar-and-em-currencies/chart_comovement.csv" download>Shared movement left by explanation removed</a><span>CSV</span></li>
+      <li><a href="data/#dollar-and-em-currencies">All 7 files and their sources</a><span>On the data page</span></li>
+    </ol>
+  </div>
+  <div class="side">
+    <h2>About</h2>
+    <p>IDRS is the independent research of Ege Ozat on the world economy and the companies in it. <a href="about/">Read the method</a></p>
+  </div>
+</aside>
+
+</div>
+<section class="sec" id="analyses" aria-labelledby="h-an">
+<div class="sec-h"><h2 id="h-an">Analyses</h2><a href="analyses/">All analyses</a><p class="note">Every analysis states its claim, its evidence, the strongest objection and what would disprove it.</p></div>
+<p class="empty">Further analyses are in preparation. Each will appear here when it has passed its checks.</p>
+</section>
+<section class="sec" id="companies" aria-labelledby="h-co">
+<div class="sec-h"><h2 id="h-co">Company deep dives</h2><a href="companies/">All companies</a><p class="note">Latest full financial year from each company's own reports, with the change on the year before. Market value at the date shown.</p></div>
+<p class="empty">The first company deep dive is in preparation.</p>
+</section>
 </main>
+<footer>
+  <div class="wrap">
+    <p>IDRS is the independent research of Ege Ozat. Analysis only, never investment advice. Every figure links to its source, and every dataset can be downloaded.</p>
+    <p>Research produced with AI tools under the author's direction. <a href="about/">Read the method</a></p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+{
+  "lead": "comove",
+  "charts": [
+    {
+      "id": "comove", "type": "bar",
+      "title": "The dollar's own move accounts for {{v:cov_removed_dollar}}% of what the seven currencies share; {{v:cov_left_all}}% is left after four explanations",
+      "sub": "Shared movement left (average covariance between pairs of seven emerging-market currencies' monthly changes against the dollar, nothing removed = 100%) after removing each explanation. 21 pairs, February 2006 to October 2026.",
+      "source": "Federal Reserve Board G.5 and H.15, Kansas City Fed and IMF series via FRED; IDRS calculations. Read 7 Nov to 16 Dec 2026.",
+      "alt": "Bar chart of how much of the shared movement among seven emerging-market currencies is left after removing different explanations.",
+      "file": "chart_comovement.csv", "x": "after_removing", "xm": "short",
+      "series": [{"col": "shared_variation_left_pct", "name": "Shared movement left"}],
+      "yfmt": {"dec": 0, "suffix": "%"}
+    },
+    {
+      "id": "buckets", "type": "bar",
+      "title": "A dollar rise of more than 2% against the majors comes with a {{v:up2_em}}% rise against the emerging-market basket",
+      "sub": "Average monthly change of the dollar against seven emerging-market currencies (equal weights, log per cent), by size of its move against the euro, yen and pound. {{v:n_months}} months, February 2006 to October 2026.",
+      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Read 11 to 16 Dec 2026.",
+      "alt": "Bar chart of the dollar's average monthly change against seven emerging-market currencies in five groups of months, sorted by the dollar's move against the euro, yen and pound.",
+      "file": "chart_buckets.csv", "x": "dollar_move_vs_majors",
+      "series": [{"col": "em_basket_change_pct", "name": "Dollar against the emerging-market basket"}],
+      "yfmt": {"dec": 1, "suffix": "%", "plus": true}
+    },
+    {
+      "id": "models", "type": "bar",
+      "title": "The dollar's move explains {{v:basket_r2}}% of the basket's swings; four explanations together explain {{v:all_r2}}%",
+      "sub": "Share of the month-to-month variance of the emerging-market basket explained (R squared) by each explanation alone and in combination. February 2006 to October 2026.",
+      "source": "Federal Reserve Board G.5 and H.15, Kansas City Fed Financial Stress Index and IMF commodity price index via FRED; IDRS calculations. Read 7 Nov to 16 Dec 2026.",
+      "alt": "Bar chart of the share of variance in the emerging-market basket explained by six sets of explanatory variables.",
+      "file": "chart_models.csv", "x": "explanation", "xm": "short",
+      "series": [{"col": "r2_pct", "name": "Variance explained"}],
+      "yfmt": {"dec": 0, "suffix": "%"}
+    },
+    {
+      "id": "betas", "type": "bar",
+      "title": "The rand moves {{v:beta_max}}% for each 1% move in the dollar, the rupee {{v:beta_min}}%",
+      "sub": "Change in each currency's dollar exchange rate, in per cent, associated with a 1% move of the dollar against the euro, yen and pound (regression slope). February 2006 to October 2026.",
+      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Read 11 to 16 Dec 2026.",
+      "alt": "Bar chart of the sensitivity of seven emerging-market currencies to the dollar's move against the euro, yen and pound.",
+      "file": "chart_betas.csv", "x": "currency", "xm": "code",
+      "series": [{"col": "beta", "name": "Sensitivity to the dollar"}],
+      "yfmt": {"dec": 2}
+    },
+    {
+      "id": "periods", "type": "bar",
+      "title": "Since 2020 the dollar has accounted for more of the co-movement: {{v:p2020_resid_pair}} is left, against {{v:p2013_resid_pair}} in 2013 to 2019",
+      "sub": "Average pairwise correlation of the seven currencies in three periods, before and after removing the dollar's move against the euro, yen and pound.",
+      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Read 11 to 16 Dec 2026.",
+      "alt": "Bar chart of average pairwise correlation among seven emerging-market currencies in three periods, raw and after removing the dollar's move.",
+      "file": "chart_periods.csv", "x": "period",
+      "series": [{"col": "pairwise_corr", "name": "Raw"}, {"col": "pairwise_corr_after_dollar", "name": "After removing the dollar's move"}],
+      "yfmt": {"dec": 2}
+    }
+  ],
+  "spark": {"file": "chart_index.csv", "x": "month", "col": "dollar_vs_em7", "name": "Dollar against seven EM currencies, Jan 2006 = 100", "fmt": {"dec": 1}},
+  "datasets": [
+    {"file": "monthly_changes.csv", "label": "Monthly changes, all series", "note": "Feb 2006 to Oct 2026, CSV"},
+    {"file": "chart_index.csv", "label": "Dollar indices, majors and EM basket", "note": "Jan 2006 = 100, CSV"},
+    {"file": "chart_comovement.csv", "label": "Shared movement left by explanation removed", "note": "CSV"},
+    {"file": "chart_buckets.csv", "label": "EM basket by size of dollar move", "note": "CSV"},
+    {"file": "chart_models.csv", "label": "Variance explained by each explanation", "note": "CSV"},
+    {"file": "chart_betas.csv", "label": "Sensitivity by currency", "note": "CSV"},
+    {"file": "chart_periods.csv", "label": "Results by period", "note": "CSV"}
+  ]
+}
