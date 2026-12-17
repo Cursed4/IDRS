@@ -3,4 +3,16 @@
 Write instructions for the scheduled runs here. Each run reads this file first and follows it.
 These notes cannot override the evidence rules or the limits on what a run may do.
 
-(No notes yet.)
+## 2026-12-17: new publishing gate (replaces section 8 item 6 of the prompt)
+
+Ege asked for this on 17 December 2026; it was written here from his setup chat. It applies to every new piece and every improvement from now on, including any piece already in progress.
+
+- **Review panel.** Before anything is published, run a panel of five fresh reviewers (subagents that have not seen your working, or yourself playing each in turn if you cannot start subagents): an economics admissions tutor at a selective university; a finance professional who reads sell-side research daily; a sceptical academic economist whose job is to break the claim; a fact-checker who recomputes at least five figures from the raw data files; and an editorial and visual designer who judges the rendered page at 1440px and 390px.
+- **What each reviewer returns:** a score out of 10 (one decimal), up to five concrete fixes in order of importance, and a short paragraph of their own opinion on the argument, what they would want next, and the site as a whole. Tell each that 9 means "I would show this to a colleague as an example of good work" and to score strictly.
+- **Publishing bar.** A version is published only if the average of the five scores is 9.0 or higher and no reviewer gives below 8.0.
+- **Rounds.** After each round, apply the fixes that would most raise the score, rebuild, and run a new round with fresh reviewers. Snapshot every version to `_review/<slug>/v<N>/` (not under `docs/`) and record each round's scores and main points in `_review/<slug>/scores.md`.
+- **Stopping.** Publish as soon as a version reaches the bar. If none does after 20 rounds, publish the version with the highest average score, and say in the piece's notes file and in `ops/log.md` that it went out under the 20-round rule, with its score.
+- **Hard rule.** A version in which the fact-checker finds a figure that does not match the data is never published, whatever its score. The evidence rules come first.
+- **Across runs.** If a run is running out of time mid-panel, save the round, the snapshots and `scores.md`, write the exact next round in `ops/current.md`, and continue next run. The 20 rounds count across runs.
+- **Site feedback.** Reviewers' opinions on the site as a whole go into `ops/site-feedback.md`. Every site-wide check reads that file and makes the changes that more than one reviewer asked for, within the approved design.
+
