@@ -37,12 +37,14 @@ Other figures typed into raw_asml_other.csv from Canon and Nikon: Canon Industri
 - ASML's "net bookings" are machine orders accepted, including inflation-related adjustments, as defined in its releases. The 2026 quarterly statements do not carry this line.
 - The regional split of **system** sales (raw_asml_breakdown.csv, by ship-to location, whole percentages) is a different measure from the regional share of **total** net sales (raw_asml_concentration.csv, one decimal). The piece says which it uses.
 - The FY2025 cash flow figures are the sums of the four quarters in raw_asml_quarterly.csv, because the five-year presentation table of cash flows stops at FY2024.
-- Market value is the closing price multiplied by the shares admitted to trading, which include shares ASML has bought back and not yet cancelled. The piece also gives the figure on the weighted average number of shares in the third quarter of 2026.
+- Market value in the piece is the closing price multiplied by the weighted average number of shares outstanding in the third quarter of 2026 (383.1 million). The shares admitted to trading on Euronext (raw_asml_shares_admitted.csv) are more numerous, because they include shares ASML has bought back and not yet cancelled.
 
 ## Derived files (written by `analysis/asml/analyse.py` from the raw files)
 
 - financials_five_years.csv: the five-year table shown in the piece.
 - chart_units_2025.csv: machines sold in 2025 by class, ASML against Canon and Nikon.
+- chart_growth_by_customer.csv: the change in net sales from FY2024 to FY2025 split between the largest customer, the second-largest customer and all other customers. Sales to the largest customer are printed in the annual reports. Sales to the two largest are the printed share (30.5% in FY2024, 38.0% in FY2025) multiplied by total net sales and rounded to the nearest € million; the second-largest is the difference. Each printed share is rounded to one decimal, so the two-largest figures are good to about €15 million. ASML does not name its customers, and the customers ranked first and second need not be the same in both years.
+- chart_classes_2025.csv: each class's share of ASML's FY2025 net system sales (whole percentages, from raw_asml_breakdown.csv) with the number of machines of that class sold by ASML and by Canon and Nikon together.
 - chart_older_machines.csv: KrF and i-line machines sold by the three makers, 2023 to 2025, and ASML's share.
 - chart_cover_fy2024.csv: change in ASML's sales from FY2023 to FY2024 by ship-to region (regional share of net system sales, a whole percentage, multiplied by net system sales, so each bar is approximate) and for service. The bars add to the change in total net sales.
 - chart_sales_by_end_use.csv, chart_orders_and_sales.csv, chart_quarterly.csv, chart_concentration.csv: the data behind the other charts and the concentration figures.
