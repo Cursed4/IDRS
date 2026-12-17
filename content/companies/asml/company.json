@@ -4,12 +4,12 @@
   {
    "label": "Revenue",
    "value": "€32.7bn",
-   "note": "+15.6% y/y"
+   "note": "+16% y/y"
   },
   {
    "label": "Net income",
    "value": "€9.6bn",
-   "note": "+26.9% y/y"
+   "note": "+27% y/y"
   },
   {
    "label": "Op. margin",
@@ -18,7 +18,7 @@
   },
   {
    "label": "Market value",
-   "value": "€476bn",
+   "value": "€470bn",
    "note": "at 16 Dec 2026"
   }
  ],
@@ -38,11 +38,11 @@
  },
  "mix": [
   {
-   "name": "logic systems",
+   "name": "logic machines",
    "pct": 49
   },
   {
-   "name": "memory systems",
+   "name": "memory machines",
    "pct": 26
   },
   {

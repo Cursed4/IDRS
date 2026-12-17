@@ -98,11 +98,11 @@ aside{grid-column:2;grid-row:1}
 .co h3 a{text-decoration:none;display:block;padding:8px 0}
 .co h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .co p{font-size:16px;line-height:1.45;margin:0 0 14px;color:var(--soft)}
-.stats{display:grid;grid-template-columns:.9fr 1fr 1fr 1.45fr;align-items:start;gap:8px;margin:auto 0 16px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--sans)}
+.stats{display:grid;grid-template-columns:auto auto auto 1fr;align-items:start;gap:8px 18px;margin:auto 0 16px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--sans)}
 .stats dt{font-size:13px;color:var(--slate)}
 .stats dd{margin:0;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stats small{display:block;font-size:13px;font-weight:400;color:var(--slate)}
-.foot{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:start}
+.foot{display:grid;grid-template-columns:minmax(104px,auto) minmax(0,1fr);gap:18px;align-items:start}
 .trend svg{display:block;width:104px;height:34px;margin:0 0 6px}
 .co .trend .yr{display:flex;justify-content:space-between;width:104px;margin:-2px 0 2px}
 .co .trend .legend{white-space:nowrap}
@@ -214,4 +214,7 @@ footer a{display:inline-block;padding:11px 0}
   .position div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
   .rows li{grid-template-columns:minmax(0,1fr)}
   .sec{margin-top:52px}
+  table{font-size:13px}
+  th,td{padding:8px 6px 8px 0}
+  td.n,th.n{padding-left:6px}
 }

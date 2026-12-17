@@ -144,17 +144,23 @@
     var lo = 0, hi = 0;
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
     var step = niceStep(hi - lo || 1, 4);
-    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    lo = Math.floor(lo / step) * step; hi = spec.ymax != null ? spec.ymax : Math.ceil(hi / step) * step;
     var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
     var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo || 1); };
-    for (var v = lo; v <= hi + step / 2; v += step) {
+    for (var v = lo; v <= hi + step / 1e6; v += step) {
       var z = Math.abs(v) < step / 1e6;
       svg.appendChild(el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: z ? INK : RULE, "stroke-width": z ? 1 : 0.75 }));
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
     }
-    var slot = (W - L - R) / n, gw = Math.min(slot * 0.72, 90 * S), bw = gw / S;
+    var slot = (W - L - R) / n, gw = Math.min(slot * (m && S > 1 ? 0.9 : 0.72), 90 * S), bw = gw / S;
     var every = (m && spec.xm) ? 1 : Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 58)));
-    var labelVals = bw >= 30;
+    /* value labels: always when the bars are wide; on narrow bars when every label fits its bar, trying a
+       compact form (whole numbers, no unit: the line under the title gives the unit) before giving up */
+    var lf = spec.yfmt, fits = function (f) {
+      return spec.series.every(function (s) { return s.values.every(function (v) { return v == null || fmt(v, f).length * 7.6 <= bw + 2; }); });
+    };
+    var labelVals = bw >= 30 || fits(lf);
+    if (!labelVals && fits({ dec: 0, thousands: true })) { lf = { dec: 0, thousands: true }; labelVals = true; }
     spec.x.forEach(function (lab, j) {
       var gx = L + slot * j + (slot - gw) / 2;
       spec.series.forEach(function (s, i) {
@@ -162,7 +168,7 @@
         var hl = S === 1 ? (spec.highlight == null ? j === n - 1 : spec.highlight === j) : i === 0;
         var a = { x: gx + bw * i + (S > 1 ? 1 : 0), y: Math.min(Y(val), Y(0)), width: Math.max(1, bw - (S > 1 ? 2 : 0)), height: Math.max(1, Math.abs(Y(val) - Y(0))), fill: hl ? INK : BAR2 };
         svg.appendChild(el("rect", a));
-        if (labelVals) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, spec.yfmt)));
+        if (labelVals) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, lf)));
       });
       if (wrapped) {
         wrapped[j].forEach(function (ln, k) { svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - B + 20 + 16 * k, "text-anchor": "middle" }, ln)); });

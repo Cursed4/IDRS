@@ -1,6 +1,6 @@
-technology,short,asml,canon_and_nikon,canon,nikon
-EUV,EUV,48,0,0,0
-ArF immersion,ArF imm.,131,0,0,0
-ArF dry,ArF dry,16,3,0,3
-KrF,KrF,78,50,46,4
-i-line,i-line,54,208,188,20
+technology,label,short,asml,canon_and_nikon,canon,nikon,share_of_asml_system_sales_pct
+EUV,EUV (48%),EUV 48%,48,0,0,0,48
+ArF immersion,ArF immersion (42%),ArFi 42%,131,0,0,0,42
+ArF dry,ArF dry (2%),ArF dry 2%,16,3,0,3,2
+KrF,KrF (4%),KrF 4%,78,50,46,4,4
+i-line,i-line (1%),i-line 1%,54,208,188,20,1
