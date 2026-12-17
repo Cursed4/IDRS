@@ -54,7 +54,7 @@
   {
    "id": "turns",
    "type": "line",
-   "title": "Between the second quarters of 2024 and 2026, China's share of ASML's machine sales fell from {{v:q_china_2024q2}}% to {{v:q_china_2026q2}}% and South Korea's rose from {{v:q_korea_2024q2}}% to {{v:q_korea_2026q2}}%",
+   "title": "In two years China's share of ASML's machine sales fell from {{v:q_china_2024q2}}% to {{v:q_china_2026q2}}%; South Korea's rose from {{v:q_korea_2024q2}}% to {{v:q_korea_2026q2}}%",
    "sub": "Share of ASML's machine sales by the place they are shipped to, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The United States, not drawn, was the largest once, with {{v:q_us_2024q4}}% in the fourth quarter of 2024.",
    "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide \"Net system sales breakdown\" (pages in the data file). Fetched 17 Dec 2026.",
    "alt": "Line chart of the share of ASML's quarterly machine sales shipped to Taiwan, to South Korea and to China, from the first quarter of 2024 to the second quarter of 2026. China's share falls from {{v:q_china_2024q2}} per cent in the second quarter of 2024 to {{v:q_china_2026q2}} per cent two years later; South Korea's rises from {{v:q_korea_2024q2}} to {{v:q_korea_2026q2}} per cent.",

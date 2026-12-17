@@ -234,6 +234,20 @@ Fifteen rounds: 7.6, 7.6, 8.0, 8.1, 7.9, 8.1, 8.1, 8.1, 7.9, 8.0, 7.9, 8.0, 7.9,
 9. **Verdict rule**: a void test 1 leaves the forecast undecided (say so); the quarterly condition is quarterly-only while the annual report decides the rest (say which document decides which part).
 10. **Charts and phone**: class chart phone labels "none reported", "3 sold"; quarterly chart title shorter ("China's share of ASML's machine sales fell from 49% to 14% in two years; South Korea's rose to 43%"); the note under the narrow tests table runs wider than the table at 1440.
 
+## What v16 did (run 16, 17 December 2026), against the ten-point plan above
+
+1. Test 2 outside China computed for every half-year with quarterly data and China's memory share at 0, 25 and 50% (table_memory_outside_china.csv): the first half of 2026 is memory's highest share outside China only if at least 29% of China's machine buying was memory; under all-logic H1 2024 (82.0%) is higher. Lines unchanged (41.8 fails, 48.3 holds) and stated on all machine sales; "record" dropped from claim and text; the dependence on China's mix is stated with a link to the table.
+2. Test 3: the stricter of two seasonal bases, points and ratios. Holds below 25.6 (19.8 × 1.29), fails above 30.3 (19.8 + 10.5). The €4.4bn Korean lump on top of in-step growth now leaves test 3 at 27.1, undecided; passing both takes about €6.0bn, and then the quarterly condition decides. A euro condition on elsewhere was considered and dropped: "elsewhere grows no faster than sales outside China" is implied by any share below 32.5, so it adds nothing to a line at 25.6; the text says test 3 asks whether elsewhere kept pace, not whether it grew (up to 53% growth can hold).
+3. Test 1: no new condition (a share floor of 43.9% would be met exactly by the €4.4bn lump case, so it guards nothing the quarterly condition does not); "goes the same way" kept only in the standfirst's forecast, and "What holding would mean" says passing allows South Korea's share to fall from 46.6% to about 42.1%.
+4. Strip objection is now the swing back to Taiwan and logic (78% of FY2025's rise outside China; logic's first-half count 157 to 180); reply with first-half evidence (Taiwan 22% of the rise, logic's machine sales −€715m) and what a swing does to test 1. The 2025-base objection and its no-base reply moved into "Where the first half's growth went".
+5. Korea–memory chart unchanged (not done).
+6. Return on equity row (net income over average opening and closing equity; 2025 closing equity from the Q4 2025 statements); a "Margins" paragraph: gross-margin guidance 51–53% (Jan), 54–56% (Jul), about 56% (Oct), typed into raw_asml_other.csv; nine-month operating costs +6% against sales +30%.
+7. Standfirst: South Korea's first-half rise €2,672m against ASML's whole rise €2,660m; the forecast; settled from late January 2027.
+8. Tests section: table, "What holding would mean" (one item per test), where the verdict comes from, rules, the record table, guards, what can mislead. "What it would mean for 2027" cut.
+9. Rules: a void test 1 leaves the forecast undecided; FY2026 results settle test 2, the annual report tests 1 and 3; the quarterly condition needs the Q3 and Q4 presentations (Q4 2024's split appeared in January 2025; for Q4 2025 the documents used have it only from April 2026).
+10. Class chart phone labels "none reported", "Nikon sold 0", "rivals sold N"; quarterly chart title shorter; notes under narrow tables now as narrow as the table (site.css).
+Body about 2,780 words by the notes count; strip 157.
+
 ## What reviewers have accepted and should be kept
 - The first-half table by place (exact), the twelve-month record on both measures, shares of growth shown from every base, the test run on its own past, "cannot be ruled out" for rationing, the hypothesis marked as one, the Limits list, every figure traceable to a page.
 - Design rule fixed by the owner that reviewers keep asking to change: chart titles and section headings are both 28px.

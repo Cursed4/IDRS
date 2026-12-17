@@ -45,7 +45,7 @@ sales_bridge_krf_iline,-1.1,EUR billion change FY2024 to FY2025,FY2025,ASML Annu
 sales_bridge_metrology_inspection,0.2,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
 sales_bridge_service,1.7,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
 gain_on_equity_investments,509.7,EUR million,Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),PDF page 3
-payroll_and_temporary_fte_text,45500,employees (FTE; "more than"),stated 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),About ASML
+payroll_and_temporary_fte_text,45500,"employees (FTE; ""more than"")",stated 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),About ASML
 temporary_fte,1078,FTE,end of Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),page 3
 buyback_programme,12,EUR billion (up to; to be executed by 31 Dec 2028),announced 28 Jan 2026,ASML press release 28 Jan 2026 (Euronext),headline
 capital_markets_day,2027-06-10,date on which ASML says it will update its longer-term views,stated 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),CEO statement
@@ -71,5 +71,9 @@ cost_of_service_sales,3364.0,EUR million,FY2024,ASML Annual Report 2025 financia
 cost_of_service_sales,4025.3,EUR million,FY2025,ASML Annual Report 2025 financial performance section (asml-2025-annual-report-financial-performance-section.pdf),PDF page 6 (consolidated statements of operations table)
 receivables_sold_factoring,370.2,EUR million,first half of 2024,ASML Statutory Interim Report 2024,PDF page 20 (notes: factoring arrangements)
 receivables_sold_factoring,1469.5,EUR million,first half of 2025,ASML Statutory Interim Report 2025,PDF page 19 (notes: factoring arrangements)
-receivables_sold_factoring,0.0,EUR million,first half of 2026,ASML Statutory Interim Report 2026,PDF page 19 (notes: factoring arrangements; "no receivables were sold")
+receivables_sold_factoring,0.0,EUR million,first half of 2026,ASML Statutory Interim Report 2026,"PDF page 19 (notes: factoring arrangements; ""no receivables were sold"")"
 guidance_q4_2026_gross_margin,57,% (around),issued 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),headline
+guidance_2026_gross_margin_low,51,%,issued 28 Jan 2026,ASML press release 28 Jan 2026 (Euronext),headline
+guidance_2026_gross_margin_high,53,%,issued 28 Jan 2026,ASML press release 28 Jan 2026 (Euronext),headline
+guidance_2026_gross_margin_low,54,%,issued 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),headline
+guidance_2026_gross_margin_high,56,%,issued 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),headline

@@ -2047,9 +2047,9 @@ assert quarterly["2026Q3"]["accounts_receivable"] > 3 * quarterly["2025Q4"]["acc
 # EUV against stated capacity: first-half standard EUV machines at an annual rate
 v["h_nxe_annual_rate"] = str(2 * int(v["h_nxe_units_26"]))
 # class chart on phones: say what each number is
-lab = {"EUV": "EUV|n/r", "ArF immersion": "ArF imm.|0 (Nikon)"}
+lab = {"EUV": "EUV|none reported", "ArF immersion": "ArF imm.|Nikon sold 0"}
 write_csv("chart_classes_2025.csv", ["class", "label", "short", "share_of_asml_system_sales_pct", "asml_units", "canon_and_nikon_units"],
-          [[r_["class"], r_["label"], lab.get(r_["class"], r_["short"].split("|")[0] + "|rivals " + r_["canon_and_nikon_units"]), r_["share_of_asml_system_sales_pct"], r_["asml_units"], r_["canon_and_nikon_units"]]
+          [[r_["class"], r_["label"], lab.get(r_["class"], r_["short"].split("|")[0] + "|rivals sold " + r_["canon_and_nikon_units"]), r_["share_of_asml_system_sales_pct"], r_["asml_units"], r_["canon_and_nikon_units"]]
            for r_ in rows("chart_classes_2025.csv")])
 # tables, v15
 tt = "| Second half of 2026 | Fails | Holds |\n|---|---:|---:|\n"
@@ -2082,6 +2082,88 @@ m9 = [["Net sales, €m", v["m9_sales_25"], v["m9_sales_26"]],
       ["Service and upgrades, €m", v["m9_srv_25"], v["m9_srv_26"]]]
 v["table_m9"] = "| First nine months | 2025 | 2026 |\n|---|---:|---:|\n" + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in m9)
 write_csv("table_nine_months.csv", ["measure", "nine_months_2025", "nine_months_2026"], m9)
+
+# ------------------------------------------------------------------ v16: after round 15
+# (a) the standfirst: South Korea's first-half rise against ASML's whole first-half rise (differences of displayed millions)
+v["h1_korea_rise_m"], v["h1_total_rise_m"] = v["h_d25_26_korea_m"], v["h_d25_26_total_m"]
+assert G10["South Korea"] > int(v["h_d25_26_total_m"].replace(",", ""))          # "more than ASML's whole rise"
+# (b) test 2 outside China: memory's share of machine sales outside China if a share f of China's machine sales was memory,
+#     each half-year with quarterly ship-to data; the first half of 2026 is the highest only above a crossing value of f
+HQ = {"H1 2024": ("2024Q1", "2024Q2"), "H2 2024": ("2024Q3", "2024Q4"), "H1 2025": ("2025Q1", "2025Q2"),
+      "H2 2025": ("2025Q3", "2025Q4"), "H1 2026": ("2026Q1", "2026Q2")}
+CHS = {h: QP[a]["eur"]["China"] + QP[b]["eur"]["China"] for h, (a, b) in HQ.items()}
+def mem_out(h, f):
+    return 100 * (EU[h]["memory"] - f * CHS[h]) / (EU[h]["total"] - CHS[h])
+FS = (0.0, 0.25, 0.5)
+write_csv("table_memory_outside_china.csv", ["half_year", "china_machine_sales_eur_m_approx"] + [f"memory_pct_of_machine_sales_outside_china_if_{int(100 * f)}pct_of_china_was_memory" for f in FS],
+          [[h, f"{CHS[h]:.0f}"] + [f1(mem_out(h, f)) for f in FS] for h in HQ])
+cross = next(i / 1000 for i in range(0, 1001) if all(mem_out("H1 2026", i / 1000) > mem_out(h, i / 1000) for h in HQ if h != "H1 2026"))
+v["t2_cross_f"] = f"{100 * cross:.0f}"                                                # about 30
+assert 25 <= 100 * cross <= 35
+v["t2_out_h1_2024_f0"], v["t2_out_h1_2026_f0"] = f1(mem_out("H1 2024", 0)), f1(mem_out("H1 2026", 0))
+assert mem_out("H1 2024", 0) > mem_out("H1 2026", 0)
+# (c) test 3: the stricter of two seasonal bases. Holds below the first half times the smaller year-end ratio of shares
+#     (and below first half plus the smaller rise); fails above first half plus the larger rise (and above the larger ratio)
+rat24, rat25 = r["h2_2024"] / r["h1_2024"], r["h2_2025"] / r["h1_2025"]
+v["seas_ratio_24"], v["seas_ratio_25"] = f"{rat24:.2f}", f"{rat25:.2f}"
+lo_add, lo_rat = r["h1_2026"] + min(seas24, seas25), r["h1_2026"] * min(rat24, rat25)
+hi_add, hi_rat = r["h1_2026"] + max(seas24, seas25), r["h1_2026"] * max(rat24, rat25)
+v["test3_lo"] = f1(min(lo_add, lo_rat))                                                # 25.6
+v["test3_hi"] = f1(max(hi_add, hi_rat))                                                # 30.3
+assert (v["test3_lo"], v["test3_hi"]) == ("25.6", "30.3")
+v["test3_lo_add"] = f1(lo_add)
+v["test3_band"] = f1(float(v["test3_hi"]) - float(v["test3_lo"]))
+assert float(v["test3_hi"]) < float(v["exchina_rest_share_h2_2025"])                  # growth in step from H2 2025 still fails
+v["t3_rest_max_growth"] = f"{100 * (float(v['test3_lo']) / 100 * h2_exc_26 / e25['rest'] - 1):.0f}"
+v["lump_k_ontop_test3"] = f1(ontop(extra_k=lump2)[1])
+assert float(v["test3_lo"]) < float(v["lump_k_ontop_test3"]) < float(v["test3_hi"])  # the Korean lump on top no longer passes test 3: undecided
+lump_k16 = next(x for x in range(0, 30000, 100) if ontop(extra_k=x)[1] < float(v["test3_lo"]))
+v["lump_k_test3_bn"] = f1(lump_k16 / 1000)
+assert lump_k16 > lump2
+# (d) the objection: a swing back to Taiwan and logic (FY2025's rise; logic's machine count in the first half)
+assert int(v["h_logic_units_26"]) > int(v["h_logic_units_25"]) and int(v["tp_fy25"]) > 50
+v["h_logic_units_rise"] = str(int(v["h_logic_units_26"]) - int(v["h_logic_units_25"]))
+# (e) return on equity: net income over the average of opening and closing shareholders' equity (year-end balance sheets)
+EQ = {y: float(annual[y]["shareholders_equity"]) for y in ("2020", "2021", "2022", "2023", "2024") if annual[y].get("shareholders_equity") not in (None, "")}
+EQ["2025"] = quarterly["2025Q4"]["total_equity"]
+for y in YEARS:
+    annual[y]["roe"] = 100 * annual[y]["net_income"] / ((EQ[str(int(y) - 1)] + EQ[y]) / 2)
+v["roe_25"], v["roe_24"] = f1(annual["2025"]["roe"]), f1(annual["2024"]["roe"])
+v["table_financials"] = ("| € million | " + " | ".join("FY" + y[2:] for y in YEARS) + " |\n|---|" + "---:|" * 5 + "\n" + "\n".join([
+    group("Income (US GAAP)", [
+        ("Machine sales", "systems", n0), ("Service and upgrades", "service", n0), ("Total net sales", "total_net_sales", n0),
+        ("Gross margin, %", "gross_margin_pct", f1), ("R&D costs", "rd_costs", lambda x: n0(-x)),
+        ("Operating income", "income_from_operations", n0), ("Operating margin, %", "op_margin", f1), ("Net income", "net_income", n0),
+        ("Return on equity, %", "roe", f1), ("Earnings per share, €", "eps_basic", eps)]),
+    group("Machines and orders (ASML's measures)", [
+        ("Lithography machines sold", "litho_units", n0), ("Net bookings", "net_bookings", n0)]),
+    group("Cash", [
+        ("Cash from operations", "cash_from_operations", n0), ("Capital spending", "capex_ppe_and_intangibles", lambda x: n0(-x)),
+        ("Free cash flow", "fcf_shown", n0)])]))
+FIN16 = FIN[:9] + [("Return on equity, %", "roe", f1)] + FIN[9:]
+write_csv("financials_five_years.csv", ["item"] + [f"FY{y}" for y in YEARS], [[lab] + [fn(annual[y][k]).replace(",", "") for y in YEARS] for lab, k, fn in FIN16])
+# (f) margins in 2026: guidance through the year, and operating costs growing more slowly than sales (nine months)
+def ov(key, period):
+    return int(o(key, period))
+v["gm_guide_jan_lo"], v["gm_guide_jan_hi"] = str(ov("guidance_2026_gross_margin_low", "issued 28 Jan 2026")), str(ov("guidance_2026_gross_margin_high", "issued 28 Jan 2026"))
+v["gm_guide_jul_lo"], v["gm_guide_jul_hi"] = str(ov("guidance_2026_gross_margin_low", "issued 15 Jul 2026")), str(ov("guidance_2026_gross_margin_high", "issued 15 Jul 2026"))
+v["gm_guide_oct"] = str(ov("guidance_2026_gross_margin", "issued 14 Oct 2026"))
+m9 = {}
+for y in ("2025", "2026"):
+    qq = [quarterly[f"{y}Q{i}"] for i in (1, 2, 3)]
+    m9[y] = {k: sum(q[k] for q in qq) for k in ("total_net_sales", "rd_costs", "sga_costs", "gross_profit", "income_from_operations")}
+opex_g = 100 * ((m9["2026"]["rd_costs"] + m9["2026"]["sga_costs"]) / (m9["2025"]["rd_costs"] + m9["2025"]["sga_costs"]) - 1)
+sales_g = 100 * (m9["2026"]["total_net_sales"] / m9["2025"]["total_net_sales"] - 1)
+v["m9_opex_growth"], v["m9_sales_growth"] = f"{opex_g:.0f}", f"{sales_g:.0f}"
+assert opex_g < sales_g
+v["m9_opex_m_25"], v["m9_opex_m_26"] = n0(-(m9["2025"]["rd_costs"] + m9["2025"]["sga_costs"])), n0(-(m9["2026"]["rd_costs"] + m9["2026"]["sga_costs"]))
+
+# (g) tables, v16: the tests with what holding means; the record table as in v15
+tt = "| Second half of 2026 | Fails | Holds |\n|---|---:|---:|\n"
+tt += f"| 1. South Korea's part of the rise in sales outside China | below {v['test_k_lo']}% | above {v['test_k_hi']}%* |\n"
+tt += f"| 2. Memory's share of machine sales | {v['test_m_level']}% or less | above {v['test_m_hi']}% |\n"
+tt += f"| 3. Elsewhere's share of sales outside China | above {v['test3_hi']}% | below {v['test3_lo']}% |"
+v["table_tests16"] = tt
 
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")

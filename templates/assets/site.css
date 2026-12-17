@@ -171,6 +171,7 @@ aside{padding:0}
 .body-fig{max-width:884px;margin:28px 0}
 .tbl{overflow-x:auto;margin:0 0 18px;max-width:884px}
 .tbl.narrow{max-width:720px}
+.tbl.narrow+.tnote{max-width:720px}
 .tnote{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--slate);max-width:884px;margin:-8px 0 22px}
 table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
