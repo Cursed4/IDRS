@@ -49,3 +49,14 @@ Asked for by more than one reviewer (rounds 1 to 4 together), in addition to the
 - Show the whole record, not the flattering slice: every half-year, every base year, each place separately (tutor, economist, fact-checker, finance professional).
 - State the period of every headline figure (fact-checker, economist, tutor).
 - Quote figures derived from rounded shares in billions, not millions (all five in round 4).
+
+## 2026-12-17, ASML panel, round 5
+- Tutor: disciplined and checkable; "the argument strip rewards a tidy claim over the messier true one".
+- Finance professional: sourcing discipline and downloadable data better than most sell-side notes; the framing needs the same rigour as the arithmetic.
+- Economist: data files, scripts and dated tests are better than most sell-side work; the inference needs the same rigour as the sums.
+- Fact-checker: sourcing discipline better than most sell-side notes.
+- Designer: disciplined and restrained with plain British prose; the risk is caveats crowding the charts and the closing section. Site-level: a line chart of half-year points shows only January year ticks (needs labelled points or a category axis); a single company card leaves two-thirds of the home row blank; the card says "Revenue" where pages say "net sales", and its kicker ("Chip-making equipment") differs from the page's topic; phone tables put number columns 6px apart while space sits unused beside the row labels.
+
+Asked for by more than one reviewer (rounds 1 to 5 together), in addition to the lists above:
+- The strip should carry the messy truth, with the base year in it (tutor, economist, finance professional, designer).
+- Charts of half-years or quarters need every point labelled (designer, fact-checker).
