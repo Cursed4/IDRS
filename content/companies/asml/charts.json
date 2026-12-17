@@ -4,7 +4,7 @@
   {
    "id": "growth",
    "type": "bar",
-   "title": "South Korea supplied {{v:g10_korea_gross_pct}}% of the rise in ASML's first-half sales outside China",
+   "title": "South Korea supplied {{v:g10_korea_gross_pct}}% of the rise in ASML's first-half sales outside China, as sales to China fell €{{v:h_d25_26_china_m}}m",
    "sub": "Change in net sales by the place of the customer's factory, first half of 2026 against first half of 2025, € million. Elsewhere: outside Taiwan, South Korea and China.",
    "source": "ASML Statutory Interim Report 2026, net sales by region (PDF page 19). Each bar is the difference of two rounded figures: they add to €{{v:g10_bar_sum_m}}m, the exact total is €{{v:h_d25_26_total_m}}m. Fetched 17 Dec 2026.",
    "alt": "Bar chart of the change in ASML's first-half net sales from 2025 to 2026 by place: South Korea up {{v:h_d25_26_korea_m}} million euros, Taiwan up {{v:h_d25_26_taiwan_m}} million, China down {{v:h_d25_26_china_m}} million, elsewhere up {{v:h_d25_26_rest_m}} million. South Korea's rise is {{v:g10_korea_gross_pct}} per cent of the {{v:g10_gains_m}} million euros of rises.",
@@ -30,7 +30,7 @@
    "id": "classes",
    "type": "bar",
    "title": "EUV and ArF immersion were {{v:top_two_share_25}}% of ASML's machine sales in FY2025; rivals reported selling neither",
-   "sub": "Share of ASML's FY2025 machine sales by class of machine, in per cent, from newest (EUV) to oldest (i-line). Under each class: how many machines of that class its rivals reported selling (Canon in 2025 and Nikon in its year to March 2026, together). Measuring and inspection machines are the other {{v:mi_share_25}}%.",
+   "sub": "Share of ASML's FY2025 machine sales by class of machine, in per cent, from newest (EUV) to oldest (i-line). Under each class: the number of machines of that class its rivals reported selling (Canon in 2025 and Nikon in its year to March 2026, together). Measuring and inspection machines are the other {{v:mi_share_25}}%.",
    "source": "ASML press conference presentation, 28 Jan 2026, page 25; Canon FY2025 results presentation, lithography units table; Nikon financial and business data, year to March 2026, section 6. Fetched 17 Dec 2026.",
    "alt": "Bar chart of the share of ASML's fiscal 2025 machine sales that came from each of five classes of lithography machine, labelled with the number of machines of that class that Canon and Nikon reported selling.",
    "file": "chart_classes_2025.csv",
@@ -54,7 +54,7 @@
   {
    "id": "turns",
    "type": "line",
-   "title": "In two years China's share of ASML's machine sales fell from {{v:q_china_2024q2}}% to {{v:q_china_2026q2}}% and South Korea's rose from {{v:q_korea_2024q2}}% to {{v:q_korea_2026q2}}%",
+   "title": "Between the second quarters of 2024 and 2026, China's share of ASML's machine sales fell from {{v:q_china_2024q2}}% to {{v:q_china_2026q2}}% and South Korea's rose from {{v:q_korea_2024q2}}% to {{v:q_korea_2026q2}}%",
    "sub": "Share of ASML's machine sales by the place they are shipped to, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The United States, not drawn, was the largest once, with {{v:q_us_2024q4}}% in the fourth quarter of 2024.",
    "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide \"Net system sales breakdown\" (pages in the data file). Fetched 17 Dec 2026.",
    "alt": "Line chart of the share of ASML's quarterly machine sales shipped to Taiwan, to South Korea and to China, from the first quarter of 2024 to the second quarter of 2026. China's share falls from {{v:q_china_2024q2}} per cent in the second quarter of 2024 to {{v:q_china_2026q2}} per cent two years later; South Korea's rises from {{v:q_korea_2024q2}} to {{v:q_korea_2026q2}} per cent.",
@@ -309,6 +309,11 @@
    "file": "chart_halfyear_regions.csv",
    "label": "First-half sales in three groups of regions",
    "note": "2023 to 2026, € billion and shares, CSV"
+  },
+  {
+   "file": "table_nine_months.csv",
+   "label": "Table: the first nine months, 2025 and 2026",
+   "note": "2025 and 2026, € million and per cent, CSV"
   }
  ]
 }

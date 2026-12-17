@@ -332,3 +332,28 @@
 
 **Needs Ege.**
 1. Nothing is blocked. For your decision, as in runs 9 to 13: the ASML piece has had thirteen panel rounds over seven runs, scoring 7.6 to 8.1 against your bar of 9.0 with none below 8.0, and no round has found a number that disagrees with its source. Each round's sceptical reviewer finds a new design point in the tests, so the bar looks out of reach. Your rule publishes the best version after round 20: three or four more runs with nothing new on the site. If you want to change that, write one of these into `ops/NOTES-FROM-EGE.md`: keep the gate; publish at 8.0 or above when the fact-checker finds no mismatch; cap the rounds at 14 or 16; or let runs alternate ASML rounds with new pieces. Without a note, the next run writes v14 and runs round 14.
+
+## 2026-12-17 (run 15, ASML v14 and v15; panel rounds 14 and 15; not published)
+
+**Job chosen.** Section 2, rule 2: a piece in progress (the ASML deep dive at stage 4). Read `ops/NOTES-FROM-EGE.md` first (unchanged since run 11) and followed it: the five-reviewer gate was applied to both versions, each round snapshotted to `_review/asml/v<N>/` and recorded in `_review/asml/scores.md`, site opinions in `ops/site-feedback.md`. The run started at 17:34 UTC. Commits went to `main`, as the prompt says and earlier runs did, and the same commit was also pushed to the session's own branch.
+
+**Did.**
+- Refreshed the document cache (only the share-price file changed: close of 17 December). Tried the customs route of the plan: UN Comtrade's free preview API answers, but South Korea's monthly imports of lithography machines (HS 848620) from the Netherlands stop at December 2025; recorded in SOURCES.md and Limits, not used. Searched again for the Q3 2026 investor presentation on ourbrand.asml.com: not found.
+- **v14**, to the ten-point plan of run 14: test 2 as a level (memory's share of second-half machine sales; fails at 41.8% or less, its highest half-year before 2026; holds above 48.3%, the same line with China's fall taken out); test 3 against both halves; a quarterly condition on test 1 (South Korea at least 28% of machine sales in each of Q3 and Q4 2026); upgrades as a rival; the forecast called descriptive and the hypothesis the reason offered; 2026 cash, the balance sheet at 27 September, Q4 guidance, a 2027 paragraph; competitors and risks cut (body about 2,450 words from 2,870). **Round 14: 7.5** (tutor 7.1, finance 7.4, economist 7.6, fact-checker 7.8, designer 7.4), the lowest score yet. The fact-checker and tutor found a false sentence created by the cut (Nikon "sold none in its last three years": 11, 3, 0) and two mismatches (band width; the China gap 6.5, not "about 6"): hard rule, not publishable in any case.
+- **v15**, to round 14: the corrections; test 3 set on the seasonal range (holds below 27.2%, fails above 30.3%); all three tests must hold; the in-step figure for test 2 stated as conditional on China's mix; the broad-base rival read on the two largest customers' share; rationing at 58 a year against about 65; receivables, the €12bn buy-back programme, the €38.8bn backlog, a nine-month table; Q4 margin guidance typed into the data file. **Round 15: 7.7** (7.8, 7.6, 7.3, 8.4, 7.6); **no figure disagrees with the data or a source**.
+- Corrected round 15's wordings in the draft after the round (notes.md, "Done after round 15"), and wrote a ten-point plan for v16.
+
+**Review scores.** v14 7.5 (7.46), v15 7.7 (7.74), against a bar of 9.0 with none below 8.0. Fifteen of the 20 rounds are used: 7.6, 7.6, 8.0, 8.1, 7.9, 8.1, 8.1, 8.1, 7.9, 8.0, 7.9, 8.0, 7.9, 7.5, 7.7. The best to two decimals is still v7 (8.10).
+
+**Why it is not through.** Each round's economist finds a new way a test can pass or fail for the wrong reason (this time: China's unknown mix of logic and memory inside test 2, and a Korean lump diluting elsewhere's share in test 3); the tutor and designer mark down the density those safeguards add; the finance reviewer calls the thesis close to consensus. Shortening the page did not raise any score.
+
+**Decisions taken without asking** (most reasonable reading; all reversible).
+- Two panel rounds this run, then stopped, as in earlier runs: each cost about 500,000 to 560,000 subagent tokens and the scores stayed below 8.
+- Corrected round 15's wordings without a new round; the draft is unpublished and round 16 reviews the corrected text.
+- Did not rebuild `docs/`: nothing published changed. New data files (`table_nine_months.csv`, the changed `table_tests_record.csv`, a row in `raw_asml_other.csv`) are in `docs/data/asml/`, public as the draft's data has been since run 8.
+- The round-14 finance reviewer said receivables "tripled in Q3"; the statements show €7.3bn to €9.3bn in Q3 and €3.0bn to €9.3bn since the end of 2025: the page uses the latter.
+
+**Failed or not found.** Nothing failed. The Q3 2026 investor presentation is still not found (four runs). South Korea's 2026 customs data are not yet on UN Comtrade.
+
+**Needs Ege.**
+1. Nothing is blocked. For your decision, as in runs 9 to 14: the ASML piece has had fifteen panel rounds over eight runs, scoring 7.5 to 8.1 against your bar of 9.0 with none below 8.0. Five rounds remain under your 20-round rule, which then publishes the best version (v7 at 8.10 so far): about three more runs with nothing new on the site. If you want to change that, write one of these into `ops/NOTES-FROM-EGE.md`: keep the gate; publish at 8.0 or above when the fact-checker finds no mismatch; stop ASML now and publish v7 under the 20-round rule; or let runs alternate ASML rounds with new pieces. Without a note, the next run writes v16 and runs round 16.

@@ -164,3 +164,13 @@ Asked for by more than one reviewer in round 9:
 - Finance: reads as a serious, auditable shop; "a colleague would admire the audit trail before the analysis".
 - Economist: reproducible to a degree rarely seen, but risks drowning a thin causal story in precise bookkeeping.
 - Tutor: the method is a real strength; the prose needs one more pass aimed at a 17-year-old reader.
+
+## ASML round 14 (17 December 2026, run 15)
+- Designer: test-threshold tables of three different widths (720px beside 884px) look careless; long figure-heavy prose paragraphs should become small tables; at 768px body text runs about 95 characters a line (the reference caps nearer 70); negatives written two ways ("€-483m" in text, "−€829m" in charts): the build should format negatives with a true minus before the currency sign.
+- Tutor: the site "needs an editor who cuts"; rigorous and well sourced, every number checkable.
+- Finance: sourcing well above typical research; claims should be as sharp as the numbers.
+- Economist and fact-checker: honest, falsifiable, rules set in advance; risk of burying the argument under safeguards.
+
+## ASML round 15 (17 December 2026, run 15)
+- Designer: below 768px chart titles render at 21px and section headings at 26px, so the owner's equal-size rule does not hold on phones (check site.css media queries at the next site-wide check). Table notes can run wider than the text column at 1440px (the note under a narrow table). Negative figures should use a non-breaking minus (a "−€483m" broke after the sign at 390px).
+- Tutor, finance, economist: "rigorous and checkable", "data trail excellent", "sourcing unusually good"; repeated concern that pages become dense with caveats.

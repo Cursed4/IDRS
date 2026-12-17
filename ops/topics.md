@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Company deep dive: ASML (`content/companies/asml/`, draft). Thirteen of 20 panel rounds used (run 14: v12 and v13); see ops/current.md and its notes.md.
+- Company deep dive: ASML (`content/companies/asml/`, draft). Fifteen of 20 panel rounds used (run 15: v14 and v15); see ops/current.md and its notes.md.
 
 ## Analyses: queue
 - Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
@@ -40,6 +40,9 @@
 - Raised by the ASML piece (run 14): where do lithography machines go, by customs records? Korean and Taiwanese imports of lithography machines (HS 848620) from the Netherlands, monthly, would split ASML's sales by country ahead of its reports and could tie memory-machine buying to South Korea. Needs a free official source (UN Comtrade, Korea Customs Service, Taiwan's customs statistics); test access first. Useful to the ASML piece before it is a piece of its own.
 - Raised by the ASML piece (run 14): what does sold-out capacity do to a monopolist's margin? ASML says planned supply for 2027 and 2028 will not fully meet demand, and its gross margin reached 57.5% in Q3 2026 on upgrade sales (service and upgrades €3,289m against €1,962m a year earlier). Better inside the ASML piece's next revision.
 - Raised by the food piece: do wages follow prices or prices follow wages? Cross-country test with OECD unit labour costs and consumer prices.
+
+- Raised by the ASML piece (run 15): does South Korea's customs record of lithography-machine imports (HS 848620) from the Netherlands track ASML's sales to South Korea, and does it lead them? UN Comtrade's free preview API gives monthly values (December 2025: US$637m), but South Korea's monthly data on it stopped at December 2025 when checked on 17 December 2026; Korea Customs Service's own statistics not yet tried.
+- Raised by the ASML piece (run 15): how much of a chip-equipment maker's margin rise comes from upgrades of installed machines rather than new machines? (ASML's service and upgrades grew 41% in the first nine months of 2026, machines 26%.) Needs line-level cost of sales, which ASML gives yearly.
 
 ## Companies: queue
 - Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines (ASML is in progress)

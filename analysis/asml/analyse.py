@@ -1045,7 +1045,7 @@ for lab, key in (("Taiwan", "taiwan"), ("South Korea", "korea"), ("China", "chin
     tf += f"| {lab} | " + " | ".join(hu(HY[h][key]) for h in FH) + " |\n"
 tf += "| Elsewhere | " + " | ".join(hu(HY[h]["rest"]) for h in FH) + " |\n"
 tf += "| Total | " + " | ".join(hu(HY[h]["total"]) for h in FH) + " |\n"
-tf += "| **Elsewhere, %** | " + " | ".join("**" + f1(100 * HY[h]["rest"] / HY[h]["total"]) + "**" for h in FH) + " |"
+tf += "| **Elsewhere, % of all sales** | " + " | ".join("**" + f1(100 * HY[h]["rest"] / HY[h]["total"]) + "**" for h in FH) + " |"
 v["table_first_halves"] = tf
 for h in FH:      # rows are rounded separately: they must add to the printed total within 1
     assert abs(sum(int(HY[h][k] + 0.5) for k in ("taiwan", "korea", "china", "rest")) - int(HY[h]["total"] + 0.5)) <= 1, h
@@ -1870,6 +1870,218 @@ v["g10_gains_bn"] = f1(gains / 1000)
 # the lead chart: full label on every width (bars wrap their labels)
 write_csv("chart_growth_h1_2026.csv", ["place", "label", "short", "change_in_net_sales_eur_m"],
           [[k, k, k, x] for k, x in G10.items()])
+
+# ------------------------------------------------------------------ v14: after round 13
+# (a) test 2 as a level: memory's share of second-half machine sales above its share in every half-year before 2026
+MSH = {h: 100 * EU[h]["memory"] / EU[h]["total"] for h in EU}
+pre26 = {h: x for h, x in MSH.items() if not h.endswith("2026")}
+assert len(pre26) == 6
+top_h = max(pre26, key=pre26.get)
+assert top_h == "H1 2024"
+v["test_m_level"] = f1(pre26[top_h])                                   # 41.8
+v["test_m_level_half"] = "first half of 2024"
+assert max(MSH, key=MSH.get) == "H1 2026" and len(MSH) == 7         # "the highest of the seven half-years since 2023"
+v["mem_share_avg_pre26"] = f1(sum(pre26.values()) / len(pre26))        # six half-years, exact
+v["mem_share_avg_q"] = f1(sum(me_s) / len(me_s))                        # ten quarters, whole percentages
+for h in ("H1 2023", "H2 2023", "H1 2024", "H2 2024", "H1 2025", "H2 2025", "H1 2026"):
+    v["msh_" + h.replace(" ", "_").lower()] = f1(MSH[h])
+lev = float(v["test_m_level"])
+assert float(v["msh_h2_2025"]) < lev and float(v["mem_share_avg_q"]) < lev and float(v["mem_share_avg_pre26"]) < lev < float(v["msh_h1_2026"])
+# on guidance (the same second-half machine sales as before): the memory sales the level asks for, and memory flat at its first-half level
+v["test_m_level_need_bn"] = f1(lev / 100 * h2_sys_26 / 1000)
+v["test_m_level_if_flat"] = f1(100 * EU["H1 2026"]["memory"] / h2_sys_26)
+assert float(v["test_m_level_if_flat"]) < lev
+# a return to the ten-quarter average share would have passed the old test (memory above half the rise) but fails this one
+old_need_share = 100 * need_m / h2_sys_26
+assert old_need_share < float(v["mem_share_avg_q"]) < lev
+# China inside test 2: machine sales shipped to China, second half of 2025 against the first half of 2026 (quarterly shares, so approximate)
+ch_h2_25 = QP["2025Q3"]["eur"]["China"] + QP["2025Q4"]["eur"]["China"]
+ch_h1_26 = QP["2026Q1"]["eur"]["China"] + QP["2026Q2"]["eur"]["China"]
+ch_fall = ch_h2_25 - ch_h1_26
+v["china_sys_h2_25_bn"], v["china_sys_h1_26_bn"], v["china_sys_fall_bn"] = f1(ch_h2_25 / 1000), f1(ch_h1_26 / 1000), f1(ch_fall / 1000)
+# if all of that fall were logic machines that would otherwise have been sold, memory's share at the level line would be lifted by:
+lift = lev - lev * h2_sys_26 / (h2_sys_26 + ch_fall)
+v["test_m_china_lift"] = f"{lift:.0f}"
+v["test_m_level_exchina"] = f1(lev * (h2_sys_26 + ch_fall) / h2_sys_26)
+v["test_m_hi"] = v["test_m_level_exchina"]                                 # holds above: the level with China's fall taken out
+v["test_m_hi_need_bn"] = f1(float(v["test_m_hi"]) / 100 * h2_sys_26 / 1000)
+v["h1_26_memory_bn_1"] = f1(EU["H1 2026"]["memory"] / 1000)
+# mechanical outcome: machine sales outside China grow in step from H2 2025, China stays at its first-half level,
+# and (worst case for the test) everything shipped to China was logic, so memory grows with the rest
+g_out = (h2_sys_26 - ch_h1_26) / (EU["H2 2025"]["total"] - ch_h2_25)
+v["t2_instep_exchina"] = f1(100 * EU["H2 2025"]["memory"] * g_out / h2_sys_26)
+assert lev < float(v["t2_instep_exchina"]) < float(v["test_m_hi"])         # undecided: growth in step cannot pass test 2
+
+# (b) test 3 against both half-years: a year earlier, and the first half plus the smaller of the two second-half rises seen
+r = {k: float(v[f"exchina_rest_share_{k}"]) for k in ("h1_2024", "h2_2024", "h1_2025", "h2_2025", "h1_2026")}
+seas24, seas25 = r["h2_2024"] - r["h1_2024"], r["h2_2025"] - r["h1_2025"]
+v["seas_rise_24"], v["seas_rise_25"] = f1(seas24), f1(seas25)
+seas = min(seas24, seas25)
+assert seas == seas25
+base_a, base_b = r["h2_2025"], r["h1_2026"] + seas
+v["test3_base_b"] = f1(base_b)                                             # 27.2
+assert base_b < base_a
+v["test3_hi"], v["test3_lo"] = f1(base_b + 1), f1(base_b - 1)              # 28.2 fails above, 26.2 holds below
+assert float(v["test3_hi"]) < float(v["exchina_rest_share_h2_2025"])     # growth in step from H2 2025 fails test 3
+# where outcomes land
+v["t3_rest_flat_h2_25"] = f1(100 * e25["rest"] / h2_exc_26)              # elsewhere's sales unchanged on a year earlier
+v["t3_rest_flat_h1_26"] = f1(100 * HY["H1 2026"]["rest"] / h2_exc_26)     # elsewhere at its first-half level
+assert float(v["t3_rest_flat_h2_25"]) < float(v["test3_lo"])
+# how fast elsewhere may grow on a year earlier and still hold (on guidance)
+v["t3_rest_max_growth"] = f"{100 * (float(v['test3_lo']) / 100 * h2_exc_26 / e25['rest'] - 1):.0f}"
+v["h2_26_exc_growth"] = f"{100 * (h2_exc_26 / e25['tot'] - 1):.0f}"
+# the record of test 3's statistic, both halves
+# lumps on top of growth in step, against the new lines
+lump3 = next(x for x in range(0, 15000, 100) if ontop(extra_k=x)[0] > float(v["test_k_hi"]))
+assert lump3 == lump2
+v["lump_k_ontop_test3"] = f1(ontop(extra_k=lump3)[1])
+pass
+lump_k3 = next(x for x in range(0, 30000, 100) if ontop(extra_k=x)[1] < float(v["test3_lo"]))
+v["lump_k_test3_bn"] = f1(lump_k3 / 1000)
+
+# (c) test 1's guard: South Korea's share of machine sales in each of the third and fourth quarters of 2026 (the Q4 presentation shows both)
+v["ko_q_avg"] = f1(sum(ko_s) / len(ko_s))                                  # 27.4
+v["test1_guard"] = "28"
+assert float(v["ko_q_avg"]) < int(v["test1_guard"])
+guard_n = sum(1 for x in ko_s if x >= int(v["test1_guard"]))
+v["test1_guard_n"] = str(guard_n)
+assert guard_n == 4
+v["ko_2025q3"], v["ko_2025q4"] = f"{ko_s[6]:.0f}", f"{ko_s[7]:.0f}"
+assert QR[6] == "2025Q3" and ko_s[6] < 28 and ko_s[7] < 28
+
+# (d) the upgrades account: service and upgrades in the rise of 2026 so far
+def qsum(y, key, qs=(1, 2, 3)):
+    return sum(quarterly[f"{y}Q{i}"][key] for i in qs)
+srv_rise9 = qsum("2026", "net_service_sales") - qsum("2025", "net_service_sales")
+tot_rise9 = qsum("2026", "total_net_sales") - qsum("2025", "total_net_sales")
+v["m9_srv_rise_m"], v["m9_tot_rise_m"], v["m9_srv_rise_pct"] = n0(srv_rise9), n0(tot_rise9), f"{100 * srv_rise9 / tot_rise9:.0f}"
+v["m9_srv_26"], v["m9_srv_25"] = n0(qsum("2026", "net_service_sales")), n0(qsum("2025", "net_service_sales"))
+v["m9_srv_growth"] = f"{100 * (qsum('2026', 'net_service_sales') / qsum('2025', 'net_service_sales') - 1):.0f}"
+v["m9_sys_growth"] = f"{100 * (qsum('2026', 'net_system_sales') / qsum('2025', 'net_system_sales') - 1):.0f}"
+assert int(v["m9_srv_growth"]) > int(v["m9_sys_growth"])
+
+# (e) cash in 2026 and the balance sheet at 27 September 2026 (quarterly statements; flows are per quarter)
+v["cfo_h1_26"] = n0(qsum("2026", "cash_from_operations", (1, 2)))
+assert qsum("2026", "cash_from_operations", (1, 2)) < 0
+capex9 = -(qsum("2026", "purchase_ppe") + qsum("2026", "purchase_intangibles"))
+v["m9_capex_26"] = n0(capex9)
+v["m9_fcf_26"] = n0(qsum("2026", "cash_from_operations") - capex9)
+v["m9_buyback_26"] = n0(-qsum("2026", "purchase_treasury_shares"))
+v["m9_div_26"] = n0(-qsum("2026", "dividend_paid"))
+v["m9_returns_26"] = n0(-qsum("2026", "purchase_treasury_shares") - qsum("2026", "dividend_paid"))
+v["cash_sti_q3_26"] = n0(q3["cash_and_equivalents"] + q3["short_term_investments"])
+assert v["cash_sti_q3_26"] == v["cash_q3_26"]
+v["cl_non_q3_26_bn"], v["cl_non_q2_26_bn"] = f1(q3["contract_liabilities_noncurrent"] / 1000), f1(quarterly["2026Q2"]["contract_liabilities_noncurrent"] / 1000)
+v["q4_guide_lo"], v["q4_guide_hi"], v["q4_guide_gm"] = v["guide_q4_lo"], v["guide_q4_hi"], f"{o('guidance_q4_2026_gross_margin'):.0f}"
+# Q4 guidance against nine months and the full-year range (ASML's own figures must agree)
+assert abs(float(v["guide_lo"]) * 1000 - qsum("2026", "total_net_sales") - 14200) < 100
+
+# (f) class chart: on phones one number under each class (the subtitle explains it)
+write_csv("chart_classes_2025.csv", ["class", "label", "short", "share_of_asml_system_sales_pct", "asml_units", "canon_and_nikon_units"],
+          [[r_["class"], r_["label"], r_["short"].split("|")[0] + "|" + r_["canon_and_nikon_units"], r_["share_of_asml_system_sales_pct"], r_["asml_units"], r_["canon_and_nikon_units"]]
+           for r_ in rows("chart_classes_2025.csv")])
+
+# (g) the tests and their record, v14
+tt = "| Second half of 2026 | Fails | Holds |\n|---|---:|---:|\n"
+tt += f"| 1. South Korea's part of the rise in sales outside China | below {v['test_k_lo']}% | above {v['test_k_hi']}%* |\n"
+tt += f"| 2. Memory's share of machine sales | {v['test_m_level']}% or less | above {v['test_m_hi']}% |\n"
+tt += f"| 3. Elsewhere's share of sales outside China | above {v['test3_hi']}% | below {v['test3_lo']}% |"
+v["table_tests14"] = tt
+tp = "| % of half-year sales | To pass in H2 2026† | H2 2025 | H1 2026 |\n|---|---:|---:|---:|\n"
+tp += f"| 1. South Korea, of sales outside China | above {v['test_k_share_hi_1']} | {v['h2_25_korea_share_exc']} | {v['h1_26_korea_share_exc']} |\n"
+tp += f"| 2. Memory, of machine sales | above {v['test_m_hi']} | {v['msh_h2_2025']} | {v['msh_h1_2026']} |\n"
+tp += f"| 3. Elsewhere, of sales outside China | below {v['test3_lo']} | {v['exchina_rest_share_h2_2025']} | {v['exchina_rest_share_h1_2026']} |"
+v["table_pass14"] = tp
+tr = "| Half | S. Korea | Memory | Elsewhere |\n|---|---:|---:|---:|\n"
+tr += f"| H1 2023 | – | {v['msh_h1_2023']} | {v['exchina_rest_share_h1_2023']} |\n"
+tr += f"| H2 2023 | – | {v['msh_h2_2023']} | – |\n"
+tr += f"| H1 2024 | – | {v['msh_h1_2024']} | {v['exchina_rest_share_h1_2024']} |\n"
+tr += f"| H2 2024 | – | {v['msh_h2_2024']} | {v['exchina_rest_share_h2_2024']} |\n"
+tr += f"| H1 2025 | {v['kp_h1_2025']} | {v['msh_h1_2025']} | {v['exchina_rest_share_h1_2025']} |\n"
+tr += f"| H2 2025 | – | {v['msh_h2_2025']} | {v['exchina_rest_share_h2_2025']} |\n"
+tr += f"| H1 2026 | {v['kp_h1_2026']} | {v['msh_h1_2026']} | {v['exchina_rest_share_h1_2026']} |"
+v["table_record14"] = tr
+write_csv("table_tests_record.csv", ["half_year", "south_korea_pct_of_rise_in_sales_outside_china", "memory_pct_of_machine_sales", "elsewhere_pct_of_sales_outside_china",
+                                     "rise_in_sales_outside_china_eur_bn"],
+          [["H1 2023", "", v["msh_h1_2023"], v["exchina_rest_share_h1_2023"], ""],
+           ["H2 2023", "", v["msh_h2_2023"], "", ""],
+           ["H1 2024", "", v["msh_h1_2024"], v["exchina_rest_share_h1_2024"], ""],
+           ["H2 2024", "", v["msh_h2_2024"], v["exchina_rest_share_h2_2024"], ""],
+           ["H1 2025", v["kp_h1_2025"], v["msh_h1_2025"], v["exchina_rest_share_h1_2025"], v["kp_h1_2025_rise_bn"]],
+           ["H2 2025", "", v["msh_h2_2025"], v["exchina_rest_share_h2_2025"], v["kp_h2_2025_rise_bn"]],
+           ["H1 2026", v["kp_h1_2026"], v["msh_h1_2026"], v["exchina_rest_share_h1_2026"], v["kp_h1_2026_rise_bn"]]])
+
+
+# ------------------------------------------------------------------ v15: after round 14
+from decimal import Decimal, ROUND_HALF_UP
+def n0u(x):  # whole millions, halves rounded up (as a reader would)
+    return f"{int(Decimal(str(round(x, 4))).quantize(Decimal('1'), rounding=ROUND_HALF_UP)):,}"
+v["m9_buyback_26"] = n0u(-qsum("2026", "purchase_treasury_shares"))       # 6,148.5 -> 6,149
+v["m9_div_26"] = n0u(-qsum("2026", "dividend_paid"))
+v["cfo_h1_26_abs"] = n0u(-qsum("2026", "cash_from_operations", (1, 2)))
+v["buyback_prog_bn"] = f"{o('buyback_programme'):.0f}"
+# test 3: holds below the first half plus the smaller second-half rise, fails above the first half plus the larger one
+v["test3_lo"] = f1(r["h1_2026"] + min(seas24, seas25))                    # 27.2
+v["test3_hi"] = f1(r["h1_2026"] + max(seas24, seas25))                    # 30.3
+assert (v["test3_lo"], v["test3_hi"]) == ("27.2", "30.3")
+assert float(v["test3_hi"]) < float(v["exchina_rest_share_h2_2025"])     # growth in step from H2 2025 still fails
+v["t3_rest_max_growth"] = f"{100 * (float(v['test3_lo']) / 100 * h2_exc_26 / e25['rest'] - 1):.0f}"
+v["lump_k_ontop_test3"] = f1(ontop(extra_k=lump2)[1])
+assert float(v["lump_k_ontop_test3"]) < float(v["test3_lo"])              # a Korean lump on top of in-step growth would pass test 3
+# test 2: the gap between its two lines
+v["test3_band"] = {"3.1": "about three"}[f1(float(v["test3_hi"]) - float(v["test3_lo"]))]
+v["test_m_gap"] = f1(float(v["test_m_hi"]) - float(v["test_m_level"]))     # 6.5
+# with China's mix of logic and memory unchanged between the halves, in-step growth outside China gives at most this
+best = max(100 * ((EU["H2 2025"]["memory"] - f * ch_h2_25) * g_out + f * ch_h1_26) / h2_sys_26
+           for f in [i / 100 for i in range(0, 84)])
+assert abs(best - float(v["t2_instep_exchina"])) < 0.05                     # the all-logic case is the maximum
+# test 1 in shares: passing allows South Korea's share of sales outside China to fall from its first-half level
+assert float(v["test_k_share_hi_1"]) < float(v["h1_26_korea_share_exc"])
+# the first half of 2024: sales outside China fell
+v["exc_fall_h1_2024_bn"] = f1(-(exc_parts("H1 2024")["tot"] - (HY["H1 2023"]["total"] - HY["H1 2023"]["china"])) / 1000)
+assert exc_parts("H1 2024")["tot"] < HY["H1 2023"]["total"] - HY["H1 2023"]["china"]
+# receivables in the third quarter of 2026
+v["ar_q4_25_bn"], v["ar_q3_26_bn"] = f1(quarterly["2025Q4"]["accounts_receivable"] / 1000), f1(quarterly["2026Q3"]["accounts_receivable"] / 1000)
+v["ar_rise_q3_26_bn"] = f1((quarterly["2026Q3"]["accounts_receivable"] - quarterly["2026Q2"]["accounts_receivable"]) / 1000)
+assert quarterly["2026Q3"]["accounts_receivable"] > 3 * quarterly["2025Q4"]["accounts_receivable"]
+# EUV against stated capacity: first-half standard EUV machines at an annual rate
+v["h_nxe_annual_rate"] = str(2 * int(v["h_nxe_units_26"]))
+# class chart on phones: say what each number is
+lab = {"EUV": "EUV|n/r", "ArF immersion": "ArF imm.|0 (Nikon)"}
+write_csv("chart_classes_2025.csv", ["class", "label", "short", "share_of_asml_system_sales_pct", "asml_units", "canon_and_nikon_units"],
+          [[r_["class"], r_["label"], lab.get(r_["class"], r_["short"].split("|")[0] + "|rivals " + r_["canon_and_nikon_units"]), r_["share_of_asml_system_sales_pct"], r_["asml_units"], r_["canon_and_nikon_units"]]
+           for r_ in rows("chart_classes_2025.csv")])
+# tables, v15
+tt = "| Second half of 2026 | Fails | Holds |\n|---|---:|---:|\n"
+tt += f"| 1. South Korea's part of the rise in sales outside China | below {v['test_k_lo']}% | above {v['test_k_hi']}%* |\n"
+tt += f"| 2. Memory's share of machine sales | {v['test_m_level']}% or less | above {v['test_m_hi']}% |\n"
+tt += f"| 3. Elsewhere's share of sales outside China | above {v['test3_hi']}% | below {v['test3_lo']}% |"
+v["table_tests15"] = tt
+tr = "| Half | S. Korea | Memory | Elsewhere |\n|---|---:|---:|---:|\n"
+tr += f"| H1 2023 | – | {v['msh_h1_2023']} | {v['exchina_rest_share_h1_2023']} |\n"
+tr += f"| H2 2023 | – | {v['msh_h2_2023']} | – |\n"
+tr += f"| H1 2024 | fall | {v['msh_h1_2024']} | {v['exchina_rest_share_h1_2024']} |\n"
+tr += f"| H2 2024 | – | {v['msh_h2_2024']} | {v['exchina_rest_share_h2_2024']} |\n"
+tr += f"| H1 2025 | {v['kp_h1_2025']} | {v['msh_h1_2025']} | {v['exchina_rest_share_h1_2025']} |\n"
+tr += f"| H2 2025 | – | {v['msh_h2_2025']} | {v['exchina_rest_share_h2_2025']} |\n"
+tr += f"| H1 2026 | {v['kp_h1_2026']} | {v['msh_h1_2026']} | {v['exchina_rest_share_h1_2026']} |"
+v["table_record15"] = tr
+write_csv("table_tests_record.csv", ["half_year", "south_korea_pct_of_rise_in_sales_outside_china", "memory_pct_of_machine_sales", "elsewhere_pct_of_sales_outside_china",
+                                     "rise_in_sales_outside_china_eur_bn"],
+          [["H1 2023", "", v["msh_h1_2023"], v["exchina_rest_share_h1_2023"], ""],
+           ["H2 2023", "", v["msh_h2_2023"], "", ""],
+           ["H1 2024", "fall", v["msh_h1_2024"], v["exchina_rest_share_h1_2024"], "-" + v["exc_fall_h1_2024_bn"]],
+           ["H2 2024", "", v["msh_h2_2024"], v["exchina_rest_share_h2_2024"], ""],
+           ["H1 2025", v["kp_h1_2025"], v["msh_h1_2025"], v["exchina_rest_share_h1_2025"], v["kp_h1_2025_rise_bn"]],
+           ["H2 2025", "", v["msh_h2_2025"], v["exchina_rest_share_h2_2025"], v["kp_h2_2025_rise_bn"]],
+           ["H1 2026", v["kp_h1_2026"], v["msh_h1_2026"], v["exchina_rest_share_h1_2026"], v["kp_h1_2026_rise_bn"]]])
+# a small table for 2026 so far (house rule: every table has a download)
+m9 = [["Net sales, €m", v["m9_sales_25"], v["m9_sales_26"]],
+      ["Gross margin, %", v["m9_gm_25"], v["m9_gm_26"]],
+      ["Operating margin, %", v["m9_opm_25"], v["m9_opm_26"]],
+      ["Service and upgrades, €m", v["m9_srv_25"], v["m9_srv_26"]]]
+v["table_m9"] = "| First nine months | 2025 | 2026 |\n|---|---:|---:|\n" + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in m9)
+write_csv("table_nine_months.csv", ["measure", "nine_months_2025", "nine_months_2026"], m9)
 
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")
