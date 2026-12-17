@@ -1,0 +1,53 @@
+{
+ "sector": "Chip-making equipment, Netherlands",
+ "stats": [
+  {
+   "label": "Revenue",
+   "value": "€32.7bn",
+   "note": "+16% y/y"
+  },
+  {
+   "label": "Net income",
+   "value": "€9.6bn",
+   "note": "+27% y/y"
+  },
+  {
+   "label": "Op. margin",
+   "value": "34.6%",
+   "note": "+2.7 pts y/y"
+  },
+  {
+   "label": "Market value",
+   "value": "€470bn",
+   "note": "at 16 Dec 2026"
+  }
+ ],
+ "revenue": {
+  "labels": [
+   "FY21",
+   "FY25"
+  ],
+  "values": [
+   18.6,
+   21.2,
+   27.6,
+   28.3,
+   32.7
+  ],
+  "range": "€18.6bn to €32.7bn"
+ },
+ "mix": [
+  {
+   "name": "logic machines",
+   "pct": 49
+  },
+  {
+   "name": "memory machines",
+   "pct": 26
+  },
+  {
+   "name": "service and upgrades",
+   "pct": 25
+  }
+ ]
+}

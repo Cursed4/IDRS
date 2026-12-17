@@ -233,3 +233,8 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
   td.n,th.n{padding-left:12px}
 }
 @media (max-width:360px){th,td{padding:8px 3px 8px 0}td.n,th.n{padding-left:8px}}
+/* a table of five or more years does not fit a 320px screen: leave out the earliest year there and say so */
+@media (max-width:360px){
+  .tbl.years th:nth-child(2):not([colspan]),.tbl.years td:nth-child(2){display:none}
+  .tbl.years::after{content:"The earliest year is left out on a screen this narrow. The data file has every year.";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
+}

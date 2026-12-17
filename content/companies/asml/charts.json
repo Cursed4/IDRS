@@ -1,32 +1,30 @@
 {
- "lead": "elsewhere",
+ "lead": "years",
  "charts": [
   {
-   "id": "elsewhere",
-   "type": "line",
-   "title": "Outside Taiwan, South Korea and China: {{v:b_rest_share_fy23}}% of machine sales in 2023, {{v:roll_rest_2024q4}}% in 2024, {{v:roll_rest_2026q2}}% in the year to mid-2026",
-   "sub": "Share of ASML's machine sales shipped outside the three economies, per cent: in each quarter, and over the last four quarters together. The lone point (FY 23) is full-year 2023; no quarterly split was found for that year.",
-   "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, and quarterly statements; full-year 2023 from the presentation of 29 Jan 2025. Fetched 17 Dec 2026.",
-   "alt": "Line chart of the share of ASML's machine sales shipped outside Taiwan, South Korea and China, by quarter from the first quarter of 2024 to the second quarter of 2026, with the share over the last four quarters and the full-year share for 2023.",
-   "file": "chart_elsewhere_share.csv",
-   "x": "quarter",
-   "xl": "label",
+   "id": "years",
+   "type": "bar",
+   "title": "Beyond its three main markets, sales have only kept pace",
+   "sub": "Share of ASML's machine sales shipped outside Taiwan, South Korea and China, per cent. Fiscal years as ASML prints them; the year to June 2026 weights four quarterly shares by sales. Under each bar: the part shipped to the United States.",
+   "source": "ASML investor presentations, Jan 2025 to Jul 2026. Fetched 17 Dec 2026.",
+   "alt": "Bar chart of the share of ASML's machine sales shipped outside Taiwan, South Korea and China in fiscal years 2023, 2024 and 2025 and in the year to June 2026, with the share shipped to the United States named under each bar.",
+   "file": "chart_elsewhere_years.csv",
+   "x": "label",
+   "xm": "short",
    "series": [
     {
-     "col": "elsewhere_pct_of_machine_sales_last_four_quarters",
-     "name": "Last four quarters"
-    },
-    {
-     "col": "elsewhere_pct_of_machine_sales_in_the_quarter",
-     "name": "Each quarter",
-     "style": 2
+     "col": "elsewhere_pct_of_machine_sales",
+     "name": "Share shipped outside the three economies"
     }
    ],
    "yfmt": {
     "dec": 0,
     "suffix": "%"
    },
-   "ymin": 0
+   "highlight": [
+    0,
+    3
+   ]
   },
   {
    "id": "classes",
@@ -86,8 +84,8 @@
   {
    "id": "turns",
    "type": "line",
-   "title": "The largest destination for ASML's machines has changed {{v:q_lead_changes_all_word}} times in ten quarters",
-   "sub": "Share of ASML's machine sales by ship-to location, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The United States, not drawn, was the largest in the fourth quarter of 2024 with {{v:q_us_2024q4}}%.",
+   "title": "China's share of ASML's machine sales fell from {{v:q_china_2024q2}}% to {{v:q_china_2026q2}}% in two years; South Korea's rose from {{v:q_korea_2024q2}}% to {{v:q_korea_2026q2}}%",
+   "sub": "Share of ASML's machine sales by ship-to location, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The United States, not drawn, was the largest destination once, with {{v:q_us_2024q4}}% in the fourth quarter of 2024.",
    "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide \"Net system sales breakdown\" (pages in the data file). Fetched 17 Dec 2026.",
    "alt": "Line chart of the share of ASML's quarterly machine sales shipped to Taiwan, to South Korea and to China, from the first quarter of 2024 to the second quarter of 2026.",
    "file": "chart_quarterly_places.csv",
@@ -112,6 +110,33 @@
     "suffix": "%"
    },
    "ymin": 0
+  },
+  {
+   "id": "quarters",
+   "type": "line",
+   "title": "Deliveries elsewhere bunch at the year-end: {{v:q_rest_q4_24}}% and {{v:q_rest_q4_25}}% of fourth-quarter machine sales",
+   "sub": "Share of ASML's machine sales shipped outside Taiwan, South Korea and China, per cent: in each quarter, and over the last four quarters together. The first point (FY 23) is ASML's full-year figure for 2023; no quarterly split was found for that year.",
+   "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, and quarterly statements. Fetched 17 Dec 2026.",
+   "alt": "Line chart of the share of ASML's machine sales shipped outside Taiwan, South Korea and China, by quarter from the first quarter of 2024 to the second quarter of 2026, with the share over the last four quarters and the full-year share for 2023.",
+   "file": "chart_elsewhere_share.csv",
+   "x": "quarter",
+   "xl": "label",
+   "series": [
+    {
+     "col": "elsewhere_pct_of_machine_sales_last_four_quarters",
+     "name": "Last four quarters"
+    },
+    {
+     "col": "elsewhere_pct_of_machine_sales_in_the_quarter",
+     "name": "Each quarter",
+     "style": 2
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   },
+   "ymin": 0
   }
  ],
  "datasets": [
@@ -129,6 +154,11 @@
    "file": "raw_asml_halfyear_regions.csv",
    "label": "First-half sales by region",
    "note": "2023 to 2026, € million, CSV"
+  },
+  {
+   "file": "chart_elsewhere_years.csv",
+   "label": "Chart data: machine sales outside the three, by year",
+   "note": "FY2023 to the year to June 2026, with parts, CSV"
   },
   {
    "file": "chart_elsewhere_share.csv",

@@ -342,7 +342,9 @@ def markdown(text, piece=None, root=""):
                 return "<tr>" + "".join(f"<td{cls[i] if i < len(cls) else ''}>{inline(c)}</td>" for i, c in enumerate(cs)) + "</tr>"
             rows = "".join(tr(l) for l in lines[2:])
             narrow = " narrow" if len(head) <= 3 and all(a.endswith(":") for a in align[1:]) else ""  # few numeric columns: keep to the text width
-            out.append(f'<div class="tbl{narrow}"><table><thead><tr>' + "".join(f'<th scope="col"{cls[i]}>{inline(h)}</th>' for i, h in enumerate(head)) + f"</tr></thead><tbody>{rows}</tbody></table></div>")
+            # five or more year columns ("FY21" or "2021"): the narrowest phones leave out the earliest year and say so (site.css)
+            years = " years" if len(head) >= 6 and all(re.match(r"^(FY)?\d{2,4}$", h) for h in head[1:]) else ""
+            out.append(f'<div class="tbl{narrow}{years}"><table><thead><tr>' + "".join(f'<th scope="col"{cls[i]}>{inline(h)}</th>' for i, h in enumerate(head)) + f"</tr></thead><tbody>{rows}</tbody></table></div>")
         elif first.startswith("> "):
             open_prose()
             out.append('<p class="hyp">' + inline(" ".join(l.lstrip("> ").strip() for l in lines)) + "</p>")

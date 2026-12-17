@@ -1254,6 +1254,133 @@ write_csv("chart_classes_2025.csv", ["class", "label", "short", "share_of_asml_s
           [[t[0], f"{t[0]}|rivals: " + (f"{int(t[4] + t[5])} sold" if t[4] + t[5] else "none reported"), f"{SHORT2[t[1]]}|rivals {int(t[4] + t[5])}",
             int(bd["2025"]["technology"][t[1]]), int(t[3]), int(t[4] + t[5])] for t in TECH])
 
+# ------------------------------------------------------------------ v8: the claim as strong as the record, the residual split, one test
+# (a) Machine sales shipped elsewhere, one basis per column: ASML's yearly slides for FY2023 to FY2025 (whole percentages),
+#     and for the year to June 2026 the four quarterly shares weighted by each quarter's net system sales.
+TTM26 = QR[6:10]
+assert TTM26 == ["2025Q3", "2025Q4", "2026Q1", "2026Q2"]
+ttm_sys = sum(QP[k]["sys"] for k in TTM26)
+ttm_share = {r: 100 * sum(QP[k]["eur"][r] for k in TTM26) / ttm_sys for r in ALLREG}
+ttm_rest = 100 - sum(ttm_share[r] for r in THREE)
+assert abs(ttm_rest - ROLL["2026Q2"]["share"]) < 1e-9
+PARTS = (("United States", "USA"), ("Japan", "Japan"), ("Europe, Middle East, Africa", "EMEA"), ("Rest of Asia", "Rest of Asia"))
+nil = lambda x: "nil" if round(x) == 0 else f"{x:.0f}"
+for lab, r in PARTS:
+    assert abs(ttm_share[r] - round(ttm_share[r])) < 0.48, (r, ttm_share[r])          # none of the displayed whole numbers sits on a rounding edge
+assert abs(ttm_rest - round(ttm_rest)) < 0.2
+ts = "| % of machine sales | FY2023 | FY2024 | FY2025 | To June 2026 |\n|---|---:|---:|---:|---:|\n"
+for lab, r in PARTS:
+    ts += f"| {lab} | " + " | ".join(nil(bd[y]["region"][r]) for y in ("2023", "2024", "2025")) + f" | {nil(ttm_share[r])} |\n"
+ts += "| **Elsewhere** | " + " | ".join(f"**{100 - sum(bd[y]['region'][x] for x in THREE):.0f}**" for y in ("2023", "2024", "2025")) + f" | **{ttm_rest:.0f}** |"
+v["table_elsewhere_split"] = ts
+for y in ("2023", "2024", "2025"):          # the parts on each yearly slide add to the residual exactly
+    assert sum(bd[y]["region"][r] for _, r in PARTS) == 100 - sum(bd[y]["region"][x] for x in THREE)
+for key, r in (("us", "USA"), ("japan", "Japan"), ("emea", "EMEA"), ("roa", "Rest of Asia")):
+    for y in ("2023", "2024", "2025"):
+        v[f"e_{key}_fy{y[2:]}"] = nil(bd[y]["region"][r])
+    v[f"e_{key}_ttm26"] = nil(ttm_share[r])
+v["e_rest_ttm26"] = f"{ttm_rest:.0f}"
+assert v["e_rest_ttm26"] == v["b_rest_share_fy23"] == "17"
+# the lead chart: four bars on that basis, with the United States' part under each
+write_csv("chart_elsewhere_years.csv", ["period", "label", "short", "elsewhere_pct_of_machine_sales", "united_states_pct", "japan_pct", "emea_pct", "rest_of_asia_pct", "basis"],
+          [[f"FY{y}", f"FY{y}|of which United States {bd[y]['region']['USA']:.0f}%", f"FY{y[2:]}|US {bd[y]['region']['USA']:.0f}%",
+            f"{100 - sum(bd[y]['region'][x] for x in THREE):.0f}", f"{bd[y]['region']['USA']:.0f}", f"{bd[y]['region']['Japan']:.0f}", f"{bd[y]['region']['EMEA']:.0f}",
+            f"{bd[y]['region']['Rest of Asia']:.0f}", "full-year shares printed on ASML's yearly slide"] for y in ("2023", "2024", "2025")]
+          + [["Year to June 2026", f"Year to June 2026|of which United States {ttm_share['USA']:.0f}%", f"To Jun 26|US {ttm_share['USA']:.0f}%",
+              f"{ttm_rest:.1f}", f"{ttm_share['USA']:.1f}", f"{ttm_share['Japan']:.1f}", f"{ttm_share['EMEA']:.1f}", f"{ttm_share['Rest of Asia']:.1f}",
+              "quarterly shares (Q3 2025 to Q2 2026) weighted by net system sales"]])
+# in euros, from the figures displayed: 17% of each total
+e23, e26 = float(v["b_rest_share_fy23"]) / 100 * annual["2023"]["systems"], ttm_rest / 100 * ttm_sys
+v["e_rest_bn_fy23"], v["e_rest_bn_ttm26"] = f1(e23 / 1000), f1(e26 / 1000)
+v["e_sys_bn_fy23"], v["e_sys_bn_ttm26"] = f1(annual["2023"]["systems"] / 1000), f1(ttm_sys / 1000)
+assert v["e_sys_bn_ttm26"] == v["roll_sys_bn_2026q2"] and v["e_rest_bn_ttm26"] == v["roll_rest_bn_2026q2"]
+for sh_, tot_, shown in ((17, float(v["e_sys_bn_fy23"]), v["e_rest_bn_fy23"]), (17, float(v["e_sys_bn_ttm26"]), v["e_rest_bn_ttm26"])):
+    assert f1(sh_ / 100 * tot_) == shown, (sh_, tot_, shown)                          # a reader multiplying the displayed share by the displayed total gets the displayed euros
+share_of_rise = 100 * (e26 - e23) / (ttm_sys - annual["2023"]["systems"])
+shown_rise = 100 * (float(v["e_rest_bn_ttm26"]) - float(v["e_rest_bn_fy23"])) / (float(v["e_sys_bn_ttm26"]) - float(v["e_sys_bn_fy23"]))
+assert round(share_of_rise) == round(shown_rise) == 17
+v["e_rest_share_of_rise_23_26"] = f"{share_of_rise:.0f}"
+# (no growth rate is quoted beside these billions: 26.0 over 21.9 gives 19%, the millions give 18%)
+# from the FY2024 and FY2025 bases, machine sales elsewhere fell while the total rose
+for y in ("2024", "2025"):
+    ey = (100 - sum(bd[y]["region"][x] for x in THREE)) / 100 * annual[y]["systems"]
+    v[f"e_rest_bn_fy{y[2:]}"] = f1(ey / 1000)
+    v[f"e_sys_bn_fy{y[2:]}"] = f1(annual[y]["systems"] / 1000)
+    assert e26 < ey and ttm_sys > annual[y]["systems"]
+# all sales in first halves (exact): the parts of elsewhere
+for h_, yk in (("2023H1", "2023"), ("2024H1", "2024"), ("2025H1", "2025"), ("2026H1", "2026")):
+    g_ = hreg[h_]
+    v[f"h_us_share_{yk}"] = f1(100 * g_["United States"] / g_["Total"])
+    v[f"h_japan_share_{yk}"] = f1(100 * g_["Japan"] / g_["Total"])
+    v[f"h_emea_share_{yk}"] = f1(100 * g_["EMEA"] / g_["Total"])
+assert float(v["h_us_share_2026"]) < float(v["h_us_share_2023"])
+# (b) the same record leaving China out: elsewhere as a share of sales outside China
+for h in ("H1 2023", "H1 2024", "H1 2025", "H1 2026", "H2 2024", "H2 2025"):
+    k = h.replace(" ", "_").lower()
+    v[f"exchina_rest_share_{k}"] = f1(100 * HY[h]["rest"] / (HY[h]["total"] - HY[h]["china"]))
+exc = [float(v[f"exchina_rest_share_h1_{y}"]) for y in ("2023", "2024", "2025", "2026")]
+assert exc[3] == min(exc)                                                              # lowest of the four first halves in 2026
+v["h_china_share_fall_24_26"] = f1(float(v["h_china_share_24"]) - float(v["h_china_share_26"]))
+v["h_rest_share_fall_24_26"] = f1(float(v["h_rest_share_24"]) - float(v["h_rest_share_26"]))
+# (c) EUV's share against Taiwan and South Korea's: how much survives each check
+def partial(x_, y_, z_):
+    rxy, rxz, ryz = corr(x_, y_), corr(x_, z_), corr(y_, z_)
+    return (rxy - rxz * ryz) / ((1 - rxz ** 2) * (1 - ryz ** 2)) ** 0.5
+diff = lambda s_: [b_ - a_ for a_, b_ in zip(s_, s_[1:])]
+v["corr_euv_tk_pre26"] = f"{corr(euv_s[:-2], tk_s[:-2]):.2f}"
+v["corr_euv_tk_changes"] = f"{corr(diff(euv_s), diff(tk_s)):.2f}"
+v["corr_euv_tk_given_china"] = f"{partial(euv_s, tk_s, cn_s):.2f}"
+assert float(v["corr_euv_tk"]) > 0.7 and float(v["corr_euv_tk_given_china"]) < 0.2 and float(v["corr_euv_tk_pre26"]) < 0.45
+v["corr_korea_memory_changes"] = f"{corr(diff(ko_s), diff(me_s)):.2f}"
+assert float(v["corr_korea_memory_changes"]) > 0.8 and float(v["corr_korea_memory_pre26"]) > 0.6
+# (d) chance: three unrelated series, each as likely to fall as to rise, show no joint fall in nine comparisons (7/8)^9 of the time
+v["chance_no_joint_fall_pct"] = f"{100 * (7 / 8) ** (len(QR) - 1):.0f}"
+assert v["chance_no_joint_fall_pct"] == "30"
+# (e) cash: how much of each year's cash from operations arrived in its fourth quarter
+for y in ("2024", "2025"):
+    q4c = quarterly[f"{y}Q4"]["cash_from_operations"]
+    fyc = sum(quarterly[f"{y}Q{i}"]["cash_from_operations"] for i in (1, 2, 3, 4))
+    assert abs(fyc - annual[y]["cash_from_operations"]) < 1
+    v[f"cfo_q4_{y[2:]}"], v[f"cfo_fy_{y[2:]}"] = n0(q4c), n0(annual[y]["cash_from_operations"])
+    assert q4c / fyc > 0.85
+v["q3_debt_repaid"] = n0(o("repayment_of_debt_and_finance_leases"))
+v["q3_buyback_m"] = n0(-q3["purchase_treasury_shares"])
+v["q3_gm_26"] = f1(q3["gross_margin_pct"])
+v["canon_krf_projection"] = n0(o("canon_krf_projection"))
+assert o("canon_krf_projection") > canon["2025"]["krf"]
+# (f) the test: elsewhere's share of second-half sales (FY2026 annual report less the first half) against the second half of 2025
+h2_25, h2_24 = HY["H2 2025"], HY["H2 2024"]
+v["h2_25_total_bn"], v["h2_26_total_bn"] = f1(h2_25["total"] / 1000), f1(h2_26 / 1000)
+assert f1(float(v["guide_mid_bn"]) - float(v["total_h26_bn"])) == v["h2_26_total_bn"]             # 44.5 less 18.1, as displayed
+v["h2_26_growth"] = f"{agree(float(v['h2_26_total_bn']), float(v['h2_25_total_bn']), h2_26, h2_25['total']):.0f}"
+need = sh_h2_25 * h2_26
+v["h2_test_need_bn"] = f1(need / 1000)
+assert f1(float(v["h2_rest_share_25_1"]) / 100 * float(v["h2_26_total_bn"])) == v["h2_test_need_bn"]
+assert need > h2_24["rest"] > h2_25["rest"]                                           # more than either second half before
+v["h2_test_need_growth"] = f"{pct(need, h2_25['rest']):.0f}"
+# the second-half share at which the full-year share would pass FY2025's (anywhere in the guided range, to one decimal)
+need_fy = [100 * (restfy["2025"] / 100 * t_ - g26["rest"]) / (t_ - g26["total"]) for t_ in (1000 * g_lo, fy_mid, 1000 * g_hi)]
+assert max(need_fy) - min(need_fy) < 0.11
+v["h2_share_for_fy_test"] = f1(need_fy[1])
+assert float(v["h2_share_for_fy_test"]) > float(v["h2_rest_share_25_1"])                # so the second-half test is the stricter one for the claim
+# the same second halves from the tax reports' euros for the United States... not used: a third basis (selling company's country)
+# data-dependent words in the v8 text
+assert int(v["e_japan_ttm26"]) == 2 * int(v["e_japan_fy23"])                             # "Japan's share doubled"
+assert v["e_emea_ttm26"] == "nil" and v["e_emea_fy23"] == "4"
+assert int(v["e_us_fy24"]) == max(int(v[f"e_us_fy{y}"]) for y in ("23", "24", "25"))        # FY2024 was the United States' year
+assert v["q_china_2024q2"] == "49" and v["q_china_2026q2"] == "14" and v["q_korea_2024q2"] == "28" and v["q_korea_2026q2"] == "43"
+assert float(v["three_share_h26"]) > max(100 - float(v[f"h_rest_share_{y}"]) for y in ("23", "24", "25"))    # the three's largest first-half share of the four
+assert 78 <= float(v["three_25"]) <= 84 and 78 <= float(v["three_share_h26"]) <= 84                      # "four-fifths of sales go to three economies"
+assert 50 <= float(v["h2_test_need_growth"]) <= 60                                                    # "elsewhere could grow by half and the claim would stand"
+assert int(v["e_us_ttm26"]) - int(v["e_us_fy23"]) == 1                                                # the United States "ended a point above where it began"
+assert float(v["h_china_share_26"]) < float(v["h_china_share_25"])                                    # China's first-half share fell in 2026, as ASML forecast
+assert sorted(float(v[f"h_rest_share_{y}"]) for y in ("23", "24", "25"))[0] > 19 and float(v["h_rest_share_26"]) < 17   # "held for three years and fell in 2026"
+# customers on both bases (billions as displayed)
+v["top1_rise_24_25_bn"] = f1((t25 - t24) / 1000)
+v["sales_rise_24_25_bn"] = f1((S25 - S24) / 1000)
+assert f1(float(v["top1_sales_bn_25"]) - float(v["top1_sales_bn_24"])) == v["top1_rise_24_25_bn"]
+assert f1(float(v["exlargest_rise_23_25_bn"]) - (float(v["top1_sales_bn_23"]) - float(v["top1_sales_bn_25"]))) == v["sales_rise_23_25_bn"]
+
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")
 last = price[-1]
