@@ -140,6 +140,15 @@
       svg.appendChild(marker(st.marker, X(xs[k]), Y(s.values[k]), st.color));
       ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], spec.yfmt), color: st.color });
     });
+    /* chosen points may carry their value ("labels": [{"x": "2024-Q4", "s": 1}]), so that a number in the title can be found on the chart */
+    (spec.labels || []).forEach(function (l) {
+      var j = spec.x.indexOf(l.x), sr = spec.series[l.s || 0];
+      if (j < 0 || !sr || sr.values[j] == null) return;
+      var st = STYLES[sr.style != null ? sr.style : (l.s || 0) % STYLES.length];
+      /* the first point sits on the axis: its label goes to the right of the marker, clear of the axis labels */
+      var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0), y: Y(sr.values[j]) + (first ? 4 : (l.below ? 19 : -9)), "text-anchor": first ? "start" : "middle", style: "fill:" + st.color + ";font-weight:500" };
+      svg.appendChild(el("text", a, l.text || fmt(sr.values[j], spec.yfmt)));
+    });
     if (!m) {
       ends.sort(function (a, b) { return a.y - b.y; });
       for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 46) ends[i].y = ends[i - 1].y + 46;
@@ -182,7 +191,7 @@
       var slotW = (W - L - R) / n;
       var parts = labs.map(function (lab) {
         var p = String(lab).split("|"), second = p.length > 1 ? p.slice(1).join(" ") : null;
-        return { first: wrapText(p[0], cpl), second: second == null ? [] : (second.length * 5.9 > slotW ? wrapText(second, cpl) : [second]) };
+        return { first: wrapText(p[0], cpl), second: second == null ? [] : (textW(svg, second, "font-weight:500") > slotW - 14 ? wrapText(second, cpl) : [second]) };
       });
       var maxFirst = 1; parts.forEach(function (p) { if (p.first.length > maxFirst) maxFirst = p.first.length; });
       wrapped = parts.map(function (p) {
