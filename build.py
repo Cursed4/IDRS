@@ -205,7 +205,7 @@ def describe(piece, c, spec):
             continue
         lo, hi = min(pts, key=lambda p: p[1]), max(pts, key=lambda p: p[1])
         if spec["type"] == "bar":
-            parts.append(f"{s['name']}: " + ", ".join(f"{x} {fmt_num(v, f)}" for x, v in pts[:12]) + ".")
+            parts.append(f"{s['name']}: " + "; ".join(f"{x.replace('|', ', ')} {fmt_num(v, f)}" for x, v in pts[:12]) + ".")
         else:
             parts.append(f"{s['name']}: {fmt_num(pts[0][1], f)} in {pts[0][0]}, {fmt_num(pts[-1][1], f)} in {pts[-1][0]}; "
                          f"lowest {fmt_num(lo[1], f)} in {lo[0]}, highest {fmt_num(hi[1], f)} in {hi[0]}.")
@@ -333,7 +333,12 @@ def markdown(text, piece=None, root=""):
             cells = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]
             head, align = cells(lines[0]), cells(lines[1])
             cls = [' class="n"' if a.endswith(":") else "" for a in align]
-            rows = "".join("<tr>" + "".join(f"<td{cls[i] if i < len(cls) else ''}>{inline(c)}</td>" for i, c in enumerate(cells(l))) + "</tr>" for l in lines[2:])
+            def tr(l):
+                cs = cells(l)
+                if len(cs) > 1 and cs[0] and not any(cs[1:]):  # a label with every other cell empty is a group heading
+                    return f'<tr class="grp"><th colspan="{len(head)}" scope="rowgroup">{inline(cs[0].strip("*"))}</th></tr>'
+                return "<tr>" + "".join(f"<td{cls[i] if i < len(cls) else ''}>{inline(c)}</td>" for i, c in enumerate(cs)) + "</tr>"
+            rows = "".join(tr(l) for l in lines[2:])
             out.append('<div class="tbl"><table><thead><tr>' + "".join(f'<th scope="col"{cls[i]}>{inline(h)}</th>' for i, h in enumerate(head)) + f"</tr></thead><tbody>{rows}</tbody></table></div>")
         elif first.startswith("> "):
             open_prose()

@@ -108,7 +108,7 @@
     });
     if (!m) {
       ends.sort(function (a, b) { return a.y - b.y; });
-      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 40) ends[i].y = ends[i - 1].y + 40;
+      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 46) ends[i].y = ends[i - 1].y + 46;
       var over = ends.length ? ends[ends.length - 1].y + 20 - (H - 4) : 0;
       if (over > 0) ends.forEach(function (e) { e.y -= over; });
       ends.forEach(function (e) {
@@ -126,14 +126,17 @@
     /* category labels (not years) are wrapped to the width of their slot, and every one is shown */
     var labs = (m && spec.xm) ? spec.xm : spec.x;
     var words = labs.some(function (x) { return /[A-Za-z]{2}/.test(String(x)); });
-    var cpl = Math.max(6, Math.floor(((W - L - R) / n - 6) / 6.9)), wrapped = null, maxLines = 1;
+    var cpl = Math.max(6, Math.floor(((W - L - R) / n - 4) / 6.7)), wrapped = null, maxLines = 1;
     if (words) {
       wrapped = labs.map(function (lab) {
-        var out = [], cur = "";
-        String(lab).split(" ").forEach(function (w) {
-          if (cur && (cur + " " + w).length > cpl) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
+        var out = [];
+        String(lab).split("|").forEach(function (part) {   /* "|" in a label forces a new line */
+          var cur = "";
+          part.split(" ").forEach(function (w) {
+            if (cur && (cur + " " + w).length > cpl) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
+          });
+          if (cur) out.push(cur);
         });
-        if (cur) out.push(cur);
         if (out.length > maxLines) maxLines = out.length;
         return out;
       });
@@ -144,10 +147,10 @@
     var lo = 0, hi = 0;
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
     var step = niceStep(hi - lo || 1, 4);
-    lo = Math.floor(lo / step) * step; hi = spec.ymax != null ? spec.ymax : Math.ceil(hi / step) * step;
+    lo = spec.ymin != null ? spec.ymin : Math.floor(lo / step) * step; hi = spec.ymax != null ? spec.ymax : Math.ceil(hi / step) * step;
     var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
     var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo || 1); };
-    for (var v = lo; v <= hi + step / 1e6; v += step) {
+    for (var v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step / 1e6; v += step) {
       var z = Math.abs(v) < step / 1e6;
       svg.appendChild(el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: z ? INK : RULE, "stroke-width": z ? 1 : 0.75 }));
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
@@ -161,11 +164,16 @@
     };
     var labelVals = bw >= 30 || fits(lf);
     if (!labelVals && fits({ dec: 0, thousands: true })) { lf = { dec: 0, thousands: true }; labelVals = true; }
+    /* one series: if full labels (with unit) would touch their neighbours, drop the unit; the line under the title gives it */
+    if (S === 1 && lf === spec.yfmt && lf && (lf.prefix || lf.suffix)) {
+      var widest = 0; spec.series[0].values.forEach(function (v) { if (v != null) widest = Math.max(widest, fmt(v, lf).length * 7.6); });
+      if (widest > slot - 8) lf = { dec: lf.dec, plus: lf.plus, thousands: lf.thousands };
+    }
     spec.x.forEach(function (lab, j) {
       var gx = L + slot * j + (slot - gw) / 2;
       spec.series.forEach(function (s, i) {
         var val = s.values[j]; if (val == null) return;
-        var hl = S === 1 ? (spec.highlight == null ? j === n - 1 : spec.highlight === j) : i === 0;
+        var hl = S === 1 ? (spec.highlight == null ? j === n - 1 : (spec.highlight === j || (spec.highlight.indexOf && spec.highlight.indexOf(j) >= 0))) : i === 0;
         var a = { x: gx + bw * i + (S > 1 ? 1 : 0), y: Math.min(Y(val), Y(0)), width: Math.max(1, bw - (S > 1 ? 2 : 0)), height: Math.max(1, Math.abs(Y(val) - Y(0))), fill: hl ? INK : BAR2 };
         svg.appendChild(el("rect", a));
         if (labelVals) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, lf)));
