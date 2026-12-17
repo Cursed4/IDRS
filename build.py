@@ -214,8 +214,8 @@ def describe(piece, c, spec):
     return " ".join(parts)
 
 
-KEY_CLASS = ["sq", "", "dash"]
-KEY_COLOR = ["#14213D", "#7A1F2B", "#8E5560"]
+KEY_CLASS = ["sq", "", "dash", "dash"]
+KEY_COLOR = ["#14213D", "#7A1F2B", "#8E5560", "#55636B"]   # style 3: slate-blue line (#7A869F), slate text for contrast
 
 
 def figure_html(piece, c, root, level="h2", extra_class=""):

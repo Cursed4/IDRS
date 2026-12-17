@@ -6,7 +6,9 @@
   var STYLES = [
     { color: INK, dash: null, marker: "square", w: 2.5 },
     { color: OX, dash: null, marker: "circle", w: 2.5 },
-    { color: THIRD, dash: "6 4", marker: "diamond", w: 2 }
+    { color: THIRD, dash: "6 4", marker: "diamond", w: 2 },
+    /* a fourth style for a series that must not read as a second red: slate-blue dashed line, its labels in slate text for contrast */
+    { color: BAR2, dash: "6 4", marker: "triangle", w: 2, text: SLATE }
   ];
 
   function el(n, a, t) {
@@ -44,6 +46,7 @@
   function marker(kind, x, y, c, small) {
     var r = small ? 3 : 4, q = small ? 4.2 : 5.5;
     if (kind === "square") return el("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, fill: c });
+    if (kind === "triangle") return el("path", { d: "M" + x + " " + (y - q) + "L" + (x + q) + " " + (y + q * 0.8) + "L" + (x - q) + " " + (y + q * 0.8) + "Z", fill: c });
     if (kind === "diamond") return el("path", { d: "M" + x + " " + (y - q) + "L" + (x + q) + " " + y + "L" + x + " " + (y + q) + "L" + (x - q) + " " + y + "Z", fill: c });
     return el("circle", { cx: x, cy: y, r: r, fill: c });
   }
@@ -138,7 +141,7 @@
       if (k < 0) return;
       if (pm) s.values.forEach(function (val, j) { if (val != null && j !== k) svg.appendChild(marker(st.marker, X(xs[j]), Y(val), st.color, true)); });
       svg.appendChild(marker(st.marker, X(xs[k]), Y(s.values[k]), st.color));
-      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], spec.yfmt), color: st.color });
+      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], spec.yfmt), color: st.text || st.color });
     });
     /* chosen points may carry their value ("labels": [{"x": "2024-Q4", "s": 1}]), so that a number in the title can be found on the chart */
     (spec.labels || []).forEach(function (l) {
@@ -146,7 +149,7 @@
       if (j < 0 || !sr || sr.values[j] == null) return;
       var st = STYLES[sr.style != null ? sr.style : (l.s || 0) % STYLES.length];
       /* the first point sits on the axis: its label goes to the right of the marker, clear of the axis labels */
-      var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0), y: Y(sr.values[j]) + (first ? 4 : (l.below ? 19 : -9)), "text-anchor": first ? "start" : "middle", style: "fill:" + st.color + ";font-weight:500" };
+      var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0), y: Y(sr.values[j]) + (first ? 4 : (l.below ? 19 : -9)), "text-anchor": first ? "start" : "middle", style: "fill:" + (st.text || st.color) + ";font-weight:500" };
       svg.appendChild(el("text", a, l.text || fmt(sr.values[j], spec.yfmt)));
     });
     if (!m) {

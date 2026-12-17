@@ -138,3 +138,8 @@ Asked for by more than one reviewer in round 9:
 - Shorter pages: a quarter to a third fewer words and numbers in prose (tutor, designer, and the designers of rounds 6 to 8). The company-page format has no stated length; set one (about 2,500 words) and hold drafts to it before the first round.
 - The first screen should make one point: headline, lead chart and claim about the same thing (designer; the tutor and finance reviewer both asked for the page to lead with its most interesting finding).
 - Period words in a claim must match the period of the evidence ("the growth of 2026" for a first-half figure; tutor, finance, economist): a writing rule (ops/lessons.md).
+
+## Round 10 (ASML v10, run 13, 17 December 2026)
+- Designer: three different right edges at 1440px (prose and narrow tables at 848px, the lead chart at 956px, other charts and tables at 1012px). Two-red line charts (oxblood and the dashed third colour) are hard to tell apart where lines cross: a fourth, slate-blue dashed style was added to the shared chart script in run 13 (labels in slate text for contrast). True minus signs in prose figures, as the charts use.
+- Fact-checker and tutor: free cash flow rows that are not the difference of the displayed rows (house rule): compute such rows from the displayed figures.
+- Tutor, finance, fact-checker: the site's traceability (committed script, raw files with page references) holds up to independent checking; all three said so.
