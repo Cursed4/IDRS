@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Company deep dive: ASML (`content/companies/asml/`, draft). Two of 20 panel rounds used; see ops/current.md.
+- Company deep dive: ASML (`content/companies/asml/`, draft). Five of 20 panel rounds used (best 8.1); v6 planned in its notes.md; see ops/current.md.
 
 ## Analyses: queue
 - Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
@@ -24,6 +24,9 @@
 - Raised by the ASML piece: how did export controls move the chip-equipment trade? (UN Comtrade or Eurostat Comext, HS 8486, Netherlands and Japan exports to China, Taiwan, South Korea; China took 29%, 41% and 33% of ASML's system sales in FY2023 to FY2025.)
 - Raised by the ASML piece: do order books smooth sales? ASML's orders fell 38% (FY2022 to FY2024) while machine sales rose 41%. A cross-company test needs bookings and backlog from several equipment makers' reports.
 - Raised by the ASML piece (a panel reviewer's suggestion): are the logic-chip and memory-chip investment cycles out of phase, and what happens when they coincide? (In FY2024 ASML's logic machine sales fell EUR 2.8bn and memory rose EUR 2.6bn.) Needs chipmakers' capital spending from their own reports.
+- Raised by the ASML piece (run 9): do chipmakers' own capital-spending plans lead ASML's sales by place? (Taiwan led ASML's growth in FY2025, South Korea in the first half of 2026; a designer and a finance reviewer both asked for the buyers' side.) Needs the capital spending of the large foundry and memory makers from their own reports.
+- Raised by the ASML piece (run 9): is the memory-chip investment cycle now driven by AI? (ASML's machine sales for memory chips rose €2.2bn in the first half of 2026 while logic fell €0.7bn; South Korea took €7.1bn of first-half sales against €4.4bn.) Could be the Korean half of the question above.
+- Raised by the ASML piece (run 9): does sold-out capacity hide demand? When a monopolist rations machines, sales by place show allocation, not demand. A test would need order or backlog data by region, which ASML does not publish; park unless a source appears.
 - Raised by the food piece: do wages follow prices or prices follow wages? Cross-country test with OECD unit labour costs and consumer prices.
 
 ## Companies: queue

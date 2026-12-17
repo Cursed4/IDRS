@@ -157,3 +157,31 @@
 **Needs Ege.**
 1. Nothing is required. For information: under the new gate the first company piece is at 7.6 after two rounds, with no factual mismatches; it will take further runs. Each round uses five reviewers, so a piece that needs many rounds uses a good deal of each run.
 2. Optional: if you would rather the ASML piece went out sooner, or want the bar or the round limit changed, say so in `ops/NOTES-FROM-EGE.md`.
+
+## 2026-12-17 (run 9, ASML rewritten three times; panel rounds 3, 4 and 5; not published)
+
+**Job chosen.** Section 2, rule 2: a piece in progress (the ASML deep dive at stage 4). Read `ops/NOTES-FROM-EGE.md` first and followed it: the five-reviewer gate (average 9.0, none below 8.0) was applied to every version, each round was snapshotted to `_review/asml/v<N>/` and recorded in `_review/asml/scores.md`, and site opinions went to `ops/site-feedback.md`. The run started at 11:35 UTC (a manual firing of the schedule).
+
+**Did.**
+- Rebuilt the document cache (`analysis/asml/fetch.py`; all sources still reachable; share price re-fetched, last close 16 December 2026).
+- **v3** to the plan left by run 8: claim on both FY2024 and FY2025 ("growth depends on two customers"), a test due at the FY2026 annual report, one financial table, a 141-word strip, a new lead chart. **Round 3: 8.0** (tutor 8.1, finance 8.1, economist 7.4, fact-checker 8.7, designer 7.8).
+- The round asked for out-of-sample evidence, so searched ASML's own document host and found its **Statutory Interim Reports for 2024, 2025 and 2026**: net sales by region in € million for the first halves of 2023 to 2026, first-half machine sales by class and by end use, and the balance sheet at 28 June 2026. Added them to `fetch.py`, typed two new raw files with page references, and made the script assert that they add to printed totals and equal the US GAAP quarters.
+- **v4**: claim rebuilt on the regional figures ("growth comes from Taiwan and South Korea"). **Round 4: 8.1** (7.6, 8.2, 7.6, 8.7, 8.2).
+- **v5**: every half-year shown, each place separately, claim narrowed ("the AI boom has not widened the customer base; growth comes from Taiwan, South Korea and China in turn; everywhere else has lost share"), High NA, total debt, both parts of contract liabilities, one measurement basis. **Round 5: 7.9** (7.8, 7.7, 7.2, 8.9, 8.1).
+- Shared site code (not yet built into `docs/`): group rows in tables; several highlighted bars; a second, aligned line in bar labels; `ymin` for bar charts; unit-free bar labels before they touch; a "scroll sideways" note under wide tables; the disproof line on company cards; "Published" instead of "Revised" on a first publication; a page no longer lists itself under "Recently revised".
+
+**Review scores.** v3 8.0, v4 8.1, v5 7.9, against a bar of 9.0 with none below 8.0. Five of the 20 rounds are used. In all five rounds no fact-checker found a figure that disagrees with its source (round 5: about 230 figures recomputed, about 250 traced to the PDFs, every page reference correct). Three presentation mismatches from round 3 and two from round 4 were removed in the next version each time.
+
+**Why it is not through.** The figures hold; the argument has not. Each claim was found to start from a flattering base (FY2024 was a trough for the largest customer and for Taiwan, and a peak for everywhere else) or to speak of customers while measuring places. Round 5's economist: what survives is one observation, that in the first half of 2026 sales outside Taiwan, South Korea and China were flat in euros while South Korean memory surged. The plan for v6 (`content/companies/asml/notes.md`) writes the claim as that messy truth, lays the quarterly record out in full from the quarterly presentations (addresses listed there), and sets a like-for-like test (first half of 2027).
+
+**Decisions taken without asking** (most reasonable reading; all reversible).
+- Three panel rounds in one run. Each costs about 650,000 subagent tokens and six minutes. Stopped after round 5 because the next version needs new data (the quarterly presentations), not rewording.
+- Did not rebuild `docs/`: the piece is a draft, and the shared-asset changes have not been checked on every published page at phone widths. The live site is unchanged. Run 10's site-wide check rebuilds it.
+- Left chart titles and section headings both at 28px although the designer asked three times for smaller chart titles: the owner's design fixes them. Round 5's designer was told so.
+- Added a "would be disproved by" line to company cards: the prompt requires every piece's home entry to carry the disproof test, and the card had none. It uses the rows' existing style.
+- Commits go to `main`, as the prompt says and earlier runs did.
+
+**Failed or not found.** ASML's 2023 annual report, the full financial statements of the 2024 and 2025 annual reports (regional sales in € million; a China share for FY2023) and the Q3 2026 investor presentation were searched for on ourbrand.asml.com and not found. investor.asml.com and sec.gov still refuse the shell and were not retried.
+
+**Needs Ege.**
+1. Nothing is blocked, but you may want to know how the gate is working. The ASML piece has now had five panel rounds over two runs and has scored 7.6, 7.6, 8.0, 8.1, 7.9. No round has found a wrong figure. The reviewers who decide the outcome (the sceptical economist and the admissions tutor) have scored between 6.6 and 8.1. If the bar of 9.0 with none below 8.0 stays, expect several more runs on this one piece before anything new is published; the gate's own fallback publishes the best version after 20 rounds. If you would rather change the bar, the number of rounds per piece, or have the runs alternate ASML with new pieces, write it in `ops/NOTES-FROM-EGE.md`. Without a note, the next run writes v6 and runs round 6.
