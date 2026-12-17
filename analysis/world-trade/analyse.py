@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Is the world really trading less, or only trading fewer goods?
+
+Reads docs/data/world-trade/raw_wdi_countries.csv and raw_wdi_world.csv (written by fetch.py) and
+writes the chart CSVs next to them, plus content/analyses/world-trade/values.json.
+Python standard library only. Run from the repository root:
+
+    python analysis/world-trade/analyse.py
+
+Definitions used throughout
+- Trade = exports + imports of goods and services (national accounts), as a share of GDP, current US$.
+- Goods = merchandise exports + imports (WTO, customs basis); services = service exports + imports
+  (balance of payments). The two come from different sources and need not add up to trade exactly.
+- "The panel": every economy with a value for GDP, exports, imports, goods exports, goods imports,
+  service exports and service imports in every year from 2000 to 2024. Membership is fixed, so a
+  change over time is never a change in which countries are counted. Shares are ratios of sums
+  (a GDP-weighted average), not averages of country ratios.
+- "The volume panel": every economy with GDP, exports and imports in constant 2015 US$ in every year
+  from 2000 to 2024. China publishes no constant-price trade series in the WDI, so it cannot be in it.
+- 2025 is left out: on 16 December 2026 the WDI had no 2025 trade figures for the United States,
+  Japan or several other large economies.
+"""
+import csv
+import json
+import math
+import os
+
+SLUG = "world-trade"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA = os.path.join(ROOT, "docs", "data", SLUG)
+OUT = os.path.join(ROOT, "content", "analyses", SLUG, "values.json")
+
+START, END = 2000, 2024
+PEAK = 2008            # the WDI's world trade share peaked here before the financial crisis
+YEARS = range(START, END + 1)
+NOM = ["NY.GDP.MKTP.CD", "NE.EXP.GNFS.CD", "NE.IMP.GNFS.CD",
+       "TX.VAL.MRCH.CD.WT", "TM.VAL.MRCH.CD.WT", "BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD"]
+REAL = ["NY.GDP.MKTP.KD", "NE.EXP.GNFS.KD", "NE.IMP.GNFS.KD"]
+QTY = ["TX.QTY.MRCH.XD.WD", "TM.QTY.MRCH.XD.WD"]
+RECESSIONS = (2009, 2020)   # years in which world GDP (constant prices) fell
+
+V = {}
+
+
+def put(key, value, dec=1):
+    """Store a value for the text, rounded as it will be printed."""
+    V[key] = f"{value:,.{dec}f}" if isinstance(value, float) else value
+    return value
+
+
+def r1(x, d=1):
+    """Round half away from zero, as the page prints it."""
+    q = 10 ** d
+    return math.floor(abs(x) * q + 0.5) / q * (1 if x >= 0 else -1)
+
+
+# ---------- load ----------
+rows = list(csv.DictReader(open(os.path.join(DATA, "raw_wdi_countries.csv"))))
+X = {}
+NAME = {}
+for r in rows:
+    NAME[r["iso3"]] = r["economy"]
+    for s in NOM + REAL + QTY:
+        if r.get(s):
+            X[(r["iso3"], int(r["year"]), s)] = float(r[s])
+ECON = sorted(NAME)
+WLD = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_wdi_world.csv"))):
+    for k, v in r.items():
+        if k != "year" and v:
+            WLD[(int(r["year"]), k)] = float(v)
+
+
+def has(c, series, years):
+    return all((c, y, s) in X for s in series for y in years)
+
+
+PANEL = [c for c in ECON if has(c, NOM, YEARS)]
+EXCN = [c for c in PANEL if c != "CHN"]
+assert "CHN" in PANEL and "USA" in PANEL and "DEU" in PANEL and "JPN" in PANEL
+VPANEL = [c for c in ECON if has(c, REAL + NOM[:3], YEARS)]
+assert "CHN" not in VPANEL and "USA" in VPANEL
+
+
+def ratio(group, y, num, den="NY.GDP.MKTP.CD"):
+    """Sum of the numerator series over the group, as % of the group's summed denominator."""
+    return 100 * sum(X[(c, y, s)] for c in group for s in num) / sum(X[(c, y, den)] for c in group)
+
+
+TRADE = ["NE.EXP.GNFS.CD", "NE.IMP.GNFS.CD"]
+GOODS = ["TX.VAL.MRCH.CD.WT", "TM.VAL.MRCH.CD.WT"]
+SERV = ["BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD"]
+
+
+def gdp(group, y, s="NY.GDP.MKTP.CD"):
+    return sum(X[(c, y, s)] for c in group)
+
+
+# ---------- coverage ----------
+put("n_panel", len(PANEL))
+put("n_excn", len(EXCN))
+put("n_vpanel", len(VPANEL))
+cov = {y: 100 * gdp(PANEL, y) / WLD[(y, "NY.GDP.MKTP.CD")] for y in YEARS}
+put("cov_min", r1(min(cov.values()), 0), 0)
+put("cov_max", r1(max(cov.values()), 0), 0)
+vcov = {y: 100 * gdp(VPANEL, y) / WLD[(y, "NY.GDP.MKTP.CD")] for y in YEARS}
+put("vcov_2024", r1(vcov[END], 0), 0)
+put("vcov_2000", r1(vcov[START], 0), 0)
+
+# ---------- the official headline ----------
+put("wdi_trd_1990", WLD[(1990, "NE.TRD.GNFS.ZS")])
+put("wdi_trd_2008", WLD[(PEAK, "NE.TRD.GNFS.ZS")])
+put("wdi_trd_2024", WLD[(END, "NE.TRD.GNFS.ZS")])
+put("wdi_trd_2025", WLD[(2025, "NE.TRD.GNFS.ZS")])
+# 2008 is the high point before the financial crisis; 2022, a year of high commodity prices, is higher
+peak_year = max((y for y in range(1990, 2022)), key=lambda y: WLD[(y, "NE.TRD.GNFS.ZS")])
+assert peak_year == PEAK, peak_year
+put("wdi_trd_2022", WLD[(2022, "NE.TRD.GNFS.ZS")])
+put("wdi_trd_2023", WLD[(2023, "NE.TRD.GNFS.ZS")])
+# the 2025 value is a coverage artefact: the sum of trade over GDP is far below it
+wld25 = 100 * (WLD[(2025, "NE.EXP.GNFS.CD")] + WLD[(2025, "NE.IMP.GNFS.CD")]) / WLD[(2025, "NY.GDP.MKTP.CD")]
+put("wld_sum_2025", wld25)
+assert WLD[(2025, "NE.TRD.GNFS.ZS")] - wld25 > 5
+
+# ---------- series by year ----------
+T = {}
+for y in YEARS:
+    T[y] = dict(
+        world=ratio(PANEL, y, TRADE), excn=ratio(EXCN, y, TRADE), china=ratio(["CHN"], y, TRADE),
+        goods_world=ratio(PANEL, y, GOODS), serv_world=ratio(PANEL, y, SERV),
+        goods_excn=ratio(EXCN, y, GOODS), serv_excn=ratio(EXCN, y, SERV),
+        goods_china=ratio(["CHN"], y, GOODS), serv_china=ratio(["CHN"], y, SERV),
+        cn_share=100 * gdp(["CHN"], y) / gdp(PANEL, y),
+    )
+
+a, b = PEAK, END
+for k in ("world", "excn", "china", "goods_excn", "serv_excn", "goods_world", "serv_world", "cn_share"):
+    put(f"{k}_{a}", r1(T[a][k]))
+    put(f"{k}_{b}", r1(T[b][k]))
+    put(f"{k}_{START}", r1(T[START][k]))
+# changes are computed from the rounded figures the page prints
+chg = lambda k: r1(r1(T[b][k]) - r1(T[a][k]))
+put("world_chg", chg("world"))
+put("world_fall", -chg("world"))
+put("excn_chg", chg("excn"))
+put("china_fall", -chg("china"))
+put("goods_excn_fall", -chg("goods_excn"))
+put("serv_excn_rise", chg("serv_excn"))
+put("goods_world_fall", -chg("goods_world"))
+put("serv_world_rise", chg("serv_world"))
+# services as a share of the goods lost, outside China (from the rounded figures)
+put("serv_offset_pct", r1(100 * chg("serv_excn") / -chg("goods_excn"), 0), 0)
+# the run-up before 2008, outside China
+put("excn_rise_pre", r1(r1(T[a]["excn"]) - r1(T[START]["excn"])))
+
+# ---------- how much of the world's fall is China? ----------
+# world share = w * china + (1 - w) * rest. Hold China's GDP weight, or China's ratio, at 2008.
+w_a, w_b = T[a]["cn_share"] / 100, T[b]["cn_share"] / 100
+cf_ratio = w_b * T[a]["china"] + (1 - w_b) * T[b]["excn"]     # China's ratio frozen at 2008
+cf_both = w_a * T[a]["china"] + (1 - w_a) * T[b]["excn"]      # China frozen in weight and ratio
+put("cf_china_ratio_2008", r1(cf_ratio))
+put("cf_china_frozen", r1(cf_both))
+# exact split of the world's change: rest of world, China's own ratio, China's weight
+d_rest = (1 - w_a) * (T[b]["excn"] - T[a]["excn"])
+d_own = w_a * (T[b]["china"] - T[a]["china"])
+d_wt = (w_b - w_a) * (T[b]["china"] - T[b]["excn"])
+assert abs(d_rest + d_own + d_wt - (T[b]["world"] - T[a]["world"])) < 1e-9
+# printed to two decimals so that the parts add up to the total on the page
+put("d_rest", r1(-d_rest, 2), 2)
+put("d_own", r1(-d_own, 2), 2)
+put("d_wt", r1(-d_wt, 2), 2)
+put("d_total", r1(-(T[b]["world"] - T[a]["world"]), 2), 2)
+put("world_2008_2d", r1(T[a]["world"], 2), 2)
+put("world_2024_2d", r1(T[b]["world"], 2), 2)
+assert abs(r1(-d_rest, 2) + r1(-d_own, 2) + r1(-d_wt, 2) - r1(-(T[b]["world"] - T[a]["world"]), 2)) < 1e-9
+assert abs(r1(T[a]["world"], 2) - r1(T[b]["world"], 2) - r1(-(T[b]["world"] - T[a]["world"]), 2)) < 1e-9
+
+# ---------- does the answer depend on the base year? ----------
+BASES = [2008, 2011, 2014, 2019]
+base_rows = []
+for y0 in BASES:
+    base_rows.append([y0] + [r1(T[y0][k]) for k in ("excn", "goods_excn", "serv_excn", "world", "china")])
+base_rows.append([END] + [r1(T[END][k]) for k in ("excn", "goods_excn", "serv_excn", "world", "china")])
+for y0 in BASES:
+    put(f"excn_{y0}", r1(T[y0]["excn"]))
+    put(f"goods_excn_{y0}", r1(T[y0]["goods_excn"]))
+    put(f"serv_excn_{y0}", r1(T[y0]["serv_excn"]))
+# outside China, the trade share in 2024 is within this many points of each base year
+put("excn_maxgap", r1(max(abs(r1(T[END]["excn"]) - r1(T[y0]["excn"])) for y0 in BASES)))
+# range of the ex-China share outside the two recession years, 2010 to 2024
+nr = [y for y in range(2010, END + 1) if y not in RECESSIONS]
+put("excn_lo", r1(min(T[y]["excn"] for y in nr)))
+put("excn_lo_year", min(nr, key=lambda y: T[y]["excn"]))
+put("excn_hi", r1(max(T[y]["excn"] for y in nr)))
+put("excn_hi_year", max(nr, key=lambda y: T[y]["excn"]))
+put("excn_2022", r1(T[2022]["excn"]))
+put("excn_2016", r1(T[2016]["excn"]))
+
+# ---------- volumes: national accounts at constant 2015 prices, outside China ----------
+VT = {}
+for y in YEARS:
+    VT[y] = dict(
+        real=100 * sum(X[(c, y, s)] for c in VPANEL for s in ("NE.EXP.GNFS.KD", "NE.IMP.GNFS.KD"))
+        / gdp(VPANEL, y, "NY.GDP.MKTP.KD"),
+        nominal=ratio(VPANEL, y, TRADE),
+    )
+assert abs(VT[2015]["real"] - VT[2015]["nominal"]) < 1e-6   # same prices in the base year
+for y in (START, a, 2019, b):
+    put(f"vreal_{y}", r1(VT[y]["real"]))
+    put(f"vnom_{y}", r1(VT[y]["nominal"]))
+put("vreal_chg", r1(r1(VT[b]["real"]) - r1(VT[a]["real"])))
+put("vnom_chg", r1(r1(VT[b]["nominal"]) - r1(VT[a]["nominal"])))
+put("vreal_rise_pre", r1(r1(VT[a]["real"]) - r1(VT[START]["real"])))
+# growth of trade volume against GDP volume, % a year, before and after 2008
+def cagr(v0, v1, n):
+    return 100 * ((v1 / v0) ** (1 / n) - 1)
+tv = lambda y: sum(X[(c, y, s)] for c in VPANEL for s in ("NE.EXP.GNFS.KD", "NE.IMP.GNFS.KD"))
+gv = lambda y: gdp(VPANEL, y, "NY.GDP.MKTP.KD")
+put("vtrade_g_pre", r1(cagr(tv(START), tv(a), a - START)))
+put("vgdp_g_pre", r1(cagr(gv(START), gv(a), a - START)))
+put("vtrade_g_post", r1(cagr(tv(a), tv(b), b - a)))
+put("vgdp_g_post", r1(cagr(gv(a), gv(b), b - a)))
+# disproof threshold: the volume share outside China, lowest non-recession year since 2017
+since = [y for y in range(2017, END + 1) if y not in RECESSIONS]
+put("vreal_lo_since2017", r1(min(VT[y]["real"] for y in since)))
+put("vreal_lo_since2017_year", min(since, key=lambda y: VT[y]["real"]))
+put("vreal_2018", r1(VT[2018]["real"]))
+put("vreal_2020", r1(VT[2020]["real"]))
+put("vreal_2022", r1(VT[2022]["real"]))
+put("vreal_2023", r1(VT[2023]["real"]))
+# biggest one-year fall outside recession years, 2010 to 2024 (the statistic's own noise)
+falls = [(VT[y]["real"] - VT[y - 1]["real"], y) for y in range(2010, END + 1)
+         if y not in RECESSIONS and y - 1 not in RECESSIONS]
+worst = min(falls)
+put("vreal_worst_fall", r1(-worst[0]))
+put("vreal_worst_fall_year", worst[1])
+
+# ---------- goods volume indices (UNCTAD, in the WDI): why they are not used ----------
+# Volume in 2015 dollars = index / 100 x 2015 value. For some large economies the result moves far
+# from the value series, which is why the page does not rely on these indices.
+def goods_vol_share(c, y):
+    return 100 * (X[(c, y, "TX.QTY.MRCH.XD.WD")] / 100 * X[(c, 2015, "TX.VAL.MRCH.CD.WT")]
+                  + X[(c, y, "TM.QTY.MRCH.XD.WD")] / 100 * X[(c, 2015, "TM.VAL.MRCH.CD.WT")]) / X[(c, y, "NY.GDP.MKTP.KD")]
+for c, tag in (("FRA", "fra"), ("DEU", "deu")):
+    put(f"gvol_{tag}_2008", r1(goods_vol_share(c, a)))
+    put(f"gvol_{tag}_2024", r1(goods_vol_share(c, b)))
+    put(f"gval_{tag}_2008", r1(ratio([c], a, GOODS)))
+    put(f"gval_{tag}_2024", r1(ratio([c], b, GOODS)))
+put("excn_2018", r1(T[2018]["excn"]))
+put("goods_china_2008", r1(T[a]["goods_china"]))
+put("goods_china_2024", r1(T[b]["goods_china"]))
+put("serv_china_2008", r1(T[a]["serv_china"]))
+put("serv_china_2024", r1(T[b]["serv_china"]))
+put("china_share_of_fall", r1(100 * (r1(-d_own, 2) + r1(-d_wt, 2)) / r1(-(T[b]["world"] - T[a]["world"]), 2), 0), 0)
+
+
+# ---------- statements in the text, computed ----------
+put("goods_excn_2016", r1(T[2016]["goods_excn"]))
+put("goods_excn_2022", r1(T[2022]["goods_excn"]))
+# goods outside China: lowest point after 2008 is in or before 2016, and every year after 2016 except
+# the price spike of 2021-2022 stays within 2.5 points of the 2016 level
+rises = sum(1 for y in range(a + 1, b + 1) if T[y]["serv_excn"] > T[y - 1]["serv_excn"])
+put("serv_rise_years", rises, 0)
+put("serv_years", b - a, 0)
+# robustness of the volume result: without Ireland, and without five trade hubs
+def vreal(group, y):
+    return 100 * sum(X[(c, y, s)] for c in group for s in ("NE.EXP.GNFS.KD", "NE.IMP.GNFS.KD")) / gdp(group, y, "NY.GDP.MKTP.KD")
+HUBS = ["IRL", "NLD", "SGP", "LUX", "HKG"]
+assert all(h in VPANEL for h in HUBS)
+nohub = [c for c in VPANEL if c not in HUBS]
+put("vreal_nohub_2008", r1(vreal(nohub, a)))
+put("vreal_nohub_2024", r1(vreal(nohub, b)))
+assert vreal(nohub, b) > vreal(nohub, a)
+# the United States alone (the largest economy in the volume panel)
+put("vreal_usa_2008", r1(vreal(["USA"], a)))
+put("vreal_usa_2024", r1(vreal(["USA"], b)))
+# relative price of trade: value share / volume share, outside China
+put("relprice_2008", r1(100 * VT[a]["nominal"] / VT[a]["real"], 0), 0)
+put("relprice_2024", r1(100 * VT[b]["nominal"] / VT[b]["real"], 0), 0)
+
+
+# ---------- write chart files ----------
+def write_csv(name, header, rws):
+    with open(os.path.join(DATA, name), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
+        w.writerows(rws)
+
+
+write_csv("chart_trade_share.csv", ["year", "world_excluding_china", "world", "china"],
+          [[y, f"{T[y]['excn']:.2f}", f"{T[y]['world']:.2f}", f"{T[y]['china']:.2f}"] for y in YEARS])
+write_csv("chart_goods_services.csv", ["year", "goods_excluding_china", "services_excluding_china"],
+          [[y, f"{T[y]['goods_excn']:.2f}", f"{T[y]['serv_excn']:.2f}"] for y in YEARS])
+write_csv("chart_volume.csv", ["year", "trade_volume_share_2015_prices", "trade_value_share_current_prices"],
+          [[y, f"{VT[y]['real']:.2f}", f"{VT[y]['nominal']:.2f}"] for y in YEARS])
+write_csv("table_base_years.csv",
+          ["year", "trade_excluding_china", "goods_excluding_china", "services_excluding_china", "trade_world", "trade_china"],
+          base_rows)
+write_csv("panel_economies.csv", ["iso3", "economy", "in_value_panel", "in_volume_panel"],
+          [[c, NAME[c], int(c in PANEL), int(c in VPANEL)] for c in ECON if c in PANEL or c in VPANEL])
+
+# ---------- the base-year table for the text ----------
+hdr = "| Year | Trade, excl. China | Goods, excl. China | Services, excl. China | Trade, world | Trade, China |\n|---|---:|---:|---:|---:|---:|\n"
+V["table_bases"] = hdr + "\n".join(
+    "| " + " | ".join([str(r[0])] + [f"{v:.1f}" for v in r[1:]]) + " |" for r in base_rows)
+
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+for k in sorted(V):
+    if k != "table_bases":
+        print(f"{k:28s} {V[k]}")
+print(V["table_bases"])

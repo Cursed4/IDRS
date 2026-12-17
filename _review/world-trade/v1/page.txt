@@ -1,0 +1,217 @@
+Analysis  Trade
+
+Is the world really trading less, or only trading fewer goods?
+
+Outside China, the world trades as large a share of its output as it did in 2008, and services have made up most of the goods it no longer trades. The fall in the world figure is mostly China's.
+
+IDRS research, directed by Ege Ozat. Published 17 Dec 2026.
+
+Outside China, trade was 57.5% of GDP in 2008 and 57.1% in 2024; China's own share fell to 38.0%
+
+Exports plus imports of goods and services, % of GDP, current US dollars, 2000 to 2024. Panel of 112 economies with complete data (93% to 95% of world GDP).
+
+30%
+40%
+50%
+60%
+70%
+2000
+2004
+2008
+2012
+2016
+2020
+2024
+57.5%
+World excl. China
+57.1%
+World
+53.7%
+China
+38.0%
+Source: World Bank, World Development Indicators (NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.
+Download the data (CSV)
+Claim
+
+Outside China, the world is not trading less: trade is the same share of its output as in 2008, with services replacing most of the lost goods. The world's fall is mostly China's.
+
+Evidence
+
+Outside China, trade was 57.5% of GDP in 2008 and 57.1% in 2024; goods fell 4.2 points, services rose 3.5. China's trade fell from 56.7% to 38.0% of its GDP as it grew to 17.8% of the total: about 90% of the world's fall.
+
+Strongest objection
+
+China is part of the world. If it now makes parts it used to import, the world does trade fewer goods per dollar of output.
+
+Reply: Yes, for the world total. But the fall sits in one economy's changing structure, not in a retreat by everyone else.
+
+What would disprove it
+
+Trade at constant prices outside China below 58.8% of GDP in both 2025 and 2026, its 2017 level (60.4% in 2024).
+
+The short answer
+
+Partly the second, and mostly because of one country. On the World Bank's headline measure, world trade (exports plus imports of goods and services) was 60.4% of world GDP in 2008 and 57.4% in 2024. That fall is the basis of the claim that globalisation has stalled or gone into reverse.
+
+Take China out and the fall almost disappears. In the 111 other economies with complete data, trade was 57.5% of GDP in 2008 and 57.1% in 2024. What changed was the mix: goods fell by 4.2 points of GDP and services rose by 3.5. Measured at constant prices, trade outside China has gone on growing faster than output.
+
+China is different. Its trade fell from 56.7% of its GDP to 38.0% while its economy grew from 7.8% to 17.8% of the total. Those two changes account for about 90% of the fall in the world's share.
+
+Background
+
+On the World Bank's measure, world trade rose from 38.1% of GDP in 1990 to 60.4% in 2008, then stopped rising. Economists call the change the "global trade slowdown" or, more loosely, "slowbalisation". Constantinescu, Mattoo and Ruta (2020) found that the long-run link between trade and income had weakened in the 2000s, before the financial crisis, and traced it to slower growth in the splitting of production across borders.
+
+Two different stories sit under the same headline figure. One is a general retreat: tariffs, sanctions and caution about supply chains make every country trade less. The other is a change of composition: the world's output has moved towards economies that trade less of it, and from goods towards services. The first is a story about policy. The second would happen with no change in policy at all.
+
+Data and method
+
+All data are annual, from the World Bank's World Development Indicators, read on 17 December 2026.
+
+Trade is exports plus imports of goods and services from the national accounts, in current US dollars, as a share of GDP.
+Goods are merchandise exports plus imports (from the World Trade Organization, customs basis). Services are service exports plus imports (balance of payments). They come from different sources, so they need not add up exactly to trade.
+The panel is every economy with all seven series in every year from 2000 to 2024: 112 economies, 93% to 95% of world GDP. Membership is fixed, so no change over time comes from countries entering or leaving the data. Each share is a total over a total, so large economies count for more.
+Volumes use exports, imports and GDP at constant 2015 prices for the 127 economies that have them in every year, 93% of world GDP in 2000 and 78% in 2024. China publishes no constant-price trade series in the WDI, so it cannot be included.
+
+2025 is left out. On 17 December 2026 the WDI had no 2025 trade figures for the United States, Japan and several other large economies. This is why its 2025 world trade share reads 69.7%, against 58.2% when world trade is divided by world GDP directly. Where figures are added or subtracted in the text, the sums use the rounded figures shown.
+
+Findings
+Outside China, trade is the same share of output as in 2008
+
+The lead chart shows the panel's trade as a share of GDP, with and without China. Outside China the share rose by 13.4 points from 2000 to 2008 and has moved around that level since: it fell in 2009, dipped in 2015 and 2016 when commodity prices collapsed, and peaked in 2022 when they spiked. The conclusion does not depend on 2008 as the starting year:
+
+Year	Trade, excl. China	Goods, excl. China	Services, excl. China	Trade, world	Trade, China
+2008	57.5	47.8	12.1	57.4	56.7
+2011	57.4	47.2	11.8	56.6	49.9
+2014	57.8	46.2	13.2	55.8	44.1
+2019	55.9	43.3	14.3	52.3	35.5
+2024	57.1	43.6	15.6	53.7	38.0
+
+Trade, goods and services as % of GDP, current US dollars. Panel of 112 economies; "excl. China" is the other 111.
+
+Against each of the four starting years, trade outside China in 2024 is within 1.2 points of where it was.
+
+Services replaced most of the goods
+Outside China, goods trade fell 4.2 points of GDP from 2008 to 2024 and services trade rose 3.5
+
+Goods (merchandise) and services exports plus imports, % of GDP, current US dollars, 2000 to 2024. The 111 panel economies other than China.
+
+0%
+10%
+20%
+30%
+40%
+50%
+2000
+2004
+2008
+2012
+2016
+2020
+2024
+47.8%
+12.1%
+Goods
+43.6%
+Services
+15.6%
+Source: World Bank, World Development Indicators (TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, BX.GSR.NFSV.CD, BM.GSR.NFSV.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.
+Download the data (CSV)
+
+Outside China, goods trade fell from 47.8% to 43.6% of GDP between 2008 and 2024, and services rose from 12.1% to 15.6%. Services made up about 83% of the goods lost. Services rose in 13 of the 16 years. Goods did not fall steadily: they swing with commodity prices, from 41.5% in 2016 to 49.7%, above their 2008 level, in 2022.
+
+So part of the fall in goods is prices, not quantities: 2008, like 2022, was a year of very high oil and metal prices. The volume figures are the check on that.
+
+In volume, trade outside China still outgrows output
+At constant prices, trade outside China rose from 54.0% of GDP in 2008 to 60.4% in 2024
+
+Exports plus imports of goods and services, % of GDP, at constant 2015 prices and at current prices, 2000 to 2024. The 127 economies with constant-price data in every year (78% of world GDP in 2024); China has none.
+
+40%
+45%
+50%
+55%
+60%
+65%
+70%
+2000
+2004
+2008
+2012
+2016
+2020
+2024
+54.0%
+Constant prices
+60.4%
+Current prices
+59.9%
+Source: World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD and current-price equivalents); IDRS calculations. Read 17 Dec 2026.
+Download the data (CSV)
+
+At constant 2015 prices, trade in the volume panel rose from 54.0% of GDP in 2008 to 60.4% in 2024. Trade volumes grew 2.7% a year after 2008 and GDP 2.0%. Before 2008 the gap was far wider: 5.4% against 2.6%. So the slowdown is real, but outside China it is a slowdown, not a fall.
+
+The result does not rest on a few trading hubs. Without Ireland, the Netherlands, Singapore, Luxembourg and Hong Kong, the volume share goes from 49.4% to 54.1%; for the United States alone, from 25.7% to 27.9%. The gap between the two lines is the price of traded goods and services relative to all output. With 2015 as 100, it was 110 in 2008 and 99 in 2024.
+
+The argument
+
+The question assumes that one of two things is happening: the world is trading less, or it is trading fewer goods. The data say neither is true across the board.
+
+What the data show. Outside China, the value of trade relative to output is where it was in 2008, and its volume has grown faster than output. The goods share has fallen and the services share has risen by most of the same amount. In the panel, the world's trade share fell from 57.42% to 53.66%, or 3.76 points. Of that, 1.92 points come from China's larger weight, 1.46 from China's own lower trade share and 0.38 from everyone else.
+
+The rival tested. A general retreat from trade, through tariffs and caution about supply chains, predicts falling trade volumes outside China, above all after the tariff rises of 2018. Trade volume outside China was 59.8% of GDP in 2018 and 60.4% in 2024. Outside China, the data reject it so far. For China itself they cannot, because China publishes no trade volumes.
+
+The test. If the rest of the world has begun to trade less, volumes will show it first. The line is 58.8% of GDP at constant prices, the 2017 level, against 60.4% in 2024. The largest one-year fall outside a recession since 2010 was 1.2 points (in 2023), so one bad year cannot cross it; two years below it, 2025 and 2026, would mean the claim is wrong. The tariff rises of 2025 make this a live test.
+
+What I infer (a hypothesis). China's fall reflects China making more of what it used to import and selling more of its output at home, rather than a turn away from trade. Kee and Tang (2016) found that Chinese processing exporters replaced imported materials with domestic ones in the 2000s. China's goods trade fell from 54.9% to 32.9% of its GDP. This piece does not test the hypothesis; trade in value added would.
+
+Objections and replies
+
+"Leaving China out is cherry-picking." China is part of the world, so the world as a whole does trade less of its output than in 2008. The point is narrower: almost all of that fall sits in one economy, and in its size, not in a broad retreat.
+
+"The flat line outside China is just commodity prices." Values do move with oil and metal prices; the 2015 dip and the 2022 peak show it. But prices work against the claim, not for it: trade got cheaper relative to output after 2008, and volumes, which strip prices out, rose faster than output.
+
+"Services trade is measured better now than in 2008." Possibly; balance-of-payments statistics have improved. If part of the rise in services is better counting, the swap from goods to services is smaller than it looks, and so is the trade share outside China. The volume figures do not depend on this split.
+
+Limits
+Volumes exclude China and cover 78% of world GDP in 2024. They are national-accounts measures of goods and services together; the WDI has no reliable free series for goods volumes alone. Its UNCTAD goods-volume indices give implausible paths for some large economies: France's goods volume falls from 52.7% to 32.4% of GDP, while its goods value goes from 45.5% to 43.8%.
+Shares in current dollars move with commodity prices and the dollar, so single years mislead. The table above shows four starting years for that reason.
+The China hypothesis is an inference from aggregate data and the literature. Testing it would need trade in value added (OECD TiVA), which this piece does not use.
+2025 is missing for too many economies to use. The disproof test waits for complete data.
+Sources
+World Bank, World Development Indicators, via the World Bank API: series NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD, NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD, TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, BX.GSR.NFSV.CD, BM.GSR.NFSV.CD, TX.QTY.MRCH.XD.WD, TM.QTY.MRCH.XD.WD, NE.TRD.GNFS.ZS. Read 17 December 2026.
+Cristina Constantinescu, Aaditya Mattoo and Michele Ruta (2020), "The Global Trade Slowdown: Cyclical or Structural?", World Bank Economic Review 34(1), 121–142.
+Hiau Looi Kee and Heiwai Tang (2016), "Domestic Value Added in Exports: Theory and Firm Evidence from China", American Economic Review 106(6), 1402–1436.
+Every file, with its series codes and the date it was read, is listed in SOURCES.md.
+Revision history
+17 December 2026: first draft.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Is the world trading less than in 2008?
+How much of the fall in world trade is China?
+Recently revised
+When the dollar strengthens, why do emerging-market currencies fall together?
+17 December, Australian dollar test added; hypothesis changed
+Why did food prices stay high after energy prices fell?
+17 December, two figures corrected in the last digit
+ASML: South Korea took the growth of early 2026
+17 December, first published
+Data for this analysis
+Trade as % of GDP: world, excl. China, China
+2000 to 2024, CSV
+Goods and services trade outside China
+% of GDP, CSV
+Trade outside China at constant prices
+% of GDP, CSV
+All 7 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of trade as a share of GDP from 2000 to 2024 for the world excluding China, the whole panel and China. World excl. China: 44.1% in 2000, 57.1% in 2024; lowest 43.1% in 2001, highest 62.0% in 2022. China: 39.0% in 2000, 38.0% in 2024; lowest 34.3% in 2020, highest 63.6% in 2006. World: 43.9% in 2000, 53.7% in 2024; lowest 42.9% in 2001, highest 57.4% in 2008.
+Line chart of goods trade and services trade as shares of GDP outside China, 2000 to 2024. Goods: 36.4% in 2000, 43.6% in 2024; lowest 35.1% in 2002, highest 49.7% in 2022. Services: 9.1% in 2000, 15.6% in 2024; lowest 9.1% in 2000, highest 15.6% in 2024.
+Line chart of trade as a share of GDP outside China at constant 2015 prices and at current prices, 2000 to 2024. Constant prices: 43.6% in 2000, 60.4% in 2024; lowest 43.2% in 2001, highest 61.2% in 2022. Current prices: 45.3% in 2000, 59.9% in 2024; lowest 44.4% in 2001, highest 65.0% in 2022.

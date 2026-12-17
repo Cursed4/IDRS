@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Download the raw World Bank series for "Is the world really trading less, or only trading fewer goods?"
+
+Writes, in docs/data/world-trade/:
+  raw_wdi_countries.csv  one row per economy and year (1990 to 2025), one column per series,
+                         for the 217 economies the World Bank lists (aggregates left out)
+  raw_wdi_world.csv      one row per year, the World Bank's own "World" aggregate (WLD) of each series
+
+Values are kept exactly as the API serves them; an empty cell means the API has no value.
+Python standard library only. Run from the repository root:
+
+    python analysis/world-trade/fetch.py             # uses analysis/world-trade/_cache/ where a file is there
+    python analysis/world-trade/fetch.py --refresh   # downloads everything again (slow: one to three minutes a series)
+
+Then record the fetch date in docs/data/world-trade/SOURCES.md and re-run analyse.py.
+"""
+import csv
+import json
+import os
+import sys
+import time
+import urllib.request
+
+SLUG = "world-trade"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA = os.path.join(ROOT, "docs", "data", SLUG)
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cache")
+API = "https://api.worldbank.org/v2/{what}?format=json&per_page={n}{extra}"
+YEARS = (1990, 2025)
+
+# Series for every economy (World Development Indicators codes).
+COUNTRY_SERIES = [
+    "NY.GDP.MKTP.CD",     # GDP, current US$
+    "NE.EXP.GNFS.CD",     # exports of goods and services, current US$ (national accounts)
+    "NE.IMP.GNFS.CD",     # imports of goods and services, current US$ (national accounts)
+    "NY.GDP.MKTP.KD",     # GDP, constant 2015 US$
+    "NE.EXP.GNFS.KD",     # exports of goods and services, constant 2015 US$
+    "NE.IMP.GNFS.KD",     # imports of goods and services, constant 2015 US$
+    "TX.VAL.MRCH.CD.WT",  # merchandise exports, current US$ (WTO)
+    "TM.VAL.MRCH.CD.WT",  # merchandise imports, current US$ (WTO)
+    "BX.GSR.NFSV.CD",     # service exports, current US$ (balance of payments)
+    "BM.GSR.NFSV.CD",     # service imports, current US$ (balance of payments)
+    "TX.QTY.MRCH.XD.WD",  # merchandise export volume index, 2015 = 100 (UNCTAD)
+    "TM.QTY.MRCH.XD.WD",  # merchandise import volume index, 2015 = 100 (UNCTAD)
+]
+# Extra series read for the World aggregate only.
+WORLD_ONLY = [
+    "NE.TRD.GNFS.ZS",     # trade, % of GDP
+    "TG.VAL.TOTL.GD.ZS",  # merchandise trade, % of GDP
+    "BG.GSR.NFSV.GD.ZS",  # trade in services, % of GDP
+]
+
+
+def get(what, n, extra, name):
+    path = os.path.join(CACHE, name + ".json")
+    if os.path.exists(path) and "--refresh" not in sys.argv:
+        with open(path) as f:
+            return json.load(f)
+    url = API.format(what=what, n=n, extra=extra)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=240) as r:
+                body = r.read()
+            data = json.loads(body)
+            if isinstance(data, list) and len(data) == 2:
+                os.makedirs(CACHE, exist_ok=True)
+                with open(path, "wb") as f:
+                    f.write(body)
+                return data
+        except Exception as e:  # network errors: wait and retry
+            print(f"  retry {name}: {e}")
+        time.sleep(5 * (attempt + 1))
+    raise SystemExit(f"could not download {name}")
+
+
+def main():
+    os.makedirs(DATA, exist_ok=True)
+    meta = get("country", 400, "", "countries")[1]
+    economies = {c["id"]: c for c in meta if c["region"]["id"] != "NA"}
+
+    values = {}
+    for s in COUNTRY_SERIES:
+        print("series", s)
+        rows = get(f"country/all/indicator/{s}", 20000, f"&date={YEARS[0]}:{YEARS[1]}", "all_" + s)[1]
+        for r in rows:
+            if r["countryiso3code"] in economies and r["value"] is not None:
+                values[(r["countryiso3code"], int(r["date"]), s)] = r["value"]
+    with open(os.path.join(DATA, "raw_wdi_countries.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["iso3", "economy", "region", "income_group", "year"] + COUNTRY_SERIES)
+        for iso in sorted(economies):
+            c = economies[iso]
+            for y in range(YEARS[0], YEARS[1] + 1):
+                w.writerow([iso, c["name"], c["region"]["value"], c["incomeLevel"]["value"], y]
+                           + [repr_value(values.get((iso, y, s))) for s in COUNTRY_SERIES])
+
+    world = {}
+    for s in COUNTRY_SERIES + WORLD_ONLY:
+        print("world", s)
+        rows = get(f"country/WLD/indicator/{s}", 100, "", "wld_" + s)[1]
+        for r in rows:
+            if r["value"] is not None:
+                world[(int(r["date"]), s)] = r["value"]
+    with open(os.path.join(DATA, "raw_wdi_world.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["year"] + COUNTRY_SERIES + WORLD_ONLY)
+        for y in range(1960, YEARS[1] + 1):
+            row = [repr_value(world.get((y, s))) for s in COUNTRY_SERIES + WORLD_ONLY]
+            if any(row):
+                w.writerow([y] + row)
+    print("wrote raw_wdi_countries.csv and raw_wdi_world.csv")
+
+
+def repr_value(v):
+    return "" if v is None else repr(v)
+
+
+if __name__ == "__main__":
+    main()
