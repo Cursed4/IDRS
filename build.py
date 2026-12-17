@@ -571,10 +571,18 @@ def build_data(out, pieces):
             continue
         items = "".join(f'<li><a href="{p.slug}/{esc(d["file"])}" download>{esc(d["label"])}</a><span>{esc(p.fill(d["note"]))}</span></li>\n' for d in ds)
         items += f'<li><a href="{p.slug}/SOURCES.md">Sources for these files</a><span>Source names, series codes, links and fetch dates (plain text)</span></li>\n'
+        listed = {d["file"] for d in ds}
+        folder = os.path.join(DATA_DIR, p.slug)
+        raw = sorted(f for f in os.listdir(folder) if f.endswith(".csv") and f not in listed)
+        raw_html = ""
+        if raw:  # every other file in the folder: the series as downloaded, and intermediate tables
+            raw_html = (f'<div class="prose"><p>The source series as downloaded, and the other files the script reads or writes '
+                        f'({len(raw)} CSV files): ' + ", ".join(f'<a href="{p.slug}/{esc(f)}" download>{esc(f)}</a>' for f in raw) + ".</p></div>\n")
         inner += (f'<div class="prose"><h2 id="{p.slug}">{esc(p.m("title"))}</h2>'
                   f'<p>Used in <a href="../{p.url}">this {"analysis" if p.section == "analyses" else "deep dive"}</a>. '
-                  f'The script that turns these files into the published figures is in the repository under <code>analysis/{p.slug}/</code>.</p></div>\n'
-                  f'<ul class="dl">\n{items}</ul>\n')
+                  f'The script that turns these files into the published figures is in the repository: '
+                  f'<a href="{esc(SITE["repo_url"])}/tree/main/analysis/{p.slug}">analysis/{p.slug}/</a>.</p></div>\n'
+                  f'<ul class="dl">\n{items}</ul>\n{raw_html}')
     if not inner:
         inner = '<p class="empty">Datasets appear here as each piece is published.</p>'
     simple_page(out, "data/index.html", pieces, "Data", "Every dataset, downloadable",
@@ -716,6 +724,23 @@ def check(out, pieces):
                 problems.append(f"{p.slug}: data file {f} is missing")
             if f not in src:
                 problems.append(f"{p.slug}: {f} has no entry in SOURCES.md")
+        for c in p.charts.get("charts", []):
+            dec = (c.get("yfmt") or {}).get("dec", 1)
+            rows = load_csv(p.slug, c["file"]) if os.path.exists(os.path.join(DATA_DIR, p.slug, c["file"])) else []
+            for sr in c["series"]:
+                vals = [(r[c["x"]], (r.get(sr["col"]) or "").strip()) for r in rows]
+                vals = [(x, t) for x, t in vals if num(t) is not None]
+                if not vals:
+                    continue
+                if c.get("type", "line") == "bar":
+                    shown = vals
+                else:  # a line chart prints its first and last values, and the description its lowest and highest
+                    shown = [vals[0], vals[-1], min(vals, key=lambda q: num(q[1])), max(vals, key=lambda q: num(q[1]))]
+                for x, t in shown:
+                    frac = t.split(".")[1] if "." in t else ""
+                    if len(frac) > dec and frac[dec:].rstrip("0") == "5":
+                        problems.append(f"{p.slug}: {c['file']} {sr['col']} at {x} is {t}, a half at the label's precision "
+                                        f"({dec} decimals): store more decimals so it is rounded once")
         if not p.charts.get("charts"):
             problems.append(f"{p.slug}: no charts")
         if not os.path.isdir(os.path.join(ROOT, "analysis", p.slug)):
