@@ -2271,6 +2271,17 @@ v["old_riv_25"] = str(int(OM["2025"]["canon"]) + int(OM["2025"]["nikon"]))
 v["old_share_23"], v["old_share_25"] = f"{float(OM['2023']['asml_share_pct']):.0f}", f"{float(OM['2025']['asml_share_pct']):.0f}"
 assert int(v["old_riv_25"]) > int(v["old_riv_23"]) and int(v["old_asml_25"]) < int(v["old_asml_23"])
 assert v["old_share_23"] == f"{100 * int(v['old_asml_23']) / (int(v['old_asml_23']) + int(v['old_riv_23'])):.0f}"
+# v20 words "the two classes where rivals are taking share": rivals' share of units rises in KrF and in i-line
+# separately (each maker's own year), and not in ArF dry (Nikon the only rival reporting it).
+_riv = {"KrF": ("krf", "krf"), "I-line": ("i_line", "i_line")}
+for _t, (_ck, _nk) in _riv.items():
+    _sh = []
+    for _y in ("2023", "2025"):
+        _r = canon[_y][_ck] + nikon[_y][_nk]
+        _sh.append(_r / (_r + bd[_y]["units"][_t]))
+    assert _sh[1] > _sh[0], (_t, _sh)
+_sh = [nikon[_y]["arf_dry"] / (nikon[_y]["arf_dry"] + bd[_y]["units"]["ArF dry"]) for _y in ("2023", "2025")]
+assert _sh[1] <= _sh[0], ("ArF dry", _sh)
 # (e) prepayments beside cash: contract liabilities at 28 June (both parts) and the long-dated part at 27 September
 v["cl_non_jun26_m"] = n0(o("contract_liabilities_noncurrent_interim"))       # the two parts are quoted separately (no total: rounding)
 v["cl_non_q3_26_m"] = n0(q3["contract_liabilities_noncurrent"])
