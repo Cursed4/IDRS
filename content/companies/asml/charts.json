@@ -29,7 +29,7 @@
   {
    "id": "classes",
    "type": "bar",
-   "title": "EUV and ArF immersion were {{v:top_two_share_25}}% of ASML's machine sales in FY2025; rivals reported selling neither",
+   "title": "EUV and ArF immersion were {{v:top_two_share_25}}% of ASML's machine sales in FY2025; rivals reported selling neither in their latest year",
    "sub": "Share of ASML's FY2025 machine sales by class of machine, in per cent, from newest (EUV) to oldest (i-line). Under each class: the number of machines of that class its rivals reported selling (Canon in 2025 and Nikon in its year to March 2026, together). Measuring and inspection machines are the other {{v:mi_share_25}}%.",
    "source": "ASML press conference presentation, 28 Jan 2026, page 25; Canon FY2025 results presentation, lithography units table; Nikon financial and business data, year to March 2026, section 6. Fetched 17 Dec 2026.",
    "alt": "Bar chart of the share of ASML's fiscal 2025 machine sales that came from each of five classes of lithography machine, labelled with the number of machines of that class that Canon and Nikon reported selling.",

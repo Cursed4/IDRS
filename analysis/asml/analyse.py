@@ -2204,6 +2204,22 @@ euv_units = (hm("2026H1", "NXE")[0] + hm("2026H1", "EXE")[0]) - (hm("2025H1", "N
 v["h_euv_rise_m"], v["h_euv_units_rise"] = n0(euv_rise), f"{euv_units:.0f}"
 assert euv_units == 7
 
+# (g) the tests table after the v17 lines (round 17 found the table built before them); buy-backs from the reported nine-month column
+tt = "| Second half of 2026 | Fails | Holds |\n|---|---:|---:|\n"
+tt += f"| 1. South Korea's part of the rise in sales outside China | below {v['test_k_lo']}% | above {v['test_k_hi']}%* |\n"
+tt += f"| 2. Memory's share of machine sales | {v['test_m_level']}% or less | above {v['test_m_hi']}% |\n"
+tt += f"| 3. Elsewhere's share of sales outside China | above {v['test3_hi']}% | below {v['test3_lo']}% |"
+v["table_tests17"] = tt
+assert "below 27.2%" in tt
+bb9, dv9 = o("purchase_treasury_shares_nine_months"), o("dividend_paid_nine_months")
+assert abs(bb9 + qsum("2026", "purchase_treasury_shares")) < 0.5 and abs(dv9 + qsum("2026", "dividend_paid")) < 0.5
+v["m9_buyback_26"], v["m9_div_26"], v["m9_returns_26"] = n0(bb9), n0(dv9), n0(bb9 + dv9)
+
+# (h) FY2025 on FY2024: elsewhere's part of the rise outside China (why 34 + 78 exceeds 100)
+fy_r = {y: fy_ex[y] - fy_k[y] - fy_t[y] for y in ("2024", "2025")}
+v["rp_fy25"] = f"{100 * (fy_r['2025'] - fy_r['2024']) / (fy_ex['2025'] - fy_ex['2024']):.0f}"
+assert fy_r["2025"] < fy_r["2024"] and int(v["kp_fy25"]) + int(v["tp_fy25"]) + int(v["rp_fy25"]) in (99, 100, 101)
+
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")
 last = price[-1]

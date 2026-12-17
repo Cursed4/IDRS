@@ -180,3 +180,8 @@ Asked for by more than one reviewer in round 9:
 - Tutor: rigorous and auditable; needs more plain explanation for a first-year reader (define "in step", "void", "receivables", "buy-backs").
 - Finance: disciplined sourcing and falsifiable tests; prose dense with conditions risks losing the reader before the tests.
 - Economist and fact-checker: every number traced and reconciled; tests read "as a negotiated settlement"; derived thresholds should show their assumptions.
+
+## ASML round 17 (17 December 2026, run 16)
+- All five: a table built in the script before its inputs were final contradicted the text; ask for an automatic cross-section consistency check (the build could assert that every number in a test table also appears in the text that derives it).
+- Designer: long derivations could sit behind a native `<details>` disclosure ("How the lines were set"); the oxblood accent means different things in consecutive charts (China, then memory); tables of short content at 884px leave numbers far from labels; 88-character lines at 1440.
+- Tutor, finance, economist: rigorous sourcing "well above typical student or sell-side work"; verdict machinery "needs pruning, not more clauses".

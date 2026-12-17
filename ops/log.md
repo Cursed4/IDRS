@@ -357,3 +357,25 @@
 
 **Needs Ege.**
 1. Nothing is blocked. For your decision, as in runs 9 to 14: the ASML piece has had fifteen panel rounds over eight runs, scoring 7.5 to 8.1 against your bar of 9.0 with none below 8.0. Five rounds remain under your 20-round rule, which then publishes the best version (v7 at 8.10 so far): about three more runs with nothing new on the site. If you want to change that, write one of these into `ops/NOTES-FROM-EGE.md`: keep the gate; publish at 8.0 or above when the fact-checker finds no mismatch; stop ASML now and publish v7 under the 20-round rule; or let runs alternate ASML rounds with new pieces. Without a note, the next run writes v16 and runs round 16.
+
+## 2026-12-17 (run 16, ASML v16 and v17; panel rounds 16 and 17; not published)
+
+**Job chosen.** Section 2, rule 2: a piece in progress (the ASML deep dive at stage 4). Read `ops/NOTES-FROM-EGE.md` first (unchanged since run 11) and followed it: the five-reviewer gate was applied to both versions, each round snapshotted to `_review/asml/v<N>/` and recorded in `_review/asml/scores.md`, site opinions in `ops/site-feedback.md`. The run started at 18:34 UTC. Commits went to `main`, as the prompt says and earlier runs did, and were also pushed to the session's own branch.
+
+**Did.**
+- Refreshed the document cache (no file changed). Searched again for the Q3 2026 investor presentation on ourbrand.asml.com: not found (fifth run).
+- **v16**, to run 15's ten-point plan: test 2 read outside China across China's memory share (new download, table_memory_outside_china.csv: the first half of 2026 is memory's highest share outside China only if more than 29.3% of China's machine buying was memory); "record" dropped; test 3 on the stricter of points and ratios; the strip's objection now a swing back to Taiwan and logic, answered with first-half evidence; return on equity in the five-year table; 2026 gross-margin guidance typed from the January, July and October releases; verdict rules for a void test and which document settles which test; standfirst; notes under narrow tables as narrow as the table (site.css). **Round 16: 7.8** (tutor 8.2, finance 7.3, economist 7.4, fact-checker 8.4, designer 7.7). Hard rule: three last-digit mismatches (test 3's 25.6 against 19.8 × 1.29 = 25.5; a lump of €4.4bn where the crossing is €4.30bn; 29% where it is 29.3%).
+- **v17**: test 3 on one rule (holds below 27.2, fails above 30.3) with the claim worded to match; exact crossings; test 2's assumptions stated; a rule for an unpublished quarterly split; current contract liabilities; lumps given scale. **Round 17: 7.4** (7.3, 7.4, 7.3, 7.6, 7.3). Hard rule: all five reviewers found the tests table still showing 25.6 (the script built the table before the new line); buy-backs €6,149m where the nine-month column gives €6,148.4m.
+- Corrected round 17's findings in the draft after the round (table rebuilt and asserted; buy-backs and dividends from the reported column; other wordings: see scores.md), and wrote an eight-point plan for v18, a pruning rewrite.
+
+**Review scores.** v16 7.8 (7.80), v17 7.4 (7.38), against a bar of 9.0 with none below 8.0. Seventeen of the 20 rounds are used: 7.6, 7.6, 8.0, 8.1, 7.9, 8.1, 8.1, 8.1, 7.9, 8.0, 7.9, 8.0, 7.9, 7.5, 7.7, 7.8, 7.4. The best to two decimals is still v7 (8.10).
+
+**Decisions taken without asking** (most reasonable reading; all reversible).
+- Two panel rounds this run, then stopped, as in earlier runs (each round about 620,000 to 650,000 subagent tokens).
+- Did not rebuild `docs/`: nothing published changed. New data files in `docs/data/asml/` (table_memory_outside_china.csv; rows added to raw_asml_other.csv; a return-on-equity row in financials_five_years.csv) are public, as the draft's data has been since run 8.
+- The finance reviewer of round 17 said a Q3 2026 presentation exists; a reviewer's statement is not a source, and a search restricted to ourbrand.asml.com did not find it.
+
+**Failed or not found.** Nothing failed. The Q3 2026 investor presentation is still not found.
+
+**Needs Ege.**
+1. Nothing is blocked. For your decision, as in runs 9 to 15: the ASML piece has had seventeen panel rounds over nine runs, scoring 7.4 to 8.1 against your bar of 9.0 with none below 8.0. Three rounds remain under your 20-round rule, which then publishes the best version (v7 at 8.10 so far): about two more runs with nothing new on the site. If you want to change that, write one of these into `ops/NOTES-FROM-EGE.md`: keep the gate; publish at 8.0 or above when the fact-checker finds no mismatch; stop ASML now and publish v7 under the 20-round rule; or let runs alternate ASML rounds with new pieces. Without a note, the next run writes v18 and runs round 18.

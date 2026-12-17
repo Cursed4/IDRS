@@ -44,6 +44,9 @@
 - Raised by the ASML piece (run 15): does South Korea's customs record of lithography-machine imports (HS 848620) from the Netherlands track ASML's sales to South Korea, and does it lead them? UN Comtrade's free preview API gives monthly values (December 2025: US$637m), but South Korea's monthly data on it stopped at December 2025 when checked on 17 December 2026; Korea Customs Service's own statistics not yet tried.
 - Raised by the ASML piece (run 15): how much of a chip-equipment maker's margin rise comes from upgrades of installed machines rather than new machines? (ASML's service and upgrades grew 41% in the first nine months of 2026, machines 26%.) Needs line-level cost of sales, which ASML gives yearly.
 
+- Raised by the ASML piece (run 16): how cyclical are a monopolist's earnings when its boom is led by one end use? ASML's return on equity ran 49.0%, 59.3%, 70.4%, 47.4% and 50.5% in FY2021 to FY2025 while memory's share of machine sales swung between 22.5% and 49.8% by half-year. A test needs memory makers' capital spending over several cycles from their own reports.
+- Raised by the ASML piece (run 16): do long-dated customer prepayments now stand in for published orders? ASML stopped publishing bookings in 2026; its contract liabilities due after more than a year rose from €3.6bn to €9.3bn in the third quarter while the part due within a year fell from €16.0bn to €13.9bn in the first half. Joins the prepayments questions from runs 11 and 12.
+
 ## Companies: queue
 - Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines (ASML is in progress)
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.

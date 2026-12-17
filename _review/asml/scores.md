@@ -377,3 +377,26 @@ Main points:
 - **Finance (7.3).** Cash: the current contract liabilities fell €16.0bn to €13.9bn in H1, which with receivables explains the outflow; nine-month free cash flow includes long-dated prepayments. The investor's objection is lumpiness (seven extra EUV machines, about €2.0bn, against South Korea's €2.7bn rise). ASML's Q3 order-book statement and 2029–30 interest bear on the broad-base rival. Settlement is January to March 2027, not "from late January". Thesis close to consensus.
 - **Tutor (8.2).** Test 2's upper line cannot be redone (the €19.0bn second-half machine sales is not stated). The standfirst's "goes the same way" claims more than test 1 checks. "Its best in 2023–25" vs quarterly 46%: say half-year. Define terms; "Three other accounts" followed by four.
 - **Designer (7.7).** The first screen gives the main fact three ways (headline, €2,672m > €2,660m, 77%); use the chart's measure in the standfirst. About 22 phone screens at 390, 39.5 at 320; cut "What each test guards against", "What can mislead" and the cash passages. Disproof should say the band between lines is undecided.
+
+## Round 17 (17 December 2026, v17, run 16)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.3 |
+| Finance professional | 7.4 |
+| Sceptical academic economist | 7.3 |
+| Fact-checker | 7.6 |
+| Editorial and visual designer | 7.3 |
+| **Average** | **7.4** (7.38) |
+
+Not published: average below 9.0, every score below 8.0, and **all five reviewers found the tests table giving test 3's holding line as 25.6% where the text, band and derived figures use 27.2% (hard rule)**: the table was built in the script before v17 reset the line. The fact-checker and finance reviewer also found the nine-month buy-backs at €6,149m where the cash flow statement's nine-month column gives €6,148.4m, and "€19.0bn" second-half machine sales described as the fourth quarter "at the middle of ASML's guidance" (the Q4 midpoint gives €18.9bn; €19.0bn is full-year midpoint less nine months). About 40 figures recomputed by the fact-checker against raw CSVs and the PDFs; quotes found.
+
+What changed from v16 to v17: test 3 on one rule (points; holds below 27.2, fails above 30.3; claim "less than at either of the last two year ends"); exact lump crossing (€4.3bn); test 2's €19.0bn assumption, "at most 46.7%", the €1.5bn China case, "more than 29.3%"; rules for an unpublished quarterly split; current contract liabilities; lumps given scale (7 more EUV machines, €2,030m); standfirst on the 77%; dated China outlook.
+
+Main points:
+- **Economist (7.3).** The table contradiction. Test 2's upper line mixes bases (the record half had its own China content); put test 2 on one basis (memory outside China over a band of China's mix). Test 1 at its holding line lets South Korea take only 32% of the rise from the first half: the boom could widen from H1 to H2 and still pass. The forecast may never "hold" if the Q3 and Q4 splits are not published. Rivals untested; Micron and Korean US fabs count as elsewhere, so a wider memory boom fails test 3 while the hypothesis is right. Credit: test 1's threshold robust to China (39–43%), mechanical cases handled. "Collapsed into a nowcast"; "needs pruning, not more clauses".
+- **Finance (7.4).** Says a Q3 2026 presentation exists (searched again on ourbrand.asml.com this run: not found, the fifth run). Read the order signal (long-dated contract liabilities +€5.7bn in Q3 with ASML's supply statement) and say what a memory-led boom means for cyclicality. Split the five-year cash gap into its parts from the cached statements. State net cash (about €10bn with the current-debt caveat). Thesis near consensus.
+- **Tutor (7.3).** The table contradiction; define "in step", "holding line", "part of the rise", "year end"; 34% + 78% needs elsewhere's −12%; disproof box should carry the holding lines; "gain" reads as growth.
+- **Designer (7.3).** The table contradiction; about 24 phone screens at 390 and 38 at 320: put the derivations behind a "How the lines were set" disclosure or on the data page; standfirst to two sentences so the lead chart fits the phone's first screen; oxblood means China in one chart and memory in the next; tables of short content at 884px.
+
+Corrected in the draft after the round (not reviewed): the tests table rebuilt after the v17 lines (`table_tests17`, asserted); buy-backs and dividends from the nine-month column (€6,148m; €8,525m), typed into raw_asml_other.csv; the €19.0bn described as full-year midpoint less nine months; elsewhere's −12% beside 34% and 78%; "can then only fail or stay undecided"; receivables sentence softened; "rests on memory makers"; the joint-fall chance flagged for small moves; class chart title "in their latest year".

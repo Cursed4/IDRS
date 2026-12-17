@@ -56,7 +56,7 @@ Net sales rose {{v:sales_growth_21_25}}% in four years, from €{{v:sales_21}}m 
 
 **Cash in 2026.** Operating cash flow was −⁠€{{v:cfo_h1_26_abs}}m in the first half and €{{v:q3_cfo}}m in the third quarter, when contract liabilities due after more than a year rose from €{{v:cl_non_q2_26_bn}}bn to €{{v:cl_non_q3_26_bn}}bn. The part due within a year fell from €{{v:cl_cur_dec25}}m at the end of 2025 to €{{v:cl_cur_jun26}}m at 28 June, which helps explain the first-half outflow; the third-quarter statements do not show it separately.
 
-Receivables also rose, from €{{v:ar_q4_25_bn}}bn at the end of 2025 to €{{v:ar_q3_26_bn}}bn at 27 September (€{{v:ar_rise_q3_26_bn}}bn of it in the third quarter), so not all that was invoiced ahead had been collected. In the first halves of 2024 and 2025 ASML had sold €{{v:fact_24}}m and €{{v:fact_25}}m of receivables through factoring, which brings cash forward; in the first half of 2026, none.
+Receivables also rose, from €{{v:ar_q4_25_bn}}bn at the end of 2025 to €{{v:ar_q3_26_bn}}bn at 27 September (€{{v:ar_rise_q3_26_bn}}bn of it in the third quarter, a record quarter for sales); the statements do not say how much of that was billed in advance. In the first halves of 2024 and 2025 ASML had sold €{{v:fact_24}}m and €{{v:fact_25}}m of receivables through factoring, which brings cash forward; in the first half of 2026, none.
 
 Over nine months free cash flow was €{{v:m9_fcf_26}}m and ASML paid out €{{v:m9_returns_26}}m, €{{v:m9_buyback_26}}m of it in buy-backs under a programme of up to €{{v:buyback_prog_bn}}bn to run to the end of 2028. At 27 September 2026 it held €{{v:cash_sti_q3_26}}m of cash and short-term investments and €{{v:q3_ltd}}m of long-term debt; the third-quarter statements do not give the part due within a year (€{{v:cur_debt_h26}}m at 28 June, before €{{v:q3_debt_repaid}}m was repaid). The order book stood at €{{v:backlog_bn_25}}bn at the end of 2025; ASML's 2026 releases give no bookings or backlog figure.
 
@@ -80,11 +80,11 @@ ASML's report also mentions unnamed new competitors, some driven by an ambition 
 
 {{chart:turns}}
 
-The largest destination changed {{v:q_lead_changes_all_word}} times in ten quarters, once to the United States. In none of the {{v:q_changes_n_word}} quarter-to-quarter changes did machine sales to Taiwan, South Korea and China all fall. That is weak comfort: if the three moved independently, with each falling as often as it did, a run of nine with no joint fall would happen about {{v:chance_no_joint_fall_obs}}% of the time, so the record does not show that the markets offset each other.
+The largest destination changed {{v:q_lead_changes_all_word}} times in ten quarters, once to the United States. In none of the {{v:q_changes_n_word}} quarter-to-quarter changes did machine sales to Taiwan, South Korea and China all fall. That is weak comfort: if the three moved independently, with each falling as often as it did, a run of nine with no joint fall would happen about {{v:chance_no_joint_fall_obs}}% of the time (more if the smallest moves, within the reading error of a point, are not counted as falls), so the record does not show that the markets offset each other.
 
 **Export rules.** ASML needs licences to export EUV machines and certain immersion machines, and American rules restrict what it may sell or service for some Chinese chipmakers. China took {{v:h_china_share_25}}% of first-half sales in 2025 and {{v:h_china_share_26}}% in 2026.
 
-**Memory turning down.** If the hypothesis below holds, the 2026 boom rests on a few memory makers. ASML attributes demand for both logic and memory to AI, so the two could fall together.
+**Memory turning down.** If the hypothesis below holds, the 2026 boom rests on memory makers. ASML attributes demand for both logic and memory to AI, so the two could fall together.
 
 **One supplier.** ASML names Carl Zeiss SMT as its sole supplier of optical parts and says that supplier's capacity limits how many machines ASML can build.
 
@@ -100,7 +100,7 @@ ASML's interim reports give first-half sales by the place of the customer's fact
 
 ^ Rows are rounded separately, so a column may differ from its total by 1.
 
-Of the rise outside China, about €{{v:g10_gains_bn}}bn, South Korea supplied {{v:g10_korea_gross_pct}}%, Taiwan {{v:g10_taiwan_gross_pct}}% and elsewhere {{v:g10_rest_gross_pct}}%. The starting point matters: from the first half of 2024, South Korea supplied {{v:kp_from_h1_2024}}% and Taiwan {{v:tp_from_h1_2024}}%; in FY2025 on FY2024, South Korea {{v:kp_fy25}}% and Taiwan {{v:tp_fy25}}%. So {{v:kp_h1_2026}}% is one half-year on one base. A measure with no base says the same in milder form: South Korea's share of first-half sales outside China was {{v:k_share_exc_h1_2023}}%, {{v:k_share_exc_h1_2024}}%, {{v:k_share_exc_h1_2025}}% and {{v:k_share_exc_h1_2026}}% from 2023 to 2026, a high in 2026 only {{v:k_share_exc_gap_24_26}} points above 2024. The forecast asks whether the second half keeps it there. The third quarter (€{{v:q3_rise_m}}m more than a year earlier) has no figure by place in the documents used.
+Of the rise outside China, about €{{v:g10_gains_bn}}bn, South Korea supplied {{v:g10_korea_gross_pct}}%, Taiwan {{v:g10_taiwan_gross_pct}}% and elsewhere {{v:g10_rest_gross_pct}}%. The starting point matters: from the first half of 2024, South Korea supplied {{v:kp_from_h1_2024}}% and Taiwan {{v:tp_from_h1_2024}}%; in FY2025 on FY2024, South Korea {{v:kp_fy25}}%, Taiwan {{v:tp_fy25}}% and elsewhere {{v:rp_fy25}}% (its sales fell). So {{v:kp_h1_2026}}% is one half-year on one base. A measure with no base says the same in milder form: South Korea's share of first-half sales outside China was {{v:k_share_exc_h1_2023}}%, {{v:k_share_exc_h1_2024}}%, {{v:k_share_exc_h1_2025}}% and {{v:k_share_exc_h1_2026}}% from 2023 to 2026, a high in 2026 only {{v:k_share_exc_gap_24_26}} points above 2024. The forecast asks whether the second half keeps it there. The third quarter (€{{v:q3_rise_m}}m more than a year earlier) has no figure by place in the documents used.
 
 ### One boom, seen three ways
 
@@ -122,19 +122,19 @@ Other accounts fit some of the record; they are discussed here, not tested, and 
 
 Each test asks one plain question about the second half of 2026, against a year earlier. Between the two columns a result is undecided.
 
-{{v:table_tests16}}
+{{v:table_tests17}}
 
 ^ * And South Korea at least {{v:test1_guard}}% of machine sales in each of the third and fourth quarters, so that one year-end delivery cannot decide it; its ten-quarter average is {{v:ko_q_avg}}%. The bands (four points for test 1, {{v:test_m_gap}} for test 2, {{v:test3_band}} for test 3) are several times the rounding of shares printed to one decimal.
 
 **What holding would mean.**
 
 - **Test 1:** South Korea took most of the new money again. At the middle of ASML's forecast, with China keeping its first-half share, that means more than about €{{v:test_k_need_hold_bn}}bn of second-half sales, about {{v:test_k_share_hi_1}}% of sales outside China: below its first-half {{v:h1_26_korea_share_exc}}%, but far above its {{v:h2_25_korea_share_exc}}% a year earlier.
-- **Test 2:** memory stayed close to half of machine sales, above its highest half-year before 2026 ({{v:test_m_level}}%, the {{v:test_m_level_half}}) by more than China's fall alone could explain. ASML's machine sales to China fell from about €{{v:china_sys_h2_25_bn}}bn in the second half of 2025 to €{{v:china_sys_h1_26_bn}}bn in the first half of 2026; if that fall was all logic, it lifts memory's share by {{v:test_m_gap}} points on second-half machine sales of about €{{v:h2_sys_26_bn}}bn (the third quarter, and the fourth at the middle of ASML's guidance, split between machines and service as in the third), so the upper line is {{v:test_m_hi}}%.
+- **Test 2:** memory stayed close to half of machine sales, above its highest half-year before 2026 ({{v:test_m_level}}%, the {{v:test_m_level_half}}) by more than China's fall alone could explain. ASML's machine sales to China fell from about €{{v:china_sys_h2_25_bn}}bn in the second half of 2025 to €{{v:china_sys_h1_26_bn}}bn in the first half of 2026; if that fall was all logic, it lifts memory's share by {{v:test_m_gap}} points on second-half machine sales of about €{{v:h2_sys_26_bn}}bn (the third quarter, and the fourth as ASML's full-year guidance at its middle less nine months, split between machines and service as in the third), so the upper line is {{v:test_m_hi}}%.
 - **Test 3:** places other than the three gained less than at either of the last two year ends. The lines start from elsewhere's first-half share ({{v:exchina_rest_share_h1_2026}}%) and add its second-half rise in 2025 ({{v:seas_rise_25}} points) for the holding line, {{v:test3_lo}}%, and in 2024 ({{v:seas_rise_24}} points, a year end that included one large quarter of sales to the United States) for the failing line, {{v:test3_hi}}%. Ratios instead of points (×{{v:seas_ratio_25_3}} and ×{{v:seas_ratio_24_3}}) give lines of {{v:t3_ratio_lo}}% and {{v:t3_ratio_hi}}%, a band narrower than the rounding, so they are not used.
 
 **Where the verdict comes from.** ASML's FY2026 results (late January 2027) settle test 2, with end use in € million. Its annual report (by March 2027) settles tests 1 and 3: shares of sales by place for the year, less the first half, give the second half. The quarterly condition on test 1 needs ASML's presentations for the third and fourth quarters: the split by place for Q4 2024 appeared in January 2025, but for Q4 2025 the documents used have it only from April 2026.
 
-**Rules, set now.** The forecast stands only if all three tests hold, and fails if any fails; anything else leaves it undecided. Test 1 is void if the rise in second-half sales outside China is under €{{v:test_k_floor_bn}}bn, and a void test 1 leaves the forecast undecided. The quarterly condition is measured on machine sales by the place they are shipped to, a different basis from test 1; if ASML has not published the third and fourth quarters by place by the end of April 2027, the condition is unmet and test 1 cannot hold.
+**Rules, set now.** The forecast stands only if all three tests hold, and fails if any fails; anything else leaves it undecided. Test 1 is void if the rise in second-half sales outside China is under €{{v:test_k_floor_bn}}bn, and a void test 1 leaves the forecast undecided. The quarterly condition is measured on machine sales by the place they are shipped to, a different basis from test 1; if ASML has not published the third and fourth quarters by place by the end of April 2027, the condition is unmet and test 1 cannot hold, so the forecast can then only fail or stay undecided.
 
 Each statistic on its own record:
 
