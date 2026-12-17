@@ -130,8 +130,9 @@
     if (words) {
       wrapped = labs.map(function (lab) {
         var out = [];
-        String(lab).split("|").forEach(function (part) {   /* "|" in a label forces a new line */
+        String(lab).split("|").forEach(function (part, pi) {   /* "|" in a label forces a new line; what follows is set darker */
           var cur = "";
+          if (pi === 1) out.firstPart = out.length;
           part.split(" ").forEach(function (w) {
             if (cur && (cur + " " + w).length > cpl) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
           });
@@ -162,12 +163,18 @@
     var lf = spec.yfmt, fits = function (f) {
       return spec.series.every(function (s) { return s.values.every(function (v) { return v == null || fmt(v, f).length * 7.6 <= bw + 2; }); });
     };
-    var labelVals = bw >= 30 || fits(lf);
-    if (!labelVals && fits({ dec: 0, thousands: true })) { lf = { dec: 0, thousands: true }; labelVals = true; }
-    /* one series: if full labels (with unit) would touch their neighbours, drop the unit; the line under the title gives it */
-    if (S === 1 && lf === spec.yfmt && lf && (lf.prefix || lf.suffix)) {
-      var widest = 0; spec.series[0].values.forEach(function (v) { if (v != null) widest = Math.max(widest, fmt(v, lf).length * 7.6); });
-      if (widest > slot - 8) lf = { dec: lf.dec, plus: lf.plus, thousands: lf.thousands };
+    var labelVals, room = function (f, w) {
+      return spec.series.every(function (s) { return s.values.every(function (v) { return v == null || fmt(v, f).length * 7.6 <= w; }); });
+    };
+    if (S === 1) {
+      /* one series: a label may be as wide as its slot. If the full label (with unit) would touch its neighbours,
+         drop the unit and keep the decimals; the line under the title gives the unit */
+      labelVals = true;
+      if (lf && !room(lf, slot - 8)) lf = { dec: lf.dec, plus: lf.plus, thousands: lf.thousands };
+      if (!room(lf, slot - 4)) labelVals = false;
+    } else {
+      labelVals = bw >= 30 || fits(lf);
+      if (!labelVals && fits({ dec: 0, thousands: true })) { lf = { dec: 0, thousands: true }; labelVals = true; }
     }
     spec.x.forEach(function (lab, j) {
       var gx = L + slot * j + (slot - gw) / 2;
@@ -179,7 +186,10 @@
         if (labelVals) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, lf)));
       });
       if (wrapped) {
-        wrapped[j].forEach(function (ln, k) { svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - B + 20 + 16 * k, "text-anchor": "middle" }, ln)); });
+        wrapped[j].forEach(function (ln, k) {
+          var second = wrapped[j].firstPart != null && k >= wrapped[j].firstPart;
+          svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - B + 20 + 16 * k, "text-anchor": "middle", style: second ? "fill:" + INK + ";font-weight:500" : null }, ln));
+        });
       } else if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8, "text-anchor": "middle" }, labs[j]));
     });
     if (key) key.classList.toggle("on", S > 1);
@@ -272,6 +282,13 @@
     Array.prototype.forEach.call(document.querySelectorAll(".try button"), function (b) { b.addEventListener("click", function () { go(b.textContent); }); });
   }
 
-  function start() { initCharts(); initAsk(); }
+  /* a table wider than its box scrolls sideways; say so under it */
+  function initTables() {
+    var boxes = document.querySelectorAll(".tbl");
+    function mark() { Array.prototype.forEach.call(boxes, function (b) { b.classList.toggle("more", b.scrollWidth > b.clientWidth + 1); }); }
+    mark(); window.addEventListener("resize", mark);
+  }
+
+  function start() { initCharts(); initTables(); initAsk(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

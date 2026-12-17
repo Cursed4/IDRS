@@ -164,6 +164,7 @@ table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:500;color:var(--slate);border-bottom-color:var(--ink)}
 td.n,th.n{text-align:right;padding-right:0;padding-left:14px}
+.tbl.more::after{content:"Scroll sideways for more columns";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
 tr.grp th{padding-top:20px;border-bottom-color:var(--rule);color:var(--oxblood);font-weight:500}
 .rev{font-family:var(--sans);font-size:14px;color:var(--soft)}
 .dl{list-style:none;margin:0;padding:0;max-width:884px}
@@ -194,6 +195,7 @@ footer a{display:inline-block;padding:11px 0}
 }
 @media (max-width:400px){.bar nav{gap:2px}.bar-in{gap:10px}}
 @media (max-width:340px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:360px){th,td{padding:8px 3px 8px 0}td.n,th.n{padding-left:3px}}
 @media (max-width:360px){.bar-in{padding:0 12px;gap:6px}.bar nav{gap:0}.bar nav a{padding:11px 5px}}
 @media (max-width:700px){
   .mark span{display:none}

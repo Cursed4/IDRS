@@ -369,7 +369,7 @@ def rail(root, pieces, piece=None, questions=None, compact=False):
     qs = questions or []
     tr = ('<ul class="try" aria-label="Example questions">\n' +
           "".join(f'    <li><button type="button">{esc(q)}</button></li>\n' for q in qs) + "  </ul>") if qs else ""
-    recent = [] if compact else sorted(pieces, key=lambda p: p.order, reverse=True)[:3]
+    recent = [] if compact else sorted((p for p in pieces if p is not piece), key=lambda p: p.order, reverse=True)[:3]   # a page does not list itself
     rv = ""
     if recent:
         items = ""
@@ -454,7 +454,7 @@ def company_card(p, root):
     mix = "".join(f'<i class="{mix_cls[min(i, 2)]}" style="width:{m["pct"]}%"></i>' for i, m in enumerate(c["mix"]))
     mix_txt = ", ".join((m["name"] if i else m["name"][:1].upper() + m["name"][1:]) + f' {m["pct"]}%' for i, m in enumerate(c["mix"]))
     return (
-        f'<div class="co"><p class="sector">{esc(c["sector"])}. Revised {fmt_date(p.last_change, year=False)}</p>'
+        f'<div class="co"><p class="sector">{esc(c["sector"])}. {"Revised" if p.revised and p.revised != p.published else "Published"} {fmt_date(p.last_change, year=False)}</p>'
         f'<h3><a href="{root}{p.url}">{esc(p.m("short_title") or p.m("title"))}</a></h3><p>{inline(p.m("summary"))}</p>'
         f'<dl class="stats">{st}</dl>'
         '<div class="foot"><div class="trend"><p class="legend lh">Revenue</p>'

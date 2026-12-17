@@ -1,0 +1,23 @@
+half_year,group,item,units,net_system_sales_eur_m,document,pdf_page
+2025H1,technology,EXE,1,273.8,ASML Statutory Interim Report 2026,18
+2025H1,technology,NXE,24,5593.2,ASML Statutory Interim Report 2026,18
+2025H1,technology,ArF immersion,56,4301.7,ASML Statutory Interim Report 2026,18
+2025H1,technology,ArF dry,7,193.3,ASML Statutory Interim Report 2026,18
+2025H1,technology,KrF,38,495.6,ASML Statutory Interim Report 2026,18
+2025H1,technology,I-line,27,158.0,ASML Statutory Interim Report 2026,18
+2025H1,technology,Metrology and inspection,88,320.9,ASML Statutory Interim Report 2026,18
+2025H1,technology,Total,241,11336.5,ASML Statutory Interim Report 2026,18
+2026H1,technology,EXE,3,1188.9,ASML Statutory Interim Report 2026,18
+2026H1,technology,NXE,29,6708.5,ASML Statutory Interim Report 2026,18
+2026H1,technology,ArF immersion,40,3331.7,ASML Statutory Interim Report 2026,18
+2026H1,technology,ArF dry,13,367.3,ASML Statutory Interim Report 2026,18
+2026H1,technology,KrF,65,772.6,ASML Statutory Interim Report 2026,18
+2026H1,technology,I-line,20,113.1,ASML Statutory Interim Report 2026,18
+2026H1,technology,Metrology and inspection,104,362.1,ASML Statutory Interim Report 2026,18
+2026H1,technology,Total,274,12844.2,ASML Statutory Interim Report 2026,18
+2025H1,end_use,Logic,157,7157.6,ASML Statutory Interim Report 2026,19
+2025H1,end_use,Memory,84,4178.9,ASML Statutory Interim Report 2026,19
+2025H1,end_use,Total,241,11336.5,ASML Statutory Interim Report 2026,19
+2026H1,end_use,Logic,180,6442.7,ASML Statutory Interim Report 2026,19
+2026H1,end_use,Memory,94,6401.5,ASML Statutory Interim Report 2026,19
+2026H1,end_use,Total,274,12844.2,ASML Statutory Interim Report 2026,19

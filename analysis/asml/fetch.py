@@ -49,6 +49,10 @@ SOURCES = {
     "ar2025_strategic.pdf": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf",
     "ar2025_financial.pdf": "https://ourbrand.asml.com/m/419103cb23dfeaa4/original/asml-2025-annual-report-financial-performance-section.pdf",
     "ar2024_strategic.pdf": "https://ourbrand.asml.com/m/5f0bf644f7e26c9a/original/2024-Strategic-report-section.pdf",
+    # statutory interim reports (EU-IFRS): first-half sales by region, by class of machine and by end use
+    "interim_2026.pdf": "https://ourbrand.asml.com/asset/468514ab-2a25-42be-a284-1560ebebcb6a/Statutory-Interim-Report-2026.pdf",
+    "interim_2025.pdf": "https://ourbrand.asml.com/m/784b926ec79db1d4/original/asml-2025-statutory-interim-report.pdf",
+    "interim_2024.pdf": "https://ourbrand.asml.com/m/6da40511fe722a23/original/Statutory-Interim-Report-2024.pdf",
     "canon_conf2025e.pdf": "https://global.canon/en/ir/conference/pdf/conf2025e.pdf",
     "canon_conf2025e-note.pdf": "https://global.canon/en/ir/conference/pdf/conf2025e-note.pdf",
     "canon_conf2024e.pdf": "https://global.canon/en/ir/conference/pdf/conf2024e.pdf",
