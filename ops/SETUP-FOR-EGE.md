@@ -1,6 +1,8 @@
 # Things only Ege can do
 
-## 1. Let the scheduled runs download data (needed before the first analysis can be published)
+## 1. Let the scheduled runs download data
+
+**Status, 17 December 2026: done. Thank you.** The run of that day downloaded directly from FRED, the World Bank, the ECB, Eurostat and the FAO, and the fonts load. Nothing more is needed here unless a later log entry says a host is refused. (`www.sec.gov` still answers 403; that is the site's own choice, and company reports will be taken from the companies' own sites.) The steps below are kept for reference.
 
 The scheduled runs work in a sandbox whose network settings block the statistics websites, so a run cannot download a CSV from the World Bank, FRED and so on. Until this is changed, data has to be read through a slower page-reading tool that cannot save files exactly, which is not safe enough for a site whose rule is "no invented numbers".
 
