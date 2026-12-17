@@ -7,7 +7,7 @@
    "title": "South Korea supplied {{v:g10_korea_gross_pct}}% of the rise in ASML's first-half sales outside China, as sales to China fell €{{v:h_d25_26_china_m}}m",
    "sub": "Change in net sales by the place of the customer's factory, first half of 2026 against first half of 2025, € million. Elsewhere: outside Taiwan, South Korea and China.",
    "source": "ASML Statutory Interim Report 2026, net sales by region (PDF page 19). Each bar is the difference of two rounded figures: they add to €{{v:g10_bar_sum_m}}m, the exact total is €{{v:h_d25_26_total_m}}m. Fetched 17 Dec 2026.",
-   "alt": "Bar chart of the change in ASML's first-half net sales from 2025 to 2026 by place: South Korea up {{v:h_d25_26_korea_m}} million euros, Taiwan up {{v:h_d25_26_taiwan_m}} million, China down {{v:h_d25_26_china_m}} million, elsewhere up {{v:h_d25_26_rest_m}} million. South Korea's rise is {{v:g10_korea_gross_pct}} per cent of the {{v:g10_gains_m}} million euros of rises.",
+   "alt": "Bar chart of the change in ASML's first-half net sales from 2025 to 2026 by place: South Korea up {{v:h_d25_26_korea_m}} million euros, Taiwan up {{v:h_d25_26_taiwan_m}} million, China down {{v:h_d25_26_china_m}} million, elsewhere up {{v:h_d25_26_rest_m}} million. South Korea's rise is {{v:g10_korea_gross_pct}} per cent of the {{v:g10_exc_rise_m}} million euros by which sales outside China rose (the rounded bars add to {{v:g10_gains_m}}).",
    "file": "chart_growth_h1_2026.csv",
    "x": "label",
    "series": [

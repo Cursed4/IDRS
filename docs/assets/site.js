@@ -6,7 +6,9 @@
   var STYLES = [
     { color: INK, dash: null, marker: "square", w: 2.5 },
     { color: OX, dash: null, marker: "circle", w: 2.5 },
-    { color: THIRD, dash: "6 4", marker: "diamond", w: 2 }
+    { color: THIRD, dash: "6 4", marker: "diamond", w: 2 },
+    /* a fourth style for a series that must not read as a second red: slate-blue dashed line, its labels in slate text for contrast */
+    { color: BAR2, dash: "6 4", marker: "triangle", w: 2, text: SLATE }
   ];
 
   function el(n, a, t) {
@@ -44,6 +46,7 @@
   function marker(kind, x, y, c, small) {
     var r = small ? 3 : 4, q = small ? 4.2 : 5.5;
     if (kind === "square") return el("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, fill: c });
+    if (kind === "triangle") return el("path", { d: "M" + x + " " + (y - q) + "L" + (x + q) + " " + (y + q * 0.8) + "L" + (x - q) + " " + (y + q * 0.8) + "Z", fill: c });
     if (kind === "diamond") return el("path", { d: "M" + x + " " + (y - q) + "L" + (x + q) + " " + y + "L" + x + " " + (y + q) + "L" + (x - q) + " " + y + "Z", fill: c });
     return el("circle", { cx: x, cy: y, r: r, fill: c });
   }
@@ -111,10 +114,14 @@
     var ystep = [1, 2, 4, 5, 10, 20, 25, 50].filter(function (s) { return span / s <= maxT; })[0] || 50;
     if (xl) {
       var widest = 0; xl.forEach(function (p) { widest = Math.max(widest, textW(svg, p[0])); });
-      var skip = Math.max(1, Math.ceil((widest + 8) / ((W - L - R) / Math.max(1, n - 1)))), prev = null;
+      var skip = Math.max(1, Math.ceil((widest + 8) / ((W - L - R) / Math.max(1, n - 1)))), prev = null, edge = -1e9;
       xl.forEach(function (p, j) {
         if (j % skip === 0) svg.appendChild(el("text", { x: X(xs[j]), y: H - B + 20, "text-anchor": "middle" }, p[0]));
-        if (p[1] && p[1] !== prev) svg.appendChild(el("text", { x: X(xs[j]), y: H - B + 36, "text-anchor": j === 0 ? "start" : "middle", dx: j === 0 ? -8 : null }, p[1]));
+        if (p[1] && p[1] !== prev) {   /* the second line (the year) is printed once per change, moved right if it would touch the one before */
+          var w2 = textW(svg, p[1]), left = j === 0 ? X(xs[j]) - 8 : Math.max(X(xs[j]) - w2 / 2, edge + 6);
+          svg.appendChild(el("text", { x: left, y: H - B + 36, "text-anchor": "start" }, p[1]));
+          edge = left + w2;
+        }
         prev = p[1];
       });
     } else for (var yv = Math.ceil(ys / ystep) * ystep; yv <= ye; yv += ystep)
@@ -134,7 +141,16 @@
       if (k < 0) return;
       if (pm) s.values.forEach(function (val, j) { if (val != null && j !== k) svg.appendChild(marker(st.marker, X(xs[j]), Y(val), st.color, true)); });
       svg.appendChild(marker(st.marker, X(xs[k]), Y(s.values[k]), st.color));
-      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], spec.yfmt), color: st.color });
+      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], spec.yfmt), color: st.text || st.color });
+    });
+    /* chosen points may carry their value ("labels": [{"x": "2024-Q4", "s": 1}]), so that a number in the title can be found on the chart */
+    (spec.labels || []).forEach(function (l) {
+      var j = spec.x.indexOf(l.x), sr = spec.series[l.s || 0];
+      if (j < 0 || !sr || sr.values[j] == null) return;
+      var st = STYLES[sr.style != null ? sr.style : (l.s || 0) % STYLES.length];
+      /* the first point sits on the axis: its label goes to the right of the marker, clear of the axis labels */
+      var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0), y: Y(sr.values[j]) + (first ? 4 : (l.below ? 19 : -9)), "text-anchor": first ? "start" : "middle", style: "fill:" + (st.text || st.color) + ";font-weight:500" };
+      svg.appendChild(el("text", a, l.text || fmt(sr.values[j], spec.yfmt)));
     });
     if (!m) {
       ends.sort(function (a, b) { return a.y - b.y; });
@@ -178,7 +194,7 @@
       var slotW = (W - L - R) / n;
       var parts = labs.map(function (lab) {
         var p = String(lab).split("|"), second = p.length > 1 ? p.slice(1).join(" ") : null;
-        return { first: wrapText(p[0], cpl), second: second == null ? [] : (second.length * 5.9 > slotW ? wrapText(second, cpl) : [second]) };
+        return { first: wrapText(p[0], cpl), second: second == null ? [] : (textW(svg, second, "font-weight:500") > slotW - 14 ? wrapText(second, cpl) : [second]) };
       });
       var maxFirst = 1; parts.forEach(function (p) { if (p.first.length > maxFirst) maxFirst = p.first.length; });
       wrapped = parts.map(function (p) {

@@ -2353,6 +2353,16 @@ company = {
             {"name": "service and upgrades", "pct": int(v["service_share_25_0"])}],
 }
 
+# ------------------------------------------------------------------ publication (run 18): the rise outside China as a
+# reader gets it from the first-half table (total less China, 2026 less 2025, as displayed), not the sum of the rounded bars
+_rows = {ln.split("|")[1].strip(): [int(c.strip().replace(",", "")) for c in ln.split("|")[2:6]]
+         for ln in v["table_first_halves"].splitlines() if ln.startswith("| ") and ln.split("|")[1].strip() in ("Total", "China")}
+_exc = [t - c for t, c in zip(_rows["Total"], _rows["China"])]
+v["g10_exc_rise_m"] = n0(_exc[3] - _exc[2])                                                   # 15,210 - 11,721 = 3,489
+assert v["g10_exc_rise_m"] == "3,489" and v["g10_gains_m"] == "3,490"
+for _k, _place in (("g10_korea_gross_pct", "South Korea"), ("g10_taiwan_gross_pct", "Taiwan"), ("g10_rest_gross_pct", "Elsewhere")):
+    assert v[_k] == f"{100 * G10[_place] / (_exc[3] - _exc[2]):.0f}", _k                     # shares unchanged on 3,489
+
 os.makedirs(PIECE, exist_ok=True)
 with open(os.path.join(PIECE, "values.json"), "w", encoding="utf-8") as f:
     json.dump(v, f, indent=1, sort_keys=True, ensure_ascii=False)

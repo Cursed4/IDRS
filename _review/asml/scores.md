@@ -446,3 +446,27 @@ Main points:
 - **Fact-checker (8.9).** The 25% wording; "31%" is from rounded figures (32.4% unrounded; show millions or say "about a third").
 
 Corrected in the draft after the round (not reviewed): the strip and fold-out say "under about 26%" (€8.9bn against the first half's €7,086m).
+
+## Round 20 (17 December 2026, v20, run 18): the last round
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.5 |
+| Sceptical academic economist | 7.4 |
+| Fact-checker | 8.6 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.8** (7.78) |
+
+Not published: average below 9.0, four scores below 8.0. **No figure disagrees with the data or a source**: the fact-checker recomputed about 90 figures with its own code and checked raw rows, quotes and paraphrases against the PDFs; the others recomputed 30 to 40 each. Every reviewer noted the same rounding difference, which the house rule allows: €3,490m (the sum of the rounded bars) where the first-half table gives €3,489m (exact €3,489.2m).
+
+What changed from v18 to v20: corrections and cuts only. The strip's objection became China's mix (memory's record outside China needs over 29.3% of China's buying to be memory), with test 2's void rule as the reply; persistence stated beside test 1; lumps both ways; rivals' share in KrF and i-line; the record table for memory only; and the round 18 and 19 wordings. The page was 17,998px at 390 (v18: 17,458px).
+
+Main points:
+- **Economist (7.4).** The strongest objection is delivery timing: South Korea led in Q1 2025 at 40% and fell to 19% the next quarter, and about €3.1bn (13 EUV machines) can flip test 1, while its band is about €0.43bn wide. Widen the band to cover one lump. No rival is tested formally, so make the top-two customer share a numbered test. Test 2's line mixes two bases. Wants Q3 2026 by place (a reviewer's statement that it exists; not found on ourbrand.asml.com in five runs).
+- **Finance (7.5).** Fetch the Q3 2026 breakdown slide. Test 2's base case (46.7%) is inside its own undecided band. "The two classes where rivals are taking share" ignores ASML's 2026 KrF rebound (38 to 65 in the first half) and Canon's 2026 forecast. The view is consensus; memory's lead over South Korea's share narrowed from 14–21 points in 2024 to 6 in 2026 (an inference worth stating). The rail said 36 files where the data page lists 38.
+- **Tutor (7.6).** The strip's reply does not answer the objection in plain words. "Mostly moved with" needs a size and a base rate. Of the €3.1bn moved, only about €2.1bn leaves other places. Put test 1's meaning (persistence) in the claim. Said the 2027–28 supply statement is customers' view; the Q3 2026 release has ASML's "we now expect", so the page's attribution stands.
+- **Fact-checker (8.6).** "The FY2025 rise" should say "rise in gross margin". The 29.3% assumes the same fraction in every half-year: say so. Name the base of the 46.7%. Give €3,489m. Explain why market value uses average shares.
+- **Designer (7.8).** The strip's objection and reply use the page's shorthand. The "2026 so far" block is five paragraphs. The class chart has three slivers (plot ASML's share of units instead). Figure and table widths are inconsistent at 1440. Five-year table row labels wrap at 390.
+
+**Outcome: the 20-round rule.** No version reached the bar in twenty rounds. The best average is v18 (8.12), so v18 is published, with figure and wording corrections only (applied in run 18; listed in notes.md, "Published under the 20-round rule").

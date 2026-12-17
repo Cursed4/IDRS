@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Company deep dive: ASML (`content/companies/asml/`, draft). Nineteen of 20 panel rounds used (run 17: v18 8.12, the best; v19 7.98); round 20 and publishing next; see ops/current.md and its notes.md.
+(none)
 
 ## Analyses: queue
 - Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
@@ -50,11 +50,15 @@
 - Raised by the ASML piece (run 17): does a capacity-limited monopolist's cash flow lead its sales? ASML's contract liabilities due after more than a year rose from €3.6bn to €9.3bn in the third quarter of 2026 while receivables more than tripled with no factoring, and its 2026 guidance already reaches the bottom of its 2030 range. Quarterly statements back to 2022 are in the data folder; joins the prepayments questions from runs 11, 12 and 16.
 - Raised by the ASML piece (run 17): what did China buy? Every end-use reading of ASML's 2026 boom depends on the unknown memory share of China's machine purchases (memory's first half of 2026 is a record outside China only if more than 29.3% of China's buying was memory). Chinese customs imports of lithography machines (HS 848620) by month, or China's memory makers' capital spending, might bound it; test access first.
 
+- Raised by the ASML work (run 18): Does a memory-chip boom pass through to equipment makers faster than a logic boom? (ASML's quarterly end-use split against memory makers' published capital spending, where free.)
+- Raised by the ASML work (run 18): How concentrated is the world's chip-equipment buying by country, and is it rising? (UN Comtrade HS 8486 imports by reporter, annual, free preview API.)
+
 ## Companies: queue
-- Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines (ASML is in progress)
+- Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-17 company: ASML (`asml`), published under the owner's 20-round rule with v18 (panel average 8.12; bar 9.0 not reached in twenty rounds).
 - 2026-12-16 analysis: When the dollar strengthens, why do emerging-market currencies fall together? (`dollar-and-em-currencies`) Substantially revised 2026-12-17.
 - 2026-12-17 analysis: Why did food prices stay high after energy prices fell? (`food-prices-after-energy`) Two figures corrected in the last digit on 17 December (site-wide check, run 10).
 

@@ -196,3 +196,8 @@ Asked for by more than one reviewer in round 9:
 - Designer: pages are getting long (about 4,750 words, 22,600px at 320); the strip's reply and disproof should be the plainest text on the page; repeated balance-sheet figures belong in one small table; table notes at 884px run about 138 characters at 13px (cap notes at 720px); a two-column table should not stretch to 720px; "Limits" covers the whole page, so it should not sit under "The view".
 - All five: rigorous and transparent, "above typical sell-side quality on transparency"; the recurring complaint is density and emphasis: lead with the sharpest finding, not the most testable one.
 - Second round in a row in which a version that added material scored lower than the pruned version before it (v18 8.12, v19 7.98).
+
+## ASML round 20 (17 December 2026, run 18)
+- Designer: figures and tables in three widths at 1440 (lead chart about 828px, later charts and wide tables 884px, narrow tables 720px), with the space below the rail empty for seven screens; five-year table row labels wrap at 390 (shorter phone labels); tables inside the fold-out have no inner padding; the house style "needs a firmer editor on length and plain English, not more checking".
+- Finance: the rail's file count came from charts.json, not the data folder (fixed in build.py this run); stale files from earlier drafts are still downloadable from docs/data/asml/.
+- All five: rigorous, every number traceable, "close to over-engineered"; the prose has "grown defensive through revision" and answers reviewers rather than teaching the reader.

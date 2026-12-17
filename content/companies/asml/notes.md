@@ -294,6 +294,35 @@ Plan for v20: **start from `_review/asml/v18/piece.md` and `charts.json`, not fr
 
 **Publishing after round 20** (if v20 does not reach 9.0): publish the best average. If that is v18: restore `_review/asml/v18/piece.md` and `charts.json`, apply the corrections in item 1 that are figure or wording fixes (they are corrections, not new material), set `status: published`, and say in this file, the piece's revision history and `ops/log.md` that it went out under the 20-round rule with 8.12. `python build.py --check`, look at every page at 1440, 390 and 320, commit, pull, push.
 
+## Round 20 (7.78) and publication under the 20-round rule (run 18, 17 December 2026)
+
+v20 (from the v18 snapshot, corrections and cuts only, plan items 1 to 6 above) scored **7.8 (7.78)**: tutor 7.6, finance 7.5, economist 7.4, fact-checker 8.6, designer 7.8. No figure mismatch. Details are in `_review/asml/scores.md`.
+
+**Published under the 20-round rule.** No version reached the owner's bar (average 9.0, none below 8.0) in twenty rounds. Averages: 7.6, 7.6, 8.0, 8.1, 7.9, 8.1, 8.1, 8.1, 7.9, 8.0, 7.9, 8.0, 7.9, 7.5, 7.7, 7.8, 7.4, **8.1 (v18, 8.12)**, 8.0, 7.8. **v18, the highest average (8.12), went out on 17 December 2026**, restored from `_review/asml/v18/` with figure and wording corrections only:
+- the rise outside China is €3,489m, the first-half table's total less China (new key `g10_exc_rise_m`, asserted); the shares 77/22/2% are unchanged on it; the lead chart's alt text gives both figures;
+- "the FY2025 rise in gross margin" (the report's reasons are for the margin);
+- "(interim balance sheet, EU-IFRS)" on the June contract liabilities and debt;
+- "by ASML's whole-percentage shares" before "roughly halved";
+- "system count" for logic's machine count, in the strip and the text (measuring and inspection included, said in the text);
+- "the FY2026 annual report will give";
+- "under a third" for 31%;
+- the €4.3bn on-top lump "would take sales above guidance";
+- the 29.3% crossing "of the five half-years since 2024", taking the same fraction in every half-year;
+- the heading "One boom, seen three ways" renamed "Memory, South Korea and logic in the first half";
+- the rail and data downloads from v20's charts.json (the leftover "elsewhere" table dropped from the rail);
+- the first-half table's bold row is South Korea's share of sales outside China.
+
+The strip stays v18's (a swing back to Taiwan and logic). Not taken from v19 or v20, because each was new material: the China-mix strip, the void rule for test 2, the persistence sentence, lumps both ways, and the rivals' share sentence. The finance reviewer of round 20 showed that the last of these was out of date: ASML's KrF units rose in the first half of 2026.
+
+## Open issues after publication (first improvement of this piece)
+1. **Q3 2026 by place and end use.** Two reviewers in round 20 (and one in round 17) say ASML published a Q3 2026 deck with the "Net system sales breakdown" slide. Five runs did not find it on ourbrand.asml.com. Try once more, by the URL pattern of the Q1 and Q2 2026 decks, and by ASML's investor-relations results page. If found, add Q3 South Korea and memory shares as an interim reading of both tests.
+2. **Delivery timing as the strongest objection** (economist, round 20): South Korea at 40% in Q1 2025 and 19% in Q2 2025; one lump of about €3.1bn against a band of about €0.43bn. Consider widening test 1's band or adding a rule on EUV units. Never quietly change a published test: add conditions openly, dated.
+3. Test 2's base case (46.7%, all of China logic) sits inside its own band: say plainly that "undecided" is the likely result unless memory outgrows the other end uses.
+4. The rivals' share in KrF and i-line, 2023 to 2025, against ASML's 2026 KrF rebound (38 to 65 in the first half) and Canon's 2026 forecast (raw_asml_other.csv).
+5. The view: memory's share ran 14 to 21 points above South Korea's in 2024 and about 6 in 2026; as an inference, this may test the hypothesis better than the co-movement chart.
+6. Plain-English pass on the strip and the fold-out (all five reviewers), by replacing text, not adding it.
+7. FY2026 results (late January 2027) and annual report (by March 2027): run the two tests as published, and add a dated line to the revision history.
+
 ## What reviewers have accepted and should be kept
 - The first-half table by place (exact), the twelve-month record on both measures, shares of growth shown from every base, the test run on its own past, "cannot be ruled out" for rationing, the hypothesis marked as one, the Limits list, every figure traceable to a page.
 - Design rule fixed by the owner that reviewers keep asking to change: chart titles and section headings are both 28px.

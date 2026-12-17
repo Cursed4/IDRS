@@ -401,3 +401,50 @@
 
 **Needs Ege.**
 1. Nothing is blocked. For your information: one ASML round remains under your 20-round rule. The next run writes v20 and runs round 20, then publishes the best version (v18 at 8.12 unless v20 beats it), with a note on the page saying it went out under the 20-round rule. If you would rather it did something else (keep the gate and hold the piece, or publish v18 now), write it in `ops/NOTES-FROM-EGE.md`.
+
+## 2026-12-17 (run 18, ASML v20; panel round 20; ASML published under the 20-round rule)
+
+**Job chosen.** Section 2, rule 2: a piece in progress (the ASML deep dive at stage 4, round 20 of 20). I read `ops/NOTES-FROM-EGE.md` first; it is unchanged since run 11 and I followed it. The run started at 20:34 UTC. Commits went to `main`, as the prompt says and earlier runs did, and were also pushed to the session's own branch.
+
+**Did.**
+- Refreshed the document cache; no data file changed. Re-ran the analysis.
+- **v20**, written from the v18 snapshot with corrections and cuts only, to run 17's plan:
+  - the strip's objection became China's mix, with test 2's void rule as the reply;
+  - persistence stated beside test 1;
+  - lumps both ways;
+  - rivals' share in KrF and i-line, with a new assertion in analyse.py;
+  - the record table for memory only;
+  - the wordings from rounds 18 and 19.
+- **Round 20: 7.8 (7.78).** Tutor 7.6, finance 7.5, economist 7.4, fact-checker 8.6, designer 7.8. No figure mismatch.
+- **Published ASML under the 20-round rule.** No version reached the bar (average 9.0, none below 8.0) in twenty rounds. The best average was v18 (8.12), which went out restored from `_review/asml/v18/` with figure and wording corrections only:
+  - €3,489m from the first-half table, where the page had €3,490m, the sum of the rounded bars;
+  - "rise in gross margin";
+  - EU-IFRS labels;
+  - "system count";
+  - "will give";
+  - "under a third";
+  - "above guidance";
+  - "the five half-years since 2024";
+  - the heading renamed.
+  The revision history, notes.md and this log say it went out under the 20-round rule with 8.12.
+- **Shared code reached `docs/`** with this build: everything written since run 10. Also new this run: the rail's "All N files" count now comes from the data folder, as the data page lists it. It said 36 where the data page lists 38.
+- **Checks (section 8).**
+  - `python build.py --check` passes.
+  - No leftover text.
+  - All nine pages audited in a headless browser at 1440, 390 and 320. No sideways scroll, no overlapping chart text, no empty chart. The one flag is the known false alarm on the food lead chart's band labels.
+  - Screenshots of the home page, the companies page and the full ASML page at 320 were looked at.
+  - Figures were recomputed by the round-20 fact-checker (about 90) and the other reviewers. The corrected figure (€3,489m) is asserted in analyse.py.
+
+**Review scores.** Rounds 1 to 20: 7.6, 7.6, 8.0, 8.1, 7.9, 8.1, 8.1, 8.1, 7.9, 8.0, 7.9, 8.0, 7.9, 7.5, 7.7, 7.8, 7.4, 8.1 (v18, 8.12, published), 8.0, 7.8.
+
+**Decisions taken without asking** (the most reasonable reading; all reversible).
+- Published v18, not v20: the note's rule is "the version with the highest average".
+- Applied only figure and wording corrections to v18. Material added in v19 and v20 stays out, because no panel scored it higher. One v20 addition ("the two classes where rivals are taking share") was shown out of date by the finance reviewer: ASML's KrF units rose in the first half of 2026.
+- The tutor said the 2027–28 supply statement was customers' view. The Q3 2026 release has ASML's "we now expect", so the page's wording stands.
+- Kept €6,148m for nine-month buy-backs. It is the figure in ASML's reported nine-month column (€6,148.4m); summing the quarters gives €6,148.5m.
+- Stale draft files in `docs/data/asml/` stay downloadable, as SOURCES.md describes them ("kept for the record"). The question goes to the run-20 site-wide check.
+
+**Failed or not found.** Nothing failed. The Q3 2026 investor presentation was not searched for again. Two reviewers say it exists; it is first in the piece's open issues.
+
+**Needs Ege.**
+1. Nothing is blocked. For your information: ASML went live today under your 20-round rule with a panel average of 8.12, against your bar of 9.0. Every round's fact-checker after round 17 found no figure that disagrees with its source. The gap was density and plain English, which the next pieces are planned to address from the first draft (see `ops/lessons.md`). If you would rather hold the page back, say so in `ops/NOTES-FROM-EGE.md`. Under section 10 a published piece is revised, never deleted, so the next run would revise it.

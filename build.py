@@ -405,7 +405,8 @@ def rail(root, pieces, piece=None, questions=None, compact=False):
             f'      <li><a href="{root}data/{piece.slug}/{esc(d["file"])}" download>{esc(d["label"])}</a><span>{esc(piece.fill(d["note"]))}</span></li>\n'
             for d in piece.charts["datasets"][:3])
         if len(piece.charts["datasets"]) > 3:
-            items += f'      <li><a href="{root}data/#{piece.slug}">All {len(piece.charts["datasets"])} files and their sources</a><span>On the data page</span></li>\n'
+            n_csv = len([f for f in os.listdir(os.path.join(DATA_DIR, piece.slug)) if f.endswith(".csv")])  # as the data page lists them
+            items += f'      <li><a href="{root}data/#{piece.slug}">All {n_csv} files and their sources</a><span>On the data page</span></li>\n'
         word = "analysis" if piece.section == "analyses" else "company"
         data = f'  <div class="side keep" id="data">\n    <h2>Data for this {word}</h2>\n    <ol>\n{items}    </ol>\n  </div>'
     out = tpl("rail.html", root=root, **{"try": tr, "revised": rv, "data": data})
