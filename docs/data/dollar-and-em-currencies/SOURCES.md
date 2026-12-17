@@ -4,7 +4,7 @@ All raw series were downloaded on 17 December 2026: 25 from FRED (Federal Reserv
 
 ## How the raw files were made
 
-`analysis/dollar-and-em-currencies/fetch.py` downloads each FRED series as CSV from `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<CODE>&cosd=2006-01-01` and writes it unchanged as `raw_<CODE>.csv` (columns `date,value`), from January 2006 to the latest month. The two daily series (VIXCLS, VXEEMCLS) are downloaded as monthly averages of the daily closes, which FRED computes when `&fq=Monthly&fas=avg` is added to the address. The trade-weights table was saved from the Federal Reserve Board's page and converted to CSV by the same script.
+`analysis/dollar-and-em-currencies/fetch.py` downloads each FRED series as CSV from `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<CODE>&cosd=2006-01-01` and writes every date and value as downloaded to `raw_<CODE>.csv`, from January 2006 to the latest month. Two things differ from FRED's file: the header row is renamed to `date,value`, and a month for which FRED gives no value is left out (none of the 25 series has such a month in this period). The two daily series (VIXCLS, VXEEMCLS) are downloaded as monthly averages of the daily closes, which FRED computes when `&fq=Monthly&fas=avg` is added to the address. The trade-weights table was saved from the Federal Reserve Board's page and converted to CSV by the same script.
 
 The analysis uses January 2006 to October 2026. The IMF commodity index ends in October 2026 on this download, so every calculation stops there. The November 2026 rows in the other files are kept as downloaded and are not used in any figure.
 
