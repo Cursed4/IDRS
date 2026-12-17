@@ -82,3 +82,17 @@ Raised by one reviewer only, left as they are:
 - The company card says "Revenue" where the page says "net sales": the owner's design names the card's fields; the page uses the company's own term.
 - The card's kicker differs from the page's topic line: to settle when the ASML piece is published.
 - End-of-line markers can overlap when two series end close together: not seen on any published chart; the labels are already kept apart.
+
+## 2026-12-17, ASML panel round 6 (v6, run 11): opinions on the site as a whole
+
+- **Tutor (8.1):** "unusually candid about limits and checkable to the last digit"; would show it to a colleague once the title error and the test are fixed. Wants tests as rigorous as the sums: a test on the level of a share is hard to fail when the denominator is surging.
+- **Finance professional (8.2):** the discipline on sources, limits and stated disproof is "better than most junior sell-side work"; wants full-year euros by region from the financial statements and a view on prepayments.
+- **Economist (7.6):** "reproducibility is exemplary; its tests need the same rigour as its sums." Season-neutral measures (trailing twelve months) should be standard wherever a series has year-end lumps.
+- **Fact-checker (8.6):** "unusually checkable: every number led back to a file and every file to a page." A count in a chart title was wrong because the script ranked a subset: any "largest", "most" or "number of times" in a title must be computed over every category in the file.
+- **Designer (7.8):** restrained and credible; "reads like a careful working paper; it needs a firmer edit for length" (about 26 phone screens). Three-column tables stretch to 884px beside a 720px text column; phone bar labels round away the decimals a title quotes; an estimated bar should not look like an exact one; a missing period should show as a gap.
+
+Asked for by more than one reviewer in round 6:
+- Season-neutral twelve-month figures beside any half-year or quarterly comparison (tutor, economist): done in v7 for ASML; a writing rule from now on (ops/lessons.md).
+- "Not published" must not be written for something merely absent from the documents used (tutor, finance professional, economist, fact-checker): corrected in v7; a writing rule.
+- Narrow tables should keep to the text width (designer; the same point was made about stretched tables in round 4): done in the shared code in run 11 (`.tbl.narrow`, tables of up to three columns whose data columns are numeric). It reaches the published pages at the next rebuild of `docs/`; check their tables then.
+- Year labels under a named-point axis ran together on a 320px chart ("232024"): fixed in the shared chart code in run 11 (found while checking v7, not by a reviewer).
