@@ -150,3 +150,10 @@ Asked for by more than one reviewer in round 9:
 - Designer: the download link sits on its own line under the source; the reference sets it on the same line.
 - Designer: prose lines run to about 90 characters at 1440px.
 - Tutor, economist, fact-checker (three of five): a reply in the argument strip must answer the objection with evidence, not point to a test further down.
+
+## Round 12 (ASML v12, run 14, 17 December 2026)
+- Tutor: the site looks serious, well sourced and restrained; it should keep its promise to publish the verdict on the tests in March 2027; pages written for readers of accounts should define basic terms (gross margin, operating margin, bookings) once.
+- Finance: data discipline and the published files and script are a real strength; pages would gain from fewer, sharper statistics and a clearer "so what".
+- Economist: discipline (scripted values, assertions, page references) far above typical work; tests should separate a claim from its nearest rival, not only from growth in step.
+- Fact-checker: every analytical table should have a download (two on the ASML page had none).
+- Designer: consistent, calm and credible; the main risk is dense numerical prose where a small table would read faster; tables have no `<caption>` for screen readers (asked before: generated table names).

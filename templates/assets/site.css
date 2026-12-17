@@ -171,6 +171,7 @@ aside{padding:0}
 .body-fig{max-width:884px;margin:28px 0}
 .tbl{overflow-x:auto;margin:0 0 18px;max-width:884px}
 .tbl.narrow{max-width:720px}
+.tnote{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--slate);max-width:884px;margin:-8px 0 22px}
 table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:500;color:var(--slate);border-bottom-color:var(--ink)}
@@ -233,8 +234,8 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
   td.n,th.n{padding-left:12px}
 }
 @media (max-width:360px){th,td{padding:8px 3px 8px 0}td.n,th.n{padding-left:8px}}
-/* a table of five or more years does not fit a 320px screen: leave out the earliest year there and say so */
+/* a table of five or more years does not fit a 320px screen: leave out the second-earliest year there (the text quotes the first and last) and say so */
 @media (max-width:360px){
-  .tbl.years th:nth-child(2):not([colspan]),.tbl.years td:nth-child(2){display:none}
-  .tbl.years::after{content:"The earliest year is left out on a screen this narrow. The data file has every year.";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
+  .tbl.years th:nth-child(3):not([colspan]),.tbl.years td:nth-child(3){display:none}
+  .tbl.years::after{content:"The second year is left out on a screen this narrow. The data file has every year.";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
 }
