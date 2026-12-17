@@ -641,6 +641,92 @@ WIN_ROWS = [[lab, f"{mean(f, WA):.2f}", f"{mean(f, WB):.2f}"] for k, lab, f in W
 VSPLIT_ROWS = [[y, f"{WV[y]:.4f}", f"{vsplit(y)[0]:.4f}", f"{vsplit(y)[1]:.4f}", f"{vsplit(y)[2]:.4f}"] for y in YEARS]
 
 
+# ---------- v6: the world's goods and services, China's exports and imports, the EU ----------
+Wv = lambda y, k: WLD[(y, k)]
+wgdp = lambda y: Wv(y, "NY.GDP.MKTP.CD")
+cn = lambda y, k: X[("CHN", y, k)]
+wgoods = lambda y: 100 * sum(Wv(y, k) for k in GOODS) / wgdp(y)
+wserv = lambda y: 100 * sum(Wv(y, k) for k in SERV) / wgdp(y)
+wgoods_x = lambda y: 100 * sum(Wv(y, k) - cn(y, k) for k in GOODS) / (wgdp(y) - cn(y, "NY.GDP.MKTP.CD"))
+wserv_x = lambda y: 100 * sum(Wv(y, k) - cn(y, k) for k in SERV) / (wgdp(y) - cn(y, "NY.GDP.MKTP.CD"))
+wtrade_x = lambda y: 100 * sum(Wv(y, k) - cn(y, k) for k in TRADE) / (wgdp(y) - cn(y, "NY.GDP.MKTP.CD"))
+cn_on_wx = lambda y: 100 * sum(cn(y, k) for k in TRADE) / (wgdp(y) - cn(y, "NY.GDP.MKTP.CD"))
+cn_ex = lambda y: 100 * cn(y, "NE.EXP.GNFS.CD") / cn(y, "NY.GDP.MKTP.CD")
+cn_im = lambda y: 100 * cn(y, "NE.IMP.GNFS.CD") / cn(y, "NY.GDP.MKTP.CD")
+EU27 = ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA",
+        "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"]
+EUM = [c for c in VPANEL if c in EU27]
+NEU = [c for c in VPANEL if c not in EU27]
+NEUH = [c for c in NEU if c not in ("SGP", "HKG", "CHE")]
+assert len(EUM) == 27
+W6 = [
+    ("wg", wgoods), ("ws6", wserv), ("wgx", wgoods_x), ("wsx", wserv_x), ("wtx", wtrade_x), ("cnwx", cn_on_wx),
+    ("cnex", cn_ex), ("cnim", cn_im),
+    ("cngv", lambda y: goods_vol_share("CHN", y)), ("cngval", lambda y: ratio(["CHN"], y, GOODS)),
+    ("mval", lambda y: ratio(VPANEL, y, TRADE)),
+    ("eu", lambda y: vreal(EUM, y)), ("neu", lambda y: vreal(NEU, y)), ("neuh", lambda y: vreal(NEUH, y)),
+    ("usa", lambda y: vreal(["USA"], y)),
+]
+for k, f in W6:
+    put(f"{k}_a", r1(mean(f, WA)))
+    put(f"{k}_b", r1(mean(f, WB)))
+    put(f"{k}_d", r1(r1(mean(f, WB)) - r1(mean(f, WA))))
+put("n_eu", len(EUM), 0); put("n_neu", len(NEU), 0)
+put("eu_kwt", r1(100 * mean(lambda y: gdp(EUM, y, "NY.GDP.MKTP.KD") / gdp(VPANEL, y, "NY.GDP.MKTP.KD"), WB), 0), 0)
+put("among6_a", r1(r1(mean(wtrade_x, WA)) - r1(mean(cn_on_wx, WA))))
+put("among6_b", r1(r1(mean(wtrade_x, WB)) - r1(mean(cn_on_wx, WB))))
+# China's goods: fall in volume (UNCTAD index) and in value, % of the 2006-08 level, from the rounded figures
+put("cngv_fallpct", r1(100 * (1 - r1(mean(lambda y: goods_vol_share("CHN", y), WB)) / r1(mean(lambda y: goods_vol_share("CHN", y), WA))), 0), 0)
+put("cngval_fallpct", r1(100 * (1 - r1(mean(lambda y: ratio(["CHN"], y, GOODS), WB)) / r1(mean(lambda y: ratio(["CHN"], y, GOODS), WA))), 0), 0)
+for c in ("FRA", "DEU"):
+    put(f"gv_{c.lower()}_a", r1(mean(lambda y: goods_vol_share(c, y), WA))); put(f"gv_{c.lower()}_b", r1(mean(lambda y: goods_vol_share(c, y), WB)))
+    put(f"gval_{c.lower()}_a", r1(mean(lambda y: ratio([c], y, GOODS), WA))); put(f"gval_{c.lower()}_b", r1(mean(lambda y: ratio([c], y, GOODS), WB)))
+# size: move China along each fitted line by its own growth in dollar GDP, 2008 to 2024
+growth = X[("CHN", END, "NY.GDP.MKTP.CD")] / X[("CHN", PEAK, "NY.GDP.MKTP.CD")]
+put("cn_gdp_x", r1(growth))
+moved = [T[PEAK]["china"] * growth ** size_line(y, fl)[1] for y in (PEAK, END) for fl in (50e9, 100e9, 250e9)]
+put("mv_lo", r1(min(moved))); put("mv_hi", r1(max(moved)))
+put("sz_part_lo", r1(r1(T[PEAK]["china"]) - r1(max(moved)))); put("sz_part_hi", r1(r1(T[PEAK]["china"]) - r1(min(moved))))
+put("cn_fall_0824", r1(r1(T[PEAK]["china"]) - r1(T[END]["china"])))
+for c in ("USA", "JPN"):
+    put(f"{c.lower()}_2024", r1(ratio([c], END, TRADE)))
+    pr = [size_line(END, fl)[2] * (X[(c, END, "NY.GDP.MKTP.CD")] / X[("CHN", END, "NY.GDP.MKTP.CD")]) ** size_line(END, fl)[1] for fl in (50e9, 100e9, 250e9)]
+    put(f"{c.lower()}_pr_lo", r1(min(pr), 0), 0); put(f"{c.lower()}_pr_hi", r1(max(pr), 0), 0)
+    assert ratio([c], END, TRADE) < min(pr)
+# the measured economies' share of world output at 2015 prices, and China's share of the rest in 2006-08
+put("m_kwt_b", r1(100 - mean(lambda y: vsplit(y)[2], WB), 0), 0)
+put("cn_of_rest_a", r1(mean(lambda y: cn_kshare(y) / vsplit(y)[2] * 100, WA), 0), 0)
+put("n_val_cd", len([c for c in ECON if has(c, REAL, YEARS)]), 0)
+# (2) the second disproof line: world goods trade outside China below every year since 2010
+GLINE = 43.0
+assert GLINE < min(wgoods_x(y) for y in range(2010, END + 1))
+put("gline", GLINE)
+put("gx_lo", r1(min(wgoods_x(y) for y in range(2010, END + 1))))
+put("gx_lo_year", min(range(2010, END + 1), key=wgoods_x))
+put("gx_hi", r1(max(wgoods_x(y) for y in range(2010, END + 1)))); put("gx_hi_year", max(range(2010, END + 1), key=wgoods_x))
+put("us_kwt_b", r1(100 * mean(lambda y: X[("USA", y, "NY.GDP.MKTP.KD")] / gdp(VPANEL, y, "NY.GDP.MKTP.KD"), WB), 0), 0)
+put("gx_2020", r1(wgoods_x(2020))); put("gx_2024", r1(wgoods_x(END)))
+put("cnex_2025", r1(cn_ex(2025))); put("cnim_2025", r1(cn_im(2025)))
+
+T6 = [("Volume, 2015 prices", None),
+      ("World", "w_vol"), (f"{len(VPANEL)} measured economies", "m_vol"), ("Rest of world", "r_vol"),
+      ("Value, current US$", None),
+      ("World", "w_val"), ("World, goods", "wg"), ("World excl. China, goods", "wgx"), ("World, services", "ws6"),
+      ("China", "cn_val")]
+rows6 = []
+for lab, k in T6:
+    if k is None:
+        rows6.append(f"| **{lab}** | | | |")
+    else:
+        rows6.append(f"| {lab} | {V[k + '_a']} | {V[k + '_b']} | {float(V[k + '_d']):+.1f} |".replace("-", "−"))
+V["table_windows"] = "| % of GDP | 2006–08 | 2022–24 | Change |\n|---|---:|---:|---:|\n" + "\n".join(rows6)
+FN = dict(W6); FN.update({k: f for k, _, f in WIN})
+WIN_ROWS = [[(grp + ": " if grp else "") + lab, f"{mean(FN[k], WA):.2f}", f"{mean(FN[k], WB):.2f}"] for grp, (lab, k) in
+            zip(["volume"] * 4 + ["value"] * 6, T6) if k]
+GOODS_ROWS = [[y, f"{wgoods(y):.4f}", f"{wgoods_x(y):.4f}", f"{wserv(y):.4f}"] for y in YEARS]
+CHINA_ROWS = [[y, f"{cn_ex(y):.4f}", f"{cn_im(y):.4f}"] for y in range(START, 2026)]
+
+
 # ---------- write chart files ----------
 def write_csv(name, header, rws):
     with open(os.path.join(DATA, name), "w", newline="") as f:
@@ -656,6 +742,8 @@ write_csv("chart_goods_services.csv", ["year", "goods_excluding_china", "service
 write_csv("chart_world.csv", ["year", "volume_2015_prices", "value_current_prices"],
           [[y, f"{WV[y]:.4f}", f"{WS[y]:.4f}"] for y in WY])
 write_csv("table_windows.csv", ["series_pct_of_gdp", "average_2006_2008", "average_2022_2024"], WIN_ROWS)
+write_csv("chart_goods_world.csv", ["year", "world_goods", "world_goods_excluding_china", "world_services"], GOODS_ROWS)
+write_csv("chart_china.csv", ["year", "china_exports", "china_imports"], CHINA_ROWS)
 write_csv("chart_volume_split.csv", ["year", "world_volume", "measured_economies_volume", "rest_of_world_estimated_volume", "rest_of_world_weight_pct"], VSPLIT_ROWS)
 write_csv("table_size_line.csv", ["gdp_floor_usd_bn", "n_2008", "slope_2008", "china_predicted_2008", "n_2024", "slope_2024", "china_predicted_2024"], SIZE_ROWS)
 write_csv("panel_economies.csv", ["iso3", "economy", "in_value_panel", "in_volume_panel"],

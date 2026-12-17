@@ -89,3 +89,25 @@ Main points:
 - **Economist:** size is the mechanical null for China (large economies trade less; size alone predicts China at 46–50%, against 38%); treat import substitution as the residual.
 - **Finance, economist:** the "price" index is goods and services, value share over volume share (an implied deflator ratio), not a goods price; reconcile the headline ratio (60.4%) with summed totals (60.9%).
 - **Designer:** label 2008 on the China chart; first table to 720px; the answer is stated four times before the evidence; "4.03" and decomposition language; "2022–24" breaks across lines; first year and 2008 unlabelled on the lead chart's axis; subheads at phone widths outrank chart titles.
+
+## Round 5 (17 December 2026, run 20, v5)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.4 |
+| Finance professional | 7.4 |
+| Sceptical academic economist | 7.3 |
+| Fact-checker | 7.4 |
+| Editorial and visual designer | 7.4 |
+| **Average** | **7.38** |
+
+Not published. v5 reframed the page on three-year averages and split the world volume total into 126 measured economies (52.7→60.5) and the rest of the world, mostly China (67.4→43.0), with a size test and a two-leg disproof test. Every reviewer reproduced the figures (fact-checker: about 60 figures with independent code, all matching to the displayed decimal; one raw row checked against the API before it returned 502s). Not arithmetic errors, but listed by the fact-checker under (a): "126 economies with constant-price trade in every year" (129 qualify on those series; the 126 also need current-price data); "78% of world GDP in 2024" is current dollars (75.4% at the 2015 prices the lead chart uses, so a reader adds 78 + 24 = 102); chart 2's screen-reader text names "the whole panel", not drawn. Wording: "the Gulf states" are in the rest (Saudi Arabia, Oman and Bahrain are measured); "every comparison is between averages" (chart titles, size test and test lines use single years); "goods included" (goods only in value, for the 110, +0.5); "Partly" for trade with China (the mirror says all of the value rise); "nearly a fifth" is at 2015 prices (16.7% in dollars); Kee and Tang study processing exporters in 2000–07.
+
+Main points:
+- **Economist, tutor, finance:** the size test has no power. Prediction bands run from about 17% to over 140%; the 2024 slope is insignificant at $50bn and $100bn; the US (25.0 against 41–59) and Japan sit below the same line. Moving China along a fixed line (its dollar GDP grew 4.0×) takes 56.7% to 38.8–52.9%: size could account for 4 to 18 of the 18.7 points, all of it on the 2008 line at $250bn. The sentence "from above to below the line" is noise.
+- **Economist, finance:** the measured rise is mostly the EU (27 members 75.4→100.1, much of it trade among members); outside the EU 45.2→49.4; outside the EU and hubs 40.5→44.3; the 75 non-high-income flat.
+- **Economist, tutor:** the price rival is not tested for China (a dollar ratio is what prices move). UNCTAD goods volume at 2015 prices: China 40.9→31.0 against 59.5→33.2 in value, so perhaps half is relative prices. Measured economies in value 57.1→61.9 is the fair price test.
+- **Tutor:** answer the title for the world: world goods (WLD sums) 49.0→46.2, services 12.1→14.4; all of the goods fall is China's.
+- **Finance:** the China leg (above 42%) would be triggered by an export boom that fits the hypothesis; use imports. China exports 32.1→20.4 (2008→2024), imports 24.6→17.5; 2025 21.1 and 16.9.
+- **Economist:** the disproof line needs a 2.4-point fall; a US-only tariff shock would move the group by under a point; say what a rebase of constant prices does (2008 prices 58.5→68.4; 2023 prices 53.2→61.2: the rise survives).
+- **Designer:** 2008 labels collide with lines; shade the two windows; draw the 58.0% line; h3 headings directly over longer chart titles; table headers break at 320 ("2006–/08"); chart 2's title ("moved with prices around its pre-crisis level") contradicts the averages (+3.7).

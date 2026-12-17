@@ -1,0 +1,181 @@
+{
+ "lead": "goods",
+ "charts": [
+  {
+   "id": "goods",
+   "type": "line",
+   "title": "Without China, goods trade takes the same share of output as in 2006–08; the world’s small fall is China’s, and services have grown",
+   "sub": "Goods (customs basis) and services (balance of payments) exports plus imports, % of GDP, current US dollars, 2000 to 2024. World Bank world totals; ‘without China’ subtracts China’s figures from the world’s.",
+   "source": "World Bank, World Development Indicators (TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, BX.GSR.NFSV.CD, BM.GSR.NFSV.CD, NY.GDP.MKTP.CD; world aggregate and China); IDRS calculations. Read 17 Dec 2026.",
+   "alt": "Line chart of world goods trade, world goods trade without China and world services trade as shares of GDP, 2000 to 2024, with the windows 2006–08 and 2022–24 shaded.",
+   "file": "chart_goods_world.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "world_goods_excluding_china",
+     "name": "Goods excl. China"
+    },
+    {
+     "col": "world_goods",
+     "name": "Goods, world"
+    },
+    {
+     "col": "world_services",
+     "name": "Services, world"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "bands": [
+    {
+     "from": "2006",
+     "to": "2008",
+     "label": "2006–08"
+    },
+    {
+     "from": "2022",
+     "to": "2024",
+     "label": "2022–24"
+    }
+   ],
+   "labels": []
+  },
+  {
+   "id": "split",
+   "type": "line",
+   "title": "In volume, the 126 measured economies trade more of their output than before 2008; the rest of the world, mostly China, trades far less",
+   "sub": "Exports plus imports of goods and services at 2015 prices, % of GDP, 2000 to 2024. Measured: the 126 economies with complete constant-price and current-price data. Rest of world: the World Bank’s world total less those economies; mostly China, and mostly estimated.",
+   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD, by economy and world aggregate); IDRS calculations. Read 17 Dec 2026.",
+   "alt": "Line chart of trade volume as a share of GDP, 2000 to 2024, for the measured economies, the world and the rest of the world, with the windows 2006–08 and 2022–24 shaded.",
+   "file": "chart_volume_split.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "measured_economies_volume",
+     "name": "126 measured"
+    },
+    {
+     "col": "rest_of_world_estimated_volume",
+     "name": "Rest of world"
+    },
+    {
+     "col": "world_volume",
+     "name": "World"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "labels": [],
+   "bands": [
+    {
+     "from": "2006",
+     "to": "2008",
+     "label": "2006–08"
+    },
+    {
+     "from": "2022",
+     "to": "2024",
+     "label": "2022–24"
+    }
+   ]
+  },
+  {
+   "id": "china",
+   "type": "line",
+   "title": "China’s exports and imports have both fallen by a third or more as shares of its GDP since 2006–08",
+   "sub": "China’s exports and imports of goods and services, % of GDP, current US dollars, 2000 to 2025.",
+   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD; China); IDRS calculations. Read 17 Dec 2026.",
+   "alt": "Line chart of China’s exports and imports as shares of its GDP, 2000 to 2025, with the window 2006–08 shaded.",
+   "file": "chart_china.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "china_exports",
+     "name": "Exports"
+    },
+    {
+     "col": "china_imports",
+     "name": "Imports"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "bands": [
+    {
+     "from": "2006",
+     "to": "2008",
+     "label": "2006–08"
+    },
+    {
+     "from": "2022",
+     "to": "2024",
+     "label": "2022–24"
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "spark": {
+  "file": "chart_goods_world.csv",
+  "x": "year",
+  "col": "world_goods_excluding_china",
+  "name": "Goods trade outside China, % of GDP",
+  "fmt": {
+   "dec": 1,
+   "suffix": "%"
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_goods_world.csv",
+   "label": "Goods and services trade, world and without China",
+   "note": "% of GDP, 2000 to 2024, CSV"
+  },
+  {
+   "file": "table_windows.csv",
+   "label": "Averages for 2006–08 and 2022–24",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_volume_split.csv",
+   "label": "Trade volume: measured economies, rest of world, world",
+   "note": "% of GDP, 2000 to 2024, CSV"
+  },
+  {
+   "file": "chart_china.csv",
+   "label": "China’s exports and imports",
+   "note": "% of GDP, 2000 to 2025, CSV"
+  },
+  {
+   "file": "table_size_line.csv",
+   "label": "The size lines",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_world.csv",
+   "label": "World trade, value and volume",
+   "note": "% of world GDP, 1990 to 2024, CSV"
+  },
+  {
+   "file": "panel_economies.csv",
+   "label": "Economies in each panel",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_wdi_countries.csv",
+   "label": "All World Bank series by economy",
+   "note": "1990 to 2025, CSV"
+  },
+  {
+   "file": "raw_wdi_world.csv",
+   "label": "World Bank world aggregates",
+   "note": "CSV"
+  }
+ ]
+}
