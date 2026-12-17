@@ -1,0 +1,53 @@
+key,value,unit,period,document,where
+backlog,39,EUR billion (as rounded by ASML),end of 2023,ASML press release 24 Jan 2024 (Euronext),CEO statement
+backlog,35938,EUR million,end of 2024,ASML press release 28 Jan 2026 (Euronext),summary table
+backlog,38797,EUR million,end of 2025,ASML press release 28 Jan 2026 (Euronext),summary table
+euv_system_sales,8.3,EUR billion,FY2024,ASML results presentation 29 Jan 2025,page 7
+euv_systems_recognised,44,systems,FY2024,ASML results presentation 29 Jan 2025,page 7
+duv_system_sales,12.8,EUR billion,FY2024,ASML results presentation 29 Jan 2025,page 7
+duv_systems_recognised,374,systems,FY2024,ASML results presentation 29 Jan 2025,page 7
+metrology_inspection_sales,646,EUR million,FY2024,ASML results presentation 29 Jan 2025,page 7
+euv_system_sales,11.6,EUR billion,FY2025,ASML press conference presentation 28 Jan 2026,page 24
+euv_systems_recognised,48,systems,FY2025,ASML press conference presentation 28 Jan 2026,page 24
+duv_system_sales,12.0,EUR billion,FY2025,ASML press conference presentation 28 Jan 2026,page 24
+duv_systems_recognised,279,systems,FY2025,ASML press conference presentation 28 Jan 2026,page 24
+metrology_inspection_sales,825,EUR million,FY2025,ASML press conference presentation 28 Jan 2026,page 24
+new_systems,300,systems,FY2025,ASML press release 28 Jan 2026 (Euronext),summary table
+used_systems,27,systems,FY2025,ASML press release 28 Jan 2026 (Euronext),summary table
+returned_to_shareholders,8.5,EUR billion,FY2025,ASML press conference presentation 28 Jan 2026,page 24
+dividend_per_share,7.50,EUR,FY2025,ASML press conference presentation 28 Jan 2026,page 28
+guidance_2026_sales_low,34,EUR billion,issued 28 Jan 2026,ASML press release 28 Jan 2026 (Euronext),headline
+guidance_2026_sales_high,39,EUR billion,issued 28 Jan 2026,ASML press release 28 Jan 2026 (Euronext),headline
+guidance_2026_sales_low,36,EUR billion,issued 15 Apr 2026,ASML press release 15 Apr 2026 (Euronext),headline
+guidance_2026_sales_high,40,EUR billion,issued 15 Apr 2026,ASML press release 15 Apr 2026 (Euronext),headline
+guidance_2026_sales_low,43,EUR billion,issued 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),headline
+guidance_2026_sales_high,45,EUR billion,issued 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),headline
+guidance_2026_sales_low,44,EUR billion,issued 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),headline
+guidance_2026_sales_high,45,EUR billion,issued 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),headline
+guidance_2026_gross_margin,56,% (around),issued 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),headline
+guidance_q4_2026_sales_low,14.2,EUR billion,issued 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),headline
+guidance_q4_2026_sales_high,15.2,EUR billion,issued 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),headline
+opportunity_2030_sales_low,44,EUR billion,restated 28 Jan 2026,ASML press conference presentation 28 Jan 2026,page 10
+opportunity_2030_sales_high,60,EUR billion,restated 28 Jan 2026,ASML press conference presentation 28 Jan 2026,page 10
+capacity_2026_low_na_euv,65,systems (around),stated 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),CEO statement
+capacity_2026_duv_immersion,130,systems (around),stated 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),CEO statement
+capacity_increase_2027,30,% planned increase on 2026,stated 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),CEO statement
+weighted_average_shares_basic,383.1,million shares,Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),page 6
+nikon_precision_equipment_revenue,167.2,JPY billion,year to March 2026,Nikon Consolidated Financial and Business Data for the year ended March 31 2026,section 1
+nikon_average_eur_rate,175,JPY per EUR,year to March 2026,Nikon Consolidated Financial and Business Data for the year ended March 31 2026,section 2
+canon_industrial_sales,361128,JPY million,FY2025,Canon FY2025 Results Supplementary Data,section 1
+canon_average_eur_rate,169.41,JPY per EUR,FY2025,Canon FY2025 Results Supplementary Data,section 1
+sales_bridge_exe,0.7,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
+sales_bridge_nxe,2.6,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
+sales_bridge_arf_immersion,0.6,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
+sales_bridge_arf_dry,-0.3,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
+sales_bridge_krf_iline,-1.1,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
+sales_bridge_metrology_inspection,0.2,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
+sales_bridge_service,1.7,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
+gain_on_equity_investments,509.7,EUR million,Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),page 2
+payroll_and_temporary_fte_text,45500,employees (FTE; "more than"),stated 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),About ASML
+temporary_fte,1078,FTE,end of Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),page 3
+buyback_programme,12,EUR billion (up to; to be executed by 31 Dec 2028),announced 28 Jan 2026,ASML press release 28 Jan 2026 (Euronext),headline
+capital_markets_day,2027-06-10,date on which ASML says it will update its longer-term views,stated 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),CEO statement
+exe_systems_recognised,4,systems,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55)
+nxe_systems_recognised,44,systems,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55)

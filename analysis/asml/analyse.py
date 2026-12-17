@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""ASML company deep dive.
+
+Reads the raw files in docs/data/asml/ (raw_*.csv, written by fetch.py or typed from the source documents,
+see docs/data/asml/SOURCES.md) and writes the chart CSVs next to them, plus values.json and company.json in
+content/companies/asml/. Python standard library only. Run from the repository root:
+
+    python analysis/asml/analyse.py
+
+All ASML figures are US GAAP, in euros, for fiscal years ending 31 December. Canon's fiscal year is the calendar
+year; Nikon's ends on 31 March, so "Nikon 2025" below means its year to March 2026 (nine of twelve months in 2025).
+"""
+import csv
+import json
+import os
+
+SLUG = "asml"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA = os.path.join(ROOT, "docs", "data", SLUG)
+PIECE = os.path.join(ROOT, "content", "companies", SLUG)
+YEARS = ["2021", "2022", "2023", "2024", "2025"]
+
+
+def rows(name):
+    with open(os.path.join(DATA, name), newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_csv(name, header, body):
+    with open(os.path.join(DATA, name), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
+        w.writerows(body)
+
+
+def n0(x):  # 12,345
+    return f"{x:,.0f}"
+
+
+def f1(x):
+    return f"{x:.1f}"
+
+
+def pct(a, b, dec=1):
+    """Percentage change from b to a."""
+    return 100 * (a / b - 1)
+
+
+def agree(shown_a, shown_b, exact_a, exact_b, dec=0):
+    """A change quoted next to two rounded figures must be the same whether it is worked out from the rounded
+    figures shown or from the unrounded ones. Fails loudly otherwise, so the sentence gets reworded."""
+    r1, r2 = round(pct(shown_a, shown_b), dec), round(pct(exact_a, exact_b), dec)
+    assert r1 == r2, f"rounded figures {shown_a}, {shown_b} give {r1}, exact give {r2}"
+    return r2
+
+
+v = {}
+
+# ------------------------------------------------------------------ annual, FY2021 to FY2025
+annual = {r["fiscal_year"]: {k: float(x) for k, x in r.items() if k != "fiscal_year" and x != ""} for r in rows("raw_asml_annual.csv")}
+enduse = {r["fiscal_year"]: {k: float(x) for k, x in r.items() if k != "fiscal_year"} for r in rows("raw_asml_enduse.csv")}
+quarterly = {r["quarter"]: {k: float(x) for k, x in r.items() if k not in ("quarter", "latest_release_used") and x != ""} for r in rows("raw_asml_quarterly.csv")}
+QS = sorted(quarterly)
+
+for y in YEARS:  # the end-use chart was read from an image: its three parts must add up to the printed total and to the text table
+    e = enduse[y]
+    assert e["installed_base_management"] + e["logic_systems"] + e["memory_systems"] == e["total_net_sales_label"] == annual[y]["total_net_sales"], y
+    annual[y]["service"] = e["installed_base_management"]
+    annual[y]["systems"] = e["logic_systems"] + e["memory_systems"]
+
+# FY2025 cash flow is the sum of the four quarters in the statements (the five-year deck table stops at FY2024)
+q25 = [quarterly[f"2025Q{i}"] for i in (1, 2, 3, 4)]
+annual["2025"]["cash_from_operations"] = round(sum(q["cash_from_operations"] for q in q25))
+annual["2025"]["capex_ppe_and_intangibles"] = round(sum(q["purchase_ppe"] + q["purchase_intangibles"] for q in q25))
+annual["2025"]["free_cash_flow"] = round(sum(q["cash_from_operations"] + q["purchase_ppe"] + q["purchase_intangibles"] for q in q25))
+# cross-checks between the quarterly statements and the five-year table
+for y in ("2023", "2024", "2025"):
+    qq = [quarterly[f"{y}Q{i}"] for i in (1, 2, 3, 4)]
+    assert abs(sum(q["total_net_sales"] for q in qq) - annual[y]["total_net_sales"]) < 1.5, y
+    assert sum(q["litho_units"] for q in qq) == annual[y]["litho_units"], y
+    assert abs(sum(q["net_bookings"] for q in qq) - annual[y]["net_bookings"]) <= 1.5, y
+    assert abs(sum(q["net_system_sales"] for q in qq) - annual[y]["systems"]) < 1.5, y
+for y in ("2023", "2024"):
+    qq = [quarterly[f"{y}Q{i}"] for i in (1, 2, 3, 4)]
+    assert abs(sum(q["cash_from_operations"] for q in qq) - annual[y]["cash_from_operations"]) < 1.5, y
+
+for y in YEARS:
+    a = annual[y]
+    a["op_margin"] = 100 * a["income_from_operations"] / a["total_net_sales"]
+    a["net_margin"] = 100 * a["net_income"] / a["total_net_sales"]
+    a["rd_pct"] = -100 * a["rd_costs"] / a["total_net_sales"]
+    a["service_share"] = 100 * a["service"] / a["total_net_sales"]
+    a["rev_per_system"] = a["systems"] / a["litho_units"]
+    a["book_to_bill"] = a["net_bookings"] / a["systems"]
+    yy = y[2:]
+    v[f"sales_{yy}"] = n0(a["total_net_sales"])
+    v[f"sales_bn_{yy}"] = f1(a["total_net_sales"] / 1000)
+    v[f"systems_{yy}"] = n0(a["systems"])
+    v[f"service_{yy}"] = n0(a["service"])
+    v[f"gm_{yy}"] = f1(a["gross_margin_pct"])
+    v[f"opm_{yy}"] = f1(a["op_margin"])
+    v[f"ni_{yy}"] = n0(a["net_income"])
+    v[f"eps_{yy}"] = f"{a['eps_basic']:.2f}"
+    v[f"units_{yy}"] = n0(a["litho_units"])
+    v[f"bookings_{yy}"] = n0(a["net_bookings"])
+    v[f"bookings_bn_{yy}"] = f1(a["net_bookings"] / 1000)
+    v[f"fcf_{yy}"] = n0(a["free_cash_flow"])
+    v[f"rd_{yy}"] = n0(-a["rd_costs"])
+    v[f"rd_pct_{yy}"] = f1(a["rd_pct"])
+    v[f"rev_per_system_{yy}"] = f1(a["rev_per_system"])
+    v[f"btb_{yy}"] = f"{a['book_to_bill']:.2f}"
+
+A21, A22, A23, A24, A25 = (annual[y] for y in YEARS)
+v["sales_growth_21_25"] = f"{agree(32.7, 18.6, A25['total_net_sales'], A21['total_net_sales']):.0f}"
+v["sales_growth_25"] = f1(pct(A25["total_net_sales"], A24["total_net_sales"]))
+v["sales_growth_24"] = f1(pct(A24["total_net_sales"], A23["total_net_sales"]))
+v["sales_growth_23"] = f1(pct(A23["total_net_sales"], A22["total_net_sales"]))
+v["sales_growth_22"] = f1(pct(A22["total_net_sales"], A21["total_net_sales"]))
+v["ni_growth_25"] = f1(pct(A25["net_income"], A24["net_income"]))
+v["opm_change_25"] = f1(round(A25["op_margin"], 1) - round(A24["op_margin"], 1))
+v["units_growth_21_25"] = f1(pct(A25["litho_units"], A21["litho_units"]))
+v["units_change_25"] = f"{-pct(A25['litho_units'], A24['litho_units']):.0f}"
+v["systems_growth_21_25"] = f"{pct(A25['systems'], A21['systems']):.0f}"
+v["systems_growth_25"] = f1(pct(A25["systems"], A24["systems"]))
+v["service_growth_21_25"] = f"{pct(A25['service'], A21['service']):.0f}"
+v["service_growth_25"] = f1(pct(A25["service"], A24["service"]))
+v["rev_per_system_growth_21_25"] = f"{pct(round(A25['rev_per_system'], 1), round(A21['rev_per_system'], 1)):.0f}"
+gms = [annual[y]["gross_margin_pct"] for y in YEARS]
+v["gm_min"], v["gm_max"] = f1(min(gms)), f1(max(gms))
+v["gm_range"] = f1(max(gms) - min(gms))
+v["gm_min_year"] = YEARS[gms.index(min(gms))]
+v["gm_max_year"] = YEARS[gms.index(max(gms))]
+books = [annual[y]["net_bookings"] for y in YEARS]
+v["bookings_min_bn"], v["bookings_max_bn"] = f1(min(books) / 1000), f1(max(books) / 1000)
+v["bookings_min_year"], v["bookings_max_year"] = YEARS[books.index(min(books))], YEARS[books.index(max(books))]
+v["bookings_fall_22_24"] = f"{-pct(A24['net_bookings'], A22['net_bookings']):.0f}"
+v["bookings_rise_25"] = f"{pct(A25['net_bookings'], A24['net_bookings']):.0f}"
+v["sales_rise_22_24"] = f"{pct(A24['total_net_sales'], A22['total_net_sales']):.0f}"
+# what the increase in sales from FY2021 to FY2025 was made of
+inc = A25["total_net_sales"] - A21["total_net_sales"]
+v["inc_21_25"] = n0(inc)
+v["inc_logic"] = n0(enduse["2025"]["logic_systems"] - enduse["2021"]["logic_systems"])
+v["inc_memory"] = n0(enduse["2025"]["memory_systems"] - enduse["2021"]["memory_systems"])
+v["inc_service"] = n0(A25["service"] - A21["service"])
+v["inc_logic_share"] = f"{100 * (enduse['2025']['logic_systems'] - enduse['2021']['logic_systems']) / inc:.0f}"
+v["inc_memory_share"] = f"{100 * (enduse['2025']['memory_systems'] - enduse['2021']['memory_systems']) / inc:.0f}"
+v["inc_service_share"] = f"{100 * (A25['service'] - A21['service']) / inc:.0f}"
+v["service_share_25"] = f1(A25["service_share"])
+v["service_share_21"] = f1(A21["service_share"])
+v["logic_share_25"] = f"{100 * enduse['2025']['logic_systems'] / A25['total_net_sales']:.0f}"
+v["memory_share_25"] = f"{100 * enduse['2025']['memory_systems'] / A25['total_net_sales']:.0f}"
+v["service_share_25_0"] = f"{A25['service_share']:.0f}"
+assert int(v["logic_share_25"]) + int(v["memory_share_25"]) + int(v["service_share_25_0"]) == 100
+v["fcf_5y"] = n0(sum(annual[y]["free_cash_flow"] for y in YEARS))
+v["ni_5y"] = n0(sum(annual[y]["net_income"] for y in YEARS))
+v["fcf_to_ni_5y"] = f"{100 * sum(annual[y]['free_cash_flow'] for y in YEARS) / sum(annual[y]['net_income'] for y in YEARS):.0f}"
+v["inv_21"], v["inv_24"] = n0(A21["inventories"]), n0(A24["inventories"])
+v["cfo_23"], v["cfo_24"] = n0(A23["cash_from_operations"]), n0(A24["cash_from_operations"])
+v["fcf_min"] = n0(min(annual[y]["free_cash_flow"] for y in YEARS))
+v["fcf_max"] = n0(max(annual[y]["free_cash_flow"] for y in YEARS))
+v["fcf_min_year"] = min(YEARS, key=lambda y: annual[y]["free_cash_flow"])
+v["fcf_max_year"] = max(YEARS, key=lambda y: annual[y]["free_cash_flow"])
+
+# ------------------------------------------------------------------ other typed facts
+other = {}
+for r in rows("raw_asml_other.csv"):
+    other.setdefault(r["key"], []).append((r["period"], float(r["value"]) if r["key"] != "capital_markets_day" else r["value"]))
+
+
+def o(key, period=None):
+    for p, x in other[key]:
+        if period is None or p == period:
+            return x
+    raise KeyError((key, period))
+
+
+backlog24, backlog25 = o("backlog", "end of 2024"), o("backlog", "end of 2025")
+v["backlog_24"], v["backlog_25"] = n0(backlog24), n0(backlog25)
+v["backlog_bn_25"] = f1(backlog25 / 1000)
+v["backlog_cover_25"] = f1(backlog25 / A25["systems"])
+v["backlog_cover_months_25"] = f"{12 * backlog25 / A25['systems']:.0f}"
+# backlog identity: opening backlog + bookings - system sales, against the reported closing backlog
+v["backlog_implied_25"] = n0(backlog24 + A25["net_bookings"] - A25["systems"])
+v["backlog_gap_25"] = n0(backlog24 + A25["net_bookings"] - A25["systems"] - backlog25)
+
+euv24, euv25 = o("euv_system_sales", "FY2024"), o("euv_system_sales", "FY2025")
+duv24, duv25 = o("duv_system_sales", "FY2024"), o("duv_system_sales", "FY2025")
+ne24, ne25 = o("euv_systems_recognised", "FY2024"), o("euv_systems_recognised", "FY2025")
+nd24, nd25 = o("duv_systems_recognised", "FY2024"), o("duv_systems_recognised", "FY2025")
+mi25 = o("metrology_inspection_sales", "FY2025")
+v["euv_sales_24"], v["euv_sales_25"] = f1(euv24), f1(euv25)
+v["duv_sales_24"], v["duv_sales_25"] = f1(duv24), f1(duv25)
+v["euv_n_24"], v["euv_n_25"] = n0(ne24), n0(ne25)
+v["duv_n_24"], v["duv_n_25"] = n0(nd24), n0(nd25)
+v["mi_sales_25"] = n0(mi25)
+v["euv_per_system_24"] = f"{1000 * euv24 / ne24:.0f}"
+v["euv_per_system_25"] = f"{1000 * euv25 / ne25:.0f}"
+v["duv_per_system_24"] = f"{1000 * duv24 / nd24:.0f}"
+v["duv_per_system_25"] = f"{1000 * duv25 / nd25:.0f}"
+v["euv_per_system_growth"] = f"{pct(round(1000 * euv25 / ne25), round(1000 * euv24 / ne24)):.0f}"
+v["euv_vs_duv_price"] = f1(round(1000 * euv25 / ne25) / round(1000 * duv25 / nd25))
+v["euv_sales_growth_25"] = f"{pct(euv25, euv24):.0f}"
+v["duv_sales_fall_25"] = f"{-pct(duv25, duv24):.0f}"
+v["returned_25"] = f1(o("returned_to_shareholders"))
+v["dividend_25"] = f"{o('dividend_per_share'):.2f}"
+for k in ("exe", "nxe", "arf_immersion", "arf_dry", "krf_iline", "metrology_inspection", "service"):
+    v[f"bridge_{k}"] = f1(abs(o(f"sales_bridge_{k}")))
+bridge_sum = sum(o(f"sales_bridge_{k}") for k in ("exe", "nxe", "arf_immersion", "arf_dry", "krf_iline", "metrology_inspection", "service"))
+assert abs(bridge_sum - (A25["total_net_sales"] - A24["total_net_sales"]) / 1000) < 0.06, bridge_sum
+v["bridge_total"] = f1(bridge_sum)
+v["bridge_euv"] = f1(o("sales_bridge_exe") + o("sales_bridge_nxe"))
+
+# ------------------------------------------------------------------ breakdown of system sales, units by technology
+bd = {}
+for r in rows("raw_asml_breakdown.csv"):
+    bd.setdefault(r["fiscal_year"], {}).setdefault(r["group"], {})[r["item"]] = float(r["value"])
+for y in ("2023", "2024", "2025"):
+    assert sum(bd[y]["units"].values()) == annual[y]["litho_units"], y           # image-read units add to the total in the text table
+    assert abs(sum(bd[y]["technology"].values()) - 100) <= 1, y                  # rounded percentages
+    assert abs(sum(bd[y]["region"].values()) - 100) <= 1 and sum(bd[y]["end_use"].values()) == 100, y
+    assert abs(bd[y]["net_system_sales"]["total"] - annual[y]["systems"]) < 1.5, y
+    yy = y[2:]
+    v[f"top_two_share_{yy}"] = f"{bd[y]['technology']['EUV'] + bd[y]['technology']['ArFi']:.0f}"
+    v[f"euv_share_{yy}"] = f"{bd[y]['technology']['EUV']:.0f}"
+    v[f"arfi_share_{yy}"] = f"{bd[y]['technology']['ArFi']:.0f}"
+    v[f"old_share_{yy}"] = f"{bd[y]['technology']['ArF dry'] + bd[y]['technology']['KrF'] + bd[y]['technology']['I-line']:.0f}"
+    v[f"china_sys_{yy}"] = f"{bd[y]['region']['China']:.0f}"
+    v[f"taiwan_sys_{yy}"] = f"{bd[y]['region']['Taiwan']:.0f}"
+    v[f"korea_sys_{yy}"] = f"{bd[y]['region']['South Korea']:.0f}"
+    v[f"usa_sys_{yy}"] = f"{bd[y]['region']['USA']:.0f}"
+    for t, key in (("EUV", "euv"), ("ArFi", "arfi"), ("ArF dry", "arfdry"), ("KrF", "krf"), ("I-line", "iline")):
+        v[f"u_{key}_{yy}"] = n0(bd[y]["units"][t])
+assert bd["2025"]["units"]["EUV"] == ne25 and bd["2024"]["units"]["EUV"] == ne24
+assert sum(bd["2025"]["units"][t] for t in ("ArFi", "ArF dry", "KrF", "I-line")) == nd25
+v["mi_share_25"] = f"{bd['2025']['technology']['Metrology and inspection']:.0f}"
+
+canon = {r["fiscal_year"]: {k: float(r[k]) for k in ("krf", "i_line", "total")} for r in rows("raw_canon_units.csv")}
+nikon = {str(int(r["year_ending_march"]) - 1): {k: float(r[k]) for k in ("i_line", "krf", "arf_dry", "arf_immersion", "total")} for r in rows("raw_nikon_units.csv")}
+for c in canon.values():
+    assert c["krf"] + c["i_line"] == c["total"]
+u25 = bd["2025"]["units"]
+TECH = [("EUV", "EUV", "EUV", u25["EUV"], 0, 0),
+        ("ArF immersion", "ArFi", "ArF imm.", u25["ArFi"], 0, nikon["2025"]["arf_immersion"]),
+        ("ArF dry", "ArF dry", "ArF dry", u25["ArF dry"], 0, nikon["2025"]["arf_dry"]),
+        ("KrF", "KrF", "KrF", u25["KrF"], canon["2025"]["krf"], nikon["2025"]["krf"]),
+        ("i-line", "I-line", "i-line", u25["I-line"], canon["2025"]["i_line"], nikon["2025"]["i_line"])]
+write_csv("chart_units_2025.csv", ["technology", "short", "asml", "canon_and_nikon", "canon", "nikon"],
+          [[t[0], t[2], int(t[3]), int(t[4] + t[5]), int(t[4]), int(t[5])] for t in TECH])
+tot_asml, tot_canon, tot_nikon = sum(t[3] for t in TECH), canon["2025"]["total"], nikon["2025"]["total"]
+assert tot_asml == A25["litho_units"]
+v["rivals_units_25"] = n0(tot_canon + tot_nikon)
+v["canon_units_25"], v["nikon_units_25"] = n0(tot_canon), n0(tot_nikon)
+v["canon_krf_25"], v["canon_iline_25"] = n0(canon["2025"]["krf"]), n0(canon["2025"]["i_line"])
+v["nikon_iline_25"], v["nikon_krf_25"] = n0(nikon["2025"]["i_line"]), n0(nikon["2025"]["krf"])
+v["nikon_arfdry_25"], v["nikon_arfi_25"] = n0(nikon["2025"]["arf_dry"]), n0(nikon["2025"]["arf_immersion"])
+v["nikon_arfi_24"] = n0(nikon["2024"]["arf_immersion"])
+v["nikon_arfi_23"] = n0(nikon["2023"]["arf_immersion"])
+v["all_units_25"] = n0(tot_asml + tot_canon + tot_nikon)
+v["asml_unit_share_25"] = f"{100 * tot_asml / (tot_asml + tot_canon + tot_nikon):.0f}"
+v["rivals_iline_25"] = n0(canon["2025"]["i_line"] + nikon["2025"]["i_line"])
+v["rivals_krf_25"] = n0(canon["2025"]["krf"] + nikon["2025"]["krf"])
+v["iline_ratio_25"] = f1((canon["2025"]["i_line"] + nikon["2025"]["i_line"]) / u25["I-line"])
+v["asml_iline_share_25"] = f"{100 * u25['I-line'] / (u25['I-line'] + canon['2025']['i_line'] + nikon['2025']['i_line']):.0f}"
+v["asml_krf_share_25"] = f"{100 * u25['KrF'] / (u25['KrF'] + canon['2025']['krf'] + nikon['2025']['krf']):.0f}"
+v["top_two_units_25"] = n0(u25["EUV"] + u25["ArFi"])
+# the older classes (KrF and i-line), where all three compete: FY2023 against FY2025
+old = {}
+for y in ("2023", "2024", "2025"):
+    a_ = bd[y]["units"]["KrF"] + bd[y]["units"]["I-line"]
+    c_ = canon[y]["total"]
+    n_ = nikon[y]["krf"] + nikon[y]["i_line"]
+    old[y] = (a_, c_, n_, 100 * a_ / (a_ + c_ + n_))
+    v[f"old_asml_{y[2:]}"], v[f"old_canon_{y[2:]}"], v[f"old_nikon_{y[2:]}"] = n0(a_), n0(c_), n0(n_)
+    v[f"old_asml_share_{y[2:]}"] = f"{old[y][3]:.0f}"
+v["old_share_points_lost"] = f"{round(old['2023'][3]) - round(old['2025'][3]):.0f}"
+v["old_asml_fall"] = f"{-pct(old['2025'][0], old['2023'][0]):.0f}"
+v["old_canon_rise"] = f"{pct(old['2025'][1], old['2023'][1]):.0f}"
+v["sales_growth_23_25"] = f1(pct(A25["total_net_sales"], A23["total_net_sales"]))  # quoted next to the figures in millions
+write_csv("chart_older_machines.csv", ["fiscal_year", "asml", "canon", "nikon", "asml_share_pct"],
+          [[y, int(old[y][0]), int(old[y][1]), int(old[y][2]), f"{old[y][3]:.1f}"] for y in ("2023", "2024", "2025")])
+# rivals' revenue, upper bound: the whole segment that contains their lithography machines, at each company's own average euro rate
+nikon_eur = o("nikon_precision_equipment_revenue") / o("nikon_average_eur_rate")
+canon_eur = o("canon_industrial_sales") / 1000 / o("canon_average_eur_rate")
+v["nikon_segment_yen"] = f1(o("nikon_precision_equipment_revenue"))
+v["nikon_rate"] = f"{o('nikon_average_eur_rate'):.0f}"
+v["canon_segment_yen"] = f1(o("canon_industrial_sales") / 1000)
+v["canon_rate"] = f"{o('canon_average_eur_rate'):.2f}"
+v["nikon_segment_eur"] = f1(round(nikon_eur, 2))
+v["canon_segment_eur"] = f1(round(canon_eur, 2))
+rivals_eur = round(nikon_eur, 1) + round(canon_eur, 1)
+v["rivals_segment_eur"] = f1(rivals_eur)
+v["asml_vs_rivals_value"] = f"{round(A25['systems'] / 1000, 1) / rivals_eur:.0f}"
+v["systems_bn_25"] = f1(A25["systems"] / 1000)
+
+# ------------------------------------------------------------------ concentration
+conc = {}
+for r in rows("raw_asml_concentration.csv"):
+    conc[(r["measure"], r["fiscal_year"])] = float(r["value"])
+for y in ("2024", "2025"):
+    yy = y[2:]
+    three = conc[("china_share", y)] + conc[("taiwan_share", y)] + conc[("south_korea_share", y)]
+    v[f"china_{yy}"], v[f"taiwan_{yy}"], v[f"korea_{yy}"] = f1(conc[("china_share", y)]), f1(conc[("taiwan_share", y)]), f1(conc[("south_korea_share", y)])
+    v[f"three_{yy}"] = f1(three)
+    v[f"top1_{yy}"] = f1(conc[("largest_customer_share", y)])
+    v[f"top2_{yy}"] = f1(conc[("two_largest_customers_share", y)])
+    v[f"top1_sales_{yy}"] = n0(conc[("largest_customer_sales", y)])
+    v[f"second_{yy}"] = f1(conc[("two_largest_customers_share", y)] - conc[("largest_customer_share", y)])
+    # the share ASML prints must match sales to the largest customer divided by total sales
+    assert abs(100 * conc[("largest_customer_sales", y)] / annual[y]["total_net_sales"] - conc[("largest_customer_share", y)]) < 0.06, y
+v["taiwan_23"], v["korea_23"] = f1(conc[("taiwan_share", "2023")]), f1(conc[("south_korea_share", "2023")])
+v["top1_23"] = f1(conc[("largest_customer_share", "2023")])
+v["top1_sales_23"] = n0(conc[("largest_customer_sales", "2023")])
+t23, t24, t25 = (conc[("largest_customer_sales", y)] for y in ("2023", "2024", "2025"))
+v["top1_fall_24"] = n0(t23 - t24)
+v["top1_fall_24_bn"] = f1((t23 - t24) / 1000)
+v["top1_fall_24_pct_sales"] = f1(100 * (t23 - t24) / A23["total_net_sales"])
+v["top1_rise_25"] = n0(t25 - t24)
+v["top1_rise_25_bn"] = f1((t25 - t24) / 1000)
+v["top1_rise_25_share_of_growth"] = f"{100 * (t25 - t24) / (A25['total_net_sales'] - A24['total_net_sales']):.0f}"
+v["sales_rise_24"] = n0(A24["total_net_sales"] - A23["total_net_sales"])
+v["sales_rise_25"] = n0(A25["total_net_sales"] - A24["total_net_sales"])
+# rivals' share of the two newest classes (EUV and ArF immersion), by units
+for y in ("2023", "2024", "2025"):
+    top_asml = bd[y]["units"]["EUV"] + bd[y]["units"]["ArFi"]
+    v[f"rivals_top_share_{y[2:]}"] = f"{100 * nikon[y]['arf_immersion'] / (top_asml + nikon[y]['arf_immersion']):.0f}"
+    v[f"top_units_{y[2:]}"] = n0(top_asml)
+# the two largest customers together: sales implied by the printed shares, and their part in FY2025's growth
+top2_24 = conc[("two_largest_customers_share", "2024")] * A24["total_net_sales"] / 100
+top2_25 = conc[("two_largest_customers_share", "2025")] * A25["total_net_sales"] / 100
+v["top2_sales_24"], v["top2_sales_25"] = n0(top2_24), n0(top2_25)
+v["top2_rise_25"] = n0(round(top2_25) - round(top2_24))
+v["top2_rise_25_share_of_growth"] = f"{100 * (round(top2_25) - round(top2_24)) / (A25['total_net_sales'] - A24['total_net_sales']):.0f}"
+v["china_points_25"] = f1(conc[("china_share", "2024")] - conc[("china_share", "2025")])
+# immersion machines: the one contested class with real money in it
+for y in ("2023", "2024", "2025"):
+    a_i, n_i = bd[y]["units"]["ArFi"], nikon[y]["arf_immersion"]
+    v[f"imm_share_{y[2:]}"] = f"{100 * a_i / (a_i + n_i):.0f}"
+    v[f"imm_all_{y[2:]}"] = n0(a_i + n_i)
+    v[f"nikon_arfdry_{y[2:]}"] = n0(nikon[y]["arf_dry"])
+arfi_price = round(bd["2025"]["technology"]["ArFi"] / 100 * A25["systems"] / bd["2025"]["units"]["ArFi"])
+v["arfi_price_25"] = f"{arfi_price:.0f}"
+v["nikon_lost_imm"] = n0(nikon["2023"]["arf_immersion"] - nikon["2025"]["arf_immersion"])
+lost_bn = round((nikon["2023"]["arf_immersion"] - nikon["2025"]["arf_immersion"]) * arfi_price / 1000, 1)
+v["nikon_lost_imm_bn"] = f1(lost_bn)
+rise_23_25 = round((A25["total_net_sales"] - A23["total_net_sales"]) / 1000, 1)
+v["sales_rise_23_25_bn"] = f1(rise_23_25)
+assert lost_bn / rise_23_25 < 0.2
+v["krf_iline_share_25"] = f"{bd['2025']['technology']['KrF'] + bd['2025']['technology']['I-line']:.0f}"
+v["krf_iline_share_23"] = f"{bd['2023']['technology']['KrF'] + bd['2023']['technology']['I-line']:.0f}"
+v["systems_rise_22_24"] = f"{pct(A24['systems'], A22['systems']):.0f}"
+v["systems_bn_22"], v["systems_bn_24"] = f1(A22["systems"] / 1000), f1(A24["systems"] / 1000)
+v["gm_20"] = f1(annual["2020"]["gross_margin_pct"])
+v["taiwan_korea_25"] = f1(conc[("taiwan_share", "2025")] + conc[("south_korea_share", "2025")])
+v["taiwan_korea_24"] = f1(conc[("taiwan_share", "2024")] + conc[("south_korea_share", "2024")])
+china24 = A24["total_net_sales"] * conc[("china_share", "2024")] / 100
+china25 = A25["total_net_sales"] * conc[("china_share", "2025")] / 100
+v["china_sales_24"], v["china_sales_25"] = f1(china24 / 1000), f1(china25 / 1000)
+v["china_sales_fall"] = f"{-pct(round(china25 / 1000, 1), round(china24 / 1000, 1)):.0f}"
+v["exchina_sales_24"], v["exchina_sales_25"] = f1((A24["total_net_sales"] - china24) / 1000), f1((A25["total_net_sales"] - china25) / 1000)
+v["exchina_growth"] = f"{pct(round((A25['total_net_sales'] - china25) / 1000, 1), round((A24['total_net_sales'] - china24) / 1000, 1)):.0f}"
+tw24 = A24["total_net_sales"] * conc[("taiwan_share", "2024")] / 100
+tw25 = A25["total_net_sales"] * conc[("taiwan_share", "2025")] / 100
+v["taiwan_sales_24"], v["taiwan_sales_25"] = f1(tw24 / 1000), f1(tw25 / 1000)
+v["taiwan_sales_growth"] = f"{pct(round(tw25 / 1000, 1), round(tw24 / 1000, 1)):.0f}"
+write_csv("chart_concentration.csv", ["measure", "short", "fy2024", "fy2025"], [
+    ["China", "China", v["china_24"], v["china_25"]],
+    ["Taiwan", "Taiwan", v["taiwan_24"], v["taiwan_25"]],
+    ["South Korea", "Korea", v["korea_24"], v["korea_25"]],
+    ["Largest customer", "Top 1", v["top1_24"], v["top1_25"]],
+    ["Two largest customers", "Top 2", v["top2_24"], v["top2_25"]]])
+
+# ------------------------------------------------------------------ 2026 so far
+m9_26 = [quarterly[f"2026Q{i}"] for i in (1, 2, 3)]
+m9_25 = [quarterly[f"2025Q{i}"] for i in (1, 2, 3)]
+S = lambda qq, k: sum(q[k] for q in qq)
+v["m9_sales_26"], v["m9_sales_25"] = n0(S(m9_26, "total_net_sales")), n0(S(m9_25, "total_net_sales"))
+v["m9_sales_bn_26"] = f1(S(m9_26, "total_net_sales") / 1000)
+v["m9_sales_growth"] = f1(pct(S(m9_26, "total_net_sales"), S(m9_25, "total_net_sales")))
+v["m9_systems_growth"] = f1(pct(S(m9_26, "net_system_sales"), S(m9_25, "net_system_sales")))
+v["m9_service_growth"] = f1(pct(S(m9_26, "net_service_sales"), S(m9_25, "net_service_sales")))
+v["m9_units_26"], v["m9_units_25"] = n0(S(m9_26, "litho_units")), n0(S(m9_25, "litho_units"))
+v["m9_units_growth"] = f1(pct(S(m9_26, "litho_units"), S(m9_25, "litho_units")))
+v["m9_gm_26"] = f1(100 * S(m9_26, "gross_profit") / S(m9_26, "total_net_sales"))
+v["m9_gm_25"] = f1(100 * S(m9_25, "gross_profit") / S(m9_25, "total_net_sales"))
+v["m9_opm_26"] = f1(100 * S(m9_26, "income_from_operations") / S(m9_26, "total_net_sales"))
+v["m9_opm_25"] = f1(100 * S(m9_25, "income_from_operations") / S(m9_25, "total_net_sales"))
+v["m9_ni_26"], v["m9_ni_25"] = n0(S(m9_26, "net_income")), n0(S(m9_25, "net_income"))
+v["m9_ni_growth"] = f"{pct(S(m9_26, 'net_income'), S(m9_25, 'net_income')):.0f}"
+v["m9_service_26"] = n0(S(m9_26, "net_service_sales"))
+v["m9_service_share_26"] = f1(100 * S(m9_26, "net_service_sales") / S(m9_26, "total_net_sales"))
+v["m9_buybacks_26"] = f1(-S(m9_26, "purchase_treasury_shares") / 1000)
+v["m9_dividends_26"] = f1(-S(m9_26, "dividend_paid") / 1000)
+v["m9_rev_per_system_26"] = f1(S(m9_26, "net_system_sales") / S(m9_26, "litho_units"))
+q3, q3p, q2 = quarterly["2026Q3"], quarterly["2025Q3"], quarterly["2026Q2"]
+v["q3_sales"] = n0(q3["total_net_sales"])
+v["q3_sales_bn"] = f1(q3["total_net_sales"] / 1000)
+v["q3_sales_growth"] = f"{pct(q3['total_net_sales'], q3p['total_net_sales']):.0f}"
+v["q3_gm"] = f1(q3["gross_margin_pct"])  # as printed by ASML; 6,699.8 / 11,662.0 sits on the rounding edge
+v["q3_opm"] = f1(100 * q3["income_from_operations"] / q3["total_net_sales"])
+v["q3_units"] = n0(q3["litho_units"])
+v["ni_q3"] = n0(q3["net_income"])
+v["q3_gain"] = n0(o("gain_on_equity_investments"))
+v["q3_contract_liab"] = n0(q3["contract_liabilities_noncurrent"])
+v["q2_contract_liab"] = n0(q2["contract_liabilities_noncurrent"])
+v["contract_liab_rise"] = f1((q3["contract_liabilities_noncurrent"] - q2["contract_liabilities_noncurrent"]) / 1000)
+q4p = quarterly["2025Q4"]
+v["ar_q4_25"], v["ar_q3_26"] = n0(q4p["accounts_receivable"]), n0(q3["accounts_receivable"])
+v["ar_q2_26"] = n0(q2["accounts_receivable"])
+v["contract_liab_q4_25"] = n0(q4p["contract_liabilities_noncurrent"])
+v["cash_q3_26"] = n0(q3["cash_and_equivalents"] + q3["short_term_investments"])
+v["debt_q3_26"] = n0(q3["long_term_debt"])
+v["q3_buybacks"] = f1(-q3["purchase_treasury_shares"] / 1000)
+v["buyback_programme"] = f"{o('buyback_programme'):.0f}"
+v["exe_n_25"] = f"{o('exe_systems_recognised'):.0f}"
+v["q3_payroll"] = n0(q3["payroll_fte"])
+v["q3_inventories"] = f1(q3["inventories"] / 1000)
+gq = [(q, quarterly[q]["gross_margin_pct"]) for q in QS]
+for q, g in gq:  # the printed ratio must agree with gross profit over sales
+    assert abs(g - 100 * quarterly[q]["gross_profit"] / quarterly[q]["total_net_sales"]) < 0.06, q
+pre26 = [g for q, g in gq if q < "2026Q1"]
+v["gm_q_min_pre26"], v["gm_q_max_pre26"] = f1(min(pre26)), f1(max(pre26))
+v["n_quarters_pre26"] = str(len(pre26))
+ORD = {"1": "first", "2": "second", "3": "third", "4": "fourth"}
+qname = lambda q: f"the {ORD[q[-1]]} quarter of {q[:4]}"
+v["first_quarter"] = qname(QS[0])
+g_lo, g_hi = o("guidance_2026_sales_low", "issued 14 Oct 2026"), o("guidance_2026_sales_high", "issued 14 Oct 2026")
+g0_lo, g0_hi = o("guidance_2026_sales_low", "issued 28 Jan 2026"), o("guidance_2026_sales_high", "issued 28 Jan 2026")
+v["guide_lo"], v["guide_hi"] = f"{g_lo:.0f}", f"{g_hi:.0f}"
+v["guide0_lo"], v["guide0_hi"] = f"{g0_lo:.0f}", f"{g0_hi:.0f}"
+v["guide_apr_lo"], v["guide_apr_hi"] = f"{o('guidance_2026_sales_low', 'issued 15 Apr 2026'):.0f}", f"{o('guidance_2026_sales_high', 'issued 15 Apr 2026'):.0f}"
+v["guide_jul_lo"], v["guide_jul_hi"] = f"{o('guidance_2026_sales_low', 'issued 15 Jul 2026'):.0f}", f"{o('guidance_2026_sales_high', 'issued 15 Jul 2026'):.0f}"
+v["guide_growth_lo"] = f"{pct(g_lo, round(A25['total_net_sales'] / 1000, 1)):.0f}"
+v["guide_growth_hi"] = f"{pct(g_hi, round(A25['total_net_sales'] / 1000, 1)):.0f}"
+v["guide_mid_raise"] = f"{pct((g_lo + g_hi) / 2, (g0_lo + g0_hi) / 2):.0f}"
+v["guide_gm"] = f"{o('guidance_2026_gross_margin'):.0f}"
+v["guide_q4_lo"], v["guide_q4_hi"] = f1(o("guidance_q4_2026_sales_low")), f1(o("guidance_q4_2026_sales_high"))
+# the full-year range less nine months of sales should equal the fourth-quarter range ASML gives
+assert abs(g_lo - S(m9_26, "total_net_sales") / 1000 - o("guidance_q4_2026_sales_low")) < 0.06
+assert abs(g_hi - S(m9_26, "total_net_sales") / 1000 - o("guidance_q4_2026_sales_high")) < 0.06
+v["opp30_lo"], v["opp30_hi"] = f"{o('opportunity_2030_sales_low'):.0f}", f"{o('opportunity_2030_sales_high'):.0f}"
+v["cap_euv"], v["cap_duvi"], v["cap_inc"] = f"{o('capacity_2026_low_na_euv'):.0f}", f"{o('capacity_2026_duv_immersion'):.0f}", f"{o('capacity_increase_2027'):.0f}"
+v["cap_euv_27"] = f"{o('capacity_2026_low_na_euv') * (1 + o('capacity_increase_2027') / 100):.0f}"
+v["last_bookings_quarter"] = qname(max(q for q in QS if "net_bookings" in quarterly[q]))
+qb = [quarterly[q]["net_bookings"] for q in QS if "net_bookings" in quarterly[q]]
+v["q_bookings_min"], v["q_bookings_max"] = f1(min(qb) / 1000), f1(max(qb) / 1000)
+v["q_bookings_n"] = str(len(qb))
+v["q4_25_bookings"] = f1(quarterly["2025Q4"]["net_bookings"] / 1000)
+
+write_csv("chart_quarterly.csv", ["quarter", "total_net_sales_eur_bn", "net_system_sales_eur_bn", "net_service_sales_eur_bn", "gross_margin_pct", "litho_units", "net_bookings_eur_bn"],
+          [[q.replace("Q", "-Q"), f"{quarterly[q]['total_net_sales'] / 1000:.2f}", f"{quarterly[q]['net_system_sales'] / 1000:.2f}",
+            f"{quarterly[q]['net_service_sales'] / 1000:.2f}", f1(quarterly[q]["gross_margin_pct"]),
+            int(quarterly[q]["litho_units"]), (f"{quarterly[q]['net_bookings'] / 1000:.2f}" if "net_bookings" in quarterly[q] else "")] for q in QS])
+write_csv("chart_sales_by_end_use.csv", ["fiscal_year", "logic_systems_eur_bn", "memory_systems_eur_bn", "installed_base_eur_bn", "total_eur_bn"],
+          [[y, f"{enduse[y]['logic_systems'] / 1000:.1f}", f"{enduse[y]['memory_systems'] / 1000:.1f}", f"{enduse[y]['installed_base_management'] / 1000:.1f}",
+            f"{annual[y]['total_net_sales'] / 1000:.1f}"] for y in YEARS])
+write_csv("chart_orders_and_sales.csv", ["fiscal_year", "net_bookings_eur_bn", "total_net_sales_eur_bn", "net_system_sales_eur_bn", "gross_margin_pct"],
+          [[y, f"{annual[y]['net_bookings'] / 1000:.1f}", f"{annual[y]['total_net_sales'] / 1000:.1f}", f"{annual[y]['systems'] / 1000:.1f}", f1(annual[y]["gross_margin_pct"])] for y in YEARS])
+
+FIN = [("Net system sales", "systems", n0), ("Net service and field option sales", "service", n0), ("Total net sales", "total_net_sales", n0),
+       ("Gross profit", "gross_profit", n0), ("Gross margin, %", "gross_margin_pct", f1), ("Research and development costs", "rd_costs", lambda x: n0(-x)),
+       ("Income from operations", "income_from_operations", n0), ("Operating margin, %", "op_margin", f1), ("Net income", "net_income", n0),
+       ("Basic earnings per share, €", "eps_basic", lambda x: f"{x:.2f}"), ("Lithography systems sold, units", "litho_units", n0),
+       ("Net bookings", "net_bookings", n0), ("Net cash from operating activities", "cash_from_operations", n0),
+       ("Purchases of property, plant, equipment and intangibles", "capex_ppe_and_intangibles", lambda x: n0(-x)), ("Free cash flow", "free_cash_flow", n0)]
+write_csv("financials_five_years.csv", ["item"] + [f"FY{y}" for y in YEARS], [[lab] + [fn(annual[y][k]).replace(",", "") for y in YEARS] for lab, k, fn in FIN])
+tbl = "| € million unless stated | " + " | ".join(f"FY{y}" for y in YEARS) + " |\n|---|" + "---:|" * 5 + "\n"
+tbl += "\n".join("| " + lab + " | " + " | ".join(fn(annual[y][k]) for y in YEARS) + " |" for lab, k, fn in FIN)
+v["table_financials"] = tbl
+tbl2 = "| Lithography systems sold | ASML, 2025 | Canon, 2025 | Nikon, year to March 2026 | ASML's share |\n|---|---:|---:|---:|---:|\n"
+for t in TECH:
+    tbl2 += f"| {t[0]} | {int(t[3])} | {int(t[4])} | {int(t[5])} | {100 * t[3] / (t[3] + t[4] + t[5]):.0f}% |\n"
+tbl2 += f"| All | {int(tot_asml)} | {int(tot_canon)} | {int(tot_nikon)} | {100 * tot_asml / (tot_asml + tot_canon + tot_nikon):.0f}% |"
+v["table_units"] = tbl2
+
+# ------------------------------------------------------------------ market value
+price = rows("raw_asml_share_price.csv")
+last = price[-1]
+adm = rows("raw_asml_shares_admitted.csv")[-1]
+shares = float(adm["shares_admitted_to_trading"])
+close = float(last["close_eur"])
+mv = shares * close / 1e9
+v["price_date"] = last["date"]
+d = last["date"].split("-")
+MONTHS = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+v["price_date_long"] = f"{int(d[2])} {MONTHS[int(d[1])]} {d[0]}"
+v["price_date_short"] = f"{int(d[2])} {MONTHS[int(d[1])][:3]} {d[0]}"
+v["close"] = f"{close:,.2f}"
+v["admitted_shares_m"] = f1(shares / 1e6)
+v["market_value"] = f"{mv:.0f}"
+v["wavg_shares_m"] = f1(o("weighted_average_shares_basic"))
+v["market_value_wavg"] = f"{o('weighted_average_shares_basic') * close / 1e3:.0f}"
+
+company = {
+    "sector": "Chip-making equipment, Netherlands",
+    "stats": [
+        {"label": "Revenue", "value": f"€{v['sales_bn_25']}bn", "note": f"+{v['sales_growth_25']}% y/y"},
+        {"label": "Net income", "value": f"€{A25['net_income'] / 1000:.1f}bn", "note": f"+{v['ni_growth_25']}% y/y"},
+        {"label": "Op. margin", "value": f"{v['opm_25']}%", "note": f"+{v['opm_change_25']} pts y/y"},
+        {"label": "Market value", "value": f"€{v['market_value']}bn", "note": f"at {v['price_date_short']}"},
+    ],
+    "revenue": {"labels": ["FY21", "FY25"], "values": [round(annual[y]["total_net_sales"] / 1000, 1) for y in YEARS],
+                "range": f"€{v['sales_bn_21']}bn to €{v['sales_bn_25']}bn"},
+    "mix": [{"name": "logic systems", "pct": int(v["logic_share_25"])}, {"name": "memory systems", "pct": int(v["memory_share_25"])},
+            {"name": "service", "pct": int(v["service_share_25_0"])}],
+}
+
+os.makedirs(PIECE, exist_ok=True)
+with open(os.path.join(PIECE, "values.json"), "w", encoding="utf-8") as f:
+    json.dump(v, f, indent=1, sort_keys=True, ensure_ascii=False)
+with open(os.path.join(PIECE, "company.json"), "w", encoding="utf-8") as f:
+    json.dump(company, f, indent=1, ensure_ascii=False)
+print(f"{len(v)} values written")
+import sys
+if "--print" in sys.argv:
+    for k in sorted(v):
+        if not k.startswith("table_"):
+            print(f"  {k}: {v[k]}")

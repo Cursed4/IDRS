@@ -1,0 +1,64 @@
+fiscal_year,group,item,value,unit
+2023,net_system_sales,total,21939,EUR million
+2023,technology,EUV,42,% of net system sales
+2023,technology,ArFi,41,% of net system sales
+2023,technology,ArF dry,4,% of net system sales
+2023,technology,KrF,10,% of net system sales
+2023,technology,I-line,1,% of net system sales
+2023,technology,Metrology and inspection,2,% of net system sales
+2023,end_use,Logic,73,% of net system sales
+2023,end_use,Memory,27,% of net system sales
+2023,region,China,29,% of net system sales
+2023,region,Taiwan,30,% of net system sales
+2023,region,South Korea,24,% of net system sales
+2023,region,USA,10,% of net system sales
+2023,region,Japan,2,% of net system sales
+2023,region,Rest of Asia,1,% of net system sales
+2023,region,EMEA,4,% of net system sales
+2023,units,EUV,53,lithography systems
+2023,units,ArFi,125,lithography systems
+2023,units,ArF dry,32,lithography systems
+2023,units,KrF,184,lithography systems
+2023,units,I-line,55,lithography systems
+2024,net_system_sales,total,21769,EUR million
+2024,technology,EUV,38,% of net system sales
+2024,technology,ArFi,44,% of net system sales
+2024,technology,ArF dry,4,% of net system sales
+2024,technology,KrF,9,% of net system sales
+2024,technology,I-line,2,% of net system sales
+2024,technology,Metrology and inspection,3,% of net system sales
+2024,end_use,Logic,61,% of net system sales
+2024,end_use,Memory,39,% of net system sales
+2024,region,China,41,% of net system sales
+2024,region,Taiwan,11,% of net system sales
+2024,region,South Korea,21,% of net system sales
+2024,region,USA,17,% of net system sales
+2024,region,Japan,4,% of net system sales
+2024,region,Rest of Asia,1,% of net system sales
+2024,region,EMEA,5,% of net system sales
+2024,units,EUV,44,lithography systems
+2024,units,ArFi,129,lithography systems
+2024,units,ArF dry,28,lithography systems
+2024,units,KrF,152,lithography systems
+2024,units,I-line,65,lithography systems
+2025,net_system_sales,total,24474,EUR million
+2025,technology,EUV,48,% of net system sales
+2025,technology,ArFi,42,% of net system sales
+2025,technology,ArF dry,2,% of net system sales
+2025,technology,KrF,4,% of net system sales
+2025,technology,I-line,1,% of net system sales
+2025,technology,Metrology and inspection,3,% of net system sales
+2025,end_use,Logic,66,% of net system sales
+2025,end_use,Memory,34,% of net system sales
+2025,region,China,33,% of net system sales
+2025,region,Taiwan,22,% of net system sales
+2025,region,South Korea,25,% of net system sales
+2025,region,USA,12,% of net system sales
+2025,region,Japan,5,% of net system sales
+2025,region,Rest of Asia,2,% of net system sales
+2025,region,EMEA,1,% of net system sales
+2025,units,EUV,48,lithography systems
+2025,units,ArFi,131,lithography systems
+2025,units,ArF dry,16,lithography systems
+2025,units,KrF,78,lithography systems
+2025,units,I-line,54,lithography systems
