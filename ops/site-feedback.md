@@ -37,3 +37,15 @@ Asked for by more than one reviewer (rounds 1 to 3 together):
 - Headline and strip no tidier than the evidence (tutor, economist, finance professional).
 - Shorter pages, a shorter strip, less repetition (designer three times, tutor).
 - Site-level fixes from the designer (own entry in "Recently revised", "Revised" on a first publication, 320px labels and tables): being made in run 9 with ASML v4; re-check on all pages at the site-wide check.
+
+## 2026-12-17, ASML panel, round 4
+- Tutor: "the site's method is one I would show applicants; this page, not yet". Selection (first halves only, a trough base year) makes a lumpy record look tidier than it is.
+- Finance professional: disciplined and checkable; sourcing unusually clean; balance-sheet lines are the weakest part of the company page.
+- Economist: careful, reproducible and unusually honest about small samples; the headline needs cutting to match the page's own caveats.
+- Fact-checker: careful work; sources traceable to the page; figures recompute.
+- Designer: sober and checkable; pages lean on text density; the home page's company row looks stranded with one card; the company card has no "would be disproved by" line though analysis rows do; the footer's "Read the method" link opens an uneven line gap on phones; body chart titles are the same size as section headings (third time raised; the owner's design fixes both at 28px, so left as is).
+
+Asked for by more than one reviewer (rounds 1 to 4 together), in addition to the list above:
+- Show the whole record, not the flattering slice: every half-year, every base year, each place separately (tutor, economist, fact-checker, finance professional).
+- State the period of every headline figure (fact-checker, economist, tutor).
+- Quote figures derived from rounded shares in billions, not millions (all five in round 4).
