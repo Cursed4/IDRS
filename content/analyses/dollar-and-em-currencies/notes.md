@@ -1,19 +1,32 @@
 # Notes: dollar-and-em-currencies
 
-**Question.** When the dollar strengthens, why do emerging-market currencies fall together? Is it the dollar (the shared denominator) or something the currencies share with each other?
+**Question.** When the dollar strengthens, why do emerging-market currencies fall together? Is it the dollar (the shared denominator) or something the currencies share besides?
 
-**Stage.** 4, published 2026-12-16.
+**Stage.** 4, published 2026-12-16, substantially revised 2026-12-17 (run 7).
+
+## What changed my mind in the revision
+- First version: the dollar (against euro, yen, pound) is the smaller part; the rest is "an emerging-market factor of their own".
+- The broader yardstick I had listed as an open issue (the Fed's advanced-economy index) gives 56%, not 32%. Most of that gain is the Canadian and Australian dollars. The Australian dollar ALONE removes 73% of the shared movement.
+- So the leftover factor is not emerging-market-specific. Hypothesis rewritten ("second line": currencies bought when investors are confident). The literature already has this as dollar + carry/slope factors (Lustig, Roussanov, Verdelhan 2011; Verdelhan 2018), now cited.
+- My first reading of "since 2020" (second factor "all but gone", from a simple correlation of 0.13) was wrong. Both reviewers showed the Australian dollar's rate has become negatively correlated with the dollar's move (yen), which hides the link: partial correlation 0.69, and it still adds 20 points of shared movement. Now reported as increments (51 before 2020, 21 since).
+- My interest-rate-gap explanation for Asia failed its own test and is reported as "not settled" (the sign depends on whether the yen is in the control).
+- The first version's disproof test is already met by the latest five years (62%, 0.19). The claim is now dated to 2006 to 2026 and the forward test is on the second factor (Australian dollar adding fewer than 15 points in 2027 to 2031).
 
 ## Review scores
-- Round 1: economics tutor 7/10, FX professional 7/10. Fixes applied: covariance-based measure of shared movement replaced the ratio of correlations (lead chart changed); the list of unexplained months now comes from the four-factor regression; the noise in the euro/yen/pound yardstick is acknowledged, with the three-majors-separately variant; asymmetry flagged as not statistically reliable (t = 1.1); causal wording softened.
-- Round 2: tutor 8/10, FX professional 8/10. Small fixes applied afterwards: covariance figures for the two variants (41%), claim reworded to "a third to two-fifths", events behind the residual months named, yield caveat.
-- Both reviewers recomputed the quoted figures independently from the raw files; all matched.
+- First version (16 Dec): round 1 tutor 7, FX professional 7; round 2 tutor 8, FX 8.
+- Revision (17 Dec): round 1 tutor 6, FX professional 6. Every figure reproduced; both found the simple-versus-partial error; the FX reviewer showed the rate-gap hypothesis failed on the piece's own data; the tutor supplied the one-factor ratio test.
+- Round 2: tutor 7, FX professional 8. Remaining fixes applied after scoring: claim and standfirst dated; disproof test split and threshold raised from 10 to 15; yield test restated as not settled (no control +1.71, euro control +0.04, three-majors control -0.92); the second factor shrank for the real and rand too (46 to 23 points); yen-free ratio test (0.45, range 0.12 to 0.96); literature cited. Published after two rounds, as the rule allows. No third review was run on the final text: the next improvement run should start with one.
+- Reviewers' independent recomputations matched every quoted figure in both rounds (about 25 figures each round), including the bootstrap ranges to within a point or two.
 
 ## Open issues (for a future improvement run)
-1. A broad advanced-economy dollar index (FRED TWEXAFEGSMTH) would be a better yardstick than the euro/yen/pound average. Its table page could not be read on 2026-12-16 (the page reader only opens addresses that a web search returned; this one was not returned).
-2. Mexican peso (EXMXUS) missing for the same reason. Also no lira, rupiah or renminbi.
-3. A direct measure of emerging-market risk appetite or portfolio flows would test the asset-class hypothesis. VIX on FRED is daily only (too long to transcribe reliably).
-4. The two-year yield misses long-end moves (2013). Try GS10.
-5. Chart 5 could be restated in covariance terms (reviewer: dollar leaves 42% since 2020 against 88% in 2013 to 2019; not yet computed by the script).
-6. Raw data were transcribed by AI page readers from stored copies (double-read, identical). When direct download works, re-download every raw file, diff against the transcriptions and extend to the latest month. November 2026 values are preliminary and unused.
-7. The disproof test needs data to 2031; meanwhile re-run each year and report the rolling figures.
+1. Start with a fresh review of the final text (none was run after the round-2 fixes).
+2. The disproof test needs data to 2031; meanwhile re-run each year. Watch the rolling increment (chart_rolling.csv: gap between the two columns); it was 12 in the window to March 2025 and 20 in the latest.
+3. Why do the Asian currencies now move with the yen (correlation 0.07 before 2020, 0.69 since)? Needs policy-rate or short-rate series by country (BIS policy rates, or OECD/IMF short rates) to build actual rate gaps. Possible separate piece.
+4. What is the second factor? Candidates not separated: risk appetite, commodity prices, China's cycle. A China proxy (renminbi EXCHUS is in G.5; Chinese activity data) could be tried. Reviewer: a principal-components run on 16 dollar rates gives a first factor of 53% and a second of 10% (yen and franc against real, rand, Australian dollar).
+5. Monthly averages overstate t statistics (lag-1 autocorrelation of the basket 0.37). Month-end or daily rates (FRED DEX... daily series) would be cleaner; daily files are long but direct download now works.
+6. Extend the sample when the IMF commodity index (PALLFNFINDEXM) has November 2026 onwards: run fetch.py, change END in analyse.py, check the month names in the text.
+7. Still no lira, rupiah or renminbi. ECB reference rates (data-api.ecb.europa.eu, reachable) give euro crosses from which dollar rates can be derived.
+8. Word count is at the limit (about 2,490 before Sources). Any addition needs a cut.
+
+## Hard-coded in the text (check if data are refreshed)
+- "from 2011" for the emerging-market volatility index; "21 pairs"; "14 series"; thresholds 0.20 and 15; the crisis windows September 2008 to June 2009 and February to June 2020; "five of its seven members are Asian".
