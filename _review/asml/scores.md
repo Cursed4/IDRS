@@ -251,3 +251,24 @@ Main points (all five reports):
 - **No floor for test 1 (tutor 8.2).** A share of a rise needs a minimum rise; say what an undecided band means for the verdict; name the guidance and China assumptions in the strip; plain words for intervals and partial correlations (and say the 46% assumes independence); the "so what": a Korean boom means 2026 rests on a few memory buyers (two largest customers 38%), the most cyclical part of the industry; the elsewhere grid mixes too many bases.
 - **Thesis is consensus; the cash model is not explained (finance 7.6).** Prepayments fund working capital (five-year FCF 111% of net income, Q4 cash, +€5.7bn long-dated contract liabilities in Q3 while receivables rose €2.0bn): say so in "How it makes money". Returns against FCF (€8,500m is 77% of €11,027m) and the €12bn buy-back programme to 2028. Tests use total sales including service, spread by installed base, which biases test 1. The novel point is that elsewhere is flat: US first-half sales €1,942.8m then €1,939.6m. Memory unit counts include metrology machines.
 - **Designer (8.0).** The first screen says the same thing three times and not the forecast: give the chart title the 77% and the standfirst the bet. Lead chart labels "Taiwan" and "Elsewhere" touch at 320px. Taiwan and China are two reds in the quarterly chart: China in slate. The grid table breaks on phones ("no figure", "test 2" wrap). Rename the h3 "What would disprove it" (it repeats the strip label). "€1469.5m"; "-0.15" with a hyphen; "rivals: 0 sold" against "n/r" in the table; FY21 hidden at 320px while the text quotes its growth.
+
+## Round 11 (17 December 2026, v11, run 13)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 8.0 |
+| Sceptical academic economist | 7.9 |
+| Fact-checker | 8.7 |
+| Editorial and visual designer | 7.5 |
+| **Average** | **7.9** (7.94) |
+
+Not published: average below 9.0, three scores below 8.0, and the fact-checker listed statements that do not match the data (hard rule). Fact-checker: over 90 figures recomputed with its own code, raw rows checked against the interim reports, rendered slides, five-year tables and Q3 2026 statements; every quotation found; all charts match their files. **No number disagrees with a source.** Did not match: "roughly its first-half share" (the 40–42% needed is 5–6 points below 46.6%); the downloadable five-year CSV still had free cash flow 9,906 and 11,027 where the table shows 9,907 and 11,028; "0.4 for test 2" is the precision of the 2025 base (the 2026 figure is about 0.3). Finance: the first-half 2026 cash outflow (€483m) is the US GAAP figure while the balance sheet cited is the EU-IFRS interim report (€481.5m there): label the basis.
+
+What changed from v10 to v11: corrections from round 10; base dependence of the 77% shown (49%/43% from 2024, 92% from 2023, 34%/78% for FY2025); test 1 restated as a share (40–42% of second-half sales outside China) with a void rule and verdict rules; lumps both ways; service bias; prepayments as the business model; returns against free cash flow; the US flat; chart title with the 77%; China slate in the quarterly chart.
+
+Main points:
+- **Economist (7.9).** Test 1's undecided band sits on the main rival: Taiwan and South Korea in step with elsewhere flat gives 48.6%, inside 48–52. Test 2's sentence made failure sound unlikely (in step already gives elsewhere €7.2bn). The strip reply deferred to the test; the quarterly shares (45%, 43%) answer "one lump". The memory hypothesis is never tested: add memory's share of second-half machine sales from the annual report's end-use split as a third test. If the second half grows in step, the full year still shows South Korea with about 44% of the rise.
+- **Finance (8.0).** Same third test. "That is why free cash flow ... 111%" is causal without a bridge: build net income + depreciation − capex + change in contract liabilities − changes in inventories and receivables for FY2022 to FY2025, or soften. Upgrades lift margin now: Q3 2026 Installed Base Management €3.3bn against €2.76bn. Nikon forecasts 3 immersion machines; say that Chinese domestic lithography is not measured. The thesis is close to consensus.
+- **Tutor (7.6).** "Memory, the part of chipmaking that has swung most" is contradicted by the page's own logic and memory swings. The reply deferred. "Roughly its first-half share" wrong. Say why the denominator leaves China out, near the top. "Rivals: none reported" against "rivals: 0 reported" read as the same.
+- **Designer (7.5).** At 320px the five-year table drops FY21 while the text quotes FY21 three times. Test rules read as broken conditions ("wrong if ... and stands above"). Table notes are set as 18px body prose; they should be notes (sans 13px slate). The page is about 37 phone screens at 320px: cut the cash detail to two sentences and give the tests their own H2. Lead chart "S. Korea" wraps at 320px.

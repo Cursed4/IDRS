@@ -143,3 +143,10 @@ Asked for by more than one reviewer in round 9:
 - Designer: three different right edges at 1440px (prose and narrow tables at 848px, the lead chart at 956px, other charts and tables at 1012px). Two-red line charts (oxblood and the dashed third colour) are hard to tell apart where lines cross: a fourth, slate-blue dashed style was added to the shared chart script in run 13 (labels in slate text for contrast). True minus signs in prose figures, as the charts use.
 - Fact-checker and tutor: free cash flow rows that are not the difference of the displayed rows (house rule): compute such rows from the displayed figures.
 - Tutor, finance, fact-checker: the site's traceability (committed script, raw files with page references) holds up to independent checking; all three said so.
+
+## Round 11 (ASML v11, run 13, 17 December 2026)
+- Designer: notes under tables ("Rows are rounded separately", "n/r means", "Starred", "†") are set as 18px body prose; set them as notes (sans, 13px, slate), as the reference does for captions. Needs a markdown convention in build.py (for example a paragraph starting "Note:" or a class on the paragraph after a table). Also asked in round 10 in other words.
+- Designer: the years table that drops its earliest year at 360px and below hides a year the prose quotes; prefer keeping all five years and wrapping row labels.
+- Designer: the download link sits on its own line under the source; the reference sets it on the same line.
+- Designer: prose lines run to about 90 characters at 1440px.
+- Tutor, economist, fact-checker (three of five): a reply in the argument strip must answer the objection with evidence, not point to a test further down.

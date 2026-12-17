@@ -782,12 +782,16 @@ write_csv("chart_sales_by_end_use.csv", ["fiscal_year", "logic_systems_eur_bn", 
 write_csv("chart_orders_and_sales.csv", ["fiscal_year", "net_bookings_eur_bn", "total_net_sales_eur_bn", "net_system_sales_eur_bn", "gross_margin_pct"],
           [[y, f"{annual[y]['net_bookings'] / 1000:.1f}", f"{annual[y]['total_net_sales'] / 1000:.1f}", f"{annual[y]['systems'] / 1000:.1f}", f1(annual[y]["gross_margin_pct"])] for y in YEARS])
 
+# free cash flow in the table is the difference of the two rows above it as displayed (house rule), not the rounded unrounded figure
+for y in YEARS:
+    annual[y]["fcf_shown"] = int(n0(annual[y]["cash_from_operations"]).replace(",", "")) - int(n0(-annual[y]["capex_ppe_and_intangibles"]).replace(",", ""))
+    assert abs(annual[y]["fcf_shown"] - annual[y]["free_cash_flow"]) <= 1, y
 FIN = [("Net system sales", "systems", n0), ("Net service and field option sales", "service", n0), ("Total net sales", "total_net_sales", n0),
        ("Gross profit", "gross_profit", n0), ("Gross margin, %", "gross_margin_pct", f1), ("Research and development costs", "rd_costs", lambda x: n0(-x)),
        ("Income from operations", "income_from_operations", n0), ("Operating margin, %", "op_margin", f1), ("Net income", "net_income", n0),
        ("Basic earnings per share, €", "eps_basic", lambda x: f"{x:.2f}"), ("Lithography systems sold, units", "litho_units", n0),
        ("Net bookings", "net_bookings", n0), ("Net cash from operating activities", "cash_from_operations", n0),
-       ("Purchases of property, plant, equipment and intangibles", "capex_ppe_and_intangibles", lambda x: n0(-x)), ("Free cash flow", "free_cash_flow", n0)]
+       ("Purchases of property, plant, equipment and intangibles", "capex_ppe_and_intangibles", lambda x: n0(-x)), ("Free cash flow", "fcf_shown", n0)]
 write_csv("financials_five_years.csv", ["item"] + [f"FY{y}" for y in YEARS], [[lab] + [fn(annual[y][k]).replace(",", "") for y in YEARS] for lab, k, fn in FIN])
 def md_table(head, items):
     t = "| " + head + " | " + " | ".join(YEARS) + " |\n|---|" + "---:|" * 5 + "\n"
@@ -799,10 +803,6 @@ def group(title, items):
     return "| **" + title + "** | | | | | |\n" + "\n".join("| " + lab + " | " + " | ".join(fn(annual[y][k]) for y in YEARS) + " |" for lab, k, fn in items)
 
 
-# free cash flow in the table is the difference of the two rows above it as displayed (house rule), not the rounded unrounded figure
-for y in YEARS:
-    annual[y]["fcf_shown"] = int(n0(annual[y]["cash_from_operations"]).replace(",", "")) - int(n0(-annual[y]["capex_ppe_and_intangibles"]).replace(",", ""))
-    assert abs(annual[y]["fcf_shown"] - annual[y]["free_cash_flow"]) <= 1, y
 v["table_financials"] = ("| € million | " + " | ".join("FY" + y[2:] for y in YEARS) + " |\n|---|" + "---:|" * 5 + "\n" + "\n".join([
     group("Income (US GAAP)", [
         ("Machine sales", "systems", n0), ("Service and upgrades", "service", n0), ("Total net sales", "total_net_sales", n0),
@@ -1511,9 +1511,9 @@ assert (float(v["test_exchina_hi"]) - float(v["exchina_rest_share_h2_2025"])) > 
 def rivals_label(t, short=False):
     n_ = int(t[4] + t[5])
     if t[0] == "EUV":
-        return "rivals: none" if short else "rivals: none reported"
+        return "no rival" if short else "no rival reports one"
     if n_ == 0:                                    # Nikon reports the class and sold none; Canon's table has no such class
-        return "rivals: 0" if short else "rivals: 0 reported"
+        return "Nikon: 0" if short else "Nikon: 0 sold"
     return f"rivals: {n_}" if short else f"rivals: {n_} sold"
 write_csv("chart_classes_2025.csv", ["class", "label", "short", "share_of_asml_system_sales_pct", "asml_units", "canon_and_nikon_units"],
           [[t[0], f"{t[0]}|" + rivals_label(t), f"{SHORT2[t[1]]}|" + rivals_label(t, True), int(bd["2025"]["technology"][t[1]]), int(t[3]), int(t[4] + t[5])] for t in TECH])
@@ -1683,6 +1683,20 @@ v["lump_us_test2"] = f1(100 * (e25["rest"] * g_us + 2000) / h2_exc_26)
 assert float(v["lump_us_test2"]) > float(v["test_exchina_hi"])
 # service is spread more evenly than machine sales: South Korea's share of first-half 2026 service outside China
 v["service_korea_share_exc_26"] = f"{100 * IMP['2026']['korea'] / (IMP['2026']['total'] - IMP['2026']['china']):.0f}"
+# the nearest rival inside test 1's band: Taiwan and South Korea grow in step, elsewhere flat in euros
+tk25 = e25["korea"] + e25["taiwan"]
+g_tk = (h2_exc_26 - e25["rest"]) / tk25
+v["test_k_tk_instep"] = f1(100 * (e25["korea"] * g_tk - e25["korea"]) / rise_exc)
+assert float(v["test_k_lo"]) <= float(v["test_k_tk_instep"]) <= float(v["test_k_hi"])
+# if the second half grows in step (test 1 fails), South Korea's part of the whole year's rise outside China, FY2026 on FY2025
+g_all = h2_exc_26 / e25["tot"]
+k_fy26 = HY["H1 2026"]["korea"] + e25["korea"] * g_all
+exc_fy26 = (HY["H1 2026"]["total"] - HY["H1 2026"]["china"]) + h2_exc_26
+v["test_rest_instep_bn"] = f1(e25["rest"] * g_all / 1000)
+v["kp_fy26_if_instep"] = f"{100 * (k_fy26 - fy_k['2025']) / (exc_fy26 - fy_ex['2025']):.0f}"
+# South Korea's share of machine sales in each quarter of 2026: not one lump
+v["q_korea_2026q1_"], v["q_korea_2026q2_"] = v["q_korea_2026q1"], v["q_korea_2026q2"]
+# precision of test 2's own 2026 figure at guidance (shares of FY2026 to 0.05 of a point)
 # (d) the United States: flat in the first half
 v["h_us_m_2025_1"] = f"{HY['H1 2025']['total'] and hreg['2025H1']['United States']:,.1f}"
 v["h_us_m_2026_1"] = f"{hreg['2026H1']['United States']:,.1f}"
