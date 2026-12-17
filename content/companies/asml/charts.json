@@ -91,6 +91,7 @@
    "alt": "Line chart of ASML's half-yearly net sales to customers in Taiwan, in South Korea and in China from the first half of 2023 to the first half of 2026.",
    "file": "chart_halfyear_places.csv",
    "x": "x",
+   "xl": "half_year",
    "series": [
     {
      "col": "taiwan_eur_bn",

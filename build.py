@@ -187,6 +187,8 @@ def chart_spec(piece, c):
         spec["series"].append(item)
     if c.get("xm"):  # shorter category labels for phones
         spec["xm"] = [r[c["xm"]] for r in rows]
+    if c.get("xl"):  # line charts of a dozen points or fewer: a name for each point on the axis ("H1 2024")
+        spec["xl"] = [r[c["xl"]] for r in rows]
     for k in ("yfmt", "ybase", "ymin", "ymax", "highlight"):
         if k in c:
             spec[k] = c[k]
@@ -454,17 +456,22 @@ def company_card(p, root):
     mix = "".join(f'<i class="{mix_cls[min(i, 2)]}" style="width:{m["pct"]}%"></i>' for i, m in enumerate(c["mix"]))
     mix_txt = ", ".join((m["name"] if i else m["name"][:1].upper() + m["name"][1:]) + f' {m["pct"]}%' for i, m in enumerate(c["mix"]))
     return (
-        f'<div class="co"><p class="sector">{esc(c["sector"])}. {"Revised" if p.revised and p.revised != p.published else "Published"} {fmt_date(p.last_change, year=False)}</p>'
+        f'<div class="co"><div class="co-t"><p class="sector">{esc(c["sector"])}. {"Revised" if p.revised and p.revised != p.published else "Published"} {fmt_date(p.last_change, year=False)}</p>'
         f'<h3><a href="{root}{p.url}">{esc(p.m("short_title") or p.m("title"))}</a></h3><p>{inline(p.m("summary"))}</p>'
-        f'<p class="dis"><b>Would be disproved by</b> <span>{inline(p.m("disproof_short") or p.m("disproof"))}</span></p>'
-        f'<dl class="stats">{st}</dl>'
+        f'<p class="dis"><b>Would be disproved by</b> <span>{inline(p.m("disproof_short") or p.m("disproof"))}</span></p></div>'
+        f'<div class="co-f"><dl class="stats">{st}</dl>'
         '<div class="foot"><div class="trend"><p class="legend lh">Revenue</p>'
         f'<svg viewBox="0 0 104 34" aria-hidden="true">{bars}</svg>'
         f'<p class="legend yr"><span>{esc(c["revenue"]["labels"][0])}</span><span>{esc(c["revenue"]["labels"][-1])}</span></p>'
         f'<p class="legend">{esc(c["revenue"]["range"])}</p></div>'
         f'<div class="mixw"><p class="legend lh">Revenue mix</p><div class="mix" aria-hidden="true">{mix}</div>'
-        f'<p class="legend">{esc(mix_txt)}</p></div></div></div>'
+        f'<p class="legend">{esc(mix_txt)}</p></div></div></div></div>'
     )
+
+
+def cos_class(n):
+    """One or two company cards fill the row; three or more use the three-column grid of the design."""
+    return "cos one" if n == 1 else "cos two" if n == 2 else "cos"
 
 
 def questions_of(p):
@@ -509,7 +516,7 @@ def build_home(out, pieces):
     others = [p for p in analyses if p is not lead][:6]
     rows = ('<ul class="rows">\n' + "\n".join(row(p, "") for p in others) + "\n</ul>") if others else \
         '<p class="empty">Further analyses are in preparation. Each will appear here when it has passed its checks.</p>'
-    cos = ('<div class="cos">\n' + "\n".join(company_card(p, "") for p in companies[:3]) + "\n</div>") if companies else \
+    cos = (f'<div class="{cos_class(len(companies[:3]))}">\n' + "\n".join(company_card(p, "") for p in companies[:3]) + "\n</div>") if companies else \
         '<p class="empty">The first company deep dive is in preparation.</p>'
     co_note = "Latest full financial year from each company's own reports, with the change on the year before. Market value at the date shown."
     main = (
@@ -548,7 +555,7 @@ def build_lists(out, pieces):
                 "All analyses | IDRS", "Every IDRS analysis of the world economy, newest first, each with the test that would disprove it.", "analyses", wide=True)
     cos = ""
     for i in range(0, len(companies), 3):
-        cos += '<div class="cos">\n' + "\n".join(company_card(p, "../") for p in companies[i:i + 3]) + "\n</div>\n"
+        cos += f'<div class="{cos_class(len(companies))}">\n' + "\n".join(company_card(p, "../") for p in companies[i:i + 3]) + "\n</div>\n"
     cos = cos or '<p class="empty">The first company deep dive is in preparation.</p>'
     simple_page(out, "companies/index.html", pieces, "Companies", "All company deep dives",
                 "One listed company at a time: what it sells, how it makes money, five years of figures from its own reports, and what could break it.",
@@ -642,6 +649,24 @@ def copy_assets(out):
 # ---------------------------------------------------------------- checks
 
 BAD_WORDS = ["illustrative", "placeholder", "lorem", "TODO", "TBD"]
+STRIP_WORDS = 150   # the four-part argument strip, all columns together (the approved design shows about 75)
+PARA_WORDS = 120    # one paragraph of body text
+
+
+def length_notes(pieces):
+    """Word budgets asked for by the review panels (ops/site-feedback.md). Notes, not failures: a published
+    piece is brought within them at its next revision, a draft before its first review round."""
+    notes = []
+    for p in pieces:
+        strip = sum(len(plain(p.m(k)).split()) for k in ("claim", "evidence", "objection", "reply", "disproof"))
+        if strip > STRIP_WORDS:
+            notes.append(f"{p.slug}: argument strip is {strip} words (budget {STRIP_WORDS})")
+        body = p.fill(p.body).split("## Sources")[0]
+        long = [n for n in (len(plain(b).split()) for b in re.split(r"\n\s*\n", body)
+                            if b.strip() and not b.lstrip().startswith(("#", "|", "{{", "-", "1."))) if n > PARA_WORDS]
+        if long:
+            notes.append(f"{p.slug}: {len(long)} paragraph(s) over {PARA_WORDS} words ({', '.join(map(str, long))})")
+    return notes
 
 
 def check(out, pieces):
@@ -727,6 +752,8 @@ def main(argv):
         problems = check(out, pieces)
         for pr in problems:
             print("CHECK FAILED:", pr)
+        for note in length_notes(pieces):
+            print("NOTE:", note)
         if problems:
             return 1
         print("Checks passed: links, assets, data files, sources, leftover text, titles and footer.")
