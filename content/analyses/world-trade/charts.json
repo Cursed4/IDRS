@@ -4,10 +4,10 @@
   {
    "id": "share",
    "type": "line",
-   "title": "Outside China, trade was {{v:excn_2024}}% of GDP in 2024, as in 2008; China's own share fell by a third, to {{v:china_2024}}%",
+   "title": "Outside China, trade was {{v:excn_2024}}% of GDP in 2024, about the same as in 2008; China's own share fell by a third, to {{v:china_2024}}%",
    "sub": "Exports plus imports of goods and services, % of GDP, current US dollars, 2000 to 2024. Panel of {{v:n_panel}} economies with complete data ({{v:cov_min}}% to {{v:cov_max}}% of world GDP).",
    "source": "World Bank, World Development Indicators (NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.",
-   "alt": "Line chart of trade as a share of GDP from 2000 to 2024 for the 111 panel economies other than China, China, and all 112 together.",
+   "alt": "Line chart of trade as a share of GDP from 2000 to 2024 for the panel economies other than China, China, and the whole panel.",
    "file": "chart_trade_share.csv",
    "x": "year",
    "series": [
@@ -21,7 +21,7 @@
     },
     {
      "col": "world",
-     "name": "All 112 economies"
+     "name": "All 111 economies"
     }
    ],
    "yfmt": {
@@ -67,8 +67,8 @@
   {
    "id": "volume",
    "type": "line",
-   "title": "At constant prices, trade outside China rose {{v:vreal_chg}} points of GDP from 2008 to {{v:vreal_2024}}% in 2024, but little since 2018",
-   "sub": "Exports plus imports of goods and services, % of GDP, at constant 2015 prices and at current prices, 2000 to 2024. The {{v:n_vpanel}} economies with constant-price data in every year ({{v:vcov_2024}}% of world GDP in 2024); China has none.",
+   "title": "At constant prices, trade in the {{v:n_vpanel}} economies with volume data rose to {{v:vreal_2018}}% of GDP by 2018 and has barely moved since",
+   "sub": "Exports plus imports of goods and services, % of GDP, at constant 2015 prices and at current prices, 2000 to 2024. The {{v:n_vpanel}} economies with constant-price data in every year ({{v:vcov_2024}}% of world GDP in 2024); China has none. Both lines cover the same economies.",
    "source": "World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD and current-price equivalents); IDRS calculations. Read 17 Dec 2026.",
    "alt": "Line chart of trade as a share of GDP outside China at constant 2015 prices and at current prices, 2000 to 2024.",
    "file": "chart_volume.csv",
@@ -103,7 +103,7 @@
  "datasets": [
   {
    "file": "chart_trade_share.csv",
-   "label": "Trade as % of GDP: excl. China, China, all 112",
+   "label": "Trade as % of GDP: excl. China, China, whole panel",
    "note": "2000 to 2024, CSV"
   },
   {

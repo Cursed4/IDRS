@@ -26,3 +26,24 @@ Main points:
 - **Tutor:** without the hubs, value panel 53.3→52.1 and services offset about 66%, not 83%. Ireland, Belgium, UAE, Austria are missing from the value panel. Pick one answer to the title question.
 - **Fact-checker:** 2020 (51.6) is missing from the list of dips; "then stopped rising" ignores 62.1% in 2022; volume share has fallen since 2022 (61.2 to 60.4).
 - **Designer:** "54.0%" label struck through by both lines on the volume chart; "57.5%" on the China line at narrow widths; end markers overlap in chart 3; "What I infer" implies a person; straight double quotes; chart 2 title needs "points".
+
+## Round 2 (17 December 2026, v2)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.9 |
+| Finance professional | 7.7 |
+| Sceptical academic economist | 6.9 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.74** |
+
+Not published. **Data-handling error found by the economist:** the API gives Venezuela's exports and imports as 0 (not blank) for 1991–2011, so Venezuela entered the panel trading nothing in 2008. Every published-to-draft figure built on the panel moved (outside China 57.5→57.8 in 2008; panel fall 3.76→4.03; China's part 90%→84–86%; "at most 1.2"→1.5). The script now treats a zero as a gap. The fact-checker (426 rows checked against the API, all identical) found wording mismatches: "as in 2008" (57.5 vs 57.1), "nine-tenths" pinned to the WDI headline fall (it is of the panel's fall), one name for two panels, "its 2016 low" (lowest only among non-recession years from 2011).
+
+Main points:
+- **Finance, economist:** "outside China" includes trade with China. China's own trade rose from 4.8% to 8.2% of the other economies' GDP, so trade among the other economies (approximately, from the mirror) fell about 4 points. A rival reading: trade among the rest was replaced by trade with China.
+- **Tutor, finance, economist:** the volume gain since 2018 is Ireland (without it 58.9 in 2018 and 2024); the high-income rise drives the rest; the China goods-volume sentence uses an index the page itself calls rough. Drop "not only prices".
+- **Economist, tutor:** the robustness claim is selective: 2024 weights give 58.6→57.1 (−1.5); equal weights mean −1.1, median −1.7. Disproof lines too loose or confounded (value line 3.8 points below 2024; volume drifts up as trade prices fall). Tie the lines to the claim.
+- **Finance:** US weight rise is mostly prices and the dollar (at constant prices 31.0→31.5); cite Baldwin's 2022 VoxEU "peak globalisation myth" columns, which made the China and services points.
+- **Economist:** "the panel leaves out economies whose shares rose" is mostly wrong: WLD sums fall 3.6 points, the headline ratio 3.0; most of the gap is how the headline is built.
+- **Designer:** lead chart cannot confirm "as in 2008"; volume panel's current-price line (59.9) versus 57.1 confuses; h3 headings duplicate chart titles; tables of different widths; hyphen-minus in "-1.6".

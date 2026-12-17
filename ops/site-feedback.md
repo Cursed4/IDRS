@@ -201,3 +201,14 @@ Asked for by more than one reviewer in round 9:
 - Designer: figures and tables in three widths at 1440 (lead chart about 828px, later charts and wide tables 884px, narrow tables 720px), with the space below the rail empty for seven screens; five-year table row labels wrap at 390 (shorter phone labels); tables inside the fold-out have no inner padding; the house style "needs a firmer editor on length and plain English, not more checking".
 - Finance: the rail's file count came from charts.json, not the data folder (fixed in build.py this run); stale files from earlier drafts are still downloadable from docs/data/asml/.
 - All five: rigorous, every number traceable, "close to over-engineered"; the prose has "grown defensive through revision" and answers reviewers rather than teaching the reader.
+
+## 2026-12-17, world-trade panel, round 1
+- Tutor: the claim, evidence, objection and disproof discipline is rare and worth keeping, provided the disproof test always measures the same quantity as the claim.
+- Finance professional: disciplined, well sourced and transparent; unusual and creditable.
+- Economist: unusually disciplined about provenance; the rounding rule makes figures easy to check; the argument needs the same rigour as the data.
+- Fact-checker: discipline on sourcing is unusually good.
+- Designer: serious and restrained; what separates it from exemplary work is chart craft (colliding point labels, series names that do not match the text). Body lines run to about 82–88 characters at 1440 and 768, slightly long.
+
+Asked for by more than one reviewer:
+- Point labels on line charts collide with lines at narrow widths (designer, tutor, finance professional). A shared fix would place a label on whichever side of the point is clear of both neighbouring segments, or offer a leader line.
+- Never write "I" or "What I infer": it implies a person wrote the page (designer, tutor, finance professional). Use "Inference (a hypothesis)". Check the two published analyses for the same wording at the next site-wide check.

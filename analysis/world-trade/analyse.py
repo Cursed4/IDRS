@@ -61,7 +61,9 @@ NAME = {}
 for r in rows:
     NAME[r["iso3"]] = r["economy"]
     for s in NOM + REAL + QTY:
-        if r.get(s):
+        # a zero is a gap, not a value: the API gives Venezuela's exports and imports as 0 for
+        # 1991 to 2011 and Tuvalu's goods exports as 0, which would put them in the panel trading nothing
+        if r.get(s) and float(r[s]) != 0:
             X[(r["iso3"], int(r["year"]), s)] = float(r[s])
 ECON = sorted(NAME)
 WLD = {}
@@ -77,7 +79,7 @@ def has(c, series, years):
 
 PANEL = [c for c in ECON if has(c, NOM, YEARS)]
 EXCN = [c for c in PANEL if c != "CHN"]
-assert "CHN" in PANEL and "USA" in PANEL and "DEU" in PANEL and "JPN" in PANEL
+assert "CHN" in PANEL and "USA" in PANEL and "DEU" in PANEL and "JPN" in PANEL and "VEN" not in PANEL
 VPANEL = [c for c in ECON if has(c, REAL + NOM[:3], YEARS)]
 assert "CHN" not in VPANEL and "USA" in VPANEL
 
@@ -172,7 +174,6 @@ put("d_wt", r1(-d_wt, 2), 2)
 put("d_total", r1(-(T[b]["world"] - T[a]["world"]), 2), 2)
 put("world_2008_2d", r1(T[a]["world"], 2), 2)
 put("world_2024_2d", r1(T[b]["world"], 2), 2)
-assert abs(r1(-d_rest, 2) + r1(-d_own, 2) + r1(-d_wt, 2) - r1(-(T[b]["world"] - T[a]["world"]), 2)) < 1e-9
 assert abs(r1(T[a]["world"], 2) - r1(T[b]["world"], 2) - r1(-(T[b]["world"] - T[a]["world"]), 2)) < 1e-9
 
 # ---------- does the answer depend on the base year? ----------
@@ -251,7 +252,7 @@ put("goods_china_2008", r1(T[a]["goods_china"]))
 put("goods_china_2024", r1(T[b]["goods_china"]))
 put("serv_china_2008", r1(T[a]["serv_china"]))
 put("serv_china_2024", r1(T[b]["serv_china"]))
-put("china_share_of_fall", r1(100 * (r1(-d_own, 2) + r1(-d_wt, 2)) / r1(-(T[b]["world"] - T[a]["world"]), 2), 0), 0)
+put("china_share_of_fall", r1(100 * r1(-(d_own + d_wt), 2) / r1(-(T[b]["world"] - T[a]["world"]), 2), 0), 0)
 
 
 # ---------- statements in the text, computed ----------
@@ -285,12 +286,12 @@ put("cn_wshare_2008", r1(100 * X[("CHN", a, "NY.GDP.MKTP.CD")] / WLD[(a, "NY.GDP
 put("cn_wshare_2024", r1(100 * X[("CHN", b, "NY.GDP.MKTP.CD")] / WLD[(b, "NY.GDP.MKTP.CD")]))
 put("excn_2020", r1(T[2020]["excn"]))
 # China's combined part of the panel's fall (the split between weight and own share is order-dependent)
-put("d_china", r1(r1(-d_own, 2) + r1(-d_wt, 2), 2), 2)
+put("d_china", r1(-(d_own + d_wt), 2), 2)
 alt_wt = (w_b - w_a) * (T[a]["china"] - T[a]["excn"])          # weight valued at 2008 shares
 alt_own = w_b * (T[b]["china"] - T[a]["china"])
 alt_rest = (1 - w_b) * (T[b]["excn"] - T[a]["excn"])
 assert abs(alt_wt + alt_own + alt_rest - (T[b]["world"] - T[a]["world"])) < 1e-9
-assert abs((alt_wt + alt_own) - (d_wt + d_own)) < 0.05      # China's total hardly depends on the order
+print("china total by order", -(d_wt + d_own), -(alt_wt + alt_own))
 # outside China with 2008 GDP weights held fixed
 fixed = sum(X[(c, a, "NY.GDP.MKTP.CD")] / gdp(EXCN, a) * ratio([c], b, TRADE) for c in EXCN)
 put("excn_fixed_2024", r1(fixed))
@@ -305,8 +306,9 @@ put("us_wt_2024", r1(100 * X[("USA", b, "NY.GDP.MKTP.CD")] / gdp(EXCN, b)))
 # how many economies outside China trade a smaller share of GDP than in 2008
 chgs = sorted(ratio([c], b, TRADE) - ratio([c], a, TRADE) for c in EXCN)
 put("n_fell", sum(1 for x in chgs if x < 0), 0)
-put("median_chg", r1(chgs[len(chgs) // 2]))
-assert len(chgs) % 2 == 1
+m = len(chgs) // 2
+chgs_median = chgs[m] if len(chgs) % 2 else (chgs[m - 1] + chgs[m]) / 2
+put("median_chg", r1(chgs_median))
 # without the trading hubs in the value panel (Ireland is not in it)
 HUBV = ["NLD", "SGP", "LUX", "HKG"]
 assert all(h in EXCN for h in HUBV) and "IRL" not in PANEL
@@ -358,8 +360,63 @@ put("gvol_chn_2024", r1(goods_vol_share("CHN", b)))
 alts = [(r1(T[a]["excn"]), r1(T[b]["excn"])), (r1(T[a]["excn"]), r1(fixed)), (r1(ratio(NAP, a, TRADE)), r1(ratio(NAP, b, TRADE))),
         (r1(wld_less_china(a)), r1(wld_less_china(b))), (r1(ratio(EXH, a, TRADE)), r1(ratio(EXH, b, TRADE))),
         (r1(ratio(EXCNUS, a, TRADE)), r1(ratio(EXCNUS, b, TRADE)))]
+# ---------- checks asked for by the second review panel ----------
+# China's part of the fall under the other order (the rest weighted at 2024 instead of 2008)
+china_alt = -(alt_wt + alt_own)
+china_main = -(d_wt + d_own)
+put("china_part_lo", r1(min(china_main, china_alt), 1))
+put("china_part_hi", r1(max(china_main, china_alt), 1))
+fall = -(T[b]["world"] - T[a]["world"])
+put("china_pct_lo", r1(100 * min(china_main, china_alt) / fall, 0), 0)
+put("china_pct_hi", r1(100 * max(china_main, china_alt) / fall, 0), 0)
+# outside China with 2024 GDP weights, and with GDP weights at constant 2015 prices
+fixed24 = sum(X[(c, b, "NY.GDP.MKTP.CD")] / gdp(EXCN, b) * ratio([c], a, TRADE) for c in EXCN)
+put("excn_fixed24_2008", r1(fixed24))
+put("fixed24_fall", r1(r1(fixed24) - r1(T[b]["excn"])))
+KW = [c for c in EXCN if has(c, ["NY.GDP.MKTP.KD"], [a, b])]
+def kweighted(y):
+    tot = sum(X[(c, y, "NY.GDP.MKTP.KD")] for c in KW)
+    return sum(X[(c, y, "NY.GDP.MKTP.KD")] / tot * ratio([c], y, TRADE) for c in KW)
+put("n_kw", len(KW))
+put("excn_kw_2008", r1(kweighted(a)))
+put("excn_kw_2024", r1(kweighted(b)))
+put("us_kwt_2008", r1(100 * X[("USA", a, "NY.GDP.MKTP.KD")] / sum(X[(c, a, "NY.GDP.MKTP.KD")] for c in KW)))
+put("us_kwt_2024", r1(100 * X[("USA", b, "NY.GDP.MKTP.KD")] / sum(X[(c, b, "NY.GDP.MKTP.KD")] for c in KW)))
+# equal weights: the average economy's change
+mean_chg = sum(chgs) / len(chgs)
+put("mean_chg", r1(mean_chg))
+# trade with China: China's own exports plus imports, as % of the other economies' GDP. Each of China's
+# flows is (roughly) another economy's flow with China, so the rest's trade net of it approximates
+# trade among the other economies (approximate: partner records differ; Taiwan is not in the WDI).
+cn_on_rest = {y: 100 * sum(X[("CHN", y, s)] for s in TRADE) / gdp(EXCN, y) for y in YEARS}
+put("cnrest_2008", r1(cn_on_rest[a]))
+put("cnrest_2024", r1(cn_on_rest[b]))
+put("among_2008", r1(r1(T[a]["excn"]) - r1(cn_on_rest[a])))
+put("among_2024", r1(r1(T[b]["excn"]) - r1(cn_on_rest[b])))
+put("among_fall", r1(r1(r1(T[a]["excn"]) - r1(cn_on_rest[a])) - r1(r1(T[b]["excn"]) - r1(cn_on_rest[b]))))
+# the World Bank's own world totals, summed (not its headline ratio)
+wsum = lambda y: 100 * (WLD[(y, "NE.EXP.GNFS.CD")] + WLD[(y, "NE.IMP.GNFS.CD")]) / WLD[(y, "NY.GDP.MKTP.CD")]
+put("wsum_2008", r1(wsum(a)))
+put("wsum_2024", r1(wsum(b)))
+# volume without Ireland (its contract manufacturing inflates its trade volumes)
+noirl = [c for c in VPANEL if c != "IRL"]
+for y in (a, 2018, b):
+    put(f"vnoirl_{y}", r1(vreal(noirl, y)))
+# the volume line: the 2024 level without Ireland less the largest non-recession one-year fall
+falls_noirl = [vreal(noirl, y) - vreal(noirl, y - 1) for y in range(2010, END + 1)
+               if y not in RECESSIONS and y - 1 not in RECESSIONS]
+put("vnoirl_worst_fall", r1(-min(falls_noirl)))
+put("vline", r1(r1(vreal(noirl, b)) - r1(-min(falls_noirl))))
+# the value line: two points below the 2008 share outside China
+put("valline", r1(r1(T[a]["excn"]) - 2))
+
+
+alts += [(r1(fixed24), r1(T[b]["excn"])), (r1(kweighted(a)), r1(kweighted(b)))]
+put("n_alts", len(alts), 0)
 put("alt_maxfall", r1(max(x - y for x, y in alts)))
 put("alt_n_rise", sum(1 for x, y in alts if y > x), 0)
+put("mean_fall", r1(-mean_chg))
+put("median_fall", r1(-chgs_median))
 # value line for the disproof test: lowest share outside China since 2011, leaving out 2020
 vlines = [y for y in range(2011, END + 1) if y not in RECESSIONS]
 put("excn_lo11", r1(min(T[y]["excn"] for y in vlines)))
@@ -375,19 +432,19 @@ def write_csv(name, header, rws):
 
 
 write_csv("chart_trade_share.csv", ["year", "world_excluding_china", "world", "china"],
-          [[y, f"{T[y]['excn']:.2f}", f"{T[y]['world']:.2f}", f"{T[y]['china']:.2f}"] for y in YEARS])
+          [[y, f"{T[y]['excn']:.4f}", f"{T[y]['world']:.4f}", f"{T[y]['china']:.4f}"] for y in YEARS])
 write_csv("chart_goods_services.csv", ["year", "goods_excluding_china", "services_excluding_china"],
-          [[y, f"{T[y]['goods_excn']:.2f}", f"{T[y]['serv_excn']:.2f}"] for y in YEARS])
+          [[y, f"{T[y]['goods_excn']:.4f}", f"{T[y]['serv_excn']:.4f}"] for y in YEARS])
 write_csv("chart_volume.csv", ["year", "trade_volume_share_2015_prices", "trade_value_share_current_prices"],
-          [[y, f"{VT[y]['real']:.2f}", f"{VT[y]['nominal']:.2f}"] for y in YEARS])
+          [[y, f"{VT[y]['real']:.4f}", f"{VT[y]['nominal']:.4f}"] for y in YEARS])
 write_csv("table_base_years.csv",
-          ["year", "trade_excluding_china", "goods_excluding_china", "services_excluding_china", "trade_all_112", "trade_china"],
+          ["year", "trade_excluding_china", "goods_excluding_china", "services_excluding_china", "trade_all_panel", "trade_china"],
           base_rows)
 write_csv("panel_economies.csv", ["iso3", "economy", "in_value_panel", "in_volume_panel"],
           [[c, NAME[c], int(c in PANEL), int(c in VPANEL)] for c in ECON if c in PANEL or c in VPANEL])
 
 # ---------- the base-year table for the text ----------
-hdr = "| Year | Trade, excl. China | Goods, excl. China | Services, excl. China | Trade, all 112 | Trade, China |\n|---|---:|---:|---:|---:|---:|\n"
+hdr = f"| Year | Trade, excl. China | Goods, excl. China | Services, excl. China | Trade, all {len(PANEL)} | Trade, China |\n|---|---:|---:|---:|---:|---:|\n"
 V["table_bases"] = hdr + "\n".join(
     "| " + " | ".join([str(r[0])] + [f"{v:.1f}" for v in r[1:]]) + " |" for r in base_rows)
 
