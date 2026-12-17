@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Company deep dive: ASML (`content/companies/asml/`, draft). Fifteen of 20 panel rounds used (run 15: v14 and v15); see ops/current.md and its notes.md.
+- Company deep dive: ASML (`content/companies/asml/`, draft). Nineteen of 20 panel rounds used (run 17: v18 8.12, the best; v19 7.98); round 20 and publishing next; see ops/current.md and its notes.md.
 
 ## Analyses: queue
 - Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
@@ -46,6 +46,9 @@
 
 - Raised by the ASML piece (run 16): how cyclical are a monopolist's earnings when its boom is led by one end use? ASML's return on equity ran 49.0%, 59.3%, 70.4%, 47.4% and 50.5% in FY2021 to FY2025 while memory's share of machine sales swung between 22.5% and 49.8% by half-year. A test needs memory makers' capital spending over several cycles from their own reports.
 - Raised by the ASML piece (run 16): do long-dated customer prepayments now stand in for published orders? ASML stopped publishing bookings in 2026; its contract liabilities due after more than a year rose from €3.6bn to €9.3bn in the third quarter while the part due within a year fell from €16.0bn to €13.9bn in the first half. Joins the prepayments questions from runs 11 and 12.
+
+- Raised by the ASML piece (run 17): does a capacity-limited monopolist's cash flow lead its sales? ASML's contract liabilities due after more than a year rose from €3.6bn to €9.3bn in the third quarter of 2026 while receivables more than tripled with no factoring, and its 2026 guidance already reaches the bottom of its 2030 range. Quarterly statements back to 2022 are in the data folder; joins the prepayments questions from runs 11, 12 and 16.
+- Raised by the ASML piece (run 17): what did China buy? Every end-use reading of ASML's 2026 boom depends on the unknown memory share of China's machine purchases (memory's first half of 2026 is a record outside China only if more than 29.3% of China's buying was memory). Chinese customs imports of lithography machines (HS 848620) by month, or China's memory makers' capital spending, might bound it; test access first.
 
 ## Companies: queue
 - Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines (ASML is in progress)

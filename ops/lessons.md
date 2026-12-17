@@ -104,3 +104,6 @@
 ## Design decisions made in setup
 - Byline reads "IDRS research, directed by Ege Ozat" instead of the reference's "By Ege Ozat", because a plain "By" would imply he wrote the piece (evidence rules outrank the design).
 - List pages (all analyses, all companies) use a compact rail (ask box only) so the rows start directly under the heading.
+- Panels reward pruning and punish additions (run 17): v18, a cut-down rewrite with two tests and the derivations folded away, scored 8.12, the best of 19 rounds; v19 added a section and more readings to answer the same panel and fell to 7.98. Answer a panel's points by replacing text, not adding it, and keep a page under about 18,000px at 390.
+- A growth rate quoted in words beside a rounded line fails review if it does not survive the rounding (run 17: "under 25%" where €8.9bn over €7.1bn is 25.4% and the unrounded line 25.8%). Compute it from the figures displayed and say "about".
+- Fold-outs: `+++ Summary` on its own line opens a native `<details>` block in piece.md and `+++` closes it (build.py). Reviewers accept it for derivations but want the key caveats left visible outside it.

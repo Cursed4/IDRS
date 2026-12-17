@@ -2252,7 +2252,11 @@ tf += "| **South Korea, % of sales outside China** | " + " | ".join("**" + v[f"k
 v["table_first_halves"] = tf
 # (b) test 1's failing line in euros, and what it asks of South Korea against the first half (from the one-decimal billions shown)
 v["test_k_need_fail_bn"] = f1((e25["korea"] + 0.48 * rise_exc) / 1000)                       # 8.9
-v["t1_fail_k_growth"] = f"{100 * (float(v['test_k_need_fail_bn']) / float(v['h1_26_korea_bn']) - 1):.0f}"
+# round 19: the growth is quoted beside the millions it comes from (from the one-decimal billions it would read 25.4%, unrounded 25.8%)
+k_fail_m = e25["korea"] + 0.48 * rise_exc
+v["test_k_need_fail_m"], v["h1_26_korea_m"] = n0(k_fail_m), n0(HY["H1 2026"]["korea"])
+v["t1_fail_k_growth"] = f"{100 * (int(v['test_k_need_fail_m'].replace(',', '')) / int(v['h1_26_korea_m'].replace(',', '')) - 1):.0f}"
+assert v["t1_fail_k_growth"] == "26"
 v["t1_exc_growth_h1_h2"] = f"{100 * (float(v['h2_26_exc_bn']) / float(v['h1_26_exc_bn']) - 1):.0f}"
 assert int(v["t1_fail_k_growth"]) < int(v["t1_exc_growth_h1_h2"])
 v["test_k_need_hold_share"] = f"{100 * float(v['test_k_need_hold_bn']) / float(v['h2_26_exc_bn']):.0f}"   # 42, from the billions shown

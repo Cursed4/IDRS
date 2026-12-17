@@ -191,3 +191,8 @@ Asked for by more than one reviewer in round 9:
 - Fact-checker: "numbers unusually clean"; strip, tests and fold-out consistent to the decimal.
 - Finance: discipline impressive; risk of depth on narrow statistics at the expense of judgement on what matters for the company.
 - Tutor and economist: rigorous and honest; dense for a newcomer; the fold-out needs a patient reader.
+
+## ASML round 19 (17 December 2026, run 17)
+- Designer: pages are getting long (about 4,750 words, 22,600px at 320); the strip's reply and disproof should be the plainest text on the page; repeated balance-sheet figures belong in one small table; table notes at 884px run about 138 characters at 13px (cap notes at 720px); a two-column table should not stretch to 720px; "Limits" covers the whole page, so it should not sit under "The view".
+- All five: rigorous and transparent, "above typical sell-side quality on transparency"; the recurring complaint is density and emphasis: lead with the sharpest finding, not the most testable one.
+- Second round in a row in which a version that added material scored lower than the pruned version before it (v18 8.12, v19 7.98).

@@ -422,3 +422,27 @@ Main points:
 - **Tutor (8.0).** Test a rival (the two largest customers' share against 38.0%); test 1's mildness (about 42% of sales outside China, below 46.6%) belongs in the main text; plainer wording for the disproof and table note; define factoring; "the FY2026 annual report gives" should be "will give".
 - **Fact-checker (9.0).** "Highest share outside China" covers only the five half-years since 2024; the €4.3bn lump puts the total above guidance (say so); "roughly halved" is by whole-percent shares; "under a third" for 31%.
 - **Designer (8.2).** Keep the key caveats visible and fold only the arithmetic; the first-half table's bold row (elsewhere's share) and the rail's "elsewhere" table are leftovers; the record table is mostly dashes; rival accounts as bullets; tense of "gives".
+
+## Round 19 (17 December 2026, v19, run 17)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.9 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.5 |
+| Fact-checker | 8.9 |
+| Editorial and visual designer | 8.0 |
+| **Average** | **8.0** (7.98) |
+
+Not published: average below 9.0, three scores below 8.0, and **the fact-checker and designer found a figure that does not match (hard rule)**: the strip's "fails if South Korea's second-half sales grow under 25% on the first half" where the fail line (about €8,917m to €8,919m by method) is about 26% above the first half's €7,086m (25.4% from the billions shown). About 60 other figures recomputed independently, all correct; raw rows, pie charts and quotes checked.
+
+What changed from v18 to v19: a void rule for test 2 (China's second-half machine sales below €1.5bn); the strip reply as the size of swing test 1 catches; persistence and the China case beside the tests; the broad base with Taiwan and South Korea in step (48.6%) and a customer reading against 38.0%; lumps both ways; the co-movement with China held fixed (0.87); "What 2027 rests on" with a second hypothesis; rivals' rising count in older machines; prepayments beside net cash; EU-IFRS labels; first-half table row; record table memory only; shorter class labels.
+
+Main points:
+- **Economist (7.5).** The strongest objection is China's mix, not a swing to Taiwan: memory's 49.8% is a record outside China only if over 29.3% of China's buying was memory (all-logic: 59.6% against 82.0% in H1 2024); put it in the strip with the 48.3% line as reply. The void rule uses H2 2025's mix outside China; with H2 2024's mix and China at €2.1bn test 2 passes at 52.5% unvoided. Test 1's holding level (about 42.1%) is below South Korea's 43.9% in H1 2024; say "year on year" and "the first half's mix persists". The two-largest-customers share rises mechanically as China shrinks: read it on sales outside China (47.7%, 53.6%). "One boom, seen three ways" asserts the hypothesis; rename.
+- **Finance (7.6).** The claim asks little; the stronger finding (long-dated contract liabilities +€5.7bn in a quarter, receivables with no factoring) deserves a test (non-current contract liabilities at end-2026 against €9.3bn). Valuation context as plain facts (trailing net income; period-end shares). Unit prices (NXE about €231m, EXE about €396m, immersion about €83m in H1 2026). "Two classes", not "one class". Balance-sheet rows beside return on equity.
+- **Tutor (7.9).** Evidence box should say memory's record is partly China's fall; the reply does not answer the objection; test 2's line mixes periods; no rival is tested against data now; the €3.1bn lump nets to about €2.1bn for South Korea.
+- **Designer (8.0).** About 4,750 words, 22,600px at 320: too long; the strip's reply and disproof are the hardest text on the page; balance-sheet numbers repeated (put them in a small table); chart 2 labels in two forms, add ASML's count; the fold-out's note should be body text and the two-column table capped near 360px; table notes at 884px run 138 characters.
+- **Fact-checker (8.9).** The 25% wording; "31%" is from rounded figures (32.4% unrounded; show millions or say "about a third").
+
+Corrected in the draft after the round (not reviewed): the strip and fold-out say "under about 26%" (€8.9bn against the first half's €7,086m).

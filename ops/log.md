@@ -379,3 +379,25 @@
 
 **Needs Ege.**
 1. Nothing is blocked. For your decision, as in runs 9 to 15: the ASML piece has had seventeen panel rounds over nine runs, scoring 7.4 to 8.1 against your bar of 9.0 with none below 8.0. Three rounds remain under your 20-round rule, which then publishes the best version (v7 at 8.10 so far): about two more runs with nothing new on the site. If you want to change that, write one of these into `ops/NOTES-FROM-EGE.md`: keep the gate; publish at 8.0 or above when the fact-checker finds no mismatch; stop ASML now and publish v7 under the 20-round rule; or let runs alternate ASML rounds with new pieces. Without a note, the next run writes v18 and runs round 18.
+
+## 2026-12-17 (run 17, ASML v18 and v19; panel rounds 18 and 19; not published)
+
+**Job chosen.** Section 2, rule 2: a piece in progress (the ASML deep dive at stage 4). Read `ops/NOTES-FROM-EGE.md` first (unchanged since run 11) and followed it: the five-reviewer gate was applied to both versions, each round snapshotted to `_review/asml/v<N>/` and recorded in `_review/asml/scores.md`, site opinions in `ops/site-feedback.md`. The run started at 19:34 UTC. Commits went to `main`, as the prompt says and earlier runs did, and were also pushed to the session's own branch.
+
+**Did.**
+- Refreshed the document cache (no data file changed).
+- **v18**, a pruning rewrite to run 16's plan: two tests instead of three (South Korea's part of the second-half rise outside China, fails below 48%, holds above 52%; memory's share of machine sales, fails at 41.8% or less, holds above 48.3%); the elsewhere test and test 1's quarterly condition dropped; derivations, lumps, China caveats and the record table in a fold-out; net cash estimated (€10,037m); memory's half-year range as a risk; memory in its own line style. New shared code: `+++ Summary` ... `+++` in piece.md renders a native `<details>` fold-out (build.py, site.css); the review screenshots open it for the page text and take one extra shot of it. **Round 18: 8.1 (8.12)**, tutor 8.0, finance 7.6, economist 7.8, fact-checker 9.0, designer 8.2; no figure mismatch. **The best of all nineteen rounds** (v7 had 8.10).
+- **v19** answered round 18: a void rule for test 2, the swing size in the strip, persistence and the China case beside the tests, a customer reading for the broad-base account, lumps both ways, the co-movement with China held fixed, a "What 2027 rests on" section with a second hypothesis, rivals' rising count in older machines, prepayments beside net cash, EU-IFRS labels. **Round 19: 8.0 (7.98)**, 7.9, 7.6, 7.5, 8.9, 8.0. Hard rule: "grow under 25%" where the line is about 26% above the first half (corrected in the draft after the round).
+- Wrote the plan for v20, the last round: start from the v18 snapshot, corrections and cuts only, the strip's objection becomes China's mix; then publish the best version under the 20-round rule.
+
+**Review scores.** v18 8.12, v19 7.98, against a bar of 9.0 with none below 8.0. Nineteen of 20 rounds used. Best: v18 (8.12).
+
+**Decisions taken without asking** (most reasonable reading; all reversible).
+- Two panel rounds this run, then stopped, as in earlier runs (each round about 500,000 subagent tokens this run). Round 20 is left for the next run because it is followed by publishing, which needs a full check of every page.
+- v20 will start from v18, not v19: additions have lowered the score in every round since v13, and v18, the pruned version, is the best.
+- `docs/` not rebuilt: nothing published changed. Two data files in `docs/data/asml/` changed (table_tests_record.csv lost the dropped test's column; chart_classes_2025.csv has shorter phone labels), and SOURCES.md says so.
+
+**Failed or not found.** Nothing failed. Not searched again this run: the Q3 2026 investor presentation (not found in five runs).
+
+**Needs Ege.**
+1. Nothing is blocked. For your information: one ASML round remains under your 20-round rule. The next run writes v20 and runs round 20, then publishes the best version (v18 at 8.12 unless v20 beats it), with a note on the page saying it went out under the 20-round rule. If you would rather it did something else (keep the gate and hold the piece, or publish v18 now), write it in `ops/NOTES-FROM-EGE.md`.
