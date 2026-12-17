@@ -41,10 +41,25 @@
     for (var d = 0; d < 4; d++) if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-9) return d;
     return 4;
   }
-  function marker(kind, x, y, c) {
-    if (kind === "square") return el("rect", { x: x - 4, y: y - 4, width: 8, height: 8, fill: c });
-    if (kind === "diamond") return el("path", { d: "M" + x + " " + (y - 5.5) + "L" + (x + 5.5) + " " + y + "L" + x + " " + (y + 5.5) + "L" + (x - 5.5) + " " + y + "Z", fill: c });
-    return el("circle", { cx: x, cy: y, r: 4, fill: c });
+  function marker(kind, x, y, c, small) {
+    var r = small ? 3 : 4, q = small ? 4.2 : 5.5;
+    if (kind === "square") return el("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, fill: c });
+    if (kind === "diamond") return el("path", { d: "M" + x + " " + (y - q) + "L" + (x + q) + " " + y + "L" + x + " " + (y + q) + "L" + (x - q) + " " + y + "Z", fill: c });
+    return el("circle", { cx: x, cy: y, r: r, fill: c });
+  }
+  /* width of a label as the browser will set it (falls back to an estimate where it cannot be measured) */
+  function textW(svg, s, style) {
+    var t = el("text", { style: style || null }, s), w = 0;
+    svg.appendChild(t);
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    return w || String(s).length * 7.6;
+  }
+  /* width of the widest axis label, so the left margin always holds it */
+  function tickW(svg, lo, hi, step, tf) {
+    var w = 0;
+    for (var v = lo; v <= hi + step / 2; v += step) w = Math.max(w, textW(svg, fmt(v, tf)));
+    return w;
   }
   function clear(svg) {
     while (svg.lastChild && svg.lastChild.nodeName !== "desc" && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild);
@@ -55,10 +70,15 @@
     var m = W < 560;
     var hasBandLabels = (spec.bands || []).some(function (b) { return b.fig || b.label; });
     var H = m ? 270 : Math.round(Math.min(320, Math.max(240, W * 0.41)));
-    var L = 44, R = m ? 14 : 150, T = hasBandLabels ? (m ? 30 : 54) : 14, B = 28;
+    var L = 44, R = m ? 18 : 150, T = hasBandLabels ? (m ? 30 : 54) : 14, B = 28;
+    var xs = spec.x.map(tnum), n = xs.length, x0 = xs[0], x1 = xs[n - 1];
+    /* a dozen points or fewer (years, half-years, quarters): every point is marked, and with a label column
+       ("xl") every point is named on the axis: "H1 2024" prints H1 under each point and the year once below */
+    var pm = n <= 12, xl = pm && spec.xl ? spec.xl.map(function (s) { var t = String(s), k = t.indexOf(" "); return k < 0 ? [t, ""] : [t.slice(0, k), t.slice(k + 1)]; }) : null;
+    var two = xl && xl.some(function (p) { return p[1]; });
+    if (two) { B += 16; H += 16; }
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.style.height = H + "px";
-    var xs = spec.x.map(tnum), n = xs.length, x0 = xs[0], x1 = xs[n - 1];
     var lo = Infinity, hi = -Infinity;
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
     if (spec.ybase != null) { lo = Math.min(lo, spec.ybase); hi = Math.max(hi, spec.ybase); }
@@ -66,6 +86,7 @@
     lo = spec.ymin != null ? spec.ymin : Math.floor(lo / step) * step;
     hi = spec.ymax != null ? spec.ymax : Math.ceil(hi / step) * step;
     var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
+    L = Math.max(L, Math.ceil(tickW(svg, lo, hi, step, tf)) + 9);
     var X = function (t) { return L + (t - x0) * (W - L - R) / (x1 - x0 || 1); };
     var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo || 1); };
 
@@ -88,7 +109,15 @@
     }
     var ys = Math.ceil(x0), ye = Math.floor(x1), span = ye - ys, maxT = Math.max(2, Math.floor((W - L - R) / 62));
     var ystep = [1, 2, 4, 5, 10, 20, 25, 50].filter(function (s) { return span / s <= maxT; })[0] || 50;
-    for (var yv = Math.ceil(ys / ystep) * ystep; yv <= ye; yv += ystep)
+    if (xl) {
+      var widest = 0; xl.forEach(function (p) { widest = Math.max(widest, textW(svg, p[0])); });
+      var skip = Math.max(1, Math.ceil((widest + 8) / ((W - L - R) / Math.max(1, n - 1)))), prev = null;
+      xl.forEach(function (p, j) {
+        if (j % skip === 0) svg.appendChild(el("text", { x: X(xs[j]), y: H - B + 20, "text-anchor": "middle" }, p[0]));
+        if (p[1] && p[1] !== prev) svg.appendChild(el("text", { x: X(xs[j]), y: H - B + 36, "text-anchor": j === 0 ? "start" : "middle", dx: j === 0 ? -8 : null }, p[1]));
+        prev = p[1];
+      });
+    } else for (var yv = Math.ceil(ys / ystep) * ystep; yv <= ye; yv += ystep)
       svg.appendChild(el("text", { x: X(yv), y: H - 8, "text-anchor": "middle" }, yv));
 
     var ends = [];
@@ -103,12 +132,13 @@
       svg.appendChild(el("path", p));
       var k = lastIdx(s.values);
       if (k < 0) return;
+      if (pm) s.values.forEach(function (val, j) { if (val != null && j !== k) svg.appendChild(marker(st.marker, X(xs[j]), Y(val), st.color, true)); });
       svg.appendChild(marker(st.marker, X(xs[k]), Y(s.values[k]), st.color));
       ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], spec.yfmt), color: st.color });
     });
     if (!m) {
       ends.sort(function (a, b) { return a.y - b.y; });
-      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 40) ends[i].y = ends[i - 1].y + 40;
+      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 46) ends[i].y = ends[i - 1].y + 46;
       var over = ends.length ? ends[ends.length - 1].y + 20 - (H - 4) : 0;
       if (over > 0) ends.forEach(function (e) { e.y -= over; });
       ends.forEach(function (e) {
@@ -123,71 +153,114 @@
     var m = W < 560, n = spec.x.length, S = spec.series.length;
     var H = m ? 270 : Math.round(Math.min(320, Math.max(240, W * 0.41)));
     var L = 44, R = 10, T = 26, B = 30;
+    /* the scale comes first: the left margin is sized to the widest axis label */
+    var lo = 0, hi = 0;
+    spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
+    var step = niceStep(hi - lo || 1, 4);
+    lo = spec.ymin != null ? spec.ymin : Math.floor(lo / step) * step; hi = spec.ymax != null ? spec.ymax : Math.ceil(hi / step) * step;
+    var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
+    L = Math.max(L, Math.ceil(tickW(svg, lo, hi, step, tf)) + 9);
     /* category labels (not years) are wrapped to the width of their slot, and every one is shown */
     var labs = (m && spec.xm) ? spec.xm : spec.x;
     var words = labs.some(function (x) { return /[A-Za-z]{2}/.test(String(x)); });
-    var cpl = Math.max(6, Math.floor(((W - L - R) / n - 6) / 6.9)), wrapped = null, maxLines = 1;
+    var cpl = Math.max(6, Math.floor(((W - L - R) / n - 4) / 6.7)), wrapped = null, maxLines = 1;
     if (words) {
-      wrapped = labs.map(function (lab) {
+      /* a label may carry a second fact after "|": it starts on a new line, is set darker, and sits on the same
+         line under every bar; it is wrapped only if it cannot fit its slot */
+      var wrapText = function (text, limit) {
         var out = [], cur = "";
-        String(lab).split(" ").forEach(function (w) {
-          if (cur && (cur + " " + w).length > cpl) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
+        String(text).split(" ").forEach(function (w) {
+          if (cur && (cur + " " + w).length > limit) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
         });
         if (cur) out.push(cur);
+        return out;
+      };
+      var slotW = (W - L - R) / n;
+      var parts = labs.map(function (lab) {
+        var p = String(lab).split("|"), second = p.length > 1 ? p.slice(1).join(" ") : null;
+        return { first: wrapText(p[0], cpl), second: second == null ? [] : (second.length * 5.9 > slotW ? wrapText(second, cpl) : [second]) };
+      });
+      var maxFirst = 1; parts.forEach(function (p) { if (p.first.length > maxFirst) maxFirst = p.first.length; });
+      wrapped = parts.map(function (p) {
+        var out = p.first.slice();
+        if (p.second.length) { while (out.length < maxFirst) out.push(""); out.firstPart = out.length; out = out.concat(p.second); out.firstPart = maxFirst; }
         if (out.length > maxLines) maxLines = out.length;
         return out;
       });
       B = 14 + 16 * maxLines; H += 16 * (maxLines - 1);
     }
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    svg.style.height = H + "px";
-    var lo = 0, hi = 0;
-    spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
-    var step = niceStep(hi - lo || 1, 4);
-    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
-    var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
-    var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo || 1); };
-    for (var v = lo; v <= hi + step / 2; v += step) {
+    var PH = H - T - B;   /* height of the plot; H may still grow to make room under negative bars */
+    var Y = function (v) { return T + (hi - v) * PH / (hi - lo || 1); };
+    for (var v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step / 1e6; v += step) {
       var z = Math.abs(v) < step / 1e6;
       svg.appendChild(el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: z ? INK : RULE, "stroke-width": z ? 1 : 0.75 }));
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
     }
-    var slot = (W - L - R) / n, gw = Math.min(slot * 0.72, 90 * S), bw = gw / S;
+    var slot = (W - L - R) / n, gw = Math.min(slot * (m && S > 1 ? 0.9 : 0.72), 90 * S), bw = gw / S;
     var every = (m && spec.xm) ? 1 : Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 58)));
-    var labelVals = bw >= 30;
+    /* value labels are measured as the browser sets them. One series: a label may be as wide as its slot; if the
+       full label (with unit) would touch its neighbours, drop the unit and keep the decimals (the line under the
+       title gives the unit). Several series: each label must sit within its own bar with a gap to the next;
+       try the full label, then no unit, then whole numbers, and only then leave the labels out */
+    var lf = spec.yfmt || {}, widest = function (f) {
+      var mx = 0;
+      spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) mx = Math.max(mx, textW(svg, fmt(v, f), "font-weight:500")); }); });
+      return mx;
+    };
+    var bare = { dec: lf.dec, plus: lf.plus, thousands: lf.thousands }, labelVals = true;
+    if (S === 1) {
+      if (widest(lf) > slot - 8) lf = bare;
+      if (widest(lf) > slot - 4) labelVals = false;
+    } else if (widest(lf) > bw - 4) {
+      if (widest(bare) <= bw - 4) lf = bare;
+      else if (widest({ dec: 0, thousands: true }) <= bw - 1) lf = { dec: 0, thousands: true };
+      else labelVals = false;
+    }
+    /* a label under a negative bar must not run into the category labels: add the room it needs */
+    var pad = 0, minV = 0;
+    spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null && v < minV) minV = v; }); });
+    if (labelVals && minV < 0) pad = Math.max(0, Math.ceil(Y(minV) + 22 - (T + PH)));
+    H += pad;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.style.height = H + "px";
     spec.x.forEach(function (lab, j) {
       var gx = L + slot * j + (slot - gw) / 2;
       spec.series.forEach(function (s, i) {
         var val = s.values[j]; if (val == null) return;
-        var hl = S === 1 ? (spec.highlight == null ? j === n - 1 : spec.highlight === j) : i === 0;
+        var hl = S === 1 ? (spec.highlight == null ? j === n - 1 : (spec.highlight === j || (spec.highlight.indexOf && spec.highlight.indexOf(j) >= 0))) : i === 0;
         var a = { x: gx + bw * i + (S > 1 ? 1 : 0), y: Math.min(Y(val), Y(0)), width: Math.max(1, bw - (S > 1 ? 2 : 0)), height: Math.max(1, Math.abs(Y(val) - Y(0))), fill: hl ? INK : BAR2 };
         svg.appendChild(el("rect", a));
-        if (labelVals) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, spec.yfmt)));
+        if (labelVals) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, lf)));
       });
       if (wrapped) {
-        wrapped[j].forEach(function (ln, k) { svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - B + 20 + 16 * k, "text-anchor": "middle" }, ln)); });
+        wrapped[j].forEach(function (ln, k) {
+          var second = wrapped[j].firstPart != null && k >= wrapped[j].firstPart;
+          svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: T + PH + pad + 20 + 16 * k, "text-anchor": "middle", style: second ? "fill:" + INK + ";font-weight:500" : null }, ln));
+        });
       } else if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8, "text-anchor": "middle" }, labs[j]));
     });
     if (key) key.classList.toggle("on", S > 1);
   }
 
   function initCharts() {
-    var figs = document.querySelectorAll("figure.chart[data-chart]");
+    var figs = document.querySelectorAll("figure.chart[data-chart]"), all = [];
     Array.prototype.forEach.call(figs, function (fig) {
       var src = fig.querySelector("script[type='application/json']"), svg = fig.querySelector("svg"), key = fig.querySelector(".key");
       if (!src || !svg) return;
       var spec;
       try { spec = JSON.parse(src.textContent); } catch (e) { return; }
       var lastW = 0;
-      function draw() {
+      function draw(force) {
         var W = Math.round(svg.clientWidth);
-        if (!W || W === lastW) return;
+        if (!W || (W === lastW && force !== true)) return;
         lastW = W; clear(svg);
         (spec.type === "bar" ? drawBar : drawLine)(svg, spec, key, W);
       }
-      draw();
-      if (window.ResizeObserver) new ResizeObserver(draw).observe(svg); else window.addEventListener("resize", draw);
+      draw(); all.push(draw);
+      if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(svg); else window.addEventListener("resize", function () { draw(); });
     });
+    /* labels are measured, so draw again when the web fonts have arrived */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { all.forEach(function (d) { d(true); }); });
   }
 
   /* ---------- ask box ---------- */
@@ -258,6 +331,13 @@
     Array.prototype.forEach.call(document.querySelectorAll(".try button"), function (b) { b.addEventListener("click", function () { go(b.textContent); }); });
   }
 
-  function start() { initCharts(); initAsk(); }
+  /* a table wider than its box scrolls sideways; say so under it */
+  function initTables() {
+    var boxes = document.querySelectorAll(".tbl");
+    function mark() { Array.prototype.forEach.call(boxes, function (b) { b.classList.toggle("more", b.scrollWidth > b.clientWidth + 1); }); }
+    mark(); window.addEventListener("resize", mark);
+  }
+
+  function start() { initCharts(); initTables(); initAsk(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
