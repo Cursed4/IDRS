@@ -503,6 +503,144 @@ for y in WROWS:
 write_csv_rows = [[y, f"{WS[y]:.2f}", f"{WV[y]:.2f}", f"{T[y]['excn']:.2f}", f"{T[y]['china']:.2f}"] for y in WROWS]
 
 
+# ---------- v5: one comparison window (three-year averages), measured and estimated volume ----------
+WA, WB = (2006, 2007, 2008), (2022, 2023, 2024)
+mean = lambda f, ys: sum(f(y) for y in ys) / len(ys)
+KDT = ("NE.EXP.GNFS.KD", "NE.IMP.GNFS.KD")
+
+
+def vsplit(y):
+    """World volume split: the economies that publish constant-price trade (measured) and the rest of the
+    world total (the World Bank's estimates, mostly China). Returns measured %, rest %, rest's weight %."""
+    mt = sum(X[(c, y, s)] for c in VPANEL for s in KDT)
+    mg = gdp(VPANEL, y, "NY.GDP.MKTP.KD")
+    wt = WLD[(y, KDT[0])] + WLD[(y, KDT[1])]
+    wg = WLD[(y, "NY.GDP.MKTP.KD")]
+    return 100 * mt / mg, 100 * (wt - mt) / (wg - mg), 100 * (wg - mg) / wg
+
+
+cn_rest = lambda y: 100 * sum(X[("CHN", y, s)] for s in TRADE) / gdp(EXCN, y)
+cn_kshare = lambda y: 100 * X[("CHN", y, "NY.GDP.MKTP.KD")] / WLD[(y, "NY.GDP.MKTP.KD")]
+noirl5 = [c for c in VPANEL if c != "IRL"]
+nohub5 = [c for c in VPANEL if c not in HUBS]
+WIN = [  # key, label for the table, function of year
+    ("w_vol", "World, volume", lambda y: WV[y]),
+    ("w_val", "World, value", lambda y: WS[y]),
+    ("m_vol", f"{len(VPANEL)} measured, volume", lambda y: vsplit(y)[0]),
+    ("r_vol", "Rest of world, volume", lambda y: vsplit(y)[1]),
+    ("x_val", f"{len(EXCN)} excl. China, value", lambda y: T[y]["excn"]),
+    ("x_goods", f"{len(EXCN)} excl. China, goods", lambda y: T[y]["goods_excn"]),
+    ("x_serv", f"{len(EXCN)} excl. China, services", lambda y: T[y]["serv_excn"]),
+    ("cn_val", "China, value", lambda y: T[y]["china"]),
+]
+for k, _, f in WIN:
+    put(f"{k}_a", r1(mean(f, WA)))
+    put(f"{k}_b", r1(mean(f, WB)))
+    put(f"{k}_d", r1(r1(mean(f, WB)) - r1(mean(f, WA))))
+# the rest of the world's weight in world output (constant 2015 prices), and China's
+put("r_wt_a", r1(mean(lambda y: vsplit(y)[2], WA), 0), 0)
+put("r_wt_b", r1(mean(lambda y: vsplit(y)[2], WB), 0), 0)
+put("cn_k_a", r1(mean(cn_kshare, WA), 0), 0)
+put("cn_k_b", r1(mean(cn_kshare, WB), 0), 0)
+put("cn_k_2024", r1(cn_kshare(END)))
+# China's share of the rest of the world's output (constant 2015 prices), 2022-24
+put("cn_of_rest_b", r1(mean(lambda y: cn_kshare(y) / vsplit(y)[2] * 100, WB), 0), 0)
+# what the world total would have been in 2022-24 had the rest kept its 2006-08 ratio
+m_b, r_a, wt_b = mean(lambda y: vsplit(y)[0], WB), mean(lambda y: vsplit(y)[1], WA), mean(lambda y: vsplit(y)[2], WB) / 100
+put("cf_rest_kept", r1((1 - wt_b) * m_b + wt_b * r_a))
+assert abs(mean(lambda y: (1 - vsplit(y)[2] / 100) * vsplit(y)[0] + vsplit(y)[2] / 100 * vsplit(y)[1], WB) - mean(lambda y: WV[y], WB)) < 1e-9
+# robustness of the measured rise
+for tag, grp in (("noirl", noirl5), ("nohub", nohub5), ("hi", HI), ("lo", LO)):
+    put(f"{tag}5_a", r1(mean(lambda y: vreal(grp, y), WA)))
+    put(f"{tag}5_b", r1(mean(lambda y: vreal(grp, y), WB)))
+for c in ("IND", "IDN", "TUR"):
+    put(f"{c.lower()}5_a", r1(mean(lambda y: vreal([c], y), WA)))
+    put(f"{c.lower()}5_b", r1(mean(lambda y: vreal([c], y), WB)))
+# trade with China, as % of the other economies' GDP, and trade among the others net of it
+put("cnr_a", r1(mean(cn_rest, WA)))
+put("cnr_b", r1(mean(cn_rest, WB)))
+put("among_a", r1(r1(mean(lambda y: T[y]["excn"], WA)) - r1(mean(cn_rest, WA))))
+put("among_b", r1(r1(mean(lambda y: T[y]["excn"], WB)) - r1(mean(cn_rest, WB))))
+# goods and services: lowest and highest single years since 2010 outside recession years (already computed above)
+# price of trade relative to all output: world value share / world volume share, 2015 = 100
+put("wrel_a", r1(mean(lambda y: 100 * WS[y] / WV[y], WA), 0), 0)
+put("wrel_b", r1(mean(lambda y: 100 * WS[y] / WV[y], WB), 0), 0)
+# the World Bank's published world ratio against the ratio of its own world totals (2008)
+put("wdi_vs_sum_2008", r1(WS[PEAK]))
+
+# ---------- v5: is China's fall just its size? Cross-section of trade/GDP on GDP, each year ----------
+def size_line(y, floor):
+    """OLS of log(trade/GDP) on log(GDP), current US$, every economy except China with GDP >= floor.
+    Returns (n, slope, China's predicted trade/GDP %)."""
+    pts = [(math.log(X[(c, y, "NY.GDP.MKTP.CD")]), math.log(ratio([c], y, TRADE))) for c in ECON
+           if c != "CHN" and all((c, y, s) in X for s in NOM[:3]) and X[(c, y, "NY.GDP.MKTP.CD")] >= floor]
+    n = len(pts)
+    mx, my = sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n
+    b_ = sum((p[0] - mx) * (p[1] - my) for p in pts) / sum((p[0] - mx) ** 2 for p in pts)
+    return n, b_, 100 * math.exp(my - b_ * mx + b_ * math.log(X[("CHN", y, "NY.GDP.MKTP.CD")])) / 100
+SIZE_ROWS = []
+for fl in (50e9, 100e9, 250e9):
+    row = [f"{fl / 1e9:.0f}"]
+    for y in (PEAK, END):
+        n_, b_, p_ = size_line(y, fl)
+        row += [n_, round(b_, 3), round(p_, 2)]
+    SIZE_ROWS.append(row)
+preds08 = [size_line(PEAK, fl)[2] for fl in (50e9, 100e9, 250e9)]
+preds24 = [size_line(END, fl)[2] for fl in (50e9, 100e9, 250e9)]
+# China sits above the size line in 2008 and below it in 2024 on every floor
+assert all(T[PEAK]["china"] > p for p in preds08) and all(T[END]["china"] < p for p in preds24)
+put("sz_08_lo", r1(min(preds08), 0), 0); put("sz_08_hi", r1(max(preds08), 0), 0)
+put("sz_24_lo", r1(min(preds24), 0), 0); put("sz_24_hi", r1(max(preds24), 0), 0)
+put("sz_n08", size_line(PEAK, 100e9)[0], 0); put("sz_n24", size_line(END, 100e9)[0], 0)
+put("sz_b08", r1(size_line(PEAK, 100e9)[1], 2), 2); put("sz_b24", r1(size_line(END, 100e9)[1], 2), 2)
+put("sz_b_lo", r1(min(size_line(y, fl)[1] for y in (PEAK, END) for fl in (50e9, 100e9, 250e9)), 2), 2)
+put("sz_b_hi", r1(max(size_line(y, fl)[1] for y in (PEAK, END) for fl in (50e9, 100e9, 250e9)), 2), 2)
+put("china_2025", r1(ratio(["CHN"], 2025, TRADE)))
+put("cn_goods_a", r1(mean(lambda y: T[y]["goods_china"], WA))); put("cn_goods_b", r1(mean(lambda y: T[y]["goods_china"], WB)))
+put("cn_serv_a", r1(mean(lambda y: T[y]["serv_china"], WA))); put("cn_serv_b", r1(mean(lambda y: T[y]["serv_china"], WB)))
+put("cn_val_fall_pct", r1(100 * (1 - r1(mean(lambda y: T[y]["china"], WB)) / r1(mean(lambda y: T[y]["china"], WA))), 0), 0)
+
+# ---------- v5: the disproof lines ----------
+# (1) measured economies' volume share: below every year since 2017 except the 2020 recession
+MLINE = 58.0
+since17 = [y for y in range(2017, END + 1) if y != 2020]
+assert MLINE < min(VT[y]["real"] for y in since17)
+put("mline", MLINE)
+put("m_lo17", r1(min(VT[y]["real"] for y in since17)))
+put("m_lo17_year", min(since17, key=lambda y: VT[y]["real"]))
+put("m_2020", r1(VT[2020]["real"]))
+put("m_2024", r1(VT[END]["real"]))
+# the largest one-year fall since 2010 outside recession years (2023), and 2009's fall
+put("m_worst", r1(-worst[0])); put("m_worst_year", worst[1])
+put("m_2009_fall", r1(VT[2008]["real"] - VT[2009]["real"]))
+assert r1(VT[END]["real"]) - r1(-worst[0]) > MLINE
+# a repeat of 2009 from the 2024 level: the first year below the line, the second (2010's gap to 2008) above it
+rep1 = r1(VT[END]["real"] - (VT[2008]["real"] - VT[2009]["real"]))
+rep2 = r1(VT[END]["real"] - (VT[2008]["real"] - VT[2010]["real"]))
+assert rep1 < MLINE < rep2
+put("rep1", rep1); put("rep2", rep2)
+# 2009-10: the measured share stayed below its 2008 level for two years, so a recession like 2009 can fail the test
+assert VT[2009]["real"] < VT[2008]["real"] and VT[2010]["real"] < VT[2008]["real"]
+# (2) China's trade share: above every year since 2015
+CLINE = 42.0
+assert CLINE > max(T[y]["china"] for y in range(2015, END + 1)) and CLINE > ratio(["CHN"], 2025, TRADE)
+put("cline", CLINE)
+put("cn_hi15", r1(max(T[y]["china"] for y in range(2015, END + 1))))
+put("cn_hi15_year", max(range(2015, END + 1), key=lambda y: T[y]["china"]))
+# 2025 for the measured economies that have it (the United States does not)
+have25 = [c for c in VPANEL if all((c, 2025, s) in X for s in KDT + ("NY.GDP.MKTP.KD",))]
+put("n_have25", len(have25), 0)
+put("have25_cov", r1(100 * gdp(have25, END, "NY.GDP.MKTP.KD") / gdp(VPANEL, END, "NY.GDP.MKTP.KD"), 0), 0)
+put("have25_2024", r1(vreal(have25, END))); put("have25_2025", r1(vreal(have25, 2025)))
+assert "USA" not in have25
+
+V["table_windows"] = ("| % of GDP | 2006–08 | 2022–24 | Change |\n|---|---:|---:|---:|\n" + "\n".join(
+    f"| {lab} | {V[k + '_a']} | {V[k + '_b']} | {float(V[k + '_d']):+.1f} |".replace("+", "+").replace("-", "−")
+    for k, lab, _ in WIN))
+WIN_ROWS = [[lab, f"{mean(f, WA):.2f}", f"{mean(f, WB):.2f}"] for k, lab, f in WIN]
+VSPLIT_ROWS = [[y, f"{WV[y]:.4f}", f"{vsplit(y)[0]:.4f}", f"{vsplit(y)[1]:.4f}", f"{vsplit(y)[2]:.4f}"] for y in YEARS]
+
+
 # ---------- write chart files ----------
 def write_csv(name, header, rws):
     with open(os.path.join(DATA, name), "w", newline="") as f:
@@ -517,10 +655,9 @@ write_csv("chart_goods_services.csv", ["year", "goods_excluding_china", "service
           [[y, f"{T[y]['goods_excn']:.4f}", f"{T[y]['serv_excn']:.4f}"] for y in YEARS])
 write_csv("chart_world.csv", ["year", "volume_2015_prices", "value_current_prices"],
           [[y, f"{WV[y]:.4f}", f"{WS[y]:.4f}"] for y in WY])
-write_csv("table_world_years.csv", ["year", "world_value_current_prices", "world_volume_2015_prices", "excluding_china_value", "china_value"], write_csv_rows)
-write_csv("table_base_years.csv",
-          ["year", "trade_excluding_china", "goods_excluding_china", "services_excluding_china", "trade_all_panel", "trade_china"],
-          base_rows)
+write_csv("table_windows.csv", ["series_pct_of_gdp", "average_2006_2008", "average_2022_2024"], WIN_ROWS)
+write_csv("chart_volume_split.csv", ["year", "world_volume", "measured_economies_volume", "rest_of_world_estimated_volume", "rest_of_world_weight_pct"], VSPLIT_ROWS)
+write_csv("table_size_line.csv", ["gdp_floor_usd_bn", "n_2008", "slope_2008", "china_predicted_2008", "n_2024", "slope_2024", "china_predicted_2024"], SIZE_ROWS)
 write_csv("panel_economies.csv", ["iso3", "economy", "in_value_panel", "in_volume_panel"],
           [[c, NAME[c], int(c in PANEL), int(c in VPANEL)] for c in ECON if c in PANEL or c in VPANEL])
 

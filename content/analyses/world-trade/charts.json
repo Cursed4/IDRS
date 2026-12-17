@@ -1,36 +1,50 @@
 {
- "lead": "world",
+ "lead": "split",
  "charts": [
   {
-   "id": "world",
+   "id": "split",
    "type": "line",
-   "title": "In volume, world trade has stayed at about 56% of world output since 2008, after rising steadily from 1990",
-   "sub": "World exports plus imports of goods and services, % of world GDP: at constant 2015 prices (volume) and at current prices (value), 1990 to 2024. World Bank world totals, which include its estimates for economies without data.",
-   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD and NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD, world aggregate); IDRS calculations. Read 17 Dec 2026.",
-   "alt": "Line chart of world trade as a share of world GDP in volume and in value, 1990 to 2024.",
-   "file": "chart_world.csv",
+   "title": "Economies that measure their trade volumes trade more of their output than in 2008; the rest of the world, mostly China, trades far less",
+   "sub": "Exports plus imports of goods and services at 2015 prices, % of GDP, 2000 to 2024. Measured: the {{v:n_vpanel}} economies with constant-price trade in every year. Rest of world: the World Bank’s world total less those economies; mostly China, and mostly estimated.",
+   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD, by economy and world aggregate); IDRS calculations. Read 17 Dec 2026.",
+   "alt": "Line chart of trade volume as a share of GDP, 2000 to 2024, for the measured economies, the world and the rest of the world.",
+   "file": "chart_volume_split.csv",
    "x": "year",
    "series": [
     {
-     "col": "volume_2015_prices",
-     "name": "Volume"
+     "col": "measured_economies_volume",
+     "name": "126 measured"
     },
     {
-     "col": "value_current_prices",
-     "name": "Value"
+     "col": "rest_of_world_estimated_volume",
+     "name": "Rest of world"
+    },
+    {
+     "col": "world_volume",
+     "name": "World"
     }
    ],
    "yfmt": {
     "dec": 1,
     "suffix": "%"
    },
-   "labels": []
+   "labels": [
+    {
+     "x": "2008",
+     "s": 0,
+     "below": true
+    },
+    {
+     "x": "2008",
+     "s": 1
+    }
+   ]
   },
   {
    "id": "share",
    "type": "line",
-   "title": "Outside China, trade was {{v:excn_2024}}% of GDP in 2024, about the same as in 2008; China's own share fell by a third, to {{v:china_2024}}%",
-   "sub": "Exports plus imports of goods and services, % of GDP, current US dollars, 2000 to 2024. Panel of {{v:n_panel}} economies with complete data ({{v:cov_min}}% to {{v:cov_max}}% of world GDP).",
+   "title": "China’s trade fell from {{v:china_2008}}% of its output in 2008 to {{v:china_2024}}% in 2024; the other economies’ trade moved with prices around its pre-crisis level",
+   "sub": "Exports plus imports of goods and services, % of GDP, current US dollars, 2000 to 2024. The {{v:n_panel}} economies with complete data ({{v:cov_min}}% to {{v:cov_max}}% of world GDP).",
    "source": "World Bank, World Development Indicators (NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.",
    "alt": "Line chart of trade as a share of GDP from 2000 to 2024 for the panel economies other than China, China, and the whole panel.",
    "file": "chart_trade_share.csv",
@@ -43,22 +57,28 @@
     {
      "col": "china",
      "name": "China"
-    },
-    {
-     "col": "world",
-     "name": "All 111 economies"
     }
    ],
    "yfmt": {
     "dec": 1,
     "suffix": "%"
    },
-   "labels": []
+   "labels": [
+    {
+     "x": "2008",
+     "s": 0
+    },
+    {
+     "x": "2008",
+     "s": 1,
+     "below": true
+    }
+   ]
   },
   {
    "id": "mix",
    "type": "line",
-   "title": "Outside China, goods trade fell {{v:goods_excn_fall}} points of GDP from 2008 to 2024 and services trade rose {{v:serv_excn_rise}} points",
+   "title": "Outside China, goods trade has swung with prices around its pre-crisis share, while services trade has grown on top of it",
    "sub": "Goods (merchandise) and services exports plus imports, % of GDP, current US dollars, 2000 to 2024. The {{v:n_excn}} panel economies other than China.",
    "source": "World Bank, World Development Indicators (TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, BX.GSR.NFSV.CD, BM.GSR.NFSV.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.",
    "alt": "Line chart of goods trade and services trade as shares of GDP outside China, 2000 to 2024.",
@@ -78,16 +98,7 @@
     "dec": 1,
     "suffix": "%"
    },
-   "labels": [
-    {
-     "x": "2008",
-     "s": 0
-    },
-    {
-     "x": "2008",
-     "s": 1
-    }
-   ]
+   "labels": []
   }
  ],
  "spark": {
@@ -102,13 +113,18 @@
  },
  "datasets": [
   {
-   "file": "chart_world.csv",
-   "label": "World trade, value and volume",
-   "note": "% of world GDP, 1990 to 2024, CSV"
+   "file": "chart_volume_split.csv",
+   "label": "Trade volume: measured economies, rest of world, world",
+   "note": "% of GDP, 2000 to 2024, CSV"
+  },
+  {
+   "file": "table_windows.csv",
+   "label": "Averages for 2006–08 and 2022–24",
+   "note": "CSV"
   },
   {
    "file": "chart_trade_share.csv",
-   "label": "Trade as % of GDP: excl. China, China, whole panel",
+   "label": "Trade as % of GDP: China and the rest",
    "note": "2000 to 2024, CSV"
   },
   {
@@ -117,14 +133,14 @@
    "note": "% of GDP, CSV"
   },
   {
-   "file": "table_world_years.csv",
-   "label": "World and China in six years",
+   "file": "table_size_line.csv",
+   "label": "The size test",
    "note": "CSV"
   },
   {
-   "file": "table_base_years.csv",
-   "label": "Panel shares in five years",
-   "note": "CSV"
+   "file": "chart_world.csv",
+   "label": "World trade, value and volume",
+   "note": "% of world GDP, 1990 to 2024, CSV"
   },
   {
    "file": "panel_economies.csv",
