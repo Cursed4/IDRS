@@ -32,7 +32,7 @@ opportunity_2030_sales_high,60,EUR billion,restated 28 Jan 2026,ASML press confe
 capacity_2026_low_na_euv,65,systems (around),stated 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),CEO statement
 capacity_2026_duv_immersion,130,systems (around),stated 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),CEO statement
 capacity_increase_2027,30,% planned increase on 2026,stated 15 Jul 2026,ASML press release 15 Jul 2026 (Euronext),CEO statement
-weighted_average_shares_basic,383.1,million shares,Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),page 6
+weighted_average_shares_basic,383.1,million shares,Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),PDF pages 3 and 7
 nikon_precision_equipment_revenue,167.2,JPY billion,year to March 2026,Nikon Consolidated Financial and Business Data for the year ended March 31 2026,section 1
 nikon_average_eur_rate,175,JPY per EUR,year to March 2026,Nikon Consolidated Financial and Business Data for the year ended March 31 2026,section 2
 canon_industrial_sales,361128,JPY million,FY2025,Canon FY2025 Results Supplementary Data,section 1
@@ -44,7 +44,7 @@ sales_bridge_arf_dry,-0.3,EUR billion change FY2024 to FY2025,FY2025,ASML Annual
 sales_bridge_krf_iline,-1.1,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
 sales_bridge_metrology_inspection,0.2,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
 sales_bridge_service,1.7,EUR billion change FY2024 to FY2025,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55) chart
-gain_on_equity_investments,509.7,EUR million,Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),page 2
+gain_on_equity_investments,509.7,EUR million,Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),PDF page 3
 payroll_and_temporary_fte_text,45500,employees (FTE; "more than"),stated 14 Oct 2026,ASML press release 14 Oct 2026 (Euronext),About ASML
 temporary_fte,1078,FTE,end of Q3 2026,ASML financial statements US GAAP Q3 2026 (Euronext),page 3
 buyback_programme,12,EUR billion (up to; to be executed by 31 Dec 2028),announced 28 Jan 2026,ASML press release 28 Jan 2026 (Euronext),headline
@@ -53,3 +53,8 @@ exe_systems_recognised,4,systems,FY2025,ASML Annual Report 2025 financial perfor
 nxe_systems_recognised,44,systems,FY2025,ASML Annual Report 2025 financial performance section,PDF page 7 (report page 55)
 nikon_arfi_forecast,3,ArF immersion machines (Nikon forecast),year to March 2027,Nikon Consolidated Financial and Business Data for the year ended March 31 2026,section 6
 euv_sales_change_pct,-9,% change in EUV system sales on FY2023 (as ASML states it),FY2024,ASML results presentation 29 Jan 2025,page 7
+short_term_borrowings_and_current_debt,1735.3,EUR million,28 June 2026,ASML Statutory Interim Report 2026,PDF page 14 (balance sheet)
+long_term_debt_interim,1984.4,EUR million,28 June 2026,ASML Statutory Interim Report 2026,PDF page 14 (balance sheet)
+contract_liabilities_current,16006.3,EUR million,31 December 2025,ASML Statutory Interim Report 2026,PDF page 14 (balance sheet)
+contract_liabilities_current,13858.3,EUR million,28 June 2026,ASML Statutory Interim Report 2026,PDF page 14 (balance sheet)
+contract_liabilities_noncurrent_interim,3570.3,EUR million,28 June 2026,ASML Statutory Interim Report 2026,PDF page 14 (balance sheet)

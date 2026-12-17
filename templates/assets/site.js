@@ -128,16 +128,25 @@
     var words = labs.some(function (x) { return /[A-Za-z]{2}/.test(String(x)); });
     var cpl = Math.max(6, Math.floor(((W - L - R) / n - 4) / 6.7)), wrapped = null, maxLines = 1;
     if (words) {
-      wrapped = labs.map(function (lab) {
-        var out = [];
-        String(lab).split("|").forEach(function (part, pi) {   /* "|" in a label forces a new line; what follows is set darker */
-          var cur = "";
-          if (pi === 1) out.firstPart = out.length;
-          part.split(" ").forEach(function (w) {
-            if (cur && (cur + " " + w).length > cpl) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
-          });
-          if (cur) out.push(cur);
+      /* a label may carry a second fact after "|": it starts on a new line, is set darker, and sits on the same
+         line under every bar; it is wrapped only if it cannot fit its slot */
+      var wrapText = function (text, limit) {
+        var out = [], cur = "";
+        String(text).split(" ").forEach(function (w) {
+          if (cur && (cur + " " + w).length > limit) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
         });
+        if (cur) out.push(cur);
+        return out;
+      };
+      var slotW = (W - L - R) / n;
+      var parts = labs.map(function (lab) {
+        var p = String(lab).split("|"), second = p.length > 1 ? p.slice(1).join(" ") : null;
+        return { first: wrapText(p[0], cpl), second: second == null ? [] : (second.length * 5.9 > slotW ? wrapText(second, cpl) : [second]) };
+      });
+      var maxFirst = 1; parts.forEach(function (p) { if (p.first.length > maxFirst) maxFirst = p.first.length; });
+      wrapped = parts.map(function (p) {
+        var out = p.first.slice();
+        if (p.second.length) { while (out.length < maxFirst) out.push(""); out.firstPart = out.length; out = out.concat(p.second); out.firstPart = maxFirst; }
         if (out.length > maxLines) maxLines = out.length;
         return out;
       });

@@ -376,7 +376,7 @@ def rail(root, pieces, piece=None, questions=None, compact=False):
         for p in recent:
             d = p.last_change
             note = p.m("revised_note") if p.revised else "first published"
-            items += (f'      <li><a href="{root}{p.url}">{esc(p.m("short_title") or p.m("title"))}</a>'
+            items += (f'      <li><a href="{root}{p.url}">{esc(p.m("title"))}</a>'
                       f'<time datetime="{d.isoformat()}">{fmt_date_long(d)}, {esc(note)}</time></li>\n')
         rv = f'  <div class="side">\n    <h2>Recently revised</h2>\n    <ol>\n{items}    </ol>\n  </div>'
     data = ""
@@ -456,6 +456,7 @@ def company_card(p, root):
     return (
         f'<div class="co"><p class="sector">{esc(c["sector"])}. {"Revised" if p.revised and p.revised != p.published else "Published"} {fmt_date(p.last_change, year=False)}</p>'
         f'<h3><a href="{root}{p.url}">{esc(p.m("short_title") or p.m("title"))}</a></h3><p>{inline(p.m("summary"))}</p>'
+        f'<p class="dis"><b>Would be disproved by</b> <span>{inline(p.m("disproof_short") or p.m("disproof"))}</span></p>'
         f'<dl class="stats">{st}</dl>'
         '<div class="foot"><div class="trend"><p class="legend lh">Revenue</p>'
         f'<svg viewBox="0 0 104 34" aria-hidden="true">{bars}</svg>'

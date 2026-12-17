@@ -1,23 +1,20 @@
 {
- "lead": "regions",
+ "lead": "places",
  "charts": [
   {
-   "id": "regions",
-   "type": "line",
-   "title": "ASML's growth since 2024 has come from customers in Taiwan and South Korea",
-   "sub": "ASML net sales in the first half of each year, by location of the customer's factory, in billions of euros, 2023 to 2026.",
-   "source": "ASML Statutory Interim Reports 2024, 2025 and 2026, note on net sales by region. Fetched 17 Dec 2026.",
-   "alt": "Line chart of ASML's net sales in the first half of each year from 2023 to 2026, split into customers in Taiwan and South Korea, customers in China, and customers everywhere else.",
-   "file": "chart_halfyear_regions.csv",
-   "x": "first_half_of",
+   "id": "places",
+   "type": "bar",
+   "title": "ASML's growth has come from Taiwan, South Korea and China; its sales everywhere else have hardly grown",
+   "sub": "ASML net sales by half-year (H1, H2), by location of the customer's factory, in billions of euros. First halves are exact; second halves are worked out from full-year shares, so approximate. The second half of 2023 cannot be split.",
+   "source": "ASML Statutory Interim Reports 2024, 2025 and 2026; Annual Reports 2024 and 2025 (regional shares). Fetched 17 Dec 2026.",
+   "alt": "Bar chart of ASML's net sales in six half-years from 2023 to 2026, split between customers in Taiwan, South Korea and China together and customers everywhere else.",
+   "file": "chart_halfyear_three_and_rest.csv",
+   "x": "half_year",
+   "xm": "short",
    "series": [
     {
-     "col": "taiwan_and_south_korea_eur_bn",
-     "name": "Taiwan and S. Korea"
-    },
-    {
-     "col": "china_eur_bn",
-     "name": "China"
+     "col": "taiwan_south_korea_and_china_eur_bn",
+     "name": "Taiwan, South Korea and China"
     },
     {
      "col": "everywhere_else_eur_bn",
@@ -28,15 +25,14 @@
     "dec": 1,
     "prefix": "€",
     "suffix": "bn"
-   },
-   "ymin": 0
+   }
   },
   {
    "id": "classes",
    "type": "bar",
    "title": "EUV and ArF immersion were {{v:top_two_share_25}}% of ASML's machine sales in FY2025; rivals reported selling neither",
    "sub": "Share of ASML's FY2025 machine sales by class of machine, in per cent, from newest (EUV) to oldest (i-line). Under each class: the number of machines of that class its rivals reported selling (Canon in 2025 and Nikon in its year to March 2026, together). Measuring and inspection machines are the other {{v:mi_share_25}}%.",
-   "source": "ASML press conference presentation, 28 Jan 2026, page 25; Canon FY2025 results presentation; Nikon financial and business data, year to March 2026. Fetched 17 Dec 2026.",
+   "source": "ASML press conference presentation, 28 Jan 2026, page 25; Canon FY2025 results presentation, lithography units table; Nikon financial and business data, year to March 2026, section 6. Fetched 17 Dec 2026.",
    "alt": "Bar chart of the share of ASML's fiscal 2025 machine sales that came from each of five classes of lithography machine, labelled with the number of machines of that class that Canon and Nikon reported selling.",
    "file": "chart_classes_2025.csv",
    "x": "label",
@@ -59,7 +55,7 @@
   {
    "id": "enduse",
    "type": "line",
-   "title": "Sales of machines for logic chips fell in FY2024 while memory rose, then recovered in FY2025 while memory stalled",
+   "title": "Sales of machines for logic chips and for memory chips have taken turns since FY2023",
    "sub": "ASML net sales by end use, in billions of euros, fiscal years 2021 to 2025 (US GAAP). Service and upgrades is net service and field option sales, which ASML also calls Installed Base Management.",
    "source": "ASML press conference presentation, 28 Jan 2026, page 26. Fetched 17 Dec 2026.",
    "alt": "Line chart of ASML's net sales of machines for logic chips, machines for memory chips, and service and upgrades, fiscal years 2021 to 2025.",
@@ -87,33 +83,34 @@
    "ymin": 0
   },
   {
-   "id": "cover",
-   "type": "bar",
-   "title": "In FY2024 Taiwan and South Korea took about €{{v:cov_tw_kr}}bn less in machines, and China took about €{{v:cov_china}}bn more",
-   "sub": "Change in ASML's sales between FY2023 and FY2024, in billions of euros: machine sales by region where the machine was shipped (from ASML's whole-percentage shares, so approximate) and service and upgrades. The bars add to the €{{v:cov_net}}bn rise in total net sales.",
-   "source": "ASML investor presentation, 29 Jan 2025, pages 11 and 12; ASML press conference presentation, 28 Jan 2026, page 26. Fetched 17 Dec 2026.",
-   "alt": "Bar chart of the change in ASML's sales from fiscal 2023 to fiscal 2024 by buyer region and for service.",
-   "file": "chart_cover_fy2024.csv",
-   "x": "buyer",
-   "xm": "short",
+   "id": "turns",
+   "type": "line",
+   "title": "Taiwan led ASML's growth in 2025 and South Korea in the first half of 2026, while China has stayed large in second halves",
+   "sub": "ASML net sales by half-year to customers in Taiwan, South Korea and China, in billions of euros, first half of 2023 to first half of 2026. Second halves are approximate. China's second half of 2023 is not in the reports used, so its line starts in 2024.",
+   "source": "ASML Statutory Interim Reports 2024, 2025 and 2026; Annual Reports 2024 and 2025 (regional shares). Fetched 17 Dec 2026.",
+   "alt": "Line chart of ASML's half-yearly net sales to customers in Taiwan, in South Korea and in China from the first half of 2023 to the first half of 2026.",
+   "file": "chart_halfyear_places.csv",
+   "x": "x",
    "series": [
     {
-     "col": "change_in_asml_sales_eur_bn",
-     "name": "Change in sales"
+     "col": "taiwan_eur_bn",
+     "name": "Taiwan"
+    },
+    {
+     "col": "south_korea_eur_bn",
+     "name": "South Korea"
+    },
+    {
+     "col": "china_eur_bn",
+     "name": "China"
     }
    ],
    "yfmt": {
     "dec": 1,
     "prefix": "€",
-    "suffix": "bn",
-    "plus": true
+    "suffix": "bn"
    },
-   "highlight": [
-    0,
-    1,
-    2
-   ],
-   "ymin": -5
+   "ymin": 0
   }
  ],
  "datasets": [
@@ -138,9 +135,14 @@
    "note": "2025 and 2026, CSV"
   },
   {
-   "file": "chart_halfyear_regions.csv",
-   "label": "Chart data: first-half sales, three groups of regions",
-   "note": "€ billion and shares, CSV"
+   "file": "chart_halfyear_places.csv",
+   "label": "Chart data: sales by half-year and place",
+   "note": "Taiwan, South Korea, China, everywhere else, € billion, CSV"
+  },
+  {
+   "file": "chart_halfyear_three_and_rest.csv",
+   "label": "Chart data: three economies and everywhere else",
+   "note": "By half-year, € billion, CSV"
   },
   {
    "file": "chart_growth_by_customer.csv",
@@ -231,6 +233,11 @@
    "file": "chart_orders_and_sales.csv",
    "label": "Orders and sales by year",
    "note": "FY2021 to FY2025, € billion, CSV"
+  },
+  {
+   "file": "chart_halfyear_regions.csv",
+   "label": "First-half sales in three groups of regions",
+   "note": "2023 to 2026, € billion and shares, CSV"
   }
  ]
 }

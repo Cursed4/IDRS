@@ -1,6 +1,6 @@
 class,label,short,share_of_asml_system_sales_pct,asml_units,canon_and_nikon_units
-EUV,EUV|rivals sold 0,EUV|0,48,48,0
-ArF immersion,ArF immersion|rivals sold 0,ArF imm.|0,42,131,0
-ArF dry,ArF dry|rivals sold 3,ArF dry|3,2,16,3
-KrF,KrF|rivals sold 50,KrF|50,4,78,50
-i-line,i-line|rivals sold 208,i-line|208,1,54,208
+EUV,EUV|rivals sold 0,EUV|rivals 0,48,48,0
+ArF immersion,ArF immersion|rivals sold 0,ArF imm.|rivals 0,42,131,0
+ArF dry,ArF dry|rivals sold 3,ArF dry|rivals 3,2,16,3
+KrF,KrF|rivals sold 50,KrF|rivals 50,4,78,50
+i-line,i-line|rivals sold 208,i-line|rivals 208,1,54,208
