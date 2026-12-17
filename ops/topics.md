@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-(none)
+- Company deep dive: ASML (`content/companies/asml/`, draft). Two of 20 panel rounds used; see ops/current.md.
 
 ## Analyses: queue
 - Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
@@ -21,10 +21,14 @@
 - Raised by the dollar piece: is the yen still a safe haven? (In October 2008 it rose 6.4% against the dollar while the emerging-market basket fell 9.4%.)
 - Raised by the food piece: do falls in costs pass through less than rises ("rockets and feathers")? Since 2020 a 10% commodity rise moved US grocery prices 2.88% and a 10% fall 1.20% (t 1.6). Better as an extension of the food piece when more months are in.
 - Raised by the food piece: who kept the money in 2021 to 2022, food makers or their suppliers? (Factory-gate food prices rose 29.4 log points, of which commodities explain 9.4.) Needs margin data from company reports or national accounts.
+- Raised by the ASML piece: how did export controls move the chip-equipment trade? (UN Comtrade or Eurostat Comext, HS 8486, Netherlands and Japan exports to China, Taiwan, South Korea; China took 29%, 41% and 33% of ASML's system sales in FY2023 to FY2025.)
+- Raised by the ASML piece: do order books smooth sales? ASML's orders fell 38% (FY2022 to FY2024) while machine sales rose 41%. A cross-company test needs bookings and backlog from several equipment makers' reports.
+- Raised by the ASML piece (a panel reviewer's suggestion): are the logic-chip and memory-chip investment cycles out of phase, and what happens when they coincide? (In FY2024 ASML's logic machine sales fell EUR 2.8bn and memory rose EUR 2.6bn.) Needs chipmakers' capital spending from their own reports.
 - Raised by the food piece: do wages follow prices or prices follow wages? Cross-country test with OECD unit labour costs and consumer prices.
 
 ## Companies: queue
-- ASML, Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines
+- Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines (ASML is in progress)
+- TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
 - 2026-12-16 analysis: When the dollar strengthens, why do emerging-market currencies fall together? (`dollar-and-em-currencies`) Substantially revised 2026-12-17.

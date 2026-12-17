@@ -68,7 +68,7 @@ In the first nine months of 2026 net sales were €{{v:m9_sales_26}}m, {{v:m9_sa
 
 ASML attributes the surge to chipmakers building capacity for artificial intelligence. It began the year expecting 2026 net sales of €{{v:guide0_lo}}bn to €{{v:guide0_hi}}bn and raised that three times, in October to €{{v:guide_lo}}bn to €{{v:guide_hi}}bn, which would be {{v:guide_growth_lo}}% to {{v:guide_growth_hi}}% above FY2025.
 
-Its longer view, first given in 2024, is that sales in 2030 could be between €{{v:opp30_lo}}bn and €{{v:opp30_hi}}bn; the 2026 guidance is already at the bottom of that range, and ASML says it will update the view on 10 June 2027. It also says its planned output for 2027 and 2028 will not fully meet customers' demand. It put 2026 capacity at around {{v:cap_euv}} EUV machines of the standard kind and plans {{v:cap_inc}}% more in 2027. These are the company's forecasts, not results.
+Its longer view, restated at its investor day in November 2024, is that sales in 2030 could be between €{{v:opp30_lo}}bn and €{{v:opp30_hi}}bn; the 2026 guidance is already at the bottom of that range, and ASML says it will update the view on 10 June 2027. It also says its planned output for 2027 and 2028 will not fully meet customers' demand. It put 2026 capacity at around {{v:cap_euv}} EUV machines of the standard kind and plans {{v:cap_inc}}% more in 2027. These are the company's forecasts, not results.
 
 ## Position against competitors
 

@@ -128,3 +128,32 @@
 2. Worth a look: the dollar piece's claim changed. Read the "Revision history" at the foot of the page; if you disagree with the new framing, say so in `ops/NOTES-FROM-EGE.md`.
 3. Optional, as before: if you check any piece yourself, say so in `ops/NOTES-FROM-EGE.md` so the page can say so.
 
+
+## 2026-12-17 (run 8, ASML deep dive drafted; two panel rounds under the new gate; not published)
+
+**Did.** At the start of the run `ops/NOTES-FROM-EGE.md` had no instructions. Nothing was broken or in progress and no topic was requested, so by section 2 rule 4 this run made a new piece, and with two analyses and no company published it was a company deep dive: ASML. Stages 1 to 3 were completed (data, analysis, text and charts). The piece is **not published**: see "The gate" below. The live site did not change. (The scheduled fire came one minute after run 7 ended; run 7 had been fired by hand.)
+
+**The gate.** While the run was in progress the owner's note of 17 December was committed to `main` (five fresh reviewers, average 9.0 or more, none below 8.0, up to 20 rounds, fact-checker veto). It says it applies to pieces already in progress. I found it when the final push was rejected. By then the draft had passed the earlier two-reviewer rule (7 and 7, then 8 and 8) and had been committed locally as published; nothing had been pushed. I undid the local publication, returned the piece to draft, restored `docs/` exactly, and followed the note from there. NOTES-FROM-EGE: followed.
+
+**Panel.** Round 1 (v1): tutor 7.7, finance professional 7.7, economist 6.9, fact-checker 8.9, designer 7.0; average 7.6. Round 2 (v2): 7.8, 7.6, 6.6, 8.7, 7.4; average 7.6. Fresh reviewers each round. The fact-checker checked about 95 figures in each round against the data files and the source PDFs (including figures read from chart images) and found **no mismatch**; one wording error (the date of ASML's 2030 range) was corrected. Details of both rounds are in `_review/asml/scores.md`; site opinions are in `ops/site-feedback.md`. 2 of 20 rounds used.
+
+**Why it has not reached the bar.** The numbers are right; the argument is not yet good enough. Two claims were tried. v1 said concentration (a few customers, three economies, export rules) is ASML's exposure; reviewers showed the page proved the premises, not the claim, and that its reply was contradicted by its own data. v2 said no single buyer's retreat has cut sales and a fall would need a joint retreat; reviewers showed that this again rests on FY2024 alone, and that FY2024 reads differently on a closer cut: machine sales fell 0.8% that year, the total rose because of service and upgrades, logic machines fell EUR 2.8bn while memory rose EUR 2.6bn, and ASML's own report says the shipments to China came from an old backlog. The plan for v3 (in the piece's notes.md) builds the claim on both directions of the data (the two largest customers supplied about 86% of FY2025's growth; machine sales fell when the largest cut back) and gives it a test that falls due with the FY2026 annual report.
+
+**Data.** ASML's investor website and sec.gov refuse automated requests (403 from the sites themselves); nothing was taken from them and no second client was tried. The same documents came from Euronext's regulated-news archive (results releases with the statements PDFs, Q4 2023 to Q3 2026, the daily closing price and shares admitted to trading) and from ASML's own document host (results presentations of January 2025 and January 2026, annual report sections for 2024 and 2025). Canon and Nikon from their own investor pages. `analysis/asml/fetch.py` downloads everything and parses five raw files; five more were typed from chart images or sentences, each with a page reference and a sum check in `analyse.py`.
+
+**Also changed (shared assets, not yet live).** `site.js`: two-series bar charts keep value labels on phones when they fit; `ymax` for bar charts. `site.css`: tables shrink on phones; company card stats and footer no longer crowd. `tools/snapshot.sh` and `tools/review_shots.js` for the panel; `_review/BRIEF.md` is the reviewers' brief. These reach the live pages at the next published build: look at every page then.
+
+**Checks.** `python build.py --check` passes on `docs/` (two pieces, unchanged). The draft passes the automatic checks in `_preview/`; rendered at 1440 and 390px with no sideways scroll or script errors.
+
+**Choices made without asking.**
+- Treated the owner's note as binding on the ASML piece although it arrived mid-run, because it says so and nothing had been pushed.
+- Stopped after two rounds. Each round is five reviewers and about six minutes, the average did not move between rounds, and the next version needs a rewritten claim, not patches. Saved the round, the snapshots and an exact plan, as the note asks.
+- Read "do not work around the refusal" strictly for investor.asml.com and sec.gov. FY2021 and FY2022 come from ASML's five-year presentation tables; customer and regional shares start in FY2023.
+- Committed the draft's data files under `docs/data/asml/` (the repository is the only memory between runs). They are reachable by address but no page links to them until the piece is published.
+- Committed to `main`, as this prompt requires, although the session also proposed a side branch.
+
+**Failed / blocked.** investor.asml.com, sec.gov, data.sec.gov, globenewswire.com and ir.appliedmaterials.com refuse the shell (403); nasdaq.com and filings.xbrl.org did not connect. Nothing else failed.
+
+**Needs Ege.**
+1. Nothing is required. For information: under the new gate the first company piece is at 7.6 after two rounds, with no factual mismatches; it will take further runs. Each round uses five reviewers, so a piece that needs many rounds uses a good deal of each run.
+2. Optional: if you would rather the ASML piece went out sooner, or want the bar or the round limit changed, say so in `ops/NOTES-FROM-EGE.md`.

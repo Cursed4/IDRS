@@ -50,6 +50,7 @@ SOURCES = {
     "ar2025_financial.pdf": "https://ourbrand.asml.com/m/419103cb23dfeaa4/original/asml-2025-annual-report-financial-performance-section.pdf",
     "ar2024_strategic.pdf": "https://ourbrand.asml.com/m/5f0bf644f7e26c9a/original/2024-Strategic-report-section.pdf",
     "canon_conf2025e.pdf": "https://global.canon/en/ir/conference/pdf/conf2025e.pdf",
+    "canon_conf2025e-note.pdf": "https://global.canon/en/ir/conference/pdf/conf2025e-note.pdf",
     "canon_conf2024e.pdf": "https://global.canon/en/ir/conference/pdf/conf2024e.pdf",
     "canon_conf2023e.pdf": "https://global.canon/en/ir/conference/pdf/conf2023e.pdf",
     "canon_conf2022e.pdf": "https://global.canon/en/ir/conference/pdf/conf2022e.pdf",
@@ -189,6 +190,9 @@ def fetch_statements():
             raise SystemExit(f"no statements PDF in Euronext release {tag}")
         pdf = os.path.join(CACHE, f"asml_statements_{tag}.pdf")
         curl(EURONEXT + links[0], pdf)
+        press = [l for l in re.findall(r'href="([^"]+\.pdf)"', html) if "statements" not in l.lower()]
+        if press:  # the results press release itself (guidance, backlog, statements by management); read by hand
+            curl(EURONEXT + press[0], os.path.join(CACHE, f"asml_press_release_{tag}.pdf"))
         parsed = parse_statements(pdf)
         if not parsed:
             raise SystemExit(f"nothing parsed from {pdf}")
