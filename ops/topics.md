@@ -27,6 +27,8 @@
 - Raised by the ASML piece (run 9): do chipmakers' own capital-spending plans lead ASML's sales by place? (Taiwan led ASML's growth in FY2025, South Korea in the first half of 2026; a designer and a finance reviewer both asked for the buyers' side.) Needs the capital spending of the large foundry and memory makers from their own reports.
 - Raised by the ASML piece (run 9): is the memory-chip investment cycle now driven by AI? (ASML's machine sales for memory chips rose €2.2bn in the first half of 2026 while logic fell €0.7bn; South Korea took €7.1bn of first-half sales against €4.4bn.) Could be the Korean half of the question above.
 - Raised by the ASML piece (run 9): does sold-out capacity hide demand? When a monopolist rations machines, sales by place show allocation, not demand. A test would need order or backlog data by region, which ASML does not publish; park unless a source appears.
+- Raised by the site-wide check (run 10): how far can the first print of a price index be trusted? The factory-gate food series was revised for four months between 1 and 17 December 2026, enough to move a published figure from 34.1% to 34.2%. ALFRED (alfred.stlouisfed.org, reachable) keeps every vintage of US producer and consumer price series: measure the size and direction of revisions, and whether first prints are biased.
+- Raised by the site-wide check (run 10): was the long fall in grocery prices against wages before 2020 one trend or two? Endpoint to endpoint it is 1.0% a year (January 2005 to December 2019); a fitted trend gives 0.73%. Better as part of the food piece's next revision than a new piece.
 - Raised by the food piece: do wages follow prices or prices follow wages? Cross-country test with OECD unit labour costs and consumer prices.
 
 ## Companies: queue
@@ -35,7 +37,7 @@
 
 ## Published
 - 2026-12-16 analysis: When the dollar strengthens, why do emerging-market currencies fall together? (`dollar-and-em-currencies`) Substantially revised 2026-12-17.
-- 2026-12-17 analysis: Why did food prices stay high after energy prices fell? (`food-prices-after-energy`)
+- 2026-12-17 analysis: Why did food prices stay high after energy prices fell? (`food-prices-after-energy`) Two figures corrected in the last digit on 17 December (site-wide check, run 10).
 
 ## Dropped (with reason)
 (none)

@@ -60,3 +60,25 @@ Asked for by more than one reviewer (rounds 1 to 4 together), in addition to the
 Asked for by more than one reviewer (rounds 1 to 5 together), in addition to the lists above:
 - The strip should carry the messy truth, with the base year in it (tutor, economist, finance professional, designer).
 - Charts of half-years or quarters need every point labelled (designer, fact-checker).
+
+## 2026-12-17, site-wide check (run 10): what was done with the items above
+
+Asked for by more than one reviewer, now done in the shared code (live for the published pages; ready for the ASML draft):
+- **Phone rendering of tables and two-series bar charts**: done 2026-12-17. Checked on every page at 390 and 320px. Bar value labels are now measured as the browser sets them instead of estimated, so neighbours no longer touch (the dollar piece's yardstick chart printed "48%48%" at 390px with the run 8 code); the order is full label, no unit with the decimals kept, whole numbers, none. Number columns in phone tables are 12px apart (8px under 360px).
+- **Charts of half-years or quarters need every point labelled**: done 2026-12-17. A line chart of twelve points or fewer marks every point, and with `"xl"` in charts.json names each on the axis.
+- **A single company card leaves two-thirds of the home row blank** (designers in rounds 4 and 5): done 2026-12-17. One card fills the row (text left, figures right); two cards take half each; three or more keep the three-column grid of the design.
+- **Own entry in "Recently revised", "Revised" on a first publication, 320px labels and tables, the "scroll sideways" cue**: re-checked on all pages 2026-12-17; working.
+- **Shorter pages, a shorter strip**: enforced from now on. `python build.py --check` prints a note for any strip over 150 words and any paragraph over 120. The two published analyses are over (strips of 328 and 299 words, three long paragraphs each). Their text was NOT changed at this check: a change to a published argument is a revision and goes through the five-reviewer panel. It is listed as an open issue in each piece's notes.md and is the first thing to do at each piece's next improvement.
+- **Inference as rigorous as the figures; stress-tested disproof tests; show the whole record; period of every headline figure; billions for share-derived figures**: these are rules for writing, recorded in ops/lessons.md (review panel, items 1 to 24). Nothing to change in the site code.
+
+Raised by one reviewer only, fixed anyway because they were plain defects:
+- The footer's "Read the method" link opened an uneven line gap on phones: fixed (the 40px tap target no longer stretches its line).
+- Axis labels with a prefix and suffix ("€17.5bn") ran off the left edge of the ASML draft's charts: fixed (the margin is sized to the widest label).
+- Found at this check, not by a reviewer: on the live dollar piece the labels under negative bars ("−0.9%") sat on top of the category labels at every width: fixed.
+
+Raised by one reviewer only, left as they are:
+- Chart titles the same 28px as section headings: fixed by the owner's design.
+- Axis ticks differ between desktop and phone on the same chart: intended (fewer ticks on a narrow chart).
+- The company card says "Revenue" where the page says "net sales": the owner's design names the card's fields; the page uses the company's own term.
+- The card's kicker differs from the page's topic line: to settle when the ASML piece is published.
+- End-of-line markers can overlap when two series end close together: not seen on any published chart; the labels are already kept apart.

@@ -185,3 +185,41 @@
 
 **Needs Ege.**
 1. Nothing is blocked, but you may want to know how the gate is working. The ASML piece has now had five panel rounds over two runs and has scored 7.6, 7.6, 8.0, 8.1, 7.9. No round has found a wrong figure. The reviewers who decide the outcome (the sceptical economist and the admissions tutor) have scored between 6.6 and 8.1. If the bar of 9.0 with none below 8.0 stays, expect several more runs on this one piece before anything new is published; the gate's own fallback publishes the best version after 20 rounds. If you would rather change the bar, the number of rounds per piece, or have the runs alternate ASML with new pieces, write it in `ops/NOTES-FROM-EGE.md`. Without a note, the next run writes v6 and runs round 6.
+
+## 2026-12-17 (run 10, site-wide check; two last-digit corrections to the food piece; live site brought up to date)
+
+**Job chosen.** Run 10 is the tenth run, so the site-wide check (section 8), as `ops/current.md` had planned: the ASML piece stays in progress for run 11 so that the live site was not left behind the repository. Read `ops/NOTES-FROM-EGE.md` first; it holds the five-reviewer gate and the rule that a site-wide check reads `ops/site-feedback.md` and makes the changes more than one reviewer asked for. Followed. The run started at 12:34 UTC, fourteen seconds after run 9's last push.
+
+**Checks run, and what they found.**
+- `python build.py --check`: passes. `docs/` rebuilt with the shared assets of runs 8 and 9 (it had been running run 7's).
+- Both published analyses re-run from their saved raw files: every value and chart file reproduced exactly before any change.
+- **Two fresh fact-checkers**, one per published piece, each told to recompute with its own code and not to read `ops/`, `_review/` or the notes. Dollar piece: about 90 figures, **no mismatch**. Food piece: about 110 figures, no substantive error, **two last-digit mismatches and one chart label**, all from rounding twice (below). Both compared the plotted data in the pages with the chart files (identical); the food checker also compared all eight raw files with live downloads (identical, except four months of the factory-gate series revised by the publisher since the copy, which SOURCES.md already says).
+- Every page at 1440, 390 and 320px (8 pages, 24 views, plus the ASML draft and the home page with a company card in the preview): no sideways scroll, no empty chart, no script error, nothing under 13px, lead chart ends at 880px or above on a 900px screen. An automatic pass for overlapping labels inside charts found three defects the full-page screenshots had not shown (below).
+- All 32 external links answer (the two DOI links redirect to their publishers; the publishers refuse the shell, which is their choice and was not worked round).
+- `design/reference.html` compared rule by rule with the site's stylesheet: 5 of 166 rules differ, all deliberate (card grid, tap targets, legend). No drift.
+- Datasets: all fetched or copied between 20 November and 17 December 2026; none is over three months old, so none was refreshed.
+- Worker: the Claude documentation read today still gives `anthropic-version: 2026-10-21` and lists `claude-haiku-5-5`. No change. The ask box returns passages on every page; `config.js` is untouched.
+
+**Fixed.**
+- *Food piece (published), corrected the same day with a line in its revision history.* Grocery prices from June 2022 to December 2023 rose 5.5%, not 5.6%; the ratio of grocery prices to wages is 3.5% above its old trend, not 3.4%. Both had been computed from rounded index values that the page does not print. The European chart's end label for food reads 137, not 138 (137.495 had been stored as 137.5 and rounded again). "Fourteen years before 2020" now reads thirteen and a half. The sentence saying a check against direct downloads "remains to be done" now reports the check (done in run 7). The drift figure behind one sum is now printed so a reader can redo it. Nothing in the argument changed. I verified the two figures from the raw file myself before changing them (304.505 / 288.568 = 1.0552; 101.21 / 73.61 = 1.37495).
+- *Charts (shared code).* Labels under negative bars sat on top of the category labels on the live dollar piece at every width; bars below zero now get room. Two-series bar labels touched on phones ("48%48%"); labels are now measured as the browser sets them. Axis labels such as "€17.5bn" ran off the left edge (ASML draft); the margin is sized to the widest label. Line charts of twelve points or fewer mark every point and can name each on the axis (reviewers' request).
+- *Pages.* The footer's method link no longer opens an uneven line on phones. Number columns in phone tables are further apart. A single company card fills the home row (reviewers' request; visible when ASML is published). The data page now lists every raw file and links the analysis script in the repository; before, the food piece said they were there and only the derived files were.
+- *Build.* `--check` now fails on a chart value stored as a half at its label's precision, and prints a note for an argument strip over 150 words or a paragraph over 120.
+- *Sources files.* The dollar piece's said raw files were written "unchanged" (the header is renamed and empty months dropped; none occur). The food piece's contradicted itself about one file.
+
+**Site feedback.** Every item in `ops/site-feedback.md` is answered there under today's date: done, enforced from now on, or left with the reason.
+
+**Decisions taken without asking** (most reasonable reading; all reversible).
+- **Corrected a published piece without a panel round.** The owner's gate covers "every new piece and every improvement". A correction of a wrong digit is neither, the evidence rules outrank everything else, and the gate's own hard rule says a version with a figure that does not match the data is never published. Leaving 5.6% live until a panel reached 9.0 would have kept a known error on the page. The correction is minimal and is dated in the piece's revision history.
+- **Did not shorten the published strips.** Both are about twice the reviewers' budget (328 and 299 words against 150). Cutting them rewrites a published argument, which is a revision and goes through the panel. Listed first in each piece's notes for its next improvement.
+- Did the site-wide check and not ASML this run, as run 9 planned. Did not start v6: it needs seven presentations fetched and read, a rewritten claim and a panel round, which is a run of its own.
+- One company card now spans the row. The design shows three cards; with one, two-thirds of the row was blank, and two designers asked. Three or more cards are unchanged.
+- Commits go to `main`, as the prompt says and earlier runs did, although the session also proposed a side branch.
+
+**Failed or blocked.** Nothing. (The fact-checkers could not reach fred.stlouisfed.org from their own sessions at one point; the main session reached it, and the food checker used ALFRED.)
+
+**Needs Ege.**
+1. Nothing is required.
+2. For information: the food piece had two figures wrong in the last digit for a few hours after publication (5.6% for 5.5%, 3.4% for 3.5%) and a chart label of 138 for 137. They are corrected, and the page says so. If you would rather every correction also went through the five-reviewer panel before it goes live, say so in `ops/NOTES-FROM-EGE.md`.
+3. Still open from run 9: the ASML piece is at 7.9 to 8.1 after five rounds against a bar of 9.0. Run 11 writes v6 and runs round 6 unless a note says otherwise.
+
