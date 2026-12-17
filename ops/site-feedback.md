@@ -110,3 +110,17 @@ Asked for by more than one reviewer in round 7:
 - Split a residual into its parts (tutor, economist): a writing rule (ops/lessons.md).
 - State the precision of derived figures and the break-even of a part-observed test (economist, tutor, fact-checker): a writing rule.
 - The five-year table hides its newest column at 320px (designers in rounds 3, 4, 6 and 7): still open; the table scrolls inside its box with a cue. To settle in ASML v8 (four years on the narrowest phones, or shorter labels).
+
+## 2026-12-17, ASML panel round 8 (v8, run 12): opinions on the site as a whole
+
+- **Tutor (8.4):** "better reasoning than I see from most applicants"; the site "looks serious: the data files, sources and limits are of a kind I could audit in an hour, which is rare". Weakness: ambition. Accepting the strongest objection reduced the claim to a description; the back half is dense with caveats.
+- **Finance professional (8.3):** "unusually auditable: the data files, script and sources all reconcile, which is rarer than it should be". A company page's balance-sheet and cash treatment must be as complete as its thesis: show both parts of a balance-sheet line, not the one that fits.
+- **Economist (7.3):** "standards (reproducible files, stated disproof) are better than most sell-side notes; the weakness is choosing tests that discriminate". A test must be invariant to the change the page itself expects.
+- **Fact-checker (8.8):** "every raw number I sampled was where SOURCES.md said it would be". A chart that mixes two methods must say what each method gives where both exist.
+- **Designer (7.5):** "disciplined and trustworthy-looking, with sources, downloadable data and a falsifiable test on every piece. Its risk is length" (about 26 phone screens). A headline's first clause should be supported on the first screen.
+
+Asked for by more than one reviewer in round 8:
+- A rounding note beside every table whose rows are rounded separately (tutor, finance, fact-checker, designer): the note was dropped from one table in v8; restore it, and consider a check in `build.py` (a table whose "Total" row differs from the sum of the rows above it must have the words "rounded separately" within the next paragraph).
+- State the precision of a threshold and a band inside which a test is undecided (economist, finance, fact-checker): a writing rule (ops/lessons.md).
+- Bar-chart second-line labels overprint at tablet widths (designer; found at 765px to 814px): a bug in the shared chart code (`drawBar` decides whether to wrap the second fact from a character estimate, not a measurement). To fix in ASML v9, then check the food piece's bar charts.
+- One name for one period and one place-word throughout a page (designer; the tutor and finance reviewer both tripped on "sales" against "machine sales" in the claim): a writing rule.
