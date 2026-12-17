@@ -193,10 +193,11 @@ def main():
     v["usf_12m_min_since2023"] = f"{min(post):.1f}"
 
     base = "2019-12"
-    lev = [(m, f"{100 * brent[m] / brent[base]:.1f}", f"{100 * fao[m] / fao[base]:.1f}", f"{100 * usf[m] / usf[base]:.1f}")
+    # two decimals in the file: the chart labels whole numbers, and a stored value ending in .5 would be rounded twice
+    lev = [(m, f"{100 * brent[m] / brent[base]:.2f}", f"{100 * fao[m] / fao[base]:.2f}", f"{100 * usf[m] / usf[base]:.2f}")
            for m in months if m >= base]
     write_csv("chart_levels.csv", ["month", "brent_crude", "world_food_commodities", "us_grocery_prices"], lev)
-    v["lev_brent_end"], v["lev_fao_end"], v["lev_usf_end"] = lev[-1][1], lev[-1][2], lev[-1][3]
+    v["lev_brent_end"], v["lev_fao_end"], v["lev_usf_end"] = (f"{100 * x[END] / x[base]:.1f}" for x in (brent, fao, usf))
     # headline figures are recomputed from the rounded index values shown in the lead chart
     L = {r[0]: [float(x) for x in r[1:]] for r in lev}
     for j, key in enumerate(("brent", "fao", "usf")):
@@ -408,9 +409,12 @@ def main():
         k = m.replace("-", "_")
         v[f"ppi_idx_{k}"] = f"{100 * ppi[m] / ppi['2019-12']:.1f}"
         v[f"usf_idx_{k}"] = f"{100 * usf[m] / usf['2019-12']:.1f}"
-    v["ppi_pause"] = f"{pct(float(v['ppi_idx_2022_06']), float(v['ppi_idx_2023_12'])):.1f}"
+    # changes between the two months come from the unrounded series: the December 2023 indices are not printed
+    # on the page, so a reader can only redo these from the raw files (corrected 17 December 2026: the grocery
+    # figure had been taken from the rounded indices, 125.4 / 118.8, giving 5.6 instead of 5.5)
+    v["ppi_pause"] = f"{pct(ppi['2022-06'], ppi['2023-12']):.1f}"
     v["ppi_pause_abs"] = v["ppi_pause"].replace("-", "")
-    v["usf_pause"] = f"{pct(float(v['usf_idx_2022_06']), float(v['usf_idx_2023_12'])):.1f}"
+    v["usf_pause"] = f"{pct(usf['2022-06'], usf['2023-12']):.1f}"
     v["ppi_usf_gap_2022_06"] = f"{float(v['ppi_idx_2022_06']) - float(v['usf_idx_2022_06']):.1f}"
     v["ppi_usf_gap_2023_12"] = f"{float(v['ppi_idx_2023_12']) - float(v['usf_idx_2023_12']):.1f}"
     v["ppi_usf_pts"] = f"{float(v['ppi_since2019']) - float(v['usf_since2019']):.1f}"
@@ -488,7 +492,9 @@ def main():
     yrs2 = (idx[END] - idx["2019-12"]) / 12
     v["ratio_since_annual"] = f"{100 * math.log(ratio[END] / ratio['2019-12']) / yrs2:.1f}".replace("-", "")
     v["ratio_trend_end"] = f"{rr['2019-12'] * math.exp(tr / 100 * yrs2):.1f}"
-    v["ratio_above_trend"] = f"{pct(float(v['ratio_trend_end']), rr[END]):.1f}"
+    # from the unrounded ratio and trend: the trend's end value is not printed on the page (corrected
+    # 17 December 2026: 96.6 / 93.4 had given 3.4; the unrounded figure is 3.48)
+    v["ratio_above_trend"] = f"{pct(ratio['2019-12'] * math.exp(tr / 100 * yrs2), ratio[END]):.1f}"
     v["usf_2022"] = f"{pct(usf['2021-12'], usf['2022-12']):.1f}"
     v["wage_2022"] = f"{pct(wage['2021-12'], wage['2022-12']):.1f}"
     v["usf_2023on"] = f"{pct(usf['2022-12'], usf[END]):.1f}"
@@ -500,7 +506,9 @@ def main():
     em = sorted(m for m in euf if m in eue and m <= END)
     eb = "2020-01"
     write_csv("chart_eu.csv", ["month", "eu_food_prices", "eu_energy_prices"],
-              [(m, f"{100 * euf[m] / euf[eb]:.1f}", f"{100 * eue[m] / eue[eb]:.1f}") for m in em])
+              # two decimals: the chart labels whole numbers, and a file value ending in .5 would be rounded twice
+              # (137.495 was stored as 137.5 and labelled 138 until 17 December 2026)
+              [(m, f"{100 * euf[m] / euf[eb]:.2f}", f"{100 * eue[m] / eue[eb]:.2f}") for m in em])
     epk = max((m for m in em if m <= "2023-12"), key=lambda m: eue[m])
     etr = min((m for m in em if m > epk), key=lambda m: eue[m])
     v["eu_energy_peak_month"], v["eu_energy_trough_month"] = epk, etr

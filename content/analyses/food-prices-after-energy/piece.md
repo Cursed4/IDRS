@@ -13,13 +13,15 @@ disproof_short: US grocery prices rising over 2 points faster than hourly wages 
 questions: How much of the rise in grocery prices came from commodity prices? | Do grocery prices ever fall?
 status: published
 published: 2026-12-17
+revised: 2026-12-17
+revised_note: two figures corrected in the last digit
 ---
 
 ## The short answer
 
 Between March 2022 and December 2025 the price of Brent crude fell {{v:brent_peak_trough}}%, European natural gas {{v:gas_peak_trough}}% and the United Nations' index of world food commodity prices {{v:fao_peak_trough}}%. Over the same months consumer prices for food bought to eat at home rose {{v:usf_peak_trough}}% in the United States and {{v:eu_food_peak_trough}}% in the European Union.
 
-The usual explanation is delay: shop prices will follow commodities down in the end. The data give it little support. In the fourteen years before 2020, changes in world food commodity prices reached American grocery prices within about a year, and they arrived diluted: a 10% move in commodities shifted grocery prices by {{v:lr_10}}%. Oil added nothing measurable once food commodities were counted.
+The usual explanation is delay: shop prices will follow commodities down in the end. The data give it little support. In the thirteen and a half years to the end of 2019, changes in world food commodity prices reached American grocery prices within about a year, and they arrived diluted: a 10% move in commodities shifted grocery prices by {{v:lr_10}}%. Oil added nothing measurable once food commodities were counted.
 
 Two things follow. Commodities fell, but not back to where they began: in October 2026 the FAO index was still {{v:fao_since2019}}% above December 2019. And they account for a minority of the rise in grocery prices over that period, {{v:dec_comm_share}}% on the pre-2020 estimate and {{v:dec_comm_post_share}}% on a higher one from the years since. The rest came from what happens between the farm and the shelf (processing, packaging, transport, rent, labour), and those prices rose and did not come back. By October 2026 grocery prices were {{v:usf_since2019}}% above December 2019 and hourly wages {{v:oos_wage_rise}}% above. Measured in hours of work, groceries cost {{v:ratio_end_fall}}% less than before the pandemic.
 
@@ -44,7 +46,7 @@ Changes are log changes times 100 ("log points"), which are close to percentages
 
 The main tool is a regression of the monthly change in grocery prices on the change in the FAO index over the previous 18 months, grouped into five blocks of lags, with a constant that captures the average drift in grocery prices from everything else. Each block is the sum of the monthly changes in it, so the long-run effect of a lasting rise is the sum of the block coefficients weighted by the number of months in each block. It is estimated on July 2006 to December 2019 ({{v:n_fit}} months) and then asked to predict January 2020 to October 2026, a period it has not seen. Standard errors allow for serial correlation over twelve months (Newey-West). The estimates describe association; nothing here is an experiment.
 
-Two notes on the data. The October 2025 value of the US index is missing from the published series and is filled with the geometric mean of the months either side. And direct download was not available, so each series was read from its source page by two separate AI page-reading passes and kept only where the two transcriptions agreed exactly, which they did throughout. That shows the transcription is consistent; a check against a direct download remains to be done. The pages were stored copies dated 20 November to 16 December 2026. The raw files and the script are on the [data page](../../data/).
+Two notes on the data. The October 2025 value of the US index is missing from the published series and is filled with the geometric mean of the months either side. And direct download was not available, so each series was read from its source page by two separate AI page-reading passes and kept only where the two transcriptions agreed exactly, which they did throughout. That showed only that the transcription was consistent. Direct download has since become possible, and all eight files were compared with their sources: seven are identical, and the factory-gate series is identical to the source as it stood on 1 December 2026 (its last four months have since been revised, which is not yet taken in). The pages were stored copies dated 20 November to 16 December 2026. The raw files and a link to the script are on the [data page](../../data/).
 
 ## Findings
 
@@ -77,7 +79,7 @@ Grocery prices can fall. In the twelve months to November 2009, after the FAO in
 
 The commodity contribution peaked at {{v:comm_cum_max}} log points in October 2022 and has since given back only {{v:comm_giveback}}: part of the earlier rise was still arriving as the fall began, and the index has risen {{v:fao_2026_rise}}% again in 2026. With the whole-sample pass-through the commodity share is {{v:dec_comm_full_share}}%, and with the post-2020 estimate it is {{v:dec_comm_post}} log points, or {{v:dec_comm_post_share}}%. That last figure is imprecise: its 95% range runs from {{v:dec_comm_post_lo_share}}% to {{v:dec_comm_post_hi_share}}%. Commodities are a minority of the rise on every estimate, though not by much at the top of that range.
 
-The split between "drift" and "not explained" is the weakest part of this table. Drift is a stand-in for costs the model does not see, and it is not constant: fitted to 2012, the model predicts a rise of {{v:placebo_pred}} log points over 2013 to 2019 and the actual rise was {{v:placebo_actual}}, because drift slowed from {{v:placebo_const_annual}}% a year to {{v:late_const_annual}}%. With the slower rate, the unexplained part since 2019 is {{v:dec_gap_late}} log points instead of {{v:dec_gap}}. The commodity line does not depend on this choice.
+The split between "drift" and "not explained" is the weakest part of this table. Drift is a stand-in for costs the model does not see, and it is not constant: fitted to 2012, the model predicts a rise of {{v:placebo_pred}} log points over 2013 to 2019 and the actual rise was {{v:placebo_actual}}, because drift slowed from {{v:placebo_const_annual}}% a year to {{v:late_const_annual}}%. With the slower rate, drift accounts for {{v:dec_trend_late}} log points instead of {{v:dec_trend}}, and the unexplained part since 2019 is {{v:dec_gap_late}} instead of {{v:dec_gap}}. The commodity line does not depend on this choice.
 
 ### Much of the surprise arose before the shop
 
@@ -138,3 +140,4 @@ The hypothesis is inferred from sizes and sequence, not tested by regression. Ad
 ## Revision history
 
 - 17 December 2026: first published.
+- 17 December 2026: corrections after an independent recomputation of about 110 figures from the raw files. Two figures changed in the last digit because they had been worked out from rounded index values that the page does not print: grocery prices rose {{v:usf_pause}}% from June 2022 to December 2023 (was 5.6%), and the ratio of grocery prices to wages is {{v:ratio_above_trend}}% above a continuation of its old trend (was 3.4%). The end label on the European chart reads 137 for food (was 138; the value is 137.49, and its file now carries two decimals). "Fourteen years before 2020" now reads thirteen and a half, the length of the estimation sample. The note on the data now reports the check against direct downloads, and the drift figure behind the {{v:dec_gap_late}} log points is printed. No other figure, and nothing in the argument, changed.
