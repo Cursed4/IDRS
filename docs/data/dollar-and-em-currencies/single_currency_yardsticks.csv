@@ -1,0 +1,10 @@
+currency,code,sd_of_monthly_change_vs_dollar_pct,variance_of_em_basket_explained_pct,shared_movement_removed_pct
+Australian dollar,AUD,2.7,64,73
+New Zealand dollar,NZD,2.7,53,61
+Norwegian krone,NOK,2.7,49,55
+Canadian dollar,CAD,1.8,47,53
+Swedish krona,SEK,2.5,39,45
+Euro,EUR,2.0,32,37
+Pound sterling,GBP,2.1,26,31
+Swiss franc,CHF,2.1,24,28
+Japanese yen,JPY,2.3,2,2

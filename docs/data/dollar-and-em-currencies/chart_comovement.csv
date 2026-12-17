@@ -1,5 +1,5 @@
 after_removing,short,shared_variation_left_pct,avg_pairwise_corr
 Nothing,Nothing,100,0.50
-Dollar v majors,USD,68,0.40
-Stress + commodities,S+C,65,0.42
-All four,All,45,0.33
+"Dollar v euro, yen, pound",USD,68,0.40
+"Dollar, stress, commodities, yields",4 factors,45,0.33
+Dollar and Australian dollar,USD + AUD,25,0.22

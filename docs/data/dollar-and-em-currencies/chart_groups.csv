@@ -1,0 +1,5 @@
+group_and_period,short,variance_explained_by_dollar_pct,variance_explained_by_dollar_and_aud_pct,corr_with_dollar_v_majors,corr_with_aud_v_majors
+"Real and rand, 2006 to 2019","BRL, ZAR to 2019",13,59,0.36,0.66
+"Real and rand, 2020 to 2026","BRL, ZAR since 2020",15,38,0.39,0.39
+"Five Asian currencies, 2006 to 2019",Asia to 2019,25,60,0.50,0.57
+"Five Asian currencies, 2020 to 2026",Asia since 2020,66,75,0.82,0.13

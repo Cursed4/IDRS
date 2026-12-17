@@ -3,5 +3,6 @@ Dollar v majors,28,USD
 Financial stress,21,Stress
 Commodity prices,24,Comm
 US two-year yield,0,Yield
-Stress + commodities,32,S+C
-All four,49,All
+All four,49,All 4
+Australian dollar v majors,32,AUD
+Dollar + Australian dollar,66,USD + AUD

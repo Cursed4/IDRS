@@ -13,7 +13,8 @@ Save the page first and pass the saved copy, which is then turned into raw_H10_w
 
     curl -sS -o /tmp/h10_weights.html https://www.federalreserve.gov/releases/h10/weights/default.htm
     python analysis/dollar-and-em-currencies/fetch.py --weights-page /tmp/h10_weights.html
-    python analysis/dollar-and-em-currencies/fetch.py --weights-page /tmp/h10_weights.html --weights-only
+
+Add --weights-only to convert the saved page without downloading the FRED series again.
 
 Then record the fetch date in docs/data/dollar-and-em-currencies/SOURCES.md and re-run analyse.py.
 """

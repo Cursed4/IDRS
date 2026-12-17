@@ -1,4 +1,4 @@
-period,months,beta,r2_pct,pairwise_corr,pairwise_corr_after_dollar
-2006 to 2012,83,0.59,28,0.55,0.45
-2013 to 2019,84,0.36,11,0.51,0.48
-2020 to 2026,82,0.65,49,0.45,0.25
+period,months,beta,r2_pct,pairwise_corr,pairwise_corr_after_dollar,shared_removed_by_dollar_pct,shared_removed_by_dollar_and_aud_pct,corr_basket_with_aud_v_majors
+2006 to 2012,83,0.59,28,0.55,0.45,31,81,0.73
+2013 to 2019,84,0.36,11,0.51,0.48,12,65,0.52
+2020 to 2026,82,0.65,49,0.45,0.25,58,79,0.28
