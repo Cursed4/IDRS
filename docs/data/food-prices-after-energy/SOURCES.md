@@ -6,6 +6,14 @@ All raw series were read on 17 December 2026: seven from FRED (Federal Reserve B
 
 Direct download from the source sites was not possible from the build environment on 17 December 2026. Each page was therefore read by an AI page-reading tool, which served a stored copy of the page (its date is in the last column below), and the rows from January 2005 onwards were transcribed to CSV. Every series was transcribed twice by separate, independent passes and the two files were compared by script: all 8 pairs were identical in every row. That shows the transcription is consistent, not that it has been checked against a direct download. Values are kept exactly as shown on the page. The analysis uses January 2005 to October 2026, the last month present in every series.
 
+## Check against direct downloads, 17 December 2026
+
+Later on 17 December 2026 direct download became possible, and each transcribed file was compared with its source:
+
+- Six files are identical in every value to the direct download: `raw_FAO_food_price_index.csv` (against the FAO data file), `raw_POILBREUSDM.csv`, `raw_PNGASEUUSDM.csv`, `raw_AHETPI.csv`, `raw_CP0110EUCCM086NEST.csv` and `raw_ENRGY0EUCCM086NEST.csv` (against `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<CODE>`).
+- `raw_CUSR0000SAF11.csv` is identical; October 2025 is missing at the source.
+- `raw_PCU311311.csv` is identical to the 1 December 2026 vintage of the series in ALFRED, FRED's archive (`https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCU311311&vintage_date=2026-12-01`), including the repeated value for August and September 2026. The Bureau of Labor Statistics has since revised July to October 2026 (to 273.484, 271.947, 272.234 and 272.373). The file here still holds the vintage the published figures were computed from; it will be replaced when the piece is next revised.
+
 Notes on particular files:
 
 - `raw_CUSR0000SAF11.csv`: the value for October 2025 is shown as "." (missing) on the source page and is kept that way. The analysis script fills it with the geometric mean of September and November 2025.
