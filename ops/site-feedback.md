@@ -174,3 +174,9 @@ Asked for by more than one reviewer in round 9:
 ## ASML round 15 (17 December 2026, run 15)
 - Designer: below 768px chart titles render at 21px and section headings at 26px, so the owner's equal-size rule does not hold on phones (check site.css media queries at the next site-wide check). Table notes can run wider than the text column at 1440px (the note under a narrow table). Negative figures should use a non-breaking minus (a "−€483m" broke after the sign at 390px).
 - Tutor, finance, economist: "rigorous and checkable", "data trail excellent", "sourcing unusually good"; repeated concern that pages become dense with caveats.
+
+## ASML round 16 (17 December 2026, run 16)
+- Designer: consistent with the reference at every width (no sideways scroll at 320); the main risk is density, not accuracy ("the page keeps out-arguing itself"); non-breaking space between "€" and "million" in chart subtitles; at 768px a chart title breaks inside "first-half".
+- Tutor: rigorous and auditable; needs more plain explanation for a first-year reader (define "in step", "void", "receivables", "buy-backs").
+- Finance: disciplined sourcing and falsifiable tests; prose dense with conditions risks losing the reader before the tests.
+- Economist and fact-checker: every number traced and reconciled; tests read "as a negotiated settlement"; derived thresholds should show their assumptions.

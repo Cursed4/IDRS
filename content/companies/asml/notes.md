@@ -248,6 +248,16 @@ Fifteen rounds: 7.6, 7.6, 8.0, 8.1, 7.9, 8.1, 8.1, 8.1, 7.9, 8.0, 7.9, 8.0, 7.9,
 10. Class chart phone labels "none reported", "Nikon sold 0", "rivals sold N"; quarterly chart title shorter; notes under narrow tables now as narrow as the table (site.css).
 Body about 2,780 words by the notes count; strip 157.
 
+## Round 16 (7.8) and v17 (run 16, after round 16)
+
+Round 16: tutor 8.2, finance 7.3, economist 7.4, fact-checker 8.4, designer 7.7 (7.80). Hard rule: 25.6 against 19.8 × 1.29 = 25.5; lump €4.4bn where the crossing is €4.30bn; "at least 29%" where the crossing is 29.3%; "cannot hold" not certain if elsewhere falls; "46.7%" is the all-logic maximum, not the unchanged-mix value. v17:
+- Test 3 back to one rule, points: holds below 27.2 (2025's rise), fails above 30.3 (2024's, a year end with one large US quarter); claim now "less than at either of the last two year ends", so a usual year end like 2025's lands on the line, not inside the hold zone; ratios shown to three decimals (×1.295, ×1.311: 25.6 and 26.0) and set aside because their band is narrower than the rounding.
+- Lump: exact crossing by bisection, "about €4.3bn", which brings test 3 to its holding line (27.2); €4.4bn passes both; then the quarterly condition decides. Lumps given scale: 7 more EUV machines, +€2,030m in the first half, against South Korea's +€2,672m.
+- Test 2: the €19.0bn second-half machine sales behind the 6.5-point lift stated; "at most 46.7% (if China bought only logic)"; test 2 passes with nothing outside China changing if China (all logic) falls below about €1.5bn of second-half machine sales; "more than 29.3%".
+- Rules: the quarterly condition is on a different basis (ship-to machine sales); unmet if the Q3 and Q4 splits are not published by the end of April 2027. Rivals "discussed, not tested, none in the verdict rules".
+- Standfirst uses the chart's measure (77% of €3.5bn outside China) and "between January and March 2027"; evidence "best half-year"; reply "and elsewhere does not fall"; disproof says the band is undecided; China outlook dated (October 2025 release); Canon has no immersion class; market value "an approximation"; current contract liabilities (€16,006m to €13,858m in H1); non-breaking minus in −€483m.
+- Not done: lumpiness as the strip objection (kept Taiwan and logic; lumps answered in the guards paragraph); the Q3 order-book statement; terms glossary; cutting "What can mislead".
+
 ## What reviewers have accepted and should be kept
 - The first-half table by place (exact), the twelve-month record on both measures, shares of growth shown from every base, the test run on its own past, "cannot be ruled out" for rationing, the hypothesis marked as one, the Limits list, every figure traceable to a page.
 - Design rule fixed by the owner that reviewers keep asking to change: chart titles and section headings are both 28px.

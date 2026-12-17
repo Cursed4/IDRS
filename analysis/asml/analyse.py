@@ -2165,6 +2165,45 @@ tt += f"| 2. Memory's share of machine sales | {v['test_m_level']}% or less | ab
 tt += f"| 3. Elsewhere's share of sales outside China | above {v['test3_hi']}% | below {v['test3_lo']}% |"
 v["table_tests16"] = tt
 
+# ------------------------------------------------------------------ v17: after round 16
+# (a) test 3 on one rule (points): holds below first half + the smaller year-end rise, fails above first half + the larger
+v["test3_lo"], v["test3_hi"] = f1(lo_add), f1(hi_add)
+assert (v["test3_lo"], v["test3_hi"]) == ("27.2", "30.3")
+v["test3_band"] = f1(hi_add - lo_add)
+# the ratio rule gives a band narrower than the rounding: shown as the reason it is not used (three decimals so it can be redone)
+v["seas_ratio_24_3"], v["seas_ratio_25_3"] = f"{rat24:.3f}", f"{rat25:.3f}"
+v["t3_ratio_lo"], v["t3_ratio_hi"] = f1(lo_rat), f1(hi_rat)
+assert float(v["t3_ratio_hi"]) - float(v["t3_ratio_lo"]) < 0.5
+v["t3_rest_max_growth"] = f"{100 * (float(v['test3_lo']) / 100 * h2_exc_26 / e25['rest'] - 1):.0f}"
+# (b) the Korean lump on top of in-step growth: the exact crossing of test 1's line, to €0.1bn (bisection)
+lo_, hi_ = 0.0, 12000.0
+for _ in range(60):
+    mid = (lo_ + hi_) / 2
+    if ontop(extra_k=mid)[0] > float(v["test_k_hi"]): hi_ = mid
+    else: lo_ = mid
+v["lump_k_ontop_bn"] = f1(hi_ / 1000)                                  # 4.3
+v["lump_k_ontop_test3"] = f1(ontop(extra_k=hi_)[1])
+assert abs(ontop(extra_k=hi_)[1] - lo_add) < 0.1                       # lands on test 3's holding line
+lump_k17 = next(x for x in range(0, 30000, 100) if ontop(extra_k=x)[1] < float(v["test3_lo"]))
+v["lump_k_test3_bn"] = f1(lump_k17 / 1000)
+# (c) the crossing share of China's purchases that were memory, to one decimal
+v["t2_cross_f"] = f1(100 * cross)                                      # 29.3
+# (d) the second-half machine sales assumed behind test 2's upper line
+v["h2_sys_26_bn"] = f1(h2_sys_26 / 1000)
+# (e) test 2 with China all logic and growth in step outside China: China's second-half machine sales below which test 2 passes
+def t2_share(C):
+    g = (h2_sys_26 - C) / (EU["H2 2025"]["total"] - ch_h2_25)
+    return 100 * EU["H2 2025"]["memory"] * g / h2_sys_26
+cpass = next(c for c in range(int(ch_h1_26), -1, -10) if t2_share(c) > float(v["test_m_hi"]))
+v["t2_china_pass_bn"] = f1(cpass / 1000)
+assert t2_share(ch_h1_26) < float(v["test_m_hi"])
+
+# (f) lumps: the first-half rise in EUV machine sales (standard and High NA) and in EUV machine count
+euv_rise = (hm("2026H1", "NXE")[1] + hm("2026H1", "EXE")[1]) - (hm("2025H1", "NXE")[1] + hm("2025H1", "EXE")[1])
+euv_units = (hm("2026H1", "NXE")[0] + hm("2026H1", "EXE")[0]) - (hm("2025H1", "NXE")[0] + hm("2025H1", "EXE")[0])
+v["h_euv_rise_m"], v["h_euv_units_rise"] = n0(euv_rise), f"{euv_units:.0f}"
+assert euv_units == 7
+
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")
 last = price[-1]
