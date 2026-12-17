@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Company deep dive: ASML (`content/companies/asml/`, draft). Eleven of 20 panel rounds used (best v7, 8.10; v10 8.0, v11 7.9); v12 planned in its notes.md; see ops/current.md.
+- Company deep dive: ASML (`content/companies/asml/`, draft). Thirteen of 20 panel rounds used (run 14: v12 and v13); see ops/current.md and its notes.md.
 
 ## Analyses: queue
 - Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
@@ -37,6 +37,8 @@
 - Raised by the ASML piece (run 12): what do customer prepayments say now that orders are no longer published? ASML's long-dated contract liabilities rose from €3.6bn to €9.3bn in one quarter while it sold no receivables (it sold €1.5bn in the first half of 2025). Joins the prepayments question from run 11.
 - Raised by the ASML piece (run 13): why does the US chip-factory build-out not show in ASML's sales? First-half sales to customers in the United States were €1,942.8m in 2025 and €1,939.6m in 2026, while ASML's total rose €2,660m. Needs other equipment makers' sales by region and the timing of US factory construction from official sources (Census construction spending on manufacturing is on FRED).
 - Raised by the ASML piece (run 13): is memory chip-making more cyclical than logic over a long run? Inside ASML the two swung by similar amounts in FY2024 and FY2025 (logic −€2.8bn then +€2.9bn; memory +€2.6bn then −€0.15bn). A long series needs memory makers' capital spending from their own reports or industry statistics that are free to use.
+- Raised by the ASML piece (run 14): where do lithography machines go, by customs records? Korean and Taiwanese imports of lithography machines (HS 848620) from the Netherlands, monthly, would split ASML's sales by country ahead of its reports and could tie memory-machine buying to South Korea. Needs a free official source (UN Comtrade, Korea Customs Service, Taiwan's customs statistics); test access first. Useful to the ASML piece before it is a piece of its own.
+- Raised by the ASML piece (run 14): what does sold-out capacity do to a monopolist's margin? ASML says planned supply for 2027 and 2028 will not fully meet demand, and its gross margin reached 57.5% in Q3 2026 on upgrade sales (service and upgrades €3,289m against €1,962m a year earlier). Better inside the ASML piece's next revision.
 - Raised by the food piece: do wages follow prices or prices follow wages? Cross-country test with OECD unit labour costs and consumer prices.
 
 ## Companies: queue

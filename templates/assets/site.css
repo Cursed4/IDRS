@@ -176,6 +176,7 @@ table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:500;color:var(--slate);border-bottom-color:var(--ink)}
 td.n,th.n{text-align:right;padding-right:0;padding-left:14px}
+td.n{white-space:nowrap}
 .tbl.more::after{content:"Scroll sideways for more columns";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
 tr.grp th{padding-top:20px;border-bottom-color:var(--rule);color:var(--oxblood);font-weight:500}
 .rev{font-family:var(--sans);font-size:14px;color:var(--soft)}
@@ -234,8 +235,8 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
   td.n,th.n{padding-left:12px}
 }
 @media (max-width:360px){th,td{padding:8px 3px 8px 0}td.n,th.n{padding-left:8px}}
-/* a table of five or more years does not fit a 320px screen: leave out the second-earliest year there (the text quotes the first and last) and say so */
+/* a table of five or more years does not fit a 320px screen: leave out the middle year there (texts quote the first, second and last) and say so */
 @media (max-width:360px){
-  .tbl.years th:nth-child(3):not([colspan]),.tbl.years td:nth-child(3){display:none}
-  .tbl.years::after{content:"The second year is left out on a screen this narrow. The data file has every year.";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
+  .tbl.years th:nth-child(4):not([colspan]),.tbl.years td:nth-child(4){display:none}
+  .tbl.years::after{content:"The middle year is left out on a screen this narrow. The data file has every year.";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
 }

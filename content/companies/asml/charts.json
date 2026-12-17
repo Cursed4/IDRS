@@ -5,12 +5,11 @@
    "id": "growth",
    "type": "bar",
    "title": "South Korea supplied {{v:g10_korea_gross_pct}}% of the rise in ASML's first-half sales outside China",
-   "sub": "Change in net sales by the place of the customer's factory, first half of 2026 against first half of 2025, € million. Elsewhere: outside Taiwan, South Korea and China.",
+   "sub": "Change in net sales by the place of the customer's factory, first half of 2026 against first half of 2025, € million. Elsewhere: outside Taiwan, South Korea and China.",
    "source": "ASML Statutory Interim Report 2026, net sales by region (PDF page 19). Each bar is the difference of two rounded figures: they add to €{{v:g10_bar_sum_m}}m, the exact total is €{{v:h_d25_26_total_m}}m. Fetched 17 Dec 2026.",
    "alt": "Bar chart of the change in ASML's first-half net sales from 2025 to 2026 by place: South Korea up {{v:h_d25_26_korea_m}} million euros, Taiwan up {{v:h_d25_26_taiwan_m}} million, China down {{v:h_d25_26_china_m}} million, elsewhere up {{v:h_d25_26_rest_m}} million. South Korea's rise is {{v:g10_korea_gross_pct}} per cent of the {{v:g10_gains_m}} million euros of rises.",
    "file": "chart_growth_h1_2026.csv",
    "x": "label",
-   "xm": "short",
    "series": [
     {
      "col": "change_in_net_sales_eur_m",
@@ -56,7 +55,7 @@
    "id": "turns",
    "type": "line",
    "title": "In two years China's share of ASML's machine sales fell from {{v:q_china_2024q2}}% to {{v:q_china_2026q2}}% and South Korea's rose from {{v:q_korea_2024q2}}% to {{v:q_korea_2026q2}}%",
-   "sub": "Share of ASML's machine sales by the place they are shipped to, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The title compares the second quarters of 2024 and 2026. The United States, not drawn, was the largest once, with {{v:q_us_2024q4}}% in the fourth quarter of 2024.",
+   "sub": "Share of ASML's machine sales by the place they are shipped to, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The United States, not drawn, was the largest once, with {{v:q_us_2024q4}}% in the fourth quarter of 2024.",
    "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide \"Net system sales breakdown\" (pages in the data file). Fetched 17 Dec 2026.",
    "alt": "Line chart of the share of ASML's quarterly machine sales shipped to Taiwan, to South Korea and to China, from the first quarter of 2024 to the second quarter of 2026. China's share falls from {{v:q_china_2024q2}} per cent in the second quarter of 2024 to {{v:q_china_2026q2}} per cent two years later; South Korea's rises from {{v:q_korea_2024q2}} to {{v:q_korea_2026q2}} per cent.",
    "file": "chart_quarterly_places.csv",
@@ -66,7 +65,7 @@
     {
      "col": "taiwan_pct",
      "name": "Taiwan",
-     "style": 1
+     "style": 3
     },
     {
      "col": "south_korea_pct",
@@ -76,7 +75,7 @@
     {
      "col": "china_pct",
      "name": "China",
-     "style": 3
+     "style": 1
     }
    ],
    "yfmt": {
@@ -98,10 +97,10 @@
   {
    "id": "koreamemory",
    "type": "line",
-   "title": "South Korea's share of ASML's machine sales has risen and fallen with memory chips' share",
-   "sub": "Share of ASML's machine sales shipped to South Korea, and share sold for making memory chips, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026.",
+   "title": "South Korea's share of ASML's machine sales has mostly moved with memory chips' share",
+   "sub": "Share of ASML's machine sales shipped to South Korea, and share sold for making memory chips, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The two moved in opposite directions in {{v:koreamemory_opposite_n}} of the nine changes.",
    "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide \"Net system sales breakdown\" (pages in the data file). Fetched 17 Dec 2026.",
-   "alt": "Line chart of two quarterly shares of ASML's machine sales from the first quarter of 2024 to the second quarter of 2026: South Korea's share, between {{v:q_korea_min}} and {{v:q_korea_max}} per cent, and memory chips' share, between {{v:q_memory_min}} and {{v:q_memory_max}} per cent. Both are at their highest in the first quarter of 2026: South Korea {{v:q_korea_2026q1}} per cent, memory chips {{v:q_memory_26_hi}} per cent. In the second quarter of 2026 they are {{v:q_korea_2026q2}} and {{v:q_memory_26_lo}} per cent.",
+   "alt": "Line chart of two quarterly shares of ASML's machine sales from the first quarter of 2024 to the second quarter of 2026: South Korea's share, between {{v:q_korea_min}} and {{v:q_korea_max}} per cent, and memory chips' share, between {{v:q_memory_min}} and {{v:q_memory_max}} per cent. Both are at their highest in the first quarter of 2026: South Korea {{v:q_korea_2026q1}} per cent, memory chips {{v:q_memory_26_hi}} per cent. In the second quarter of 2026 they are {{v:q_korea_2026q2}} and {{v:q_memory_26_lo}} per cent. Memory's share was {{v:gap_mk_2024_lo}} to {{v:gap_mk_2024_hi}} points above South Korea's in 2024, {{v:gap_mk_2025_lo}} to {{v:gap_mk_2025_hi}} points in 2025 and {{v:gap_mk_2026q1}} points in both quarters of 2026.",
    "file": "chart_korea_memory.csv",
    "x": "quarter",
    "xl": "label",
@@ -140,6 +139,16 @@
    "file": "chart_growth_h1_2026.csv",
    "label": "Chart data: change in first-half sales by place",
    "note": "2025 to 2026, € million, CSV"
+  },
+  {
+   "file": "table_elsewhere_share.csv",
+   "label": "Table: elsewhere's share on every measure",
+   "note": "2023 to 2026, per cent, CSV"
+  },
+  {
+   "file": "table_tests_record.csv",
+   "label": "Table: the three test statistics on their own past",
+   "note": "2024 to 2026, per cent, CSV"
   },
   {
    "file": "financials_five_years.csv",

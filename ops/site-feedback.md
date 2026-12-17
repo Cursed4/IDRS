@@ -157,3 +157,10 @@ Asked for by more than one reviewer in round 9:
 - Economist: discipline (scripted values, assertions, page references) far above typical work; tests should separate a claim from its nearest rival, not only from growth in step.
 - Fact-checker: every analytical table should have a download (two on the ASML page had none).
 - Designer: consistent, calm and credible; the main risk is dense numerical prose where a small table would read faster; tables have no `<caption>` for screen readers (asked before: generated table names).
+
+## Round 13 (ASML v13, run 14, 17 December 2026)
+- Fact-checker: the rail's file count ("All 34 files") disagrees with the data page (36 CSVs), which files derived table downloads under "source series as downloaded".
+- Designer: rigorous and trustworthy; would be better with about a quarter less text; tables need captions for screen readers (third time asked); narrow tables beside full-width ones look like a mistake.
+- Finance: reads as a serious, auditable shop; "a colleague would admire the audit trail before the analysis".
+- Economist: reproducible to a degree rarely seen, but risks drowning a thin causal story in precise bookkeeping.
+- Tutor: the method is a real strength; the prose needs one more pass aimed at a 17-year-old reader.

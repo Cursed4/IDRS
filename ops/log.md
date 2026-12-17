@@ -305,3 +305,30 @@
 
 **Needs Ege.**
 1. Nothing is blocked. For your decision, as in runs 9 to 12: the ASML piece has had eleven panel rounds over six runs, scoring 7.6 to 8.1 against your bar of 9.0 with none below 8.0, and no round has found a number that disagrees with its source. Your rule publishes the best version after round 20: about four or five more runs with nothing new on the site. If you want to change that, write one of these into `ops/NOTES-FROM-EGE.md`: keep the gate; publish at 8.0 or above when the fact-checker finds no mismatch; cap the rounds at 12 or 14; or let runs alternate ASML rounds with new pieces. Without a note, the next run writes v12 and runs round 12.
+
+
+## 2026-12-17 (run 14, ASML v12 and v13; panel rounds 12 and 13; not published)
+
+**Job chosen.** Section 2, rule 2: a piece in progress (the ASML deep dive at stage 4). Read `ops/NOTES-FROM-EGE.md` first (unchanged since run 11) and followed it: the five-reviewer gate was applied to both versions, each round snapshotted to `_review/asml/v<N>/` and recorded in `_review/asml/scores.md`, site opinions in `ops/site-feedback.md`. The run started at 16:34 UTC. Commits went to `main`, as the prompt says and earlier runs did, although the session also proposed a side branch.
+
+**Did.**
+- Rebuilt the document cache (no raw file changed; the share price file already ran to 16 December). Typed six new rows into `raw_asml_halfyear_mix.csv`: machine sales by end use in the first halves of 2023 and 2024 (Statutory Interim Reports 2024, PDF page 20, and 2025, PDF page 19), asserted against the quarterly statements.
+- **v12**, to the seven-point plan left by run 13: a third test on end use (memory's part of the year-on-year rise in second-half machine sales, read from the FY2026 results in € million; its record 70%, 20%, too small, 147%; growth in step gives 32%; memory merely holding its first-half sales fails); "The three tests" as its own section with a thresholds table and a record table; table notes in caption style (a paragraph starting "^ " in piece.md, new in build.py and site.css); the five-year table no longer hides FY21 on the narrowest phones; Q3 2026 upgrades; cash detail cut. **Round 12: 8.0** (tutor 8.3, finance 8.0, economist 7.6, fact-checker 8.4, designer 7.9).
+- **v13**, to round 12: the group gross margin no longer reads as the service margin (all five reviewers); China's expected fall put down, as ASML puts it, to lower demand from Chinese customers; lumps computed on top of growth in step (€4.3bn to South Korea, not €3.1bn); a stricter verdict rule (tests 1 and 2 must both pass, test 3 must not fail); the tests stated as comparisons; a table of the shares needed to pass; a base-free reply in the strip; the Korea–memory correlation recast around the overlap of the two splits; nine months of 2026; net cash at one date; ASML's statement that planned supply for 2027 and 2028 will not meet demand; terms defined; downloads for the two analytical tables. **Round 13: 7.9** (8.2, 7.4, 7.5, 8.7, 7.8).
+- Corrected the round-13 wordings in the draft after the round (see notes.md, "Done after round 13").
+- Shared code: table notes in caption style; numbers in tables do not wrap; the five-year table hides its middle year at 360px and below. Not in `docs/` yet (no published page uses them; the build of the published pages passes the checks).
+
+**Review scores.** v12 8.0 (8.04), v13 7.9 (7.92), against a bar of 9.0 with none below 8.0. Thirteen of the 20 rounds are used: 7.6, 7.6, 8.0, 8.1, 7.9, 8.1, 8.1, 8.1, 7.9, 8.0, 7.9, 8.0, 7.9. The best to two decimals is still v7 (8.10).
+
+**Why it is not through.** The fact-checkers again found no number that disagrees with a source (about 80 and 120 figures recomputed). The third test met the request of rounds 10 and 11, and the economist then attacked its base: the second half of 2025 was a trough for memory, so a return to normal passes test 2. Test 3 compares with one half-year only, and one delivery can decide test 1. The finance reviewer marked down the stale balance sheet and the missing 2026 cash flow; the designer and tutor marked down density. The plan for v14 is in notes.md.
+
+**Decisions taken without asking** (most reasonable reading; all reversible).
+- Two panel rounds this run, then stopped: each cost about 500,000 to 560,000 subagent tokens and the score did not rise between them.
+- Corrected the round-13 findings in the draft without a new round; the draft is unpublished and round 14 reviews the corrected text.
+- Did not rebuild `docs/`: nothing published changed. The new data rows and table files are in `docs/data/asml/`, public as the draft's data has been since run 8.
+- Did not try the customs-data route (HS 848620) suggested in round 12: it needs a new source tested for access, which is a job for the start of a run, not the end of one. It is first in the plan.
+
+**Failed or not found.** Nothing failed. The Q3 2026 investor presentation was not searched for again this run (three runs have not found it).
+
+**Needs Ege.**
+1. Nothing is blocked. For your decision, as in runs 9 to 13: the ASML piece has had thirteen panel rounds over seven runs, scoring 7.6 to 8.1 against your bar of 9.0 with none below 8.0, and no round has found a number that disagrees with its source. Each round's sceptical reviewer finds a new design point in the tests, so the bar looks out of reach. Your rule publishes the best version after round 20: three or four more runs with nothing new on the site. If you want to change that, write one of these into `ops/NOTES-FROM-EGE.md`: keep the gate; publish at 8.0 or above when the fact-checker finds no mismatch; cap the rounds at 14 or 16; or let runs alternate ASML rounds with new pieces. Without a note, the next run writes v14 and runs round 14.
