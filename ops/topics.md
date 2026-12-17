@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Company deep dive: ASML (`content/companies/asml/`, draft). Seven of 20 panel rounds used (best 8.1, three times); v8 planned in its notes.md; see ops/current.md.
+- Company deep dive: ASML (`content/companies/asml/`, draft). Nine of 20 panel rounds used (best 8.1, four times; v9 scored 7.9); v10 planned in its notes.md; see ops/current.md.
 
 ## Analyses: queue
 - Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
@@ -32,6 +32,9 @@
 - Raised by the ASML piece (run 11): have chip subsidies moved where chip-making machines go? Machine sales shipped to the United States and Japan were 12% of ASML's in FY2023, 21% in FY2024, 17% in FY2025 and about 16% in the year to June 2026, while Europe went from 4% to nil. A cross-company test needs the regional sales of the other large equipment makers (Tokyo Electron's site answers the shell; Applied Materials' and Lam's did not) and the dates of subsidy awards from official sources.
 - Raised by the ASML piece (run 11): do customers' prepayments lead equipment sales? ASML's cash from operations was 2.4 times net income in the third quarter of 2026 and its long-dated contract liabilities rose €5.7bn in a quarter; its fourth quarters supply most of each year's operating cash. Quarterly statements back to 2022 are already in the data folder.
 - Raised by the ASML piece (run 11): is the fourth quarter different? Sales outside ASML's three main markets took 38% and 29% of machine sales in the last quarters of 2024 and 2025 and 10% to 26% in other quarters. Better as part of the ASML piece when FY2026 is published than as a piece of its own.
+- Raised by the ASML piece (run 12): is the 2026 chip-equipment boom a memory boom? ASML's machine sales for memory chips rose €2.2bn in the first half of 2026, its EUV sales €2.0bn and its sales to South Korea €2.7bn, more than its whole rise in sales. A cross-company test needs the memory makers' own capital spending and the other equipment makers' sales by end use. Overlaps two questions above (memory driven by AI; chipmakers' plans leading sales by place): treat the three as one piece.
+- Raised by the ASML piece (run 12): do upgrades substitute for new machines when supply is short? Outside ASML's three main markets, service and upgrades rose from about €0.9bn to €1.3bn between the first halves of 2025 and 2026 while machine sales fell from about €2.0bn to €1.7bn; ASML credits upgrades for its 57.5% margin. Better inside the ASML piece until another maker's figures are found.
+- Raised by the ASML piece (run 12): what do customer prepayments say now that orders are no longer published? ASML's long-dated contract liabilities rose from €3.6bn to €9.3bn in one quarter while it sold no receivables (it sold €1.5bn in the first half of 2025). Joins the prepayments question from run 11.
 - Raised by the food piece: do wages follow prices or prices follow wages? Cross-country test with OECD unit labour costs and consumer prices.
 
 ## Companies: queue

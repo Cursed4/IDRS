@@ -124,3 +124,17 @@ Asked for by more than one reviewer in round 8:
 - State the precision of a threshold and a band inside which a test is undecided (economist, finance, fact-checker): a writing rule (ops/lessons.md).
 - Bar-chart second-line labels overprint at tablet widths (designer; found at 765px to 814px): a bug in the shared chart code (`drawBar` decides whether to wrap the second fact from a character estimate, not a measurement). To fix in ASML v9, then check the food piece's bar charts.
 - One name for one period and one place-word throughout a page (designer; the tutor and finance reviewer both tripped on "sales" against "machine sales" in the claim): a writing rule.
+
+## 2026-12-17, ASML panel round 9 (v9, run 12): opinions on the site as a whole
+
+- **Tutor (8.2):** "the site's habit of publishing data, method and a disproof test is uncommon; the page would gain from being a third shorter." The weakness is "the gap between careful paragraphs and absolutist strip wording".
+- **Finance professional (7.9):** "sourcing discipline and the willingness to state what would disprove the claim are better than most sell-side notes. The analysis is more cautious than it is incisive."
+- **Economist (7.3):** "discipline over sources and rounding is well above the norm; its weakness is setting tests the claim is very likely to pass." A claim in the past tense cannot be disproved; the claim should be the forecast.
+- **Fact-checker (8.7):** "holds up to a hostile check, and the published data files and script make that check quick." Words are claims: "nearly all", "most", "twice" must be computed like numbers.
+- **Designer (7.6):** "credible and restrained; the argument strip with data links is a real strength. Its main risk is pages that read like audit trails."
+
+Asked for by more than one reviewer in round 9:
+- A chart's screen-reader text must be regenerated when the chart changes (all five found a stale description): consider building the "named under each bar" part of the description from the data in `build.py` instead of hand-written `alt` text, and add a check that an `alt` naming a series or label matches the chart's columns.
+- Shorter pages: a quarter to a third fewer words and numbers in prose (tutor, designer, and the designers of rounds 6 to 8). The company-page format has no stated length; set one (about 2,500 words) and hold drafts to it before the first round.
+- The first screen should make one point: headline, lead chart and claim about the same thing (designer; the tutor and finance reviewer both asked for the page to lead with its most interesting finding).
+- Period words in a claim must match the period of the evidence ("the growth of 2026" for a first-half figure; tutor, finance, economist): a writing rule (ops/lessons.md).

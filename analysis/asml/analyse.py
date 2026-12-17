@@ -1487,6 +1487,32 @@ v["top_two_share_h26"] = f"{tt_h26:.0f}"
 assert min(int(v["top_two_share_23"]), int(v["top_two_share_24"]), int(v["top_two_share_h26"])) > 80       # "more than four-fifths in every period"
 assert int(v["top_two_share_25"]) == 90
 
+# ------------------------------------------------------------------ after round 9: corrections to statements two fact-checkers could not redo
+# the first-half rise in machine sales, which EUV's rise exceeds
+h_sys_rise = hm("2026H1", "Total")[1] - hm("2025H1", "Total")[1]
+v["h_sys_rise_26"] = n0(h_sys_rise)
+assert (hm("2026H1", "EXE")[1] + hm("2026H1", "NXE")[1]) - (hm("2025H1", "EXE")[1] + hm("2025H1", "NXE")[1]) > h_sys_rise
+# cash from operations: the third quarter against the nine months, and the first half
+h1_cfo = quarterly["2026Q1"]["cash_from_operations"] + quarterly["2026Q2"]["cash_from_operations"]
+assert h1_cfo < 0 and q3["cash_from_operations"] > sum(quarterly[f"2026Q{i}"]["cash_from_operations"] for i in (1, 2, 3))
+v["h1_cfo_out_26"] = n0(-h1_cfo)
+# what the test would take in euros if China keeps its first-half share of the second half that guidance implies
+china_sh = float(v["h_china_share_26"]) / 100
+need_x = float(v["test_exchina_hi"]) / 100 * (1 - china_sh) * float(v["h2_26_total_bn"])
+v["h2_test_need_exchina_bn"] = f1(need_x)
+assert need_x > float(v["p_rest_bn_h2_2024_"]) > float(v["p_rest_bn_h2_2025_"])
+# the band against the rounding error
+assert (float(v["test_exchina_hi"]) - float(v["exchina_rest_share_h2_2025"])) > 2 * float(v["exchina_h2_25_err"])       # "more than twice"
+# the class chart: "none reported" only where no rival's table has the class (EUV); Nikon reports immersion machines and sold none
+def rivals_label(t, short=False):
+    n_ = int(t[4] + t[5])
+    if t[0] == "EUV":
+        return "rivals: none" if short else "rivals: none reported"
+    return f"rivals: {n_}" if short else f"rivals: {n_} sold"
+write_csv("chart_classes_2025.csv", ["class", "label", "short", "share_of_asml_system_sales_pct", "asml_units", "canon_and_nikon_units"],
+          [[t[0], f"{t[0]}|" + rivals_label(t), f"{SHORT2[t[1]]}|" + rivals_label(t, True), int(bd["2025"]["technology"][t[1]]), int(t[3]), int(t[4] + t[5])] for t in TECH])
+assert nikon["2025"]["arf_immersion"] == 0
+
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")
 last = price[-1]
