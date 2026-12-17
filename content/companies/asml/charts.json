@@ -4,9 +4,9 @@
   {
    "id": "places",
    "type": "bar",
-   "title": "ASML's growth has come from Taiwan, South Korea and China; its sales everywhere else have hardly grown",
-   "sub": "ASML net sales by half-year (H1, H2), by location of the customer's factory, in billions of euros. First halves are exact; second halves are worked out from full-year shares, so approximate. The second half of 2023 cannot be split.",
-   "source": "ASML Statutory Interim Reports 2024, 2025 and 2026; Annual Reports 2024 and 2025 (regional shares). Fetched 17 Dec 2026.",
+   "title": "Three economies took ASML's growth: first-half sales elsewhere were €{{v:rest_h23_bn}}bn in 2023 and €{{v:rest_h26_bn}}bn in 2026",
+   "sub": "Net sales by half-year, by location of the customer's factory, € billion. Second halves (H2) are approximate.",
+   "source": "ASML interim reports 2024 (p. 20), 2025 (p. 20), 2026 (p. 19); annual reports 2024 (p. 68), 2025 (pp. 66 to 67). Fetched 17 Dec 2026.",
    "alt": "Bar chart of ASML's net sales in six half-years from 2023 to 2026, split between customers in Taiwan, South Korea and China together and customers everywhere else.",
    "file": "chart_halfyear_three_and_rest.csv",
    "x": "half_year",
@@ -31,7 +31,7 @@
    "id": "classes",
    "type": "bar",
    "title": "EUV and ArF immersion were {{v:top_two_share_25}}% of ASML's machine sales in FY2025; rivals reported selling neither",
-   "sub": "Share of ASML's FY2025 machine sales by class of machine, in per cent, from newest (EUV) to oldest (i-line). Under each class: the number of machines of that class its rivals reported selling (Canon in 2025 and Nikon in its year to March 2026, together). Measuring and inspection machines are the other {{v:mi_share_25}}%.",
+   "sub": "Share of ASML's FY2025 machine sales by class of machine, in per cent, from newest (EUV) to oldest (i-line). Under each class: how many machines of that class its rivals reported selling (Canon in 2025 and Nikon in its year to March 2026, together). Measuring and inspection machines are the other {{v:mi_share_25}}%.",
    "source": "ASML press conference presentation, 28 Jan 2026, page 25; Canon FY2025 results presentation, lithography units table; Nikon financial and business data, year to March 2026, section 6. Fetched 17 Dec 2026.",
    "alt": "Bar chart of the share of ASML's fiscal 2025 machine sales that came from each of five classes of lithography machine, labelled with the number of machines of that class that Canon and Nikon reported selling.",
    "file": "chart_classes_2025.csv",
@@ -85,31 +85,30 @@
   {
    "id": "turns",
    "type": "line",
-   "title": "Taiwan led ASML's growth in 2025 and South Korea in the first half of 2026, while China has stayed large in second halves",
-   "sub": "ASML net sales by half-year to customers in Taiwan, South Korea and China, in billions of euros, first half of 2023 to first half of 2026. Second halves are approximate. China's second half of 2023 is not in the reports used, so its line starts in 2024.",
-   "source": "ASML Statutory Interim Reports 2024, 2025 and 2026; Annual Reports 2024 and 2025 (regional shares). Fetched 17 Dec 2026.",
-   "alt": "Line chart of ASML's half-yearly net sales to customers in Taiwan, in South Korea and in China from the first half of 2023 to the first half of 2026.",
-   "file": "chart_halfyear_places.csv",
-   "x": "x",
-   "xl": "half_year",
+   "title": "The place that buys most of ASML's machines has changed {{v:q_lead_changes_word}} times in ten quarters",
+   "sub": "Share of ASML's machine sales by ship-to location, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. Whole percentages, as ASML publishes them.",
+   "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide \"Net system sales breakdown\" (pages in the data file). Fetched 17 Dec 2026.",
+   "alt": "Line chart of the share of ASML's quarterly machine sales shipped to Taiwan, to South Korea and to China, from the first quarter of 2024 to the second quarter of 2026.",
+   "file": "chart_quarterly_places.csv",
+   "x": "quarter",
+   "xl": "label",
    "series": [
     {
-     "col": "taiwan_eur_bn",
+     "col": "taiwan_pct",
      "name": "Taiwan"
     },
     {
-     "col": "south_korea_eur_bn",
+     "col": "south_korea_pct",
      "name": "South Korea"
     },
     {
-     "col": "china_eur_bn",
+     "col": "china_pct",
      "name": "China"
     }
    ],
    "yfmt": {
-    "dec": 1,
-    "prefix": "€",
-    "suffix": "bn"
+    "dec": 0,
+    "suffix": "%"
    },
    "ymin": 0
   }
@@ -124,6 +123,21 @@
    "file": "raw_asml_halfyear_regions.csv",
    "label": "First-half sales by region",
    "note": "2023 to 2026, € million, CSV"
+  },
+  {
+   "file": "raw_asml_quarterly_regions.csv",
+   "label": "Quarterly machine sales by ship-to region",
+   "note": "Q1 2024 to Q2 2026, % shares, CSV"
+  },
+  {
+   "file": "chart_quarterly_places.csv",
+   "label": "Chart data: machine sales by quarter and place",
+   "note": "Shares and € million, CSV"
+  },
+  {
+   "file": "chart_everywhere_else_record.csv",
+   "label": "Share of sales outside the three economies",
+   "note": "Both measures, 2023 to 2026, CSV"
   },
   {
    "file": "chart_units_2025.csv",

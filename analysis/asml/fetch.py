@@ -53,6 +53,15 @@ SOURCES = {
     "interim_2026.pdf": "https://ourbrand.asml.com/asset/468514ab-2a25-42be-a284-1560ebebcb6a/Statutory-Interim-Report-2026.pdf",
     "interim_2025.pdf": "https://ourbrand.asml.com/m/784b926ec79db1d4/original/asml-2025-statutory-interim-report.pdf",
     "interim_2024.pdf": "https://ourbrand.asml.com/m/6da40511fe722a23/original/Statutory-Interim-Report-2024.pdf",
+    # quarterly investor presentations: machine sales by ship-to region, by class and by end use, each quarter
+    # (chart images: typed into raw_asml_quarterly_regions.csv; Q4 of 2024 and 2025 are in the two full-year decks above)
+    "deck_2024Q2.pdf": "https://ourbrand.asml.com/m/47f7fb0b4fabfc6d/original/Presentation-Investor-Relations-Q2-2024.pdf",
+    "deck_2024Q3.pdf": "https://ourbrand.asml.com/m/53b8b4761032208c/original/Presentation-Investor-Relations-Q3-2024.pdf",
+    "deck_2025Q1.pdf": "https://ourbrand.asml.com/m/4911d1a455422b3f/original/Presentation-Investor-Relations-Q1-2025.pdf",
+    "deck_2025Q2.pdf": "https://ourbrand.asml.com/m/39670b708ea03976/original/2025_07_16_Presentation-Investor-Relations-Q2-2025.pdf",
+    "deck_2025Q3.pdf": "https://ourbrand.asml.com/m/4beae8fbfeefabee/original/2025_10_15_Presentation-Investor-Relations-Q3-2025.pdf",
+    "deck_2026Q1.pdf": "https://ourbrand.asml.com/asset/d7b914e6-fdd1-4262-b805-d80f3efcb39a/2026_04_15_Presentation-Investor-Relations-Q1-2026.pdf",
+    "deck_2026Q2.pdf": "https://ourbrand.asml.com/asset/9078cf4d-91fd-4dd9-a5d5-d1caab6dc046/2026_07_15_Presentation-Investor-Relations-Q2-2026.pdf",
     "canon_conf2025e.pdf": "https://global.canon/en/ir/conference/pdf/conf2025e.pdf",
     "canon_conf2025e-note.pdf": "https://global.canon/en/ir/conference/pdf/conf2025e-note.pdf",
     "canon_conf2024e.pdf": "https://global.canon/en/ir/conference/pdf/conf2024e.pdf",
