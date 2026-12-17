@@ -1,0 +1,84 @@
+{
+  "lead": "units",
+  "charts": [
+    {
+      "id": "units", "type": "bar",
+      "title": "Rivals reported no EUV or immersion machines sold; in the oldest class they outsold ASML nearly four to one",
+      "sub": "Lithography machines sold, in units, by light source from newest (EUV) to oldest (i-line), including used and refurbished machines. ASML and Canon: calendar 2025. Nikon: year to March 2026.",
+      "source": "ASML press conference presentation, 28 Jan 2026; Canon FY2025 results presentation; Nikon financial and business data, year to March 2026. Fetched 17 Dec 2026.",
+      "alt": "Bar chart of lithography machines sold by ASML and Canon in 2025 and by Nikon in its year to March 2026, in five classes of light source; Canon and Nikon are added together.",
+      "file": "chart_units_2025.csv", "x": "technology", "xm": "short",
+      "series": [{"col": "asml", "name": "ASML"}, {"col": "canon_and_nikon", "name": "Canon and Nikon"}],
+      "yfmt": {"dec": 0}
+    },
+    {
+      "id": "enduse", "type": "line",
+      "title": "Of the €{{v:inc_21_25}}m added to yearly sales since FY2021, logic machines supplied {{v:inc_logic_share}}%, memory machines {{v:inc_memory_share}}% and service {{v:inc_service_share}}%",
+      "sub": "ASML net sales by end use, in billions of euros, fiscal years 2021 to 2025 (US GAAP). Service is net service and field option sales, which ASML calls Installed Base Management.",
+      "source": "ASML press conference presentation, 28 Jan 2026, page 26. Fetched 17 Dec 2026.",
+      "alt": "Line chart of ASML's net sales of machines for logic chips, machines for memory chips, and service, fiscal years 2021 to 2025.",
+      "file": "chart_sales_by_end_use.csv", "x": "fiscal_year",
+      "series": [
+        {"col": "logic_systems_eur_bn", "name": "Logic machines"},
+        {"col": "memory_systems_eur_bn", "name": "Memory machines"},
+        {"col": "installed_base_eur_bn", "name": "Service"}
+      ],
+      "yfmt": {"dec": 1, "prefix": "€", "suffix": "bn"}
+    },
+    {
+      "id": "orders", "type": "line",
+      "title": "Machine orders fell {{v:bookings_fall_22_24}}% between FY2022 and FY2024 while machine sales rose {{v:systems_rise_22_24}}%",
+      "sub": "ASML net bookings (machine orders accepted in the year) and net system sales (machines counted as sold in the year), in billions of euros, fiscal years 2021 to 2025 (US GAAP).",
+      "source": "ASML press conference presentation, 28 Jan 2026, pages 25 to 27. Fetched 17 Dec 2026.",
+      "alt": "Line chart of ASML's yearly net bookings and net system sales, fiscal years 2021 to 2025.",
+      "file": "chart_orders_and_sales.csv", "x": "fiscal_year",
+      "series": [
+        {"col": "net_system_sales_eur_bn", "name": "Machine sales"},
+        {"col": "net_bookings_eur_bn", "name": "Machine orders"}
+      ],
+      "yfmt": {"dec": 1, "prefix": "€", "suffix": "bn"}
+    },
+    {
+      "id": "quarterly", "type": "line",
+      "title": "Quarterly sales reached €{{v:q3_sales_bn}}bn in the third quarter of 2026, {{v:q3_sales_growth}}% more than a year earlier",
+      "sub": "ASML net system sales and net service and field option sales by quarter, in billions of euros, fourth quarter of 2022 to third quarter of 2026 (US GAAP, unaudited). The two lines add to total net sales.",
+      "source": "ASML, Financial statements US GAAP, Q4 2023 to Q3 2026, from Euronext's regulated-news archive. Fetched 17 Dec 2026.",
+      "alt": "Line chart of ASML's quarterly net system sales and net service sales from the fourth quarter of 2022 to the third quarter of 2026.",
+      "file": "chart_quarterly.csv", "x": "quarter",
+      "series": [
+        {"col": "net_system_sales_eur_bn", "name": "Machines"},
+        {"col": "net_service_sales_eur_bn", "name": "Service"}
+      ],
+      "yfmt": {"dec": 1, "prefix": "€", "suffix": "bn"}
+    },
+    {
+      "id": "concentration", "type": "bar",
+      "title": "Customers in three economies were {{v:three_25}}% of ASML's sales in FY2025, and its two largest customers {{v:top2_25}}%",
+      "sub": "Share of ASML total net sales, in per cent, fiscal years 2024 and 2025: by location of the customer (three bars on the left) and by size of customer (two on the right). The two groups overlap.",
+      "source": "ASML Annual Report 2025 and Annual Report 2024 (US GAAP), strategic report sections. Fetched 17 Dec 2026.",
+      "alt": "Bar chart of the share of ASML's net sales going to customers in China, Taiwan and South Korea, to its largest customer and to its two largest customers, in fiscal 2024 and fiscal 2025.",
+      "file": "chart_concentration.csv", "x": "measure", "xm": "short",
+      "series": [{"col": "fy2024", "name": "FY2024"}, {"col": "fy2025", "name": "FY2025"}],
+      "yfmt": {"dec": 1, "suffix": "%"}
+    }
+  ],
+  "datasets": [
+    {"file": "financials_five_years.csv", "label": "Five years of financials", "note": "FY2021 to FY2025, € million, CSV"},
+    {"file": "chart_units_2025.csv", "label": "Machines sold by ASML, Canon and Nikon", "note": "2025, by class, CSV"},
+    {"file": "raw_asml_quarterly.csv", "label": "ASML quarterly statements", "note": "Q4 2022 to Q3 2026, € million, CSV"},
+    {"file": "raw_asml_annual.csv", "label": "ASML five-year tables as published", "note": "FY2020 to FY2025, CSV"},
+    {"file": "raw_asml_enduse.csv", "label": "ASML net sales by end use", "note": "FY2021 to FY2025, € million, CSV"},
+    {"file": "raw_asml_breakdown.csv", "label": "ASML system sales by class, end use and region", "note": "FY2023 to FY2025, CSV"},
+    {"file": "raw_asml_concentration.csv", "label": "ASML customer and regional shares", "note": "FY2023 to FY2025, CSV"},
+    {"file": "raw_asml_other.csv", "label": "Backlog, guidance, capacity and other stated figures", "note": "With document and page, CSV"},
+    {"file": "raw_canon_units.csv", "label": "Canon lithography machines sold", "note": "FY2021 to FY2025, CSV"},
+    {"file": "raw_nikon_units.csv", "label": "Nikon lithography machines sold", "note": "Years to March 2022 to 2026, CSV"},
+    {"file": "raw_asml_share_price.csv", "label": "ASML closing share price, Euronext Amsterdam", "note": "Daily to {{v:price_date_short}}, CSV"},
+    {"file": "raw_asml_shares_admitted.csv", "label": "ASML shares admitted to trading, Euronext", "note": "Read 17 Dec 2026, CSV"},
+    {"file": "chart_sales_by_end_use.csv", "label": "Chart data: sales by end use", "note": "€ billion, CSV"},
+    {"file": "chart_orders_and_sales.csv", "label": "Chart data: orders and sales", "note": "€ billion, CSV"},
+    {"file": "chart_quarterly.csv", "label": "Chart data: quarterly sales, margin, units, orders", "note": "CSV"},
+    {"file": "chart_concentration.csv", "label": "Chart data: concentration", "note": "% of net sales, CSV"},
+    {"file": "chart_older_machines.csv", "label": "KrF and i-line machines sold, three makers", "note": "2023 to 2025, CSV"}
+  ]
+}
