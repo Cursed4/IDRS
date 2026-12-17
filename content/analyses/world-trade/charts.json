@@ -4,10 +4,10 @@
   {
    "id": "share",
    "type": "line",
-   "title": "Outside China, trade was {{v:excn_2008}}% of GDP in 2008 and {{v:excn_2024}}% in 2024; China's own share fell to {{v:china_2024}}%",
+   "title": "Outside China, trade was {{v:excn_2024}}% of GDP in 2024, as in 2008; China's own share fell by a third, to {{v:china_2024}}%",
    "sub": "Exports plus imports of goods and services, % of GDP, current US dollars, 2000 to 2024. Panel of {{v:n_panel}} economies with complete data ({{v:cov_min}}% to {{v:cov_max}}% of world GDP).",
    "source": "World Bank, World Development Indicators (NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.",
-   "alt": "Line chart of trade as a share of GDP from 2000 to 2024 for the world excluding China, the whole panel and China.",
+   "alt": "Line chart of trade as a share of GDP from 2000 to 2024 for the 111 panel economies other than China, China, and all 112 together.",
    "file": "chart_trade_share.csv",
    "x": "year",
    "series": [
@@ -21,24 +21,19 @@
     },
     {
      "col": "world",
-     "name": "World"
+     "name": "All 112 economies"
     }
    ],
    "yfmt": {
     "dec": 1,
     "suffix": "%"
    },
-   "labels": [
-    {
-     "x": "2008",
-     "s": 0
-    }
-   ]
+   "labels": []
   },
   {
    "id": "mix",
    "type": "line",
-   "title": "Outside China, goods trade fell {{v:goods_excn_fall}} points of GDP from 2008 to 2024 and services trade rose {{v:serv_excn_rise}}",
+   "title": "Outside China, goods trade fell {{v:goods_excn_fall}} points of GDP from 2008 to 2024 and services trade rose {{v:serv_excn_rise}} points",
    "sub": "Goods (merchandise) and services exports plus imports, % of GDP, current US dollars, 2000 to 2024. The {{v:n_excn}} panel economies other than China.",
    "source": "World Bank, World Development Indicators (TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, BX.GSR.NFSV.CD, BM.GSR.NFSV.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.",
    "alt": "Line chart of goods trade and services trade as shares of GDP outside China, 2000 to 2024.",
@@ -72,7 +67,7 @@
   {
    "id": "volume",
    "type": "line",
-   "title": "At constant prices, trade outside China rose from {{v:vreal_2008}}% of GDP in 2008 to {{v:vreal_2024}}% in 2024",
+   "title": "At constant prices, trade outside China rose {{v:vreal_chg}} points of GDP from 2008 to {{v:vreal_2024}}% in 2024, but little since 2018",
    "sub": "Exports plus imports of goods and services, % of GDP, at constant 2015 prices and at current prices, 2000 to 2024. The {{v:n_vpanel}} economies with constant-price data in every year ({{v:vcov_2024}}% of world GDP in 2024); China has none.",
    "source": "World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD and current-price equivalents); IDRS calculations. Read 17 Dec 2026.",
    "alt": "Line chart of trade as a share of GDP outside China at constant 2015 prices and at current prices, 2000 to 2024.",
@@ -92,13 +87,7 @@
     "dec": 1,
     "suffix": "%"
    },
-   "labels": [
-    {
-     "x": "2008",
-     "s": 0,
-     "below": true
-    }
-   ]
+   "labels": []
   }
  ],
  "spark": {
@@ -114,7 +103,7 @@
  "datasets": [
   {
    "file": "chart_trade_share.csv",
-   "label": "Trade as % of GDP: world, excl. China, China",
+   "label": "Trade as % of GDP: excl. China, China, all 112",
    "note": "2000 to 2024, CSV"
   },
   {

@@ -1,0 +1,140 @@
+{
+ "lead": "share",
+ "charts": [
+  {
+   "id": "share",
+   "type": "line",
+   "title": "Outside China, trade was {{v:excn_2024}}% of GDP in 2024, as in 2008; China's own share fell by a third, to {{v:china_2024}}%",
+   "sub": "Exports plus imports of goods and services, % of GDP, current US dollars, 2000 to 2024. Panel of {{v:n_panel}} economies with complete data ({{v:cov_min}}% to {{v:cov_max}}% of world GDP).",
+   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.",
+   "alt": "Line chart of trade as a share of GDP from 2000 to 2024 for the 111 panel economies other than China, China, and all 112 together.",
+   "file": "chart_trade_share.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "world_excluding_china",
+     "name": "World excl. China"
+    },
+    {
+     "col": "china",
+     "name": "China"
+    },
+    {
+     "col": "world",
+     "name": "All 112 economies"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "labels": []
+  },
+  {
+   "id": "mix",
+   "type": "line",
+   "title": "Outside China, goods trade fell {{v:goods_excn_fall}} points of GDP from 2008 to 2024 and services trade rose {{v:serv_excn_rise}} points",
+   "sub": "Goods (merchandise) and services exports plus imports, % of GDP, current US dollars, 2000 to 2024. The {{v:n_excn}} panel economies other than China.",
+   "source": "World Bank, World Development Indicators (TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, BX.GSR.NFSV.CD, BM.GSR.NFSV.CD, NY.GDP.MKTP.CD); IDRS calculations. Read 17 Dec 2026.",
+   "alt": "Line chart of goods trade and services trade as shares of GDP outside China, 2000 to 2024.",
+   "file": "chart_goods_services.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "goods_excluding_china",
+     "name": "Goods"
+    },
+    {
+     "col": "services_excluding_china",
+     "name": "Services"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "labels": [
+    {
+     "x": "2008",
+     "s": 0
+    },
+    {
+     "x": "2008",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "id": "volume",
+   "type": "line",
+   "title": "At constant prices, trade outside China rose {{v:vreal_chg}} points of GDP from 2008 to {{v:vreal_2024}}% in 2024, but little since 2018",
+   "sub": "Exports plus imports of goods and services, % of GDP, at constant 2015 prices and at current prices, 2000 to 2024. The {{v:n_vpanel}} economies with constant-price data in every year ({{v:vcov_2024}}% of world GDP in 2024); China has none.",
+   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD and current-price equivalents); IDRS calculations. Read 17 Dec 2026.",
+   "alt": "Line chart of trade as a share of GDP outside China at constant 2015 prices and at current prices, 2000 to 2024.",
+   "file": "chart_volume.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "trade_volume_share_2015_prices",
+     "name": "Constant prices"
+    },
+    {
+     "col": "trade_value_share_current_prices",
+     "name": "Current prices"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "labels": []
+  }
+ ],
+ "spark": {
+  "file": "chart_trade_share.csv",
+  "x": "year",
+  "col": "world_excluding_china",
+  "name": "Trade outside China, % of GDP",
+  "fmt": {
+   "dec": 1,
+   "suffix": "%"
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_trade_share.csv",
+   "label": "Trade as % of GDP: excl. China, China, all 112",
+   "note": "2000 to 2024, CSV"
+  },
+  {
+   "file": "chart_goods_services.csv",
+   "label": "Goods and services trade outside China",
+   "note": "% of GDP, CSV"
+  },
+  {
+   "file": "chart_volume.csv",
+   "label": "Trade outside China at constant prices",
+   "note": "% of GDP, CSV"
+  },
+  {
+   "file": "table_base_years.csv",
+   "label": "Trade shares in five years",
+   "note": "CSV"
+  },
+  {
+   "file": "panel_economies.csv",
+   "label": "Economies in each panel",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_wdi_countries.csv",
+   "label": "All World Bank series by economy",
+   "note": "1990 to 2025, CSV"
+  },
+  {
+   "file": "raw_wdi_world.csv",
+   "label": "World Bank world aggregates",
+   "note": "CSV"
+  }
+ ]
+}
