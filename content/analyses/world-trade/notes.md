@@ -15,7 +15,12 @@ World Bank WDI through the API, read 17 December 2026 (series last updated 16 De
 - UNCTAD goods-volume indices in the WDI (TX/TM.QTY.MRCH.XD.WD) give implausible paths for France and Germany (France's goods volume 52.7% to 32.4% of GDP while its goods value went 45.5% to 43.8%), so they are not used for a goods-volume measure. National-accounts volumes cover goods and services together.
 - The WDI's 2025 world trade share (69.7%) is a coverage artefact: no 2025 trade data for the US, Japan and others on 17 Dec 2026.
 
+- Round 2 (economist) found that the API codes Venezuela's exports and imports as 0, not blank, for 1991 to 2011, so Venezuela sat in the panel trading nothing in 2008. The script now treats every zero as a gap; all panel figures moved (outside China 57.5 to 57.8 in 2008; China's part 90% to 84-86%).
+- Round 2 (finance, economist): "outside China" includes trade with China. China's own trade rose from 4.8% to 8.2% of the others' GDP, so trade among the rest, net of China, fell about 4 points. The claim now says the rest trades about as much, but more of it with China.
+- The weight/own-share split of China's part depends on the order of decomposition (round 1, all analytical reviewers); only China's total is quoted, as a range over the two orders.
+
 ## Open issues
 1. Test the China hypothesis with OECD TiVA (domestic value added in China's exports; foreign value added in its final demand). Check access first.
-2. Disproof test: check the volume panel's 2025 and 2026 values when the WDI has them for every panel economy (2025 was incomplete on 17 Dec 2026). Line 58.8% (2017 level).
-3. Services measurement: balance-of-payments coverage improved over the period; a break check (BPM6 adoption around 2014) would show whether the services rise is partly statistical.
+2. Disproof test (v3 lines): trade outside China below 55.8% of GDP in both 2025 and 2026, or at constant prices without Ireland below 57.7% in both. Check when the WDI has 2025 and 2026 for every panel economy (2025 was incomplete on 17 Dec 2026).
+3. Bilateral data (IMF DOTS or UN Comtrade) would replace the mirror approximation of trade with China. Check free access first.
+4. Services measurement: balance-of-payments coverage improved over the period; a break check (BPM6 adoption around 2014) would show whether the services rise is partly statistical.

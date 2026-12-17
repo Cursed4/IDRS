@@ -47,3 +47,24 @@ Main points:
 - **Finance:** US weight rise is mostly prices and the dollar (at constant prices 31.0→31.5); cite Baldwin's 2022 VoxEU "peak globalisation myth" columns, which made the China and services points.
 - **Economist:** "the panel leaves out economies whose shares rose" is mostly wrong: WLD sums fall 3.6 points, the headline ratio 3.0; most of the gap is how the headline is built.
 - **Designer:** lead chart cannot confirm "as in 2008"; volume panel's current-price line (59.9) versus 57.1 confuses; h3 headings duplicate chart titles; tables of different widths; hyphen-minus in "-1.6".
+
+## Round 3 (17 December 2026, v3)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.4 |
+| Fact-checker | 8.3 |
+| Editorial and visual designer | 8.1 |
+| **Average** | **7.80** |
+
+Not published. Fact-checker: all page figures reproduce; one factual error in a table note ("adds Ireland, Belgium and the UAE": the UAE has no 2000 trade figures and is not in the national-accounts panel, which adds 41 economies); SOURCES.md still gave the v2 counts (112/111/127 for 111/110/126); "barely moved since 2018" (56.5 in 2020, 61.2 in 2022); "flat or slightly down" over a table where two of eight countings rise; Constantinescu et al. trace only part of the slowdown to supply chains.
+
+Main points:
+- **Tutor, finance, economist:** the value disproof line (55.8%) was already crossed in 2015, 2016 and 2017 by prices alone; the two-year rule does not screen out a commodity cycle.
+- **All three:** the reply ("None is near China's own fall of 18.7 points") compares China's own ratio with weighted aggregates. Compare contributions to the fall; trade among the rest net of China fell about as much as the whole panel.
+- **Finance, tutor:** the volume panel (126) is not the value panel (110; 96 in both); "volumes outside China have not fallen" ignores the 75 non-high-income economies (57.5→55.3).
+- **Economist:** the World Bank's world volume share is flat (55.9, 56.1, 56.0): in volume the world is not trading less, and the value fall is largely relative prices. With 2006 as base the panel share is unchanged; 2006–08 against 2022–24 averages fall only 0.7. Data-coding oddities: Sudan, Aruba, Slovenia.
+- **Finance:** commodity-price statements rest on no saved data; the real story is China as a hub.
+- **Designer:** lead chart does not mark 2008; table headings; strip too compressed; y-axis bottom label touches the first year label on every chart; home card sparkline should compare with 2008.

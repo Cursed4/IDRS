@@ -1,6 +1,31 @@
 {
- "lead": "share",
+ "lead": "world",
  "charts": [
+  {
+   "id": "world",
+   "type": "line",
+   "title": "In volume, world trade has stayed at about 56% of world output since 2008, after rising steadily from 1990",
+   "sub": "World exports plus imports of goods and services, % of world GDP: at constant 2015 prices (volume) and at current prices (value), 1990 to 2024. World Bank world totals, which include its estimates for economies without data.",
+   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD and NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD, world aggregate); IDRS calculations. Read 17 Dec 2026.",
+   "alt": "Line chart of world trade as a share of world GDP in volume and in value, 1990 to 2024.",
+   "file": "chart_world.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "volume_2015_prices",
+     "name": "Volume"
+    },
+    {
+     "col": "value_current_prices",
+     "name": "Value"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "labels": []
+  },
   {
    "id": "share",
    "type": "line",
@@ -13,7 +38,7 @@
    "series": [
     {
      "col": "world_excluding_china",
-     "name": "World excl. China"
+     "name": "110 excl. China"
     },
     {
      "col": "china",
@@ -63,44 +88,24 @@
      "s": 1
     }
    ]
-  },
-  {
-   "id": "volume",
-   "type": "line",
-   "title": "At constant prices, trade in the {{v:n_vpanel}} economies with volume data rose to {{v:vreal_2018}}% of GDP by 2018 and has barely moved since",
-   "sub": "Exports plus imports of goods and services, % of GDP, at constant 2015 prices and at current prices, 2000 to 2024. The {{v:n_vpanel}} economies with constant-price data in every year ({{v:vcov_2024}}% of world GDP in 2024); China has none. Both lines cover the same economies.",
-   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.KD, NE.IMP.GNFS.KD, NY.GDP.MKTP.KD and current-price equivalents); IDRS calculations. Read 17 Dec 2026.",
-   "alt": "Line chart of trade as a share of GDP outside China at constant 2015 prices and at current prices, 2000 to 2024.",
-   "file": "chart_volume.csv",
-   "x": "year",
-   "series": [
-    {
-     "col": "trade_volume_share_2015_prices",
-     "name": "Constant prices"
-    },
-    {
-     "col": "trade_value_share_current_prices",
-     "name": "Current prices"
-    }
-   ],
-   "yfmt": {
-    "dec": 1,
-    "suffix": "%"
-   },
-   "labels": []
   }
  ],
  "spark": {
-  "file": "chart_trade_share.csv",
+  "file": "chart_world.csv",
   "x": "year",
-  "col": "world_excluding_china",
-  "name": "Trade outside China, % of GDP",
+  "col": "volume_2015_prices",
+  "name": "World trade volume, % of world GDP",
   "fmt": {
    "dec": 1,
    "suffix": "%"
   }
  },
  "datasets": [
+  {
+   "file": "chart_world.csv",
+   "label": "World trade, value and volume",
+   "note": "% of world GDP, 1990 to 2024, CSV"
+  },
   {
    "file": "chart_trade_share.csv",
    "label": "Trade as % of GDP: excl. China, China, whole panel",
@@ -112,13 +117,13 @@
    "note": "% of GDP, CSV"
   },
   {
-   "file": "chart_volume.csv",
-   "label": "Trade outside China at constant prices",
-   "note": "% of GDP, CSV"
+   "file": "table_world_years.csv",
+   "label": "World and China in six years",
+   "note": "CSV"
   },
   {
    "file": "table_base_years.csv",
-   "label": "Trade shares in five years",
+   "label": "Panel shares in five years",
    "note": "CSV"
   },
   {

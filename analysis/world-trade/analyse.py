@@ -266,7 +266,7 @@ put("serv_years", b - a, 0)
 # robustness of the volume result: without Ireland, and without five trade hubs
 def vreal(group, y):
     return 100 * sum(X[(c, y, s)] for c in group for s in ("NE.EXP.GNFS.KD", "NE.IMP.GNFS.KD")) / gdp(group, y, "NY.GDP.MKTP.KD")
-HUBS = ["IRL", "NLD", "SGP", "LUX", "HKG"]
+HUBS = ["IRL", "NLD", "SGP", "LUX", "HKG"]   # five hubs for the volume panel (Ireland is in it)
 assert all(h in VPANEL for h in HUBS)
 nohub = [c for c in VPANEL if c not in HUBS]
 put("vreal_nohub_2008", r1(vreal(nohub, a)))
@@ -423,6 +423,86 @@ put("excn_lo11", r1(min(T[y]["excn"] for y in vlines)))
 put("excn_lo11_year", min(vlines, key=lambda y: T[y]["excn"]))
 
 
+# ---------- v4: the world in value and in volume (World Bank world totals) ----------
+WY = range(1990, END + 1)
+WV = {y: wv(y) for y in WY}                   # volume: constant 2015 prices (includes the World Bank's estimates)
+WS = {y: wsum(y) for y in WY}                 # value: current prices, world totals summed
+for y in (1990, 2006, a, 2016, 2019, 2022, b):
+    put(f"wv_{y}", r1(WV[y]))
+    put(f"ws_{y}", r1(WS[y]))
+put("wv_2025_prelim", r1(wv(2025)))
+# volume since 2008 outside the two recession years
+post = [y for y in range(a, b + 1) if y not in RECESSIONS]
+put("wv_lo_post", r1(min(WV[y] for y in post)))
+put("wv_lo_post_year", min(post, key=lambda y: WV[y]))
+put("wv_hi_post", r1(max(WV[y] for y in post)))
+put("wv_hi_post_year", max(post, key=lambda y: WV[y]))
+post11 = [y for y in range(2011, b + 1) if y not in RECESSIONS]
+put("wv_lo_11", r1(min(WV[y] for y in post11)))
+put("wv_lo_11_year", min(post11, key=lambda y: WV[y]))
+wfalls = [(WV[y] - WV[y - 1], y) for y in range(2011, b + 1) if y not in RECESSIONS and y - 1 not in RECESSIONS]
+put("wv_worst_fall", r1(-min(wfalls)[0]))
+put("wv_worst_fall_year", min(wfalls)[1])
+# the line: below every year since 2011 outside the 2020 recession (the lowest was the 2021 recovery year)
+WVLINE = 54.5
+put("wv_line", WVLINE)
+assert WVLINE < min(WV[y] for y in post11)
+assert r1(WV[b]) - r1(-min(wfalls)[0]) > WVLINE      # one year's largest fall from 2024 does not cross it
+# relative price of world trade (value share / volume share, 2015 = 100)
+put("wrel_2008", r1(100 * WS[a] / WV[a], 0), 0)
+put("wrel_2024", r1(100 * WS[b] / WV[b], 0), 0)
+# value fall from the peak, and from three-year averages
+avg = lambda d, ys: sum(d[y] for y in ys) / len(ys)
+put("ws_avg0608", r1(avg(WS, (2006, 2007, 2008))))
+put("ws_avg2224", r1(avg(WS, (2022, 2023, 2024))))
+put("wv_avg0608", r1(avg(WV, (2006, 2007, 2008))))
+put("wv_avg2224", r1(avg(WV, (2022, 2023, 2024))))
+# volume growth, world: 1990-2008 and 2008-2024
+wtv = lambda y: WLD[(y, "NE.EXP.GNFS.KD")] + WLD[(y, "NE.IMP.GNFS.KD")]
+wgv = lambda y: WLD[(y, "NY.GDP.MKTP.KD")]
+put("wtv_g_pre", r1(cagr(wtv(1990), wtv(a), a - 1990)))
+put("wgv_g_pre", r1(cagr(wgv(1990), wgv(a), a - 1990)))
+put("wtv_g_post", r1(cagr(wtv(a), wtv(b), b - a)))
+put("wgv_g_post", r1(cagr(wgv(a), wgv(b), b - a)))
+# China's trade as a share of the panel's GDP (its trade grew; its GDP grew faster)
+put("cn_on_panel_2008", r1(100 * sum(X[("CHN", a, s)] for s in TRADE) / gdp(PANEL, a)))
+put("cn_on_panel_2024", r1(100 * sum(X[("CHN", b, s)] for s in TRADE) / gdp(PANEL, b)))
+# contribution of the rest (weighted) for comparison with China's
+put("rest_part", r1(fall - china_main, 1))
+put("rest_part_alt", r1(fall - china_alt, 1))
+# volume in the economies that are in both panels (measured, China excluded)
+BOTH = [c for c in EXCN if c in VPANEL]
+put("n_both", len(BOTH))
+put("vboth_2008", r1(vreal(BOTH, a)))
+put("vboth_2024", r1(vreal(BOTH, b)))
+BHI = [c for c in BOTH if INC[c] == "High income"]
+BLO = [c for c in BOTH if INC[c] != "High income"]
+put("vbhi_2008", r1(vreal(BHI, a))); put("vbhi_2024", r1(vreal(BHI, b))); put("n_bhi", len(BHI))
+put("vblo_2008", r1(vreal(BLO, a))); put("vblo_2024", r1(vreal(BLO, b))); put("n_blo", len(BLO))
+
+
+# ---------- v4 extras ----------
+ODD = [c for c in EXCN if c not in ("SDN", "ABW", "SVN")]
+put("excn_odd_2008", r1(ratio(ODD, a, TRADE)))
+put("excn_odd_2024", r1(ratio(ODD, b, TRADE)))
+for y in (2016, 2022):
+    put(f"wrel_{y}", r1(100 * WS[y] / WV[y], 0), 0)
+gpost = [y for y in range(2010, b + 1) if y not in RECESSIONS]
+put("goods_excn_lo", r1(min(T[y]["goods_excn"] for y in gpost)))
+put("goods_excn_lo_year", min(gpost, key=lambda y: T[y]["goods_excn"]))
+put("goods_excn_hi", r1(max(T[y]["goods_excn"] for y in gpost)))
+put("goods_excn_hi_year", max(gpost, key=lambda y: T[y]["goods_excn"]))
+assert all(c in NAP for c in EXCN)
+put("nap_add", len(NAP) - len(EXCN))
+assert "ARE" not in NAP and "IRL" in NAP and "BEL" in NAP and "AUT" in NAP
+WROWS = [2006, 2008, 2011, 2014, 2019, 2024]
+V["table_world"] = ("| Year | World, value | World, volume | Excl. China | China |\n|---|---:|---:|---:|---:|\n" +
+    "\n".join(f"| {y} | {WS[y]:.1f} | {WV[y]:.1f} | {T[y]['excn']:.1f} | {T[y]['china']:.1f} |" for y in WROWS))
+for y in WROWS:
+    assert f"{WS[y]:.1f}" == f"{r1(WS[y]):.1f}" and f"{WV[y]:.1f}" == f"{r1(WV[y]):.1f}"
+write_csv_rows = [[y, f"{WS[y]:.2f}", f"{WV[y]:.2f}", f"{T[y]['excn']:.2f}", f"{T[y]['china']:.2f}"] for y in WROWS]
+
+
 # ---------- write chart files ----------
 def write_csv(name, header, rws):
     with open(os.path.join(DATA, name), "w", newline="") as f:
@@ -435,8 +515,9 @@ write_csv("chart_trade_share.csv", ["year", "world_excluding_china", "world", "c
           [[y, f"{T[y]['excn']:.4f}", f"{T[y]['world']:.4f}", f"{T[y]['china']:.4f}"] for y in YEARS])
 write_csv("chart_goods_services.csv", ["year", "goods_excluding_china", "services_excluding_china"],
           [[y, f"{T[y]['goods_excn']:.4f}", f"{T[y]['serv_excn']:.4f}"] for y in YEARS])
-write_csv("chart_volume.csv", ["year", "trade_volume_share_2015_prices", "trade_value_share_current_prices"],
-          [[y, f"{VT[y]['real']:.4f}", f"{VT[y]['nominal']:.4f}"] for y in YEARS])
+write_csv("chart_world.csv", ["year", "volume_2015_prices", "value_current_prices"],
+          [[y, f"{WV[y]:.4f}", f"{WS[y]:.4f}"] for y in WY])
+write_csv("table_world_years.csv", ["year", "world_value_current_prices", "world_volume_2015_prices", "excluding_china_value", "china_value"], write_csv_rows)
 write_csv("table_base_years.csv",
           ["year", "trade_excluding_china", "goods_excluding_china", "services_excluding_china", "trade_all_panel", "trade_china"],
           base_rows)

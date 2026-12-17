@@ -69,6 +69,9 @@
 - The lead chart on a phone: the plot should start by about 560px at 390 wide. A two-line title, a three-line subtitle and a second row of bar labels pushed it to 628px.
 
 ## Analysis mistakes to avoid
+- **A zero in a World Bank series can be a gap.** The WDI API gives Venezuela's exports and imports as 0 for 1991 to 2011 (and Tuvalu's goods exports as 0). A "complete data" panel test that counts 0 as a value lets such economies in trading nothing; a round-2 economist found it and every panel figure moved. Treat zeros as missing for trade series and list any zeros the raw file holds before building a panel.
+- A share of a fall split into "weight" and "own change" depends on the order of the calculation when the two groups start at similar levels. Quote only the combined part, as a range over both orders.
+- "Trade outside China" includes trade with China. When a claim excludes a big partner, compute the partner's own trade as a share of the others' GDP (the mirror) and say what is left among the rest.
 - Run the "better yardstick" listed under limits BEFORE defending a claim. In the dollar piece it overturned the hypothesis one day after publication.
 - A simple correlation with a constructed variable (a cross rate, a difference) can vanish while its contribution is intact, if it becomes correlated with another regressor. Report what a variable ADDS once the others are in (increment in share explained, partial correlation), and check the correlation between regressors period by period.
 - If a test's sign depends on the control (the yen inside "the majors" absorbed the yield effect), show it under two or three controls and say "not settled".

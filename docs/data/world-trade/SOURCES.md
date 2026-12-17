@@ -15,10 +15,15 @@ Notes:
 
 ## Derived files (written by `analysis/world-trade/analyse.py`)
 
+The counts below are those of the data read on 17 December 2026; `panel_economies.csv` lists the members. A zero in the raw files is treated as a gap (the API gives Venezuela's exports and imports as 0 for 1991 to 2011, and Tuvalu's goods exports as 0).
+
 | File | What it is |
 |---|---|
-| chart_trade_share.csv | Exports plus imports of goods and services as % of GDP, current US$, 2000 to 2024: the panel of 112 economies with complete data ("all 112"), the same without China, and China. Each is a total over a total. |
-| chart_goods_services.csv | Merchandise trade and services trade (exports plus imports) as % of GDP, current US$, 2000 to 2024, for the 111 panel economies other than China. |
-| chart_volume.csv | Exports plus imports as % of GDP at constant 2015 prices and at current prices, 2000 to 2024, for the 127 economies with constant-price data in every year (China has none). |
-| table_base_years.csv | The shares in the lead chart and the goods and services shares outside China in 2008, 2011, 2014, 2019 and 2024. Other countings quoted in the text (2008 weights, national accounts only, World Bank totals less China, without hubs, without the United States, by income group) are computed by the script from the raw files and written to content/analyses/world-trade/values.json. |
-| panel_economies.csv | Which economies are in the value panel and in the volume panel. |
+| chart_world.csv | World exports plus imports of goods and services as % of world GDP, 1990 to 2024, from the World Bank's world aggregates (WLD): at constant 2015 prices (NE.EXP.GNFS.KD + NE.IMP.GNFS.KD over NY.GDP.MKTP.KD) and at current prices (the .CD series). The constant-price totals include the World Bank's estimates for economies that publish no constant-price trade, among them China. |
+| chart_trade_share.csv | Exports plus imports as % of GDP, current US$, 2000 to 2024: the panel of 111 economies with complete data, the 110 other than China, and China. Each is a total over a total. |
+| chart_goods_services.csv | Merchandise trade and services trade (exports plus imports) as % of GDP, current US$, 2000 to 2024, for the 110 panel economies other than China. |
+| table_world_years.csv | World value and volume shares, and the panel shares outside China and for China, in 2006, 2008, 2011, 2014, 2019 and 2024. |
+| table_base_years.csv | Panel shares (trade, goods and services outside China; the whole panel; China) in 2008, 2011, 2014, 2019 and 2024. |
+| panel_economies.csv | Which economies are in the value panel (111) and in the volume panel (126 economies with constant-price trade and GDP in every year from 2000 to 2024). |
+
+Other figures quoted in the text (other weightings, the national-accounts panel, the world totals less China, the panel without hubs, the mirror estimate of trade with China, volume by income group) are computed by the script from the raw files and written to `content/analyses/world-trade/values.json`.
