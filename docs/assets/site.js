@@ -148,7 +148,7 @@
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
     }
     var slot = (W - L - R) / n, gw = Math.min(slot * 0.72, 90 * S), bw = gw / S;
-    var every = Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 58)));
+    var every = (m && spec.xm) ? 1 : Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 58)));
     var labelVals = bw >= 30;
     spec.x.forEach(function (lab, j) {
       var gx = L + slot * j + (slot - gw) / 2;
@@ -161,7 +161,7 @@
       });
       if (wrapped) {
         wrapped[j].forEach(function (ln, k) { svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - B + 20 + 16 * k, "text-anchor": "middle" }, ln)); });
-      } else if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8, "text-anchor": "middle" }, lab));
+      } else if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8, "text-anchor": "middle" }, labs[j]));
     });
     if (key) key.classList.toggle("on", S > 1);
   }
