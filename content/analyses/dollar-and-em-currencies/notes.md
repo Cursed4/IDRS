@@ -27,6 +27,12 @@
 6. Extend the sample when the IMF commodity index (PALLFNFINDEXM) has November 2026 onwards: run fetch.py, change END in analyse.py, check the month names in the text.
 7. Still no lira, rupiah or renminbi. ECB reference rates (data-api.ecb.europa.eu, reachable) give euro crosses from which dollar rates can be derived.
 8. Word count is at the limit (about 2,490 before Sources). Any addition needs a cut.
+9. From the site-wide check of 17 December 2026 (run 10). An independent fact-checker recomputed about 90 figures from the raw files with its own code (numpy least squares and a covariance-matrix method) and found **no mismatch**; all five charts' plotted data equal the chart files. Its wording points, for the next revision (which goes through the five-reviewer panel):
+   - The argument strip is 328 words; the panels' budget is 150 and the approved design shows about 75. Three paragraphs are over 120 words (122, 137, 139). `python build.py --check` now prints both as notes. Cut the strip to the claim, two or three numbers, the objection with a one-line reply, and the forward test; the history of the first version's test belongs in the body.
+   - The groups chart title says the real and rand are "still 15%"; the chart shows 13% then 15%. Say "only 15%".
+   - "The euro's 32%" (the euro alone explains 32.35% of the basket's variance) sits near the headline 32% (shared movement removed), a different quantity. Reword so the two cannot be confused.
+   - The rolling chart's screen-reader description names September 2016 and August 2026 as the low and high; at one more decimal they are October 2016 and September 2026 (the chart file is rounded to whole per cent, so the months tie). Either store one decimal in `chart_rolling.csv` or leave as is.
+   - The rail says "All 11 files": that counts the datasets listed for the piece, not the 37 CSV files in the folder (26 are raw series, listed in SOURCES.md).
 
 ## Hard-coded in the text (check if data are refreshed)
 - "from 2011" for the emerging-market volatility index; "21 pairs"; "14 series"; thresholds 0.20 and 15; the crisis windows September 2008 to June 2009 and February to June 2020; "five of its seven members are Asian".

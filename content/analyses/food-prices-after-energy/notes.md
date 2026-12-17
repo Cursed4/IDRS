@@ -2,7 +2,7 @@
 
 **Question.** Why did shop prices for food stay high after energy and farm commodity prices fell from their 2022 peaks?
 
-**Stage.** 4, published 2026-12-17.
+**Stage.** 4, published 2026-12-17, corrected in two last digits the same day (run 10).
 
 ## What changed my mind on the way
 - First idea: it is a lag. Wrong: pass-through from the FAO index to US grocery prices is about 85% complete within a year.
@@ -23,3 +23,11 @@
 5. The piece is at the upper word limit (about 2,500 words). Any addition needs a cut.
 6. Asymmetry since 2020 (2.88 up, 1.20 down, t 1.6) deserves a retest as more months arrive.
 7. The text hard-codes a few month names that come from the data (October 2022 commodity-contribution peak, November 2009, winter 2022 to 2023 ratio peak, June 2008 to March 2009, February 2011 to January 2016, October 2022 to May 2025 for EU energy). If the data are refreshed, check them against values.json (comm_cum_max_month, usf_12m_min_month, ratio_peak_month, fao08_peak_month, fao09_trough_month, fao11_month, fao16_month, eu_energy_peak_month, eu_energy_trough_month).
+8. **Site-wide check, 17 December 2026 (run 10).** An independent fact-checker recomputed about 110 figures from the raw files with its own code (pandas and numpy least squares, its own Newey-West errors, a step simulation for the long-run pass-through) and compared all eight raw files with live downloads. No substantive error. Corrected the same day, without a panel round because the evidence rules outrank the gate and a known wrong digit cannot stay on a live page: grocery prices June 2022 to December 2023 +5.5% (was 5.6%, taken from rounded indices not printed on the page); ratio above its old trend 3.5% (was 3.4%, same cause); EU food end label 137 (was 138: 137.495 stored as 137.5 and rounded again; `chart_eu.csv` and `chart_levels.csv` now carry two decimals, and the build fails on any stored half at a label's precision); "fourteen years before 2020" now "thirteen and a half"; the stale sentence saying the check against direct downloads "remains to be done"; the drift figure (5.6 log points) behind the 18.3 is now printed, so the sum can be redone from the page. Front matter now has `revised: 2026-12-17` with a note; the argument did not change.
+9. From the same fact-check, for the next revision (through the five-reviewer panel):
+   - The argument strip is 299 words (budget 150; the design shows about 75) and four paragraphs are over 120 words (126, 147, 141, 140). Cut the strip first.
+   - "Still 32.6% above their 2019 level" (strip) is measured from December 2019; against the 2019 average the FAO index is 40.9% higher. Say "December 2019".
+   - The ratio's old trend ("about 1.0% a year") is endpoint to endpoint (January 2005 to December 2019); a fitted trend gives 0.73% a year, which would change the 3.5% above-trend figure. Show both or use the fitted one.
+   - The 2.3% rise in grocery prices in the year to October 2026 starts from the filled October 2025 value. Say so where it is used, or use the year to September or November.
+   - The factory-gate series has been revised by its publisher for July to October 2026 (273.484, 271.947, 272.234, 272.373): on the new data "34.1%" becomes 34.2% and "1.3 points less" becomes 1.4. Refresh the file at the next revision (issue 1).
+   - The rule the fix followed: a figure worked out from rounded values is allowed only when those rounded values are printed on the page; otherwise compute it from the unrounded series. Check every `float(v[...])` in analyse.py against that rule at the next revision (the remaining ones, such as the decomposition table's 14.4 and the gaps of 7.3 and 1.3 points, have their inputs on the page).
