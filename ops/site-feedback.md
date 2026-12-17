@@ -212,3 +212,16 @@ Asked for by more than one reviewer in round 9:
 Asked for by more than one reviewer:
 - Point labels on line charts collide with lines at narrow widths (designer, tutor, finance professional). A shared fix would place a label on whichever side of the point is clear of both neighbouring segments, or offer a leader line.
 - Never write "I" or "What I infer": it implies a person wrote the page (designer, tutor, finance professional). Use "Inference (a hypothesis)". Check the two published analyses for the same wording at the next site-wide check.
+
+## 2026-12-17, world-trade panel, rounds 2 to 4
+- Tutors: rigorous and carefully sourced; risk is density (every sentence carries two numbers; a reader on a phone tires before the argument section).
+- Finance professionals: reads like a disciplined research shop; transparent and reproducible; framing sometimes runs ahead of its own numbers.
+- Economists: the site's data discipline is better than its inference; keep the same rigour for disproof tests (they must be able to fail, in both directions).
+- Fact-checkers: numbers clean and reproducible against the API; remaining faults are captions and side notes that go further than the numbers.
+- Designers: credible, calm, close to exemplary; needs label discipline and a tighter top of page.
+
+Asked for by more than one reviewer (rounds 2 to 4):
+- On every chart, at every width, the lowest y-axis label touches the first x-axis label (designers in rounds 2 and 3). A shared fix in site.js.
+- A chart whose title quotes a start value should label that point (designers in rounds 2, 3 and 4; tutor). Point labels need a placement that clears the lines.
+- Tables of different widths on one page; a five-column table stretched to 884px reads poorly at 1440 (designers in rounds 2 and 4). Consider `narrow` for tables of five or fewer short columns.
+- At phone widths, h3 subheads (22px) outrank chart titles (21px) and sit tight on the chart's rule (designers in rounds 2, 3 and 4).

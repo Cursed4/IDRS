@@ -68,3 +68,24 @@ Main points:
 - **Economist:** the World Bank's world volume share is flat (55.9, 56.1, 56.0): in volume the world is not trading less, and the value fall is largely relative prices. With 2006 as base the panel share is unchanged; 2006–08 against 2022–24 averages fall only 0.7. Data-coding oddities: Sudan, Aruba, Slovenia.
 - **Finance:** commodity-price statements rest on no saved data; the real story is China as a hub.
 - **Designer:** lead chart does not mark 2008; table headings; strip too compressed; y-axis bottom label touches the first year label on every chart; home card sparkline should compare with 2008.
+
+## Round 4 (17 December 2026, v4)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.5 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 6.9 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.64** |
+
+Not published. Fact-checker: every figure and table cell reproduces; 8 series checked against the API, no mismatch. Wording wrong: "between 41.5% (2016) and 49.8% (2022) outside recession years" (35.1% in 2002; true only since 2010); lead title "about 56% since 2008" (2009 50.6%, 2020 52.7%); SOURCES.md's volume-panel definition omits that the script also needs current-price trade and GDP (the stated rule gives 129 economies).
+
+Main points:
+- **Tutor, finance, economist:** inconsistent end-points. The page defends the total with 2006–08 and 2022–24 averages but measures goods from the 2008 peak. On the averages, goods outside China were 45.5% and 46.0% (no fall), services 11.7% and 15.0%, trade outside China 55.3% and 59.0%. Services were added on top of goods, not swapped for them.
+- **Finance, economist:** the flat world volume line is a measured rise plus a modelled fall. The 126 measured economies rose from 53.9% to 60.4%; the estimated remainder (mostly China, Russia) fell from 65.8% to 42.7% while growing from 16% to 25% of world real GDP. With 2008 weights world volume in 2024 would be 57.5%. Put this in the strip.
+- **All three:** the disproof test can barely fail: preliminary 2025 is already 57.2%; one-sided (a renewed rise is not caught); a recession voids it; a quarter of the statistic is estimates. Use 2026 and 2027, two-sided lines, on measured volumes.
+- **Economist:** size is the mechanical null for China (large economies trade less; size alone predicts China at 46–50%, against 38%); treat import substitution as the residual.
+- **Finance, economist:** the "price" index is goods and services, value share over volume share (an implied deflator ratio), not a goods price; reconcile the headline ratio (60.4%) with summed totals (60.9%).
+- **Designer:** label 2008 on the China chart; first table to 720px; the answer is stated four times before the evidence; "4.03" and decomposition language; "2022–24" breaks across lines; first year and 2008 unlabelled on the lead chart's axis; subheads at phone widths outrank chart titles.

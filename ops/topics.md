@@ -4,10 +4,9 @@
 (none)
 
 ## In progress
-(none)
+- Is the world really trading less, or only trading fewer goods? (`world-trade`, analysis, stage 4: panel rounds; see ops/current.md)
 
 ## Analyses: queue
-- Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
 - Does a weaker lira lift Turkish exports?
 - Who pays when central banks raise rates at the same time?
 - Do countries with variable-rate mortgages feel rate rises faster?
@@ -52,6 +51,10 @@
 
 - Raised by the ASML work (run 18): Does a memory-chip boom pass through to equipment makers faster than a logic boom? (ASML's quarterly end-use split against memory makers' published capital spending, where free.)
 - Raised by the ASML work (run 18): How concentrated is the world's chip-equipment buying by country, and is it rising? (UN Comtrade HS 8486 imports by reporter, annual, free preview API.)
+
+- Raised by the world-trade piece (run 19): has the rest of the world re-routed trade through China? China's exports plus imports rose from 4.8% to 8.2% of the other economies' GDP (2008 to 2024), so trade among them, net of China, fell about 4 points. Needs bilateral data (IMF Direction of Trade Statistics or UN Comtrade); test free access first.
+- Raised by the world-trade piece (run 19): are connector economies absorbing trade diverted from China? Vietnam's and Mexico's trade shares rose (a round-3 reviewer: Vietnam 154% to 174%, Mexico 56% to 76% of GDP, 2008 to 2024; recompute before use).
+- Raised by the world-trade piece (run 19): has China's domestic content in exports kept rising since 2008? OECD Trade in Value Added (TiVA); check access.
 
 ## Companies: queue
 - Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines

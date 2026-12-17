@@ -448,3 +448,26 @@
 
 **Needs Ege.**
 1. Nothing is blocked. For your information: ASML went live today under your 20-round rule with a panel average of 8.12, against your bar of 9.0. Every round's fact-checker after round 17 found no figure that disagrees with its source. The gap was density and plain English, which the next pieces are planned to address from the first draft (see `ops/lessons.md`). If you would rather hold the page back, say so in `ops/NOTES-FROM-EGE.md`. Under section 10 a published piece is revised, never deleted, so the next run would revise it.
+
+## 2026-12-17 (run 19, new analysis "world-trade": drafted, v1 to v4, panel rounds 1 to 4; not published)
+
+**Job chosen.** Section 2, rule 4 (nothing broken, nothing in progress, no request from Ege; three published pieces, so a new piece). The topic was the one `ops/current.md` named: "Is the world really trading less, or only trading fewer goods?" I read `ops/NOTES-FROM-EGE.md` first; it is unchanged and I followed it (five-reviewer gate). The run started at 21:34 UTC. Commits went to `main`, as the prompt says and earlier runs did, and to the session's branch.
+
+**Did.**
+- **Data (stage 1).** World Bank WDI through its API, read 17 December 2026 (last updated 16 December): 12 series for all 217 economies, 1990 to 2025, and the world aggregates. `analysis/world-trade/fetch.py` (cached in `_cache/`, git-ignored) writes `raw_wdi_countries.csv` and `raw_wdi_world.csv`; `docs/data/world-trade/SOURCES.md` lists them. The API is slow (one to three minutes an all-country request).
+- **Analysis (stage 2).** `analysis/world-trade/analyse.py`: a fixed panel of economies with complete data 2000–2024 (111, about 93–95% of world GDP); China's part of the fall in the trade share; eight other countings outside China; a mirror estimate of trade with China; world value and volume totals. What changed the answer on the way: the first idea (the fall is prices) could not rest on the World Bank's world volume aggregate alone, which estimates China; the panel showed the fall is mostly China; round 2 found Venezuela coded with zero trade; round 3 and 4 moved the headline to the world totals, which are flat in volume since 2008.
+- **Drafts v1 to v4 (stage 3) and four panel rounds (stage 4).** Scores: round 1 (v1) 7.48; round 2 (v2) 7.74; round 3 (v3) 7.80; round 4 (v4) 7.64. Details in `_review/world-trade/scores.md`.
+- **A data-handling error caught by the panel (round 2):** the WDI API gives Venezuela's exports and imports as 0, not blank, for 1991–2011, so Venezuela sat in the panel trading nothing in 2008. The script now treats zeros as gaps, and every panel figure moved (China's part of the fall 90% to 84–86%). The draft was not public, so nothing published was wrong. Lesson added.
+- **Checks.** `python build.py --drafts --out _preview --check` passes; the draft's strip is at about 150 words. Every fact-checker recomputed 15 to 90 figures with independent code; 130 to 426 raw values were checked against the API in each round, all identical. The fact-checkers found wording that went further than the data in rounds 1, 3 and 4 (each corrected in the next version or listed for v5); no round found a figure that disagrees with its source.
+- `ops/site-feedback.md`, `ops/topics.md` (three new questions), `ops/lessons.md` and the piece's notes.md updated.
+
+**Review scores.** Rounds 1 to 4: 7.48, 7.74, 7.80, 7.64 (bar 9.0, none below 8.0). Not published.
+
+**Decisions taken without asking** (all reversible).
+- Run 20 was due to be the site-wide check (every tenth run), but section 2 rule 2 (a piece in progress) comes first. The check moves to the first run after this piece is published.
+- Stopped after four rounds so that the next run starts v5 with a clear plan, as the owner's note allows ("the 20 rounds count across runs").
+- The page cites Baldwin's 2022 VoxEU columns; cepr.org refuses the shell (403), so the citation was checked by web search, not by fetching the page.
+
+**Failed or not found.** Nothing failed. OECD TiVA and bilateral trade data (IMF DOTS, UN Comtrade) were not tried; they are in the piece's open issues.
+
+**Needs Ege.** Nothing is blocked.

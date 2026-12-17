@@ -69,6 +69,9 @@
 - The lead chart on a phone: the plot should start by about 560px at 390 wide. A two-line title, a three-line subtitle and a second row of bar labels pushed it to 628px.
 
 ## Analysis mistakes to avoid
+- **Use one comparison window for every series on a page.** If the total is defended with three-year averages because the end year was a price peak, measure goods, services and every part on the same averages. Round 4 of world-trade marked down a page that used averages for the total and the 2008 peak for goods (on averages goods had not fallen at all).
+- **A world aggregate at constant prices can hide opposite moves**: the World Bank's world volume share was flat because measured economies rose and its estimate for China fell. Split any aggregate that includes estimates into its measured and estimated parts before building a claim on it.
+- **A disproof test must be able to fail in its window and in both directions.** Check what the latest preliminary data already say (2025 was in), add an upper line when the claim is "flat", and do not give a recession an escape clause unless the page says why.
 - **A zero in a World Bank series can be a gap.** The WDI API gives Venezuela's exports and imports as 0 for 1991 to 2011 (and Tuvalu's goods exports as 0). A "complete data" panel test that counts 0 as a value lets such economies in trading nothing; a round-2 economist found it and every panel figure moved. Treat zeros as missing for trade series and list any zeros the raw file holds before building a panel.
 - A share of a fall split into "weight" and "own change" depends on the order of the calculation when the two groups start at similar levels. Quote only the combined part, as a range over both orders.
 - "Trade outside China" includes trade with China. When a claim excludes a big partner, compute the partner's own trade as a share of the others' GDP (the mirror) and say what is left among the rest.
