@@ -17,7 +17,8 @@ Written by this script (docs/data/asml/):
 
 Typed by hand from the same documents, because the figures sit in chart images or in sentences
 (checked by sums in analyse.py, see docs/data/asml/SOURCES.md):
-  raw_asml_breakdown.csv, raw_asml_enduse.csv, raw_asml_concentration.csv, raw_asml_other.csv, raw_canon_units.csv
+  raw_asml_breakdown.csv, raw_asml_enduse.csv, raw_asml_concentration.csv, raw_asml_other.csv, raw_canon_units.csv,
+  raw_asml_halfyear_regions.csv, raw_asml_halfyear_mix.csv, raw_asml_quarterly_regions.csv, raw_asml_tax_report.csv
 
 investor.asml.com and sec.gov refuse automated requests (HTTP 403), so nothing is fetched from them. The same
 documents are taken from Euronext's regulated-news archive (the exchange ASML is listed on) and from ASML's own
@@ -62,6 +63,9 @@ SOURCES = {
     "deck_2025Q3.pdf": "https://ourbrand.asml.com/m/4beae8fbfeefabee/original/2025_10_15_Presentation-Investor-Relations-Q3-2025.pdf",
     "deck_2026Q1.pdf": "https://ourbrand.asml.com/asset/d7b914e6-fdd1-4262-b805-d80f3efcb39a/2026_04_15_Presentation-Investor-Relations-Q1-2026.pdf",
     "deck_2026Q2.pdf": "https://ourbrand.asml.com/asset/9078cf4d-91fd-4dd9-a5d5-d1caab6dc046/2026_07_15_Presentation-Investor-Relations-Q2-2026.pdf",
+    # tax reports: net external sales by country of the selling entity, full years (a cross-check on the share-derived full years)
+    "tax_2024.pdf": "https://ourbrand.asml.com/m/44f4524a27c502a9/original/2024-Tax-Report.pdf",
+    "tax_2025.pdf": "https://ourbrand.asml.com/m/642da1f825f36c01/original/asml-2025-tax-report.pdf",
     "canon_conf2025e.pdf": "https://global.canon/en/ir/conference/pdf/conf2025e.pdf",
     "canon_conf2025e-note.pdf": "https://global.canon/en/ir/conference/pdf/conf2025e-note.pdf",
     "canon_conf2024e.pdf": "https://global.canon/en/ir/conference/pdf/conf2024e.pdf",

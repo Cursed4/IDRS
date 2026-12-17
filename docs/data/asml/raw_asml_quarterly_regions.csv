@@ -11,6 +11,12 @@ quarter,group,item,value,unit,document,pdf_page
 2024Q1,units,ArF dry,4,lithography systems,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
 2024Q1,units,KrF,25,lithography systems,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
 2024Q1,units,I-line,10,lithography systems,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
+2024Q1,technology,EUV,46,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
+2024Q1,technology,ArFi,39,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
+2024Q1,technology,ArF dry,3,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
+2024Q1,technology,KrF,8,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
+2024Q1,technology,I-line,1,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
+2024Q1,technology,Metrology and inspection,3,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), lower panel",7
 2024Q2,region,Taiwan,11,"% of net system sales, by ship-to location","ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
 2024Q2,region,South Korea,28,"% of net system sales, by ship-to location","ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
 2024Q2,region,China,49,"% of net system sales, by ship-to location","ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
@@ -25,6 +31,12 @@ quarter,group,item,value,unit,document,pdf_page
 2024Q2,units,ArF dry,11,lithography systems,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
 2024Q2,units,KrF,33,lithography systems,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
 2024Q2,units,I-line,16,lithography systems,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
+2024Q2,technology,EUV,31,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
+2024Q2,technology,ArFi,50,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
+2024Q2,technology,ArF dry,7,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
+2024Q2,technology,KrF,9,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
+2024Q2,technology,I-line,2,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
+2024Q2,technology,Metrology and inspection,1,% of net system sales,"ASML investor presentation Q2 2024 (17 Jul 2024), upper panel",7
 2024Q3,region,Taiwan,15,"% of net system sales, by ship-to location","ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
 2024Q3,region,South Korea,15,"% of net system sales, by ship-to location","ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
 2024Q3,region,China,47,"% of net system sales, by ship-to location","ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
@@ -37,6 +49,12 @@ quarter,group,item,value,unit,document,pdf_page
 2024Q3,units,ArF dry,7,lithography systems,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
 2024Q3,units,KrF,42,lithography systems,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
 2024Q3,units,I-line,18,lithography systems,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
+2024Q3,technology,EUV,35,% of net system sales,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
+2024Q3,technology,ArFi,48,% of net system sales,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
+2024Q3,technology,ArF dry,3,% of net system sales,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
+2024Q3,technology,KrF,10,% of net system sales,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
+2024Q3,technology,I-line,2,% of net system sales,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
+2024Q3,technology,Metrology and inspection,2,% of net system sales,"ASML investor presentation Q3 2024 (15 Oct 2024), upper panel",7
 2024Q4,region,Taiwan,10,"% of net system sales, by ship-to location","ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
 2024Q4,region,South Korea,25,"% of net system sales, by ship-to location","ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
 2024Q4,region,China,27,"% of net system sales, by ship-to location","ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
@@ -49,6 +67,12 @@ quarter,group,item,value,unit,document,pdf_page
 2024Q4,units,ArF dry,6,lithography systems,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
 2024Q4,units,KrF,52,lithography systems,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
 2024Q4,units,I-line,21,lithography systems,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
+2024Q4,technology,EUV,42,% of net system sales,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
+2024Q4,technology,ArFi,41,% of net system sales,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
+2024Q4,technology,ArF dry,2,% of net system sales,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
+2024Q4,technology,KrF,9,% of net system sales,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
+2024Q4,technology,I-line,2,% of net system sales,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
+2024Q4,technology,Metrology and inspection,4,% of net system sales,"ASML investor presentation Q4 and full-year 2024 (29 Jan 2025), upper panel",10
 2025Q1,region,Taiwan,16,"% of net system sales, by ship-to location","ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
 2025Q1,region,South Korea,40,"% of net system sales, by ship-to location","ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
 2025Q1,region,China,27,"% of net system sales, by ship-to location","ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
@@ -61,6 +85,12 @@ quarter,group,item,value,unit,document,pdf_page
 2025Q1,units,ArF dry,3,lithography systems,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
 2025Q1,units,KrF,22,lithography systems,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
 2025Q1,units,I-line,13,lithography systems,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
+2025Q1,technology,EUV,56,% of net system sales,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
+2025Q1,technology,ArFi,33,% of net system sales,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
+2025Q1,technology,ArF dry,2,% of net system sales,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
+2025Q1,technology,KrF,5,% of net system sales,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
+2025Q1,technology,I-line,1,% of net system sales,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
+2025Q1,technology,Metrology and inspection,3,% of net system sales,"ASML investor presentation Q1 2025 (16 Apr 2025), upper panel",7
 2025Q2,region,Taiwan,35,"% of net system sales, by ship-to location","ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
 2025Q2,region,South Korea,19,"% of net system sales, by ship-to location","ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
 2025Q2,region,China,27,"% of net system sales, by ship-to location","ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
@@ -75,6 +105,12 @@ quarter,group,item,value,unit,document,pdf_page
 2025Q2,units,ArF dry,4,lithography systems,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
 2025Q2,units,KrF,16,lithography systems,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
 2025Q2,units,I-line,14,lithography systems,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
+2025Q2,technology,EUV,48,% of net system sales,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
+2025Q2,technology,ArFi,43,% of net system sales,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
+2025Q2,technology,ArF dry,2,% of net system sales,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
+2025Q2,technology,KrF,4,% of net system sales,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
+2025Q2,technology,I-line,1,% of net system sales,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
+2025Q2,technology,Metrology and inspection,2,% of net system sales,"ASML investor presentation Q2 2025 (16 Jul 2025), upper panel",8
 2025Q3,region,Taiwan,30,"% of net system sales, by ship-to location","ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
 2025Q3,region,South Korea,18,"% of net system sales, by ship-to location","ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
 2025Q3,region,China,42,"% of net system sales, by ship-to location","ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
@@ -88,6 +124,12 @@ quarter,group,item,value,unit,document,pdf_page
 2025Q3,units,ArF dry,4,lithography systems,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
 2025Q3,units,KrF,11,lithography systems,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
 2025Q3,units,I-line,10,lithography systems,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
+2025Q3,technology,EUV,38,% of net system sales,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
+2025Q3,technology,ArFi,52,% of net system sales,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
+2025Q3,technology,ArF dry,2,% of net system sales,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
+2025Q3,technology,KrF,3,% of net system sales,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
+2025Q3,technology,I-line,1,% of net system sales,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
+2025Q3,technology,Metrology and inspection,4,% of net system sales,"ASML investor presentation Q3 2025 (15 Oct 2025), upper panel",8
 2025Q4,region,Taiwan,13,"% of net system sales, by ship-to location","ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
 2025Q4,region,South Korea,22,"% of net system sales, by ship-to location","ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
 2025Q4,region,China,36,"% of net system sales, by ship-to location","ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
@@ -101,6 +143,12 @@ quarter,group,item,value,unit,document,pdf_page
 2025Q4,units,ArF dry,5,lithography systems,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
 2025Q4,units,KrF,29,lithography systems,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
 2025Q4,units,I-line,17,lithography systems,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
+2025Q4,technology,EUV,48,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
+2025Q4,technology,ArFi,40,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
+2025Q4,technology,ArF dry,2,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
+2025Q4,technology,KrF,5,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
+2025Q4,technology,I-line,1,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
+2025Q4,technology,Metrology and inspection,4,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), lower panel",9
 2026Q1,region,Taiwan,23,"% of net system sales, by ship-to location","ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
 2026Q1,region,South Korea,45,"% of net system sales, by ship-to location","ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
 2026Q1,region,China,19,"% of net system sales, by ship-to location","ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
@@ -113,6 +161,12 @@ quarter,group,item,value,unit,document,pdf_page
 2026Q1,units,ArF dry,5,lithography systems,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
 2026Q1,units,KrF,30,lithography systems,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
 2026Q1,units,I-line,11,lithography systems,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
+2026Q1,technology,EUV,66,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
+2026Q1,technology,ArFi,23,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
+2026Q1,technology,ArF dry,2,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
+2026Q1,technology,KrF,6,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
+2026Q1,technology,I-line,1,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
+2026Q1,technology,Metrology and inspection,2,% of net system sales,"ASML investor presentation Q1 2026 (15 Apr 2026), upper panel",9
 2026Q2,region,Taiwan,30,"% of net system sales, by ship-to location","ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
 2026Q2,region,South Korea,43,"% of net system sales, by ship-to location","ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
 2026Q2,region,China,14,"% of net system sales, by ship-to location","ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
@@ -125,3 +179,9 @@ quarter,group,item,value,unit,document,pdf_page
 2026Q2,units,ArF dry,8,lithography systems,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
 2026Q2,units,KrF,35,lithography systems,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
 2026Q2,units,I-line,9,lithography systems,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
+2026Q2,technology,EUV,57,% of net system sales,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
+2026Q2,technology,ArFi,29,% of net system sales,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
+2026Q2,technology,ArF dry,4,% of net system sales,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
+2026Q2,technology,KrF,6,% of net system sales,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
+2026Q2,technology,I-line,1,% of net system sales,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8
+2026Q2,technology,Metrology and inspection,3,% of net system sales,"ASML investor presentation Q2 2026 (15 Jul 2026), upper panel",8

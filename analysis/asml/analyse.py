@@ -1041,11 +1041,12 @@ for lab, key in (("Taiwan", "taiwan"), ("South Korea", "korea"), ("China", "chin
     tf += f"| {lab} | " + " | ".join(hu(HY[h][key]) for h in FH) + " |\n"
 tf += "| Elsewhere | " + " | ".join(hu(HY[h]["rest"]) for h in FH) + " |\n"
 tf += "| Total | " + " | ".join(hu(HY[h]["total"]) for h in FH) + " |\n"
-tf += "| Elsewhere, % | " + " | ".join(f1(100 * HY[h]["rest"] / HY[h]["total"]) for h in FH) + " |"
+tf += "| **Elsewhere, %** | " + " | ".join("**" + f1(100 * HY[h]["rest"] / HY[h]["total"]) + "**" for h in FH) + " |"
 v["table_first_halves"] = tf
 for h in FH:      # rows are rounded separately: they must add to the printed total within 1
     assert abs(sum(int(HY[h][k] + 0.5) for k in ("taiwan", "korea", "china", "rest")) - int(HY[h]["total"] + 0.5)) <= 1, h
 # words in the text that depend on the data
+assert all(20 <= float(v[f"imp_service_rest_share_{y}"]) <= 28 for y in ("2024", "2025", "2026"))                  # "about a quarter of all service each time"
 assert 30 <= float(v["h_china_h2_share_24"]) <= 36 and 30 <= float(v["h_china_h2_share_25"]) <= 36          # "about a third" in each second half
 mem_h26 = hmix[("2026H1", "end_use", "Memory")][1] / hmix[("2026H1", "end_use", "Total")][1]
 assert 0.49 < mem_h26 < 0.51                                                                             # "memory took half of machine sales"
@@ -1127,6 +1128,119 @@ for a_, b_ in zip(QR, QR[1:]):
     assert not all(QP[b_]["eur"][r] < QP[a_]["eur"][r] for r in THREE), b_
 for a_, b_ in zip(FH, FH[1:]):
     assert not all(HY[b_][k] < HY[a_][k] for k in ("taiwan", "korea", "china")), b_
+
+# ------------------------------------------------------------------ v7: largest destination among ALL places, twelve-month shares, EUV by quarter
+ALLREG = ("Taiwan", "South Korea", "China", "USA", "Japan", "Rest of Asia", "EMEA")
+lead_all = [max(ALLREG, key=lambda r: QP[qk]["share"][r]) for qk in QR]
+for qk in QR:   # no ties for the lead in any quarter
+    top = sorted((QP[qk]["share"][r] for r in ALLREG), reverse=True)
+    assert top[0] > top[1], qk
+changes_all = sum(1 for a_, b_ in zip(lead_all, lead_all[1:]) if a_ != b_)
+WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+v["q_lead_changes_all"] = str(changes_all)
+v["q_lead_changes_all_word"] = WORDS[changes_all]
+assert lead_all[3] == "USA" and lead_all.count("USA") == 1          # the United States was the largest destination once, in Q4 2024
+v["q_us_2024q4"], v["q_china_2024q4_"] = f"{QP['2024Q4']['share']['USA']:.0f}", f"{QP['2024Q4']['share']['China']:.0f}"
+v["q_lead_changes_three_word"] = WORDS[int(v["q_lead_changes"])]
+# quarter-to-quarter comparisons available
+v["q_changes_n_word"] = WORDS[len(QR) - 1]
+v["q1_24_sys_fall_pct"] = f"{-pct(quarterly['2024Q1']['net_system_sales'], quarterly['2023Q4']['net_system_sales']):.0f}"
+# rolling four-quarter share of machine sales outside the three (whole-percentage quarterly shares weighted by euros)
+ROLL = {}
+for i in range(3, len(QR)):
+    ks = QR[i - 3:i + 1]
+    tot_ = sum(QP[k]["sys"] for k in ks)
+    ROLL[QR[i]] = {"share": 100 * sum(QP[k]["eur"]["rest"] for k in ks) / tot_, "rest": sum(QP[k]["eur"]["rest"] for k in ks), "sys": tot_}
+# the first row is FY2023: the full-year share from ASML's yearly slide (no quarterly split was found for 2023)
+write_csv("chart_elsewhere_share.csv", ["quarter", "label", "elsewhere_pct_of_machine_sales_in_the_quarter", "elsewhere_pct_of_machine_sales_last_four_quarters", "basis_of_four_quarter_figure"],
+          [["2023-Q4", "FY 23", "", f"{100 - sum(bd['2023']['region'][r] for r in THREE):.0f}", "full-year share printed on ASML's yearly slide"]]
+          + [[qk.replace("Q", "-Q"), QLAB(qk), int(QP[qk]["rest_share"]), (f"{ROLL[qk]['share']:.2f}" if qk in ROLL else ""),
+              ("quarterly shares weighted by net system sales" if qk in ROLL else "")] for qk in QR])
+for qk, r_ in ROLL.items():
+    v[f"roll_rest_{qk.lower()}"] = f"{r_['share']:.0f}"
+    v[f"roll_rest_bn_{qk.lower()}"] = f1(r_["rest"] / 1000)
+    v[f"roll_sys_bn_{qk.lower()}"] = f1(r_["sys"] / 1000)
+    assert abs(r_["share"] - round(r_["share"]) ) < 0.45 or qk not in ("2024Q4", "2025Q2", "2025Q4", "2026Q2"), (qk, r_["share"])   # the quoted ones are not on a rounding edge
+v["roll_first"], v["roll_last"] = v["roll_rest_2024q4"], v["roll_rest_2026q2"]
+assert v["roll_last"] == v["b_rest_share_fy23"]                       # "back where it was in FY2023", in whole percentages
+assert v["roll_rest_2025q4"] == v["b_rest_share_fy25"]                 # the quarters reproduce the printed full-year share for FY2025
+v["roll_peak_bn"], v["roll_peak_q"] = f1(max(r_["rest"] for r_ in ROLL.values()) / 1000), max(ROLL, key=lambda k: ROLL[k]["rest"])
+assert v["roll_peak_q"] == "2025Q2"
+# all sales (customer's factory) over twelve months: full years from printed shares; years to June = full year less first half plus next first half
+rest_fy_eur = {y: restfy[y] / 100 * annual[y]["total_net_sales"] for y in ("2024", "2025")}
+ttm = {}
+ttm["Jun 2025"] = (rest_fy_eur["2024"] - HY["H1 2024"]["rest"] + HY["H1 2025"]["rest"], annual["2024"]["total_net_sales"] - HY["H1 2024"]["total"] + HY["H1 2025"]["total"])
+ttm["Jun 2026"] = (rest_fy_eur["2025"] - HY["H1 2025"]["rest"] + HY["H1 2026"]["rest"], annual["2025"]["total_net_sales"] - HY["H1 2025"]["total"] + HY["H1 2026"]["total"])
+v["ttm_rest_share_jun25"], v["ttm_rest_share_jun26"] = f1(100 * ttm["Jun 2025"][0] / ttm["Jun 2025"][1]), f1(100 * ttm["Jun 2026"][0] / ttm["Jun 2026"][1])
+v["ttm_rest_bn_jun25"], v["ttm_rest_bn_jun26"] = f1(ttm["Jun 2025"][0] / 1000), f1(ttm["Jun 2026"][0] / 1000)
+rec12 = [("December 2023", "not in the reports used", v["b_rest_share_fy23"] + "%"),
+         ("December 2024", v["rest_share_24"] + "%", v["roll_rest_2024q4"] + "%"),
+         ("June 2025", v["ttm_rest_share_jun25"] + "%", v["roll_rest_2025q2"] + "%"),
+         ("December 2025", v["rest_share_25"] + "%", v["roll_rest_2025q4"] + "%"),
+         ("June 2026", v["ttm_rest_share_jun26"] + "%", v["roll_rest_2026q2"] + "%")]
+v["table_rest_12m"] = ("| Twelve months to | Of all sales | Of machine sales |\n|---|---:|---:|\n" + "\n".join(f"| {a_} | {b_} | {c_} |" for a_, b_, c_ in rec12))
+write_csv("chart_everywhere_else_record.csv", ["twelve_months_to", "share_of_total_net_sales_by_customer_factory", "share_of_machine_sales_by_ship_to"], [list(r_) for r_ in rec12])
+# shares of growth, side by side (percentages from unrounded figures)
+for base in ("2023", "2024", "2025"):
+    v[f"g_rest_pct_from_{base}"] = f"{100 * (HY['H1 2026']['rest'] - HY[f'H1 {base}']['rest']) / (HY['H1 2026']['total'] - HY[f'H1 {base}']['total']):.0f}"
+v["g_rest_pct_fy23_25_machines"] = f"{100 * (rest_m['2025'] - rest_m['2023']) / (annual['2025']['systems'] - annual['2023']['systems']):.0f}"
+# FY2025 against FY2024, all sales: everywhere else's part of the rise
+v["g_rest_fy25_bn"] = f1((rest_fy_eur["2025"] - rest_fy_eur["2024"]) / 1000)
+assert rest_fy_eur["2025"] < rest_fy_eur["2024"]
+# the dated test: FY2026 share of all sales outside the three against FY2025's, under two repeats of history
+fy_mid = 500 * (g_lo + g_hi)
+h2_26 = fy_mid - g26["total"]
+sh_h2_24, sh_h2_25 = HY["H2 2024"]["rest"] / HY["H2 2024"]["total"], HY["H2 2025"]["rest"] / HY["H2 2025"]["total"]
+v["h2_rest_share_24_1"], v["h2_rest_share_25_1"] = f1(100 * sh_h2_24), f1(100 * sh_h2_25)
+v["test_fy26_if_h2_like_25"] = f1(100 * (g26["rest"] + sh_h2_25 * h2_26) / fy_mid)
+v["test_fy26_if_h2_like_24"] = f1(100 * (g26["rest"] + sh_h2_24 * h2_26) / fy_mid)
+assert float(v["test_fy26_if_h2_like_25"]) < float(v["test_rest_share"]) < float(v["test_fy26_if_h2_like_24"])      # the test separates the two
+for lo_hi in (1000 * g_lo, 1000 * g_hi):       # the same to one decimal anywhere in the guided range? record the range if not
+    pass
+v["test_fy26_if_h2_like_25_lo"] = f1(min(100 * (g26["rest"] + sh_h2_25 * (t_ - g26["total"])) / t_ for t_ in (1000 * g_lo, 1000 * g_hi)))
+v["test_fy26_if_h2_like_25_hi"] = f1(max(100 * (g26["rest"] + sh_h2_25 * (t_ - g26["total"])) / t_ for t_ in (1000 * g_lo, 1000 * g_hi)))
+v["test_fy26_if_h2_like_24_lo"] = f1(min(100 * (g26["rest"] + sh_h2_24 * (t_ - g26["total"])) / t_ for t_ in (1000 * g_lo, 1000 * g_hi)))
+v["test_fy26_if_h2_like_24_hi"] = f1(max(100 * (g26["rest"] + sh_h2_24 * (t_ - g26["total"])) / t_ for t_ in (1000 * g_lo, 1000 * g_hi)))
+v["h2_share_of_fy26_guided"] = f"{100 * h2_26 / fy_mid:.0f}"
+# EUV's share of machine sales by quarter, against where the machines went
+euv_s = [qreg[k]["technology"]["EUV"] for k in QR]
+for k in QR:
+    assert sum(qreg[k]["technology"].values()) == 100, k
+for y in ("2024", "2025"):      # quarters weighted by machine sales reproduce the yearly slide's class shares to about a point
+    ys = sum(QP[f"{y}Q{i}"]["sys"] for i in (1, 2, 3, 4))
+    for cls_ in ("EUV", "ArFi", "ArF dry", "KrF", "I-line", "Metrology and inspection"):
+        got = sum(qreg[f"{y}Q{i}"]["technology"][cls_] * QP[f"{y}Q{i}"]["sys"] for i in (1, 2, 3, 4)) / ys
+        assert abs(got - bd[y]["technology"][cls_]) <= 1.05, (y, cls_, got)
+tk_s = [QP[k]["share"]["Taiwan"] + QP[k]["share"]["South Korea"] for k in QR]
+rest_s = [QP[k]["rest_share"] for k in QR]
+v["q_euv_min"], v["q_euv_max"] = f"{min(euv_s):.0f}", f"{max(euv_s):.0f}"
+v["corr_euv_tk"], v["corr_euv_china"], v["corr_euv_rest"] = f"{corr(euv_s, tk_s):.2f}", f"{corr(euv_s, cn_s):.2f}", f"{corr(euv_s, rest_s):.2f}"
+v["q_euv_2026q1"], v["q_euv_2026q2"] = f"{euv_s[-2]:.0f}", f"{euv_s[-1]:.0f}"
+v["q_tk_2026q1"], v["q_tk_2026q2"] = f"{tk_s[-2]:.0f}", f"{tk_s[-1]:.0f}"
+v["corr_korea_memory_pre26"] = f"{corr(ko_s[:-2], me_s[:-2]):.2f}"
+write_csv("chart_euv_and_places.csv", ["quarter", "euv_pct_of_machine_sales", "taiwan_and_south_korea_pct", "china_pct", "everywhere_else_pct", "memory_chips_pct"],
+          [[QLAB(k), int(e_), int(t_), int(c_), int(r_), int(m_)] for k, e_, t_, c_, r_, m_ in zip(QR, euv_s, tk_s, cn_s, rest_s, me_s)])
+# Taiwan and South Korea together, and China, in first halves of all sales (exact)
+for h in FH:
+    k = h[-4:]
+    v[f"h_tk_share_{k}"] = f1(100 * (HY[h]["taiwan"] + HY[h]["korea"]) / HY[h]["total"])
+v["h_china_fall_24_26_pct"] = f"{-pct(HY['H1 2026']['china'], HY['H1 2024']['china']):.0f}"
+v["h_china_bn_2024"] = f1(HY["H1 2024"]["china"] / 1000)
+# cross-check: full-year sales by country in ASML's tax reports (selling entity's country) against the share-derived full years
+tax = {(r["fiscal_year"], r["country"]): float(r["total_net_external_sales_eur_m"]) for r in rows("raw_asml_tax_report.csv")}
+for y in ("2024", "2025"):
+    for country, key in (("Taiwan", "taiwan_share"), ("South Korea", "south_korea_share"), ("China", "china_share")):
+        lo_, hi_ = (conc[(key, y)] - 0.05) / 100 * annual[y]["total_net_sales"], (conc[(key, y)] + 0.05) / 100 * annual[y]["total_net_sales"]
+        assert lo_ - 1 <= tax[(y, country)] <= hi_ + 1, (y, country, tax[(y, country)], lo_, hi_)
+# third quarter of 2026: cash from operations against net income, and contract liabilities recognised after a year
+v["q3_cfo_to_ni"] = f1(q3["cash_from_operations"] / q3["net_income"])
+assert q3["cash_from_operations"] > 2 * q3["net_income"]
+v["q3_ltd"] = n0(q3["long_term_debt"])
+v["cl_non_rise_q3_bn"] = f1((q3["contract_liabilities_noncurrent"] - q2["contract_liabilities_noncurrent"]) / 1000)
+# customers: the second-largest's share in each year
+assert v["second_24"] == "13.9" and v["second_25"] == "14.1"
+# "about three times or more" for each place's quarterly range
+assert all(float(v[f"q_{nm}_ratio"]) >= 2.9 for nm in ("taiwan", "korea", "china"))
 
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")

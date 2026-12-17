@@ -170,6 +170,7 @@ aside{padding:0}
 .prose .hyp{border-left:2px solid var(--oxblood);padding-left:16px;color:var(--soft)}
 .body-fig{max-width:884px;margin:28px 0}
 .tbl{overflow-x:auto;margin:0 0 18px;max-width:884px}
+.tbl.narrow{max-width:720px}
 table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:500;color:var(--slate);border-bottom-color:var(--ink)}

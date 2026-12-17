@@ -111,10 +111,14 @@
     var ystep = [1, 2, 4, 5, 10, 20, 25, 50].filter(function (s) { return span / s <= maxT; })[0] || 50;
     if (xl) {
       var widest = 0; xl.forEach(function (p) { widest = Math.max(widest, textW(svg, p[0])); });
-      var skip = Math.max(1, Math.ceil((widest + 8) / ((W - L - R) / Math.max(1, n - 1)))), prev = null;
+      var skip = Math.max(1, Math.ceil((widest + 8) / ((W - L - R) / Math.max(1, n - 1)))), prev = null, edge = -1e9;
       xl.forEach(function (p, j) {
         if (j % skip === 0) svg.appendChild(el("text", { x: X(xs[j]), y: H - B + 20, "text-anchor": "middle" }, p[0]));
-        if (p[1] && p[1] !== prev) svg.appendChild(el("text", { x: X(xs[j]), y: H - B + 36, "text-anchor": j === 0 ? "start" : "middle", dx: j === 0 ? -8 : null }, p[1]));
+        if (p[1] && p[1] !== prev) {   /* the second line (the year) is printed once per change, moved right if it would touch the one before */
+          var w2 = textW(svg, p[1]), left = j === 0 ? X(xs[j]) - 8 : Math.max(X(xs[j]) - w2 / 2, edge + 6);
+          svg.appendChild(el("text", { x: left, y: H - B + 36, "text-anchor": "start" }, p[1]));
+          edge = left + w2;
+        }
         prev = p[1];
       });
     } else for (var yv = Math.ceil(ys / ystep) * ystep; yv <= ye; yv += ystep)
