@@ -15,14 +15,22 @@ const fs = require('fs');
     const info = await pg.evaluate(() => ({
       h: document.documentElement.scrollHeight, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
       lead: Math.round((document.querySelector('figure.chart svg') || document.body).getBoundingClientRect().bottom + window.scrollY) }));
+    // fold-out blocks: screenshots show them as a reader first sees them (closed); the text and one extra shot show them open
     if (w === 1440) {
-      const t = await pg.evaluate(() => document.querySelector('main').innerText + '\n\n[CHART DESCRIPTIONS FOR SCREEN READERS]\n' +
-        [...document.querySelectorAll('figure.chart desc')].map(d => d.textContent).join('\n'));
+      const t = await pg.evaluate(() => { document.querySelectorAll('details').forEach(d => d.open = true); return document.querySelector('main').innerText + '\n\n[CHART DESCRIPTIONS FOR SCREEN READERS]\n' +
+        [...document.querySelectorAll('figure.chart desc')].map(d => d.textContent).join('\n'); });
       fs.writeFileSync(out + '/page.txt', t);
+      await pg.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = false));
     }
     let i = 1;
     for (let y = 0; y < info.h; y += slice, i++) {
       await pg.screenshot({ path: `${out}/page_${w}_${String(i).padStart(2, '0')}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(slice, info.h - y) } });
+    }
+    const dets = await pg.$$('details');
+    for (let k = 0; k < dets.length; k++) {
+      await dets[k].evaluate(d => d.open = true);
+      await dets[k].screenshot({ path: `${out}/page_${w}_foldout_${k + 1}.png` });
+      await dets[k].evaluate(d => d.open = false);
     }
     console.log(w, JSON.stringify(info), 'slices:', i - 1, 'errors:', errs.length);
     await ctx.close();

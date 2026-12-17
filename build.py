@@ -291,7 +291,7 @@ def slugify(s):
 
 def markdown(text, piece=None, root=""):
     """Supports: ## and ### headings, paragraphs, - and 1. lists, pipe tables, links, bold, italic,
-    {{chart:id}} on its own line, and '> ' for a marked hypothesis paragraph."""
+    {{chart:id}} on its own line, '> ' for a marked hypothesis paragraph, and '+++ Summary' ... '+++' for a fold-out block."""
     if piece:
         text = piece.fill(text)
     out, prose_open = [], False
@@ -315,6 +315,15 @@ def markdown(text, piece=None, root=""):
             continue
         first = lines[0]
         mchart = re.fullmatch(r"\{\{chart:([\w\-]+)\}\}", first.strip())
+        if first.startswith("+++ ") and len(lines) == 1:
+            # a fold-out block: "+++ Summary" on its own opens it, "+++" on its own closes it (native <details>, no script)
+            close_prose()
+            out.append(f'<details class="more"><summary>{inline(first[4:])}</summary>')
+            continue
+        if first.strip() == "+++":
+            close_prose()
+            out.append("</details>")
+            continue
         if mchart and piece:
             close_prose()
             out.append(figure_html(piece, piece.chart(mchart.group(1)), root, level="h3", extra_class="body-fig"))
@@ -364,6 +373,7 @@ def plain(md_text):
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
     s = re.sub(r"^\|[-:| ]+\|$", "", s, flags=re.M)
     s = re.sub(r"^\^ ", "", s, flags=re.M)
+    s = re.sub(r"^\+\+\+ ?", "", s, flags=re.M)
     s = re.sub(r"[*#>|]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 

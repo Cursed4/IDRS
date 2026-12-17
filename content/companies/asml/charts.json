@@ -108,7 +108,7 @@
     {
      "col": "memory_chips_pct_of_machine_sales",
      "name": "Memory chips",
-     "style": 1
+     "style": 2
     },
     {
      "col": "south_korea_pct_of_machine_sales",

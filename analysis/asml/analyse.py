@@ -2220,6 +2220,51 @@ fy_r = {y: fy_ex[y] - fy_k[y] - fy_t[y] for y in ("2024", "2025")}
 v["rp_fy25"] = f"{100 * (fy_r['2025'] - fy_r['2024']) / (fy_ex['2025'] - fy_ex['2024']):.0f}"
 assert fy_r["2025"] < fy_r["2024"] and int(v["kp_fy25"]) + int(v["tp_fy25"]) + int(v["rp_fy25"]) in (99, 100, 101)
 
+# ------------------------------------------------------------------ v18: two tests (place and end use), derivations in a fold-out
+# (a) test 1 at its holding line, read from the first half to the second (guidance midpoint, China at its first-half share):
+#     South Korea's part of that sequential rise, from the one-decimal billions the page shows
+x_h1_26 = HY["H1 2026"]["total"] - HY["H1 2026"]["china"]
+v["h1_26_exc_bn"] = f1(x_h1_26 / 1000)
+seq = (float(v["test_k_need_hold_bn"]) - float(v["h1_26_korea_bn"])) / (float(v["h2_26_exc_bn"]) - float(v["h1_26_exc_bn"]))
+k_hold = e25["korea"] + 0.52 * rise_exc
+seq_exact = (k_hold - HY["H1 2026"]["korea"]) / (h2_exc_26 - x_h1_26)
+v["t1_seq_part"] = f"{100 * seq:.0f}"
+assert abs(seq - seq_exact) < 0.02 and 0.28 < seq < 0.38                 # "about a third"
+# (b) net cash at 27 September 2026, an estimate: cash and short-term investments less long-term debt less the current
+#     debt of 28 June after the €1,000m repaid in the third quarter (the Q3 statements do not show the current part)
+cur_est = int(v["cur_debt_h26"].replace(",", "")) - int(v["q3_debt_repaid"].replace(",", ""))
+v["cur_debt_q3_est"] = n0(cur_est)
+v["net_cash_q3_26_est"] = n0(int(v["cash_sti_q3_26"].replace(",", "")) - int(v["q3_ltd"].replace(",", "")) - cur_est)
+assert v["net_cash_q3_26_est"] == "10,037"
+# (c) memory's share of machine sales: the range over the seven half-years (how far an end use can swing)
+v["msh_min"], v["msh_max"] = f1(min(MSH.values())), f1(max(MSH.values()))
+assert (v["msh_min"], v["msh_max"]) == (v["msh_h1_2023"], v["msh_h1_2026"])
+# test 2's upper line, redone from millions the page shows: the level times (second-half machine sales + China's fall) over second-half machine sales
+v["h2_sys_26_m"], v["china_sys_fall_m"] = n0(h2_sys_26), n0(ch_fall)
+hm_, fm_ = int(v["h2_sys_26_m"].replace(",", "")), int(v["china_sys_fall_m"].replace(",", ""))
+assert f1(float(v["test_m_level"]) * (hm_ + fm_) / hm_) == v["test_m_hi"]
+# (d) the two tests, built after every line is final, and asserted against the values the text uses
+tt = "| Second half of 2026 | Fails | Holds |\n|---|---:|---:|\n"
+tt += f"| 1. South Korea's part of the rise in sales outside China | below {v['test_k_lo']}% | above {v['test_k_hi']}% |\n"
+tt += f"| 2. Memory's share of machine sales | {v['test_m_level']}% or less | above {v['test_m_hi']}% |"
+v["table_tests18"] = tt
+assert (v["test_k_lo"], v["test_k_hi"], v["test_m_level"], v["test_m_hi"]) == ("48", "52", "41.8", "48.3")
+for frag in ("below 48%", "above 52%", "41.8% or less", "above 48.3%"):
+    assert frag in tt
+assert int(v["kp_instep"]) < int(v["test_k_lo"]) and float(v["mem_share_avg_q"]) < float(v["test_m_level"])     # in-step growth and an average share both fail
+assert float(v["test_m_level"]) < float(v["t2_instep_exchina"]) < float(v["test_m_hi"])                    # China held, all logic: undecided
+assert float(v["test_k_hi"]) < 100 * (e25["korea"] * g_in + float(v["lump_k_ontop_bn"]) * 1000 - e25["korea"]) / (h2_exc_26 + float(v["lump_k_ontop_bn"]) * 1000 - e25["tot"]) + 0.5
+tr = "| Half-year | South Korea, % of the rise outside China | Memory, % of machine sales |\n|---|---:|---:|\n"
+REC = [("H1 2023", "–", v["msh_h1_2023"]), ("H2 2023", "–", v["msh_h2_2023"]), ("H1 2024", "fall", v["msh_h1_2024"]),
+       ("H2 2024", "–", v["msh_h2_2024"]), ("H1 2025", v["kp_h1_2025"], v["msh_h1_2025"]), ("H2 2025", "–", v["msh_h2_2025"]),
+       ("H1 2026", v["kp_h1_2026"], v["msh_h1_2026"])]
+tr += "\n".join(f"| {a} | {b} | {c} |" for a, b, c in REC)
+v["table_record18"] = tr
+assert max(float(c) for a, b, c in REC[:-1]) == float(v["test_m_level"])
+write_csv("table_tests_record.csv", ["half_year", "south_korea_pct_of_rise_in_sales_outside_china", "memory_pct_of_machine_sales", "rise_in_sales_outside_china_eur_bn"],
+          [[a, "" if b == "–" else b, c, {"H1 2024": "-" + v["exc_fall_h1_2024_bn"], "H1 2025": v["kp_h1_2025_rise_bn"], "H2 2025": v["kp_h2_2025_rise_bn"], "H1 2026": v["kp_h1_2026_rise_bn"]}.get(a, "")]
+           for a, b, c in REC])
+
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")
 last = price[-1]

@@ -169,6 +169,15 @@ aside{padding:0}
 .prose strong{font-weight:600}
 .prose .hyp{border-left:2px solid var(--oxblood);padding-left:16px;color:var(--soft)}
 .body-fig{max-width:884px;margin:28px 0}
+/* fold-out block for derivations ("+++ Summary" in piece.md): closed by default, the summary is a 40px tap target */
+details.more{max-width:720px;margin:8px 0 24px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+details.more>summary{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink);min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-block;width:20px;font-weight:500;color:var(--oxblood)}
+details.more[open]>summary::before{content:"\2212"}
+details.more>summary:focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
+details.more>.prose{margin-top:8px}
+details.more>.prose:last-child{margin-bottom:8px}
 .tbl{overflow-x:auto;margin:0 0 18px;max-width:884px}
 .tbl.narrow{max-width:720px}
 .tbl.narrow+.tnote{max-width:720px}

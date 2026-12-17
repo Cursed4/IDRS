@@ -2,15 +2,15 @@
 title: ASML: South Korea took the growth of early 2026
 short_title: ASML
 topic: Semiconductors
-standfirst: South Korea supplied {{v:g10_korea_gross_pct}}% of the €{{v:g10_gains_bn}}bn rise in ASML's first-half sales outside China, while sales to China fell. The forecast: in the second half South Korea again takes more than half. ASML's reports settle it between January and March 2027.
+standfirst: South Korea supplied {{v:g10_korea_gross_pct}}% of the rise in ASML's first-half sales outside China, while sales to China fell. The forecast here: in the second half of 2026 South Korea again supplies more than half the rise, and memory chips keep close to half of machine sales.
 summary: The only maker of EUV machines, the tools for the finest chips. Rivals reported no sale in the classes that brought nine-tenths of its FY2025 machine sales; in the first half of 2026 South Korea supplied {{v:g10_korea_gross_pct}}% of its sales gains outside China.
-description: ASML from its own reports: what it sells, five years of figures, a machine-by-machine comparison with Canon and Nikon, and a dated forecast of where the 2026 boom goes, with three tests.
-claim: In the second half of 2026 South Korea supplies more than half the rise in ASML's sales outside China, memory takes close to half of machine sales, and other places gain less than at either of the last two year ends.
-evidence: South Korea supplied **{{v:g10_korea_gross_pct}}%** of the **€{{v:g10_gains_bn}}bn** rise in first-half sales outside China. Memory took **{{v:msh_h1_2026}}%** of machine sales; its best half-year in 2023–25 was **{{v:test_m_level}}%**.
-objection: A swing back to Taiwan and logic: Taiwan supplied {{v:tp_fy25}}% of FY2025's rise outside China; logic's first-half machine count rose from {{v:h_logic_units_25}} to {{v:h_logic_units_26}}.
-reply: The first half went the other way: Taiwan took {{v:g10_taiwan_gross_pct}}% of the rise outside China, and logic's machine sales fell €{{v:h_logic_fall_26}}m. If Taiwan takes more than half the second-half rise and elsewhere does not fall, test 1 cannot hold.
-disproof: FY2026 reports showing, for the second half, South Korea under **{{v:test_k_lo}}%** of the rise in sales outside China; memory at **{{v:test_m_level}}%** of machine sales or less; or elsewhere above **{{v:test3_hi}}%** of sales outside China. Between these and the holding lines: undecided.
-disproof_short: ASML's FY2026 reports showing, for the second half, South Korea with under {{v:test_k_lo}}% of the rise in sales outside China, memory at {{v:test_m_level}}% of machine sales or less, or elsewhere above {{v:test3_hi}}% of sales outside China.
+description: ASML from its own reports: what it sells, five years of figures, a machine-by-machine comparison with Canon and Nikon, and a dated forecast of where the 2026 boom goes, with two tests.
+claim: In the second half of 2026, as in the first, South Korea supplies more than half the rise in ASML's sales outside China, and memory chips keep close to half of its machine sales.
+evidence: South Korea supplied **€{{v:h1_korea_rise_m}}m** of the **€{{v:g10_gains_m}}m** first-half rise outside China (**{{v:g10_korea_gross_pct}}%**). Memory took **{{v:msh_h1_2026}}%** of machine sales, against **{{v:test_m_level}}%** at best in 2023–25.
+objection: A swing back to Taiwan and logic. Taiwan supplied {{v:tp_fy25}}% of FY2025's rise outside China; logic's first-half machine count went from {{v:h_logic_units_25}} to {{v:h_logic_units_26}}.
+reply: The first half went the other way: Taiwan took {{v:g10_taiwan_gross_pct}}% of that rise; logic's machine sales fell €{{v:h_logic_fall_26}}m. The tests are set to catch a swing.
+disproof: ASML's FY2026 reports (January to March 2027) showing, for the second half, South Korea under **{{v:test_k_lo}}%** of the rise in sales outside China, or memory at **{{v:test_m_level}}%** of machine sales or less. Holds above **{{v:test_k_hi}}%** and **{{v:test_m_hi}}%**; between, undecided.
+disproof_short: ASML's FY2026 reports showing, for the second half of 2026, South Korea with under {{v:test_k_lo}}% of the rise in sales outside China, or memory at {{v:test_m_level}}% of machine sales or less.
 questions: Where has ASML's 2026 growth gone? | Who competes with ASML?
 status: draft
 published: 2026-12-17
@@ -26,13 +26,13 @@ ASML, based in Veldhoven in the Netherlands, makes lithography machines: the too
 
 It also sells machines that measure and inspect wafers, and services and upgrades installed machines.
 
-Its customers make logic chips, which compute, and memory chips, which store data. ASML does not name them, but in FY2025 the largest took {{v:top1_25}}% of net sales and the two largest {{v:top2_25}}%. By the place of the customer's factory, China took {{v:china_25}}%, Taiwan {{v:taiwan_25}}% and South Korea {{v:korea_25}}%. This page calls everywhere else "elsewhere": the United States, Japan, Singapore, the rest of Asia, Europe, the Middle East and Africa. In October 2025 ASML said it expected its sales in China to fall significantly in 2026, which it puts down to lower demand from Chinese customers, so the page measures where growth went outside China, where a fall in China cannot move the shares.
+Its customers make logic chips, which compute, and memory chips, which store data. ASML does not name them, but in FY2025 the largest took {{v:top1_25}}% of net sales and the two largest {{v:top2_25}}%. By the place of the customer's factory, China took {{v:china_25}}%, Taiwan {{v:taiwan_25}}% and South Korea {{v:korea_25}}%; this page calls every other place "elsewhere" (the United States, Japan, Singapore, the rest of Asia, Europe, the Middle East and Africa). In October 2025 ASML said it expected its sales in China to fall significantly in 2026, which it put down to lower demand from Chinese customers, so the page measures growth outside China, where a fall in China cannot move the shares.
 
 ## How it makes money
 
 Three-quarters of sales are machines ("net system sales" in ASML's accounts). The rest, {{v:service_share_25}}% in FY2025, is servicing and upgrades to installed machines, called service and upgrades here. By the cost of sales the 2025 report gives for each line, gross margin was {{v:gm_sys_25}}% on machines and {{v:gm_srv_25}}% on service and upgrades, up from {{v:gm_sys_24}}% and {{v:gm_srv_24}}% in FY2024.
 
-Customers pay ahead: part of the price of a machine comes in before ASML books the sale; amounts received or invoiced in advance sit on the balance sheet as contract liabilities. Such payments can lift cash above profit, and make it lumpy: free cash flow, €{{v:fcf_5y_shown}}m over FY21 to FY25, came to {{v:fcf_to_ni_5y_shown}}% of net income (the page does not split that gap into its causes).
+Customers pay ahead: part of the price of a machine comes in before ASML books the sale, and amounts received or invoiced in advance sit on the balance sheet as contract liabilities. That can lift cash above profit and make it lumpy: free cash flow, €{{v:fcf_5y_shown}}m over FY21 to FY25, came to {{v:fcf_to_ni_5y_shown}}% of net income.
 
 Within machines, the money is at the top. By ASML's own percentages EUV was {{v:euv_share_25}}% of machine sales in FY2025 and ArF immersion {{v:arfi_share_25}}%, together {{v:top_two_share_25}}%; the two were {{v:top_two_share_h26}}% in the first half of 2026.
 
@@ -44,21 +44,21 @@ Fiscal years end on 31 December. The figures follow US GAAP, the American accoun
 
 {{v:table_financials}}
 
-^ Gross margin: sales less the cost of what was sold, as a share of sales. Operating margin: what is left after research, selling and administrative costs as well. Net bookings: orders taken in the year. Return on equity: net income over the average of the opening and closing equity. Earnings per share are basic: net income over the average number of shares. Rows are rounded separately; free cash flow is the difference of the two rows above it as shown, and is not a US GAAP measure; capital spending includes intangible assets. FY21 operating income includes a gain on the sale of subsidiaries.
+^ Gross margin: sales less the cost of what was sold, as a share of sales. Operating margin: what is left after research, selling and administrative costs as well. Net bookings: orders taken in the year. Return on equity: net income over the average of the opening and closing equity. Earnings per share are basic. Rows are rounded separately; free cash flow is the difference of the two rows above it as shown, and is not a US GAAP measure; capital spending includes intangible assets. FY21 operating income includes a gain on the sale of subsidiaries.
 
 Net sales rose {{v:sales_growth_21_25}}% in four years, from €{{v:sales_21}}m in FY21, and rose every year. Gross margin stayed between {{v:gm_min}}% and {{v:gm_max}}%. ASML's report puts the FY2025 rise down to a richer mix of standard EUV machines and to higher sales and margins in service and upgrades, partly offset by High NA machines.
 
-**2026 so far.** In the first nine months service and upgrades grew {{v:m9_srv_growth}}% and machines {{v:m9_sys_growth}}%; third-quarter net income includes a €{{v:q3_gain_1}}m gain on equity investments, and ASML says upgrades that raise the output of installed machines lifted the third quarter's gross margin of {{v:q3_gm_26}}% above its guidance. It expects fourth-quarter sales of €{{v:q4_guide_lo}}bn to €{{v:q4_guide_hi}}bn at a gross margin of about {{v:q4_guide_gm}}%, and €{{v:guide_lo}}bn to €{{v:guide_hi}}bn for the year (it began the year expecting €{{v:guide0_lo}}bn to €{{v:guide0_hi}}bn). These are forecasts, not results.
+**2026 so far.** In the first nine months service and upgrades grew {{v:m9_srv_growth}}% and machines {{v:m9_sys_growth}}%. ASML says upgrades that raise the output of installed machines lifted the third quarter's gross margin of {{v:q3_gm_26}}% above its guidance; that quarter's net income also includes a €{{v:q3_gain_1}}m gain on equity investments. ASML expects €{{v:guide_lo}}bn to €{{v:guide_hi}}bn of sales for the year (it began the year expecting €{{v:guide0_lo}}bn to €{{v:guide0_hi}}bn), with a fourth-quarter gross margin of about {{v:q4_guide_gm}}%. These are forecasts, not results.
 
 {{v:table_m9}}
 
-**Margins.** ASML began 2026 expecting a gross margin of {{v:gm_guide_jan_lo}}% to {{v:gm_guide_jan_hi}}% for the year, raised that to {{v:gm_guide_jul_lo}}% to {{v:gm_guide_jul_hi}}% in July and to about {{v:gm_guide_oct}}% in October. Over the nine months, research, selling and administrative costs rose {{v:m9_opex_growth}}% (€{{v:m9_opex_m_25}}m to €{{v:m9_opex_m_26}}m) while sales rose {{v:m9_sales_growth}}%, so the operating margin rose further than the gross margin.
+**Margins.** ASML began 2026 expecting a gross margin of {{v:gm_guide_jan_lo}}% to {{v:gm_guide_jan_hi}}% for the year, raised that to {{v:gm_guide_jul_lo}}% to {{v:gm_guide_jul_hi}}% in July and to about {{v:gm_guide_oct}}% in October. Over the nine months research, selling and administrative costs rose {{v:m9_opex_growth}}% (€{{v:m9_opex_m_25}}m to €{{v:m9_opex_m_26}}m) while sales rose {{v:m9_sales_growth}}%, so the operating margin rose further than the gross margin.
 
-**Cash in 2026.** Operating cash flow was −⁠€{{v:cfo_h1_26_abs}}m in the first half and €{{v:q3_cfo}}m in the third quarter, when contract liabilities due after more than a year rose from €{{v:cl_non_q2_26_bn}}bn to €{{v:cl_non_q3_26_bn}}bn. The part due within a year fell from €{{v:cl_cur_dec25}}m at the end of 2025 to €{{v:cl_cur_jun26}}m at 28 June, which helps explain the first-half outflow; the third-quarter statements do not show it separately.
+**Cash and orders.** Operating cash flow was −⁠€{{v:cfo_h1_26_abs}}m in the first half, when contract liabilities due within a year fell from €{{v:cl_cur_dec25}}m to €{{v:cl_cur_jun26}}m, and €{{v:q3_cfo}}m in the third quarter, when those due after more than a year rose from €{{v:cl_non_q2_26_bn}}bn to €{{v:cl_non_q3_26_bn}}bn. ASML's 2026 releases give no bookings or backlog figure (the order book was €{{v:backlog_bn_25}}bn at the end of 2025), so the long-dated prepayments are the nearest sign of orders, alongside ASML's statement that its planned supply for 2027 and 2028 will not fully meet demand.
 
-Receivables also rose, from €{{v:ar_q4_25_bn}}bn at the end of 2025 to €{{v:ar_q3_26_bn}}bn at 27 September (€{{v:ar_rise_q3_26_bn}}bn of it in the third quarter, a record quarter for sales); the statements do not say how much of that was billed in advance. In the first halves of 2024 and 2025 ASML had sold €{{v:fact_24}}m and €{{v:fact_25}}m of receivables through factoring, which brings cash forward; in the first half of 2026, none.
+Receivables rose from €{{v:ar_q4_25_bn}}bn at the end of 2025 to €{{v:ar_q3_26_bn}}bn at 27 September; in the first halves of 2024 and 2025 ASML had sold €{{v:fact_24}}m and €{{v:fact_25}}m of receivables through factoring, and in the first half of 2026 none.
 
-Over nine months free cash flow was €{{v:m9_fcf_26}}m and ASML paid out €{{v:m9_returns_26}}m, €{{v:m9_buyback_26}}m of it in buy-backs under a programme of up to €{{v:buyback_prog_bn}}bn to run to the end of 2028. At 27 September 2026 it held €{{v:cash_sti_q3_26}}m of cash and short-term investments and €{{v:q3_ltd}}m of long-term debt; the third-quarter statements do not give the part due within a year (€{{v:cur_debt_h26}}m at 28 June, before €{{v:q3_debt_repaid}}m was repaid). The order book stood at €{{v:backlog_bn_25}}bn at the end of 2025; ASML's 2026 releases give no bookings or backlog figure.
+**Balance sheet and payouts.** Over nine months free cash flow was €{{v:m9_fcf_26}}m and ASML paid out €{{v:m9_returns_26}}m, €{{v:m9_buyback_26}}m of it in buy-backs under a programme of up to €{{v:buyback_prog_bn}}bn to run to the end of 2028. At 27 September it held €{{v:cash_sti_q3_26}}m of cash and short-term investments against €{{v:q3_ltd}}m of long-term debt. The third-quarter statements do not show debt due within a year; taking the €{{v:cur_debt_h26}}m of 28 June less the €{{v:q3_debt_repaid}}m repaid in the quarter gives an estimate of €{{v:cur_debt_q3_est}}m, and net cash of about €{{v:net_cash_q3_26_est}}m.
 
 At the close on {{v:price_date_long}} the shares traded at €{{v:close}} on Euronext Amsterdam: roughly €{{v:market_value_wavg}}bn, an approximation using the {{v:wavg_shares_m}} million average shares of the third quarter. Nothing on this page is advice to buy or sell anything.
 
@@ -80,17 +80,17 @@ ASML's report also mentions unnamed new competitors, some driven by an ambition 
 
 {{chart:turns}}
 
-The largest destination changed {{v:q_lead_changes_all_word}} times in ten quarters, once to the United States. In none of the {{v:q_changes_n_word}} quarter-to-quarter changes did machine sales to Taiwan, South Korea and China all fall. That is weak comfort: if the three moved independently, with each falling as often as it did, a run of nine with no joint fall would happen about {{v:chance_no_joint_fall_obs}}% of the time (more if the smallest moves, within the reading error of a point, are not counted as falls), so the record does not show that the markets offset each other.
+The largest destination changed {{v:q_lead_changes_all_word}} times in ten quarters, once to the United States. In none of the {{v:q_changes_n_word}} quarter-to-quarter changes did machine sales to Taiwan, South Korea and China all fall. That is weak comfort: if the three moved independently, each falling as often as it did, a run of nine with no joint fall would happen about {{v:chance_no_joint_fall_obs}}% of the time, so the record does not show that the markets offset each other.
 
 **Export rules.** ASML needs licences to export EUV machines and certain immersion machines, and American rules restrict what it may sell or service for some Chinese chipmakers. China took {{v:h_china_share_25}}% of first-half sales in 2025 and {{v:h_china_share_26}}% in 2026.
 
-**Memory turning down.** If the hypothesis below holds, the 2026 boom rests on memory makers. ASML attributes demand for both logic and memory to AI, so the two could fall together.
+**Memory turning down.** If the hypothesis below holds, the 2026 boom rests on memory makers, and memory's share of ASML's machine sales has ranged from {{v:msh_min}}% to {{v:msh_max}}% across the seven half-years since 2023: a boom led by one end use can reverse as quickly. ASML attributes demand for both logic and memory to AI, so the two could also fall together.
 
 **One supplier.** ASML names Carl Zeiss SMT as its sole supplier of optical parts and says that supplier's capacity limits how many machines ASML can build.
 
 ## The view
 
-In EUV and immersion no rival reported selling a machine in its latest year (Canon's table has no immersion class). The exposure is to a few places, end uses and buyers. The forecast here is descriptive: the boom of 2026 goes to South Korea and to memory, and is not widening across places. The reason offered is a hypothesis, set out below; the tests check the forecast, not the reason.
+In EUV and immersion no rival reported selling a machine in its latest year (Canon's table has no immersion class), so the exposure is to a few places, end uses and buyers rather than to competitors. The forecast is descriptive: the boom of 2026 goes to South Korea and to memory. The reason offered is a hypothesis; the tests check the forecast, not the reason.
 
 ### Where the first half's growth went
 
@@ -100,7 +100,7 @@ ASML's interim reports give first-half sales by the place of the customer's fact
 
 ^ Rows are rounded separately, so a column may differ from its total by 1.
 
-Of the rise outside China, about €{{v:g10_gains_bn}}bn, South Korea supplied {{v:g10_korea_gross_pct}}%, Taiwan {{v:g10_taiwan_gross_pct}}% and elsewhere {{v:g10_rest_gross_pct}}%. The starting point matters: from the first half of 2024, South Korea supplied {{v:kp_from_h1_2024}}% and Taiwan {{v:tp_from_h1_2024}}%; in FY2025 on FY2024, South Korea {{v:kp_fy25}}%, Taiwan {{v:tp_fy25}}% and elsewhere {{v:rp_fy25}}% (its sales fell). So {{v:kp_h1_2026}}% is one half-year on one base. A measure with no base says the same in milder form: South Korea's share of first-half sales outside China was {{v:k_share_exc_h1_2023}}%, {{v:k_share_exc_h1_2024}}%, {{v:k_share_exc_h1_2025}}% and {{v:k_share_exc_h1_2026}}% from 2023 to 2026, a high in 2026 only {{v:k_share_exc_gap_24_26}} points above 2024. The forecast asks whether the second half keeps it there. The third quarter (€{{v:q3_rise_m}}m more than a year earlier) has no figure by place in the documents used.
+Against the first half of 2025, sales outside China rose €{{v:g10_gains_m}}m: South Korea supplied €{{v:h1_korea_rise_m}}m ({{v:g10_korea_gross_pct}}%), Taiwan {{v:g10_taiwan_gross_pct}}% and elsewhere {{v:g10_rest_gross_pct}}%. The starting point matters: from the first half of 2024, South Korea supplied {{v:kp_from_h1_2024}}%, and in FY2025 on FY2024 it supplied {{v:kp_fy25}}% against Taiwan's {{v:tp_fy25}}%. A measure with no base says the same in milder form: South Korea's share of first-half sales outside China was {{v:k_share_exc_h1_2023}}%, {{v:k_share_exc_h1_2024}}%, {{v:k_share_exc_h1_2025}}% and {{v:k_share_exc_h1_2026}}% from 2023 to 2026. The third quarter (€{{v:q3_rise_m}}m more than a year earlier) has no figure by place in the documents used.
 
 ### One boom, seen three ways
 
@@ -110,45 +110,44 @@ In the first half of 2026, against a year earlier, machines for memory chips bro
 
 > Hypothesis: South Korea's memory makers are buying ASML's machines for AI-related memory chips, and that build-out is ASML's 2026 boom. ASML's 2025 report says investment in high-bandwidth memory and DDR5, two kinds of memory chip, "to support AI-related applications" remains a key growth driver in the memory market.
 
-The two shares moved together, but the splits overlap: if South Korea's buyers are mostly memory makers, they would. Memory's share was {{v:gap_mk_2024_lo}} to {{v:gap_mk_2024_hi}} points above South Korea's in 2024, {{v:gap_mk_2025_lo}} to {{v:gap_mk_2025_hi}} in 2025 and {{v:gap_mk_2026q1}} in both quarters of 2026; no document used gives memory sales by place, so the link is an inference.
+The two shares moved together, but the splits overlap: if South Korea's buyers are mostly memory makers, they would. No document used gives memory sales by place, so the link is an inference.
 
-Other accounts fit some of the record; they are discussed here, not tested, and none is in the verdict rules. **A broad base**, ASML's own: AI demand is extending to more customers. That is a claim about customers, not places, so it gets its own reading: the FY2026 annual report gives the two largest customers' share of sales ({{v:top2_24}}% in FY2024, {{v:top2_25}}% in FY2025). If it falls below {{v:top2_25}}% while South Korea passes test 1, the boom is Korean but not narrow; if it rises, the base is narrowing.
+Three other accounts fit parts of the record; they are discussed, not tested. **A broad base**, ASML's own view: AI demand is reaching more customers. That is about customers, not places; the FY2026 annual report gives the two largest customers' share of sales ({{v:top2_24}}% in FY2024, {{v:top2_25}}% in FY2025), and a fall below {{v:top2_25}}% would mean the boom is Korean but not narrow.
 
-**Rationing**: if ASML allocates scarce machines, sales show who was allocated one, not who wants one. ASML sold {{v:h_nxe_units_26}} standard EUV machines in the first half, a rate of {{v:h_nxe_annual_rate}} a year against stated capacity of about {{v:cap_euv}}, and says its planned supply for 2027 and 2028 will not fully meet demand. Rationing cannot be ruled out; the forecast is about sales either way.
+**Rationing**: ASML sold {{v:h_nxe_units_26}} standard EUV machines in the first half, a rate of {{v:h_nxe_annual_rate}} a year against stated capacity of about {{v:cap_euv}}; if scarce machines are allocated, sales show who was allocated one, not who wants one. The forecast is about sales either way. **Upgrades**: service and upgrades supplied €{{v:m9_srv_rise_m}}m of the €{{v:m9_tot_rise_m}}m rise in nine-month sales ({{v:m9_srv_rise_pct}}%); test 2 counts machines only, so an upgrade boom cannot pass it.
 
-**Upgrades**: service and upgrades supplied €{{v:m9_srv_rise_m}}m of the €{{v:m9_tot_rise_m}}m rise in nine-month sales ({{v:m9_srv_rise_pct}}%). Test 2 counts machines only, so an upgrade boom cannot pass it. **A swing back to Taiwan and logic**, the objection in the strip above, is what tests 1 and 2 are set to catch.
+### The two tests
 
-## The three tests
+Each test asks one question about the second half of 2026. Both come from ASML's FY2026 reports: the results in late January 2027 give machine sales by end use for the year (less the first half, the second half), and the annual report, by March 2027, gives sales by place.
 
-Each test asks one plain question about the second half of 2026, against a year earlier. Between the two columns a result is undecided.
+{{v:table_tests18}}
 
-{{v:table_tests17}}
+^ Test 1 compares the second half of 2026 with the second half of 2025. The bands between the columns are several times the rounding of the shares ASML prints.
 
-^ * And South Korea at least {{v:test1_guard}}% of machine sales in each of the third and fourth quarters, so that one year-end delivery cannot decide it; its ten-quarter average is {{v:ko_q_avg}}%. The bands (four points for test 1, {{v:test_m_gap}} for test 2, {{v:test3_band}} for test 3) are several times the rounding of shares printed to one decimal.
+- **Test 1** asks whether South Korea again supplied most of the new money outside China. Growth spread evenly across places, at the mix of the second half of 2025, gives {{v:kp_instep}}% and fails.
+- **Test 2** asks whether memory stayed above its best half-year before 2026 ({{v:test_m_level}}%, the {{v:test_m_level_half}}) by more than China's fall alone could explain. A return to memory's ten-quarter average share ({{v:mem_share_avg_q}}%) fails.
 
-**What holding would mean.**
+**Rules, set now.** The forecast holds only if both tests hold, and fails if either fails; anything else is undecided. Test 1 is void, and the forecast undecided, if second-half sales outside China rise by less than €{{v:test_k_floor_bn}}bn.
 
-- **Test 1:** South Korea took most of the new money again. At the middle of ASML's forecast, with China keeping its first-half share, that means more than about €{{v:test_k_need_hold_bn}}bn of second-half sales, about {{v:test_k_share_hi_1}}% of sales outside China: below its first-half {{v:h1_26_korea_share_exc}}%, but far above its {{v:h2_25_korea_share_exc}}% a year earlier.
-- **Test 2:** memory stayed close to half of machine sales, above its highest half-year before 2026 ({{v:test_m_level}}%, the {{v:test_m_level_half}}) by more than China's fall alone could explain. ASML's machine sales to China fell from about €{{v:china_sys_h2_25_bn}}bn in the second half of 2025 to €{{v:china_sys_h1_26_bn}}bn in the first half of 2026; if that fall was all logic, it lifts memory's share by {{v:test_m_gap}} points on second-half machine sales of about €{{v:h2_sys_26_bn}}bn (the third quarter, and the fourth as ASML's full-year guidance at its middle less nine months, split between machines and service as in the third), so the upper line is {{v:test_m_hi}}%.
-- **Test 3:** places other than the three gained less than at either of the last two year ends. The lines start from elsewhere's first-half share ({{v:exchina_rest_share_h1_2026}}%) and add its second-half rise in 2025 ({{v:seas_rise_25}} points) for the holding line, {{v:test3_lo}}%, and in 2024 ({{v:seas_rise_24}} points, a year end that included one large quarter of sales to the United States) for the failing line, {{v:test3_hi}}%. Ratios instead of points (×{{v:seas_ratio_25_3}} and ×{{v:seas_ratio_24_3}}) give lines of {{v:t3_ratio_lo}}% and {{v:t3_ratio_hi}}%, a band narrower than the rounding, so they are not used.
++++ How the lines were set, and what could mislead
 
-**Where the verdict comes from.** ASML's FY2026 results (late January 2027) settle test 2, with end use in € million. Its annual report (by March 2027) settles tests 1 and 3: shares of sales by place for the year, less the first half, give the second half. The quarterly condition on test 1 needs ASML's presentations for the third and fourth quarters: the split by place for Q4 2024 appeared in January 2025, but for Q4 2025 the documents used have it only from April 2026.
+**Test 1 in euros.** At the middle of ASML's guidance, with China keeping its first-half share, second-half sales outside China come to about €{{v:h2_26_exc_bn}}bn, against €{{v:h2_25_exc_bn}}bn a year earlier. Holding test 1 then means more than about €{{v:test_k_need_hold_bn}}bn of second-half sales to South Korea: below its first-half share of sales outside China, though far above the second half of 2025. Read from the first half to the second, that lets South Korea take only about a third of the rise ((€{{v:test_k_need_hold_bn}}bn − €{{v:h1_26_korea_bn}}bn) ÷ (€{{v:h2_26_exc_bn}}bn − €{{v:h1_26_exc_bn}}bn) = {{v:t1_seq_part}}%), so a pass says the second half resembled the first against a year earlier, not that South Korea's lead widened.
 
-**Rules, set now.** The forecast stands only if all three tests hold, and fails if any fails; anything else leaves it undecided. Test 1 is void if the rise in second-half sales outside China is under €{{v:test_k_floor_bn}}bn, and a void test 1 leaves the forecast undecided. The quarterly condition is measured on machine sales by the place they are shipped to, a different basis from test 1; if ASML has not published the third and fourth quarters by place by the end of April 2027, the condition is unmet and test 1 cannot hold, so the forecast can then only fail or stay undecided.
+**Lumps.** One year-end delivery can move test 1. A delivery of about €{{v:lump_k_ontop_bn}}bn to South Korea on top of growth spread evenly would lift it over its line. That is not far-fetched: in the first half, {{v:h_euv_units_rise}} more EUV machines than a year earlier brought in €{{v:h_euv_rise_m}}m more.
+
+**Test 2's upper line.** ASML's machine sales to China fell by about €{{v:china_sys_fall_m}}m from the second half of 2025 to the first half of 2026. If that fall was all logic, it lifts memory's share on second-half machine sales of about €{{v:h2_sys_26_m}}m (the third quarter, and the fourth as the full-year guidance at its middle less nine months, split as in the third): {{v:test_m_level}}% × (€{{v:h2_sys_26_m}}m + €{{v:china_sys_fall_m}}m) ÷ €{{v:h2_sys_26_m}}m = {{v:test_m_hi}}%.
+
+**What could mislead.** China sits inside test 2, and the documents do not say what China buys. With sales outside China growing evenly and China's held at their first-half level, memory gets at most {{v:t2_instep_exchina}}% (if China bought only logic), which is undecided; but if China bought only logic and its second-half machine sales fell below about €{{v:t2_china_pass_bn}}bn, test 2 would pass with nothing outside China changing.
+
+Outside China, the first half of 2026 was memory's highest share only if more than {{v:t2_cross_f}}% of China's machine purchases were for memory ([table by assumption](../../data/asml/table_memory_outside_china.csv)). Test 1 counts service and upgrades, which are spread more evenly (by an estimate, South Korea took about {{v:service_korea_share_exc_26}}% of first-half service outside China, against {{v:h1_26_korea_share_exc}}% of all sales), which tilts it against the claim. Neither test ties memory to South Korea.
 
 Each statistic on its own record:
 
-{{v:table_record15}}
+{{v:table_record18}}
 
-^ Per cent. South Korea: part of the rise in sales outside China on a year earlier, as in test 1; "fall" where sales outside China fell (by €{{v:exc_fall_h1_2024_bn}}bn in the first half of 2024); a dash where the rise was too small to divide (€{{v:kp_h2_2025_rise_bn}}bn in the second half of 2025) or there is no China figure. Memory: share of machine sales. Elsewhere: share of sales outside China.
+^ South Korea: part of the rise in sales outside China on a year earlier, as in test 1. "Fall": sales outside China fell (by €{{v:exc_fall_h1_2024_bn}}bn in the first half of 2024). A dash: no China figure for that half-year's base, or a rise too small to divide (€{{v:kp_h2_2025_rise_bn}}bn in the second half of 2025).
 
-**What each test guards against.** Growth in step with the second half of 2025 fails tests 1 and 3 ({{v:kp_instep}}% and {{v:exchina_rest_share_h2_2025}}%). A return to memory's ten-quarter average share ({{v:mem_share_avg_q}}%) fails test 2.
-
-A year-end delivery of about €{{v:lump_k_ontop_bn}}bn to South Korea on top of growth in step lifts test 1 over its line and brings test 3 to its holding line ({{v:lump_k_ontop_test3}}%); about €{{v:lump_k_test3_bn}}bn passes both, and then the quarterly condition decides. Such lumps are not far-fetched: in the first half, {{v:h_euv_units_rise}} more EUV machines than a year earlier brought in €{{v:h_euv_rise_m}}m more, against South Korea's rise of €{{v:h1_korea_rise_m}}m, so a few delivery dates can move test 1. Test 3 asks whether elsewhere kept pace, not whether it grew: on guidance its sales could grow {{v:t3_rest_max_growth}}% on a year earlier and still hold, while sales outside China grow {{v:h2_26_exc_growth}}%.
-
-**What can mislead.** China sits inside test 2, and the documents do not say what China buys. With growth in step outside China and China's sales held at their first-half level, memory gets at most {{v:t2_instep_exchina}}% (the value if China bought only logic machines), undecided; but if China bought only logic and its second-half machine sales fell below about €{{v:t2_china_pass_bn}}bn, test 2 would pass with nothing outside China changing, and so it could if China switched towards memory machines.
-
-Outside China, the first half of 2026 was memory's highest share only if more than {{v:t2_cross_f}}% of China's machine purchases were for memory; had China bought only logic machines, the first half of 2024 ({{v:t2_out_h1_2024_f0}}%) was higher ([table by assumption](../../data/asml/table_memory_outside_china.csv)). Tests 1 and 3 count service and upgrades, which are spread more evenly (by an estimate from sales by place less machine sales by place, South Korea took about {{v:service_korea_share_exc_26}}% of first-half service outside China, against {{v:h1_26_korea_share_exc}}% of all sales), which tilts them against the claim. No test ties memory to South Korea.
++++
 
 ### Limits
 
@@ -156,6 +155,7 @@ Outside China, the first half of 2026 was memory's highest share only if more th
 - Whole years of all sales by place come from shares printed to one decimal, and a second half is a whole year less a first half. The reports used give no China share for FY2023.
 - The quarterly record is ten quarters; no presentation for 2023 or for the third quarter of 2026 was found. South Korea's monthly customs imports of lithography machines on UN Comtrade stop at December 2025.
 - End use and place are separate splits: no document used gives memory sales by place.
+- The gap between five years of free cash flow and net income is not split into its causes here.
 
 ## Sources
 
