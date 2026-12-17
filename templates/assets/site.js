@@ -36,6 +36,11 @@
     var raw = span / target, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), r = raw / p;
     return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * p;
   }
+  /* decimals needed to print every multiple of an axis step exactly: 25 -> 0, 2.5 -> 1, 0.2 -> 1, 0.25 -> 2 */
+  function stepDec(step) {
+    for (var d = 0; d < 4; d++) if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-9) return d;
+    return 4;
+  }
   function marker(kind, x, y, c) {
     if (kind === "square") return el("rect", { x: x - 4, y: y - 4, width: 8, height: 8, fill: c });
     if (kind === "diamond") return el("path", { d: "M" + x + " " + (y - 5.5) + "L" + (x + 5.5) + " " + y + "L" + x + " " + (y + 5.5) + "L" + (x - 5.5) + " " + y + "Z", fill: c });
@@ -60,7 +65,7 @@
     var step = niceStep(hi - lo || 1, m ? 4 : 5);
     lo = spec.ymin != null ? spec.ymin : Math.floor(lo / step) * step;
     hi = spec.ymax != null ? spec.ymax : Math.ceil(hi / step) * step;
-    var tf = { dec: step < 1 ? (step < 0.1 ? 2 : 1) : 0, prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
+    var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
     var X = function (t) { return L + (t - x0) * (W - L - R) / (x1 - x0 || 1); };
     var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo || 1); };
 
@@ -140,7 +145,7 @@
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
     var step = niceStep(hi - lo || 1, 4);
     lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
-    var tf = { dec: step < 1 ? 1 : 0, prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
+    var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
     var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo || 1); };
     for (var v = lo; v <= hi + step / 2; v += step) {
       var z = Math.abs(v) < step / 1e6;

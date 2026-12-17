@@ -104,6 +104,13 @@ class Piece:
     def last_change(self):
         return max(d for d in (self.published, self.revised, dt.date.min) if d)
 
+    @property
+    def order(self):
+        """Newest change first when sorted in reverse. Dates carry no time of day, so on a shared date a
+        revision of an older piece counts as later than a first publication (runs do one job each)."""
+        later = 1 if self.revised and self.published and self.revised > self.published and self.revised == self.last_change else 0
+        return (self.last_change, later, self.slug)
+
     def fill(self, s):
         """Replace {{v:key}} with a value computed by the analysis script (values.json)."""
         def rep(m):
@@ -141,7 +148,7 @@ def load_pieces(drafts):
                 p = Piece(section, slug)
                 if p.is_published or drafts:
                     out.append(p)
-    out.sort(key=lambda p: (p.last_change, p.slug), reverse=True)
+    out.sort(key=lambda p: p.order, reverse=True)
     return out
 
 
@@ -357,7 +364,7 @@ def rail(root, pieces, piece=None, questions=None, compact=False):
     qs = questions or []
     tr = ('<ul class="try" aria-label="Example questions">\n' +
           "".join(f'    <li><button type="button">{esc(q)}</button></li>\n' for q in qs) + "  </ul>") if qs else ""
-    recent = [] if compact else sorted(pieces, key=lambda p: (p.last_change, p.slug), reverse=True)[:3]
+    recent = [] if compact else sorted(pieces, key=lambda p: p.order, reverse=True)[:3]
     rv = ""
     if recent:
         items = ""
