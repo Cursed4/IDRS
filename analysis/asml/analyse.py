@@ -2243,11 +2243,49 @@ assert (v["msh_min"], v["msh_max"]) == (v["msh_h1_2023"], v["msh_h1_2026"])
 v["h2_sys_26_m"], v["china_sys_fall_m"] = n0(h2_sys_26), n0(ch_fall)
 hm_, fm_ = int(v["h2_sys_26_m"].replace(",", "")), int(v["china_sys_fall_m"].replace(",", ""))
 assert f1(float(v["test_m_level"]) * (hm_ + fm_) / hm_) == v["test_m_hi"]
-# (d) the two tests, built after every line is final, and asserted against the values the text uses
+# ------------------------------------------------------------------ v19: after round 18
+# (a) the first-half table's highlighted row is the measure the argument uses: South Korea's share of sales outside China
+tf = "| First half, €m | 2023 | 2024 | 2025 | 2026 |\n|---|---:|---:|---:|---:|\n"
+for lab, key in (("Taiwan", "taiwan"), ("South Korea", "korea"), ("China", "china"), ("Elsewhere", "rest"), ("Total", "total")):
+    tf += f"| {lab} | " + " | ".join(hu(HY[h][key]) for h in FH) + " |\n"
+tf += "| **South Korea, % of sales outside China** | " + " | ".join("**" + v[f"k_share_exc_h1_{h[-4:]}"] + "**" for h in FH) + " |"
+v["table_first_halves"] = tf
+# (b) test 1's failing line in euros, and what it asks of South Korea against the first half (from the one-decimal billions shown)
+v["test_k_need_fail_bn"] = f1((e25["korea"] + 0.48 * rise_exc) / 1000)                       # 8.9
+v["t1_fail_k_growth"] = f"{100 * (float(v['test_k_need_fail_bn']) / float(v['h1_26_korea_bn']) - 1):.0f}"
+v["t1_exc_growth_h1_h2"] = f"{100 * (float(v['h2_26_exc_bn']) / float(v['h1_26_exc_bn']) - 1):.0f}"
+assert int(v["t1_fail_k_growth"]) < int(v["t1_exc_growth_h1_h2"])
+v["test_k_need_hold_share"] = f"{100 * float(v['test_k_need_hold_bn']) / float(v['h2_26_exc_bn']):.0f}"   # 42, from the billions shown
+assert v["test_k_need_hold_share"] == "42" and float(v["test_k_need_hold_share"]) < float(v["h1_26_korea_share_exc"])
+# (c) test 2's void rule: machine sales shipped to China in the second half (FY2026 yearly slide less Q1 and Q2) below this
+assert v["t2_china_pass_bn"] == "1.5"
+# (d) the older classes: rivals' KrF and i-line machines against ASML's (chart_older_machines.csv)
+OM = {r_["fiscal_year"]: r_ for r_ in rows("chart_older_machines.csv")}
+v["old_asml_23"], v["old_asml_25"] = OM["2023"]["asml"], OM["2025"]["asml"]
+v["old_riv_23"] = str(int(OM["2023"]["canon"]) + int(OM["2023"]["nikon"]))
+v["old_riv_25"] = str(int(OM["2025"]["canon"]) + int(OM["2025"]["nikon"]))
+v["old_share_23"], v["old_share_25"] = f"{float(OM['2023']['asml_share_pct']):.0f}", f"{float(OM['2025']['asml_share_pct']):.0f}"
+assert int(v["old_riv_25"]) > int(v["old_riv_23"]) and int(v["old_asml_25"]) < int(v["old_asml_23"])
+assert v["old_share_23"] == f"{100 * int(v['old_asml_23']) / (int(v['old_asml_23']) + int(v['old_riv_23'])):.0f}"
+# (e) prepayments beside cash: contract liabilities at 28 June (both parts) and the long-dated part at 27 September
+v["cl_non_jun26_m"] = n0(o("contract_liabilities_noncurrent_interim"))       # the two parts are quoted separately (no total: rounding)
+v["cl_non_q3_26_m"] = n0(q3["contract_liabilities_noncurrent"])
+# (f) 2026 guidance against ASML's 2030 range (restated January 2026) and planned capacity
+v["opp30_lo"], v["opp30_hi"] = f"{o('opportunity_2030_sales_low'):.0f}", f"{o('opportunity_2030_sales_high'):.0f}"
+assert float(v["guide_lo"]) >= float(v["opp30_lo"])
+# (h) class chart on phones: shorter second labels so neighbours do not run together at 320px (the subtitle says what they count)
+CL = rows("chart_classes_2025.csv")
+write_csv("chart_classes_2025.csv", ["class", "label", "short", "share_of_asml_system_sales_pct", "asml_units", "canon_and_nikon_units"],
+          [[r_["class"], r_["label"], r_["short"].split("|")[0] + "|" + ("none" if r_["class"] == "EUV" else r_["canon_and_nikon_units"] + " sold"),
+            r_["share_of_asml_system_sales_pct"], r_["asml_units"], r_["canon_and_nikon_units"]] for r_ in CL])
+# (d2) the two tests, built after every line is final, and asserted against the values the text uses
 tt = "| Second half of 2026 | Fails | Holds |\n|---|---:|---:|\n"
 tt += f"| 1. South Korea's part of the rise in sales outside China | below {v['test_k_lo']}% | above {v['test_k_hi']}% |\n"
 tt += f"| 2. Memory's share of machine sales | {v['test_m_level']}% or less | above {v['test_m_hi']}% |"
 v["table_tests18"] = tt
+v["table_tests19"] = tt.replace("| Second half of 2026 |", "| Second half of 2026, per cent |").replace("% |", " |").replace("%", "")
+for frag in ("below 48 |", "above 52 |", "41.8 or less |", "above 48.3 |"):
+    assert frag in v["table_tests19"] + "\n", frag
 assert (v["test_k_lo"], v["test_k_hi"], v["test_m_level"], v["test_m_hi"]) == ("48", "52", "41.8", "48.3")
 for frag in ("below 48%", "above 52%", "41.8% or less", "above 48.3%"):
     assert frag in tt
@@ -2260,6 +2298,9 @@ REC = [("H1 2023", "–", v["msh_h1_2023"]), ("H2 2023", "–", v["msh_h2_2023"]
        ("H1 2026", v["kp_h1_2026"], v["msh_h1_2026"])]
 tr += "\n".join(f"| {a} | {b} | {c} |" for a, b, c in REC)
 v["table_record18"] = tr
+v["table_record19"] = "| Half-year | Memory, % of machine sales |\n|---|---:|\n" + "\n".join("| " + a.replace(" ", "\u00a0") + f" | {c} |" for a, b, c in REC)
+assert v["kp_h1_2025"] == "29" and v["kp_h1_2026"] == "77"
+v["ar_multiple"] = f"{quarterly['2026Q3']['accounts_receivable'] / quarterly['2025Q4']['accounts_receivable']:.1f}"
 assert max(float(c) for a, b, c in REC[:-1]) == float(v["test_m_level"])
 write_csv("table_tests_record.csv", ["half_year", "south_korea_pct_of_rise_in_sales_outside_china", "memory_pct_of_machine_sales", "rise_in_sales_outside_china_eur_bn"],
           [[a, "" if b == "–" else b, c, {"H1 2024": "-" + v["exc_fall_h1_2024_bn"], "H1 2025": v["kp_h1_2025_rise_bn"], "H2 2025": v["kp_h2_2025_rise_bn"], "H1 2026": v["kp_h1_2026_rise_bn"]}.get(a, "")]

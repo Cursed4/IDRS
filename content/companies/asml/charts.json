@@ -141,14 +141,9 @@
    "note": "2025 to 2026, € million, CSV"
   },
   {
-   "file": "table_elsewhere_share.csv",
-   "label": "Table: elsewhere's share on every measure",
-   "note": "2023 to 2026, per cent, CSV"
-  },
-  {
    "file": "table_tests_record.csv",
-   "label": "Table: the three test statistics on their own past",
-   "note": "2024 to 2026, per cent, CSV"
+   "label": "Table: the two test statistics on their own past",
+   "note": "2023 to 2026, per cent, CSV"
   },
   {
    "file": "financials_five_years.csv",

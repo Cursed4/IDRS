@@ -185,3 +185,9 @@ Asked for by more than one reviewer in round 9:
 - All five: a table built in the script before its inputs were final contradicted the text; ask for an automatic cross-section consistency check (the build could assert that every number in a test table also appears in the text that derives it).
 - Designer: long derivations could sit behind a native `<details>` disclosure ("How the lines were set"); the oxblood accent means different things in consecutive charts (China, then memory); tables of short content at 884px leave numbers far from labels; 88-character lines at 1440.
 - Tutor, finance, economist: rigorous sourcing "well above typical student or sell-side work"; verdict machinery "needs pruning, not more clauses".
+
+## ASML round 18 (17 December 2026, run 17)
+- Designer: the fold-out works (keyboard focus, 44px row) but the most important caveats should stay visible, with only the arithmetic folded; at 320 the five-year table hides FY23 although texts quote it (consider a scrolling table with a fixed first column for `.tbl.years`); the class chart's bold second labels run together at 320; the lead chart's right edge (956px) does not line up with body figures (1012px); a fold-out "+" sits on the second line when the summary wraps.
+- Fact-checker: "numbers unusually clean"; strip, tests and fold-out consistent to the decimal.
+- Finance: discipline impressive; risk of depth on narrow statistics at the expense of judgement on what matters for the company.
+- Tutor and economist: rigorous and honest; dense for a newcomer; the fold-out needs a patient reader.

@@ -400,3 +400,25 @@ Main points:
 - **Designer (7.3).** The table contradiction; about 24 phone screens at 390 and 38 at 320: put the derivations behind a "How the lines were set" disclosure or on the data page; standfirst to two sentences so the lead chart fits the phone's first screen; oxblood means China in one chart and memory in the next; tables of short content at 884px.
 
 Corrected in the draft after the round (not reviewed): the tests table rebuilt after the v17 lines (`table_tests17`, asserted); buy-backs and dividends from the nine-month column (€6,148m; €8,525m), typed into raw_asml_other.csv; the €19.0bn described as full-year midpoint less nine months; elsewhere's −12% beside 34% and 78%; "can then only fail or stay undecided"; receivables sentence softened; "rests on memory makers"; the joint-fall chance flagged for small moves; class chart title "in their latest year".
+
+## Round 18 (17 December 2026, v18, run 17)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.0 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.8 |
+| Fact-checker | 9.0 |
+| Editorial and visual designer | 8.2 |
+| **Average** | **8.1** (8.12) |
+
+Not published: average below 9.0 and two scores below 8.0. **No figure mismatch** (the fact-checker recomputed about 60 figures with its own code, checked raw rows against the PDFs and found every quote; the other four found none either). Best average so far to two decimals (v7 8.10).
+
+What changed from v17 to v18: a pruning rewrite. Two tests (South Korea's part of the second-half rise outside China; memory's share of machine sales); the elsewhere test and the quarterly condition dropped; the derivations, lumps, China caveats and the record table moved into a native fold-out ("How the lines were set, and what could mislead"); net cash estimated (€10,037m); memory's half-year range (22.5% to 49.8%) as a risk; memory drawn in a different line style from China; 17,458px at 390 (v17 about 24 phone screens, v18 about 21).
+
+Main points:
+- **Economist (7.8).** Test 2 can pass mechanically (China all logic and below about €1.5bn): give it a void rule. The strip's reply argues from the first half; say how big a swing test 1 catches (fails if South Korea's second-half sales grow under about 25% on the first half while sales outside China grow about 46%). Taiwan and South Korea in step with elsewhere flat gives 48.6%, inside the band: say so beside the broad-base account. Give the €3.1bn within-guidance lump as well as €4.3bn on top. Note the Korea–memory co-movement survives controlling for China (0.87). Claim mostly persistence.
+- **Finance (7.6).** Narrow, near-consensus view; draw the cash and orders story into the view (long-dated prepayments €3.6bn to €9.3bn; receivables tripled with no factoring; upgrade-led margin; 2026 guidance already at the bottom of the 2030 range of €44–60bn; 30% more capacity planned for 2027). Net cash beside customer prepayments. Rivals' KrF and i-line units rose (214 to 258) while ASML's fell (239 to 132). "Logic's machine count" includes measuring and inspection systems. Label interim (EU-IFRS) balance-sheet figures. Market value an orphan.
+- **Tutor (8.0).** Test a rival (the two largest customers' share against 38.0%); test 1's mildness (about 42% of sales outside China, below 46.6%) belongs in the main text; plainer wording for the disproof and table note; define factoring; "the FY2026 annual report gives" should be "will give".
+- **Fact-checker (9.0).** "Highest share outside China" covers only the five half-years since 2024; the €4.3bn lump puts the total above guidance (say so); "roughly halved" is by whole-percent shares; "under a third" for 31%.
+- **Designer (8.2).** Keep the key caveats visible and fold only the arithmetic; the first-half table's bold row (elsewhere's share) and the rail's "elsewhere" table are leftovers; the record table is mostly dashes; rival accounts as bullets; tense of "gives".
