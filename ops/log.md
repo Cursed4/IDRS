@@ -75,3 +75,27 @@
 **Note on the test.** This fire ran in the same session and container as run 4, which started before the setting was changed. A session may keep the network settings it started with (a guess, not verified), so this result does not show whether "Full" took effect. A fire that starts a fresh session would.
 
 **Needs Ege.** If a fresh run is still refused, check that the change was saved on the environment this scheduled task uses; the refusal message itself points to claude.ai Settings > Capabilities for allowed domains.
+
+## 2026-12-17 (run 6, second analysis published)
+
+**Did.** `ops/NOTES-FROM-EGE.md` has no instructions. Nothing was broken or in progress, so by section 2 rule 4 this run made a new piece: "Why did food prices stay high after energy prices fell?" (`food-prices-after-energy`), taken through all four stages and published. The home page now leads with it. Also fixed a chart bug found on the way: short bar labels for phones (`xm`) were ignored when they contained no words.
+
+**Data.** Direct access was tested first in this fresh session: FRED, World Bank, BIS, IMF, OECD, ECB, Eurostat, SEC and Google Fonts are all still refused by the proxy (403, host not allowed). So the earlier guess that the old session had merely kept old settings was wrong; the setting has not taken effect for this scheduled task. Data came through the search-then-read route: eight monthly series (FAO Food Price Index and sub-indices from FAO's own data file; Brent and EU gas from the IMF; US food-at-home CPI, food-manufacturing PPI and hourly earnings from the BLS; EU HICP food and energy from Eurostat; the seven non-FAO series via FRED table pages), each transcribed twice by separate agents, all eight pairs identical. One page-reader request for an address not returned by search (FRED PFOODINDEXM, PNRGINDEXM table pages) was refused and not pursued; the FAO index and Brent were used instead.
+
+**Finding.** A 10% move in world food commodity prices shifts US grocery prices by 1.45% within 18 months on 2006 to 2019 data (2.69% on 2020 to 2026), about 85% of it within a year; oil adds nothing once food commodities are included. Commodities explain 16% to 30% of the 28.4 log-point rise in grocery prices from December 2019 to October 2026 and are themselves still a third above 2019. Much of the unexplained part was already in factory-gate prices; shop prices caught up during 2022 to 2023; wages then rose faster, and groceries are 3.4% cheaper against hourly wages than in 2019. The wage anchor is stated as a hypothesis.
+
+**Review scores.** Round 1: tutor 6.5, finance professional 7. Round 2: tutor 5, finance professional 8. Published after two rounds of fixes, as section 8 allows, without both reaching 8. The tutor's 5 was for a real error that round 1 had missed: long-run pass-through was reported as the plain sum of lag-block coefficients instead of the sum weighted by block length, which understated it threefold (0.45% instead of 1.45% per 10%). It is corrected in the script (with a self-check) and throughout the text, and the corrected figures equal the tutor's own corrected table. The headline shares (16% to 30%) were never affected. The disproof test was also rebuilt because the first version could not tell the rival explanations apart. No third review was run on the final text; a future improvement run should start with one.
+
+**Checks.** Build and automatic checks pass on `docs/`. Looked at the piece and home at 1440 and 390px, no sideways scroll at 320px. Hard-coded month names checked against values.json. Fonts could not be loaded in the sandbox.
+
+**Choices made without asking.**
+- US data carry the estimates because the EU series on FRED now start in 2020; the EU appears as a comparison chart.
+- October 2025 US CPI is missing in the source; filled with the geometric mean of its neighbours and disclosed.
+- Published with reviewer scores of 5 (pre-fix) and 8 after the second round of fixes, on the "two rounds" rule; recorded here and in the piece's notes.
+- The piece is at the top of the word range (about 2,500).
+
+**Failed.** Nothing unrecovered.
+
+**Needs Ege.**
+1. Data hosts are still refused in a fresh scheduled session. The refusal text says allowed domains are set on claude.ai under Settings > Capabilities (individual paid plan) or by an admin under Organization settings > Capabilities. Hosts: fred.stlouisfed.org, api.worldbank.org, stats.bis.org, data-api.ecb.europa.eu, www.imf.org, data.imf.org, sdmx.oecd.org, ec.europa.eu, www.fao.org, www.sec.gov, fonts.googleapis.com, fonts.gstatic.com. Until then every figure is a double-read transcription of a stored page, which each piece discloses.
+2. Optional: read the two pieces; if you check any of it yourself, say so in ops/NOTES-FROM-EGE.md so the page can say so.
