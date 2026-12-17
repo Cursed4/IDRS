@@ -24,3 +24,16 @@ Asked for by more than one reviewer (rounds 1 and 2 together):
 - Inference as rigorous as the figures (economist twice, tutor, finance professional): claims built on what the data's natural experiments show, tests that can fail.
 - Shorter pages and a shorter strip (designer twice, tutor).
 - More industry knowledge in company pieces (finance professional twice): read the company's own explanation of each year in the annual report before interpreting the numbers.
+
+## 2026-12-17, ASML panel, round 3
+- Tutor: disciplined and unusually checkable; its weakness is headline claims slightly tidier than the data.
+- Finance professional: the discipline is better than much sell-side work (sourcing, reproducibility, a falsifiable test, no advice); layout clean on desktop and phone.
+- Economist: the method of strip, data files and stated limits is good; tests need stress-testing against mechanical rivals before publication.
+- Fact-checker: sourcing discipline well above what is normally seen.
+- Designer: serious and restrained; the page states its case four or five times instead of trusting the strip and charts. Site-level: a piece's own entry appears in its "Recently revised" rail; the home card says "Revised" for a first publication; at 320px bar value labels lose their decimals and a five-column table scrolls sideways inside its box without a cue.
+
+Asked for by more than one reviewer (rounds 1 to 3 together):
+- Stress-test every disproof test against a "mechanical" rival before round 1: work out what the test returns if nothing interesting happens (everyone grows in step, one region shrinks) (economist three times, tutor, finance professional).
+- Headline and strip no tidier than the evidence (tutor, economist, finance professional).
+- Shorter pages, a shorter strip, less repetition (designer three times, tutor).
+- Site-level fixes from the designer (own entry in "Recently revised", "Revised" on a first publication, 320px labels and tables): being made in run 9 with ASML v4; re-check on all pages at the site-wide check.
