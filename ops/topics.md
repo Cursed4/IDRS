@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Company deep dive: ASML (`content/companies/asml/`, draft). Five of 20 panel rounds used (best 8.1); v6 planned in its notes.md; see ops/current.md.
+- Company deep dive: ASML (`content/companies/asml/`, draft). Seven of 20 panel rounds used (best 8.1, three times); v8 planned in its notes.md; see ops/current.md.
 
 ## Analyses: queue
 - Is the world really trading less, or only trading fewer goods? (suggested first: one source, World Bank WDI, annual, world aggregate)
@@ -29,6 +29,9 @@
 - Raised by the ASML piece (run 9): does sold-out capacity hide demand? When a monopolist rations machines, sales by place show allocation, not demand. A test would need order or backlog data by region, which ASML does not publish; park unless a source appears.
 - Raised by the site-wide check (run 10): how far can the first print of a price index be trusted? The factory-gate food series was revised for four months between 1 and 17 December 2026, enough to move a published figure from 34.1% to 34.2%. ALFRED (alfred.stlouisfed.org, reachable) keeps every vintage of US producer and consumer price series: measure the size and direction of revisions, and whether first prints are biased.
 - Raised by the site-wide check (run 10): was the long fall in grocery prices against wages before 2020 one trend or two? Endpoint to endpoint it is 1.0% a year (January 2005 to December 2019); a fitted trend gives 0.73%. Better as part of the food piece's next revision than a new piece.
+- Raised by the ASML piece (run 11): have chip subsidies moved where chip-making machines go? Machine sales shipped to the United States and Japan were 12% of ASML's in FY2023, 21% in FY2024, 17% in FY2025 and about 16% in the year to June 2026, while Europe went from 4% to nil. A cross-company test needs the regional sales of the other large equipment makers (Tokyo Electron's site answers the shell; Applied Materials' and Lam's did not) and the dates of subsidy awards from official sources.
+- Raised by the ASML piece (run 11): do customers' prepayments lead equipment sales? ASML's cash from operations was 2.4 times net income in the third quarter of 2026 and its long-dated contract liabilities rose €5.7bn in a quarter; its fourth quarters supply most of each year's operating cash. Quarterly statements back to 2022 are already in the data folder.
+- Raised by the ASML piece (run 11): is the fourth quarter different? Sales outside ASML's three main markets took 38% and 29% of machine sales in the last quarters of 2024 and 2025 and 10% to 26% in other quarters. Better as part of the ASML piece when FY2026 is published than as a piece of its own.
 - Raised by the food piece: do wages follow prices or prices follow wages? Cross-country test with OECD unit labour costs and consumer prices.
 
 ## Companies: queue

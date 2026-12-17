@@ -96,3 +96,17 @@ Asked for by more than one reviewer in round 6:
 - "Not published" must not be written for something merely absent from the documents used (tutor, finance professional, economist, fact-checker): corrected in v7; a writing rule.
 - Narrow tables should keep to the text width (designer; the same point was made about stretched tables in round 4): done in the shared code in run 11 (`.tbl.narrow`, tables of up to three columns whose data columns are numeric). It reaches the published pages at the next rebuild of `docs/`; check their tables then.
 - Year labels under a named-point axis ran together on a 320px chart ("232024"): fixed in the shared chart code in run 11 (found while checking v7, not by a reviewer).
+
+## 2026-12-17, ASML panel round 7 (v7, run 11): opinions on the site as a whole
+
+- **Tutor (8.3):** "disciplined, with downloadable data and falsifiable cards on the home page; I would take it seriously." A residual category ("everywhere else") must be broken into its parts before a claim is built on it. Robustness figures (a correlation without its last two points) should be given for every correlation or for none.
+- **Finance professional (8.2):** sourcing discipline "better than most junior notes"; a company page should explain margin and cash as carefully as it explains the thesis.
+- **Economist (7.4):** "unusually candid and reproducible to the digit; its weakness is treating a half-marked test as severe." When part of a test period is already observed, state the break-even for the part still to come.
+- **Fact-checker (8.9):** "the raw-file-to-PDF trail is the best I have checked." A percentage beside two rounded figures must be recomputable from them (again); quote a derived share to the precision its inputs allow.
+- **Designer (7.7):** "a careful analyst's notebook that needs an editor to cut a quarter of it." A chart must label every number its title states; a count in a title must be countable from what is drawn; one noun for one thing.
+
+Asked for by more than one reviewer in round 7:
+- Label on the chart every number the chart's title states (designer; the economist and fact-checker made the same point about the mixed bases in the lead title): needs point labels in the shared chart code; planned for ASML v8 (`content/companies/asml/notes.md`), then available to every piece.
+- Split a residual into its parts (tutor, economist): a writing rule (ops/lessons.md).
+- State the precision of derived figures and the break-even of a part-observed test (economist, tutor, fact-checker): a writing rule.
+- The five-year table hides its newest column at 320px (designers in rounds 3, 4, 6 and 7): still open; the table scrolls inside its box with a cue. To settle in ASML v8 (four years on the narrowest phones, or shorter labels).

@@ -1242,6 +1242,18 @@ assert v["second_24"] == "13.9" and v["second_25"] == "14.1"
 # "about three times or more" for each place's quarterly range
 assert all(float(v[f"q_{nm}_ratio"]) >= 2.9 for nm in ("taiwan", "korea", "china"))
 
+# after round 7: figures a reader can redo from what is displayed
+v["b_rest_fy_rise_23_25_m"] = n0(rest_m["2025"] - rest_m["2023"])
+v["b_sys_rise_23_25_m"] = n0(annual["2025"]["systems"] - annual["2023"]["systems"])
+assert round(100 * round(rest_m["2025"] - rest_m["2023"]) / round(annual["2025"]["systems"] - annual["2023"]["systems"])) == int(v["g_rest_pct_fy23_25_machines"])
+v["guide_mid_bn"] = f1((g_lo + g_hi) / 2)
+v["q_roa_q4_25"] = f"{QP['2025Q4']['share']['Rest of Asia']:.0f}"
+assert int(v["q_us_q4_25"]) + int(v["q_japan_q4_25"]) + int(v["q_roa_q4_25"]) == int(v["q_rest_q4_25"])
+assert int(v["q_us_q4_24"]) + int(v["q_japan_q4_24"]) == int(v["q_rest_q4_24"])
+write_csv("chart_classes_2025.csv", ["class", "label", "short", "share_of_asml_system_sales_pct", "asml_units", "canon_and_nikon_units"],
+          [[t[0], f"{t[0]}|rivals: " + (f"{int(t[4] + t[5])} sold" if t[4] + t[5] else "none reported"), f"{SHORT2[t[1]]}|rivals {int(t[4] + t[5])}",
+            int(bd["2025"]["technology"][t[1]]), int(t[3]), int(t[4] + t[5])] for t in TECH])
+
 # ------------------------------------------------------------------ market value
 price = rows("raw_asml_share_price.csv")
 last = price[-1]
