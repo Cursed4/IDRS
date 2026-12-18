@@ -238,3 +238,26 @@ Main points:
 - **Tutor, finance:** the strongest objection to the headline is the price measure (in dollars the others' ratio rose; national accounts rise), not the building slump; it belonged in the strip.
 - **Finance, tutor, economist:** rising raw-material tonnes do not rule out a building slump (steel exports, stockbuilding, coal policy); test chapters tied to construction and manufactures directly (economist: wood −27%, iron and steel articles −14%, vehicles −45%, plastics −21%, organic chemicals −14%, instruments −23% in dollars 2019–25). Finance: name foreign export controls as a rival.
 - **Designer, economist, tutor:** "since 2021 … 16.1% … 8.4%" were 2022–25 figures; Background's 2.7% a year is national accounts (goods and services), which Limits said the page did not use; date ranges break on phones; the second chart's title ran to three lines.
+
+## Round 12 (18 December 2026, run 23, v12)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 6.3 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.54** |
+
+Not published (below the bar). **No figure mismatch** against the raw files (fact-checker: every number in the strip, both tables, both charts and the alt text; World Bank and Comtrade rows checked against the APIs). v12 led with China: import volume +10.1% against real GDP +33.1% over 2019–25; in dollars a $205bn import shortfall against keeping the 2019 share of GDP, $243bn of it in four groups of manufactures; the world's goods fall at constant prices shown as a question of Europe's price indices (EU 75.3→62.8 on UNCTAD, national accounts 75.4→100.1).
+
+Main points:
+- **Economist, finance: an HS-edition break.** HS 2022 moved flat-panel display modules from 9013 (chapter 90) to the new heading 8524 (chapter 85): 9013 was $26.9bn in 2021 and $3.0bn in 2022; 8524 $39.8bn in 2022 and $38.4bn in 2025. With consistent headings instruments change about 0% to +14% (shortfall $20–34bn, not $59bn) and machinery and electrical about +22–24% (shortfall $67–81bn), which undercuts the export-controls reply. The four-group total is unaffected.
+- **Tutor, economist: "raw materials kept pace" is true only against total import volume.** Against real GDP (+33.1%) four of the six lag in tonnes (crude +14.5, LNG +14.8, iron ore +19.4, soya +26.3); say "lagged output less than manufactures". Fuels (chapter 27) alone fell short (+$23bn); the negative bars are ores, copper and gold (price-driven; gold $37bn of the −$63bn "metals" bar). Show fuels and gold separately.
+- **Tutor, economist, fact-checker: "since 2019" is a continuation, not a break.** Manufactured imports fell 18.6→7.8% of GDP over 2005–19 (about 6% a year) and 7.8→6.5% over 2019–25 (about 3% a year); flat 2019–21 and since 2023. Import volume grew 0.44 times as fast as real GDP over 2013–19 and 0.40 over 2017–23. The shortfall is $90bn for 2019–24 against $205bn for 2019–25. The volume gap opens after 2021. Drop "stronger" beside Kee and Tang.
+- **Economist, tutor, finance: the test.** Its investment condition never binds (investment grew more than half of real GDP in all 19 spans); it passed in the 2013–16 slump; add a condition on manufactures or product mix (finance: manufactures below 6.5% of GDP in 2026–27 while raw-material tonnes grow), or mirror data from Japan, Korea, Germany.
+- **Finance, economist: answer size with a number:** China's share of world GDP in dollars was 16.4% in both 2019 and 2025.
+- **Fact-checker:** the "shift of output towards China" (1.6) is mostly the EU's falling share (1.18) against China's rise (0.70) and the rest (−0.26). Bar subtitle reads as ×0.339 (say ×1.339). Goods 49.0 plus services 12.1 exceed the 58.7 total with no word on the different sources (also designer). Bar alt text names four groups above zero, six are. HS 71 is gold, stones and jewellery; "all other chapters" includes HS 99 ($11bn).
+- **Designer:** phone bar labels collide at 320px ("Raw" includes food); bar colours unexplained; the page reads as two essays (world, China) under one title; the lead chart title reads off values instead of making the point.
+- Supporting evidence the page does not yet show (economist): car imports (8703) halved, $47.1bn to $23.1bn; polyethylene (3901) −21%; chip-making tools (8486) $26.4bn to $50.3bn (stockpiling ahead of controls?). UNCTAD's France index implies export unit values in dollars +65% over 2015–25 against a GDP deflator +23%.

@@ -264,3 +264,27 @@ Asked for by more than one reviewer (rounds 9 and 10):
 - Tables need titles that state the finding, like charts (designer round 9; tutor).
 - Home-page sparkline units must match the sentence beside it (designer and fact-checker round 10: dollars beside a 2015-prices sentence).
 - A draft page shows "Published 17 Dec" above data read on 18 Dec (finance round 9, economist round 10): set the date at publication.
+
+## 2026-12-18, world-trade panel, round 11 (run 23)
+- Tutor: unusually honest work for a public site; I would trust it; prose clean but dense, the strip needs two readings.
+- Finance professional: disciplined, sourced, reproducible, no advice, well designed; it now needs to rank its own objections by how damaging they are, not by how easy they are to answer.
+- Economist: standards well above average (scripts, rounding asserts, several price bases, dated tests); that makes the weak point (a measurement artefact footnoted in Limits) easier to see.
+- Fact-checker: almost every number reproduces to the decimal; downloadable data and scripts are the site's strongest asset; claims reach further than the chosen bases.
+- Designer: serious, consistent, properly sourced; main weakness is prose density, not rigour; date ranges break on phones.
+
+Asked for by more than one reviewer (round 11):
+- Put the most damaging objection in the strip, not the easiest to answer (finance, tutor).
+- Year ranges such as "2006–08" must not break inside table headers or text on phones (designer, finance): a word joiner after the dash in every period label, or `white-space: nowrap` on numeric column headers (site.css). Done by hand for the bases table in run 23; a shared fix is due at the site-wide check.
+- Long chart titles that repeat every end label (designer; earlier rounds too).
+
+## 2026-12-18, world-trade panel, round 12 (run 23)
+- Tutor: credible and restrained; downloads, SOURCES.md and rebuildable scripts beat most think-tank notes; the page reads as two essays under one headline.
+- Finance professional: unusually disciplined (strip, scripts, data, honest limits); clean on desktop and phone; phone bar labels cryptic.
+- Economist: good discipline; the pipeline should check for HS-edition breaks before grouping chapters.
+- Fact-checker: data, scripts and source dates reconcile exactly, which is rare.
+- Designer: consistent and serious; the approved design is used well on desktop and tablet, let down by bar charts on narrow phones.
+
+Asked for by more than one reviewer (round 12):
+- Bar charts with more than about six bars need readable phone labels (designer, finance, tutor): a horizontal-bar option in site.js for phones, or fewer bars. For the site-wide check.
+- A clause wherever goods and services are given beside a total from another source (designer, fact-checker).
+- Explain highlight colours in bar charts (designer).

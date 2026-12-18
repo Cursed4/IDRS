@@ -540,3 +540,25 @@
 **Failed or not found.** Nothing failed. The World Bank API answered quickly.
 
 **Needs Ege.** Nothing is blocked. For your information: after ten of twenty rounds world-trade scores 7.3 to 7.8. Every reviewer now finds the arithmetic clean; they mark down labels that run ahead of the decomposition, and a China test that cannot separate import replacement from the building slump. Separating them needs China's imports by product (UN Comtrade), which run 23 will try.
+
+## 2026-12-18, run 23: world-trade v11 and v12, panel rounds 11 and 12 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Rule 2 applied: world-trade is in progress, so the site-wide check (due by count) waits. The run started at 02:34 UTC.
+
+**Did.**
+- **New data: UN Comtrade** (public preview API, no key): China's annual imports by HS chapter, 2005–25, and six raw materials (iron ore, crude oil, bituminous coal, soya beans, LNG, copper ore) with weights. `fetch.py --comtrade` writes `raw_comtrade_china_imports.csv`; chapter totals agree with the WDI's merchandise imports within 0.5%. The API rate-limits after about 40 quick calls (429); the script retries.
+- **v11:** headline on the other economies' goods ratio at 2015 prices against a size benchmark (46.5→43.4% where size predicts 46.5), their part of the world's goods fall on six bases and four price years, raw-material tonnes against China's import volume. **Round 11: 7.20** (tutor 7.6, finance 7.3, economist 5.4, fact-checker 8.1, designer 7.6). **One figure mismatch** (52% for 53%, from rounded dollar ratios the page did not show). The economist showed that the others' fall is the EU's on UNCTAD's unit-value volumes, which the EU's own national accounts (75.4→100.1% of GDP, 73.9→95.0 without Ireland) and dollar values (66.5→78.1) contradict; confirmed this run. The headline was dropped.
+- **v12:** leads with China. Import volume +10.1% against real GDP +33.1% (2019–25). In dollars, imports fell $205bn short of keeping their 2019 share of GDP; chemicals and plastics, vehicles, instruments and machinery account for $243bn, while food, ores and fuels, base metals and gold grew faster than GDP. The world's constant-price goods fall is presented as a question of Europe's price indices (split: EU −2.4, China −1.4, rest +0.5, shift of output −1.6 points). Size benchmark, bases tables and price-base table removed with their files. **Round 12: 7.54** (7.6, 7.6, 6.3, 8.4, 7.8). **No figure mismatch.** Main points: an HS-2022 reclassification (display modules from chapter 90 to 8524 in chapter 85) inflates the instruments bar and deflates machinery; "raw materials kept pace" holds against import volume but not against real GDP; "since 2019" is a continuation of a 20-year fall in manufactured imports, not a break. The v13 plan is in `ops/current.md`.
+- Shared code: reference lines (`ybase`) in charts are now drawn in slate, not ink (`templates/assets/site.js`, asked for in round 10). This also changes the food piece's charts when `docs/` is next built.
+- `_review/world-trade/scores.md`, the piece's notes.md, `ops/site-feedback.md`, `ops/topics.md` (three new questions) and `ops/lessons.md` updated.
+
+**Review scores.** Rounds 1 to 12: 7.48, 7.74, 7.80 (v3, best), 7.64, 7.38, 7.44, 7.34, 7.66, 7.66, 7.50, 7.20, 7.54 (bar: average 9.0, none below 8.0, no mismatch). Not published. Eight rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Dropped the v11 headline (the others against size) after round 11 and moved the piece's claim to China's imports; the earlier claims are in git history and `_review/world-trade/v11`.
+- Two rounds this run, then stopped, as in earlier runs.
+- Pushed to `main` (the prompt's instruction) and to the session branch.
+
+**Failed or not found.** Nothing failed. Comtrade answered 429 twice and the retry worked. Comtrade weights are partial in some years (China's iron ore in 2023), so the tonnage table uses 2019 and 2025.
+
+**Needs Ege.** Nothing is blocked. For your information: twelve of twenty rounds are spent on world-trade without reaching 9.0 (best 7.80). Round 12 found no wrong figure; reviewers mark down how far the words reach and the test's power. If no version reaches the bar by round 20, the owner's rule publishes the best version whose round found no mismatch.
