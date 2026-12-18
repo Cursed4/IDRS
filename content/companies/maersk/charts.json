@@ -76,8 +76,8 @@
   {
    "id": "mix",
    "type": "bar",
-   "title": "Terminals made {{v:es_terminals}}% of Maersk's 2025 segment profit from {{v:rs_terminals}}% of revenue; logistics {{v:es_logistics}}% from {{v:rs_logistics}}%",
-   "sub": "Share of the three segments' combined revenue (${{v:seg_rev_2025}}bn, before eliminations) and of their combined operating profit (EBIT, ${{v:seg_ebit_2025}}bn), fiscal year 2025, per cent.",
+   "title": "In 2025, a weak year for Ocean, Terminals made {{v:es_terminals}}% of Maersk's segment profit from {{v:rs_terminals}}% of revenue; logistics {{v:es_logistics}}% from {{v:rs_logistics}}%",
+   "sub": "Share of the three segments' combined revenue (${{v:seg_rev_2025}}bn, before eliminations) and of their combined operating profit (EBIT, ${{v:seg_ebit_2025}}bn), fiscal year 2025, per cent. Terminals' share of segment profit in other years: {{v:te_share_years}}.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbook Q1 2025 to Q3 2026 (segment revenue and EBIT, sum of the four quarters of 2025); shares computed here. Fetched 18 Dec 2026.",
    "alt": "Bar chart comparing each segment's share of Maersk's 2025 revenue and operating profit: Ocean {{v:rs_ocean}} and {{v:es_ocean}} per cent, Logistics and Services {{v:rs_logistics}} and {{v:es_logistics}} per cent, Terminals {{v:rs_terminals}} and {{v:es_terminals}} per cent.",
    "file": "chart_mix_2025.csv",

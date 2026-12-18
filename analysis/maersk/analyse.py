@@ -477,27 +477,53 @@ for (b_, l_), vals in D.items():
     if b_ == "Group" and l_ in ("Underlying EBIT", "Underlying EBIT3"):
         uebit.update(vals)
 assert round(uebit["2026-Q3"]) == rep["underlying_ebit_q3_2026"]
-v["q3q4_hist"] = ", ".join(f"{100 * (uebit[y + '-Q4'] / uebit[y + '-Q3'] - 1):+.0f}%".replace("-", "\u2212") for y in ("2022", "2023", "2024", "2025"))
+v["q3q4_hist"] = ", ".join(f"{100 * (uebit[y + '-Q4'] / uebit[y + '-Q3'] - 1):+.0f}%".replace("-", "\u2212") for y in ("2021", "2022", "2023", "2024", "2025"))
+v["q4_lo_m"] = n0(rep["guid_nov_ebit_lo"] * 1000 - u9)
+v["q4_hi_m"] = n0(rep["guid_nov_ebit_hi"] * 1000 - u9)
+v["q4_mid_m"] = n0((rep["guid_nov_ebit_lo"] + rep["guid_nov_ebit_hi"]) * 500 - u9)
+v["uq3_m"] = n0(rep["underlying_ebit_q3_2026"])
 v["q4_imp_lo"] = f"{100 * ((rep['guid_nov_ebit_lo'] * 1000 - u9) / rep['underlying_ebit_q3_2026'] - 1):+.0f}".replace("-", "\u2212")
 v["q4_imp_hi"] = f"{100 * ((rep['guid_nov_ebit_hi'] * 1000 - u9) / rep['underlying_ebit_q3_2026'] - 1):+.0f}".replace("-", "\u2212")
+# why $400: the median quarter of 2020-25; and the "back under within four quarters of the peak" finding at other lines
+v["median_2025"] = n0(st.median([EPF[q] for q in QS if q < "2026-Q1"]))
+rob = []
+for line_ in (300, 400, 500):
+    ok = all(min(EPF[QS[QS.index(pk) + k_]] for k_ in range(1, 5)) < line_ for pk in ("2022-Q3", "2024-Q3"))
+    rob.append(ok)
+assert all(rob)
+# a cost-of-capital anchor: Ocean's pre-tax discount rate on its invested capital at Q3 2026, per loaded container
+# (2025 volumes), on the earlier depreciation basis, plus the 2026 depreciation effect
+coc = rep["disc_rate_ocean_pretax_2025"] / 100 * ser("Ocean", "Invested capital")["2026-Q3"] * 1e6 / (yr(vol, "2025") * 1000)
+v["coc_ffe"] = n0(coc)
+v["coc_ffe_new"] = n0(round(coc + dep_ffe, -1))
+v["oc_ic_26q3"] = b1(ser("Ocean", "Invested capital")["2026-Q3"])
+# operated fleet capacity (TEU) per loaded FFE in the quarter: higher when ships are tied up
+cpf = {q: cap[q] / vol[q] for q in QS if q in cap}
+v["cpf_26q3"], v["cpf_25q3"] = f"{cpf['2026-Q3']:.3f}", f"{cpf['2025-Q3']:.3f}"
+v["cpf_2025"] = f"{st.mean([cpf[q] for q in QS if q.startswith('2025')]):.3f}"
+# Terminals' share of the three segments' EBIT, each year
+v["te_share_years"] = ", ".join(f"{100 * yr(te_ebit, y) / (yr(oc_ebit, y) + yr(ls_ebit, y) + yr(te_ebit, y)):.0f}% in {y}" for y in YEARS)
+# Ocean: four quarters weaker than third, 2022-25, on profit per container
+v["oc_q4_weaker"] = str(sum(1 for y in ("2022", "2023", "2024", "2025") if EPF[y + "-Q4"] < EPF[y + "-Q3"]))
+# newbuild order against the operated fleet; free cash flow guidance against distributions
+v["nb_share"] = f"{100 * rep['newbuild_ships'] * rep['newbuild_teu_each'] / cap['2026-Q3'] / 1000:.0f}"
 # how often quarters from Q3 2023 to Q2 2026 were under the line: the base rate a pass must beat
 v["calm_share"] = f"{sum(1 for q in QS if '2023-Q3' <= q <= '2026-Q2' and EPF[q] < L(q))} of {sum(1 for q in QS if '2023-Q3' <= q <= '2026-Q2')}"
-# lead chart file, extended to the test quarter
-lead = [[q, f"{EPF[q]}", str(L(q))] for q in QS] + [[q, "", str(PLINE)] for q in ("2026-Q4", "2027-Q1", "2027-Q2", "2027-Q3", "2027-Q4")]
+# lead chart file (to the latest quarter; the test quarter is named in the title)
+lead = [[q, f"{EPF[q]}", str(L(q))] for q in QS]
 write_csv("chart_lead.csv", ["quarter", "ocean_ebit_per_loaded_ffe_usd", "line_usd_per_ffe"], lead)
 # the AR(1) benchmark from other start years
 ar = {}
 for y0 in ("2020", "2021", "2022", "2023", "2024"):
     Qb = [q for q in QS if q >= y0 + "-Q1"]
-    c0_, c1_ = ols([epf[q] for q in Qb[:-1]], [epf[q] for q in Qb[1:]])
-    pr = epf["2026-Q3"]
+    c0_, c1_ = ols([epf_old[q] for q in Qb[:-1]], [epf_old[q] for q in Qb[1:]])
+    pr = epf_old["2026-Q3"]
     for _ in range(5):
         pr = c0_ + c1_ * pr
     ar[y0] = pr
 v["ar1_min"], v["ar1_max"] = n0(min(ar.values())), n0(max(ar.values()))
-v["ar1_n_fail"] = str(sum(1 for x in ar.values() if x >= PLINE))
-v["ar1_from22"] = ", ".join(f"{y}: ${n0(ar[y])}" for y in ("2022", "2023", "2024"))
-assert all(ar[y] < PLINE for y in ("2022", "2023", "2024"))
+v["ar1_22"] = n0(ar["2022"])
+assert all(ar[y] < OLDLINE for y in ("2023", "2024")) and abs(ar["2022"] - OLDLINE) < 10
 # calm quarters on this measure since Q3 2023 (after the Covid spell ended), Q3 2023 to Q2 2026 outside the Red Sea spell
 calm_p = [q for q in QS if "2023-Q3" <= q <= "2026-Q2" and EPF[q] < L(q)]
 v["pcalm_n"] = str(len(calm_p))
@@ -513,6 +539,7 @@ d_ic = ser("Logistics & Services", "Invested capital")["2025-Q4"] - ser("Logisti
 v["ls_d_ebit"], v["ls_d_ic"], v["ls_inc_ret"] = n0(d_e), b1(d_ic), f"{100 * d_e / d_ic:.1f}"
 v["dr_oc"], v["dr_ls"] = f"{rep['disc_rate_ocean_pretax_2025']:.1f}", f"{rep['disc_rate_ls_pretax_2025']:.1f}"
 v["hr_25"], v["hr_24"] = f"{rep['ocean_headroom_2025']:.1f}", f"{rep['ocean_headroom_2024']:.1f}"
+v["hr_dr"] = f"{rep['ocean_headroom_disc_change']:.1f}"
 v["te_rev_108"] = n0(rep["te_reversal_q3_2025"])
 # what the line means in dollars: line x the average loaded volume of the last four quarters
 vol4 = st.mean([vol[q] for q in QS[-4:]])

@@ -35,3 +35,12 @@ Tutor 8.1, finance 7.9, economist 7.4, fact-checker 8.6, designer 8.2.
 - Finance: charters and leases (416 chartered, 338 owned); Logistics on EBITA; Maersk's own ROIC; peers on profit per unit.
 - Designer: "The test" buried as an h3; draw the test quarter on the lead chart; 2023 hidden at 320px; ZIM title; $bn ticks.
 - v5: refit on one basis (break-even $2,166; rate at the line $2,687); test excludes Ocean impairments and reversals; lead chart carried to Q4 2027; plateau stated with numbers; congestion as the 2026 mechanism; hubs revenue; demand rival "not ruled out" with market figures; charters, Maersk's ROIC, ratings in the data file; Logistics from 2021 and from 2023; all fact-check slips fixed.
+
+## Round 5 (run 37): v5, average 7.90
+Tutor 8.2, finance 7.9, economist 7.6, fact-checker 8.4, designer 7.4.
+- Mismatch (fact-checker, tutor, finance): slope quoted 0.78 (unadjusted fit) beside a break-even and rate from the adjusted fit (slope 0.77). Designer: Q4 implied change and midpoint not redoable from the displayed billions (house rounding rule).
+- Economist: the line has no economic anchor (cost-of-capital level about $263 a container on Ocean's 9.8% pre-tax rate); count from the first quarter first (1 of 2 at any line $300-800 and horizon 4-9); AR(1) mixed bases ($212 to $814 on one basis, $398 from 2022); include 2021 in the Q3-to-Q4 comparison (+16%); slower fleet growth belongs in the hypothesis.
+- Finance: fleet growth was 8% and 10% when the earlier spells faded, 5.1% now: the untested rival; Terminals' 45% share is a trough-year figure (3% in 2022, 20% in 2024); headroom and +0.2 points.
+- Tutor: Hormuz condition belongs in the strip; why $400; two fits mixed.
+- Designer: lead chart labels collide at 768-1279px with the line carried to 2027; "The test" buried; 2023 hidden at 320px (site-wide CSS); long last third.
+- v6: slope 0.77 from the adjusted fit; Q4 in millions; AR(1) on one basis; cost-of-capital anchor ($263, about $320 on the 2026 basis) and weak-pass band; first-quarter count in the strip; Hormuz in the claim; "Fewer new ships" as a rival; 2021 in the Q3-to-Q4 list; Terminals' share by year on the mix chart; headroom and +0.2 points; "The test" as its own section with numbered points; lead chart back to Q3 2026.
