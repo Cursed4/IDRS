@@ -8,6 +8,7 @@ All from the IMF's public SDMX 2.1 API (https://api.imf.org/external/sdmx/2.1), 
 Writes raw_*.csv into docs/data/central-bank-gold/. Standard library only. Run from the repository root:
 
     python analysis/central-bank-gold/fetch.py
+    python analysis/central-bank-gold/fetch.py --wgc   # World Gold Council quarterly estimates (see wgc())
 """
 import csv
 import io
@@ -67,5 +68,54 @@ def main():
     write("raw_imf_country_names.csv", ["code", "name"], sorted(names))
 
 
+# World Gold Council, Gold Demand Trends: each release's public web page carries a table of the last five quarters
+# (or, in full-year releases, the two years and two fourth quarters) with "Central banks & other inst." in tonnes.
+# Releases from Q1 2023 on are read (the 2022 pages carry no such table). An industry estimate, not primary data:
+# used only to compare with what central banks report. Pages are cached in analysis/central-bank-gold/_cache/.
+GDT = "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-"
+RELEASES = [f"{q}-{y}" for y in (2023, 2024, 2025) for q in ("q1", "q2", "q3", "full-year")] + ["q1-2026", "q2-2026", "q3-2026"]
+
+
+def wgc():
+    import html
+    import time
+    cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cache")
+    os.makedirs(cache, exist_ok=True)
+    out = []
+    for order, rel in enumerate(RELEASES, 1):
+        path = os.path.join(cache, f"gdt-{rel}.html")
+        if not os.path.exists(path):
+            with urllib.request.urlopen(GDT + rel, timeout=60) as r, open(path, "wb") as f:
+                f.write(r.read())
+            time.sleep(1)
+        page = open(path, encoding="utf-8").read()
+        cell = lambda c: " ".join(html.unescape(re.sub(r"<[^>]+>", " ", c)).split())
+        hdr, vals = None, None
+        for tab in re.findall(r"<table.*?</table>", page, re.S):
+            for tr in re.findall(r"<tr.*?</tr>", tab, re.S):
+                cells = []
+                for attrs, c in re.findall(r"<t[hd]([^>]*)>(.*?)</t[hd]>", tr, re.S):   # repeat a cell over its colspan
+                    span = re.search(r'colspan="?(\d+)', attrs)
+                    cells += [cell(c)] * (int(span.group(1)) if span else 1)
+                if hdr is None and len(cells) > 2 and re.fullmatch(r"(Q\d'\d\d|20\d\d)", cells[1]):
+                    hdr = cells
+                if vals is None and cells and "entral" in cells[0]:
+                    vals = cells
+            if vals:
+                break
+        for h, v in zip(hdr[1:], vals[1:]):
+            m = re.fullmatch(r"Q(\d)'(\d\d)", h)
+            if m and v:
+                out.append((f"20{m.group(2)}-Q{m.group(1)}", order, rel, float(v.replace(",", "")), GDT + rel))
+            elif re.fullmatch(r"20\d\d", h) and v:
+                out.append((h, order, rel, float(v.replace(",", "")), GDT + rel))
+    write("ext_wgc_quarterly.csv", ["period", "release_order", "release", "central_banks_and_other_institutions_t", "url"],
+          sorted(out, key=lambda r: (r[0], r[1])))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--wgc" in sys.argv:
+        wgc()
+    else:
+        main()

@@ -629,3 +629,145 @@ put("age_buy_r1", corr(age[0][2], [r["buy"] for r in age[0][1]]), 2); put("age_b
 put("age_prem_r3", corr(age[2][2], [r["prem"] for r in age[2][1]]), 2)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v7: the industry estimate quarter by quarter, and the part nobody reports ----------
+# ext_wgc_quarterly.csv: every World Gold Council release from Q1 2023 to Q3 2026, each quarter as each release gave it.
+# Latest: the most recent release's figure for each quarter. Years 2022-2026 are sums of those quarters (one set of flows,
+# like the reported side), so they can differ from the totals printed in a full-year release.
+WQ = [r for r in csv.DictReader(open(os.path.join(DATA, "ext_wgc_quarterly.csv"))) if "-Q" in r["period"]]
+EST, FIRST = {}, {}
+OWN = {}      # the quarter each release is about (its newest quarter): there a figure is that quarter's first estimate
+for r in WQ:
+    o = int(r["release_order"]); OWN[r["release"]] = max(OWN.get(r["release"], ""), r["period"])
+for r in sorted(WQ, key=lambda r: int(r["release_order"])):
+    EST[r["period"]] = float(r["central_banks_and_other_institutions_t"])
+    if OWN[r["release"]] == r["period"]:
+        FIRST[r["period"]] = float(r["central_banks_and_other_institutions_t"])
+EQ = [r for r in QROWS if r["q"] >= "2022-Q1"]
+assert [r["q"] for r in EQ] == sorted(EST) and len(EQ) == 19
+for r in EQ:
+    r["est"] = EST[r["q"]]
+    r["unrep"] = r["est"] - r["all"]                      # tonnes nobody reported (estimate less IMF-reported)
+    r["unrep_usd"] = r["unrep"] * r["price"] * OZ / 1e9   # at the quarter's average price, US$ bn
+    r["unrep_xt"] = r["est"] - (r["all"] - r["tur"])      # the same with Turkey left out of the reported side
+yr_est = lambda y: sum(r["est"] for r in EQ if r["y"] == y)
+yr_rep = lambda y: sum(r["all"] for r in EQ if r["y"] == y)
+yr_tur = lambda y: sum(r["tur"] for r in EQ if r["y"] == y)
+# yearly table (lead chart): 2010-21 from the Council's stated average, 2022-25 and 2026 January-September from quarters
+rows_w = [["2010-2021", "2010–21, a year", round(sum(pre) / len(pre)), round(W["2010-2021"])]]
+for y in range(2022, 2027):
+    rows_w.append([str(y), str(y) if y < 2026 else "2026, Jan–Sep", round(yr_rep(y)), round(yr_est(y))])
+for row in rows_w:
+    row.append(row[3] / row[2]); row[1] += f"|×{r1(row[4]):.1f}"
+write_csv("table_reported_vs_estimate.csv", ["period", "label", "reported_t", "industry_estimate_t", "estimate_over_reported"],
+          [[a, b, c, d, f"{e:.2f}"] for a, b, c, d, e in rows_w])
+for key, lab, rp, w, x in rows_w:
+    put(f"wgc_{key[:4]}", float(w), 0); put(f"rep_{key[:4]}", float(rp), 0); put(f"wgcx_{key[:4]}", x, 1)
+    put(f"gap_{key[:4]}", float(w - rp), 0)
+xs_post = [x for key, lab, rp, w, x in rows_w[1:5]]
+put("wgcx_min", r1(min(xs_post)), 1); put("wgcx_max", r1(max(xs_post)), 1)
+put("gap_post", sum(w - rp for key, lab, rp, w, x in rows_w[1:5]) / 4, 0)
+put("gap_pre", float(rows_w[0][3] - rows_w[0][2]), 0)
+assert V["rep_2026"] == V["all_2026_9m"]
+# the Council's own full-year totals beside the sums of its latest quarters
+WY = {}
+for r in csv.DictReader(open(os.path.join(DATA, "ext_wgc_quarterly.csv"))):
+    if "-Q" not in r["period"]:
+        WY[r["period"]] = float(r["central_banks_and_other_institutions_t"])   # latest release wins (sorted by order)
+put("fy_2023", WY["2023"], 1); put("qs_2023", yr_est(2023), 1)
+# without Turkey on the reported side
+for y in range(2022, 2027):
+    put(f"wgcxt_{y}", r1(yr_est(y)) / r1(yr_rep(y) - yr_tur(y)), 1) if False else None
+xt = {y: round(yr_est(y)) / round(yr_rep(y) - yr_tur(y)) for y in range(2022, 2027)}
+put("wgcxt_min", min(xt[y] for y in range(2022, 2026)), 1); put("wgcxt_max", max(xt[y] for y in range(2022, 2026)), 1)
+put("wgcxt_2026", xt[2026], 1)
+# unreported, per quarter on average, by year
+def yq(y, key):
+    rs = [r for r in EQ if r["y"] == y]
+    return sum(r[key] for r in rs) / len(rs)
+UROWS = []
+for y in range(2022, 2027):
+    t_, d_, p_ = yq(y, "unrep"), yq(y, "unrep_usd"), yq(y, "price")
+    put(f"u_t_{y}", t_, 0); put(f"u_d_{y}", d_, 1); put(f"u_p_{y}", p_, 0)
+    UROWS.append([str(y) if y < 2026 else "2026, Q1–Q3", f"{t_:.3f}", f"{d_:.3f}", f"{p_:.1f}"])
+# chart: tonnes a quarter by year, with dollars and price in the label
+write_csv("chart_unreported_by_year.csv", ["year", "label", "unreported_t_a_quarter", "unreported_usd_bn_a_quarter", "gold_usd_per_oz"],
+          [[u[0], u[0] + f"|${r1(float(u[2])):.1f}bn at ${round(float(u[3])):,}", u[1], u[2], u[3]] for u in UROWS])
+# since 2024: tonnes and dollars against the price, quarter by quarter
+S24 = [r for r in EQ if r["y"] >= 2024]
+put("n_q24", len(S24))
+put("r24_t", corr([r["price"] for r in S24], [r["unrep"] for r in S24]), 2)
+put("r24_d", corr([r["price"] for r in S24], [r["unrep_usd"] for r in S24]), 2)
+put("r24_txt", corr([r["price"] for r in S24], [r["unrep_xt"] for r in S24]), 2)
+b24, a24 = ols([math.log(r["price"]) for r in S24], [math.log(r["unrep"]) for r in S24])
+put("el24", b24, 2)
+put("r22_t", corr([r["price"] for r in EQ], [r["unrep"] for r in EQ]), 2)
+put("r22_d", corr([r["price"] for r in EQ], [r["unrep_usd"] for r in EQ]), 2)
+d24 = [r["unrep_usd"] for r in S24]
+put("d24_mean", sum(d24) / len(d24), 1); put("d24_min", min(d24), 1); put("d24_max", max(d24), 1)
+t24 = [r["unrep"] for r in S24]
+put("t24_min", min(t24), 0); put("t24_max", max(t24), 0)
+# Q1 2026 at the Council's first estimate (before it moved 186 t to its OTC line)
+q1 = [r for r in EQ if r["q"] == "2026-Q1"][0]
+put("q1_first", FIRST["2026-Q1"], 1); put("q1_latest", q1["est"], 1); put("q1_rev", FIRST["2026-Q1"] - q1["est"], 0)
+alt26 = [(FIRST["2026-Q1"] - q1["all"]) if r["q"] == "2026-Q1" else r["unrep"] for r in EQ if r["y"] == 2026]
+alt26d = [(FIRST["2026-Q1"] - q1["all"]) * q1["price"] * OZ / 1e9 if r["q"] == "2026-Q1" else r["unrep_usd"] for r in EQ if r["y"] == 2026]
+put("u_t_2026_first", sum(alt26) / 3, 0); put("u_d_2026_first", sum(alt26d) / 3, 1)
+q23 = [r for r in EQ if r["q"] in ("2026-Q2", "2026-Q3")]
+put("u_t_2026_q23", sum(r["unrep"] for r in q23) / 2, 0)
+put("u_d_2026_q23", sum(r["unrep_usd"] for r in q23) / 2, 1)
+# revisions: first estimate against latest, for quarters first published in a release read here (Q1 2023 to Q2 2026)
+REV = [(q, FIRST[q], EST[q]) for q in sorted(FIRST) if q < "2026-Q3"]
+put("n_rev", len(REV)); put("n_rev_up", len([1 for q, f, l in REV if l > f]))
+others_rev = [l - f for q, f, l in REV if q != "2026-Q1"]
+put("rev_max_other", max(abs(x) for x in others_rev), 0)
+write_csv("table_wgc_revisions.csv", ["quarter", "first_estimate_t", "latest_estimate_t", "revision_t"],
+          [[q, f"{f:.1f}", f"{l:.1f}", f"{l - f:.1f}"] for q, f, l in REV])
+# the test: the part nobody reports in 2026 Q4 under LINE_U tonnes
+LINE_U = 150
+put("line_u", LINE_U)
+rec22 = [r for r in EQ if r["y"] <= 2025]
+put("n_q2225", len(rec22)); put("n_q2225_over", len([r for r in rec22 if r["unrep"] >= LINE_U]))
+put("n_q24_over", len([r for r in S24 if r["unrep"] >= LINE_U]))
+put("u_q2225_avg", sum(r["unrep"] for r in rec22) / len(rec22), 0)
+p_q4 = (PRICE["2026-M10"] + PRICE["2026-M11"]) / 2
+put("p_q4so", p_q4, 0)
+put("rule_q4", r1(sum(d24) / len(d24)) * 1e9 / (p_q4 * OZ), 0)       # the dollar rule at the Oct-Nov price
+put("line_usd_q4", LINE_U * p_q4 * OZ / 1e9, 1)
+n_d_over = len([d for d in d24 if d >= LINE_U * p_q4 * OZ / 1e9]); put("n_q24_d_over", n_d_over)
+# fold-out table: every quarter since 2022
+def tq(r):
+    return (f"| {r['q'].replace('-', ' ')} | {round(r['price']):,} | {r1(r['est']):,.1f} | {r1(r['all']):,.1f} | "
+            f"{r1(r['est']) - r1(r['all']):,.1f} | {r1(r['unrep_usd']):,.1f} |").replace("-", "−").replace(" Q", " Q").replace("−Q", "-Q")
+lines = ["| Quarter | Gold, $/oz | Estimate, t | Reported, t | Not reported, t | Not reported, $bn |",
+         "|---|---:|---:|---:|---:|---:|"]
+for r in EQ:
+    s = (f"| {r['q'][:4]} Q{r['q'][-1]} | {round(r['price']):,} | {r1(r['est']):,.1f} | {r1(r['all']):,.1f} | "
+         f"{r1(r1(r['est']) - r1(r['all'])):,.1f} | {r1(r['unrep_usd']):,.1f} |")
+    lines.append(s.replace("-", "−"))
+V["table_unrep"] = "\n".join(lines)
+write_csv("table_unreported_quarters.csv", ["quarter", "gold_usd_per_oz", "industry_estimate_t", "reported_t", "turkey_reported_t",
+                                            "not_reported_t", "not_reported_usd_bn"],
+          [[r["q"], f"{r['price']:.1f}", f"{r['est']:.1f}", f"{r['all']:.3f}", f"{r['tur']:.3f}", f"{r['unrep']:.3f}",
+            f"{r['unrep_usd']:.3f}"] for r in EQ])
+# words are figures
+assert V["n_q24_over"] >= 0 and b24 < -0.8, b24
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+# share of the estimate nobody reported, 2022-25, from the yearly figures as printed
+sh = 100 * sum(w - rp for key, lab, rp, w, x in rows_w[1:5]) / sum(w for key, lab, rp, w, x in rows_w[1:5])
+assert sh > 50
+put("unrep_share_2225", sh, 0)
+q3 = [r for r in EQ if r["q"] == "2026-Q3"][0]
+put("q3_rep", q3["all"], 0); put("q3_tur", q3["tur"], 0); put("q3_xt", q3["all"] - q3["tur"], 0)
+put("q23_rep_chn", sum(r["chn"] for r in q23), 0); put("q23_rep_pol", sum(r["pol"] for r in q23), 0); put("q23_rep_tur", sum(r["tur"] for r in q23), 0)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+put("el24_abs", abs(b24), 2)
+put("n_q24_d_over_not", len(S24) - n_d_over)
+put("tur_q1_26_abs", abs(q1["tur"]), 0)
+put("tur_max_abs", max(abs(r["tur"]) for r in EQ), 0)
+put("wgc_rep_q3", float(round(W["2026-Q3"])), 0)
+put("d24_mean", r1(sum(d24) / len(d24)), 1)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
