@@ -46,3 +46,23 @@ Main points:
 - **Tutor, finance:** "cushions falls in the price" and "lean against the gold price" are untested price-impact claims; cut-offs chosen on the sample (at 3% and 12%: 20.4, 13.7, 2.6 t).
 - **Designer:** literal "&nbsp;" in the fold-out table; title numbers not on charts (ratios, 1,768 t, 54%); the premium never plotted; lead subtitle too long at 320px; "None reported" band label lost on phones.
 - **Site:** reviewers again call the sourcing and reproducibility well above sell-side standard; the weakness is in-sample patterns stated too confidently.
+
+## Round 3 (18 December 2026, run 35, v3)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.4 |
+| Finance professional | 7.5 |
+| Sceptical academic economist | 7.0 |
+| Fact-checker | 7.6 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.42** |
+
+Not published. **Mismatches (hard rule):** "the first two ended as it rose (8.7% and 15.0%)": run 1 ended as the premium fell (12.9% in August 2016 → 8.7%, then 3.1% in the first month without purchases); "−0.46 to −0.82" includes the same-month price (−0.38 to −0.75 on the page's month-before timing); the 3%/12% check (20.4, 13.7, 2.6) was the current run against a three-run chart (17.2, 11.4, 2.8); "a run is a stretch of months with purchases" while runs hold seven months without (May 2016, May–October 2024); "Shaded: months with no change" leaves May 2016 unshaded; rail and SOURCES.md periods out of date. About 60 figures reproduced; IMF rows identical to the API.
+
+Main points:
+- **Economist, finance, tutor:** few effective observations (about 6, 6 and 11 by run); same-month and next-month premiums correlate as strongly (−0.82, −0.78) as the month before, so timing is not identified; 17 of 18 "over 15%" months are from the current run; pooled result sensitive to where runs are cut (−0.49 with three zero months added each side); run 1 detrended −0.21; AR(2) placebo p about 0.005 (run 3), 0.001 pooled, 0.13 (run 2); bands keep their order for every cut-off pair 0–8% and 10–20%.
+- **Disproof test:** leg 1 is passed by inertia, leg 2 (three months over 15%) has about a 3% chance of being triggered within a year and its 8 t line sits just over the past maximum 7.7 (18% false-fail); "a month with none" contradicts "the price does not explain runs". Economist suggests a 5–15% band leg (fitted 15.5 − 0.62 × premium).
+- **Finance:** a fixed-dollar-budget rival explains about a third of the gradient (bands $1.06bn, $0.53bn, $0.35bn a month; correlation in dollars −0.41 pooled, −0.63 current run); in dollars reported buying rose ($17.6bn a year in 2010–21, $27.2bn in 2022–25).
+- **Tutor:** the title asks "why" and the page answers "did they?" and "how does China pace?"; retitle or add a section; runs are defined by the outcome.
+- **Designer:** two line-chart titles claim things the charts do not show (add labelled points); fold-out cuts numbers at 320px; premium chart should run to December's −13.8%; lead title too long on phones; band label "None" → "No change reported".

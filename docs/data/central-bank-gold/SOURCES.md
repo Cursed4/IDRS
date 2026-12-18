@@ -24,11 +24,12 @@ A quarter's purchases are the change in holdings between quarter-end months, sum
 
 | File | What it is |
 |---|---|
-| chart_china_by_premium.csv | The lead chart. China's average monthly net purchases, tonnes, November 2022 to October 2026, in three groups of months by gold's premium in the month before (the IMF monthly price over its average in the twelve months to then, less 1): 5% or less, over 5% to 15%, over 15%; with the number of months. |
-| chart_china_monthly.csv | China's net purchases each month, tonnes, November 2022 to October 2026, with gold's premium in the month before, %. |
+| chart_china_by_premium.csv | The lead chart. China's average monthly net purchases, tonnes, in its three buying runs (July 2015–October 2016, December 2018–September 2019, November 2022–October 2026; 74 months), in three groups of months by gold's premium in the month before (the IMF monthly price over its average in the twelve months to then, less 1): 5% or less, over 5% to 15%, over 15%; with the number of months. A run runs from a first purchase to the last before a gap of more than six months. |
+| chart_china_monthly.csv | China's net purchases each month, tonnes, July 2015 to October 2026, with gold's premium in the month before, %, and whether the month is inside a run (1) or not (0). |
+| chart_premium.csv | Gold's premium for each month's purchases (the month before's price over its twelve-month average, less 1), %, July 2015 to December 2026 (November and December 2026 use the October and November prices), with the run flag. |
 | table_reported_vs_estimate.csv | Reported net purchases (all reporters but the IMF and the BIS) against the World Gold Council's estimate, tonnes a year: 2010–21 average, 2022, 2023, 2024, 2025, and the ratio. |
 | chart_top_buyers.csv | The twelve largest changes in holdings from December 2021 to each reporter's latest month, tonnes. |
 | table_quarters.csv | Every quarter from 2010 Q1 to 2026 Q3: average gold price, its % change from the previous quarter, purchases by China, Turkey, Russia, Poland, Kazakhstan and Uzbekistan together, the others (Poland, Kazakhstan and Uzbekistan included) and all reporters, tonnes, and the number of reporters. |
 | chart_reported_by_year.csv | Reported net purchases by year (sums of quarters), 2010 to 2025: all reporters, Russia, China, Poland and the others, tonnes. |
 | table_change_by_reporter.csv | Every reporter with holdings in December 2021 and a report in 2025 or 2026: holdings in December 2021 and in its latest month, and the change, tonnes. |
-| table_china_test_record.csv | The disproof test's past record: for each six months ending April 2023 to October 2026, the average premium and China's average monthly purchases, tonnes; spans with the premium averaging 5% or less are marked. |
+| table_china_test_record.csv | The disproof test's past record, overlapping spans inside runs: every six months with gold's premium at 5% or less in each month (China's average monthly purchases against the 12-tonne line), and every three months with the premium over 10% in each month (against the 10-tonne line). |

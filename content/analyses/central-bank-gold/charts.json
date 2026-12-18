@@ -4,8 +4,8 @@
     {
       "id": "china_bands",
       "type": "bar",
-      "title": "In its three buying runs since 2015, China bought {{v:rb_low}} t of gold a month when the price was at most 5% above its past-year average, and {{v:rb_high}} t when it was over 15% above",
-      "sub": "China’s reported net purchases, tonnes a month on average, in its runs of monthly buying (Jul 2015–Oct 2016, Dec 2018–Sep 2019, Nov 2022–Oct 2026), by gold’s price the month before against its past-year average.",
+      "title": "Within its buying runs, China bought {{v:rb_low}} t of gold a month when the price was 5% or less above its past-year average, and {{v:rb_high}} t when over 15% above",
+      "sub": "China’s reported net purchases, tonnes a month on average, in its three runs (Jul 2015–Oct 2016, Dec 2018–Sep 2019, Nov 2022–Oct 2026), by gold’s price the month before against its past-year average.",
       "source": "IMF, International Liquidity (China’s gold reserves by volume, RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Bar chart of China’s average monthly gold purchases in its three buying runs since 2015, by how far gold’s price stood above its average of the past twelve months: {{v:rb_low}} tonnes a month when it was 5% above or less ({{v:rbn_low}} months), {{v:rb_mid}} tonnes when 5 to 15% above ({{v:rbn_mid}} months), {{v:rb_high}} tonnes when more than 15% above ({{v:rbn_high}} months).",
       "file": "chart_china_by_premium.csv",
@@ -30,8 +30,8 @@
     {
       "id": "china_monthly",
       "type": "line",
-      "title": "China buys in runs: three since 2015, each starting with gold below its past-year average",
-      "sub": "China’s reported net gold purchases, tonnes a month, July 2015 to October 2026. Shaded: months with no change reported.",
+      "title": "China buys in runs: three since 2015, with {{v:gap1_n}} and {{v:gap2_n}} months of no change between them",
+      "sub": "China’s reported net gold purchases, tonnes a month, July 2015 to October 2026. Shaded: the gaps between runs and the pause of May to October 2024.",
       "source": "IMF, International Liquidity (China, RGV_REVS); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Line chart of China’s monthly gold purchases from July 2015 to October 2026. Purchases from July 2015 to October 2016, none from November 2016 to November 2018, purchases from December 2018 to September 2019, none from October 2019 to October 2022, purchases from November 2022 to October 2026 with none from May to October 2024. From January 2025 to February 2026 it bought {{v:chn_2025_26_avg}} tonnes a month on average, and from July to October 2026 {{v:chn_jul_oct26}}.",
       "file": "chart_china_monthly.csv",
@@ -51,12 +51,12 @@
         {
           "from": "2016-11",
           "to": "2018-11",
-          "label": "None"
+          "label": "No change reported"
         },
         {
           "from": "2019-10",
           "to": "2022-10",
-          "label": "None"
+          "label": "No change reported"
         },
         {
           "from": "2024-05",
@@ -68,11 +68,11 @@
     {
       "id": "premium",
       "type": "line",
-      "title": "Each run began with gold’s premium below zero; the first two ended as it rose to {{v:run1_end_prem}}% and {{v:run2_end_prem}}%",
-      "sub": "Gold’s IMF monthly price over its average in the twelve months to then, less 1, %, for the month before each month shown: July 2015 to October 2026. Shaded as above.",
+      "title": "Each run began with gold below its past-year average; for December 2026’s purchases it is {{v:prem_for_dec_abs}}% below",
+      "sub": "Gold’s IMF monthly price over its average in the twelve months to then, less 1, %, taken for the month before each month shown: July 2015 to December 2026. Shaded as above.",
       "source": "IMF, Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Line chart of gold’s premium over its past-year average, for the month before each month from July 2015 to October 2026. China’s runs began at premiums of {{v:run1_start_prem}}%, {{v:run2_start_prem}}% and {{v:run3_start_prem}}%; the first two ended at {{v:run1_end_prem}}% and {{v:run2_end_prem}}%. The premium was {{v:prem_jul_oct_lo}}% to {{v:prem_jul_oct_hi}}% before China’s purchases of July to October 2026.",
-      "file": "chart_china_monthly.csv",
+      "alt": "Line chart of gold’s premium over its past-year average, for the month before each month from July 2015 to December 2026. China’s runs began at premiums of {{v:run1_start_prem}}%, {{v:run2_start_prem}}% and {{v:run3_start_prem}}%. The first run’s premium peaked at {{v:run1_peak_prem}}% and was {{v:run1_end_prem}}% in its last month; the second ended at {{v:run2_end_prem}}%. For December 2026 it is {{v:prem_for_dec}}%.",
+      "file": "chart_premium.csv",
       "x": "month",
       "series": [
         {
@@ -81,7 +81,7 @@
         }
       ],
       "yfmt": {
-        "dec": 0,
+        "dec": 1,
         "suffix": "%",
         "thousands": true
       },
@@ -90,12 +90,12 @@
         {
           "from": "2016-11",
           "to": "2018-11",
-          "label": "None"
+          "label": "No change reported"
         },
         {
           "from": "2019-10",
           "to": "2022-10",
-          "label": "None"
+          "label": "No change reported"
         },
         {
           "from": "2024-05",
@@ -103,7 +103,28 @@
           "label": ""
         }
       ],
-      "labels": []
+      "labels": [
+        {
+          "x": "2015-07",
+          "s": 0,
+          "below": true,
+          "dy": 12,
+          "dx": 4,
+          "anchor": "start"
+        },
+        {
+          "x": "2018-12",
+          "s": 0,
+          "below": true,
+          "dy": 12
+        },
+        {
+          "x": "2022-11",
+          "s": 0,
+          "below": true,
+          "dy": 12
+        }
+      ]
     },
     {
       "id": "estimate",
@@ -170,7 +191,12 @@
     {
       "file": "chart_china_monthly.csv",
       "label": "China’s monthly gold purchases and gold’s premium over its past year",
-      "note": "2022 to 2026, CSV"
+      "note": "2015 to 2026, CSV"
+    },
+    {
+      "file": "chart_premium.csv",
+      "label": "Gold’s premium over its past-year average, monthly",
+      "note": "2015 to 2026, CSV"
     },
     {
       "file": "table_quarters.csv",

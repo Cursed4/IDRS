@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Why have central banks been buying so much gold since 2022?  (slug central-bank-gold; draft v2, 18 December 2026)
+"""Why have central banks been buying so much gold since 2022?  (slug central-bank-gold; draft v4, 18 December 2026)
 
 Reads, in docs/data/central-bank-gold/ (written by fetch.py; all IMF):
   raw_imf_il_gold_ounces.csv     gold reserves by volume, fine troy ounces, every reporter, monthly (IL, RGV_REVS)
@@ -210,7 +210,7 @@ for d, c, l in BUY[:12]:
 late = [(name(c), l) for d, c, l in BUY[:12] if l < "2026-M09"]
 assert sorted(late) == [("Iraq", "2026-M08"), ("Kyrgyzstan", "2026-M06"), ("Uzbekistan", "2026-M07")], late
 write_csv("chart_top_buyers.csv", ["country", "change_t", "from", "to"],
-          [[name(c), f"{d:.4f}", "2021-12", l] for d, c, l in BUY[:12]])
+          [[name(c), f"{d:.4f}", "2021-12", l.replace("-M", "-")] for d, c, l in BUY[:12]])
 write_csv("table_change_by_reporter.csv", ["code", "name", "holdings_2021_12_t", "latest_month", "holdings_latest_t", "change_t"],
           [[c, NAMES.get(c, c), f"{G[(c, '2021-M12')]:.2f}", l, f"{G[(c, l)]:.2f}", f"{d:.2f}"] for d, c, l in BUY])
 
@@ -245,7 +245,7 @@ put("chn_slope10", -10 * b, 1)          # tonnes a month less for every 10 point
 # circular-shift test: how often does shifting the premium series against purchases give a correlation as negative?
 shifts = [corr(x[k:] + x[:k], yv) for k in range(1, len(x))]
 put("n_shift", len(shifts)); put("n_shift_le", len([s for s in shifts if s <= corr(x, yv)]))
-BANDS = [("low", lambda p: p <= 5, "Under 5% above, or below"), ("mid", lambda p: 5 < p <= 15, "5–15% above"),
+BANDS = [("low", lambda p: p <= 5, "5% above or less"), ("mid", lambda p: 5 < p <= 15, "5–15% above"),
          ("high", lambda p: p > 15, "Over 15% above")]
 brow = []
 for key, f, lab in BANDS:
@@ -329,9 +329,9 @@ def fmt(v):
 def pc(v):
     v = r1(v)
     return "0.0%" if v == 0 else f"{'+' if v > 0 else '−'}{abs(v):.1f}%"
-tq = ["| Quarter | Gold price, change on quarter | China | Poland | All others | Turkey | Reporters |", "|---|---:|---:|---:|---:|---:|---:|"]
+tq = ["| Quarter | Price q/q | China | Poland | Turkey | Kazakh. and Uzbek. | All others |", "|---|---:|---:|---:|---:|---:|---:|"]
 for r in POST:
-    tq.append(f"| {r['q'].replace('-', '\u00a0')} | {pc(r['chg'])} | {fmt(r['chn'])} | {fmt(r['pol'])} | {fmt(r['rest'] - r['pol'])} | {fmt(r['tur'])} | {r['n']} |")
+    tq.append(f"| {r['q'].replace('-', '\u00a0')} | {pc(r['chg'])} | {fmt(r['chn'])} | {fmt(r['pol'])} | {fmt(r['tur'])} | {fmt(r['mine'])} | {fmt(r['rest'] - r['pol'] - r['mine'])} |")
 V["table_quarters"] = "\n".join(tq)
 
 with open(OUT, "w") as f:
@@ -447,6 +447,7 @@ write_csv("table_china_test_record.csv", ["span_type", "span_ends", "avg_china_t
 # premiums for July-October 2026 purchases; for December 2026 purchases (November's price)
 put("prem_jul_oct_lo", min(r["prem"] for r in rs26), 1); put("prem_jul_oct_hi", max(r["prem"] for r in rs26), 1)
 put("prem_for_nov", premium("2026-M10"), 1); put("prem_for_dec", premium("2026-M11"), 1)
+put("prem_for_dec_abs", premium("2026-M11"), 1)
 # months over 15% with purchases
 over = [r for r in CROWS if r["prem"] > 15]
 put("n_over15", len(over)); put("n_over15_buy", len([r for r in over if r["buy"] > 0.01]))
@@ -459,5 +460,80 @@ assert same == ["2025-M10", "2025-M11", "2025-M12", "2026-M02"], same
 put("n_30k", len(same))
 put("t_30k", 30000 / OZ, 2)
 # reported buying 2022-25 against 2010-21 without the 2015 lump, and without Russia
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v4: premium in the first month without purchases after each run; bands run by run ----------
+for i, (a, b) in enumerate(RUNS[:2], 1):
+    nxt = PM[pidx[b] + 1]
+    put(f"run{i}_stop", nxt); put(f"run{i}_stop_prem", premium(PM[pidx[nxt] - 1]), 1)
+byrun = []
+for i, (a, b) in enumerate(RUNS, 1):
+    row = [f"Run {i}"]
+    for key, f, lab in BANDS:
+        rs = [r for r in RR if a <= r["m"] <= b and f(r["prem"])]
+        row += [f"{sum(r['buy'] for r in rs) / len(rs):.1f} ({len(rs)})" if rs else "none"]
+        if rs:
+            put(f"rb{i}_{key}", sum(r["buy"] for r in rs) / len(rs), 1); put(f"rbn{i}_{key}", len(rs))
+    byrun.append(row)
+V["table_byrun"] = "\n".join(["| Run | Premium 5% or less | 5–15% | Over 15% |", "|---|---:|---:|---:|"] +
+                             [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} |" for r in byrun])
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v4: dollars, leads and lags, gaps between runs, premium series to December 2026 ----------
+usd = lambda r: r["buy"] * OZ * PRICE[r["m"]] / 1e9
+for key, f, lab in BANDS:
+    rs = [r for r in RR if f(r["prem"])]
+    put(f"rbusd_{key}", sum(usd(r) for r in rs) / len(rs), 2)
+put("r_runs_usd", corr([r["prem"] for r in RR], [usd(r) for r in RR]), 2)
+put("r_run3_usd", corr([r["prem"] for r in CROWS], [usd(r) for r in CROWS]), 2)
+def lagcorr(k):
+    """China's purchases in month m against the premium for month m+k-1 (k=0: the page's month-before premium)."""
+    xs, ys = [], []
+    for r in CROWS:
+        j = pidx[r["m"]] - 1 + k
+        if j < len(PM) and PM[j] <= "2026-M11":
+            xs.append(premium(PM[j])); ys.append(r["buy"])
+    return corr(xs, ys)
+for k, name_ in ((-2, "m3"), (0, "m1"), (1, "m0"), (2, "p1"), (4, "p3")):
+    put(f"ll_{name_}", lagcorr(k), 2)
+put("gap1_n", len([m for m in PM if "2016-M11" <= m <= "2018-M11"]))
+put("gap2_n", len([m for m in PM if "2019-M10" <= m <= "2022-M10"]))
+PREMROWS = [(m, premium(PM[pidx[m] - 1])) for m in PM if "2015-M07" <= m <= "2026-M11"] + [("2026-M12", premium("2026-M11"))]
+write_csv("chart_premium.csv", ["month", "gold_premium_pct", "in_run"],
+          [[m.replace("-M", "-"), f"{p:.3f}", int(inrun(m)) if m <= "2026-M10" else ""] for m, p in PREMROWS])
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v4 values ----------
+grid13 = [corr([prem_w(r["m"], w, lag) for r in CROWS], yv) for w in (3, 6, 12, 24, 36) for lag in (1, 2, 3)]
+put("rob13_lo", max(grid13), 2); put("rob13_hi", min(grid13), 2)
+alt3 = []
+for f in (lambda p: p <= 3, lambda p: 3 < p <= 12, lambda p: p > 12):
+    rs = [r for r in RR if f(r["prem"])]
+    alt3.append(sum(r["buy"] for r in rs) / len(rs))
+put("alt3_lo", alt3[0], 1); put("alt3_mid", alt3[1], 1); put("alt3_hi", alt3[2], 1)
+put("run1_peak_prem", max(r["prem"] for r in RR if r["m"] <= "2016-M10"), 1)
+put("run1_peak_m", max((r["prem"], r["m"]) for r in RR if r["m"] <= "2016-M10")[1])
+# the v4 test: leg 1 cheap (six months, premium <= 5% each), line 12; leg 2 dear (three months, premium > 10% each), line 10
+L1, L2 = 12, 10
+lo6 = [(w[-1]["m"], sum(r["buy"] for r in w) / 6) for w in (ALLM[i - 5:i + 1] for i in range(5, len(ALLM)))
+       if all(inrun(r["m"]) and r["prem"] <= 5 for r in w)]
+hi3b = [(w[-1]["m"], sum(r["buy"] for r in w) / 3) for w in (ALLM[i - 2:i + 1] for i in range(2, len(ALLM)))
+        if all(inrun(r["m"]) and r["prem"] > 10 for r in w)]
+put("L1", L1); put("L2", L2)
+put("lo6_n", len(lo6)); put("lo6_min", min(a for m, a in lo6), 1); put("lo6_max", max(a for m, a in lo6), 1)
+put("lo6_below", len([1 for m, a in lo6 if a < L1]))
+put("hi3b_n", len(hi3b)); put("hi3b_min", min(a for m, a in hi3b), 1); put("hi3b_max", max(a for m, a in hi3b), 1)
+assert max(a for m, a in hi3b) < L2
+put("hi3b_first", hi3b[0][0]); put("hi3b_runs", len({1 if m <= "2016-M10" else 2 if m <= "2019-M09" else 3 for m, a in hi3b}))
+write_csv("table_china_test_record.csv", ["span_type", "span_ends", "avg_china_t_a_month", "line", "outcome"],
+          [["six months inside a run, premium 5% or less each month", m.replace("-M", "-"), f"{a:.2f}", L1, "pass" if a >= L1 else "fail"] for m, a in lo6] +
+          [["three months inside a run, premium over 10% each month", m.replace("-M", "-"), f"{a:.2f}", L2, "pass" if a < L2 else "fail"] for m, a in hi3b])
+put("chn_avg_run3", (G[("CHN", "2026-M10")] - G[("CHN", "2022-M10")]) / 48, 1)
+# reported buying in dollars (tonnes x yearly average price), 2010-21 and 2022-25 averages, US$ bn a year
+usd_y = lambda y: ysum(y, "all") * OZ * yavg(y) / 1e9
+put("usd_pre", sum(usd_y(y) for y in range(2010, 2022)) / 12, 1); put("usd_post", sum(usd_y(y) for y in range(2022, 2026)) / 4, 1)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
