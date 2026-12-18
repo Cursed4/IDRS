@@ -148,8 +148,8 @@
       var j = spec.x.indexOf(l.x), sr = spec.series[l.s || 0];
       if (j < 0 || !sr || sr.values[j] == null) return;
       var st = STYLES[sr.style != null ? sr.style : (l.s || 0) % STYLES.length];
-      /* the first point sits on the axis: its label goes to the right of the marker, clear of the axis labels */
-      var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0), y: Y(sr.values[j]) + (first ? 4 : (l.below ? 19 : -9)), "text-anchor": first ? "start" : "middle", style: "fill:" + (st.text || st.color) + ";font-weight:500" };
+      /* the first point sits on the axis: its label goes to the right of the marker, clear of the axis labels ("above" or "below" moves it off the line) */
+      var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0), y: Y(sr.values[j]) + (l.below ? 19 : (first && !l.above ? 4 : -9)), "text-anchor": first ? "start" : "middle", style: "fill:" + (st.text || st.color) + ";font-weight:500" };
       svg.appendChild(el("text", a, l.text || fmt(sr.values[j], spec.yfmt)));
     });
     if (!m) {
@@ -177,7 +177,7 @@
     var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
     L = Math.max(L, Math.ceil(tickW(svg, lo, hi, step, tf)) + 9);
     /* category labels (not years) are wrapped to the width of their slot, and every one is shown */
-    var labs = (m && spec.xm) ? spec.xm : spec.x;
+    var labs = (m && spec.xm) ? spec.xm : spec.x, stagger = 0;
     var words = labs.some(function (x) { return /[A-Za-z]{2}/.test(String(x)); });
     var cpl = Math.max(6, Math.floor(((W - L - R) / n - 4) / 6.7)), wrapped = null, maxLines = 1;
     if (words) {
@@ -204,6 +204,10 @@
         return out;
       });
       B = 14 + 16 * maxLines; H += 16 * (maxLines - 1);
+      /* on a phone, labels too wide for their slot are staggered: every second one moves down a row */
+      if (m && wrapped.some(function (ls) { return ls.some(function (ln) { return textW(svg, ln) > slotW - 4; }); })) {
+        stagger = 16 * maxLines; B += stagger; H += stagger;
+      }
     }
     var PH = H - T - B;   /* height of the plot; H may still grow to make room under negative bars */
     var Y = function (v) { return T + (hi - v) * PH / (hi - lo || 1); };
@@ -251,7 +255,7 @@
       if (wrapped) {
         wrapped[j].forEach(function (ln, k) {
           var second = wrapped[j].firstPart != null && k >= wrapped[j].firstPart;
-          svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: T + PH + pad + 20 + 16 * k, "text-anchor": "middle", style: second ? "fill:" + INK + ";font-weight:500" : null }, ln));
+          svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: T + PH + pad + 20 + 16 * k + (j % 2 ? stagger : 0), "text-anchor": "middle", style: second ? "fill:" + INK + ";font-weight:500" : null }, ln));
         });
       } else if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8, "text-anchor": "middle" }, labs[j]));
     });

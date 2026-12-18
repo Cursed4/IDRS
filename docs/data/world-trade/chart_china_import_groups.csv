@@ -1,9 +1,9 @@
 group,short,shortfall_usd_bn
+"Machinery and instruments, less chips (84–85, 90–92)",Mach,131.5103
 Chemicals and plastics (28–40),Chem,71.9724
 Vehicles (86–89),Veh,69.1852
-Instruments (90–92),Instr,58.6066
-Machinery and electrical (84–85),Mach,42.8725
-Wood and paper (44–49),Wood,19.4965
-All other chapters,Other,41.5829
-"Food, ores and fuels (1–27)",Raw,-35.2184
-Base metals and gold (71–83),Metal,-63.3067
+"Chips and chip-making tools (8542, 8486)",Chips,-30.0311
+"Wood, paper and all other chapters (incl. 99)",Other,61.0794
+Food and farm goods (1–24),Food,-11.4174
+Fuels (27),Fuel,23.2395
+"Ores, base metals and gold (25–26, 71–83)",Metal,-110.3472

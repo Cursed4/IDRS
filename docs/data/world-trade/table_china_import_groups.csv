@@ -1,11 +1,9 @@
-group,short,usd_bn_2019,usd_bn_2025,change_pct,shortfall_usd_bn
-Chemicals and plastics (28–40),Chem.,241.88,251.94,4.1581,71.9724
-Vehicles (86–89),Veh.,97.39,61.24,-37.1248,69.1852
-Instruments (90–92),Instr.,103.35,79.80,-22.7924,58.6066
-Machinery and electrical (84–85),Mach.,687.82,878.21,27.6805,42.8725
-Wood and paper (44–49),Wood,48.73,45.76,-6.0939,19.4965
-All other chapters,Other,81.76,67.90,-16.9486,41.5829
-Food and farm goods (1–24),Food,140.25,199.23,42.0543,-11.4174
-Ores and fuels (25–27),Ores,521.23,721.80,38.4799,-23.8010
-Base metals (72–83),Metals,96.41,155.37,61.1500,-26.2590
-Precious metals (71),Gold,60.46,118.02,95.1862,-37.0477
+key,group,usd_bn_2019,usd_bn_2025,change_pct,shortfall_usd_bn
+mach,"Machinery and instruments, less chips (84–85, 90–92)",458.342,482.272,5.2210,131.5103
+chem,Chemicals and plastics (28–40),241.880,251.938,4.1581,71.9724
+veh,Vehicles (86–89),97.391,61.235,-37.1248,69.1852
+chips,"Chips and chip-making tools (8542, 8486)",332.830,475.736,42.9365,-30.0311
+other,"Wood, paper and all other chapters (incl. 99)",130.488,113.662,-12.8948,61.0794
+food,Food and farm goods (1–24),140.250,199.231,42.0543,-11.4174
+fuel,Fuels (27),348.125,442.947,27.2379,23.2395
+ores,"Ores, base metals and gold (25–26, 71–83)",329.979,552.234,67.3543,-110.3472

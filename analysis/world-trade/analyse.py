@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is the world really trading less, or only trading fewer goods?  (draft v12, 18 December 2026)
+"""Is the world really trading less, or only trading fewer goods?  (draft v13, 18 December 2026)
 
 Reads docs/data/world-trade/raw_wdi_countries.csv and raw_wdi_world.csv (written by fetch.py) and
 writes the derived CSVs next to them, plus content/analyses/world-trade/values.json.
@@ -190,6 +190,17 @@ put("pt_shift", wshift, 1); put("pt_tot", tot, 1)
 assert parts["eu"] < 0 and parts["cn"] < 0 and wshift < 0 and parts["rw"] > 0     # signs as the text words them
 for k in ("eu", "cn", "shift"):
     put(f"pt_{k}_abs", abs(float(V[f"pt_{k}"])), 1)
+# the shift term by group: change in each group's share of world real GDP times its ratio less the world's (midpoints)
+RW0 = mean(lambda y: GRP["w"][2](y) / GRP["w"][3](y), WA); RW1 = mean(lambda y: GRP["w"][2](y) / GRP["w"][3](y), WB)
+SHG = {}
+for g in ("cn", "eu", "rw"):
+    rr = (mean(lambda y: GRP[g][2](y) / GRP[g][3](y), WA) + mean(lambda y: GRP[g][2](y) / GRP[g][3](y), WB)) / 2
+    SHG[g] = 100 * (mean(sh(g), WB) - mean(sh(g), WA)) * (rr - (RW0 + RW1) / 2)
+assert abs(sum(SHG.values()) - wshift) < 1e-9
+assert SHG["eu"] < 0 and SHG["cn"] < 0 and SHG["rw"] > 0
+put("sh_eu_abs", -SHG["eu"]); put("sh_cn_abs", -SHG["cn"]); put("sh_rw", SHG["rw"])
+assert r1(r1(SHG["rw"]) - r1(-SHG["eu"]) - r1(-SHG["cn"])) == float(V["pt_shift"])   # 0.3 - 1.2 - 0.7 = -1.6 as printed
+put("cnw_a", 100 * mean(sh("cn"), WA)); put("cnw_b", 100 * mean(sh("cn"), WB))
 assert r1(sum(float(V[f"pt_{g}"]) for g in parts) + float(V["pt_shift"])) == float(V["pt_tot"])
 # the EU in its own national accounts: goods and services at constant 2015 prices, % of GDP at 2015 prices
 for e in EU:
@@ -226,99 +237,136 @@ assert V["wtv_g_post"] == V["wgv_g_post"]                # the text says "both g
 put("wgq_g_post", cagr(gv15(2008, "WLD"), gv15(END, "WLD"), END - 2008))    # goods volume (UNCTAD), the same years
 put("wdi_trd_a", mean(lambda y: w(y, "NE.TRD.GNFS.ZS"), WA)); put("wdi_trd_b", mean(lambda y: w(y, "NE.TRD.GNFS.ZS"), WB))
 
-# ---------- the test: China's import volume against half its real GDP growth, and against its investment ----------
-# Fails if, from 2025 to 2027, import volume grows by at least half as much as real GDP (in %) or at least as much as
-# investment (gross capital formation at 2015 prices). Past record: every two-year span from 2005-07 to 2023-25.
+# ---------- China's import volume against its real GDP (UNCTAD index; GDP at 2015 prices) ----------
 inv = lambda y: X[("CHN", y, GCF)]
-margin = lambda y: min(0.5 * gr(rg, y, y + 2), gr(inv, y, y + 2)) - gr(imq, y, y + 2)   # > 0: passes
-passes = lambda y: margin(y) > 0
-before = list(range(2005, 2020))        # spans 2005-07 ... 2019-21 (ending by 2021)
-after = list(range(2020, LATEST - 1))   # spans 2020-22 ... 2023-25
-assert len(before) == 15 and len(after) == 4
-p_before = [y for y in before if passes(y)]
-assert p_before == [2007, 2013, 2014, 2017], p_before
-assert all(passes(y) for y in after)
-put("n_before", len(before), 0); put("n_pass_before", len(p_before), 0); put("n_fail_before", len(before) - len(p_before), 0)
-put("mg_1820", -margin(2018)); put("mg_2224", margin(2022)); put("mg_1719", margin(2017)); put("mg_2325", margin(2023))
-put("mg_2022", margin(2020)); put("mg_2123", margin(2021))
-assert margin(2018) < 0 and margin(2022) > 0
-assert [y for y in after if y < 2022 <= y + 2] == [2020, 2021] and 2022 in after   # "two span the 2022 fall, a third starts from it"
-put("im_1719", gr(imq, 2017, 2019)); put("gdp_1719", gr(rg, 2017, 2019))
-put("el_1521", gr(imq, 2015, 2021) / gr(rg, 2015, 2021), 2)
-put("el_1925", gr(imq, 2019, LATEST) / gr(rg, 2019, LATEST), 2)
-for y0, y1 in ((2015, 2021), (2021, LATEST), (2019, LATEST), (2023, LATEST), (2022, LATEST), (2021, 2022)):
+for y0, y1 in ((2015, 2021), (2021, LATEST), (2019, LATEST), (2019, 2021)):
     t = f"{str(y0)[2:]}{str(y1)[2:]}"
     put(f"im_{t}", gr(imq, y0, y1)); put(f"inv_{t}", gr(inv, y0, y1)); put(f"gdp_{t}", gr(rg, y0, y1)); put(f"ex_{t}", gr(exq, y0, y1))
-put("half_gdp_2325", 0.5 * gr(rg, 2023, LATEST))
-put("im_2122_abs", -gr(imq, 2021, 2022)); assert gr(imq, 2021, 2022) < 0
 put("im_2125_abs", -gr(imq, 2021, LATEST)); assert gr(imq, 2021, LATEST) < 0
-assert gr(imq, 2021, LATEST) < min(gr(rg, 2021, LATEST), gr(inv, 2021, LATEST))
-# the chart's end labels (index, 2019 = 100) and the 2019-25 changes printed beside them
-for k, f in (("im", imq), ("inv", inv), ("gdp", rg), ("ex", exq)):
-    put(f"{k}_i25", 100 * f(LATEST) / f(2019))
-    assert abs(float(V[f"{k}_i25"]) - 100 - float(V[f"{k}_1925"])) < 0.051
+assert gr(imq, 2019, 2021) > gr(rg, 2019, 2021)          # "import volume kept up with output until 2021"
 
 # ---------- China's imports by product (UN Comtrade, China's own reports) ----------
 CT = {}
 for r in csv.DictReader(open(os.path.join(DATA, "raw_comtrade_china_imports.csv"))):
     CT[(int(r["year"]), r["hs_code"])] = r
-ch_val = lambda y, c: float(CT[(y, f"{c:02d}")]["value_usd"]) if (y, f"{c:02d}") in CT else 0.0
+hs = lambda y, c: float(CT[(y, c)]["value_usd"]) if (y, c) in CT else 0.0
+ch_val = lambda y, c: hs(y, f"{c:02d}")
 # chapters add to the WDI's merchandise imports within 0.5% in the years used
-for y in (2019, 2021, LATEST):
+for y in (2019, 2021, 2024, LATEST):
     assert abs(sum(ch_val(y, c) for c in range(1, 100)) / cn(y, GOODS[1]) - 1) < 0.005, y
-# imports by group of HS chapters, in dollars: change 2019-25 and the shortfall against keeping their 2019 share of
-# China's GDP in dollars (value in 2019 times GDP growth, less value in 2025), US$ billion
-GROUPS = [   # label, short label for phones, chapters
-    ("Chemicals and plastics (28–40)", "Chem.", range(28, 41)),
-    ("Vehicles (86–89)", "Veh.", range(86, 90)),
-    ("Instruments (90–92)", "Instr.", range(90, 93)),
-    ("Machinery and electrical (84–85)", "Mach.", (84, 85)),
-    ("Wood and paper (44–49)", "Wood", range(44, 50)),
-    ("All other chapters", "Other", None),
-    ("Food and farm goods (1–24)", "Food", range(1, 25)),
-    ("Ores and fuels (25–27)", "Ores", range(25, 28)),
-    ("Base metals (72–83)", "Metals", range(72, 84)),
-    ("Precious metals (71)", "Gold", (71,)),
+# HS editions: 2019-21 are HS 2017 (H5), 2022-25 HS 2022 (H6). HS 2022 moved display modules from 9013 (chapter 90)
+# to the new heading 8524 (chapter 85); 9013 fell from $26.9bn (2021) to $3.0bn (2022). Groups below keep chapters
+# 84-85 and 90-92 together, so the move stays inside one group. Chips (8542) and chip-making tools (8486, a heading
+# since HS 2007) are taken out of that group and shown on their own.
+assert {CT[(y, "84")]["hs_edition"] for y in (2019, 2020, 2021)} == {"H5"} and {CT[(y, "84")]["hs_edition"] for y in range(2022, LATEST + 1)} == {"H6"}
+assert (2021, "8524") not in CT and hs(2021, "9013") > 25e9 > 5e9 > hs(2022, "9013")
+CHIPS = ("8542", "8486")
+MACH = (84, 85, 90, 91, 92)
+
+
+def group(y, chapters=(), minus=(), plus=()):
+    return sum(ch_val(y, c) for c in chapters) - sum(hs(y, c) for c in minus) + sum(hs(y, c) for c in plus)
+
+
+GROUPS = [   # key, label, short label for phones, chapters, headings taken out, headings added
+    ("mach", "Machinery and instruments, less chips (84–85, 90–92)", "Mach", MACH, CHIPS, ()),
+    ("chem", "Chemicals and plastics (28–40)", "Chem", range(28, 41), (), ()),
+    ("veh", "Vehicles (86–89)", "Veh", range(86, 90), (), ()),
+    ("chips", "Chips and chip-making tools (8542, 8486)", "Chips", (), (), CHIPS),
+    ("other", "Wood, paper and all other chapters (incl. 99)", "Other", None, (), ()),
+    ("food", "Food and farm goods (1–24)", "Food", range(1, 25), (), ()),
+    ("fuel", "Fuels (27)", "Fuel", (27,), (), ()),
+    ("ores", "Ores, base metals and gold (25–26, 71–83)", "Metal", (25, 26) + tuple(range(71, 84)), (), ()),
 ]
-named = set(c for _, _, cs in GROUPS if cs for c in cs)
-GROUPS = [(a, b, cs if cs else [c for c in range(1, 100) if c not in named]) for a, b, cs in GROUPS]
-assert sorted(c for _, _, cs in GROUPS for c in cs) == list(range(1, 100))
+named = set(c for g in GROUPS if g[3] is not None for c in g[3])
+GROUPS = [g if g[3] is not None else g[:3] + ([c for c in range(1, 100) if c not in named],) + g[4:] for g in GROUPS]
+assert sorted(c for g in GROUPS for c in g[3]) == list(range(1, 100))
+TOTAL = lambda y: sum(ch_val(y, c) for c in range(1, 100))
+for y in (2019, LATEST):
+    assert abs(sum(group(y, *g[3:]) for g in GROUPS) - TOTAL(y)) < 1
 ng = cn(LATEST, GDP) / cn(2019, GDP)
 put("ngdp_g1925", 100 * (ng - 1))
-tot19, tot25 = sum(ch_val(2019, c) for c in range(1, 100)), sum(ch_val(LATEST, c) for c in range(1, 100))
-put("imd_g1925", 100 * (tot25 / tot19 - 1)); put("sf_tot", (tot19 * ng - tot25) / 1e9, 0)
-GROWS, SF = [], {}
-for lab, short, cs in GROUPS:
-    a, b = sum(ch_val(2019, c) for c in cs), sum(ch_val(LATEST, c) for c in cs)
-    SF[short] = (a * ng - b) / 1e9
-    GROWS.append([lab, short, f"{a / 1e9:.2f}", f"{b / 1e9:.2f}", f"{100 * (b / a - 1):.4f}", f"{SF[short]:.4f}"])
-    put(f"g_{short.rstrip('.').lower()}_chg", 100 * (b / a - 1)); put(f"g_{short.rstrip('.').lower()}_sf", SF[short], 0)
-# the chart: eight bars (food with ores and fuels, base metals with gold), short labels that fit a phone
-CHART = [("Chemicals and plastics (28–40)", "Chem", ("Chem.",)), ("Vehicles (86–89)", "Veh", ("Veh.",)),
-         ("Instruments (90–92)", "Instr", ("Instr.",)), ("Machinery and electrical (84–85)", "Mach", ("Mach.",)),
-         ("Wood and paper (44–49)", "Wood", ("Wood",)), ("All other chapters", "Other", ("Other",)),
-         ("Food, ores and fuels (1–27)", "Raw", ("Food", "Ores")), ("Base metals and gold (71–83)", "Metal", ("Metals", "Gold"))]
-assert sorted(k for _, _, ks in CHART for k in ks) == sorted(SF)
-CROWS = [[lab, short, f"{sum(SF[k] for k in ks):.4f}"] for lab, short, ks in CHART]
-put("sf_sum_bars", sum(r1(sum(SF[k] for k in ks), 0) for _, _, ks in CHART), 0)
-MANU = ("Chem.", "Veh.", "Instr.", "Mach.")
+put("ngdp_x1925", ng, 3)
+put("imd_g1925", 100 * (TOTAL(LATEST) / TOTAL(2019) - 1)); put("sf_tot", (TOTAL(2019) * ng - TOTAL(LATEST)) / 1e9, 0)
+ng24 = cn(2024, GDP) / cn(2019, GDP)
+put("sf_tot24", (TOTAL(2019) * ng24 - TOTAL(2024)) / 1e9, 0)
+SF, GROWS = {}, []
+for key, lab, short, chs, minus, plus in GROUPS:
+    a_, b_ = group(2019, chs, minus, plus), group(LATEST, chs, minus, plus)
+    SF[key] = (a_ * ng - b_) / 1e9
+    GROWS.append([key, lab, f"{a_ / 1e9:.3f}", f"{b_ / 1e9:.3f}", f"{100 * (b_ / a_ - 1):.4f}", f"{SF[key]:.4f}"])
+    put(f"g_{key}_chg", 100 * (b_ / a_ - 1)); put(f"g_{key}_sf", SF[key], 0)
+    put(f"g_{key}_19", a_ / 1e9, 0); put(f"g_{key}_25", b_ / 1e9, 0)
+put("sf_sum_bars", sum(r1(SF[k], 0) for k in SF), 0)
+assert abs(float(V["sf_sum_bars"]) - float(V["sf_tot"])) <= 2
+MANU = ("mach", "chem", "veh")
 put("sf_manu", sum(r1(SF[k], 0) for k in MANU), 0)          # from the rounded bars shown
-assert sum(r1(SF[k], 0) for k in MANU) > r1((tot19 * ng - tot25) / 1e9, 0)      # "more than the whole shortfall"
-assert all(SF[k] < 0 for k in ("Food", "Ores", "Metals", "Gold"))                # these grew faster than GDP
-assert all(SF[k] > 0 for k in MANU + ("Wood", "Other"))
-put("sf_build", r1(SF["Wood"], 0), 0)
-for k in ("veh", "instr"):
+assert sum(r1(SF[k], 0) for k in MANU) > float(V["sf_tot"])   # "more than the whole shortfall"
+assert max(SF, key=SF.get) == "mach"                          # "the largest shortfall is ordinary machinery"
+assert all(SF[k] < 0 for k in ("chips", "food", "ores")) and all(SF[k] > 0 for k in MANU + ("other", "fuel"))
+for k in ("veh",):
     assert float(V[f"g_{k}_chg"]) < 0
     put(f"g_{k}_chg_abs", -float(V[f"g_{k}_chg"]))
-assert float(V["g_mach_chg"]) > 0 and float(V["g_chem_chg"]) > 0
-# the bars as shown must add to the total within the rounding of ten bars
-assert abs(float(V["sf_sum_bars"]) - r1((tot19 * ng - tot25) / 1e9, 0)) <= 2
-# manufactures (HS 28-40 and 84-92) as % of China's GDP in dollars, the long fall
-MANCH = list(range(28, 41)) + list(range(84, 93))
-mshare = lambda y: 100 * sum(ch_val(y, c) for c in MANCH) / cn(y, GDP)
-for y in (2005, 2019, LATEST):
-    put(f"msh_{y}", mshare(y))
+# pieces named in the text: wood and paper, gold, fuels' shortfall, cars (with units), polyethylene, chips and tools apart
+def sf_of(chs=(), plus=()):
+    return (group(2019, chs, (), plus) * ng - group(LATEST, chs, (), plus)) / 1e9
+put("sf_wood", sf_of(range(44, 50)), 0); put("sf_gold", -sf_of((71,)), 0)
+assert sf_of((71,)) < 0 and sf_of(range(44, 50)) > 0
+for c, k in (("8703", "car"), ("3901", "pe"), ("8542", "ic"), ("8486", "tool")):
+    put(f"{k}_19", hs(2019, c) / 1e9); put(f"{k}_25", hs(LATEST, c) / 1e9)
+    put(f"{k}_chg", 100 * (r1(hs(LATEST, c) / 1e9) / r1(hs(2019, c) / 1e9) - 1), 0)     # from the rounded values shown
+assert CT[(2019, "8703")]["qty_unit_code"] == "5" and CT[(LATEST, "8703")]["qty_unit_code"] == "5"   # units (number of cars)
+cu19, cu25 = float(CT[(2019, "8703")]["qty"]), float(CT[(LATEST, "8703")]["qty"])
+put("car_u19", cu19 / 1e6, 2); put("car_u25", cu25 / 1e6, 2)
+put("car_uchg_abs", -100 * (r1(cu25 / 1e6, 2) / r1(cu19 / 1e6, 2) - 1), 0)
+for k in ("car", "pe"):
+    assert float(V[f"{k}_chg"]) < 0
+    put(f"{k}_chg_abs", -float(V[f"{k}_chg"]), 0)
+put("cn_wgdp_19", 100 * cn(2019, GDP) / w(2019, GDP)); put("cn_wgdp_25", 100 * cn(LATEST, GDP) / w(LATEST, GDP))
 
+# ---------- the lead chart: China's imports in three parts, % of its GDP in dollars, 2005-25 ----------
+MANCH = list(range(28, 41)) + list(MACH) + list(range(86, 90))       # chemicals, machinery and instruments, vehicles
+RAWCH = list(range(1, 28)) + list(range(71, 84))                      # food, ores, fuels, gold, base metals
+manx = lambda y: 100 * (group(y, MANCH) - sum(hs(y, c) for c in CHIPS)) / cn(y, GDP)
+chips = lambda y: 100 * sum(hs(y, c) for c in CHIPS) / cn(y, GDP)
+rawm = lambda y: 100 * group(y, RAWCH) / cn(y, GDP)
+YC = range(2005, LATEST + 1)
+assert all((y, "84") in CT and (y, "8542") in CT for y in YC) and (2006, "8486") not in CT and (2007, "8486") in CT
+for y in (2005, 2019, LATEST):
+    put(f"mx_{y}", manx(y)); put(f"rm_{y}", rawm(y)); put(f"cp_{y}", chips(y))
+put("rm_lo", min(rawm(y) for y in YC)); put("rm_hi", max(rawm(y) for y in YC))
+assert all(manx(y + 1) < manx(y) for y in range(2005, 2009)) and manx(LATEST) == min(manx(y) for y in YC)
+# the pace of the fall, % a year, and China's import volume against its real GDP, over three periods
+PER = [(2005, 2019), (2013, 2019), (2019, LATEST)]
+ptab = ["| | Import volume, % | Real GDP, % | Ratio | Manufactures, % of GDP | Fall, % a year |", "|---|---:|---:|---:|---:|---:|"]
+PROWS = []
+for y0, y1 in PER:
+    iv, gg = gr(imq, y0, y1), gr(rg, y0, y1)
+    pace = 100 * (1 - (r1(manx(y1)) / r1(manx(y0))) ** (1 / (y1 - y0)))     # from the rounded shares shown
+    t = f"{str(y0)[2:]}{str(y1)[2:]}"
+    put(f"pv_im_{t}", iv); put(f"pv_gdp_{t}", gg); put(f"pv_el_{t}", r1(iv) / r1(gg), 2); put(f"pace_{t}", pace)
+    ptab.append(f"| {y0}–{y1} | +{V[f'pv_im_{t}']} | +{V[f'pv_gdp_{t}']} | {V[f'pv_el_{t}']} | {r1(manx(y0)):.1f} → {r1(manx(y1)):.1f} | {V[f'pace_{t}']} |")
+    PROWS.append([f"{y0}-{y1}", f"{iv:.3f}", f"{gg:.3f}", f"{iv / gg:.4f}", f"{manx(y0):.3f}", f"{manx(y1):.3f}", f"{pace:.3f}"])
+V["table_periods"] = "\n".join(ptab)
+assert float(V["pace_0519"]) > float(V["pace_1925"]) > 0       # "the fall has slowed"
+
+# ---------- the test (two legs; the hypothesis fails if either is met from 2025 to 2027) ----------
+# (a) import volume grows at least half as much as real GDP (in %); (b) manufactures other than chips and chip tools
+# grow at least as fast as GDP in dollars. Past record: every two-year span with data.
+mg_a = lambda y: 0.5 * gr(rg, y, y + 2) - gr(imq, y, y + 2)            # > 0: passes
+gdpd = lambda z: cn(z, GDP)
+manv = lambda z: group(z, MANCH) - sum(hs(z, c) for c in CHIPS)
+mg_b = lambda y: gr(gdpd, y, y + 2) - gr(manv, y, y + 2)
+before = list(range(2005, 2020)); after = list(range(2020, LATEST - 1))
+assert len(before) == 15 and len(after) == 4
+assert [y for y in before if mg_a(y) > 0] == [2007, 2013, 2014, 2017] and all(mg_a(y) > 0 for y in after)
+put("n_before", len(before), 0); put("n_fail_before", sum(mg_a(y) <= 0 for y in before), 0)
+put("mg_1719", mg_a(2017)); put("mg_1820", -mg_a(2018)); put("mg_2224", mg_a(2022)); put("mg_2325", mg_a(2023))
+assert mg_a(2018) < 0
+spans_b = list(range(2007, LATEST - 1))              # chip tools have their own heading from 2007
+fails_b = [y for y in spans_b if mg_b(y) <= 0]
+assert fails_b == [2009], fails_b
+put("n_b", len(spans_b), 0); put("n_fail_b", len(fails_b), 0); put("mg_b_2325", mg_b(2023))
 
 def tonnes(y, c):
     """Weight in kg: the first of net weight, quantity and alternative quantity that is given in kg (unit code 8)."""
@@ -341,6 +389,9 @@ for c, lab in RAW:
 V["table_raw"] = "\n".join(rt)
 put("raw_lo", min(RCH)); put("raw_hi", max(RCH))
 assert min(RCH) > gr(imq, 2019, LATEST)          # every one grew faster in tonnes than total import volume
+lag = [lab for (c, lab), ch in zip(RAW, RCH) if ch < r1(gr(rg, 2019, LATEST))]
+assert lag == ["Iron ore", "Crude oil", "Soya beans", "Liquefied natural gas"], lag   # "four of the six grew less than real GDP"
+put("n_raw_lag", ["none", "one", "two", "three", "four", "five", "six"][len(lag)])
 
 # ---------- files ----------
 def write_csv(name, header, rws):
@@ -357,10 +408,14 @@ def fmt(v, d=4):
 YR = range(2005, LATEST + 1)
 write_csv("chart_goods_groups.csv", ["year"] + [f"{g}_goods_{m}" for m in ("dollars", "2015_prices") for g in ("world", "china", "eu27", "rest")],
           [[y] + [fmt(f(g)(y)) for f in (val, vol) for g in ("w", "cn", "eu", "rw")] for y in YR])
-write_csv("chart_china_volumes.csv", ["year", "import_volume_2019_100", "investment_2019_100", "real_gdp_2019_100", "export_volume_2019_100"],
-          [[y, fmt(100 * imq(y) / imq(2019)), fmt(100 * inv(y) / inv(2019)), fmt(100 * rg(y) / rg(2019)), fmt(100 * exq(y) / exq(2019))] for y in range(2015, LATEST + 1)])
-write_csv("chart_china_import_groups.csv", ["group", "short", "shortfall_usd_bn"], CROWS)
-write_csv("table_china_import_groups.csv", ["group", "short", "usd_bn_2019", "usd_bn_2025", "change_pct", "shortfall_usd_bn"], GROWS)
+write_csv("chart_china_import_mix.csv", ["year", "manufactures_ex_chips_pct_gdp", "chips_and_tools_pct_gdp", "raw_materials_pct_gdp"],
+          [[y, fmt(manx(y)), fmt(chips(y)), fmt(rawm(y))] for y in YC])
+write_csv("chart_china_import_groups.csv", ["group", "short", "shortfall_usd_bn"], [[g[1], g[2], f"{SF[g[0]]:.4f}"] for g in GROUPS])
+write_csv("table_china_import_groups.csv", ["key", "group", "usd_bn_2019", "usd_bn_2025", "change_pct", "shortfall_usd_bn"], GROWS)
+write_csv("table_china_periods.csv", ["period", "import_volume_growth_pct", "real_gdp_growth_pct", "ratio", "manufactures_ex_chips_pct_gdp_start", "manufactures_ex_chips_pct_gdp_end", "fall_pct_a_year"], PROWS)
+write_csv("table_china_test_record.csv", ["span", "import_volume_pct", "real_gdp_pct", "leg_a_margin_points", "manufactures_ex_chips_usd_pct", "gdp_usd_pct", "leg_b_margin_points"],
+          [[f"{y}-{y + 2}", f"{gr(imq, y, y + 2):.3f}", f"{gr(rg, y, y + 2):.3f}", f"{mg_a(y):.3f}",
+            (f"{gr(manv, y, y + 2):.3f}" if y >= 2007 else ""), f"{gr(gdpd, y, y + 2):.3f}", (f"{mg_b(y):.3f}" if y >= 2007 else "")] for y in range(2005, LATEST - 1)])
 write_csv("table_groups.csv", ["measure", "economies", "average_2006_2008", "average_2022_2024", "year_2025"], TROWS)
 write_csv("table_raw_materials.csv", ["hs_code", "product", "mt_2019", "mt_2021", "mt_2025", "change_2019_2025_pct"], RROWS)
 with open(OUT, "w") as f:
@@ -368,4 +423,4 @@ with open(OUT, "w") as f:
 for k in sorted(V):
     if not k.startswith("table"):
         print(f"{k:22s} {V[k]}")
-print(V["table_groups"]); print(V["table_raw"])
+print(V["table_groups"]); print(V["table_raw"]); print(V["table_periods"])

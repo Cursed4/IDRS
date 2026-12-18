@@ -120,13 +120,16 @@ def main():
 COMTRADE = ("https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period={y}"
             "&partnerCode=0&cmdCode={c}&flowCode=M")
 CT_HS6 = "260111,260300,270900,270112,271111,120190"   # iron ore, copper ore, crude oil, coal, LNG, soya beans
+# Added run 24: headings moved or watched across the HS 2022 edition (display modules 9013 -> 8524), chip-making
+# tools (8486), integrated circuits (8542), cars (8703, with units), polyethylene (3901).
+CT_HS4 = "3901,8486,8524,8542,8703,9013"
 CT_YEARS = range(2005, 2026)
 
 
 def comtrade():
     out = []
     for y in CT_YEARS:
-        for tag, codes in (("ag2", "AG2"), ("hs6", CT_HS6)):
+        for tag, codes in (("ag2", "AG2"), ("hs6", CT_HS6), ("hs4", CT_HS4)):
             path = os.path.join(CACHE, f"comtrade_{tag}_{y}.json")
             if not os.path.exists(path) or "--refresh" in sys.argv:
                 for attempt in range(4):
