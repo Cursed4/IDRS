@@ -1,11 +1,8 @@
-series_pct_of_gdp,average_2006_2008,average_2011_2013,average_2022_2024,year_2025
-World: Goods,49.044,49.174,46.211,44.801
-World: Goods at 2015 prices,45.962,45.403,41.092,41.298
-China: Goods,59.459,44.914,33.167,32.610
-China: Goods at 2015 prices,40.895,39.080,31.041,31.784
-China: Share of world GDP,6.260,11.396,17.174,16.438
-"Other economies: Goods, all partners",48.391,49.740,48.927,47.199
-Other economies: Goods with China,3.945,5.760,6.882,6.415
-Other economies: Goods with each other,44.446,43.980,42.044,40.784
-"Other economies: Goods with each other, 2015 prices",42.271,40.447,36.271,35.929
-"Other economies: Goods with China, 2015 prices",4.217,5.914,7.124,7.663
+series_pct_of_gdp_2015_prices_unless_stated,average_2006_2008,average_2022_2024,year_2025,size_predicts_2022_2024
+"World: Goods, in dollars",49.044,46.211,44.801,
+World: Goods,45.962,41.092,41.298,
+China: Goods,40.895,31.041,31.784,
+China: Share of world GDP,9.344,18.663,19.426,
+"Other economies: Goods, all partners",46.488,43.395,43.591,46.547
+Other economies: with each other,42.271,36.271,35.929,38.124
+Other economies: with China,4.217,7.124,7.663,8.423

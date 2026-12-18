@@ -4,44 +4,33 @@
   {
    "id": "goods",
    "type": "line",
-   "title": "Goods trade at 2015 prices has fallen relative to output in China and among the other economies, and risen between them and China",
-   "sub": "Goods exports plus imports at 2015 prices, % of GDP at 2015 prices, 2005 to 2025. Other economies: the world less China, over their GDP; with each other: world goods less twice China’s; with China: China’s own goods trade.",
-   "source": "World Bank, World Development Indicators (UNCTAD volume indices TX.QTY.MRCH.XD.WD and TM.QTY.MRCH.XD.WD, TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, NY.GDP.MKTP.KD; world aggregate and China); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Line chart, 2005 to 2025, of goods trade at 2015 prices as a share of GDP for the world, for China, for the other economies with each other and for the other economies with China.",
+   "title": "In 2025 the economies other than China traded goods worth {{v:ogv_2025}}% of their GDP at 2015 prices; their size alone predicts {{v:ogv_sz_2025}}%",
+   "sub": "Goods exports plus imports of the world less China, at 2015 prices, % of their GDP at 2015 prices, 2005 to 2025. Size predicts: their trade with each other and with China, each from its 2006–08 level, moved only by shares of world real GDP.",
+   "source": "World Bank, World Development Indicators (UNCTAD volume indices TX.QTY.MRCH.XD.WD and TM.QTY.MRCH.XD.WD, TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, NY.GDP.MKTP.KD; every economy, the world aggregate and China); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2005 to 2025, of the goods trade of the economies other than China at 2015 prices as a share of their GDP, against what their size alone predicts.",
    "file": "chart_goods_volume.csv",
    "x": "year",
    "series": [
     {
-     "col": "world_goods_2015_prices",
-     "name": "World",
-     "style": 0
-    },
-    {
-     "col": "china_goods_2015_prices",
-     "name": "China",
-     "style": 1
-    },
-    {
-     "col": "others_with_each_other_2015_prices",
-     "name": "Others, each other",
+     "col": "size_others_all_partners",
+     "name": "Size predicts",
      "style": 2
     },
     {
-     "col": "others_with_china_2015_prices",
-     "name": "Others with China",
-     "style": 3
+     "col": "others_all_partners_2015_prices",
+     "name": "Other economies",
+     "style": 0
     }
    ],
    "yfmt": {
     "dec": 1,
     "suffix": "%"
-   },
-   "ymin": 0
+   }
   },
   {
    "id": "imports",
    "type": "line",
-   "title": "From 2019 to 2025 China’s import volume rose {{v:im_1925}}%; its real GDP rose {{v:gdp_1925}}%, its investment {{v:inv_1925}}% and its export volume {{v:ex_1925}}%",
+   "title": "By 2025 China’s import volume stood at {{v:im_i25}} (2019 = 100), against {{v:gdp_i25}} for real GDP, {{v:inv_i25}} for investment and {{v:ex_i25}} for export volume",
    "sub": "Index, 2019 = 100, 2015 to 2025. Import and export volume: UNCTAD indices. Real GDP and investment (gross capital formation): constant 2015 US dollars.",
    "source": "World Bank, World Development Indicators (TM.QTY.MRCH.XD.WD, TX.QTY.MRCH.XD.WD, NY.GDP.MKTP.KD, NE.GDI.TOTL.KD; China); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Line chart, 2015 to 2025, of China’s export volume, real GDP, investment and import volume, each indexed to 100 in 2019.",
@@ -76,10 +65,10 @@
   }
  ],
  "spark": {
-  "file": "spark_world_goods.csv",
+  "file": "spark_world_goods_volume.csv",
   "x": "year",
-  "col": "world_goods",
-  "name": "World goods trade, % of world GDP",
+  "col": "world_goods_2015_prices",
+  "name": "World goods trade at 2015 prices, % of world GDP",
   "fmt": {
    "dec": 1,
    "suffix": "%"
@@ -88,8 +77,13 @@
  "datasets": [
   {
    "file": "chart_goods_volume.csv",
-   "label": "Goods trade at 2015 prices: the world, China, the other economies",
+   "label": "Goods trade at 2015 prices: the world, China, the other economies, and what size predicts",
    "note": "% of GDP, 2005 to 2025, CSV"
+  },
+  {
+   "file": "table_raw_materials.csv",
+   "label": "China’s imports of six raw materials, in tonnes",
+   "note": "2019, 2021, 2025, CSV"
   },
   {
    "file": "chart_china_volumes.csv",
@@ -97,13 +91,18 @@
    "note": "Index 2019 = 100, 2015 to 2025, CSV"
   },
   {
+   "file": "table_windows.csv",
+   "label": "Goods trade on two windows and 2025, with the size benchmark",
+   "note": "CSV"
+  },
+  {
    "file": "table_bases.csv",
    "label": "The world’s goods fall split by country, six bases",
    "note": "CSV"
   },
   {
-   "file": "table_windows.csv",
-   "label": "Goods trade on three windows and 2025",
+   "file": "table_price_bases.csv",
+   "label": "The other economies’ goods ratio and part of the fall at 2008, 2010, 2015 and 2024 prices",
    "note": "CSV"
   },
   {
@@ -112,9 +111,14 @@
    "note": "% of GDP, 2005 to 2025, CSV"
   },
   {
-   "file": "spark_world_goods.csv",
-   "label": "World goods trade (home-page line)",
+   "file": "spark_world_goods_volume.csv",
+   "label": "World goods trade at 2015 prices (home-page line)",
    "note": "% of world GDP, 2006 to 2025, CSV"
+  },
+  {
+   "file": "raw_comtrade_china_imports.csv",
+   "label": "UN Comtrade: China’s imports by HS chapter and six subheadings",
+   "note": "2005 to 2025, CSV"
   },
   {
    "file": "raw_wdi_countries.csv",

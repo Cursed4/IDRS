@@ -12,6 +12,8 @@ Python standard library only. Run from the repository root:
     python analysis/world-trade/fetch.py             # uses analysis/world-trade/_cache/ where a file is there
     python analysis/world-trade/fetch.py --refresh   # downloads everything again (slow: one to three minutes a series)
 
+    python analysis/world-trade/fetch.py --comtrade  # China's imports by product from UN Comtrade (added run 23)
+
 Then record the fetch date in docs/data/world-trade/SOURCES.md and re-run analyse.py.
 """
 import csv
@@ -113,9 +115,55 @@ def main():
     print("wrote raw_wdi_countries.csv and raw_wdi_world.csv")
 
 
+# UN Comtrade, public preview API (no key; one year per call): China's goods imports as China reports them,
+# every HS chapter, and the largest raw materials at six digits with their weight.
+COMTRADE = ("https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period={y}"
+            "&partnerCode=0&cmdCode={c}&flowCode=M")
+CT_HS6 = "260111,260300,270900,270112,271111,120190"   # iron ore, copper ore, crude oil, coal, LNG, soya beans
+CT_YEARS = range(2005, 2026)
+
+
+def comtrade():
+    out = []
+    for y in CT_YEARS:
+        for tag, codes in (("ag2", "AG2"), ("hs6", CT_HS6)):
+            path = os.path.join(CACHE, f"comtrade_{tag}_{y}.json")
+            if not os.path.exists(path) or "--refresh" in sys.argv:
+                for attempt in range(4):
+                    try:
+                        with urllib.request.urlopen(COMTRADE.format(y=y, c=codes), timeout=120) as r:
+                            body = r.read()
+                        if json.loads(body).get("data") is not None:
+                            os.makedirs(CACHE, exist_ok=True)
+                            with open(path, "wb") as f:
+                                f.write(body)
+                            break
+                    except Exception as e:
+                        print(f"  retry comtrade {tag} {y}: {e}")
+                    time.sleep(3 * (attempt + 1))
+                else:
+                    raise SystemExit(f"could not download comtrade {tag} {y}")
+                time.sleep(1)
+            with open(path) as f:
+                for r in json.load(f)["data"]:
+                    out.append([y, r["cmdCode"], r["classificationCode"], repr_value(r["primaryValue"]),
+                                repr_value(r["netWgt"]), repr_value(r["altQty"]), r["altQtyUnitCode"],
+                                repr_value(r["qty"]), r["qtyUnitCode"]])
+    out.sort(key=lambda r: (r[0], len(r[1]), r[1]))
+    with open(os.path.join(DATA, "raw_comtrade_china_imports.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["year", "hs_code", "hs_edition", "value_usd", "net_weight_kg", "alt_qty", "alt_qty_unit_code",
+                    "qty", "qty_unit_code"])
+        w.writerows(out)
+    print("wrote raw_comtrade_china_imports.csv,", len(out), "rows")
+
+
 def repr_value(v):
     return "" if v is None else repr(v)
 
 
 if __name__ == "__main__":
-    main()
+    if "--comtrade" in sys.argv:
+        comtrade()
+    else:
+        main()

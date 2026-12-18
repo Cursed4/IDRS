@@ -107,7 +107,7 @@
     });
     for (var v = lo; v <= hi + step / 2; v += step) {
       var base = spec.ybase != null && Math.abs(v - spec.ybase) < step / 1e6;
-      svg.appendChild(el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: base ? INK : RULE, "stroke-width": base ? 1 : 0.75 }));
+      svg.appendChild(el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: base ? SLATE : RULE, "stroke-width": base ? 1 : 0.75 }));
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
     }
     var ys = Math.ceil(x0), ye = Math.floor(x1), span = ye - ys, maxT = Math.max(2, Math.floor((W - L - R) / 62));
