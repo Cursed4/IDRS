@@ -116,7 +116,9 @@ period,item,value,unit,document,pdf_page
 2024,catalent_goodwill,15245,DKK million,Annual Report 2025,110
 2024,catalent_knowhow,41102,DKK million,Annual Report 2025,110
 2024,catalent_other_intangibles,90,DKK million,Annual Report 2025,110
-2025,wegovy_new_markets,35,DKK million,Annual Report 2025,52
+2024,catalent_knowhow_carrying,40944,DKK million,Annual Report 2025,95
+2025,catalent_knowhow_carrying,36834,DKK million,Annual Report 2025,95
+2025,wegovy_new_markets,35,markets,Annual Report 2025,52
 2024,catalent_auc,6104,DKK million,Annual Report 2025,96
 2024,auc_transfers_out,6453,DKK million,Annual Report 2025,96
 2025,auc_transfers_out,6613,DKK million,Annual Report 2025,96
@@ -144,7 +146,8 @@ period,item,value,unit,document,pdf_page
 2026-H1,late_loe_markets_sales_growth_pct,32,%,Q3 2026 investor presentation,88
 2026,early_loe_price_decline_low_pct,-50,%,Q3 2026 investor presentation,88
 2026,early_loe_price_decline_high_pct,-70,%,Q3 2026 investor presentation,88
-2025-Q2,provision_340b_reduction_dkk_bn_approx,3,DKK billion,"Q4 2025 financial workbook (BS, note 1)",0
+2026-9M,obesity_340b_reversal_dkk_bn,2.4,DKK billion,Q3 2026 financial workbook (Sales IFRS reconciliation - YTD),0
+2025-Q2,provision_340b_reversal_dkk_bn,2.6,DKK billion,Q2 2026 financial report (company announcement),4
 2026-08,us_wegovy_pill_selfpay_share_approx_pct,90,%,Q3 2026 investor presentation,82
 2026-08,us_wegovy_pill_trx_9_25mg_share_approx_pct,30,%,Q3 2026 investor presentation,82
 2026-07,io_glp1_volume_share_pct,54,%,Q3 2026 investor presentation,7

@@ -261,6 +261,8 @@ AR = [
     (2024, "catalent_goodwill", 15245, "Annual Report 2025", 110),
     (2024, "catalent_knowhow", 41102, "Annual Report 2025", 110),
     (2024, "catalent_other_intangibles", 90, "Annual Report 2025", 110),
+    (2024, "catalent_knowhow_carrying", 40944, "Annual Report 2025", 95),
+    (2025, "catalent_knowhow_carrying", 36834, "Annual Report 2025", 95),
     (2025, "wegovy_new_markets", 35, "Annual Report 2025", 52),
     (2024, "catalent_auc", 6104, "Annual Report 2025", 96),
     # transfers out of assets under construction into plant in use (note 3.3)
@@ -295,7 +297,8 @@ PRES = [
     ("2026", "early_loe_price_decline_low_pct", -50, "Q3 2026 investor presentation", 88),
     ("2026", "early_loe_price_decline_high_pct", -70, "Q3 2026 investor presentation", 88),
     # slide 7 (IQVIA, July 2026, rolling three months) and slide 9 (IQVIA, 2 October 2026)
-    ("2025-Q2", "provision_340b_reduction_dkk_bn_approx", 3, "Q4 2025 financial workbook (BS, note 1)", 0),
+    ("2026-9M", "obesity_340b_reversal_dkk_bn", 2.4, "Q3 2026 financial workbook (Sales IFRS reconciliation - YTD)", 0),
+    ("2025-Q2", "provision_340b_reversal_dkk_bn", 2.6, "Q2 2026 financial report (company announcement)", 4),
     ("2026-08", "us_wegovy_pill_selfpay_share_approx_pct", 90, "Q3 2026 investor presentation", 82),
     ("2026-08", "us_wegovy_pill_trx_9_25mg_share_approx_pct", 30, "Q3 2026 investor presentation", 82),
     ("2026-07", "io_glp1_volume_share_pct", 54, "Q3 2026 investor presentation", 7),
@@ -367,7 +370,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["period", "item", "value", "unit", "document", "pdf_page"])
         for y, it, v, doc, pg in AR:
-            unit = "%" if it.endswith("_pct") else ("percentage points" if it.endswith("_pts") else ("DKK" if it.endswith("_dkk") else ("million" if it.endswith("_m") else "DKK million")))
+            unit = "markets" if it.endswith("_markets") else "%" if it.endswith("_pct") else ("percentage points" if it.endswith("_pts") else ("DKK" if it.endswith("_dkk") else ("million" if it.endswith("_m") else "DKK million")))
             w.writerow([y, it, v, unit, doc, pg])
         for per, it, v, doc, pg in PRES:
             unit = "%" if it.endswith("_pct") or "_pct_" in it else ("DKK billion" if "dkk_bn" in it else "million units")
@@ -392,6 +395,7 @@ def main():
     for r in wb["Sales IFRS reconciliation - YTD"].iter_rows(values_only=True):
         if norm(r[0]) == "Total Obesity":
             assert round(100 * r[10]) == 20, r
+            assert round(r[3] / 1e9, 1) == 2.4, r
     # obesity people reached (moving annual totals) from the quarterly reports: check each typed value in the text
     import subprocess
     docs = {}

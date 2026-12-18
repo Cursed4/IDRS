@@ -160,6 +160,8 @@ def main():
     put("us_26q3", f1(rows[-1][1]))
     put("io_26q3", f1(rows[-1][2]))
     put("io_23q1", f1(rows[0][2]))
+    gap_last = rows[-1][1] - rows[-1][2]
+    assert all(r[1] - r[2] > gap_last for r in rows if r[0][:4] in ("2024", "2025"))  # "closer than in any quarter of 2024 or 2025"
     put("us_23q1", f1(rows[0][1]))
 
     def roll(key, end_q):
@@ -298,7 +300,7 @@ def main():
        [[2023, round(g_pat_23), round(g_sal_23), round(pp23)], [2024, round(g_pat_24), round(g_sal_24), round(pp24)],
         [2025, round(g_pat_25), round(g_sal_25), round(pp25)]])
     # the test: 2026 sales per patient-year at CER down 10% or more
-    line = 20
+    line = 15
     put("test_line", str(line))
     # mix alone: pill share of US Wegovy prescriptions from Q3's 47% to 60%, each form at its Q3 sales per prescription
     rel = round(per_pill, -1) / round(per_sc, -1)
@@ -345,7 +347,7 @@ def main():
     cat_ex_auc = A(2024, "catalent_purchase_price") - A(2024, "catalent_auc")
     put("cat_price", bn(A(2024, "catalent_purchase_price")))
     put("cat_auc", bn(A(2024, "catalent_auc")))
-    put("prov_q2_25", f"{A('2025-Q2', 'provision_340b_reduction_dkk_bn_approx'):.0f}")
+    put("prov_q2_25", f1(A('2025-Q2', 'provision_340b_reversal_dkk_bn')))
     put("cat_cash", bn(A(2024, "catalent_cash_consideration")))
     put("cat_ppe", bn(A(2024, "catalent_ppe")))
     put("cat_gw", bn(A(2024, "catalent_goodwill")))
@@ -395,6 +397,8 @@ def main():
     put("mat_ppy_sep25", f"{round(ppy['2025-Q3'], -1):,.0f}")
     yoy = 100 * (round(ppy[last], -1) / round(ppy["2025-Q3"], -1) - 1)
     put("mat_yoy", f"{-yoy:.0f}")
+    put("mat_pat_g_printed", "75")
+    assert round(100 * (mat[last] / mat["2025-Q3"] - 1)) == 75
     s_last = float(rows[-1][1]); s_prev = [r for r in rows if r[0] == "2025-Q3"][0][1]
     put("mat_sales_last", f"{s_last:.1f}")
     put("mat_sales_sep25", f"{s_prev:.1f}")
@@ -423,17 +427,21 @@ def main():
     # Catalent premium only (know-how, goodwill, other intangibles at acquisition)
     prem = A(2024, "catalent_knowhow") + A(2024, "catalent_goodwill") + A(2024, "catalent_other_intangibles")
     put("cat_prem", bn(prem))
+    # premium at carrying value: know-how as carried at each year end (goodwill is not amortised; other intangibles 90 at cost)
+    prem_c = {yy: A(yy, "catalent_knowhow_carrying") + A(2024, "catalent_goodwill") + A(2024, "catalent_other_intangibles") for yy in (2024, 2025)}
+    put("cat_prem_25", bn(prem_c[2025]))
     orgp = {}
     for y in (2023, 2024, 2025):
         def exp(yy):
             v = A(yy, "noa_end") - A(yy, "auc_end")
-            return v - prem if yy >= 2024 else v
+            return v - prem_c[yy] if yy >= 2024 else v
         orgp[y] = 100 * A(y, "nopat") / ((exp(y - 1) + exp(y)) / 2)
         put(f"orgp_{y}", f1(orgp[y]))
     rows = []
     for y in years:
         rows.append([y, A(y, "roic_pct"), (round(float(V[f"prod_{y}"]), 1) if y >= 2022 else ""), (round(orgp[y], 1) if y >= 2023 else "")])
     wr("chart_returns.csv", ["year", "roic_pct_novo", "return_excl_construction_pct", "return_excl_construction_and_catalent_premium_pct"], rows)
+    put("rev_ob", f1(A("2026-9M", "obesity_340b_reversal_dkk_bn")))
     put("new_mkts", f"{A(2025, 'wegovy_new_markets'):.0f}")
 
     # ---------------- company card ----------------
@@ -453,7 +461,7 @@ def main():
             {"label": "Revenue", "value": f"{s25 / 1000:.0f}bn", "note": f"DKK, FY25, {100 * (s25 / s24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Net income", "value": f"{np25 / 1000:.0f}bn", "note": f"DKK, FY25, {100 * (np25 / np24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Op. margin", "value": f"{A(2025, 'op_margin_pct'):.1f}%", "note": f"FY25, {A(2025, 'op_margin_pct') - A(2024, 'op_margin_pct'):+.1f} pts y/y".replace("-", "−")},
-            {"label": "Market value", "value": f"{mv_now / 1000:.2f}tn", "note": "DKK, at the buy-back price of 11 Dec 2026"},
+            {"label": "Market value", "value": f"{mv_now / 1000:.2f}tn", "note": "DKK; " + f"{100 * (p_now / p_25 - 1):+.0f}".replace("-", "−") + "% since end-2025"},
         ],
         "revenue": {"labels": ["FY21", "FY25"], "values": [round(A(y, "net_sales") / 1000, 1) for y in years],
                     "range": f"DKK {A(2021, 'net_sales') / 1000:.0f}bn to DKK {A(2025, 'net_sales') / 1000:.0f}bn"},
@@ -463,6 +471,11 @@ def main():
     os.makedirs(CONTENT, exist_ok=True)
     with open(os.path.join(CONTENT, "company.json"), "w") as f:
         json.dump(company, f, indent=1, ensure_ascii=False)
+    # the data notes must describe what this script does (a stale line blocked two review rounds)
+    src = open(os.path.join(DATA, "SOURCES.md")).read()
+    for must in ("36,834", "40,944", "15,245", "obesity_people_reached_mat.csv", "chart_obesity_mat.csv", "2.6bn"):
+        assert must in src, must
+    assert "82,743" not in src and "6,104 of assets" not in src
     with open(os.path.join(CONTENT, "values.json"), "w") as f:
         json.dump(V, f, indent=1, ensure_ascii=False)
     for k in sorted(V):
