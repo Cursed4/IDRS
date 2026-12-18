@@ -469,3 +469,10 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - **Tables on phones:** six-column tables clip at 390px; keep to three or four numeric columns with short row labels.
 - **Prose minus signs:** values printed from values.json use hyphen-minus ("-0.34"); charts use the true minus (designer, round 1). A filter in build.py could convert a leading hyphen before a digit.
 - Opinions: "unusually honest; the month-end check changes the claim rather than decorating it" (fact-checker); "a rigorous, if dense, quant note" (finance); "reads like an analysis log that has been tidied" (designer, round 1).
+
+## Remittances and currency falls rounds 1 to 6 (run 42, 18 December 2026)
+- **Uneven x-axis ticks on quarterly line charts (designer every round; tutor, finance, economist several):** the rouble chart (2007 Q4 to 2025 Q4) shows 2008, 2010 … 2022, 2025 at 1440px and 2008, 2013, 2018, 2025 at 390px; the last step reads as a mistake. Same complaint as the mortgages rounds: the tick rule needs an end-point label distinct from regular ticks, or even steps to the last full year. Shared code (site.js); for the next site-wide check.
+- **Body figures and tables wider than the lead figure (designer, rounds 5 and 6):** 884px against the lead's 828px; their right edges meet the rail column at 1440px. Already raised in the mortgages rounds; two pieces now.
+- **Long chart subtitles (designer, rounds 3–6):** method definitions in the dek push bars below the first phone screen; the reference has a one-line dek. A figure note under the chart (supported by build.py) would let a dek stay to one line.
+- **Footer and rail straight apostrophes; rail "Recently revised" capitalisation ("Month-end rates…" should be lower case as in the reference) (designer, rounds 1 and 4).**
+- **Density (designer and tutor, most rounds):** "every sentence carries two or three statistics in brackets"; readers asked for plain answers first and the numbers in tables.

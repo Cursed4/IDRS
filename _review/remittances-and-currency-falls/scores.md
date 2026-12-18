@@ -48,3 +48,12 @@ Tutor 8.2, finance 7.6, economist 7.6, fact-checker 8.6, designer 7.6.
 - Tutor (8.2): lead the strip with the event study, the panel as a range; "the currency, no" too strong; claim about behaviour the data cannot show ("recorded remittance dollars"); Egypt reply over nine quarters; "76 economies" needs its qualifier; −0.04 vs −0.03 from displayed values; Nigeria CSV rounded; leftover draft files.
 - Designer (7.6): lead chart's +11.3 bar reads against the claim; strip −18.6 not on the chart; long dek; signed numbers after verbs; contradiction between "and the economy that pays them" and the growth result.
 - v5 is the best version so far whose round found no figure mismatch (7.92).
+
+## Round 6 (run 42, 18 December 2026): v6, average 7.78 (below the bar; treated as blocked)
+Tutor 7.6, finance 7.6, economist 7.8, fact-checker 8.2, designer 7.7.
+- v6: panel split into falls and rises (falls: −2.7 same year, +5.8 next); Russia's dollar GDP control (rouble 0.6, s.e. 3.1); Egypt on four-quarter sums; Zimbabwe 2024 redenomination excluded; forward test limited to 20–40% falls with eight observed quarters.
+- Fact-checker: every figure rebuilt; 378 raw rows match the live API; "no figure on the page disagrees with the data". But three reviewers (designer, tutor, finance) and the fact-checker flagged the forward test's rate and power as computed on all 34 outside falls rather than the 28 the test counts (2.2 a year → 1.8; 78%/31% → 71%/25%; "about 2029" hard-coded): treated as a figure mismatch, so v6 is not a fallback. Wording: "do not rise" (the median dollar change was +0.8%: relative claim); "falls only" is the fall component of a split model; tied currencies 7 in the panel, not 8; "one-for-one" for a correlation.
+- Economist (7.8): falls-only same-year ≤0 in every variant; rouble link specific to the former Soviet group (placebos ≈0), dose-response by country (Tajikistan 13.7, Uzbekistan 13.5, Azerbaijan 15.3, Ukraine 0.6); add falls-only columns to the cut-off table; euro test possible (Albania, Kosovo, Poland, Morocco positive); claim should be a measured null ("a rise above about 7 points is ruled out").
+- Finance (7.6): forward-test arithmetic; claim literally false in absolute terms; catch-up firmer than the evidence; Egypt 2016 (+32.0) the mirror of Egypt 2022; BoP framing should lead.
+- Tutor (7.6): catch-up stated as a finding; claim should be relative; former Soviet result by episode; dollar-GDP caveat into the short answer.
+- Designer (7.7): headline vs body on the catch-up; long dek; forward-test rate; "one-for-one".
