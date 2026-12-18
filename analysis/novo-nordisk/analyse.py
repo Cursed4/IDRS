@@ -280,11 +280,19 @@ def main():
     put("dpp_25", f"{100 * ((1 + g_dsal / 100) / (1 + g_dpat / 100) - 1):+.0f}".replace("-", "−"))
     put("dsal_g25", f"{g_dsal:.0f}")
     put("dpat_g25", f"{-g_dpat:.0f}")
-    wr("chart_obesity_per_patient.csv", ["year", "obesity_patients_reached_growth_pct", "obesity_sales_growth_cer_pct"],
-       [[2024, round(g_pat_24), g_sal_24], [2025, g_pat_25, g_sal_25]])
+    wr("chart_obesity_per_patient.csv", ["measure", "short", "change_2024_pct", "change_2025_pct"],
+       [["Patients reached (patient-years of supply)", "Patient-years", round(g_pat_24), round(g_pat_25)],
+        ["Sales at constant exchange rates", "Sales", round(g_sal_24), round(g_sal_25)],
+        ["Sales per patient-year", "Per patient-year", round(pp24), round(pp25)]])
     # the test: 2026 sales per patient-year at CER down 10% or more
     line = 10
     put("test_line", str(line))
+    pill_line = 60
+    put("pill_line", str(pill_line))
+    put("pill_vs_sc_lo", f"{100 * (pill_sales / (pill_rx + 0.05)) / (sc_sales / (sc_rx - 0.05)):.0f}")
+    put("pill_vs_sc_hi", f"{100 * (pill_sales / (pill_rx - 0.05)) / (sc_sales / (sc_rx + 0.05)):.0f}")
+    put("selfpay", f"{A('2026-08', 'us_wegovy_pill_selfpay_share_approx_pct'):.0f}")
+    put("highdose", f"{A('2026-08', 'us_wegovy_pill_trx_9_25mg_share_approx_pct'):.0f}")
     g9 = A("2026-9M", "adj_obesity_growth_cer_pct")
     put("ob9m_26_cer", f"{g9:.0f}")
     need = 100 * ((1 + g9 / 100) / (1 - line / 100) - 1)
@@ -309,6 +317,9 @@ def main():
     assert abs(sum(round(c / 1000, 1) for _, _, c in br) - round(d_noa / 1000, 1)) < 0.25
     cat_ex_auc = A(2024, "catalent_purchase_price") - A(2024, "catalent_auc")
     put("cat_price", bn(A(2024, "catalent_purchase_price")))
+    put("cat_auc", bn(A(2024, "catalent_auc")))
+    put("prov_q2_25", f"{A('2025-Q2', 'provision_340b_reduction_dkk_bn_approx'):.0f}")
+    put("cat_cash", bn(A(2024, "catalent_cash_consideration")))
     put("cat_ppe", bn(A(2024, "catalent_ppe")))
     put("cat_gw", bn(A(2024, "catalent_goodwill")))
     put("cat_nonplant", bn(A(2024, "catalent_purchase_price") - A(2024, "catalent_ppe")))
@@ -353,7 +364,7 @@ def main():
             {"label": "Revenue", "value": f"DKK {s25 / 1000:.0f}bn", "note": f"FY25, {100 * (s25 / s24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Net income", "value": f"DKK {np25 / 1000:.0f}bn", "note": f"FY25, {100 * (np25 / np24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Op. margin", "value": f"{A(2025, 'op_margin_pct'):.1f}%", "note": f"FY25, {A(2025, 'op_margin_pct') - A(2024, 'op_margin_pct'):+.1f} pts y/y".replace("-", "−")},
-            {"label": "Market value", "value": f"DKK {mv_now:,.0f}bn", "note": f"11 Dec 2026 buy-back price; share price {100 * (p_now / p_25 - 1):+.0f}% since end-2025".replace("-", "−")},
+            {"label": "Market value", "value": f"DKK {mv_now / 1000:.2f}trn", "note": "11 Dec 2026 buy-back price; share price " + f"{100 * (p_now / p_25 - 1):+.0f}".replace("-", "−") + "% since end-2025"},
         ],
         "revenue": {"labels": ["FY21", "FY25"], "values": [round(A(y, "net_sales") / 1000, 1) for y in years],
                     "range": f"DKK {A(2021, 'net_sales') / 1000:.0f}bn to DKK {A(2025, 'net_sales') / 1000:.0f}bn"},

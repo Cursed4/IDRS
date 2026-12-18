@@ -109,10 +109,11 @@ period,item,value,unit,document,pdf_page
 2025,patients_obesity_growth_pct,64,%,Annual Report 2025,52
 2025,patients_diabetes_growth_pct,-2,%,Annual Report 2025,52
 2025,diabetes_sales_growth_cer_pct,4,%,Annual Report 2025,15
-2024,catalent_purchase_price,82743,DKK million,Annual Report 2025,111
-2024,catalent_cash_consideration,82146,DKK million,Annual Report 2025,111
-2024,catalent_ppe,24839,DKK million,Annual Report 2025,111
-2024,catalent_goodwill,15293,DKK million,Annual Report 2025,111
+2024,catalent_purchase_price,81739,DKK million,Annual Report 2025,110
+2024,catalent_cash_consideration,82146,DKK million,Annual Report 2025,110
+2024,catalent_ppe,24034,DKK million,Annual Report 2025,110
+2024,catalent_goodwill,15245,DKK million,Annual Report 2025,110
+2024,catalent_knowhow,41102,DKK million,Annual Report 2025,110
 2024,catalent_auc,6104,DKK million,Annual Report 2025,96
 2024,auc_transfers_out,6453,DKK million,Annual Report 2025,96
 2025,auc_transfers_out,6613,DKK million,Annual Report 2025,96
@@ -137,6 +138,9 @@ period,item,value,unit,document,pdf_page
 2026-H1,late_loe_markets_sales_growth_pct,32,%,Q3 2026 investor presentation,88
 2026,early_loe_price_decline_low_pct,-50,%,Q3 2026 investor presentation,88
 2026,early_loe_price_decline_high_pct,-70,%,Q3 2026 investor presentation,88
+2025-Q2,provision_340b_reduction_dkk_bn_approx,3,DKK billion,"Q4 2025 financial workbook (BS, note 1)",0
+2026-08,us_wegovy_pill_selfpay_share_approx_pct,90,%,Q3 2026 investor presentation,82
+2026-08,us_wegovy_pill_trx_9_25mg_share_approx_pct,30,%,Q3 2026 investor presentation,82
 2026-07,io_glp1_volume_share_pct,54,%,Q3 2026 investor presentation,7
 2026-10,us_wegovy_obesity_nbrx_share_min_pct,50,%,Q3 2026 investor presentation,9
 2026-10,us_wegovy_pill_oral_nbrx_share_approx_pct,80,%,Q3 2026 investor presentation,9

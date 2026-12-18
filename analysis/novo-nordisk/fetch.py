@@ -240,10 +240,11 @@ AR = [
     (2025, "patients_diabetes_growth_pct", -2, "Annual Report 2025", 52),
     (2025, "diabetes_sales_growth_cer_pct", 4, "Annual Report 2025", 15),
     # Catalent fill-finish sites (note 5.3): final purchase price allocation
-    (2024, "catalent_purchase_price", 82743, "Annual Report 2025", 111),
-    (2024, "catalent_cash_consideration", 82146, "Annual Report 2025", 111),
-    (2024, "catalent_ppe", 24839, "Annual Report 2025", 111),
-    (2024, "catalent_goodwill", 15293, "Annual Report 2025", 111),
+    (2024, "catalent_purchase_price", 81739, "Annual Report 2025", 110),  # final allocation (provisional: 82,743)
+    (2024, "catalent_cash_consideration", 82146, "Annual Report 2025", 110),
+    (2024, "catalent_ppe", 24034, "Annual Report 2025", 110),
+    (2024, "catalent_goodwill", 15245, "Annual Report 2025", 110),
+    (2024, "catalent_knowhow", 41102, "Annual Report 2025", 110),
     (2024, "catalent_auc", 6104, "Annual Report 2025", 96),
     # transfers out of assets under construction into plant in use (note 3.3)
     (2024, "auc_transfers_out", 6453, "Annual Report 2025", 96), (2025, "auc_transfers_out", 6613, "Annual Report 2025", 96),
@@ -275,6 +276,9 @@ PRES = [
     ("2026", "early_loe_price_decline_low_pct", -50, "Q3 2026 investor presentation", 88),
     ("2026", "early_loe_price_decline_high_pct", -70, "Q3 2026 investor presentation", 88),
     # slide 7 (IQVIA, July 2026, rolling three months) and slide 9 (IQVIA, 2 October 2026)
+    ("2025-Q2", "provision_340b_reduction_dkk_bn_approx", 3, "Q4 2025 financial workbook (BS, note 1)", 0),
+    ("2026-08", "us_wegovy_pill_selfpay_share_approx_pct", 90, "Q3 2026 investor presentation", 82),
+    ("2026-08", "us_wegovy_pill_trx_9_25mg_share_approx_pct", 30, "Q3 2026 investor presentation", 82),
     ("2026-07", "io_glp1_volume_share_pct", 54, "Q3 2026 investor presentation", 7),
     ("2026-10", "us_wegovy_obesity_nbrx_share_min_pct", 50, "Q3 2026 investor presentation", 9),
     ("2026-10", "us_wegovy_pill_oral_nbrx_share_approx_pct", 80, "Q3 2026 investor presentation", 9),
