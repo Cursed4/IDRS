@@ -562,3 +562,26 @@
 **Failed or not found.** Nothing failed. Comtrade answered 429 twice and the retry worked. Comtrade weights are partial in some years (China's iron ore in 2023), so the tonnage table uses 2019 and 2025.
 
 **Needs Ege.** Nothing is blocked. For your information: twelve of twenty rounds are spent on world-trade without reaching 9.0 (best 7.80). Round 12 found no wrong figure; reviewers mark down how far the words reach and the test's power. If no version reaches the bar by round 20, the owner's rule publishes the best version whose round found no mismatch.
+
+## 2026-12-18, run 24: world-trade v13 and v14, panel rounds 13 and 14 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Rule 2 applied: world-trade is in progress, so the site-wide check (due by count) waits. The run started at 03:34 UTC.
+
+**Did.**
+- **New data: six UN Comtrade headings** for China's imports, 2005–25 (3901 polyethylene, 8486 chip-making tools, 8524 display modules, 8542 chips, 8703 cars with units, 9013 optical devices); `fetch.py --comtrade` re-read everything, and every row read in run 23 was unchanged (checked row by row). SOURCES.md updated.
+- **v13:** machinery and instruments kept together across the HS 2022 break, chips and chip tools apart (they grew 42.9% from 2019 to 2025, so export controls do not explain the lag; ordinary machinery has the largest dollar shortfall, $132bn); fuels, food and metals apart; led with manufactures as a share of China's GDP in dollars (15.1% in 2005, 5.5% in 2019, 4.1% in 2025). **Round 13: 7.28** (tutor 7.4, finance 7.0, economist 6.6, fact-checker 7.8, designer 7.6). **One label mismatch:** "gold alone $37bn" was all of chapter 71. All four analysts showed the pre-2013 fall is China's price level doubling (GDP in dollars over GDP at 2015 prices 0.51 → 0.99), not volume.
+- **v14:** led with export against import volume (2019–25 +50.5% against +10.1%, after moving together 2013–19) and imports of chemicals, machinery and vehicles as a share of exports (31.9% → 21.1%), with a two-leg test and its record. **Round 14: 7.22** (6.8, 6.8, 6.8, 8.4, 7.3). **No figure mismatch.** All three analysts: the 2019 break is on the export side (those imports are flat in dollars, $798bn → $795bn; import volume lags real GDP at the same pace before and after 2019), weak demand at home plus overcapacity fits the export surge at least as well, and both test legs pass under any export boom. The v15 plan is in `ops/current.md`.
+- **Shared code** (`templates/assets/site.js`, reaches `docs/` at the next publishing build): a first-point chart label can sit above or below the line (`"above": true`); bar-chart category labels on phones are staggered onto two rows when they do not fit their slot.
+- Removed stale draft files from `docs/data/world-trade/` (chart_china_import_mix.csv and table_china_periods.csv from v13; the older chart_china_volumes.csv was replaced). None was linked from the live site.
+- `_review/world-trade/scores.md`, the piece's notes.md, `ops/site-feedback.md`, `ops/topics.md` and `ops/lessons.md` updated.
+
+**Review scores.** Rounds 1 to 14: 7.48, 7.74, 7.80 (v3, best), 7.64, 7.38, 7.44, 7.34, 7.66, 7.66, 7.50, 7.20, 7.54, 7.28, 7.22 (bar: average 9.0, none below 8.0, no mismatch). Not published. Six rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Changed the lead finding twice in one run (manufactures against GDP, then exports against imports), each time because the previous round showed the earlier measure was mostly prices or mostly the denominator. Earlier versions are in `_review/world-trade/v13` and `v14`.
+- Two rounds this run, then stopped, as in earlier runs (about 500,000 subagent tokens a round).
+- Pushed to `main` (the prompt's instruction) and to the session branch.
+
+**Failed or not found.** Nothing failed. Comtrade answered 429 several times; the script's retries worked (about nine minutes for 63 calls).
+
+**Needs Ege.** Nothing is blocked. For your information: fourteen of twenty rounds are spent on world-trade without reaching 9.0 (best 7.80; the last two 7.28 and 7.22). The fact-checkers find the numbers right; every panel now marks down a title about the world over a claim about China, and a China claim that the page's own data can also read as weak demand at home. If you would rather retitle the piece around China, or stop it and publish the best version now, say so in `ops/NOTES-FROM-EGE.md`.

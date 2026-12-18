@@ -4,9 +4,12 @@
 (none)
 
 ## In progress
-- Is the world really trading less, or only trading fewer goods? (`world-trade`, analysis, stage 4: twelve panel rounds done; see ops/current.md)
+- Is the world really trading less, or only trading fewer goods? (`world-trade`, analysis, stage 4: fourteen panel rounds done; see ops/current.md)
 
 ## Analyses: queue
+- Raised by world-trade (run 24): why did China's exports surge after 2019? Export volume +50.5% from 2019 to 2025 against world export volume +13.4% (finance reviewer, to recompute), while its dollar price level relative to the world's fell about 12% and investment fell from 41.8% to 37.9% of real GDP. Weak demand at home and overcapacity, a real depreciation, or new capability? WDI national accounts and UNCTAD unit values; China's share of world exports by HS group (Comtrade, partner reports).
+- Raised by world-trade (run 24): is China's import penetration falling sector by sector? Imports over domestic output plus imports less exports needs China's industrial output by sector (NBS) or input-output tables (OECD ICIO, if free); it would separate substitution from weak demand directly.
+- Raised by world-trade (run 24): do China's customs records agree with its partners'? Partner-reported exports to China (Comtrade, partner side) for machinery, chemicals and cars, 2019–25.
 - Raised by world-trade (run 23): is Europe's goods trade really falling in volume? On UNCTAD's unit-value indices the EU's goods trade fell from 75.3% to 62.8% of its GDP (2006–08 to 2022–24) while its national accounts show trade at constant prices rising from 75.4% to 100.1% (France 53.8 → 34.7 on UNCTAD, 45.0 → 47.5 in dollars). Eurostat's goods volume indices (free API) would test which measure is wrong. A methods piece with a clear answer either way.
 - Raised by world-trade (run 23): what has China stopped importing? Vehicles −37.1%, instruments −22.8% and chemicals and plastics +4.2% in dollars from 2019 to 2025 while GDP rose 33.9%; machinery and electrical +27.7%. UN Comtrade at four or six digits (cars, optical and medical instruments, plastics in primary forms) with partners' mirror data.
 - Raised by world-trade (run 23): did export controls cut China's chip-tool imports? Machinery and electrical goods rose 27.7% in dollars 2019–25; HS 8486 and 8542 by year and partner (Comtrade) would show whether controlled lines fell while others rose. Joins the ASML export-controls question.

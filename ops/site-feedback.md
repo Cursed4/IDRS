@@ -288,3 +288,24 @@ Asked for by more than one reviewer (round 12):
 - Bar charts with more than about six bars need readable phone labels (designer, finance, tutor): a horizontal-bar option in site.js for phones, or fewer bars. For the site-wide check.
 - A clause wherever goods and services are given beside a total from another source (designer, fact-checker).
 - Explain highlight colours in bar charts (designer).
+
+## 2026-12-18, world-trade panel, round 13 (run 24)
+- Tutor: careful, honest, every figure traces to a file; argue from the most demanding measure, not the most favourable one.
+- Finance professional: transparent and rigorous, better than most sell-side notes on testing; the world title and China claim read as two notes stitched together.
+- Economist: discipline on data and arithmetic unusually good; the economics needs the same scepticism the page applies to Europe.
+- Fact-checker: arithmetic unusually clean; would show it to a colleague once three wording fixes are made.
+- Designer: reads like a serious small research house; denser than the reference's model (three tables, two charts, many four-number sentences).
+
+## 2026-12-18, world-trade panel, round 14 (run 24)
+- Tutor: rigorous sourcing, downloads and a real disproof test; habit of stating more than the figures show in headline sentences.
+- Finance professional: sourcing, revision trail and limits better than most sell-side notes; accuracy met, reasoning not yet.
+- Economist: discipline on sources and arithmetic unusually good; weakness is framing, not figures.
+- Fact-checker: unusually well built; remaining problems are wording precision.
+- Designer: a disciplined publication with a distinct identity; weakness is finish at the edges (phones, empty space).
+
+Asked for by more than one reviewer (rounds 13 and 14):
+- **Empty column under the lead chart at 1440** when the rail is longer than the chart (designer r13 and r14, tutor r14, economist r14): about 175–220px of blank page before the strip. Shorten the piece-page rail (fewer "Recently revised" items, or drop "About", which repeats the footer) or let the strip start under the chart. For the site-wide check.
+- **Bar values vanish on narrow phones** (designer r13, r14; also r12): the one-series label rule drops every value at 320px. A horizontal-bar layout on phones, or staggered value labels. Staggered category labels were added in run 24.
+- **Table headers with year ranges wrap ("2006–/08")** and wide tables cut columns at 320 (designer r13, r14; r11).
+- **Markers at labelled points** on line charts (designer r13, r14).
+- **One question per page** (all reviewers, several rounds): the world title over a China claim reads as two pieces.
