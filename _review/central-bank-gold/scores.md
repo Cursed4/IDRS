@@ -25,3 +25,24 @@ Main points:
 - **Finance wants:** gold against US real yields (FRED DFII10), buying as a share of mine output, the WGC's 2022 and 2023 totals; notes the gap between reported and estimated buying opened in 2022.
 - **Designer:** lead chart's price row cut at the 1440×900 fold; y-axis to 600 t with a 420 t maximum; title numbers not on charts (54%, 13.1%); China's colour differs between charts; "in brackets" with no brackets; fold-out first column wraps on phones.
 - **Site (tutor, finance, fact-checker):** sources discipline and reproducibility above most sell-side notes; prose sometimes rounds a hypothesis up into a finding.
+
+## Round 2 (18 December 2026, run 35, v2)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.3 |
+| Finance professional | 6.9 |
+| Sceptical academic economist | 6.2 |
+| Fact-checker | 7.8 |
+| Editorial and visual designer | 7.4 |
+| **Average** | **7.12** |
+
+Not published. **Mismatches (hard rule), all wording:** "never fell below 11%" (minimum 10.6%); "not at all when it is dear" and "almost none" (China bought in 15 of 17 months with a premium over 15%, 2.7 t a month); "In November 2026 the premium was −13.8%" (under the page's month-before rule the premium for November's purchases is −7.9%; −13.8% is for December's); "about zero in mid-2026" (−5.4% to +0.5%); table note named four late reporters (17 banks that reported June 2026 had not reported September; Libya's last report is April 2026); 2022–25 average 356 where the four printed years give 356.5. About 70 figures reproduced; all 546 raw rows checked against the IMF API match.
+
+Main points:
+- **Finance, economist: China's earlier record breaks the claim as stated.** Monthly reporting since July 2015: 136 months, correlation −0.23; 44 months with the premium at 5% or less and no purchases (late 2016 to 2018, late 2019 to 2022). Within buying runs the pace does fall as the premium rises (2018–19 run −0.60). Narrow the claim to pace within runs.
+- **Economist:** both series persistent (about 10 effective observations); first differences −0.16; lead and lag equally strong (−0.82 same month, −0.68 two months later), so "timing" is not established; the circular-shift "2 of 47" are shifts of one and two months (near-copies); phase-randomised p about 0.014, Newey-West t about −5; the disproof test is passed by persistence (an AR(1) from October's 25.8 t passes 78%); the 2025 purchases look like a reporting rule (30,000 oz in October, November, December 2025 and February 2026); PBoC's November 2026 figure was published in early December.
+- **Tutor, finance: the reporting objection gets a non-answer** although China's own record shows lump disclosures (600 → 1,054 t in April 2009, 1,054 → 1,658 t in June 2015). Without the 2015 lump (604 t) the 2010–21 average is 342 t, below 2022–25, so "no more than the 2010s" turns on one disclosure.
+- **Tutor, finance:** "cushions falls in the price" and "lean against the gold price" are untested price-impact claims; cut-offs chosen on the sample (at 3% and 12%: 20.4, 13.7, 2.6 t).
+- **Designer:** literal "&nbsp;" in the fold-out table; title numbers not on charts (ratios, 1,768 t, 54%); the premium never plotted; lead subtitle too long at 320px; "None reported" band label lost on phones.
+- **Site:** reviewers again call the sourcing and reproducibility well above sell-side standard; the weakness is in-sample patterns stated too confidently.

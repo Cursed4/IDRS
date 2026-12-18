@@ -155,7 +155,8 @@ ysum = lambda y, key: sum(r[key] for r in QROWS if r["y"] == y)
 YR = list(range(2010, 2026))
 pre = [ysum(y, "all") for y in range(2010, 2022)]
 post = [ysum(y, "all") for y in range(2022, 2026)]
-put("all_pre", float(round(sum(pre) / len(pre))), 0); put("all_post", float(round(sum(post) / len(post))), 0)
+put("all_pre", float(round(sum(pre) / len(pre))), 0)
+put("all_post", sum(round(v) for v in post) / len(post), 0)   # from the four years as printed
 for y in range(2019, 2026):
     put(f"all_{y}", float(round(ysum(y, "all"))), 0)
 rus_pre = sum(ysum(y, "rus") for y in range(2010, 2022)) / 12
@@ -181,7 +182,7 @@ for key, rep in [("2010-2021", sum(pre) / len(pre))] + [(str(y), ysum(y, "all"))
     w = round(W[key]); rp = round(rep)
     put(f"wgc_{key[:4]}", float(w), 0); put(f"rep_{key[:4]}", float(rp), 0)
     put(f"wgcx_{key[:4]}", w / rp, 1)
-    rows_w.append([key, "2010–21, a year" if key == "2010-2021" else key, rp, w, f"{w / rp:.2f}"])
+    rows_w.append([key, ("2010–21, a year" if key == "2010-2021" else key) + f"|×{r1(w / rp):.1f}", rp, w, f"{w / rp:.2f}"])
 write_csv("table_reported_vs_estimate.csv", ["period", "label", "reported_t_a_year", "industry_estimate_t_a_year", "estimate_over_reported"], rows_w)
 xs_post = [round(W[str(y)]) / round(ysum(y, "all")) for y in range(2022, 2026)]
 put("wgcx_min", r1(min(xs_post)), 1); put("wgcx_max", r1(max(xs_post)), 1)
@@ -260,7 +261,7 @@ zero = [r["m"] for r in CROWS if abs(r["buy"]) < 0.01]
 assert zero == [mon(2024, m) for m in range(5, 11)], zero
 put("chn_pause_n", len(zero))
 pause_prem = [r["prem"] for r in CROWS if r["m"] in zero]
-put("pause_prem_lo", min(pause_prem), 0); put("pause_prem_hi", max(pause_prem), 0)
+put("pause_prem_lo", min(pause_prem), 1); put("pause_prem_hi", max(pause_prem), 1)
 r25 = [r for r in CROWS if "2025-M01" <= r["m"] <= "2026-M02"]
 put("chn_2025_26_avg", sum(r["buy"] for r in r25) / len(r25), 1)
 put("prem_2025_26_lo", min(r["prem"] for r in r25), 0)
@@ -328,9 +329,9 @@ def fmt(v):
 def pc(v):
     v = r1(v)
     return "0.0%" if v == 0 else f"{'+' if v > 0 else '−'}{abs(v):.1f}%"
-tq = ["| Quarter | Gold price | China | Poland | Others less Poland | Turkey | Reporters |", "|---|---:|---:|---:|---:|---:|---:|"]
+tq = ["| Quarter | Gold price, change on quarter | China | Poland | All others | Turkey | Reporters |", "|---|---:|---:|---:|---:|---:|---:|"]
 for r in POST:
-    tq.append(f"| {r['q'].replace('-', '&nbsp;')} | {pc(r['chg'])} | {fmt(r['chn'])} | {fmt(r['pol'])} | {fmt(r['rest'] - r['pol'])} | {fmt(r['tur'])} | {r['n']} |")
+    tq.append(f"| {r['q'].replace('-', '\u00a0')} | {pc(r['chg'])} | {fmt(r['chn'])} | {fmt(r['pol'])} | {fmt(r['rest'] - r['pol'])} | {fmt(r['tur'])} | {r['n']} |")
 V["table_quarters"] = "\n".join(tq)
 
 with open(OUT, "w") as f:
@@ -341,3 +342,122 @@ for k in sorted(V):
 print(V["table_quarters"])
 # "its largest since 2023": October 2026 beats every month from January 2024
 assert CROWS[-1]["buy"] > max(r["buy"] for r in CROWS if "2024-M01" <= r["m"] < "2026-M10")
+
+# ---------- robustness of China's link (v3) ----------
+def prem_w(m, w, lag):
+    i = pidx[m] - lag
+    return 100 * (PRICE[PM[i]] / (sum(PRICE[PM[j]] for j in range(i - w + 1, i + 1)) / w) - 1)
+grid = [corr([prem_w(r["m"], w, lag) for r in CROWS], yv) for w in (3, 6, 12, 24, 36) for lag in (0, 1, 2)]
+put("rob_lo", max(grid), 2); put("rob_hi", min(grid), 2)
+h = len(CROWS) // 2
+put("r_half1", corr(x[:h], yv[:h]), 2); put("r_half2", corr(x[h:], yv[h:]), 2)
+put("h1_end", CROWS[h - 1]["m"]); put("h2_start", CROWS[h]["m"])
+put("r_diff", corr([x[i] - x[i - 1] for i in range(1, len(x))], [yv[i] - yv[i - 1] for i in range(1, len(yv))]), 2)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- China's disclosure history (v3): lumps in 2009 and 2015 ----------
+chn = lambda m: G[("CHN", m)]
+put("chn_2009_03", float(round(chn("2009-M03"))), 0); put("chn_2009_04", float(round(chn("2009-M04"))), 0)
+put("chn_2015_05", float(round(chn("2015-M05"))), 0); put("chn_2015_06", float(round(chn("2015-M06"))), 0)
+assert all(abs(chn(mon(y, mm)) - chn("2009-M04")) < 0.01 for y in range(2009, 2016) for mm in range(1, 13) if "2009-M04" <= mon(y, mm) <= "2015-M05")
+assert all(abs(chn(mon(y, mm)) - chn("2009-M03")) < 0.01 for y in range(2005, 2010) for mm in range(1, 13) if mon(y, mm) <= "2009-M03")
+first_flat = min(m for (c, m) in G if c == "CHN" and m >= "2005-M01" and abs(G[(c, m)] - chn("2009-M03")) < 0.01)
+put("chn_flat_from", first_flat)
+# the premium when the 2024 pause began and ended
+put("prem_pause_start", premium(PM[pidx["2024-M05"] - 1]), 1)
+put("prem_resume", premium(PM[pidx["2024-M11"] - 1]), 1)
+put("prem_max_2025_26", max(r["prem"] for r in r25), 0)
+# alternative cut-offs, 3% and 12%
+alt = []
+for f in (lambda p: p <= 3, lambda p: 3 < p <= 12, lambda p: p > 12):
+    rs = [r for r in CROWS if f(r["prem"])]
+    alt.append(sum(r["buy"] for r in rs) / len(rs))
+put("alt_lo", alt[0], 1); put("alt_mid", alt[1], 1); put("alt_hi", alt[2], 1)
+pre_pause = [r for r in CROWS if r["m"] <= "2024-M04"]
+put("r_prepause", corr([r["prem"] for r in pre_pause], [r["buy"] for r in pre_pause]), 2)
+# by year: China's reported purchases and the gap between the estimate and reported buying
+for y in range(2022, 2026):
+    put(f"chn_y{y}", float(round(ysum(y, "chn"))), 0)
+    put(f"gap_{y}", float(round(W[str(y)]) - round(ysum(y, "all"))), 0)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v3: China's three buying runs since 2015 ----------
+RUNS = [("2015-M07", "2016-M10"), ("2018-M12", "2019-M09"), ("2022-M11", "2026-M10")]
+def crow(m):
+    prev = PM[pidx[m] - 1]
+    return dict(m=m, buy=G[("CHN", m)] - G[("CHN", prev)], prem=premium(prev))
+ALLM = [crow(m) for m in PM if "2015-M07" <= m <= "2026-M10"]
+inrun = lambda m: any(a <= m <= b for a, b in RUNS)
+RR = [r for r in ALLM if inrun(r["m"])]
+OUTR = [r for r in ALLM if not inrun(r["m"])]
+assert all(abs(r["buy"]) < 0.01 for r in OUTR)          # no change reported outside the runs
+zero_in = [r["m"] for r in RR if abs(r["buy"]) < 0.01]
+assert zero_in == ["2016-M05"] + [mon(2024, m) for m in range(5, 11)], zero_in
+put("n_runm", len(RR)); put("n_outm", len(OUTR))
+put("r_runs", corr([r["prem"] for r in RR], [r["buy"] for r in RR]), 2)
+put("r_all15", corr([r["prem"] for r in ALLM], [r["buy"] for r in ALLM]), 2)
+for i, (a, b) in enumerate(RUNS, 1):
+    rs = [r for r in RR if a <= r["m"] <= b]
+    put(f"r_run{i}", corr([r["prem"] for r in rs], [r["buy"] for r in rs]), 2)
+    put(f"run{i}_start_prem", rs[0]["prem"], 1)
+    put(f"run{i}_end_prem", rs[-1]["prem"], 1)
+    put(f"run{i}_n", len(rs))
+put("run1_t", G[("CHN", "2016-M10")] - G[("CHN", "2015-M06")], 0)
+put("run2_t", G[("CHN", "2019-M09")] - G[("CHN", "2018-M11")], 0)
+cheap_out = [r for r in OUTR if r["prem"] <= 5]
+put("n_cheap_out", len(cheap_out))
+brow = []
+for key, f, lab in BANDS:
+    rs = [r for r in RR if f(r["prem"])]
+    mb = sum(r["buy"] for r in rs) / len(rs)
+    put(f"rb_{key}", mb, 1); put(f"rbn_{key}", len(rs))
+    brow.append([f"{lab}|{len(rs)} months", lab, f"{mb:.4f}", len(rs)])
+write_csv("chart_china_by_premium.csv", ["band", "short", "china_t_a_month", "months"], brow)
+write_csv("chart_china_monthly.csv", ["month", "china_t", "gold_premium_pct", "in_run"],
+          [[r["m"].replace("-M", "-"), f"{r['buy']:.3f}", f"{r['prem']:.3f}", int(inrun(r["m"]))] for r in ALLM])
+# the 2015 disclosure and the 2010-21 average without it
+lump = G[("CHN", "2015-M06")] - G[("CHN", "2015-M05")]
+put("lump_2015", float(round(lump)), 0)
+put("all_pre_xlump", float(round((sum(pre) - lump) / len(pre))), 0)
+put("prem_2025_26_lo1", min(r["prem"] for r in r25), 1)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v3: the test's two legs, their past record, the late reporters, reporting rule in 2025 ----------
+low6, hi3 = [], []
+for i in range(len(ALLM)):
+    if i >= 5:
+        w = ALLM[i - 5:i + 1]
+        if all(inrun(r["m"]) and r["prem"] <= 5 for r in w):
+            low6.append((w[-1]["m"], sum(r["buy"] for r in w) / 6))
+    if i >= 2:
+        w = ALLM[i - 2:i + 1]
+        if all(inrun(r["m"]) and r["prem"] > 15 for r in w):
+            hi3.append((w[-1]["m"], sum(r["buy"] for r in w) / 3))
+LEG1, LEG2 = 10, 8
+put("leg1", LEG1); put("leg2", LEG2)
+put("low6_n", len(low6)); put("low6_min", min(a for m, a in low6), 1); put("low6_max", max(a for m, a in low6), 1)
+put("hi3_n", len(hi3)); put("hi3_min", min(a for m, a in hi3), 1); put("hi3_max", max(a for m, a in hi3), 1)
+assert min(a for m, a in low6) >= LEG1 and max(a for m, a in hi3) < LEG2
+write_csv("table_china_test_record.csv", ["span_type", "span_ends", "avg_china_t_a_month", "line", "outcome"],
+          [["six months in a run, premium 5% or less each month", m.replace("-M", "-"), f"{a:.2f}", LEG1, "pass" if a >= LEG1 else "fail"] for m, a in low6] +
+          [["three months in a run, premium over 15% each month", m.replace("-M", "-"), f"{a:.2f}", LEG2, "pass" if a < LEG2 else "fail"] for m, a in hi3])
+# premiums for July-October 2026 purchases; for December 2026 purchases (November's price)
+put("prem_jul_oct_lo", min(r["prem"] for r in rs26), 1); put("prem_jul_oct_hi", max(r["prem"] for r in rs26), 1)
+put("prem_for_nov", premium("2026-M10"), 1); put("prem_for_dec", premium("2026-M11"), 1)
+# months over 15% with purchases
+over = [r for r in CROWS if r["prem"] > 15]
+put("n_over15", len(over)); put("n_over15_buy", len([r for r in over if r["buy"] > 0.01]))
+# reporters in 2026 Q2 but not Q3
+miss = [c for c in REP if (c, "2026-M06") in G and (c, "2026-M09") not in G]
+put("n_miss_q3", len(miss))
+# 2025-26: identical monthly amounts (30,000 ounces)
+same = [r["m"] for r in ALLM if "2025-M01" <= r["m"] <= "2026-M03" and abs(r["buy"] * OZ - 30000) < 1]
+assert same == ["2025-M10", "2025-M11", "2025-M12", "2026-M02"], same
+put("n_30k", len(same))
+put("t_30k", 30000 / OZ, 2)
+# reported buying 2022-25 against 2010-21 without the 2015 lump, and without Russia
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
