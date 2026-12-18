@@ -106,12 +106,14 @@ class Piece:
 
     @property
     def order(self):
-        """Newest change first when sorted in reverse. Dates carry no time of day, so on a shared date a
-        revision of an older piece counts as later than a first publication (runs do one job each)."""
+        """Newest change first when sorted in reverse. Dates carry no time of day: on a shared date the run
+        number (front matter "run: N") decides; without it, a revision of an older piece counts as later than a
+        first publication."""
         later = 1 if self.revised and self.published and self.revised > self.published and self.revised == self.last_change else 0
         # optional "run: N" in the front matter breaks ties between pieces published or revised on the same day
         run = int(self.meta.get("run", 0) or 0)
-        return (self.last_change, later, run, self.slug)
+        # the run number, where given, decides first: a later run published or revised later in the day
+        return (self.last_change, run, later, self.slug)
 
     def fill(self, s):
         """Replace {{v:key}} with a value computed by the analysis script (values.json)."""
