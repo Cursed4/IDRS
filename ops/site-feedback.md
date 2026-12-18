@@ -249,3 +249,18 @@ Asked for by more than one reviewer:
 - Tests that can fail, not only persistence checks (finance, economist; earlier panels too).
 - Causal words only where the data carry them; say "accounting split" or "identity" (economist, tutor, finance).
 - Sparkline start years chosen to match the claim's comparison (designer; the tutor noted window choice generally). For world-trade the sparkline now runs from 2006 (spark_world_goods.csv).
+
+## 2026-12-18, world-trade panel, rounds 9 and 10 (run 22)
+- Tutor (rounds 9, 10): rigorous and reproducible to a standard rare outside official bodies; it now needs to explain as well as it measures (dense prose, jargon such as "orders of calculation", "weight", "customs basis" unexplained for a strong 17-year-old).
+- Finance professional (9, 10): credible to an expert (reproducible files, primary sources, no advice); the sharpest result can be buried under a secondary hypothesis; literature and context feel dated for December 2026.
+- Economist (9, 10): discipline (committed scripts, ranges, stated tests) above the usual standard; the recurring weakness is labels that run ahead of the decomposition.
+- Fact-checker (9, 10): arithmetic unusually clean (no table cell could be broken in two rounds); wording that runs ahead of the evidence by the margin a sceptic finds.
+- Designer (9, 10): the four-part strip is a genuinely good device; home page and pieces read as one sober publication; craft issues are label collisions and phone tables.
+
+Asked for by more than one reviewer (rounds 9 and 10):
+- Line-end labels pushed off their lines without leader lines (designer round 10; round 9 tutor, finance, economist and fact-checker on the start labels). A shared fix in site.js: one-line labels ("China 31.8%") when two-line labels would be displaced, or short leader lines.
+- Tables whose period labels ("2005–07 to 2022–24") wrap to four lines on phones and push the last column out at 320px (designer rounds 9 and 10). In site.css: `white-space: nowrap` on period cells or a two-line period form; at most four numeric columns on phones.
+- Reference lines (`ybase`) drawn in ink read as a series (designer round 10); draw them in the rule colour.
+- Tables need titles that state the finding, like charts (designer round 9; tutor).
+- Home-page sparkline units must match the sentence beside it (designer and fact-checker round 10: dollars beside a 2015-prices sentence).
+- A draft page shows "Published 17 Dec" above data read on 18 Dec (finance round 9, economist round 10): set the date at publication.

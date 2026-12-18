@@ -195,3 +195,25 @@ Main points:
 - **Tutor, finance, economist:** goods (49.0) plus services (12.1) do not add to the 58.7 total (different bases), and the two volume sources disagree (goods and services at 2015 prices rose 55.0→56.3 while goods fell 46.0→41.1, implying services +6 points in volume): say so.
 - **Finance:** add export volume (+24.8% 2021–25); the two halves of the claim cover different years (China's ratio at 2015 prices was 31.8% in both 2019 and 2025).
 - **Designer and all four others:** the lead-chart title gives 2006 values without years (table: window averages); the 42.0% label is struck through by the World line; the bases table is cut off at 320px and its "434–482%" cell contradicts its note; the flow sentence gives dollar figures in a 2015-prices paragraph; tables need titles; the phone axis on chart 2 hides 2021; the rivals paragraph would read better as a list.
+
+## Round 10 (18 December 2026, run 22, v10)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.4 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.3 |
+| Fact-checker | 7.4 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.50** |
+
+Not published. **Words beyond the figures (hard rule, found by all three analysts and the fact-checker):** the standfirst's "at least half of the goods fall is other economies…" and the short answer's "most of the goods fall is not China" fail on the page's own 2005–07 base (others 45–50%, China 50–55%); "at least 45% … on every base" is 44.51% unrounded (the script's assertion tested the rounded figure). Every table cell, chart label and growth figure reproduced (fact-checker: both tables in full, screen-reader text, nine raw series against the API). v10 led with the others' part of the goods fall at 2015 prices (45–66% by country on six bases; 136–214% by flow), split China's part into weight (9–31%) and own ratio (16–42%), tightened the test to import volume under half of real GDP growth and under investment (11 of 15 spans ending by 2021 would have failed; all four since passed), rebased China's chart to 2019 with exports added.
+
+Main points:
+- **All five:** the claim mislabels its number. The 45–66% is the change in the others' ratio with *all* partners (46.5→43.4 at 2015 prices), net of their rising trade with China; "trading less with each other" is the flow quantity (136–214%). Say "the other economies' own goods trade ratio fell".
+- **Tutor, economist:** apply the size (gravity) argument to the others too. Economist's frictionless benchmark on 191 real GDP shares: China's growth alone cuts the others' trade with each other by 9.9% (4.2 of the 6.0 points) and doubles their trade with China (observed ×1.69), while their all-partner ratio should be flat (×1.015) and in fact fell (×0.933): that fall is the genuine finding.
+- **Economist:** the price base is a hidden choice. Others' part (Shapley) on 2008 prices 73–80%, 2010 prices 67–76%, 2015 prices 47–63%, 2024 prices 51–66%; the claim survives and strengthens on earlier bases; say the level is a 2015-base level. Unit values miss quality gains in imported chips and machinery (understating import growth) and any overstatement of China's real GDP raises the test's bar: both favour the hypothesis; name them.
+- **All three analysts:** the test can only refute. Every pre-2021 pass was a downturn (2007–09, 2013–16, 2017–19); three of four passes since contain 2022 (imports −7.2%); the elasticity was 0.34 over 2019–25, so continuing on trend passes; 2018–20 failed by 0.6 points and 2022–24 passed by 0.7. Add a leg that separates the building slump: imports by product (UN Comtrade or China customs: ores and fuels against machinery and parts).
+- **Finance:** the headline (others ≥45%) has no disproof of its own and rests wholly on the volume indices (in dollars the others' all-partner ratio rose, 48.4→48.9): put that in the strip. Size Hong Kong (goods trade about 1.2% of world GDP in both windows) instead of "not used". Literature stops at 2022; nothing on 2025 tariff front-loading or China's falling GDP deflator.
+- **Fact-checker, finance:** the page's world totals (58.7/58.4) differ from the WDI's own NE.TRD.GNFS.ZS (59.2 both) and services 12.1 against BG.GSR.NFSV.GD.ZS 11.9: say the page divides world totals itself. SOURCES.md said every series was last updated 16 December; China's real GDP is stamped 11 November (corrected after the round).
+- **Designer:** lead-chart end labels pushed off their lines (35.9 reads as China's); bases table wraps its period labels to four lines and cuts the last column at 320px; lead title states no figure; chart 2's 2019 = 100 rule is navy like Real GDP and the title's % changes are not on the chart (labels are index levels); tables wider than the lead chart; the 9–31/16–42/136–214 paragraph is the hardest on the page; home sparkline is in dollars beside a 2015-prices sentence.

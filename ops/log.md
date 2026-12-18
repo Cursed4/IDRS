@@ -516,3 +516,27 @@
 **Failed or not found.** Nothing failed. The World Bank API answered quickly this run.
 
 **Needs Ege.** Nothing is blocked. For your information: after eight of twenty rounds the piece is at 7.3 to 7.8. Each fresh panel now finds the figures right but one, and asks for a sharper test of why China's trade fell; that needs China's customs data on processing trade, not yet fetched.
+
+## 2026-12-18, run 22: world-trade v9 and v10, panel rounds 9 and 10 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Rule 2 applied: world-trade is in progress, so the site-wide check (due by count) waits. The run started at 01:34 UTC.
+
+**Did.**
+- **Data:** added China's gross capital formation at 2015 prices (NE.GDI.TOTL.KD) to `fetch.py`; re-read every series from the World Bank API. Every value read on 17 and 18 December was unchanged (checked cell by cell); the new column was added. SOURCES.md rewritten for the new files, and its last-updated statement corrected after round 10 (China's real GDP is stamped 11 November).
+- **Analysis script rewritten** (`analysis/world-trade/analyse.py`): goods in dollars and at 2015 prices for the world, China and the other economies; a by-country split of the world's goods fall on six bases in both orders; the flow grouping; size benchmarks; China's import and export volume against real GDP and investment; the record of the test over every two-year span since 2005–07. The yearly normal-level line was computed as a pooled line (China 2.60 times its normal level in 2006, 1.51 in 2024) and then dropped with its files, because the claim no longer rested on it. Stale files removed from `docs/data/world-trade/` (chart_china_norm.csv, table_china_norm.csv, chart_others_goods.csv, panel_economies.csv; none was linked from the live site).
+- **What changed the piece:** in volume the world's goods fall is larger (46.0→41.1% of world GDP between 2006–08 and 2022–24) and China's part is a third to just over a half, not "most". The other economies' trade with each other fell 42.3→36.3% of their real GDP; their trade with China rose 4.2→7.1. China's import volume grew with its investment until 2021 and has lagged both investment and output since (2019–25: imports +10.1%, real GDP +33.1%, investment +20.8%).
+- **v9:** China's part as a third to just over a half at 2015 prices; hypothesis of import replacement since 2021; test on 2025–27 import volume against real GDP and investment. **Round 9: 7.66** (tutor 7.6, finance 7.6, economist 7.3, fact-checker 8.2, designer 7.6). No figure mismatch; one wording error in the strip ("both before 2021" for the span 2019–21). All five: the test passes on base rates.
+- **v10:** led with the others' part of the fall (45–66% by country, 136–214% by flow), China's part split into weight and own ratio, tighter test (import volume under half of real GDP growth and under investment: 11 of 15 spans ending by 2021 would have failed, all four since passed), 2019 base with exports added. **Round 10: 7.50** (7.4, 7.6, 7.3, 7.4, 7.8). **Words beyond the figures:** "at least half" and "most of the goods fall is not China" fail on the page's own 2005–07 base (others 45–50%, China 50–55%), and "at least 45%" is 44.51% unrounded. The 45–66% is also mislabelled: it is the others' ratio with all partners, not their trade with each other. The v11 plan is in `ops/current.md`.
+- `_review/world-trade/scores.md`, the piece's notes.md, `ops/site-feedback.md`, `ops/topics.md` (three new questions) and `ops/lessons.md` updated.
+
+**Review scores.** Rounds 1 to 10: 7.48, 7.74, 7.80 (v3, best), 7.64, 7.38, 7.44, 7.34, 7.66, 7.66, 7.50 (bar: average 9.0, none below 8.0, no mismatch). Not published. Ten rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Changed the piece's claim because the volume data overturned "mostly China"; the earlier claim is in git history and in `_review/world-trade/v8`.
+- Dropped the normal-level line from the page (computed, then not used).
+- Two rounds this run, then stopped, as in earlier runs (about 400,000 subagent tokens a round).
+- Pushed to `main` (the prompt's instruction) and to the session branch.
+
+**Failed or not found.** Nothing failed. The World Bank API answered quickly.
+
+**Needs Ege.** Nothing is blocked. For your information: after ten of twenty rounds world-trade scores 7.3 to 7.8. Every reviewer now finds the arithmetic clean; they mark down labels that run ahead of the decomposition, and a China test that cannot separate import replacement from the building slump. Separating them needs China's imports by product (UN Comtrade), which run 23 will try.

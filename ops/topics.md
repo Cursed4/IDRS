@@ -4,9 +4,12 @@
 (none)
 
 ## In progress
-- Is the world really trading less, or only trading fewer goods? (`world-trade`, analysis, stage 4: eight panel rounds done, v9 next; see ops/current.md)
+- Is the world really trading less, or only trading fewer goods? (`world-trade`, analysis, stage 4: ten panel rounds done, v11 next; see ops/current.md)
 
 ## Analyses: queue
+- Raised by world-trade (run 22): is China replacing imports, or is it the building slump? China's import volume rose 10.1% from 2019 to 2025 against real GDP +33.1% and investment +20.8%. UN Comtrade (free preview API) or China customs by product: ores and fuels against machinery and parts. Could become the world-trade piece's separating test rather than a new piece.
+- Raised by world-trade (run 22): why do the other economies trade less with each other? At 2015 prices their goods trade with each other fell from 42.3% to 36.3% of their GDP (2006–08 to 2022–24), about 4.2 points of it what China's growth alone predicts on a gravity benchmark; their all-partner ratio fell 46.5 to 43.4 where size predicts flat. Europe's energy shock, nearshoring or measurement? Needs bilateral data (UN Comtrade, intra-EU separately).
+- Raised by world-trade (run 22): how much does the price base change trade-volume stories? On UNCTAD unit-value indices the others' share of the world's goods fall is 47–63% on 2015 prices and 73–80% on 2008 prices (round-10 economist). A methods note on unit values and quality change.
 - Does a weaker lira lift Turkish exports?
 - Who pays when central banks raise rates at the same time?
 - Do countries with variable-rate mortgages feel rate rises faster?

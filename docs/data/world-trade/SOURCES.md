@@ -1,6 +1,6 @@
 # Sources: Is the world really trading less, or only trading fewer goods?
 
-All raw data come from the World Bank's World Development Indicators (WDI), read through the World Bank API on 17 December 2026, again on 18 December 2026 when the population series was added, and again on 18 December 2026 (run 22) when China's investment series was added. The API reported the series as last updated on 16 December 2026 each time, and every value read earlier was unchanged at each later reading (checked cell by cell). `analysis/world-trade/fetch.py` downloads them again; `analysis/world-trade/analyse.py` turns them into the derived files below.
+All raw data come from the World Bank's World Development Indicators (WDI), read through the World Bank API on 17 December 2026, again on 18 December 2026 when the population series was added, and again on 18 December 2026 (run 22) when China's investment series was added. The API's last-updated stamps were 16 December 2026 for the all-economy requests (some single series carry earlier stamps, such as 11 November 2026 for China's real GDP), and every value read earlier was unchanged at each later reading (checked cell by cell). `analysis/world-trade/fetch.py` downloads them again; `analysis/world-trade/analyse.py` turns them into the derived files below.
 
 ## Raw files
 
