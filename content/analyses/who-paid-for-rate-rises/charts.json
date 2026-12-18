@@ -4,8 +4,8 @@
   {
    "id": "lead",
    "type": "line",
-   "title": "Banks’ margin on households widened during the rises where mortgages float ({{v:rob_hh_hi01}} points), and during the cuts and pause where they are fixed ({{v:rob_hh_lo12}})",
-   "sub": "Average rate on banks’ outstanding loans to households less the average rate on household deposits, percentage points, simple average of each group’s countries, monthly, January 2019 to {{v:last_month}}. Shaded: the rises (June 2022 to May 2024) and the cuts and pause (May 2024 to May 2026).",
+   "title": "Banks’ margin on households widened {{v:rob_hh_hi01_abs}} points during the rises where mortgages float; where they are fixed it narrowed {{v:rob_hh_lo01_abs}}, then widened {{v:rob_hh_lo12_abs}} during the cuts",
+   "sub": "Average rate on banks’ outstanding loans to households less the average rate on household deposits, percentage points, simple average of each group’s countries, monthly, January 2019 to {{v:last_month}}. Shaded: the rises (June 2022 to May 2024) and the cuts (May 2024 to May 2026).",
    "source": "ECB, MFI interest rate statistics (MIR), balance sheet items (BSI) and risk assessment indicators (RAI: SVLHPHH); IDRS calculations. Read 18 Dec 2026. Variable-rate countries: {{v:hi_names}}; fixed-rate: {{v:lo_names}}.",
    "alt": "Line chart of banks’ margin on household business in fixed-rate and variable-rate euro countries, January 2019 to {{v:last_month}}.",
    "file": "chart_lead_households.csv",
@@ -40,7 +40,7 @@
      "figLabel": "fixed-rate group",
      "figShort": "fixed",
      "fig": "{{v:rob_hh_lo12}} pts",
-     "label": "Cuts and pause (May 2024 to May 2026)",
+     "label": "Cuts (May 2024 to May 2026)",
      "labelShort": "Cuts",
      "figInk": true
     }
@@ -49,11 +49,11 @@
   {
    "id": "countries",
    "type": "bar",
-   "title": "The household margin widened during the rises in all {{v:hi_n_w}} variable-rate countries and narrowed after; it widened during the cuts and pause in all {{v:lo_n_w}} fixed-rate ones",
-   "sub": "Change in banks’ margin on household business (household loan rate less household deposit rate, each rounded to two decimals), percentage points: during the rises (June 2022 to May 2024) and the cuts and pause (May 2024 to May 2026). Countries ordered by the share of variable-rate loans in new mortgages, series start to 2021, in brackets. Variable-rate group: Finland to Estonia; fixed-rate group: the Netherlands to France; seven countries lie between.",
+   "title": "The overall margin widened during the rises in all {{v:hi_n}} variable-rate countries and narrowed in the cuts; it widened during the cuts in all {{v:lo_n}} fixed-rate ones",
+   "sub": "Change in banks’ margin on all customer business (loan rate less deposit rate, each rounded to two decimals), percentage points: during the rises (June 2022 to May 2024) and the cuts (May 2024 to May 2026). Countries ordered by the share of variable-rate loans in new mortgages, series start to 2021, in brackets: the first six (Finland to Estonia) form the variable-rate group, the last five (the Netherlands to France) the fixed-rate group.",
    "source": "ECB, MIR, BSI and RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Bar chart of the change in banks’ margin on household business in 18 euro countries during the rises and the cuts.",
-   "file": "chart_countries_households.csv",
+   "alt": "Bar chart of the change in banks’ customer margin in 18 euro countries during the rises and the cuts.",
+   "file": "chart_countries.csv",
    "x": "country",
    "xm": "short",
    "series": [
@@ -63,7 +63,7 @@
     },
     {
      "col": "change_cuts_pp",
-     "name": "During the cuts and pause"
+     "name": "During the cuts"
     }
    ],
    "yfmt": {
@@ -75,7 +75,7 @@
   {
    "id": "flows",
    "type": "line",
-   "title": "Euro-area banks’ net customer interest rose €{{v:acct_net_01_abs}}bn a year by May 2024 and a further €{{v:acct_net_12_abs}}bn by May 2026",
+   "title": "Euro-area banks kept €{{v:acct_net_01_abs}}bn a year more from customers by May 2024 and a further €{{v:acct_net_12_abs}}bn by May 2026",
    "sub": "Interest on outstanding customer loans and deposits at each month’s rates and stocks, € billion a year, euro area, monthly, January 2019 to {{v:last_month}}; net is the difference of the two rounded figures.",
    "source": "ECB, MIR and BSI (euro-area aggregates); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Line chart of euro-area banks’ annualised interest charged on customer loans, paid on customer deposits, and the difference, January 2019 to {{v:last_month}}.",
@@ -88,7 +88,7 @@
     },
     {
      "col": "net_eur_bn",
-     "name": "Net customer interest"
+     "name": "Net"
     },
     {
      "col": "deposit_interest_eur_bn",
@@ -104,7 +104,7 @@
     {
      "from": "2022-06",
      "to": "2024-05",
-     "figLabel": "net customer interest",
+     "figLabel": "kept from customers",
      "figShort": "net",
      "fig": "+€{{v:acct_net_01_abs}}bn",
      "label": "Rises",
@@ -113,11 +113,11 @@
     {
      "from": "2024-05",
      "to": "2026-05",
-     "figLabel": "net customer interest",
+     "figLabel": "kept from customers",
      "figShort": "net",
      "fig": "+€{{v:acct_net_12_abs}}bn",
-     "label": "Cuts and pause",
-     "labelShort": "Cuts and pause"
+     "label": "Cuts",
+     "labelShort": "Cuts"
     }
    ]
   }
@@ -144,24 +144,9 @@
    "note": "18 countries, CSV"
   },
   {
-   "file": "table_panel.csv",
-   "label": "Panel: loan rate, deposit rate and margin per point of mortgage gap, by period",
-   "note": "up to 18 countries, 2004 to 2026, CSV"
-  },
-  {
-   "file": "table_yearly.csv",
-   "label": "Year by year: loan-rate, deposit-rate and margin slopes on the mortgage gap",
-   "note": "2006 to 2026, CSV"
-  },
-  {
    "file": "chart_lead_spread.csv",
    "label": "Banks’ customer margin by group and for the euro area",
    "note": "monthly, 2019 to 2026, CSV"
-  },
-  {
-   "file": "chart_countries_households.csv",
-   "label": "Change in the household margin by country, rises and cuts",
-   "note": "18 countries, CSV"
   },
   {
    "file": "table_account.csv",
@@ -177,6 +162,11 @@
    "file": "table_robustness.csv",
    "label": "The group changes under other measures, weights and dates",
    "note": "CSV"
+  },
+  {
+   "file": "chart_countries.csv",
+   "label": "Change in the margin by country, rises and cuts",
+   "note": "18 countries, CSV"
   },
   {
    "file": "chart_flows.csv",

@@ -100,3 +100,18 @@ Mismatches: "Ending that phase at the last cut, in June 2025, the widening is +0
 Main points: the within-country result does not rule out full catch-up; the test is a sign test on one noisy estimate; the start year "since 2014" was chosen after seeing the data (16 of 21 overall); in 2025 the margin widened through deposits, not loans; Belgium should be left out as well as France; deposit-market structure untested; plain wording of "gap"; phase names inconsistent; Eurosystem not named as a payer in the short answer.
 
 v8 (final round under the eight-round rule): +0.45; Malta and Luxembourg described from the household chart, with the firms/all-customer contrast; within-country row added to table_panel.csv and reported with all three standard errors ("full catch-up cannot be ruled out"); z for the period difference computed (1.6); years in which deposits kept up (2006, 2009, 2011) in the reply and the test; record "16 of 21, all 13 since 2014, 12 at 0.05 or more"; 2025 deposit-driven widening stated; Belgium left out (+0.69); household overnight rate 0.00 → 0.39 (9%); Eurosystem in the short answer; phase names "cuts and pause" throughout; limits add deposit-market structure.
+
+## Round 8 (v8, run 43, final round): average 7.86, blocked (two figures do not reproduce)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 8.0 |
+| Finance professional | 7.8 |
+| Sceptical economist | 7.3 |
+| Fact-checker | 8.6 |
+| Designer | 7.6 |
+
+Fact-checker mismatches: "z = 1.6" was computed from the displayed (rounded) coefficients and standard errors; from the unrounded estimates it is 1.4. Within-country "+0.19, +0.08, +0.10": a reader computing 0.19 − 0.08 gets 0.11 (unrounded 0.104); the same in the 2026 yearly row (0.36 − 0.21 = 0.15 against 0.16).
+Main points: test still a sign test (suggested: deposit slope below half the loan slope and margin slope at least 0.10, or the four high-gap countries widening more than the negative-gap ones); reserve swing (about €132bn on the deposit facility) should be in the dek; the reply's catch-up years are individually noisy; Austria and Italy also widened in the cuts; regulated savings (Livret A, Belgian rules) and deposit-market structure untested; yearly slopes deserve a chart.
+
+## Outcome under the owner's eight-round rule (ops/NOTES-FROM-EGE.md, 18 December 2026)
+No round reached the bar (8.0 average, none below 7.0). Rounds whose reviewers found no figure disagreeing with the data: round 4 (v4, 7.70) and round 5 (v5, 7.54, economist 6.3). Highest-scoring of these: **v4, 7.70**. Published v4 in run 43 with corrections of wording only, all from round 4's own points and using only figures already in v4's values (all 92 reproduce unchanged from the current script): "up to 18 countries"; "was associated with"; the reply softened ("predicts little … the gap predicts more"); the wrong sentence on year constants replaced by the round-4 economist's correction (rate rises work against the prediction); the €183bn comparison removed and the reserves caveat corrected in direction; France "fell most in the fixed-rate group"; "one year in seven by chance" replaced by the past count and "weak test"; sign wording of the deposit and loan legs; "savers and firms"; the hypothesis marked as a prediction. v8 holds the better-tested text for the first improvement.

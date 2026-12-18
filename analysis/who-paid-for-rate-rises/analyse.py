@@ -1139,8 +1139,6 @@ put("acct_bank_total01", str((acct[1][2] - acct[0][2]) + (acct[1][3] - acct[0][3
 put("ca_p0", fmt(mean([v for w, v in ILMW["current_accounts"].items() if week_month(w) == P0]) / 1e6, 2))
 print("constant mix", cm)
 
-for k in [k for k in V if k.startswith(("pan_", "hhm_"))]:
-    del V[k]
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 print(len(V), "values")
