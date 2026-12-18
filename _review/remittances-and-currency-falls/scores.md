@@ -28,3 +28,13 @@ Tutor 7.8, finance 7.6, economist 7.3, fact-checker 8.4, designer 7.7.
 - Finance (7.6): 4 of 12 former Soviet falls had no rouble fall; 8 with the rouble 20% down: −18.6. Panel sign weakens without euro-linked recipients (−3.2, s.e. 2.0): translation, not behaviour. Venezuela 2026 Q2 already counts for the forward test; verdict about 2029–30.
 - Tutor (7.8): one name for the window; explain the cut-off; reply should use evidence (Nigeria); test the euro; two-year column is not the sum of the rounded columns; interval label.
 - Designer (7.7): three names for one window; lead title signs; rouble band labels; table headers on phones; plainer sentences.
+
+## Round 4 (run 42, 18 December 2026): v4, average 7.90 (below the bar; blocked)
+Tutor 8.2, finance 7.8, economist 7.6, fact-checker 8.3, designer 7.6.
+- v4: clean pre-slide window (t−9 to t−5: −1.5, no pre-trend); panel under both timings; former Soviet falls split by the rouble (8 with the rouble 20% down: −18.6); IMF PR 24/69 for the Egypt date.
+- Fact-checker: about 60 figures rebuilt, raw rows match the live API, PR 24/69 verified. **Blocking mismatches (labels):** "against +1.2 in ordinary quarters for the same economies" (+1.2 covers all 32 economies; for the outside group's economies −0.3); "already lost a median 15.6%" (15.7 for the outside falls). Also: rouble-record column computed from rounded indices; SOURCES.md window counts.
+- Economist (7.6): "households, yes" fails in the featured group (former Soviet purchasing power +1.6%; with the rouble down −1.7%); panel −4.0 not significant without the 2% filter (−1.9, s.e. 1.5) or without euro-correlated currencies; rouble elasticity on four-quarter averages close to pure translation; Russia's growth can be controlled (rouble survives); forward test power 79% at +10, 32% at +5.
+- Finance (7.8): translation is an objection, not a limit (re-run without euro and rand pegs); falls over 40% may be misdated (outside median without them −1.5); size by group; Nigeria reply confounded by the devaluation itself; Bolivia just below 2%.
+- Tutor (8.2): standfirst "largest shortfalls" contradicted by Egypt and Ghana; "any recovery comes a year later" contradicts "not established"; 11% assumes 50%, 15% at the placebo rate; former Soviet panel has no year effects and nine clusters. (Queried PR 24/69 vs 24/59: the page itself prints 24/69.)
+- Designer (7.6): lead chart emphasis (ink on the former Soviet group); two self-contradictions; "other falls" vs "other economies"; shorter disproof; x-axis ticks (shared code).
+- Also found by this run: the BOP file includes the euro area aggregate (G163), which had sat in the comparison medians; removed (medians moved by at most 0.3 points).

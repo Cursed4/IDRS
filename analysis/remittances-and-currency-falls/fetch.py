@@ -7,7 +7,7 @@ All from the IMF's public SDMX 2.1 API (https://api.imf.org/external/sdmx/2.1), 
           as the IMF's BPM6 manual defines it, less capital transfers between households (not reported quarterly).
   ER      Exchange Rates (IMF.STA): domestic currency per US dollar (XDC_USD), period average, monthly.
   CPI     Consumer Price Index (IMF.STA): all items (CPI._T.IX), quarterly.
-  WEO     World Economic Outlook (IMF.RES), October 2026 edition as served: GDP in current US$ (NGDPD), annual.
+  WEO     World Economic Outlook (IMF.RES), as served: GDP in current US$ (NGDPD), annual; Russia's real GDP growth (NGDP_RPCH).
   WPCPER  IMF working-paper dataset of crypto-based parallel exchange rates (IMF.STA): parallel-rate premium
           over the official rate, % (BIT_SHD_PT), monthly, about 30 economies.
 Writes raw_*.csv into docs/data/remittances-and-currency-falls/. Standard library only. Run from the repository root:
@@ -69,6 +69,10 @@ def main():
     t = get(f"{API}/data/IMF.RES,WEO/.NGDPD.A?startPeriod=2004&detail=dataonly")
     out = [(r["COUNTRY"], r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows(t) if r["OBS_VALUE"] and r["COUNTRY"] in have]
     write("raw_imf_weo_gdp_usd.csv", ["country", "year", "gdp_usd"], sorted(out))
+    # Russia's real GDP growth (WEO), annual, to test the rouble against Russia's economy
+    t = get(f"{API}/data/IMF.RES,WEO/RUS.NGDP_RPCH.A?startPeriod=2004&detail=dataonly")
+    out = [(r["COUNTRY"], r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows(t) if r["OBS_VALUE"]]
+    write("raw_imf_weo_russia_growth.csv", ["country", "year", "real_gdp_growth_pct"], sorted(out))
     # Crypto-based parallel exchange rate premium, monthly
     t = get(f"{API}/data/IMF.STA,WPCPER/..BIT_SHD_PT.M?detail=dataonly")
     out = [(r["COUNTRY"], r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows(t) if r["OBS_VALUE"]]

@@ -4,20 +4,20 @@
   {
    "id": "groups",
    "type": "bar",
-   "title": "In the year from a sharp fall, the median remittance gap was {{v:in_med}} points in former Soviet economies and {{v:out_med}} elsewhere",
-   "sub": "Median gap: the change in a country’s remittances in US dollars (four-quarter sums) less the median change of every other economy over the same quarters, percentage points. {{v:out_n}} falls of 20% or more in a year outside the former Soviet economies and {{v:in_n}} inside them, {{v:first_event}} to {{v:last_event}}, where remittances were at least 2% of GDP. Year before the slide: the four quarters ending five quarters before the fall against the four before those ({{v:lead_pre2_out_n}} and {{v:lead_pre2_in_n}} falls with data). Year from the fall: the fall’s quarter and the three after, against the four quarters before the fall. Over two years: the four quarters a year later, against the same base.",
+   "title": "In the year from a sharp fall, the median remittance gap was {{v:in_med}} points in former Soviet economies and {{v:out_med}} for falls elsewhere",
+   "sub": "Median gap: a country’s change in remittance dollars (four-quarter sums) less the median change of every other economy over the same quarters, percentage points. Falls of 20% or more in a year, {{v:first_event}} to {{v:last_event}}, where remittances were at least 2% of GDP. Year before the slide: the four quarters ending five quarters before the fall, against the four before those ({{v:lead_pre2_in_n}} and {{v:lead_pre2_out_n}} falls with data); year from the fall: the fall’s quarter and the three after, against the four before it; over two years: the four quarters a year later, against the same base.",
    "source": "IMF, Balance of Payments (BOP: personal transfers and compensation of employees, credit), Exchange Rates (ER) and World Economic Outlook (NGDPD); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of the median gap in remittance growth before and after sharp currency falls, for former Soviet economies and for the others.",
    "file": "chart_lead_groups.csv",
    "x": "window",
    "series": [
     {
-     "col": "other_economies_whose_currency_fell",
-     "name": "34 other falls"
-    },
-    {
      "col": "former_soviet",
      "name": "12 former Soviet falls"
+    },
+    {
+     "col": "other_economies_whose_currency_fell",
+     "name": "34 falls elsewhere"
     }
    ],
    "yfmt": {
@@ -101,6 +101,11 @@
    "file": "table_rouble_record.csv",
    "label": "Every quarter with the rouble 15% down on a year earlier",
    "note": "14 quarters, CSV"
+  },
+  {
+   "file": "table_rouble_years.csv",
+   "label": "Former Soviet gap, the rouble and Russia’s growth, by year",
+   "note": "2008 to 2025, CSV"
   },
   {
    "file": "table_panel_caps.csv",
