@@ -236,32 +236,61 @@ write_csv("chart_effect_per_10pct_fall.csv", ["measure", "short", "change_in_sha
 ])
 assert eff_real > 2 and abs(eff_nom) < 1.5
 
-# ------------------------------------------------------------------ every large real move
+# ------------------------------------------------------------------ every real move of 8% or more, both ways
+# "As the rule says": after a fall, the share over that year and the next beats the full-sample trend's
+# two-year gain; after a rise, it falls short of it. One threshold (8%) for the text and the table.
+TREND2 = (math.exp(2 * b[0]) - 1) * 100
 moves = []
 for y in range(1997, LAST + 1):
     g = pct(R[y - 1], R[y])
-    if abs(g) >= 10:
+    if abs(g) >= 8:
         nxt = min(y + 1, LAST)
         sh = pct(P[y - 1], P[nxt])
-        moves.append((y, g, nxt, sh))
+        moves.append((y, g, nxt, sh, (sh > TREND2) if g < 0 else (sh < TREND2)))
 rows = []
-for y, g, nxt, sh in moves:
-    span = f"{y - 1}–{nxt}"
-    rows.append([y, fmt(g), span, fmt(sh), "yes" if (g < 0) == (sh > 0) else "no"])
+for y, g, nxt, sh, ok in moves:
+    rows.append([y, fmt(g), f"{y - 1}–{nxt}", fmt(sh), "yes" if ok else "no"])
 write_csv("table_large_real_moves.csv", ["year", "real_lira_change_pct", "share_span", "share_change_pct", "as_rule_says"], rows)
 falls = [m for m in moves if m[1] < 0]
 rises = [m for m in moves if m[1] > 0]
 V["n_falls"] = str(len(falls))
-V["n_falls_gain"] = str(sum(1 for m in falls if m[3] > 0))
+V["n_falls_ok"] = str(sum(1 for m in falls if m[4]))
 V["n_rises"] = str(len(rises))
+V["n_rises_ok"] = str(sum(1 for m in rises if m[4]))
 V["n_rises_loss"] = str(sum(1 for m in rises if m[3] < 0))
-V["fall_gain_lo"] = fmt(min(m[3] for m in falls))
-V["fall_gain_hi"] = fmt(max(m[3] for m in falls))
-tbl = ["| Year of the move | Share measured over | Real lira | Export share |", "|---|---|---:|---:|"]
+V["n_moves"] = str(len(moves))
+V["n_moves_ok"] = str(sum(1 for m in moves if m[4]))
+V["fall_fail_years"] = ", ".join(str(m[0]) for m in falls if not m[4])
+_rf = [str(m[0]) for m in rises if not m[4]]
+V["rise_fail_years"] = ", ".join(_rf[:-1]) + " and " + _rf[-1] if len(_rf) > 1 else "".join(_rf)
+tbl = ["| Year | Share over | Real lira | Export share | As the rule says |", "|---|---|---:|---:|---:|"]
 for y, g, span, sh, ok in rows:
-    tbl.append(f"| {y} | {span} | {'+' if float(g) > 0 else '−'}{g.lstrip('-')}% | {'+' if float(sh) > 0 else '−'}{sh.lstrip('-')}% |")
+    tbl.append(f"| {y} | {span} | {'+' if float(g) > 0 else '−'}{g.lstrip('-')}% | {'+' if float(sh) > 0 else '−'}{sh.lstrip('-')}% | {ok} |")
 V["table_moves"] = "\n".join(tbl)
-assert len(falls) == int(V["n_falls_gain"]), "a large real fall without a share gain: rewrite the text"
+# episodes: falls in consecutive years count as one
+ep = []
+for m in falls:
+    if ep and m[0] - ep[-1][-1] == 1:
+        ep[-1].append(m[0])
+    else:
+        ep.append([m[0]])
+V["n_fall_episodes"] = str(len(ep))
+V["fall_episodes"] = ", ".join(str(e_[0]) if len(e_) == 1 else f"{e_[0]}–{e_[-1]}" for e_ in ep)
+# base rates: how often any two-year span beats (or falls short of) the trend
+spans2 = [pct(P[y - 1], P[y + 1]) for y in range(1996, LAST)]
+n_beat = sum(1 for x in spans2 if x > TREND2)
+V["n_2y_beat"] = str(n_beat)
+V["n_2y"] = str(len(spans2))
+
+
+def binom_tail(n, k, p):
+    return sum(math.comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(k, n + 1))
+
+
+pb = n_beat / len(spans2)
+V["p_falls_luck"] = fmt(binom_tail(len(falls), int(V["n_falls_ok"]), pb) * 100, 0)
+V["p_rises_luck"] = fmt(binom_tail(len(rises), int(V["n_rises_ok"]), 1 - pb) * 100, 0)
+assert int(V["n_falls_ok"]) == len(falls) - 1 and V["fall_fail_years"] == "2022"
 
 # ------------------------------------------------------------------ out of sample: fitted to 2022, 2023-25
 b22, V22, e22 = fit(list(range(1998, 2023)), real_cols)
@@ -356,10 +385,6 @@ for y in (2022, 2025):
 
 V["clothing_g_abs"] = fmt(-float(V["clothing_g"]))
 assert float(V["clothing_g"]) < 0 < float(V["vehicles_g"])
-V["n_moves"] = str(len(moves))
-V["n_rises_noloss"] = str(len(rises) - int(V["n_rises_loss"]))
-miss_years = [m[0] for m in rises if m[3] >= 0]
-V["rise_miss_years"] = " and ".join(str(y) for y in miss_years)
 V["share_g2012"] = fmt(pct(P[2011], P[2012]))
 V["real_g2012"] = fmt(pct(R[2011], R[2012]))
 for y in (2001, 2018, 2019):
@@ -390,7 +415,8 @@ specs.append(("Real lira, three years", "Three years", *spec(EST, lambda y: (dl(
 specs.append(("1998–2008 only", "1998–2008", *spec(list(range(1998, 2009)), real_cols, 2)))
 specs.append(("2009–2025 only", "2009–2025", *spec(list(range(2009, LAST + 1)), real_cols, 2)))
 specs.append(("Home demand held constant", "Home demand fixed", *spec(EST, dd_cols, 2)))
-specs.append(("Relative export prices (OECD) instead of the real lira", "Export prices", *spec(EST, lambda y: (dl(X, y), dl(X, y - 1)), 2)))
+rpx_spec = spec(EST, lambda y: (dl(X, y), dl(X, y - 1)), 2)
+V["sp_rpx"], V["sp_rpx_t"] = fmt(rpx_spec[0]), fmt(rpx_spec[1], 1)
 # levels with a trend, 1995-2025: log share on a constant, year and log real lira
 A = [(y - 2010, math.log(R[y])) for y in YEARS]
 bl, Vl, _ = ols(A, [math.log(P[y]) for y in YEARS])
@@ -412,8 +438,8 @@ sq = sum(bq[1:9]); seq = math.sqrt(sum(Vq[i][j] for i in range(1, 9) for j in ra
 V["q_first"], V["q_last"] = ks[9], ks[-1]
 specs.append(("Quarterly: exports relative to EU imports, eight quarters", "Quarterly, EU", per10(sq), abs(sq / seq)))
 specs.append(("Nominal lira", "Nominal", eff_nom, abs(sn / sen)))
-write_csv("chart_effect_per_10pct_fall.csv", ["specification", "short", "change_in_share_pct", "t_statistic"],
-          [[a, f"{b_} (t {fmt(t_, 1)})", fmt(e_), fmt(t_, 1)] for a, b_, e_, t_ in specs])
+write_csv("chart_effect_per_10pct_fall.csv", ["specification", "label", "change_in_share_pct", "t_statistic"],
+          [[a, f"{b_}|t {fmt(t_, 1)}", fmt(e_), fmt(t_, 1)] for a, b_, e_, t_ in specs])
 real_specs = [x for x in specs if x[1] != "Nominal"]
 V["n_specs"] = str(len(real_specs))
 V["spec_lo"] = fmt(min(x[2] for x in real_specs))
@@ -422,7 +448,7 @@ V["n_specs_sig"] = str(sum(1 for x in real_specs if x[3] >= 2.0))
 assert all(x[2] > 0 for x in real_specs)
 for a, b_, e_, t_ in specs:
     key = {"Main": "main", "This year only": "y0", "Three years": "y3", "1998–2008": "p1", "2009–2025": "p2",
-           "Home demand fixed": "dd", "Export prices": "rpx", "Levels": "lev", "Quarterly, EU": "q", "Nominal": "nom"}[b_]
+           "Home demand fixed": "dd", "Levels": "lev", "Quarterly, EU": "q", "Nominal": "nom"}[b_]
     V[f"sp_{key}"] = fmt(e_)
     V[f"sp_{key}_t"] = fmt(t_, 1)
 
@@ -468,16 +494,7 @@ for y in oos_res:
 assert min(oos_res, key=oos_res.get) == 2023
 V["trend22_2y"] = fmt((math.exp(2 * b22[0]) - 1) * 100)
 
-# test 1 record: two-year share change after every real fall of 8% or more, against the trend alone
-V["trend_2y"] = fmt((math.exp(2 * b[0]) - 1) * 100)
-fall8 = [(y, pct(R[y - 1], R[y]), pct(P[y - 1], P[min(y + 1, LAST)])) for y in range(1997, LAST + 1) if pct(R[y - 1], R[y]) <= -8]
-V["n_fall8"] = str(len(fall8))
-V["n_fall8_pass"] = str(sum(1 for f in fall8 if f[2] > (math.exp(2 * b[0]) - 1) * 100))
-fails8 = [f for f in fall8 if f[2] <= (math.exp(2 * b[0]) - 1) * 100]
-sg = lambda x: ("+" if x > 0 else "−") + fmt(abs(x))
-V["fall8_fail_years"] = ", ".join(f"{f[0]} (real lira {sg(f[1])}%, share {sg(f[2])}% over {f[0] - 1}–{min(f[0] + 1, LAST)})" for f in fails8)
-V["n_2y_gain"] = str(sum(1 for y in range(1996, LAST) if P[y + 1] > P[y - 1]))
-V["n_2y"] = str(len(range(1996, LAST)))
+V["trend_2y"] = fmt(TREND2)
 # test 2: the full-sample rule's residuals since 2023
 res_full = {y: dl(P, y) - (b[0] + b[1] * dl(R, y) + b[2] * dl(R, y - 1)) for y in (2023, 2024, 2025)}
 V["n_res_neg"] = str(sum(1 for v in res_full.values() if v < 0))
@@ -488,8 +505,135 @@ V["xgsv_g2225_abs"] = fmt(-float(V["xgsv_g2225"]))
 assert float(V["tr_x_h1"]) < 0 and float(V["xgsv_g2225"]) < 0
 
 
+# ------------------------------------------------------------------ v3 additions
+# Newey-West (Bartlett, 2 lags) t-statistic of the main two-year effect; Durbin-Watson of the main residuals
+def nw_t(years, cols, L=2):
+    A_ = [[1.0] + list(cols(y)) for y in years]
+    z_ = [dl(P, y) for y in years]
+    bb_, _, ee = ols([cols(y) for y in years], z_)
+    n_, k_ = len(A_), len(A_[0])
+    Xi = inv([[sum(a[i] * a[j] for a in A_) for j in range(k_)] for i in range(k_)])
+    S = [[sum(A_[t][i] * A_[t][j] * ee[t] ** 2 for t in range(n_)) for j in range(k_)] for i in range(k_)]
+    for l in range(1, L + 1):
+        w = 1 - l / (L + 1)
+        for i in range(k_):
+            for j in range(k_):
+                S[i][j] += w * sum(A_[t][i] * A_[t - l][j] * ee[t] * ee[t - l] + A_[t - l][i] * A_[t][j] * ee[t - l] * ee[t]
+                                   for t in range(l, n_))
+    M = [[sum(Xi[i][a] * S[a][c] * Xi[c][j] for a in range(k_) for c in range(k_)) for j in range(k_)] for i in range(k_)]
+    return abs((bb_[1] + bb_[2]) / math.sqrt(M[1][1] + M[2][2] + 2 * M[1][2]))
+V["sp_main_nw_t"] = fmt(nw_t(EST, real_cols), 1)
+V["dw"] = fmt(sum((e[i] - e[i - 1]) ** 2 for i in range(1, len(e))) / sum(x * x for x in e), 1)
+
+# the 2022-25 fall: the lira's part in points and as a share of the fall (log terms); the gap below the lira-only path
+V["lira_part_frac"] = fmt(pred_lira / act, 2)
+assert 0.33 <= pred_lira / act <= 0.45      # "about two-fifths"
+V["gap_liraonly"] = fmt(-pct(float(V["liraonly_2025"]), float(V["share_2025"])))
+V["gap_path"] = V["oos_miss"]
+# the lira's part under every method that can be fitted to 1998-2022 (or 2009-2022) and run forward
+def oos_lira(years, colsf, k):
+    bb_, _, _ = fit(years, colsf)
+    return (math.exp(sum(sum(bb_[1 + i] * colsf(y)[i] for i in range(k)) for y in (2023, 2024, 2025))) - 1) * 100
+lp = {
+    "main": oos_lira(list(range(1998, 2023)), real_cols, 2),
+    "y0": oos_lira(list(range(1998, 2023)), lambda y: (dl(R, y),), 1),
+    "y3": oos_lira(list(range(1998, 2023)), lambda y: (dl(R, y), dl(R, y - 1), dl(R, y - 2)), 3),
+    "p2": oos_lira(list(range(2009, 2023)), real_cols, 2),
+}
+bdd22, _, _ = fit(list(range(1998, 2023)), dd_cols)
+lp["dd"] = (math.exp(sum(bdd22[1] * dl(R, y) + bdd22[2] * dl(R, y - 1) for y in (2023, 2024, 2025))) - 1) * 100
+V["lira_part_most"] = fmt(-min(lp.values()))
+V["lira_part_least"] = fmt(-max(lp.values()))
+V["lira_part_most_frac"] = fmt(math.log(1 + min(lp.values()) / 100) / act, 2)
+# demand-augmented rule fitted to 1998-2022, run over 2023-25
+ddp = sum(bdd22[0] + bdd22[1] * dl(R, y) + bdd22[2] * dl(R, y - 1) + bdd22[3] * dl(DD, y) + bdd22[4] * dl(DD, y - 1)
+          for y in (2023, 2024, 2025))
+V["dd_oos_pred"] = fmt((math.exp(ddp) - 1) * 100)
+V["dd_oos_demand"] = fmt((math.exp(sum(bdd22[3] * dl(DD, y) + bdd22[4] * dl(DD, y - 1) for y in (2023, 2024, 2025))) - 1) * 100)
+assert ddp > 0
+V["dd_g2225"] = fmt(pct(DD[2022], DD[2025]))
+
+# decomposition on the rule's own basis (this year and last, separately), and how far inflation offset nominal falls
+b4, _, _ = fit(EST, lambda y: (dl(N, y), dl(N, y - 1), dl(Q_, y), dl(Q_, y - 1)))
+V["dec4_nom"] = fmt(b4[1] + b4[2], 2)
+V["dec4_rel"] = fmt(b4[3] + b4[4], 2)
+nf = [y for y in range(1996, LAST + 1) if dl(N, y) < 0]
+V["n_nomfall"] = str(len(nf))
+V["n_nomfall_full"] = str(sum(1 for y in nf if dl(R, y) >= 0))
+V["n_nomfall_half"] = str(sum(1 for y in nf if dl(R, y) < 0.5 * dl(N, y)))
+assert 0.4 <= int(V["n_nomfall_full"]) / len(nf) <= 0.6        # "about half the years the lira fell"
+def corr(a, c):
+    ma, mc = sum(a) / len(a), sum(c) / len(c)
+    return sum((x - ma) * (z - mc) for x, z in zip(a, c)) / math.sqrt(sum((x - ma) ** 2 for x in a) * sum((z - mc) ** 2 for z in c))
+V["corr_chg_0925"] = fmt(corr([dl(R, y) for y in range(2009, LAST + 1)], [dl(P, y) for y in range(2009, LAST + 1)]), 2)
+V["corr_chg_9625"] = fmt(corr([dl(R, y) for y in range(1996, LAST + 1)], [dl(P, y) for y in range(1996, LAST + 1)]), 2)
+
+# effect per typical yearly move (one standard deviation of the yearly change), real lira against export prices
+def sd_(xs):
+    m_ = sum(xs) / len(xs)
+    return math.sqrt(sum((x - m_) ** 2 for x in xs) / (len(xs) - 1))
+sdR = sd_([dl(R, y) for y in EST]); sdX = sd_([dl(X, y) for y in EST])
+bX, _, _ = fit(EST, lambda y: (dl(X, y), dl(X, y - 1)))
+V["sd_real"] = fmt((1 - math.exp(-sdR)) * 100)
+V["sd_rpx"] = fmt((1 - math.exp(-sdX)) * 100)
+V["persd_real"] = fmt((math.exp(-(b[1] + b[2]) * sdR) - 1) * 100)
+V["persd_rpx"] = fmt((math.exp(-(bX[1] + bX[2]) * sdX) - 1) * 100)
+
+# disproof 1: the next real fall of 8% or more. The rule expects trend + effect; it fails at or below the trend.
+s2 = [e[i] + e[i + 1] for i in range(len(e) - 1)]
+sd2 = math.sqrt(sum(x * x for x in s2) / len(s2))           # observed two-year error of the rule
+V["sd2"] = fmt(sd2 * 100)
+exp8 = 2 * b[0] + (b[1] + b[2]) * math.log(0.92)
+V["exp_fall8"] = fmt((math.exp(exp8) - 1) * 100)
+Phi = lambda x: 0.5 * (1 + math.erf(x / math.sqrt(2)))
+pf_claim = Phi((2 * b[0] - exp8) / sd2)
+V["pfail_claim"] = fmt(pf_claim * 100, 0)
+V["pfail_null"] = "50"
+V["pfail2_claim"] = fmt(pf_claim ** 2 * 100, 0)
+V["pfail2_null"] = "25"
+# first reading (OECD outturn for 2026): the share growth in 2026 that would put the refitted 95% range's lower end at zero
+d26 = math.log(r26 / R[2025])
+T975.update({26: 2.056})
+def refit_lo(g):
+    Xr = [real_cols(y) for y in EST] + [(d26, dl(R, 2025))]
+    zr = [dl(P, y) for y in EST] + [math.log(1 + g / 100)]
+    bb_, VV_, _ = ols(Xr, zr)
+    ss = bb_[1] + bb_[2]
+    return per10(ss + T975[len(zr) - 3] * math.sqrt(VV_[1][1] + VV_[2][2] + 2 * VV_[1][2]))
+lo_g, hi_g = -20.0, 40.0
+for _ in range(60):
+    mid = (lo_g + hi_g) / 2
+    lo_g, hi_g = (lo_g, mid) if refit_lo(mid) <= 0 else (mid, hi_g)
+V["refit26_g"] = fmt(hi_g)
+p26r = b[0] + b[1] * d26 + b[2] * dl(R, 2025)
+V["pred_2026"] = fmt((math.exp(p26r) - 1) * 100)
+sd1 = math.sqrt(sum(x * x for x in e) / (len(e) - 3))
+V["p26_claim"] = fmt((1 - Phi((math.log(1 + hi_g / 100) - p26r) / sd1)) * 100, 0)
+V["p26_null"] = fmt((1 - Phi((math.log(1 + hi_g / 100) - b[0]) / sd1)) * 100, 0)
+# disproof 2: how far a cost-based real lira would have had to rise over 2022-25 for the 1998-2022 rule to explain the whole fall
+need = (act - 3 * b22[0]) / (b22[1] + b22[2])
+V["need_rise"] = fmt((math.exp(need) - 1) * 100, 0)
+V["real_g2225_unr"] = fmt(pct(R[2022], R[2025]))
+
+# every method's full path (its own trend included) against the outcome: the smallest gap left unexplained
+def oos_path(years, colsf):
+    bb_, _, _ = fit(years, colsf)
+    return (math.exp(sum(bb_[0] + sum(bb_[1 + i] * c for i, c in enumerate(colsf(y))) for y in (2023, 2024, 2025))) - 1) * 100
+paths = {"main": oos_path(list(range(1998, 2023)), real_cols),
+         "y0": oos_path(list(range(1998, 2023)), lambda y: (dl(R, y),)),
+         "y3": oos_path(list(range(1998, 2023)), lambda y: (dl(R, y), dl(R, y - 1), dl(R, y - 2))),
+         "p2": oos_path(list(range(2009, 2023)), real_cols),
+         "dd": oos_path(list(range(1998, 2023)), dd_cols)}
+V["paths_lo"] = fmt(min(paths.values()))
+V["paths_hi"] = fmt(max(paths.values()))
+V["n_paths_w"] = {5: "five"}[len(paths)]
+assert max(paths.values()) > 0 > min(paths.values())
+V["gap_min"] = fmt(-pct(1 + min(paths.values()) / 100, math.exp(act)))
+V["gap_max"] = fmt(-pct(1 + max(paths.values()) / 100, math.exp(act)))
+assert min(paths, key=paths.get) == "p2" and min(lp, key=lp.get) == "p2"
+
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
-for k in ("n_moves", "n_falls", "n_rises", "n_rises_loss", "n_rises_noloss", "n_falls_gain", "n_specs", "n_specs_sig", "n_fall8", "n_fall8_pass", "n_res_neg"):
+for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half"):
     V[k + "_w"] = WORDS.get(int(V[k]), V[k])
 
 # ------------------------------------------------------------------ write
