@@ -67,3 +67,23 @@ Main points:
 - **Tutor:** "lifts" in the claim is causal while Limits says correlation; use "has come with". The cost-based falsifier at 60% is set for "the whole fall"; the hypothesis is about most, so test at half. Strip reply should carry the 14% and 20% luck odds. Decomposition: the rule with trend expected −0.2% against −12.0%; say the lira and the trend roughly cancelled. The 9.1% refit sentence loses a bright 17-year-old.
 - **Finance:** the CBRT publishes PPI- and ULC-based real rates (needs new data); 2022 is both the share's peak and the lira's trough; NW t should not be offered as support; name the minimum wage, policy turn and euro–dollar as untested rivals; bar title "within two years" but bars include three years and levels.
 - **Designer:** strip arithmetic (3.3–8.0 points plus at least 6.8% does not add to 12.0; 6.8 is against each method's path with trend); chart 3 title "−0.2%: the lira −4.6%, the trend +4.6%" adds to 0.0; say the parts compound; three trend figures (1.0% a year, 1.5% a year, 2.1% over two years) need labels (1.0 × 2 ≠ 2.1); the lead band annotation is in the real-lira colour; the table's "Share over" column wraps on phones; about 16 phone screens.
+
+## Round 4 (18 December 2026, run 30, v4)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.0 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.4 |
+| Fact-checker | 8.7 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.90** |
+
+Not published. No numerical mismatch (the fact-checker and the economist each rebuilt every figure from the raw files). **Labelling mismatches (treated as blocking):** per cent changes called "points" ("4.6 of the 12.0 points"; in index points the fall is 14.6 and the lira's part 5.6; found by four reviewers); "That miss … 1.1 times the forecast error … largest three-year miss 12.7%" sits after the 7.7% gap but belongs to the unstated 11.8% gap against the rule with trend (against the lira-only path the ratio is 0.7); "from 2019 the real lira fell from 73.9 to 68.5" reads as 2019–22 (say "from 2019 to 2025"); the −0.88 correlation has no window (1997–2025; −0.87 on 1998–2025); heading "Inflation has offset most nominal falls" against fully in 13 of 27 (more than half in 22 of 27).
+
+Main points:
+- **Economist, tutor (the headline):** "about two-fifths" depends on sample and baseline. 2009–2022 fit: 0.65 of the fall in logs; 2003–2022: 0.54; full sample 0.42; against the rule's own trend counterfactual (127.6 in 2025) the lira is about 27%; from 2021 11%, from 2023 74%. On relative export prices the 1998–2022 rule gives 6.6 points, 53% (computed, not shown). Put the range (a quarter to two-thirds) in the standfirst and strip.
+- **Economist:** the first disproof test is on the share, which the global-shock rival also moves (markets −2.4% per 10%); set it on export volume with market growth held (the 4.7% specification), and add a nearer single-year test. About 60% of the miss is 2023, when the real lira rose only 3.7%: say the base year drives the attribution. Russia's 1.6% is about an eighth of the fall, not nothing, and re-routing is ignored.
+- **Finance, tutor:** test the common-shock rival with peers' XPERF from the same OECD release (fetched in run 30: 2022–25 Poland +6.2%, Czechia +3.4%, Korea +2.3%, Spain +1.7%, Hungary −3.1%, Mexico −5.7%, Italy −6.6%; Turkey −12.0%). Tutor: pandemic gain unwinding (lagged share change −0.39, t 2.1; the dynamic rule with it still predicts −0.4% for 2022–25, computed in run 30). Finance: the policy regime (the real lira partly a policy choice tied to the credit tightening; not exogenous) deserves a paragraph; add interval whiskers on the bars.
+- **Tutor:** the strip's objection is not the strongest: the CPI-based measure under 50–80% inflation, or tightening that raised the real lira and cut exporters' credit at once, both unanswered; explain t, log points, forecast error; give one number as the answer (4% at two years, nearer 2% lasting).
+- **Designer:** bar labels collide at 1440 ("2009–2025Home demand") and overprint at 768 ("1998–20082009–2025"); lead band annotation cut on phones and "+24.5%" lost; band edge through "122.0" and "55.0"; claim "two-fifths" pulls against chart 3's "roughly cancel"; split the table into falls and rises; shorter lead title; 15.7 phone screens at 390.

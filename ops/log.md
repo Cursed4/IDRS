@@ -695,3 +695,26 @@
 **Failed or not found.** A World Bank API request timed out (not needed). The OECD's CPIDR and ULCDR return nothing for Türkiye; Eurostat's P61/P62 return nothing for Türkiye; Comtrade chapter weights are empty for Türkiye. The first round-2 snapshot was served by the old preview server (stopped and redone; lesson recorded).
 
 **Needs Ege.** Nothing is blocked.
+
+## 2026-12-18, run 30: lira-and-exports v3 and v4, panel rounds 3 and 4 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged since 17 December; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2, rule 2: a piece in progress, so its next stage. The run started at 09:34 UTC.
+
+**Did.**
+- **v3:** one 8% table for real falls and rises, judged against the trend (6 of 7 falls, 5 of 8 rises fit; luck odds 14% and 20%); Newey-West t; the lira's part of the 2022–25 fall across five methods (3.3 to 8.0 points) and the domestic-demand rule run forward (+2.0%); inflation offsets counted (fully in 13 of 27 years); the export-price effect per typical move; dollar records reconciled; failure odds for the disproof test; SOURCES.md corrected (reshaped OECD file, `as_rule_says`). **Round 3: 7.96** (tutor 8.3, finance 7.7, economist 7.4, fact-checker 8.6, designer 7.8). Two wording mismatches (a log correlation called the indices'; Russia's 1.6% was the fall, not the level).
+- **v4:** the lira's part with its 95% range (−4.6%, +1.4% to −10.2%) and the miss in forecast errors (1.1); export volume with market growth held as a separate variable (4.7%, t 2.6) answers the global-shock objection; robust and Newey-West t where errors are persistent; cost-based threshold recomputed on the rule's own timing (32% for half the fall; v3's 60% ignored the lag); trends printed so that they compound to the figures quoted. **Round 4: 7.90** (8.0, 7.6, 7.4, 8.7, 7.8). No numerical mismatch; labelling mismatches (per cent changes called "points"; a forecast-error ratio placed beside the wrong gap; "from 2019" without "to 2025").
+- **New data for v5:** OECD export performance (XPERF) of Poland, Czechia, Hungary, Mexico, Korea, Italy and Spain (`raw_oecd_eo_peers_xperf.csv`, `fetch.py --peers`). From 2022 to 2025 they range from +6.2% to −6.6% against Turkey's −12.0%. A mean-reversion version of the rule still predicts −0.4%. Both go into v5.
+- Tried the central bank's real exchange rates: the public page has only the current month in a PDF; history needs an EVDS key (lesson recorded).
+- `_review/lira-and-exports/` (v3, v4, scores.md), the piece's notes.md, `ops/site-feedback.md`, `ops/topics.md` (two new questions), `ops/lessons.md` and `ops/current.md` (exact v5 plan) updated. Nothing under `docs/` changed except `docs/data/lira-and-exports/` (the piece is a draft).
+
+**Review scores.** Rounds 3 and 4: 7.96, 7.90 (bar: average 9.0, none below 8.0, no mismatch). Not published; 16 rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Answered round 3's economist by stating the post-2022 attribution as a central estimate with its interval and calling the rest a hypothesis, rather than keeping "every method leaves at least 6.8% unexplained".
+- Dropped the 2026 refit check from the page (it fails 4% of the time if the claim holds and 9% if not: no test).
+- Stopped after two rounds, as in earlier runs (about 450,000 subagent tokens a round).
+- Pushed to `main` (the prompt's instruction) and to the session branch.
+
+**Failed or not found.** The central bank's history of producer-price and unit-labour-cost real rates (needs a registered key). Nothing else failed.
+
+**Needs Ege.** Nothing is blocked. For your information: the strongest remaining gap on the lira piece is a cost-based real exchange rate; the central bank's EVDS service has one but needs a free registered key, which the scheduled runs cannot create. If you want it used, register for a key yourself and say in `ops/NOTES-FROM-EGE.md` how the runs may use it (it must not be committed).

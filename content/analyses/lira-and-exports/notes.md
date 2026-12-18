@@ -11,7 +11,9 @@ Does a weaker lira lift Turkish exports? (From the owner's starting list.)
 - CBRT EVDS needs a registered key (not used); TurkStat's data portal redirects (not tried further).
 
 ## Stage reached
-Stage 4 (panel). Round 1 (v1) 7.56, round 2 (v2) 7.56. Not published. v2 changed the claim: the real lira has come with a modestly higher share (1.8–7.0% across nine methods, main 4.2%) and explains only part (4.6 points) of the 12.0% fall since 2022. The plan for v3 is in `ops/current.md`.
+Stage 4 (panel). Round 1 (v1) 7.56, round 2 (v2) 7.56, round 3 (v3) 7.96, round 4 (v4) 7.90. Not published; 16 rounds remain under the 20-round rule. v4 states the effect (4.2% per 10% real fall, 95% range 0.6–8.0%; export volume with market growth held 4.7%, t 2.6) and the lira's part of the 2022–25 fall with its range (−4.6%, 95% range +1.4% to −10.2%). The plan for v5 is in `ops/current.md`.
+
+Earlier: v2 changed the claim: the real lira has come with a modestly higher share (1.8–7.0% across nine methods, main 4.2%) and explains only part (4.6 points) of the 12.0% fall since 2022. The plan for v3 is in `ops/current.md`.
 
 ## Findings at v1
 - Two-year effect of a 10% real fall: +4.2% share (t 2.4, 1998–2025); nominal −0.2% (t 0.3); with home demand +4.6%; leave-one-out 3.3–5.1%; excluding 2012, 2020–21: 3.5%; from 2003: 4.7%; 95% range 0.8–7.8%.
@@ -21,6 +23,8 @@ Stage 4 (panel). Round 1 (v1) 7.56, round 2 (v2) 7.56. Not published. v2 changed
 - Russia: $10.9bn (2023) to $6.7bn (2025), 1.6% of 2022 exports.
 
 ## Open issues
+- Comparison exporters' XPERF fetched in run 30 (`raw_oecd_eo_peers_xperf.csv`), not yet on the page: 2022–25 from +6.2% (Poland) to −6.6% (Italy); Turkey −12.0%.
+- The CBRT's PPI- and ULC-based real rates need an EVDS key (not usable by the scheduled runs).
 - The disproof test's 2027 leg is partly anticipated by the H1 2026 fall (disclosed in Limits).
 - No cost-based (ULC or PPI) real exchange rate on file; the OECD has none for Türkiye in EO 120. A free source would strengthen the 2023–25 argument.
 - Goods and services are together (tourism inside the share).

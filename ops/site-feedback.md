@@ -350,3 +350,10 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - A point label placed on a line point collides with the line ("122.0"); `below` did not clear it at 320–390 (all five, round 2).
 - Tables of four short columns stretch to 884px at 1440; cap at the text column (designer, rounds 1 and 2).
 - Lead chart x-axis ticks irregular at 1440 (1995, 2000, 2004, 2008…) (designer, rounds 1 and 2).
+
+## From lira-and-exports rounds 3 and 4 (run 30, 18 December 2026)
+- Bar-chart category labels still collide when there are ten bars: "2009–2025Home demand" at 1440 and 1024, "1998–20082009–2025" overprinting at 768 (designer rounds 3 and 4, finance and economist round 4). Measure each label against its slot and wrap year ranges at the dash, or switch to horizontal bars above 560px when a chart has more than about seven categories. Shared chart code.
+- Lead-chart band annotation: the first figure is set in the second series' colour (oxblood) though it belongs to the first (ink); on phones the second label ("real lira +24.5%") is dropped and the first runs to within 2px of the screen edge at 320; the band's edge line runs through point labels placed on the band's first year (designer rounds 3 and 4). Shared chart code.
+- Bars show point estimates only; reviewers want 95% interval whiskers where the page's message is uncertainty (finance and economist, round 4).
+- Footer: "author's" has a straight apostrophe (designer, rounds 3 and 4). Template text.
+- Density: "reads like a regression log"; one number per sentence where possible; explain t, log points and forecast error once (tutor, finance, designer, fact-checker, round 4).
