@@ -9,6 +9,8 @@ Writes, in docs/data/lira-and-exports/:
   raw_eurostat_quarterly.csv  Eurostat quarterly national accounts at chain-linked 2010 euro volumes,
                             seasonally and calendar adjusted: Türkiye's exports, imports and GDP, and the
                             EU's imports, 1995-Q1 onwards
+  raw_oecd_eo_peers_xperf.csv  OECD Economic Outlook No 120, export performance (XPERF) of comparison countries
+                            (Poland, Czechia, Hungary, Mexico, Korea, Italy, Spain), annual, as served (reshaped)
   raw_comtrade_tur_exports.csv  UN Comtrade: Türkiye's goods exports by HS chapter (all partners) and its
                             total exports to Russia, US dollars, 2019 and 2021 to 2025
 
@@ -66,6 +68,22 @@ def oecd():
             w.writerow([y] + [rows[y].get(m, "") for m in EO_MEASURES])
 
 
+PEERS = ["POL", "CZE", "HUN", "MEX", "KOR", "ITA", "ESP"]
+
+
+def peers():
+    url = ("https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,/" + "+".join(PEERS) +
+           ".XPERF.A?startPeriod=1995&format=csvfilewithlabels")
+    rows = {}
+    for r in csv.DictReader(io.StringIO(get(url))):
+        rows.setdefault(int(r["TIME_PERIOD"]), {})[r["REF_AREA"]] = r["OBS_VALUE"]
+    with open(os.path.join(DATA, "raw_oecd_eo_peers_xperf.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["year"] + PEERS)
+        for y in sorted(rows):
+            w.writerow([y] + [rows[y].get(c, "") for c in PEERS])
+
+
 def bis():
     cols = {}
     for code in ("RBTRBIS", "NBTRBIS"):
@@ -112,8 +130,13 @@ def comtrade():
 
 
 if __name__ == "__main__":
+    import sys
     os.makedirs(DATA, exist_ok=True)
+    if "--peers" in sys.argv:          # the comparison countries only (added in run 30)
+        peers()
+        raise SystemExit("done")
     oecd()
+    peers()
     bis()
     eurostat()
     comtrade()
