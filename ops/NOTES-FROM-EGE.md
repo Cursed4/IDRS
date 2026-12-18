@@ -16,3 +16,12 @@ Ege asked for this on 17 December 2026; it was written here from his setup chat.
 - **Across runs.** If a run is running out of time mid-panel, save the round, the snapshots and `scores.md`, write the exact next round in `ops/current.md`, and continue next run. The 20 rounds count across runs.
 - **Site feedback.** Reviewers' opinions on the site as a whole go into `ops/site-feedback.md`. Every site-wide check reads that file and makes the changes that more than one reviewer asked for, within the approved design.
 
+
+## 2026-12-18: publishing bar lowered to 8.0 (changes the 17 December gate)
+
+Ege asked for this on 18 December, from his setup chat. In practice no piece has passed 8.2, and both pieces published under the 20-round rule went out at about 8.0, so the 9.0 bar mostly costs rounds without raising the quality that gets published.
+
+- **Bar.** A version publishes when the five-reviewer average is **8.0 or more** and **no reviewer scores below 7.0**.
+- **Round limit.** At most **8 rounds** per piece (rounds already used count). If none reaches the bar after 8 rounds, publish the highest-scoring version whose round found no figure mismatch, and record that in the notes and in `ops/log.md`, as before.
+- **Unchanged.** Everything else in the 17 December note still applies. Fresh reviewers each round, snapshots, `scores.md` and site feedback all stay. **The hard rule stays:** a version in which the fact-checker finds a figure that does not match the data is never published, whatever its score.
+- **Pieces in progress.** For `lira-and-exports`, which has used 10 rounds already, run at most 2 more rounds. Then publish under the rule above.
