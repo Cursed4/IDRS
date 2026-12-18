@@ -402,12 +402,17 @@ assert EPF[QS[QS.index("2022-Q3") + 4]] < OLDLINE and EPF[QS[QS.index("2024-Q3")
 assert EPF[QS[QS.index("2022-Q3") + 3]] >= OLDLINE and EPF[QS[QS.index("2024-Q3") + 2]] < OLDLINE  # Covid: not yet at three
 # base rate: every quarter at or above the line, and profit per container four quarters later
 base = []
+base5 = {}
 for q in QS:
     if EPF[q] >= L(q) and QS.index(q) + 4 < len(QS):
         q4 = QS[QS.index(q) + 4]
         base.append((q, EPF[q], q4, EPF[q4]))
+        if QS.index(q) + 5 < len(QS):
+            base5[q] = EPF[QS[QS.index(q) + 5]]
 v["base_n"] = str(len(base))
 v["base_below"] = str(sum(1 for b_ in base if b_[3] < L(b_[2])))
+v["base5_below"] = str(sum(1 for q, x in base5.items() if x < OLDLINE))
+v["base5_n"] = str(len(base5))
 after_peak = [b_ for b_ in base if b_[0] >= "2022-Q3"]
 v["base_after_n"] = str(len(after_peak))
 v["base_after_below"] = str(sum(1 for b_ in after_peak if b_[3] < L(b_[2])))
@@ -415,11 +420,15 @@ assert v["base_after_below"] == v["base_after_n"] == "6"
 before_peak = [b_ for b_ in base if b_[0] < "2022-Q3"]
 v["base_before_n"] = str(len(before_peak))
 v["base_before_below"] = str(sum(1 for b_ in before_peak if b_[3] < L(b_[2])))
-bt = ["| Quarter at or above $" + n0(OLDLINE) + " | Profit per container | Four quarters later | Profit then |",
+def usd(x):
+    return ("\u2212$" + n0(-x)) if x < 0 else "$" + n0(x)
+
+
+bt = ["| At or above $" + n0(OLDLINE) + " | $ per container | Four quarters on | Five quarters on |",
       "|---|---:|---:|---:|"]
 for q, e_, q4, e4 in base:
     pk_mark = " (peak)" if q in ("2022-Q3", "2024-Q3") else ""
-    bt.append(f"| {q[5:]} {q[:4]}{pk_mark} | ${n0(e_)} | {q4[5:]} {q4[:4]} | {'$' + n0(e4) if e4 >= 0 else chr(8722) + '$' + n0(-e4)} |")
+    bt.append(f"| {q[5:]} {q[:4]}{pk_mark} | ${n0(e_)} | {usd(e4)} | {usd(base5[q]) if q in base5 else chr(8211)} |")
 v["table_base"] = "\n".join(bt)
 write_csv("chart_base_rate.csv", ["quarter_at_or_above_line", "ocean_ebit_per_ffe_usd", "four_quarters_later",
                                    "ocean_ebit_per_ffe_four_quarters_later_usd"],
@@ -456,6 +465,12 @@ v["slope_old"] = f"{bo:.2f}"
 res_o = [epf_old[q] - (ao + bo * rate[q]) for q in Qf]
 v["be_old_sd"], v["be_old_max"] = n0(st.pstdev(res_o)), n0(max(abs(x) for x in res_o))
 v["rate_at_line"] = n0((OLDLINE - ao) / bo)   # $400 on the earlier basis = $450 on the 2026 basis
+ral = []
+for y0 in ("2020", "2021", "2022", "2023", "2024"):
+    Qy = [q for q in QS if q >= y0 + "-Q1"]
+    a_, b_ = ols([rate[q] for q in Qy], [epf_old[q] for q in Qy])
+    ral.append((OLDLINE - a_) / b_)
+v["ral_min"], v["ral_max"] = n0(round(min(ral), -1)), n0(round(max(ral), -1))
 # Maersk's own after-tax ROIC
 v["roic_mae_2025"] = f"{100 * ser('Group', 'Return on invested capital after tax')['2025-Q4']:.1f}"
 v["roic_mae_ltm"] = f"{100 * ser('Group', 'Return on invested capital after tax')['2026-Q3']:.1f}"
@@ -484,7 +499,7 @@ def _qq(y):
     return f"{100 * (b_ / a_ - 1):+.0f}% in {y}".replace("-", "\u2212")
 
 
-v["q3q4_hist"] = ", ".join(_qq(y) for y in ("2021", "2022", "2023", "2024", "2025"))
+v["q3q4_hist"] = ", ".join(_qq(y) for y in ("2020", "2021", "2022", "2023", "2024", "2025"))
 v["q4_lo_m"] = n0(rep["guid_nov_ebit_lo"] * 1000 - u9)
 v["q4_hi_m"] = n0(rep["guid_nov_ebit_hi"] * 1000 - u9)
 v["q4_mid_m"] = n0((rep["guid_nov_ebit_lo"] + rep["guid_nov_ebit_hi"]) * 500 - u9)
@@ -594,6 +609,9 @@ v["sens_vol_1pct"] = f"{rep['sens_vol_bn'] / (100000 / (yr(vol, '2025') * 1000) 
 v["sens_rate_pct"] = f"{100 * 100 / rate25:.1f}"
 v["sens_vol_pct"] = f"{100 * 100000 / (yr(vol, '2025') * 1000):.1f}"
 v["util"] = n0(rep["utilisation_q3_2026"])
+v["dem_lo"], v["dem_hi"], v["dem_26"] = n0(rep["demand_growth_q3_2026_lo"]), n0(rep["demand_growth_q3_2026_hi"]), n0(rep["demand_growth_2026_guid"])
+v["gem_rel"] = n0(rep["gemini_reliability_2025"])
+v["ew_yoy"] = f"{100 * (rep["ew_rate_q3_2026"] / rep["ew_rate_q3_2025"] - 1):.0f}"; v["ew_26"], v["ew_25"] = n0(rep["ew_rate_q3_2026"]), n0(rep["ew_rate_q3_2025"])
 v["rating_moodys"], v["rating_sp"] = rep["rating_moodys"].split(" (")[0], rep["rating_sp"].split(" (")[0]
 v["q4_mid"] = f"{(rep['guid_nov_ebit_lo'] + rep['guid_nov_ebit_hi']) / 2 - u9 / 1000:.1f}"
 # guidance path and balance sheet
