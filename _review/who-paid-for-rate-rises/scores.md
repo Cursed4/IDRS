@@ -30,3 +30,17 @@ Mismatch: fixed-group overall margin in the rises +0.06 on the page, 0.05 in tab
 Design: phone labels on the lead chart lost their subject; colours of the same group changed between charts; page long on phones.
 
 v3: one method throughout (group-average rates, rounded) for every margin, chart and robustness row; lead chart = household margin, fixed against variable group; firms described as the weaker case with both averages; Eurosystem moved out of the account table into a paragraph saying it is deposit-facility interest only; ranking removed; the 25%/73% explanation corrected; volume effect (+50, +24 at June 2022 stocks); test has a second leg (household loan rate at least 0.10 higher) and states the 14% chance of no widening and the leave-one-year-out range; rival 1 conceded as inseparable in the regression, timing kept; France tested by leaving it out; "same 2.00%" table dropped; group chart dropped.
+
+## Round 3 (v3, run 43): average 7.68, blocked
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 8.0 |
+| Finance professional | 7.3 |
+| Sceptical economist | 7.3 |
+| Fact-checker | 8.2 |
+| Designer | 7.6 |
+
+Mismatches: "2023 −0.36" in the model's record (chart CSV gives 1.78 → 1.41, −0.37: the model used unrounded margins); "On deposit-facility interest alone, banks gained more in the rises than savers did" (+132 < +140; true only with the €51bn added). Wording: "reserves in current accounts were charged below an exempt tier" (backwards); "at June 2022 stocks" (totals, not each category: +78/+15 with mix held); "savers paid as much as borrowers" (in rate terms only); margins in % in one place; "retail deposit rates never went below zero" (firms' did); firm range understated (+0.06 to +1.12); Rival 3 switched to the overall margin.
+Main point (three reviewers): the forward test passed under the boring outcome and under the squeeze rival alike. The economist proposed a cross-country test (gap order against margin-level order). Finance: split the margin into deposit and loan legs against the ECB rate; name the payer of reserve interest.
+
+v4: claim and test rebuilt on a cross-country panel (18 countries, 2004–2026, 351 country-years, year effects, errors clustered by country): each point of gap +0.24 (s.e. 0.05) to the next year's household-margin change, starting margin −0.02 (0.02); year-by-year slope positive in 18 of 21 years. Test: the slope for the year to October 2027 is zero or below. Group time-series model dropped. Deposit and loan legs against the ECB rate; taxpayers named; €183bn sum written out; constant-mix figures; Rival 3 on the household margin (+0.60 without France); lead-chart cuts label in ink; flows chart band figures; heading renamed; ECB now 2.50% stated.

@@ -710,6 +710,11 @@ for ph in ("01", "12"):
     xs += [num(V[f"r_hh_out_lo{ph}_min"]), num(V[f"r_hh_out_lo{ph}_max"])]
     put(f"hh_lo{ph}_rng_min", fmt(min(xs), 2, True)); put(f"hh_lo{ph}_rng_max", fmt(max(xs), 2, True))
     assert (max(xs) < 0) if ph == "01" else (min(xs) > 0)
+xs = [num(V[f"r_nfc_{k}_lo01"]) for k in ("main", "dates1", "dates2", "w", "mix")]
+xs += [num(V["r_nfc_out_lo01_min"]), num(V["r_nfc_out_lo01_max"])]
+put("nfc_lo01_rng_min", fmt(min(xs), 2, True)); put("nfc_lo01_rng_max", fmt(max(xs), 2, True))
+_, _, d12fr = ph_changes([c for c in LO if c != "FR"], "hh")
+put("r_hh_out_lo12_fr", fmt(d12fr, 2, True))
 # Firms' margin in the cuts across date choices
 fc = [float(V[f"r_nfc_{k}_lo12"].replace("−", "-")) for k in ("main", "dates1", "dates2", "w", "mix")]
 put("nfc_lo12_min", fmt(min(fc), 2, True)); put("nfc_lo12_max", fmt(max(fc), 2, True))
@@ -826,6 +831,108 @@ for g, grp in (("hi", HI), ("lo", LO)):
 print("nfc gap lo", round(nfc_gap, 2), "hh now", hh_now)
 print("HH model", len(ys), [round(x, 3) for x in bh], [round(x, 3) for x in seh], round(r2h, 2), "sd", round(sdh, 3),
       "gap now", round(gnow, 2), "forecast", round(bh[0] + bh[1] * gnow, 2))
+
+# ---------------------------------------------------------------- cross-country test: repricing gap against margin level
+# For every country and every year to October: change in the household margin (rounded loan rate less rounded
+# deposit rate) on the mortgage gap at the start of the year (new less existing house-purchase rate) and the
+# starting margin, with year effects (every variable demeaned within the year). Standard errors clustered by country.
+def hhm(c, mo):
+    lr, dr = rates(c, mo, "hh")
+    return round(lr, 2) - round(dr, 2)
+
+
+def mgap(c, mo):
+    return R[("new_hh_house", c)][mo] - R[("loan_hh_house", c)][mo]
+
+
+panel = []
+for y in range(2004, 2027):
+    a, e = f"{y - 1}-10", f"{y}-10"
+    for c in COUNTRIES:
+        try:
+            panel.append((y, c, hhm(c, e) - hhm(c, a), mgap(c, a), hhm(c, a)))
+        except (KeyError, AssertionError, ZeroDivisionError):
+            pass
+byy = defaultdict(list)
+for r in panel:
+    byy[r[0]].append(r)
+Yd, Gd, Ld, Cd = [], [], [], []
+for y, rs in byy.items():
+    my, mg, ml = mean([r[2] for r in rs]), mean([r[3] for r in rs]), mean([r[4] for r in rs])
+    for r in rs:
+        Yd.append(r[2] - my); Gd.append(r[3] - mg); Ld.append(r[4] - ml); Cd.append(r[1])
+
+
+def ols_cluster(y, xs, cl):
+    """OLS without a constant (data already demeaned) with country-clustered standard errors."""
+    X = [list(r) for r in zip(*xs)]
+    k = len(X[0])
+    XtX = [[sum(X[t][i] * X[t][j] for t in range(len(X))) for j in range(k)] for i in range(k)]
+    b = solve(XtX, [sum(X[t][i] * y[t] for t in range(len(X))) for i in range(k)])
+    e = [y[t] - sum(b[i] * X[t][i] for i in range(k)) for t in range(len(X))]
+    inv = [solve(XtX, [1.0 if i == j else 0.0 for i in range(k)]) for j in range(k)]
+    meat = [[0.0] * k for _ in range(k)]
+    for g in set(cl):
+        sg = [sum(X[t][i] * e[t] for t in range(len(X)) if cl[t] == g) for i in range(k)]
+        for i in range(k):
+            for j in range(k):
+                meat[i][j] += sg[i] * sg[j]
+    G_ = len(set(cl)); n = len(y)
+    adj = G_ / (G_ - 1) * (n - 1) / (n - k)
+    V_ = [[adj * sum(inv[i][a] * meat[a][bq] * inv[bq][j] for a in range(k) for bq in range(k)) for j in range(k)]
+          for i in range(k)]
+    return b, [V_[i][i] ** 0.5 for i in range(k)]
+
+
+bp, sp_ = ols_cluster(Yd, [Gd, Ld], Cd)
+put("pan_n", str(len(Yd))); put("pan_years", str(len(byy)))
+put("pan_gap", fmt(bp[0], 2)); put("pan_gap_se", fmt(sp_[0], 2))
+put("pan_lvl", fmt(bp[1], 2)); put("pan_lvl_se", fmt(sp_[1], 2))
+print("PANEL", len(Yd), [round(x, 3) for x in bp], [round(x, 3) for x in sp_])
+# Year by year: the cross-country slope on the gap, with the starting margin in the regression
+pos, yrs, neg_years = 0, 0, []
+for y, rs in sorted(byy.items()):
+    if len(rs) < 10:
+        continue
+    b_, _, _, _ = ols([r[2] for r in rs], [[r[3] for r in rs], [r[4] for r in rs]])
+    yrs += 1
+    if b_[1] > 0:
+        pos += 1
+    else:
+        neg_years.append(str(y))
+put("pan_yr_n", str(yrs)); put("pan_yr_pos", str(pos)); put("pan_yr_neg", ", ".join(neg_years))
+put("pan_yr_first", str(min(y for y, rs in byy.items() if len(rs) >= 10)))
+print("yearly slopes positive", pos, "of", yrs, "negative in", neg_years)
+# The gaps now, by country, and the order the test expects
+gnow_c = {c: mgap(c, LAST) for c in COUNTRIES}
+order = sorted(COUNTRIES, key=lambda c: -gnow_c[c])
+put("gap_top4", lst(order[:4]))
+put("gap_top4_min", fmt(round(min(gnow_c[c] for c in order[:4]), 2)))
+put("gap_neg_n", str(sum(gnow_c[c] < 0 for c in COUNTRIES)))
+for c in COUNTRIES:
+    put(f"gap_{c}", fmt(round(gnow_c[c], 2)))
+    put(f"hhm_{c}", fmt(hhm(c, LAST)))
+write_csv("table_test_2027.csv", ["country", "code", "mortgage_gap_" + LAST.replace("-", "_"),
+                                  "household_margin_" + LAST.replace("-", "_")],
+          [[NAMES[c], c, f"{gnow_c[c]:.2f}", f"{hhm(c, LAST):.2f}"] for c in order])
+
+# Deposit leg and loan leg against the ECB's rate, fixed-rate group, households
+for i, mo in enumerate((P0, P1, P2)):
+    lr, dr, _ = gm(LO, mo, "hh")
+    d = round(DFR[mo], 2)
+    put(f"lo_hh_depleg_p{i}", fmt(d - dr, 2)); put(f"lo_hh_loanleg_p{i}", fmt(lr - d, 2))
+
+# Euro area at June 2022 stocks of each category (mix held too)
+def ea_cat(mo, base):
+    c = "U2"
+    li = sum(lstock(c, base, k) * R[(k, c)][mo] for k in SECT["all"][0]) / 1e5
+    di = sum(S[(k, c)][base] * R[(k, c)][mo] for k in DEPS) / 1e5
+    return round(li) - round(di)
+cm = [ea_cat(mo, P0) for mo in (P0, P1, P2)]
+put("acct_netm_01", str(cm[1] - cm[0])); put("acct_netm_12", str(cm[2] - cm[1]))
+put("acct_bank_total01", str((acct[1][2] - acct[0][2]) + (acct[1][3] - acct[0][3])))
+put("ca_p0", fmt(mean([v for w, v in ILMW["current_accounts"].items() if week_month(w) == P0]) / 1e6, 2))
+print("constant mix", cm)
 
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
