@@ -49,9 +49,9 @@
     {
       "id": "effect",
       "type": "bar",
-      "title": "Every method gives a 10% real fall in the lira a higher export share within two years, from {{v:spec_lo}}% to {{v:spec_hi}}%; the nominal lira alone, none",
-      "sub": "Change in Turkey’s export performance, in per cent, two years after a 10% fall in the lira, by method, with each estimate’s t-statistic; the main estimate is dark. Yearly data, 1998 to 2025, unless the label says otherwise; the quarterly estimate uses Eurostat volumes, 1997 to mid-2026.",
-      "source": "OECD Economic Outlook No 120 (XPERF, TDDV, RPXGS); BIS effective exchange rates via FRED (RBTRBIS, NBTRBIS); Eurostat (namq_10_gdp); IDRS calculations. Read 18 Dec 2026.",
+      "title": "Every method gives a 10% real fall in the lira a higher export share, from {{v:spec_lo}}% to {{v:spec_hi}}%; the nominal lira alone, none",
+      "sub": "Change in Turkey’s export performance, in per cent, after a 10% fall in the lira, by method, with each estimate’s t-statistic; the main estimate is dark. Two years after the fall unless the label says otherwise (three years; levels: lasting). Yearly data, 1998 to 2025; the quarterly estimate uses Eurostat volumes, 1997 to mid-2026; the export-volume estimate holds market growth separately.",
+      "source": "OECD Economic Outlook No 120 (XPERF, XGSV, XMKT, TDDV); BIS effective exchange rates via FRED (RBTRBIS, NBTRBIS); Eurostat (namq_10_gdp); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Bar chart of {{v:n_specs}} real-lira estimates of the change in Turkey’s export share after a 10% fall, from {{v:spec_lo}}% to {{v:spec_hi}}% (main estimate {{v:sp_main}}%), and the nominal lira, {{v:sp_nom}}%.",
       "file": "chart_effect_per_10pct_fall.csv",
       "x": "label",
@@ -72,7 +72,7 @@
     {
       "id": "since2022",
       "type": "line",
-      "title": "Since 2022 the share has fallen {{v:share_g2225_abs}}%; the rule fitted to 1998–2022 expected {{v:oos_pred}}%: the lira {{v:oos_pred_lira}}%, the trend +{{v:oos_trend}}%",
+      "title": "Since 2022 the share has fallen {{v:share_g2225_abs}}%; the rule fitted to 1998–2022 expected {{v:oos_pred}}%, as the lira ({{v:oos_pred_lira}}%) and the trend (+{{v:oos_trend}}%) roughly cancelled",
       "sub": "Turkey’s export performance, and its path from 2022 predicted by the rule fitted to 1998–2022, with and without the trend gain. Index, 2015 = 100, yearly, 2015 to 2025.",
       "source": "OECD Economic Outlook No 120 (XPERF); BIS via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Line chart of Turkey’s export share from 2015 to 2025 with the paths predicted from 2022 by the real-lira rule fitted to 1998–2022: with the trend it ends at {{v:path_2025}}, from the lira alone at {{v:liraonly_2025}}, against an actual {{v:share_2025}}.",

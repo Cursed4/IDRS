@@ -48,3 +48,22 @@ Main points:
 - **Fact-checker, finance:** "inflation has nearly always caught up" is too strong: fully offset in 13 of 27 years with a nominal fall, less than half in five; the decomposition slopes (−0.18, −0.20) are on two-year sums, not comparable with −0.39 (about −0.36 and −0.40 on the rule's basis). "Mirrored" rests on a levels correlation of two trending series (changes −0.52, detrended −0.39).
 - **Finance:** reconcile dollar records with falling volume ($254.2bn to $273.2bn goods, +7.5%, against volume −2.5%, relative export prices +15.5%); policy context (real appreciation as the disinflation anchor, credit caps) and producer-price or unit-labour-cost real rates from the central bank are the biggest gaps.
 - **Designer:** desktop bar labels collide ("2009–2025Home demand", "(t" wraps); mark the main estimate; t<2 bars in a lighter tint; lead title's first clause contradicted by 1995–2008 ("Since 2008…"); band label colour and phone truncation; "122.0" on the line; table needs a title and 720px width; short answer repeats the standfirst; about 14 phone screens at 390.
+
+## Round 3 (18 December 2026, run 30, v3)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.3 |
+| Finance professional | 7.7 |
+| Sceptical academic economist | 7.4 |
+| Fact-checker | 8.6 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.96** |
+
+Not published. **Mismatches (hard rule, wording):** "the correlation of the two indices is −0.91" is the correlation of their logs (indices −0.94; found by four reviewers); "exports to Russia fell from $10.9bn to $6.7bn, 1.6% of 2023's total" (1.6% is the fall; $6.7bn is 2.6%). Also: 2026 real lira +5.3% is against the 2025 full-year average (5.2% on the same months); the bar chart's source line names RPXGS, which no bar uses. About 60 other figures reproduced by the fact-checker, all matching.
+
+Main points:
+- **Economist:** "every method leaves at least 6.8%" and "at most 8.0" are spreads of point estimates; with parameter uncertainty the lira's part of 2022–25 has a 95% range of about −10.2% to +1.4% and the miss is 1.1 forecast errors: the data cannot reject the lira explaining most of the fall. State it as a point estimate with its interval. **Denominator rival** (global shocks cheapen the lira and shrink world imports): on export volume alone the effect is 1.7% (t 0.7), markets −2.4%; export volume on the lira with market growth as a regressor gives 4.7% (t 2.6), market elasticity 1.17: the claim survives the proper test; add it. NW t 3.9 only because residuals alternate (ρ −0.38): drop or caveat (HC t 2.6); levels t 3.4 is OLS with DW 1.2 (NW 2.8). The decomposition parts have t 1.5 and 1.7. Lead with the change correlation (levels −0.91 is mostly shared trend; detrended −0.39). "Relative export prices rose" is not a rise in dollar export prices.
+- **Tutor:** "lifts" in the claim is causal while Limits says correlation; use "has come with". The cost-based falsifier at 60% is set for "the whole fall"; the hypothesis is about most, so test at half. Strip reply should carry the 14% and 20% luck odds. Decomposition: the rule with trend expected −0.2% against −12.0%; say the lira and the trend roughly cancelled. The 9.1% refit sentence loses a bright 17-year-old.
+- **Finance:** the CBRT publishes PPI- and ULC-based real rates (needs new data); 2022 is both the share's peak and the lira's trough; NW t should not be offered as support; name the minimum wage, policy turn and euro–dollar as untested rivals; bar title "within two years" but bars include three years and levels.
+- **Designer:** strip arithmetic (3.3–8.0 points plus at least 6.8% does not add to 12.0; 6.8 is against each method's path with trend); chart 3 title "−0.2%: the lira −4.6%, the trend +4.6%" adds to 0.0; say the parts compound; three trend figures (1.0% a year, 1.5% a year, 2.1% over two years) need labels (1.0 × 2 ≠ 2.1); the lead band annotation is in the real-lira colour; the table's "Share over" column wraps on phones; about 16 phone screens.
