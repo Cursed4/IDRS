@@ -78,7 +78,7 @@ def month_name(m):
     return f"{MONTHS[int(m[5:7]) - 1]} {m[:4]}"
 
 
-WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 
 
 def mean(xs):
@@ -211,6 +211,14 @@ for c in EA18:
     expo[c] = mean([vshare[c][k] for k in ks])
     expo_n[c] = len(ks)
     expo_start[c] = ks[0]
+gaps_ = []
+for c in EA18 + ["GR"]:
+    ks = sorted(k for k in vshare.get(c, {}) if k <= EXPO_END)
+    if ks:
+        full = len(month_range(ks[0], EXPO_END))
+        if len(ks) < full:
+            gaps_.append(f"{NAMES.get(c, 'Greece')} {len(ks)} of {full}")
+V["share_gaps"] = "; ".join(gaps_)
 expo1521 = {c: mean([v for k, v in vshare[c].items() if "2015-01" <= k <= EXPO_END]) for c in EA18}
 HI = sorted([c for c in EA18 if expo[c] >= HI_CUT], key=lambda c: -expo[c])
 LO = sorted([c for c in EA18 if expo[c] <= LO_CUT], key=lambda c: -expo[c])
@@ -220,6 +228,7 @@ V["hi_n"], V["lo_n"], V["n_countries"] = str(len(HI)), str(len(LO)), str(len(EA1
 V["hi_names"] = ", ".join(NAMES[c] for c in HI[:-1]) + " and " + NAMES[HI[-1]]
 V["lo_names"] = ", ".join(NAMES[c] for c in LO[:-1]) + " and " + NAMES[LO[-1]]
 V["hi_expo_min"] = fmt(min(expo[c] for c in HI), 1)
+V["hi_cut"], V["lo_cut"] = fmt(HI_CUT, 0), fmt(LO_CUT, 0)
 V["lo_expo_max"] = fmt(max(expo[c] for c in LO), 1)
 for c in EA18:
     V[f"expo_{c}"] = fmt(expo[c], 0)
@@ -384,6 +393,7 @@ b2, se2 = ols(hp, [X, pre])
 V["hp_slope85_ctrl"] = fmt(b2[1] * RNG, 1)
 V["hp_slope85_ctrl_lo"] = fmt((b2[1] - T_STAT_975_15 * se2[1]) * RNG, 1)
 V["hp_slope85_ctrl_hi"] = fmt((b2[1] + T_STAT_975_15 * se2[1]) * RNG, 1)
+V["hp_slope85_ctrl_lo_abs"] = fmt(-((b2[1] - T_STAT_975_15 * se2[1]) * RNG), 0)
 V["hp_pre_coef"] = fmt(b2[2], 1)
 b3, se3 = ols(hp, [X, pre], hc3=True)
 V["hp_slope85_ctrl_hc3_lo"] = fmt((b3[1] - T_STAT_975_15 * se3[1]) * RNG, 1)
@@ -627,8 +637,12 @@ m_ = mean(sd)
 V["test_sd_all"] = fmt(math.sqrt(sum((d - mean([x[2] for x in diffs])) ** 2 for _, _, d in diffs) / (len(diffs) - 1)), 1)
 yr = [(a, d) for a, b_, d in diffs if a.endswith("Q2")]
 V["test_years_n"] = str(len(yr))
-V["test_years_fail"] = str(sum(1 for a, d in yr if d <= -3))
+V["test_years_fail"] = WORDS.get(sum(1 for a, d in yr if d <= -3), "no")
 V["test_years_fail_list"] = " and ".join(a[:4] for a, d in yr if d <= -3)
+rob_years = [a for a in robust if a.endswith("Q2")]
+V["test_years_robust_fail"] = WORDS.get(len(rob_years), str(len(rob_years))) if rob_years else "none"
+V["test_years_robust_list"] = " and ".join(a[:4] for a in rob_years)
+V["test_robust_after2008"] = str(sum(1 for a in robust if a >= "2009-Q1"))
 V["test_sd_since2012"] = fmt(math.sqrt(sum((x - m_) ** 2 for x in sd) / (len(sd) - 1)), 1)
 first_hp_q = {c: min(hpi[c]) for c in HI + LO}
 V["test_hp_start_latest"] = max(first_hp_q.values()).replace("-", " ")
@@ -644,6 +658,7 @@ for end in ("2008-Q4", "2009-Q4"):
     tag = end[:4]
     V[f"prev_{tag}_n"] = str(len(cs_))
     V[f"prev_{tag}_hi"] = fmt(mean([ch_[c] for c in h_]))
+    V[f"prev_{tag}_hi_abs"] = fmt(abs(mean([ch_[c] for c in h_])))
     V[f"prev_{tag}_lo"] = fmt(mean([ch_[c] for c in l_]))
     V[f"prev_{tag}_hi_n"], V[f"prev_{tag}_lo_n"] = WORDS.get(len(h_), str(len(h_))), WORDS.get(len(l_), str(len(l_)))
     V[f"prev_{tag}_corr"] = fmt(corr([expo[c] for c in cs_], [ch_[c] for c in cs_]), 2)
@@ -655,6 +670,125 @@ for end in ("2008-Q4", "2009-Q4"):
 V["prev_missing"] = ", ".join(NAMES[c] for c in EA18 if c not in prev["2009"])
 V["dfr_2005"] = fmt(dfr_month_end("2005-11"), 2)
 V["dfr_2008"] = fmt(dfr_month_end("2008-07"), 2)
+
+# ---------------------------------------------------------------- the easing since December 2024
+EZ0, EZ1, EQ0, EQ1 = "2024-12", "2026-06", "2024-Q4", "2026-Q2"
+ez_dr = [ro[c][EZ1] - ro[c][EZ0] for c in EA18]
+ez_hp = [100 * (real_hp(c, EQ1) / real_hp(c, EQ0) - 1) for c in EA18]
+V["ease_corr"] = fmt(corr(ez_dr, ez_hp), 2)
+V["ease_dr_hi"] = fmt(mean([ro[c][EZ1] - ro[c][EZ0] for c in HI]), 2)
+V["ease_dr_hi_abs"] = fmt(-mean([ro[c][EZ1] - ro[c][EZ0] for c in HI]), 2)
+assert mean([ro[c][EZ1] - ro[c][EZ0] for c in HI]) < 0
+V["ease_dr_lo"] = fmt(mean([ro[c][EZ1] - ro[c][EZ0] for c in LO]), 2)
+V["ease_hp_hi"] = fmt(mean([100 * (real_hp(c, EQ1) / real_hp(c, EQ0) - 1) for c in HI]))
+V["ease_hp_lo"] = fmt(mean([100 * (real_hp(c, EQ1) / real_hp(c, EQ0) - 1) for c in LO]))
+
+# ---------------------------------------------------------------- same-season windows (the price indices are not seasonally adjusted)
+for tag, a, b_ in (("q2q2", "2022-Q2", "2024-Q2"), ("q4q4", "2022-Q4", "2024-Q4")):
+    ch_ = {c: 100 * (real_hp(c, b_) / real_hp(c, a) - 1) for c in EA18}
+    V[f"ss_{tag}_hi"] = fmt(mean([ch_[c] for c in HI]))
+    V[f"ss_{tag}_lo"] = fmt(mean([ch_[c] for c in LO]))
+    V[f"ss_{tag}_corr"] = fmt(corr(X, [ch_[c] for c in EA18]), 2)
+# 2022-24 without the Baltic states
+nb = [c for c in HI if c not in ("EE", "LV", "LT")]
+V["hp_hi_xbaltic"] = fmt(mean([cdat[c]["hp_raw"] for c in nb]))
+V["hp_hi_xbaltic_names"] = ", ".join(NAMES[c] for c in nb[:-1]) + " and " + NAMES[nb[-1]]
+# lowest points over the longer window too
+V["hp_tr26_hi"] = fmt(-mean([min(100 * (real_hp(c, q) / real_hp(c, P0) - 1) for q in hpi[c] if P0 <= q <= "2026-Q2") for c in HI]))
+V["hp_tr26_lo"] = fmt(-mean([min(100 * (real_hp(c, q) / real_hp(c, P0) - 1) for q in hpi[c] if P0 <= q <= "2026-Q2") for c in LO]))
+
+# ---------------------------------------------------------------- 2005-08 among the countries then in the euro
+EURO_2006 = ["AT", "BE", "DE", "ES", "FI", "FR", "IE", "IT", "LU", "NL", "PT"]     # Slovenia joined in 2007
+pre_expo = {c: mean([v for k, v in vshare[c].items() if k <= "2005-12"]) for c in EURO_2006 if any(k <= "2005-12" for k in vshare[c])}
+mem = [c for c in EURO_2006 if c in pre_expo and "2006-Q1" in hpi[c] and "2009-Q4" in hpi[c]]
+mch = {c: 100 * (real_hp(c, "2009-Q4") / real_hp(c, "2006-Q1") - 1) for c in mem}
+mch8 = {c: 100 * (real_hp(c, "2008-Q4") / real_hp(c, "2006-Q1") - 1) for c in mem}
+mh = [c for c in mem if pre_expo[c] >= HI_CUT]
+ml = [c for c in mem if pre_expo[c] <= LO_CUT]
+V["mem_n"] = WORDS.get(len(mem), str(len(mem)))
+V["mem_names"] = ", ".join(NAMES[c] for c in sorted(mem, key=lambda c: -pre_expo[c]))
+V["mem_hi_names"] = " and ".join(NAMES[c] for c in mh)
+V["mem_lo_names"] = ", ".join(NAMES[c] for c in ml[:-1]) + " and " + NAMES[ml[-1]]
+V["mem_hi"], V["mem_lo"] = fmt(mean([mch[c] for c in mh])), fmt(mean([mch[c] for c in ml]))
+V["mem_hi8"], V["mem_lo8"] = fmt(mean([mch8[c] for c in mh])), fmt(mean([mch8[c] for c in ml]))
+V["mem_corr"] = fmt(corr([pre_expo[c] for c in mem], [mch[c] for c in mem]), 2)
+for c in mem:
+    V[f"pre_expo_{c}"] = fmt(pre_expo[c], 0)
+    V[f"mem_hp_{c}"] = fmt(mch[c])
+V["sk_boom"] = fmt(100 * (real_hp("SK", "2008-Q4") / real_hp("SK", "2006-Q1") - 1))
+
+# ---------------------------------------------------------------- within countries: a panel
+# Real house price growth over the next four quarters, on the change over the past four quarters in the rate on
+# new mortgages and in the rate on existing mortgages (quarterly averages of the monthly rates), with a dummy for
+# every country and every quarter (so the common ECB shock and each country's own trend are taken out). Standard
+# errors are clustered by country. Quarters 2016 Q1 to 2025 Q2 (the last with a year of prices after it).
+def qavg(series, c, q):
+    v = [series[c].get(m) for m in quarter_months(q)]
+    return None if None in v else sum(v) / 3
+
+
+def qshift(q, k):
+    t = int(q[:4]) * 4 + int(q[-1]) - 1 + k
+    return f"{t // 4}-Q{t % 4 + 1}"
+
+
+def qrange(a, b):
+    out, q = [], a
+    while q <= b:
+        out.append(q)
+        q = qshift(q, 1)
+    return out
+
+
+PANEL_Q0, PANEL_Q1 = "2016-Q1", "2025-Q2"
+prow = []
+for c in EA18:
+    for q in qrange(PANEL_Q0, PANEL_Q1):
+        try:
+            y = 100 * (real_hp(c, qshift(q, 4)) / real_hp(c, q) - 1)
+            xn = qavg(rn, c, q) - qavg(rn, c, qshift(q, -4))
+            xo = qavg(ro, c, q) - qavg(ro, c, qshift(q, -4))
+        except (KeyError, TypeError):
+            continue
+        prow.append((c, q, y, xn, xo))
+write_csv("table_panel.csv", ["country", "quarter", "real_house_price_growth_next_4q_pct", "change_new_loan_rate_pp",
+                              "change_existing_loan_rate_pp"],
+          [[c, q, f"{y:.3f}", f"{xn:.4f}", f"{xo:.4f}"] for c, q, y, xn, xo in prow])
+
+
+def panel(cols):
+    cs_ = sorted(set(r[0] for r in prow))
+    qs_ = sorted(set(r[1] for r in prow))
+    Xp = [[r[3 + j] for j in cols] + [1.0 if r[0] == k else 0.0 for k in cs_] + [1.0 if r[1] == k else 0.0 for k in qs_[1:]]
+          for r in prow]
+    Yp = [r[2] for r in prow]
+    n, k = len(Xp), len(Xp[0])
+    XtX = [[sum(Xp[r][i] * Xp[r][j] for r in range(n)) for j in range(k)] for i in range(k)]
+    bp = solve(XtX, [sum(Xp[r][i] * Yp[r] for r in range(n)) for i in range(k)])
+    inv = inverse(XtX)
+    res = [Yp[r] - sum(bp[i] * Xp[r][i] for i in range(k)) for r in range(n)]
+    scores = []
+    for c in cs_:
+        scores.append([sum(Xp[r][i] * res[r] for r in range(n) if prow[r][0] == c) for i in range(k)])
+    G = len(cs_)
+    adj = G / (G - 1) * (n - 1) / (n - k)
+    se_ = []
+    for i in range(len(cols)):
+        w = [sum(inv[i][a] * g[a] for a in range(k)) for g in scores]
+        se_.append(math.sqrt(adj * sum(x * x for x in w)))
+    return bp[:len(cols)], se_, n, G
+
+
+(bn_, bo_), (sn_, so_), pn, pg = panel([0, 1])
+V["panel_n"], V["panel_g"] = str(pn), str(pg)
+V["panel_new"], V["panel_new_se"], V["panel_new_t"] = fmt(bn_, 1), fmt(sn_, 1), fmt(bn_ / sn_, 1)
+V["panel_old"], V["panel_old_se"], V["panel_old_t"] = fmt(bo_, 1), fmt(so_, 1), fmt(bo_ / so_, 1)
+(b1_,), (s1_,), _, _ = panel([0])
+(b2_,), (s2_,), _, _ = panel([1])
+V["panel_new_only"], V["panel_new_only_se"] = fmt(b1_, 1), fmt(s1_, 1)
+V["panel_old_only"], V["panel_old_only_se"], V["panel_old_only_t"] = fmt(b2_, 1), fmt(s2_, 1), fmt(b2_ / s2_, 1)
+V["panel_q0"], V["panel_q1"] = PANEL_Q0.replace("-", " "), PANEL_Q1.replace("-", " ")
+assert bo_ / so_ > -2
 
 # ---------------------------------------------------------------- spark and checks
 assert abs(float(V["hi_rise"]) - (hi1 - hi0)) < 0.006
