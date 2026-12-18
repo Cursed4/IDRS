@@ -298,7 +298,7 @@ def main():
        [[2023, round(g_pat_23), round(g_sal_23), round(pp23)], [2024, round(g_pat_24), round(g_sal_24), round(pp24)],
         [2025, round(g_pat_25), round(g_sal_25), round(pp25)]])
     # the test: 2026 sales per patient-year at CER down 10% or more
-    line = 15
+    line = 20
     put("test_line", str(line))
     # mix alone: pill share of US Wegovy prescriptions from Q3's 47% to 60%, each form at its Q3 sales per prescription
     rel = round(per_pill, -1) / round(per_sc, -1)
@@ -306,6 +306,7 @@ def main():
     mix_eff = 100 * ((0.60 * rel + 0.40) / (sh0 * rel + (1 - sh0)) - 1)
     put("mix_share_to", "60")
     put("mix_eff", f"{mix_eff:.0f}".replace("-", "−"))
+    put("mix_eff_abs", f"{-mix_eff:.0f}")
     pill_up = 15
     put("pill_up", str(pill_up))
     put("pill_q4_line", f"{round(round(per_pill, -1) * (1 + pill_up / 100), -1):,.0f}")
@@ -373,6 +374,68 @@ def main():
     put("per_pill_lo", f"{round(pill_sales / (pill_rx + 0.05), -1):,.0f}")
     put("per_pill_hi", f"{round(pill_sales / (pill_rx - 0.05), -1):,.0f}")
 
+
+    # ---------------- v5: obesity sales per patient-year, moving annual totals each quarter ----------------
+    mat = {r["period_end"]: float(r["obesity_people_reached_mat_m"]) for r in rd("obesity_people_reached_mat.csv")}
+    ks = sorted(q)
+    def ob_q(k):
+        d = q[k]
+        return d["obesity_adj_dkk_m"] if k >= "2026-Q1" else d["obesity_dkk_m"]
+    rows, ppy = [], {}
+    for per in sorted(mat):
+        i = ks.index(per)
+        sales = sum(ob_q(k) for k in ks[i - 3:i + 1])
+        ppy[per] = sales / mat[per]
+        rows.append([per, round(sales / 1000, 1), mat[per], round(ppy[per], -1)])
+    wr("chart_obesity_mat.csv", ["quarter", "obesity_sales_12m_dkk_bn", "obesity_people_reached_12m_m", "sales_per_patient_year_dkk"], rows)
+    first, last = sorted(mat)[0], sorted(mat)[-1]
+    put("mat_first_q", first.replace("-", " "))
+    put("mat_ppy_first", f"{round(ppy[first], -1):,.0f}")
+    put("mat_ppy_last", f"{round(ppy[last], -1):,.0f}")
+    put("mat_ppy_sep25", f"{round(ppy['2025-Q3'], -1):,.0f}")
+    yoy = 100 * (round(ppy[last], -1) / round(ppy["2025-Q3"], -1) - 1)
+    put("mat_yoy", f"{-yoy:.0f}")
+    s_last = float(rows[-1][1]); s_prev = [r for r in rows if r[0] == "2025-Q3"][0][1]
+    put("mat_sales_last", f"{s_last:.1f}")
+    put("mat_sales_sep25", f"{s_prev:.1f}")
+    put("mat_sales_g", f"{100 * (s_last / s_prev - 1):.0f}")
+    put("mat_pat_last", f1(mat[last]))
+    put("mat_pat_sep25", f1(mat["2025-Q3"]))
+    put("mat_pat_g", f"{100 * (mat[last] / mat['2025-Q3'] - 1):.0f}")
+    lo = 100 * ((s_last / (mat[last] + 0.05)) / (s_prev / (mat["2025-Q3"] - 0.05)) - 1)
+    hi = 100 * ((s_last / (mat[last] - 0.05)) / (s_prev / (mat["2025-Q3"] + 0.05)) - 1)
+    put("mat_yoy_lo", f"{-hi:.0f}")
+    put("mat_yoy_hi", f"{-lo:.0f}")
+    falls = all(ppy[a] > ppy[b] for a, b in zip(sorted(mat), sorted(mat)[1:]))
+    assert falls
+    put("mat_n", str(len(mat) - 1))
+    put("mat_ppy_q2_26", f"{round(ppy['2026-Q2'], -1):,.0f}")
+    put("mat_q2_27_line", f"{round(round(ppy['2026-Q2'], -1) * (1 - line / 100), -2):,.0f}")
+    # US share of obesity sales
+    pr = {r["product"]: (float(r["total_dkk_m"]), float(r["us_operations_dkk_m"])) for r in rd("products_2025.csv")}
+    put("us_ob_share_25", f"{100 * pr['Total Obesity care'][1] / pr['Total Obesity care'][0]:.0f}")
+    us9 = sum(q[f"2026-Q{i}"]["us_obesity_dkk_m"] for i in (1, 2, 3)); ob9 = sum(q[f"2026-Q{i}"]["obesity_adj_dkk_m"] for i in (1, 2, 3))
+    put("us_ob_share_9m26", f"{100 * us9 / ob9:.0f}")
+    # pill-mix scenario scaled to group obesity sales (US Wegovy's share of Q3 2026 obesity sales)
+    usw_share = (sc_sales + pill_sales) / q["2026-Q3"]["obesity_adj_dkk_m"]
+    put("usw_share", f"{100 * usw_share:.0f}")
+    put("mix_eff_group", f"{-mix_eff * usw_share:.0f}")
+    # Catalent premium only (know-how, goodwill, other intangibles at acquisition)
+    prem = A(2024, "catalent_knowhow") + A(2024, "catalent_goodwill") + A(2024, "catalent_other_intangibles")
+    put("cat_prem", bn(prem))
+    orgp = {}
+    for y in (2023, 2024, 2025):
+        def exp(yy):
+            v = A(yy, "noa_end") - A(yy, "auc_end")
+            return v - prem if yy >= 2024 else v
+        orgp[y] = 100 * A(y, "nopat") / ((exp(y - 1) + exp(y)) / 2)
+        put(f"orgp_{y}", f1(orgp[y]))
+    rows = []
+    for y in years:
+        rows.append([y, A(y, "roic_pct"), (round(float(V[f"prod_{y}"]), 1) if y >= 2022 else ""), (round(orgp[y], 1) if y >= 2023 else "")])
+    wr("chart_returns.csv", ["year", "roic_pct_novo", "return_excl_construction_pct", "return_excl_construction_and_catalent_premium_pct"], rows)
+    put("new_mkts", f"{A(2025, 'wegovy_new_markets'):.0f}")
+
     # ---------------- company card ----------------
     sp = rd("share_price.csv")
     p_now = float(sp[0]["b_share_avg_repurchase_price_dkk"])
@@ -387,10 +450,10 @@ def main():
     company = {
         "sector": "Medicines for diabetes and obesity, Denmark",
         "stats": [
-            {"label": "Revenue", "value": f"DKK {s25 / 1000:.0f}bn", "note": f"FY25, {100 * (s25 / s24 - 1):+.1f}% y/y".replace("-", "−")},
-            {"label": "Net income", "value": f"DKK {np25 / 1000:.0f}bn", "note": f"FY25, {100 * (np25 / np24 - 1):+.1f}% y/y".replace("-", "−")},
+            {"label": "Revenue", "value": f"{s25 / 1000:.0f}bn", "note": f"DKK, FY25, {100 * (s25 / s24 - 1):+.1f}% y/y".replace("-", "−")},
+            {"label": "Net income", "value": f"{np25 / 1000:.0f}bn", "note": f"DKK, FY25, {100 * (np25 / np24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Op. margin", "value": f"{A(2025, 'op_margin_pct'):.1f}%", "note": f"FY25, {A(2025, 'op_margin_pct') - A(2024, 'op_margin_pct'):+.1f} pts y/y".replace("-", "−")},
-            {"label": "Market value", "value": f"DKK {mv_now / 1000:.2f}tn", "note": "11 Dec 2026; share price " + f"{100 * (p_now / p_25 - 1):+.0f}".replace("-", "−") + "% since end-2025"},
+            {"label": "Market value", "value": f"{mv_now / 1000:.2f}tn", "note": "DKK, at the buy-back price of 11 Dec 2026"},
         ],
         "revenue": {"labels": ["FY21", "FY25"], "values": [round(A(y, "net_sales") / 1000, 1) for y in years],
                     "range": f"DKK {A(2021, 'net_sales') / 1000:.0f}bn to DKK {A(2025, 'net_sales') / 1000:.0f}bn"},

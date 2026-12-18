@@ -37,6 +37,19 @@ FILES = [
     ("irmaterial/annual_report/2025/novo-nordisk-annual-report-2024.pdf", "ar2024.pdf"),
     ("irmaterial/annual_report/2024/novo-nordisk-annual-report-2023.pdf", "ar2023.pdf"),
 ]
+# Quarterly financial reports (company announcements), full text with the "people/patients reached" table
+# (moving annual totals). Distributed by GlobeNewswire and Ritzau for Novo Nordisk.
+REPORTS = [
+    ("https://via.ritzau.dk/files/90446/14780480/337806/en", "ann_q4_2025.pdf", "2025-Q4", "Company announcement, financial report 1 January to 31 December 2025 (3 February 2026)"),
+    ("https://ml-eu.globenewswire.com/Resource/Download/2c05f453-837b-4311-9d2c-53303c9628d0", "ann_q1_2026.pdf", "2026-Q1", "Company announcement, financial report 1 January to 31 March 2026 (6 May 2026)"),
+    ("https://ml-eu.globenewswire.com/Resource/Download/59861be7-056f-420d-985b-a7e976f8426d", "ann_q2_2026.pdf", "2026-Q2", "Company announcement, financial report 1 January to 30 June 2026 (4 August 2026)"),
+    ("https://ml-eu.globenewswire.com/Resource/Download/8d56aec0-b469-4180-81ee-3c3c000beca2", "ann_q3_2026.pdf", "2026-Q3", "Company announcement No 65/2026, financial report 1 January to 30 September 2026 (4 November 2026)"),
+]
+# Obesity people/patients reached, moving annual total (millions), as printed: (period, value, report, pdf page)
+MAT = [("2024-Q4", 2.2, "2025-Q4", 25), ("2025-Q4", 3.6, "2025-Q4", 25),
+       ("2025-Q1", 2.6, "2026-Q1", 18), ("2026-Q1", 4.1, "2026-Q1", 18),
+       ("2025-Q2", 2.9, "2026-Q2", 22), ("2026-Q2", 4.9, "2026-Q2", 22),
+       ("2025-Q3", 3.2, "2026-Q3", 19), ("2026-Q3", 5.6, "2026-Q3", 19)]
 BUYBACK = ("https://via.ritzau.dk/pressemeddelelse/15348489/novo-nordisk-as?publisherId=90446", "buyback_2026-12-14.html")
 
 
@@ -247,6 +260,8 @@ AR = [
     (2024, "catalent_ppe", 24034, "Annual Report 2025", 110),
     (2024, "catalent_goodwill", 15245, "Annual Report 2025", 110),
     (2024, "catalent_knowhow", 41102, "Annual Report 2025", 110),
+    (2024, "catalent_other_intangibles", 90, "Annual Report 2025", 110),
+    (2025, "wegovy_new_markets", 35, "Annual Report 2025", 52),
     (2024, "catalent_auc", 6104, "Annual Report 2025", 96),
     # transfers out of assets under construction into plant in use (note 3.3)
     (2024, "auc_transfers_out", 6453, "Annual Report 2025", 96), (2025, "auc_transfers_out", 6613, "Annual Report 2025", 96),
@@ -362,7 +377,7 @@ def main():
     prod = {}
     for r in wbp["Sales - YTD"].iter_rows(values_only=True):
         lab = norm(r[2] or r[1] or r[0])
-        if lab in ("Ozempic", "Victoza", "Rybelsus", "Wegovy", "Saxenda", "Total sales") and lab not in prod:
+        if lab in ("Ozempic", "Victoza", "Rybelsus", "Wegovy", "Saxenda", "Total Obesity care", "Total sales") and lab not in prod:
             prod[lab] = (num(r[3]), num(r[4]), num(r[5]))
     with open(os.path.join(OUT, "products_2025.csv"), "w", newline="") as f:
         w = csv.writer(f)
@@ -377,6 +392,27 @@ def main():
     for r in wb["Sales IFRS reconciliation - YTD"].iter_rows(values_only=True):
         if norm(r[0]) == "Total Obesity":
             assert round(100 * r[10]) == 20, r
+    # obesity people reached (moving annual totals) from the quarterly reports: check each typed value in the text
+    import subprocess
+    docs = {}
+    for url, name, per, title in REPORTS:
+        path = get(url, name)
+        txt = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, text=True).stdout
+        pages = txt.split("\f")
+        docs[per] = (title, pages)
+    with open(os.path.join(OUT, "obesity_people_reached_mat.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["period_end", "obesity_people_reached_mat_m", "document", "pdf_page"])
+        for per, v, rep, pg in sorted(MAT):
+            title, pages = docs[rep]
+            page = pages[pg - 1]
+            i = re.search(r"(?:People|Patients) reached with Novo(?: Nordisk(?:'s|’s)?)? obesity(?: care)? products", page, re.I).end()
+            nums = re.findall(r"\b\d+\.\d\b", page[i:i + 400])
+            m = nums[:2] if len(nums) >= 2 else None
+            assert m, (rep, pg)
+            cur, prev = float(m[0]), float(m[1])
+            assert v in (cur, prev), (per, v, cur, prev)
+            w.writerow([per, v, title, pg])
     bb = buyback()
     with open(os.path.join(OUT, "share_price.csv"), "w", newline="") as f:
         w = csv.writer(f)

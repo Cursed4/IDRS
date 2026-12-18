@@ -3,13 +3,13 @@
  "stats": [
   {
    "label": "Revenue",
-   "value": "DKK 309bn",
-   "note": "FY25, +6.4% y/y"
+   "value": "309bn",
+   "note": "DKK, FY25, +6.4% y/y"
   },
   {
    "label": "Net income",
-   "value": "DKK 102bn",
-   "note": "FY25, +1.4% y/y"
+   "value": "102bn",
+   "note": "DKK, FY25, +1.4% y/y"
   },
   {
    "label": "Op. margin",
@@ -18,8 +18,8 @@
   },
   {
    "label": "Market value",
-   "value": "DKK 1.25tn",
-   "note": "11 Dec 2026; share price −12% since end-2025"
+   "value": "1.25tn",
+   "note": "DKK, at the buy-back price of 11 Dec 2026"
   }
  ],
  "revenue": {

@@ -1,0 +1,279 @@
+Company deep dive  Pharmaceuticals
+
+Novo Nordisk: more patient-years, less money for each
+
+In the year to September 2026 Novo Nordisk supplied 75% more patient-years of its obesity medicines than a year earlier, but sold only 14% more in kroner. Its return on capital more than halved between 2023 and 2025, mostly because of plant not yet running and the price it paid for plants it bought. What that capacity earns depends on price, and the forecast here is that the price falls will run on.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026.
+
+Novo's obesity sales per patient-year have fallen every quarter, from DKK 29,610 to 16,550
+
+Obesity sales over 12 months divided by obesity people reached over the same 12 months (Novo's estimate of full-year patients: volume divided by a year's dose), DKK per patient-year, 12 months to each quarter from Q4 2024 to Q3 2026. Sales in kroner; 2026 quarters exclude the one-off reversal of a US discount provision.
+
+0
+10,000
+20,000
+30,000
+2025
+2026
+DKK per patient-year
+16,550
+Source: Novo Nordisk, financial reports for 2025 and Q1 to Q3 2026 (people reached, moving annual totals) and financial workbooks (obesity sales by quarter); per-patient-year figures computed here. Fetched 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+Novo's obesity sales per patient-year will keep falling fast: in 2027 they will be at least 20% lower than in 2026 at constant exchange rates. Our hypothesis: its growth is now in lower-priced forms, markets and channels, and that will not reverse.
+
+Evidence
+
+Obesity sales per patient-year fell in each of the last 7 quarters, by 35% in the year to September 2026 (in kroner). A US Wegovy pill prescription brought in 43% of an injection's sales in Q3 2026.
+
+Strongest objection
+
+The falls are launches and a shift to cheaper markets, both fading. As they mature, the fall slows to the low teens or less.
+
+Reply: Mix alone is small: the pill's share of US prescriptions rising to 60% would cut group obesity sales per patient-year by about 6%. The 20% line is set above the rival's range.
+
+What would disprove it
+
+Novo's Annual Report 2027 (early 2028) showing obesity sales per patient-year down less than 20% on 2026 at constant rates. Early sign: its Q2 2027 report showing the 12-month figure above DKK 14,300 (June 2026: 17,880).
+
+What it sells and to whom
+
+Novo Nordisk, based in Bagsværd near Copenhagen, makes medicines for diabetes and obesity, and a smaller range for rare blood and hormone disorders. 74% of its 2025 sales came from one molecule, semaglutide, sold as Ozempic (a weekly injection for type 2 diabetes), Rybelsus (a tablet for diabetes, now joined by the Ozempic pill) and Wegovy (a weekly injection for weight loss, and since 2026 a daily pill, launched in the US in the first quarter and in other markets from the second). Insulin, its business for a century, is now 17% of sales.
+
+Its buyers are health systems, insurers and patients. In the US, which took 56% of 2025 sales, prices are set in contracts with insurers and pharmacy-benefit managers, and increasingly by cash sales direct to patients. Elsewhere governments mostly set or negotiate them.
+
+How it makes money
+GLP-1 drugs for diabetes made 49% of Novo's 2025 sales and obesity drugs 27%
+
+Share of net sales by product group, fiscal year 2025, per cent. GLP-1 for diabetes: Ozempic, Rybelsus and Victoza. Obesity: Wegovy and Saxenda.
+
+0%
+20%
+40%
+60%
+49%
+GLP-1 for diabetes
+(Ozempic, Rybelsus,
+Victoza)
+27%
+Wegovy and Saxenda
+(obesity)
+17%
+Insulin
+6%
+Rare disease
+1%
+Other diabetes care
+Source: Novo Nordisk, financial workbook Q4 2025 (sales by business segment, sum of the four quarters of 2025). Fetched 18 Dec 2026.
+Download the data (CSV)
+
+The listed US price is far above what Novo receives. Adding its US rebates and discounts back to its US sales gives sales at list price of DKK 567.8bn in 2025, of which it kept 30.5% (2024: 31.3%; 2023: 26.3%). Novo says 2025 US sales were helped by adjustments to those discounts that it does not expect to recur.
+
+The gross margin was 81.0% in 2025 (84.7% in 2024). Novo attributes the fall to depreciation and amortisation at the former Catalent sites and one-off restructuring costs, with capacity expansion and currency adding to costs and a better product mix offsetting part of it. The operating margin was 41.3%, after about DKK 8bn of restructuring costs as it cut its workforce.
+
+What a patient-year brings in
+
+Novo's "people reached" (earlier "patients reached") divides the volume it sells, plus samples and donations, by a year's dose of each product, so it measures supply in patient-years, not people. Each quarterly report gives it as a 12-month total. The lead chart divides Novo's obesity sales over the same 12 months by it (in kroner; 2026 quarters exclude the one-off reversal of a US discount provision). The counts are printed to 0.1 million, so the latest year-on-year fall lies between 33% and 36%.
+
+On Novo's yearly figures at constant exchange rates, obesity sales per patient-year rose 39% in 2023, then fell 22% and 20%
+
+(1 + obesity sales growth at constant exchange rates) ÷ (1 + growth in obesity patients reached) − 1, per cent. Patient-years grew 83%, 100% and 64%; sales 154%, 57% and 31%. 2023 and 2024 rest on counts rounded to 0.1 million.
+
+−40%
+−20%
+0%
+20%
+40%
++39%
+2023
+−22%
+2024
+−20%
+2025
+Source: Novo Nordisk, Annual Report 2023 (obesity sales growth, p34), Annual Report 2024 (patients reached by product area, p75; obesity sales growth, p33) and Annual Report 2025 (patient growth, p52; sales growth, p15); per-patient-year change computed here. 2023 and 2024 rest on counts rounded to 0.1 million (ranges in the text). Fetched 18 Dec 2026.
+Download the data (CSV)
+
+On Novo's yearly figures at constant exchange rates, sales per patient-year rose in 2023 and fell by about a fifth in each of 2024 and 2025. The 2023 and 2024 figures rest on rounded counts (+21% to +57%; −⁠27% to −⁠16%), and samples entered the measure in 2024 without restating 2023, which Novo calls immaterial. The reports do not explain the 2023 rise. Diabetes went the other way in 2025: +6% per patient-year, as cheap human insulin gave way to GLP-1 drugs.
+
+Three things lie behind the obesity falls. The first is new markets: Wegovy launched in 35 of them in 2025, and the US share of Novo's obesity sales fell from 62% in 2025 to 57% in the first nine months of 2026. The second is form and channel.
+
+In the US in Q3 2026, a Wegovy pill prescription brought in about DKK 1,160, 43% of an injection's 2,700
+
+US sales of each form in Q3 2026 divided by US prescriptions (sold units) in the quarter, DKK, rounded to the nearest 10. Novo prints the counts rounded (about 4.1 million injections, 3.6 million pills), so the figures lie in 2,670–2,730 and 1,140–1,180.
+
+0
+1,000
+2,000
+3,000
+2,700
+Wegovy injection
+1,160
+Wegovy pill
+Source: Novo Nordisk, financial workbook Q3 2026 (US sales of Wegovy injectable and pill) and Q3 2026 investor presentation, slide 9 (prescriptions, IQVIA and Novo estimates); per-prescription figures computed here. Fetched 18 Dec 2026.
+Download the data (CSV)
+
+The pill made 47% of US Wegovy prescriptions in the third quarter of 2026 and 27% of the sales. Novo says about 90% of pill prescriptions so far in 2026 were paid in cash and about 30% were for the two highest doses.
+
+The third is patents. Where semaglutide's patent has expired, Canada among them, Novo says prices fell 50% to 70% in 2026, and its weekly diabetes injections there sold 15% less in the first half than a year earlier; where it still holds (mainly Europe, Oceania, Japan and Mexico) they sold 32% more.
+
+Hypothesis. These are not passing effects: the pill, cash sales and patent-expired markets are where the growth now is, so sales per patient-year keep falling fast after the launches mature.
+
+The rival is a fading effect: starter doses give way to full doses, introductory prices end and the market mix settles, so the fall slows. Mix keeps working even then, but slowly. If the pill's share of US Wegovy prescriptions rose from 47% to 60% with each form at its third-quarter price, US Wegovy sales per prescription would fall about 10%; as US Wegovy was 58% of Novo's obesity sales in that quarter, that is about 6% for the group. A continuing shift to cheaper markets adds a few points more.
+
+The hypothesis expects falls like those of 2024 to 2026, a fifth or more a year. The 20% line separates the two, and each quarterly report from 2027 gives an interim reading on the 12-month measure.
+
+Biases, and which way they push. Novo converts volume into patient-years "in accordance with the dose strength of the product" and does not say how starter doses count, so a shift in the dose mix could move the measure either way without any change in price. The 12-month measure is in kroner, so a weaker dollar pushes it down. The annual test uses Novo's adjusted sales at constant rates, which exclude the 2026 reversal; if Novo changes how it counts people reached, as it did in 2024, the test uses the figures as reported and says so.
+
+Five years of financials
+DKK billion, fiscal years	2021	2022	2023	2024	2025
+Net sales	140.8	177.0	232.3	290.4	309.1
+Operating profit	58.6	74.8	102.6	128.3	127.7
+Operating margin, %	41.7	42.3	44.2	44.2	41.3
+Net profit	47.8	55.5	83.7	101.0	102.4
+Capital spending (plant)	6.3	12.1	25.8	47.2	60.1
+Acquisitions	18.3	7.1	0.0	82.2	0.0
+Intangible assets bought	1.1	2.6	13.1	4.1	30.0
+Free cash flow	29.3	57.4	68.3	−⁠14.7	28.3
+Net debt (cash if negative)	5.0	−⁠2.3	−⁠9.0	69.7	95.4
+Net operating assets, year end	79.0	84.5	100.6	218.5	290.9
+of which plant under construction	11.1	22.4	39.7	85.5	130.6
+Return on invested capital, %	69.0	73.6	88.5	63.9	39.3
+
+Fiscal years ending 31 December, DKK billion except percentages; margins and returns are Novo's, computed from unrounded figures. Net debt: borrowings less cash and securities, excluding leases; Novo shows debt in brackets, here debt is positive and net cash negative. Return on invested capital is Novo's measure: operating profit after tax over average net operating assets. Acquisitions are cash paid; in 2024 mainly three fill-finish sites bought for DKK 82.1bn, whose final accounting price was 81.7bn. Source: Annual Reports 2023 and 2025.
+
+Sales grew 2.2 times in four years. Spending on plant rose from 4% of sales to 19%. Free cash flow was negative in 2024 because of the payment for the Catalent sites, Novo says, and recovered in 2025 despite higher spending on plant; from 2026 Novo deducts only spending on plant, so 2026 figures will not compare with the table.
+
+2026 is flat. Excluding a one-off DKK 26.8bn reversal of a provision for US "340B" discounts in the first quarter, Novo's sales grew 0.2% in kroner and 2.4% at constant exchange rates in the first nine months, on its own adjusted basis, which also takes out a cut of about DKK 3bn in the same provision in 2025. It began the year expecting −⁠13% to −⁠5% at constant rates and raised the range three times: to −⁠12% to −⁠4% in May, −⁠6% to 0% in August and −⁠2% to +2% in November.
+
+US sales peaked in Q4 2024; in Q3 2026 Novo's US sales were DKK 41.9bn and its sales elsewhere 37.3bn
+
+Net sales by region, DKK billion a quarter, Q1 2023 to Q3 2026, on Novo's 2025 regional structure (International Operations includes Canada). 2026 quarters exclude the one-off reversal of the US 340B provision in Q1 2026; Q2 2025 includes a cut of about DKK 3bn in the same provision, as Novo reported it.
+
+0
+20
+40
+60
+2023
+2024
+2025
+2026
+US Operations
+41.9
+International Operations
+37.3
+Source: Novo Nordisk, financial workbooks Q4 2025 (quarters of 2023 to 2025, restated) and Q1 to Q3 2026 (adjusted sales by area). Fetched 18 Dec 2026.
+Download the data (CSV)
+Why the return on capital fell
+Novo's return on capital fell to 39.3% in 2025; without unfinished plant and the Catalent premium it was 111.1%
+
+Operating profit after tax as a share of average net operating assets, per cent, 2021 to 2025. Dashed lines: the same with plant under construction taken out of the assets (from 2022), and with the know-how, goodwill and other intangible assets of the Catalent purchase also taken out, at acquisition values (from 2023; approximate).
+
+0%
+50%
+100%
+150%
+2021
+2022
+2023
+2024
+2025
+Without construction or Catalent premium
+111.1%
+Without construction
+68.3%
+Return on invested capital
+39.3%
+Source: Novo Nordisk, Annual Reports 2023 to 2025 (return on invested capital; net operating assets; property, plant and equipment note; final purchase price allocation for the fill-finish sites); dashed lines computed here. Fetched 18 Dec 2026.
+Download the data (CSV)
+
+Operating profit after tax rose from DKK 82.0bn in 2023 to 100.2bn in 2025, while average net operating assets rose from 92.6bn to 254.7bn.
+
+Of the DKK 190.3bn added to net operating assets in 2023–25, 90.9bn is unfinished plant and 69.7bn intangible assets and goodwill
+
+Change in net operating assets from the end of 2023 to the end of 2025, DKK billion, by component, computed from the year-end figures as shown: construction 39.7 to 130.6; plant in use (including the Catalent plants and leased property) 51.3 to 77.8; intangible assets and goodwill 60.4 to 130.1; the rest is working capital, provisions and tax.
+
+0
+25
+50
+75
+100
+90.9
+Plant under construction
+26.5
+Plant in use
+69.7
+Intangible assets and
+goodwill
+3.2
+Working capital and other,
+net
+Source: Novo Nordisk, Annual Reports 2023 and 2025 (ROIC denominator tables; property, plant and equipment notes); differences computed here. Fetched 18 Dec 2026.
+Download the data (CSV)
+
+Little of the extra capital is plant Novo built and finished: only DKK 6.5bn (2024) and 6.6bn (2025) of construction moved into use. The rest is three things:
+
+Plant still being built, DKK 130.6bn at the end of 2025, for injectable and tablet medicines.
+The former Catalent sites, three working fill-finish plants bought in December 2024 from Novo Holdings, Novo's controlling shareholder, which had acquired Catalent. Of the final price of DKK 81.7bn, 24.0bn was plant; most of the rest was know-how and goodwill. Novo's accounts say the valuation reflected "the current shortage of fill-finish capacity".
+Acquired research: DKK 30.0bn of intangible assets bought in 2025, mainly the biotech company Akero.
+
+The dashed lines take out the first two. Without construction the return still fell by half, from 133.1% to 68.3%. Taking out the Catalent premium as well (DKK 56.4bn of know-how, goodwill and other intangible assets, at their acquisition values) leaves 111.1% in 2025 against 133.1% in 2023: a much smaller fall. The Catalent depreciation, the write-downs of construction and the restructuring costs all stay in the profit, so this is approximate. Most of the fall in the headline return comes from capital not yet earning and from the premium paid for the Catalent sites.
+
+Position against competitors
+
+Novo's main competitor is Eli Lilly, whose tirzepatide (sold as Mounjaro and Zepbound) and pill orforglipron compete in diabetes and obesity. The figures here are Novo's, based on IQVIA prescription data:
+
+In obesity, Novo's share of branded volume was 70.4% in 2024 and 59.6% in 2025, while the market grew 104% by volume. The two years' market definitions differ slightly, and outside the US IQVIA counts tirzepatide under diabetes.
+In diabetes, its share of the world market by value was 30.1% at the end of 2025, down 3.6 points in a year.
+Outside the US, Novo says it held 54% of GLP-1 volume in July 2026. In the US it says Wegovy took more than 50% of new obesity prescriptions by October 2026, and its pill about 80% of patients starting an oral obesity drug.
+What could break it
+US prices. Cash prices, a Medicare pilot covering obesity drugs since July 2026, and insurers' rebates push the US price down.
+Patents. Novo expects the full-year effect of 2026's patent expiries to show in 2027.
+Competition. Lilly gains share in diabetes and obesity; its pill competes with Wegovy's.
+Pipeline. Novo booked DKK 15.0bn of large impairments in the first nine months of 2026, mainly on research assets; the total includes 4.1bn for "manufacturing network rightsizing". Its next large launch, CagriSema, depends on approval.
+Plants. One of the former Catalent sites received an "Official Action Indicated" status and a warning letter from the US regulator, Novo's 2025 report says.
+The view
+
+Novo is still very profitable, but it paid for capacity before the sales arrived, and its own volume measure shows each patient-year bringing in less every quarter. We read that as where the growth now is; the 2027 quarterly reports will show whether the fall slows, and the 2027 annual report settles the test. This page is not investment advice.
+
+Sources
+Novo Nordisk, Annual Reports 2023, 2024 and 2025: five-year overview; return on invested capital and net operating assets; notes on property, plant and equipment, gross-to-net sales and the acquisition of the fill-finish sites; patients reached and their accounting policy. novonordisk.com, financial results
+Novo Nordisk, financial workbooks for Q4 2021, Q4 2023, Q4 2025 and Q1 to Q3 2026; investor presentations for the full year 2025 (February 2026) and Q1, Q2 and Q3 2026; financial reports (company announcements) for 2025 and Q1 to Q3 2026, with the quarterly counts of people reached, as distributed by GlobeNewswire and Ritzau.
+Novo Nordisk, company announcement "Share repurchase programme", 14 December 2026 (share price for the market value on the home page), as distributed by Ritzau.
+All figures and the scripts that compute them: data for this page.
+Revision history
+18 December 2026: first draft.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why has Novo Nordisk's return on capital fallen?
+How much does Novo earn per patient-year of Wegovy?
+Recently revised
+Do countries with variable-rate mortgages feel rate rises faster?
+18 December, first published
+Is China now making what it used to import?
+18 December, first published
+Maersk: the freight rate still sets the profit, and the ports hold it up
+18 December, first published
+Data for this company
+Novo Nordisk quarterly figures: sales by product and region, profit, capital spending
+Q1 2021 to Q3 2026, CSV
+Figures typed from the annual reports and presentations, with page numbers
+2021 to 2026, CSV
+All 14 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of Novo Nordisk's obesity sales per patient-year of supply, 12 months to each quarter: falling every quarter from 29,610 kroner in the 12 months to Q4 2024 to 25,410 to Q3 2025 and 16,550 to Q3 2026. DKK per patient-year: 29,610 in 2024-Q4, 16,550 in 2026-Q3; lowest 16,550 in 2026-Q3, highest 29,610 in 2024-Q4.
+Bar chart of Novo Nordisk's 2025 sales by product group: GLP-1 for diabetes 49%, obesity 27%, insulin 17%, rare disease 6%, other diabetes care 1%. Share of 2025 sales: GLP-1 for diabetes (Ozempic, Rybelsus, Victoza) 49%; Wegovy and Saxenda (obesity) 27%; Insulin 17%; Rare disease 6%; Other diabetes care 1%.
+Bar chart of the yearly change in Novo Nordisk's obesity sales per patient-year: 2023 +39 per cent, 2024 −22 per cent, 2025 −20 per cent. Sales per patient-year: 2023 +39%; 2024 −22%; 2025 −20%.
+Bar chart of Novo Nordisk's US sales per Wegovy prescription in the third quarter of 2026: injection about 2,700 kroner, pill about 1,160 kroner. DKK per prescription: Wegovy injection 2,700; Wegovy pill 1,160.
+Line chart of Novo Nordisk's quarterly sales in US Operations and International Operations from 2023 to the third quarter of 2026. US sales rose from 27.3 billion kroner in Q1 2023 to a peak of 52.4 billion in 2024 Q4 and were 41.9 billion in Q3 2026; International Operations rose from 26.0 billion to 37.3 billion. US Operations: 27.3 in 2023-Q1, 41.9 in 2026-Q3; lowest 27.2 in 2023-Q2, highest 52.4 in 2024-Q4. International Operations: 26.0 in 2023-Q1, 37.3 in 2026-Q3; lowest 25.8 in 2 periods from 2023-Q3 to 2023-Q4, highest 37.6 in 2026-Q2.
+Line chart of Novo Nordisk's return on invested capital, 2021 to 2025: 69.0, 73.6, 88.5, 63.9 and 39.3 per cent. Without plant under construction: 92.5, 133.1, 105.1, 68.3 per cent from 2022. Without construction and the Catalent premium: 133.1, 148.2, 111.1 per cent from 2023. Return on invested capital: 69.0% in 2021, 39.3% in 2025; lowest 39.3% in 2025, highest 88.5% in 2023. Without construction: 92.5% in 2022, 68.3% in 2025; lowest 68.3% in 2025, highest 133.1% in 2023. Without construction or Catalent premium: 133.1% in 2023, 111.1% in 2025; lowest 111.1% in 2025, highest 148.2% in 2024.
+Bar chart of the change in Novo Nordisk's net operating assets from 2023 to 2025: plant under construction plus 90.9 billion kroner, plant in use plus 26.5 billion, intangible assets and goodwill plus 69.7 billion, working capital and other plus 3.2 billion. Change, DKK bn: Plant under construction 90.9; Plant in use 26.5; Intangible assets and goodwill 69.7; Working capital and other, net 3.2.
