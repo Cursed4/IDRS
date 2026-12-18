@@ -5,7 +5,7 @@
    "id": "lead",
    "type": "line",
    "title": "Between December 2021 and December 2023 the rate on existing mortgages rose {{v:hi_rise}} points in the six variable-rate countries and {{v:lo_rise}} in the five fixed-rate ones",
-   "sub": "Average rate on outstanding bank mortgages to households, per cent a year, simple average of each group’s countries, and the ECB’s deposit rate at each month’s end. Monthly, January 2021 to October 2026.",
+   "sub": "Average rate on outstanding bank mortgages to households, per cent a year, simple average of each group’s countries, and the ECB’s deposit rate at each month’s end (raised from −0.5% to 4.0% between July 2022 and September 2023). Monthly, January 2021 to October 2026.",
    "source": "ECB, MFI interest rate statistics (MIR: A22, outstanding amounts), risk assessment indicators (RAI: SVLHPHH) and key interest rates (FM: DFR); IDRS calculations. Read 18 Dec 2026. Variable-rate countries ({{v:hi_cut}}% or more of new mortgages at variable rates, from each series’ start to 2021): {{v:hi_names}}; fixed-rate ({{v:lo_cut}}% or less): {{v:lo_names}}.",
    "alt": "Line chart of the average rate on existing mortgages in variable-rate and fixed-rate euro countries and the ECB deposit rate, January 2021 to October 2026.",
    "file": "chart_lead_rates.csv",
@@ -30,20 +30,21 @@
    },
    "bands": [
     {
-     "from": "2022-07",
-     "to": "2023-09",
-     "figLabel": "ECB rises",
-     "figShort": "ECB",
-     "fig": "+{{v:dfr_rise}} pts",
-     "label": "July 2022 to September 2023"
+     "from": "2021-12",
+     "to": "2023-12",
+     "figLabel": "existing-loan rates",
+     "figShort": "rises",
+     "fig": "+{{v:hi_rise}} and +{{v:lo_rise}} pts",
+     "label": "December 2021 to December 2023",
+     "labelShort": "Dec 2021 to Dec 2023"
     }
    ]
   },
   {
    "id": "rates",
    "type": "bar",
-   "title": "Where mortgages float, rates on existing loans rose about as much as on new ones ({{v:stock_rise_hi_min}} to {{v:stock_rise_hi_max}} points); where they are fixed, {{v:stock_rise_lo_min}} to {{v:stock_rise_lo_max}}",
-   "sub": "Change in the average interest rate on bank mortgages to households, December 2021 to December 2023, percentage points: on all outstanding loans, and on new loans. Countries ordered by the share of variable-rate loans in new mortgages, from each series’ start (2003 for most) to 2021, in brackets. Variable-rate group: Finland to Estonia; fixed-rate group: the Netherlands to France.",
+   "title": "Where mortgages float, existing borrowers’ rates rose about as much as new loans’; where they are fixed, they barely moved",
+   "sub": "Change in the average interest rate on bank mortgages to households, December 2021 to December 2023, percentage points: on all outstanding loans, and on new loans. Countries ordered by the share of variable-rate loans in new mortgages, from each series’ start (2003 for most) to 2021, in brackets. Variable-rate group: Finland to Estonia (existing loans +{{v:stock_rise_hi_min}} to +{{v:stock_rise_hi_max}}); fixed-rate group: the Netherlands to France (+{{v:stock_rise_lo_min}} to +{{v:stock_rise_lo_max}}).",
    "source": "ECB, MFI interest rate statistics (MIR: A22 outstanding, A2C new business) and risk assessment indicators (RAI: SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of the rise in rates on existing and on new mortgages in 18 euro countries, December 2021 to December 2023.",
    "file": "chart_rates_by_country.csv",

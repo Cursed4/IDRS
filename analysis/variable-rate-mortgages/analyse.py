@@ -318,6 +318,9 @@ V["extra_months"] = str(len(month_range("2022-01", RN)))
 V["hi_r_dec25"], V["lo_r_dec25"] = fmt(grp[T_HIKE26_0][0], 2), fmt(grp[T_HIKE26_0][1], 2)
 V["hi_rise_26"] = fmt(hin - grp[T_HIKE26_0][0], 2)
 V["lo_rise_26"] = fmt(lon - grp[T_HIKE26_0][1], 2)
+V["hi_r_may26"], V["lo_r_may26"] = fmt(grp["2026-05"][0], 2), fmt(grp["2026-05"][1], 2)
+V["hi_rise_may26"] = fmt(hin - grp["2026-05"][0], 2)
+V["lo_rise_may26"] = fmt(lon - grp["2026-05"][1], 2)
 V["dfr_rise_26"] = fmt(dfr_month_end(RN) - dfr_month_end(T_HIKE26_0), 2)
 
 # ---------------------------------------------------------------- per country: rates
@@ -781,6 +784,11 @@ def panel(cols):
 
 (bn_, bo_), (sn_, so_), pn, pg = panel([0, 1])
 V["panel_n"], V["panel_g"] = str(pn), str(pg)
+qn = {}
+for r in prow:
+    qn[r[0]] = qn.get(r[0], 0) + 1
+V["panel_full_q"] = str(max(qn.values()))
+V["panel_short"] = "; ".join(f"{NAMES[c]} {n}" for c, n in sorted(qn.items()) if n < max(qn.values()))
 V["panel_new"], V["panel_new_se"], V["panel_new_t"] = fmt(bn_, 1), fmt(sn_, 1), fmt(bn_ / sn_, 1)
 V["panel_old"], V["panel_old_se"], V["panel_old_t"] = fmt(bo_, 1), fmt(so_, 1), fmt(bo_ / so_, 1)
 (b1_,), (s1_,), _, _ = panel([0])
@@ -789,6 +797,52 @@ V["panel_new_only"], V["panel_new_only_se"] = fmt(b1_, 1), fmt(s1_, 1)
 V["panel_old_only"], V["panel_old_only_se"], V["panel_old_only_t"] = fmt(b2_, 1), fmt(s2_, 1), fmt(b2_ / s2_, 1)
 V["panel_q0"], V["panel_q1"] = PANEL_Q0.replace("-", " "), PANEL_Q1.replace("-", " ")
 assert bo_ / so_ > -2
+V["panel_old_only_lo"] = fmt(b2_ - 1.96 * s2_, 1)                     # lower end of the 95% range
+V["panel_old_only_drag"] = fmt(-(b2_ - 1.96 * s2_) * (hi1 - hi0), 1)   # that bound over the variable group's rise
+V["panel_both_sum"] = fmt(bn_ + bo_, 1)                              # a rise of one point in both rates
+# how closely the two rates move within the variable-rate group once country and quarter means are removed
+def demean2(vals):
+    cs_ = sorted(set(r[0] for r in vals)); qs_ = sorted(set(r[1] for r in vals))
+    m = {}
+    for it in range(50):                                  # alternating projections for an unbalanced panel
+        for key in (0, 1):
+            grp_ = {}
+            for r in vals:
+                grp_.setdefault(r[key], []).append(m.get((r[0], r[1]), r[2]))
+            avg = {k: sum(v) / len(v) for k, v in grp_.items()}
+            vals = [(r[0], r[1], m.get((r[0], r[1]), r[2]) - avg[r[key]]) for r in vals]
+            m = {(r[0], r[1]): r[2] for r in vals}
+    return m
+dn = demean2([(r[0], r[1], r[3]) for r in prow])
+do = demean2([(r[0], r[1], r[4]) for r in prow])
+keys = [(r[0], r[1]) for r in prow if r[0] in HI]
+V["panel_within_corr_hi"] = fmt(corr([dn[k] for k in keys], [do[k] for k in keys]), 2)
+# with a separate linear trend for every country (existing-loan rate alone)
+qindex = {q: i for i, q in enumerate(sorted(set(r[1] for r in prow)))}
+prow_save = prow
+def panel_trend(col):
+    cs_ = sorted(set(r[0] for r in prow)); qs_ = sorted(set(r[1] for r in prow))
+    Xp = [[r[3 + col]] + [1.0 if r[0] == k else 0.0 for k in cs_] + [qindex[r[1]] if r[0] == k else 0.0 for k in cs_]
+          + [1.0 if r[1] == k else 0.0 for k in qs_[1:-1]] for r in prow]
+    Yp = [r[2] for r in prow]
+    n, k = len(Xp), len(Xp[0])
+    XtX = [[sum(Xp[r][i] * Xp[r][j] for r in range(n)) for j in range(k)] for i in range(k)]
+    bp = solve(XtX, [sum(Xp[r][i] * Yp[r] for r in range(n)) for i in range(k)])
+    inv = inverse(XtX)
+    res = [Yp[r] - sum(bp[i] * Xp[r][i] for i in range(k)) for r in range(n)]
+    G = len(cs_)
+    w = [sum(inv[0][a] * sum(Xp[r][a] * res[r] for r in range(n) if prow[r][0] == c) for a in range(k)) for c in cs_]
+    return bp[0], math.sqrt(G / (G - 1) * (n - 1) / (n - k) * sum(x * x for x in w))
+bt, st_ = panel_trend(1)
+V["panel_old_trend"], V["panel_old_trend_se"] = fmt(bt, 1), fmt(st_, 1)
+# how much of the variation in existing-loan rate changes falls after mid-2021
+def sd(xs):
+    m_ = mean(xs); return math.sqrt(sum((x - m_) ** 2 for x in xs) / (len(xs) - 1))
+V["panel_sd_old_pre"] = fmt(sd([r[4] for r in prow if r[1] < "2021-Q3"]), 2)
+V["panel_sd_old_post"] = fmt(sd([r[4] for r in prow if r[1] >= "2021-Q3"]), 2)
+# the cross-country correlations of price changes with each rate's rise
+V["hp_corr_new_rise"] = V["hp_corr_new"]
+V["hp_corr_stock_rise"] = fmt(corr([cdat[c]["stock_rise"] for c in EA18], hp), 2)
 
 # ---------------------------------------------------------------- spark and checks
 assert abs(float(V["hi_rise"]) - (hi1 - hi0)) < 0.006
