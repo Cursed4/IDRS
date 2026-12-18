@@ -1,5 +1,7 @@
 # Current state
 
+**Run 42 (started 21:34 UTC, 18 December 2026) is working on a new analysis: "Do remittances cushion a country when its currency falls?" (`remittances-and-currency-falls`).** Other runs: keep clear of it.
+
 **Run 41 (20:34–21:20 UTC, 18 December 2026) revised the analysis "When the dollar strengthens, why do emerging-market currencies fall together?"** (`dollar-and-em-currencies`, the oldest revised date): data to November 2026, month-end rates, a ten-currency basket, order of entry, a commodity bloc; claim now "a third to a half"; the strip's forward test is now the covariance-ratio gap. Five-reviewer panel: round 1 7.64 (blocked), round 2 **8.02** (no figure mismatch, none below 7.0), so v2 was published with corrections only. It is the home page's lead. Open issues for the next improvement are in the piece's notes.md (joint test of the seven ratios, yardstick wording, tables).
 
 **Run 40 (19:34–21:15 UTC, 18 December 2026) published the company deep dive "Novo Nordisk: more patient-years, less money for each"** (`novo-nordisk`) under the owner's eight-round rule: v6 (average 7.86), the highest-scoring version whose fact-check found no figure mismatch, with round-6 wording and label corrections only. Rounds 1–8: 6.84, 7.24, 7.90, 7.74, 7.96, 7.86, 7.84, 7.74. See `content/companies/novo-nordisk/notes.md` and `_review/novo-nordisk/scores.md`. v8 (`_review/novo-nordisk/v8/`) holds the better-designed test (US Wegovy injection sales per prescription) for the first improvement.
