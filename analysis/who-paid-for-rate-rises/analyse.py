@@ -535,6 +535,7 @@ for i, m in enumerate((P0, P1, P2, P3)):
 
 put("sk_d01", fmt(crow["SK"]["ds01"], 2, True))
 put("lu_d12_abs", fmt(abs(crow["LU"]["ds12"]), 2))
+put("at_d12", fmt(crow["AT"]["ds12"], 2, True))
 assert abs(crow["MT"]["ds01"]) < 0.1 and abs(crow["MT"]["ds12"]) < 0.1
 put("sk_d01_abs", fmt(abs(crow["SK"]["ds01"]), 2))
 narrow = [c for c in LO if crow[c]["ds01"] < 0]
@@ -587,69 +588,131 @@ put("ols_dl_se", fmt(sex[2], 2))
 put("ols_r2", fmt(r2x, 2))
 put("n_countries", str(len(COUNTRIES)))
 
-# ---------------------------------------------------------------- robustness: sectors, weights, dates, one country out
+# ---------------------------------------------------------------- sectors and robustness, one method throughout
+# Every group margin on the page is the group's average loan rate, rounded to two decimals, less its average
+# deposit rate, rounded to two decimals ("group-average rates"). Changes are computed from those rounded figures.
+SECT = {
+    "all": (["loan_hh_house", "loan_hh_other", "loan_nfc"], DEPS),
+    "hh": (["loan_hh_house", "loan_hh_other"], ["dep_hh_overnight", "dep_hh_notice", "dep_hh_agreed"]),
+    "nfc": (["loan_nfc"], ["dep_nfc_overnight", "dep_nfc_agreed"]),
+}
+
+
+def lstock(c, m, k):
+    if k == "loan_hh_other":
+        return S[("loan_hh_total", c)][m] - S[("loan_hh_house", c)][m]
+    return S[(k, c)][m]
+
+
+def rates(c, m, which="all", base=None):
+    """Stock-weighted loan and deposit rates of one country for one sector; weights from month base if given."""
+    wm = base or m
+    lk, dk = SECT[which]
+    lw = {k: lstock(c, wm, k) for k in lk}
+    lr = sum(lw[k] * R[(k, c)][m] for k in lk) / sum(lw.values())
+    num = den = 0.0
+    tot = sum(S[(k, c)][wm] for k in dk)
+    for k in dk:
+        r = R[(k, c)].get(m)
+        if r is None or (base and R[(k, c)].get(base) is None):
+            assert S[(k, c)][wm] <= 0.02 * tot, (c, m, k)
+            continue
+        num += S[(k, c)][wm] * r
+        den += S[(k, c)][wm]
+    return lr, num / den
+
+
+def gm(grp, m, which="all", base=None, weights=None):
+    """Group-average loan and deposit rates (rounded) and the margin between them."""
+    w = weights or {c: 1.0 for c in grp}
+    rs = {c: rates(c, m, which, base) for c in grp}
+    lr = round(sum(w[c] * rs[c][0] for c in grp) / sum(w[c] for c in grp), 2)
+    dr = round(sum(w[c] * rs[c][1] for c in grp) / sum(w[c] for c in grp), 2)
+    return lr, dr, lr - dr
+
+
 def sector(c, m, which):
-    """Margin on household business or on firms' business alone."""
-    if which == "hh":
-        hh, hs = S[("loan_hh_total", c)][m], S[("loan_hh_house", c)][m]
-        L = [(hs, R[("loan_hh_house", c)][m]), (hh - hs, R[("loan_hh_other", c)][m])]
-        ks = ["dep_hh_overnight", "dep_hh_notice", "dep_hh_agreed"]
-    else:
-        L = [(S[("loan_nfc", c)][m], R[("loan_nfc", c)][m])]
-        ks = ["dep_nfc_overnight", "dep_nfc_agreed"]
-    D = [(S[(k, c)][m], R[(k, c)][m]) for k in ks if R[(k, c)].get(m) is not None]
-    return sum(a * b for a, b in L) / sum(a for a, _ in L) - sum(a * b for a, b in D) / sum(a for a, _ in D)
+    lr, dr = rates(c, m, which)
+    return lr - dr
 
 
-def grp_change(grp, a, b, f):
-    return round(mean([f(c, b) for c in grp]), 2) - round(mean([f(c, a) for c in grp]), 2)
-
-
-def wgrp(grp, m):
-    w = {c: C[c][P0]["L"] for c in grp}
-    return sum(w[c] * C[c][m]["spread"] for c in grp) / sum(w.values())
-
+# The main measure must agree with the figures already computed above.
+assert abs(gm(LO, P1)[2] - G[("lo", P1, "spread")]) < 1e-9 and abs(gm(HI, P2)[2] - G[("hi", P2, "spread")]) < 1e-9
 
 rob = []
-def rob_row(label, key, f, a0=P0, a1=P1, a2=P2, grp_hi=HI, grp_lo=LO):
-    hi01 = grp_change(grp_hi, a0, a1, f)
-    hi12 = grp_change(grp_hi, a1, a2, f)
-    lo01 = grp_change(grp_lo, a0, a1, f)
-    lo12 = grp_change(grp_lo, a1, a2, f)
-    rob.append([label, f"{hi01:.2f}", f"{hi12:.2f}", f"{lo01:.2f}", f"{lo12:.2f}"])
-    for k, v in (("hi01", hi01), ("hi12", hi12), ("lo01", lo01), ("lo12", lo12)):
-        put(f"rob_{key}_{k}", fmt(v, 2, True))
-        put(f"rob_{key}_{k}_abs", fmt(abs(v), 2))
-    return hi01, hi12, lo01, lo12
+WL = {c: C[c][P0]["L"] for c in COUNTRIES}
 
 
-sp = lambda c, m: dspread(C[c][m])
-rob_row("Main measure (June 2022, May 2024, May 2026)", "main", sp)
-rob_row("Households only", "hh", lambda c, m: sector(c, m, "hh"))
-rob_row("Firms only", "nfc", lambda c, m: sector(c, m, "nfc"))
-rob_row("Rises end December 2023; cuts end June 2025", "dates1", sp, P0, "2023-12", "2025-06")
-rob_row("Cuts run to October 2026", "dates2", sp, P0, P1, LAST)
-# Weighted by loans in June 2022
-whi = [round(wgrp(HI, m), 2) for m in (P0, P1, P2)]
-wlo = [round(wgrp(LO, m), 2) for m in (P0, P1, P2)]
-rob.append(["Weighted by each country's loans, June 2022", f"{whi[1] - whi[0]:.2f}", f"{whi[2] - whi[1]:.2f}",
-            f"{wlo[1] - wlo[0]:.2f}", f"{wlo[2] - wlo[1]:.2f}"])
-put("rob_w_hi01", fmt(whi[1] - whi[0], 2, True)); put("rob_w_hi12", fmt(whi[2] - whi[1], 2, True))
-put("rob_w_lo01", fmt(wlo[1] - wlo[0], 2, True)); put("rob_w_lo12", fmt(wlo[2] - wlo[1], 2, True))
-# One country out: the range of each group change
-ranges = {}
-for g, grp in (("hi", HI), ("lo", LO)):
-    for ph, (a, b_) in (("01", (P0, P1)), ("12", (P1, P2))):
-        vals = [grp_change([c for c in grp if c != out], a, b_, sp) for out in grp]
-        ranges[g + ph] = (min(vals), max(vals))
-rob.append(["Leaving out one country (range)",
-            f"{ranges['hi01'][0]:.2f} to {ranges['hi01'][1]:.2f}", f"{ranges['hi12'][0]:.2f} to {ranges['hi12'][1]:.2f}",
-            f"{ranges['lo01'][0]:.2f} to {ranges['lo01'][1]:.2f}", f"{ranges['lo12'][0]:.2f} to {ranges['lo12'][1]:.2f}"])
-for k, (lo_, hi_) in ranges.items():
-    put(f"rob_out_{k}_min", fmt(lo_, 2, True)); put(f"rob_out_{k}_max", fmt(hi_, 2, True))
-write_csv("table_robustness.csv", ["measure", "variable_rises", "variable_cuts", "fixed_rises", "fixed_cuts"], rob)
+def ph_changes(grp, which, dates=(P0, P1, P2), base=None, weights=None):
+    v = [gm(grp, m, which, base, weights) for m in dates]
+    return v, round(v[1][2] - v[0][2], 2), round(v[2][2] - v[1][2], 2)
+
+
+VARIANTS = [
+    ("main", "Main measure (June 2022, May 2024, May 2026)", {}),
+    ("dates1", "Rises end December 2023; cuts end June 2025", {"dates": (P0, "2023-12", "2025-06")}),
+    ("dates2", "Cuts run to October 2026", {"dates": (P0, P1, LAST)}),
+    ("w", "Countries weighted by their loans in June 2022", {"weights": WL}),
+    ("mix", "Loan and deposit mix held at June 2022", {"base": P0}),
+]
+for which, wname in (("all", "All customers"), ("hh", "Households"), ("nfc", "Firms")):
+    for key, label, kw in VARIANTS:
+        row = [wname, label]
+        for g, grp in (("hi", HI), ("lo", LO)):
+            _, d01, d12 = ph_changes(grp, which, **kw)
+            row += [f"{d01:.2f}", f"{d12:.2f}"]
+            put(f"r_{which}_{key}_{g}01", fmt(d01, 2, True)); put(f"r_{which}_{key}_{g}12", fmt(d12, 2, True))
+            put(f"r_{which}_{key}_{g}01_abs", fmt(abs(d01), 2)); put(f"r_{which}_{key}_{g}12_abs", fmt(abs(d12), 2))
+        rob.append(row)
+    # leaving out one country
+    row = [wname, "Leaving out one country (range)"]
+    for g, grp in (("hi", HI), ("lo", LO)):
+        for ph in (0, 1):
+            vals = []
+            for out in grp:
+                _, d01, d12 = ph_changes([c for c in grp if c != out], which)
+                vals.append((d01, d12)[ph])
+            row.append(f"{min(vals):.2f} to {max(vals):.2f}")
+            put(f"r_{which}_out_{g}{('01', '12')[ph]}_min", fmt(min(vals), 2, True))
+            put(f"r_{which}_out_{g}{('01', '12')[ph]}_max", fmt(max(vals), 2, True))
+            if g == "lo" and ph == 1:
+                put(f"r_{which}_out_lo12_minc", NAMES[grp[min(range(len(vals)), key=lambda i: vals[i])]])
+    rob.append(row)
+write_csv("table_robustness.csv", ["sector", "measure", "variable_rises", "variable_cuts", "fixed_rises", "fixed_cuts"], rob)
 for r in rob:
     print("ROB", r)
+
+# Old names used by the text
+for which, nm in (("hh", "hh"), ("nfc", "nfc")):
+    for k in ("hi01", "hi12", "lo01", "lo12"):
+        put(f"rob_{nm}_{k}", V[f"r_{which}_main_{k}"]); put(f"rob_{nm}_{k}_abs", V[f"r_{which}_main_{k}_abs"])
+put("rob_w_lo01", V["r_all_w_lo01"]); put("rob_w_lo12", V["r_all_w_lo12"])
+
+# Household margin in the cuts, fixed-rate group: loan side and deposit side
+v, _, _ = ph_changes(LO, "hh")
+put("lo_hh_loan_d12", fmt(v[2][0] - v[1][0], 2, True)); put("lo_hh_dep_d12", fmt(v[2][1] - v[1][1], 2, True))
+put("lo_hh_dep_d12_abs", fmt(abs(v[2][1] - v[1][1]), 2))
+put("lo_hh_loan_p3", fmt(gm(LO, LAST, "hh")[0]))
+put("lo_hh_loan_d01", fmt(v[1][0] - v[0][0], 2, True))
+put("lo_hh_dep_d01_abs", fmt(abs(v[1][1] - v[0][1]), 2))
+put("lo_hh_loan_p3_plus_d", "0.10")
+fr = {c: rates(c, P2, "hh")[1] - rates(c, P1, "hh")[1] for c in LO}
+assert min(fr, key=fr.get) == "FR"
+put("fr_hh_dep_d12", fmt(round(rates("FR", P2, "hh")[1], 2) - round(rates("FR", P1, "hh")[1], 2), 2, True))
+put("lo_hh_p2", fmt(gm(LO, P2, "hh")[2])); put("lo_hh_p3", fmt(gm(LO, LAST, "hh")[2]))
+put("lo_hh_loan_p3_plus", fmt(gm(LO, LAST, "hh")[0] + 0.10))
+print("hh lo decomposition", v)
+# Household margin, fixed-rate group, across every variant (including leaving out one country)
+def num(x):
+    return float(x.replace("−", "-"))
+for ph in ("01", "12"):
+    xs = [num(V[f"r_hh_{k}_lo{ph}"]) for k in ("main", "dates1", "dates2", "w", "mix")]
+    xs += [num(V[f"r_hh_out_lo{ph}_min"]), num(V[f"r_hh_out_lo{ph}_max"])]
+    put(f"hh_lo{ph}_rng_min", fmt(min(xs), 2, True)); put(f"hh_lo{ph}_rng_max", fmt(max(xs), 2, True))
+    assert (max(xs) < 0) if ph == "01" else (min(xs) > 0)
+# Firms' margin in the cuts across date choices
+fc = [float(V[f"r_nfc_{k}_lo12"].replace("−", "-")) for k in ("main", "dates1", "dates2", "w", "mix")]
+put("nfc_lo12_min", fmt(min(fc), 2, True)); put("nfc_lo12_max", fmt(max(fc), 2, True))
 
 # Euro-area share of new loans at floating rates or fixed for up to a year, 2003-2021 (volumes)
 VOLS = load("raw_ecb_mir_volumes.csv")
@@ -683,6 +746,10 @@ for (a, b_), tag in (((0, 1), "01"), ((1, 2), "12"), ((0, 3), "03")):
         put(f"acct_{nm}_{tag}", fmt(acct[b_][j] - acct[a][j], 0, True))
         put(f"acct_{nm}_{tag}_abs", str(abs(acct[b_][j] - acct[a][j])))
 put("acct_dfi_p0", fmt(acct[0][3], 0)); put("acct_dfi_p1", str(acct[1][3])); put("acct_dfi_p2", str(acct[2][3]))
+put("acct_dfi_p0_abs", str(abs(acct[0][3])))
+assert acct[0][3] < 0 and (acct[1][2] - acct[0][2]) + (acct[1][3] - acct[0][3]) > acct[1][1] - acct[0][1]
+netc = [int(V[f"ea_netc_p{i}"]) for i in range(3)]
+put("acct_netc_01", str(netc[1] - netc[0])); put("acct_netc_12", str(netc[2] - netc[1]))
 put("acct_save_share01", f"{100 * (acct[1][1] - acct[0][1]) / (acct[1][0] - acct[0][0]):.0f}")
 write_csv("table_account.csv", ["month", "loan_interest_eur_bn", "deposit_interest_eur_bn", "customer_net_eur_bn",
                                 "eurosystem_deposit_facility_interest_eur_bn"],
@@ -714,7 +781,7 @@ for y in range(2004, 2027):
     try:
         sa = mean([sector(c, a, "hh") for c in LO]); se_ = mean([sector(c, e, "hh") for c in LO])
         ga = hh_gap(LO, a)
-    except KeyError:
+    except (KeyError, AssertionError, ZeroDivisionError):
         continue
     ys.append(se_ - sa); gaps.append(ga); ddfr.append(DFR[e] - DFR[a]); ends_h.append(e)
 bh, seh, r2h, resh = ols(ys, [gaps, ddfr])
@@ -724,17 +791,27 @@ rows = []
 for m in MONTHS:
     if m < "2019-01":
         continue
-    rows.append([m, f"{gavg(HI, m, 'spread'):.2f}", f"{mean([sector(c, m, 'hh') for c in LO]):.2f}",
-                 f"{mean([sector(c, m, 'nfc') for c in LO]):.2f}"])
-write_csv("chart_lead_sectors.csv", ["month", "variable_rate_countries_all", "fixed_rate_countries_households",
-                                     "fixed_rate_countries_firms"], rows)
+    rows.append([m, f"{gm(LO, m, 'hh')[2]:.2f}", f"{gm(HI, m, 'hh')[2]:.2f}", f"{gm(LO, m, 'nfc')[2]:.2f}"])
+write_csv("chart_lead_households.csv", ["month", "fixed_rate_countries_households", "variable_rate_countries_households",
+                                        "fixed_rate_countries_firms"], rows)
+# Forecast when each year in turn is left out of the regression
+fcs = []
+for i in range(len(ys)):
+    yy = ys[:i] + ys[i + 1:]; gg = gaps[:i] + gaps[i + 1:]; dd = ddfr[:i] + ddfr[i + 1:]
+    bb, _, _, _ = ols(yy, [gg, dd])
+    fcs.append((bb[0] + bb[1] * gnow, ends_h[i]))
+put("hhm_fc_min", fmt(min(fcs)[0], 2, True)); put("hhm_fc_min_year", min(fcs)[1][:4])
+put("hhm_fc_max", fmt(max(fcs)[0], 2, True)); put("hhm_fc_max_year", max(fcs)[1][:4])
+bg, _, r2g, _ = ols(ys, [gaps])
+put("hhm_r2_gap_only", fmt(r2g, 2))
+import math
+put("hhm_pfail", f"{100 * 0.5 * (1 + math.erf((0 - (bh[0] + bh[1] * gnow)) / sdh / math.sqrt(2))):.0f}")
 put("hhm_n", str(len(ys))); put("hhm_c", fmt(bh[0], 3)); put("hhm_g", fmt(bh[1], 3)); put("hhm_d", fmt(abs(bh[2]), 3))
 put("hhm_g_se", fmt(seh[1], 2)); put("hhm_d_se", fmt(seh[2], 2)); put("hhm_r2", fmt(r2h, 2)); put("hhm_sd", fmt(sdh, 2))
 put("hhm_gap", fmt(round(gnow, 2))); put("hhm_fc", fmt(round(bh[0] + bh[1] * gnow, 2), 2, True))
 assert round(round(bh[0], 3) + round(bh[1], 3) * round(gnow, 2), 2) == round(bh[0] + bh[1] * gnow, 2)
 put("hhm_fc_hike", fmt(round(bh[0] + bh[1] * gnow + bh[2] * 0.5, 2), 2, True))
-hh_now = round(mean([sector(c, LAST, "hh") for c in LO]), 2)
-put("lo_hh_p3", fmt(hh_now))
+hh_now = gm(LO, LAST, "hh")[2]
 # How often did the model's sign come out right in years starting with a household gap of 0.5 or more?
 big = [(y, g) for y, g in zip(ys, gaps) if g >= 0.5]
 put("hhm_big_list", ", ".join(f"{e[:4]} {fmt(y, 2, True)}" for y, g, e in zip(ys, gaps, ends_h) if g >= 0.5))
@@ -745,7 +822,7 @@ nfc_gap = mean([R[("new_nfc", c)][LAST] for c in LO]) - mean([R[("loan_nfc", c)]
 put("lo_nfc_gap", fmt(round(nfc_gap, 2)))
 for g, grp in (("hi", HI), ("lo", LO)):
     for sec in ("hh", "nfc"):
-        put(f"{g}_{sec}_p3", fmt(round(mean([sector(c, LAST, sec) for c in grp]), 2)))
+        put(f"{g}_{sec}_p3", fmt(gm(grp, LAST, sec)[2]))
 print("nfc gap lo", round(nfc_gap, 2), "hh now", hh_now)
 print("HH model", len(ys), [round(x, 3) for x in bh], [round(x, 3) for x in seh], round(r2h, 2), "sd", round(sdh, 3),
       "gap now", round(gnow, 2), "forecast", round(bh[0] + bh[1] * gnow, 2))

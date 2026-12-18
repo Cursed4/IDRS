@@ -1,8 +1,19 @@
-measure,variable_rises,variable_cuts,fixed_rises,fixed_cuts
-"Main measure (June 2022, May 2024, May 2026)",2.26,-0.98,0.05,0.43
-Households only,2.27,-0.95,-0.38,0.68
-Firms only,2.19,-0.98,0.55,0.06
-Rises end December 2023; cuts end June 2025,2.43,-1.13,0.08,0.23
-Cuts run to October 2026,2.26,-0.81,0.05,0.45
-"Weighted by each country's loans, June 2022",2.19,-0.89,-0.18,0.53
-Leaving out one country (range),2.19 to 2.28,-1.01 to -0.94,-0.16 to 0.18,0.35 to 0.47
+sector,measure,variable_rises,variable_cuts,fixed_rises,fixed_cuts
+All customers,"Main measure (June 2022, May 2024, May 2026)",2.26,-0.98,0.06,0.43
+All customers,Rises end December 2023; cuts end June 2025,2.43,-1.13,0.09,0.23
+All customers,Cuts run to October 2026,2.26,-0.81,0.06,0.44
+All customers,Countries weighted by their loans in June 2022,2.18,-0.88,-0.18,0.53
+All customers,Loan and deposit mix held at June 2022,2.64,-1.20,0.33,0.31
+All customers,Leaving out one country (range),2.19 to 2.28,-1.01 to -0.93,-0.18 to 0.19,0.35 to 0.48
+Households,"Main measure (June 2022, May 2024, May 2026)",2.27,-0.96,-0.38,0.68
+Households,Rises end December 2023; cuts end June 2025,2.44,-1.11,-0.42,0.49
+Households,Cuts run to October 2026,2.27,-0.80,-0.38,0.68
+Households,Countries weighted by their loans in June 2022,2.24,-0.86,-0.58,0.75
+Households,Loan and deposit mix held at June 2022,2.62,-1.19,-0.24,0.63
+Households,Leaving out one country (range),2.20 to 2.32,-1.01 to -0.90,-0.63 to -0.25,0.60 to 0.76
+Firms,"Main measure (June 2022, May 2024, May 2026)",2.19,-0.98,0.56,0.05
+Firms,Rises end December 2023; cuts end June 2025,2.34,-1.06,0.70,-0.12
+Firms,Cuts run to October 2026,2.19,-0.81,0.56,0.08
+Firms,Countries weighted by their loans in June 2022,2.06,-0.91,0.06,0.35
+Firms,Loan and deposit mix held at June 2022,2.63,-1.18,1.12,-0.19
+Firms,Leaving out one country (range),2.12 to 2.26,-1.05 to -0.86,0.25 to 0.71,-0.04 to 0.26
