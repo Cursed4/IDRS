@@ -304,3 +304,26 @@ Main points:
 - **The strip's objection is a straw man** ("China can make no more than before"); the fair rival is weak domestic absorption plus overcapacity.
 - **Wording (fact-checker, all analysts):** the strip omits "imports of" ("Chemicals, machinery and vehicles … fell from 31.9% of China's exports"); "five times as fast" divides cumulative changes (7.0–7.1% a year against 1.6%, 4.4 times; 3.9 times for 2019–24); "Chinese export prices have fallen too" is contradicted by the page's data (implied export unit value +0.3% 2019–25; −16% from the 2022 peak); "as much of its output as in 2008" (2008 alone 60.9%; say 2006–08); "the lag is largest in machinery and chemicals" holds in dollars only (vehicles −37%, 71% of their 2019 value); "chapter 71 … $37bn" is its part of the shortfall, not its imports ($118bn); 24.0% is the Comtrade sum, the WDI gives 24.5% (shortfall about $196bn on that basis); price level "flat since 2013" end to end only (1.12 in 2021); "four … as a building slump would predict" (only iron ore is a building input).
 - **Designer:** the headline question has no chart (chart_goods_groups.csv is unused); about 220px of empty column under the lead chart at 1440 because the rail is longer (also tutor, economist); bar values vanish at 320 and lose "$" at 390; sort the grey bars; phone-label key shown on desktop; tables wrap "2006–/08" and cut the "Dollars, %" column at 320; marker missing at the "31.9%" label; "The world and Europe" heading over a table that includes China.
+
+## Round 15 (18 December 2026, run 25, v15)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 6.8 |
+| Sceptical academic economist | 7.0 |
+| Fact-checker | 8.8 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.60** |
+
+Not published (below the bar). v15 is the first version under the new title, "Is China now making what it used to import?": imports of chemicals, machinery and vehicles less computing hardware $752bn (2013) → $701bn (2025) against manufacturing value added +64.3% and computing hardware imports +98.2%; test on that share of manufacturing value added (fail if it falls by less than 1 point over 2025–27). **Fact-checker: no figure mismatch** (about 60 figures recomputed; raw rows checked against both APIs; CSVs byte-identical). **One count error in the Sources text, found by the economist:** "eight headings and five subheadings" (six subheadings). Counted here as a mismatch for the 20-round rule, to be safe. Unsupported words: "mostly gold" (no heading 7108 in the files); "the same at both ends" (0.99 and 1.00).
+
+Main points:
+- **All three analysts: the test does not separate substitution from weak demand.** It passed in the slumps of 2021–23 and 2022–24 and fails in recoveries whatever substitution does (2016–18: imports +21.5%, value added +22.7%); a dearer renminbi or falling import prices pass it; a repeat of 2023–25 (weak investment, export-led value added) passes. Against fixed investment the ratio nearly stalled in 2024–25 (9.55 → 9.51). Suggested: a demand-conditioned test (tutor), a quantity leg (economist), net trade by chapter from Comtrade exports (finance).
+- **Tutor, economist: the reply uses 2021, when the price level was 1.12.** Use 2013–19 (imports −0.7%, value added +30.3%, investment +43.3%).
+- **Finance, economist: split chemicals.** Organic chemicals (29) −25% and plastics (39) −22%; pharmaceuticals (30) $15bn → $40bn and cosmetics (33) $2.4bn → $16.3bn did the rising.
+- **Tutor, finance, economist: vehicles fell only after 2021** (car imports $47.5bn, $47.1bn, $52.9bn in 2013, 2019, 2021, then $23.1bn; 0.93m cars in 2021) and include aircraft (88: $23.2bn → $18.0bn).
+- **Tutor, finance, economist: computing hardware is a weak control** (chips feed re-exported electronics; servers and tool stockpiling in 2023–25; computing rose only 5.3% in 2021–25). Rely on food, ores and fuels for domestic absorption.
+- **Economist:** chapter 99 holds $104.7bn in 2013 (5.4% of imports; $7.1bn in 2015), an anomaly in the base year; from 2015, imports +1.1% against value added +50.6%. "Manufacturing output" is value added. "Raw-material tonnes, so prices do not explain" does not follow (only cars do that work). Leaving 8471/8473 in, CMV −0.5%.
+- **Fact-checker:** the WDI's own world ratio (NE.TRD.GNFS.ZS) averages 59.2% in both windows against the page's 58.7/58.4; "barely grew" for +14.8%; "the result is the same" for start years 2011–16 (imports fell from 2011–14 starts, rose 1.1% and 6.6% from 2015 and 2016).
+- **Designer:** lead title three lines (cut to one or two), subtitle four lines; the test is never drawn; reference rules for GDP and value added on the bar chart; phone bar labels cryptic and lose "%"; lead axis has no 2013 tick and runs to 50 on phones.

@@ -1,8 +1,9 @@
 key,group,short,usd_bn_2013,usd_bn_2019,usd_bn_2025,change_2013_2025_pct
-comp,"Computing hardware (8471, 8473, 8486, 8542)",Comp,287.410,382.922,569.750,98.2360
+comp,"Computing hardware (8471, 8473, 8486, 8542)",Comput.,287.410,382.922,569.750,98.2360
 food,Food and farm goods (1–24),Food,100.793,140.250,199.231,97.6643
-fuel,Fuels (27),Fuel,315.232,348.125,442.947,40.5145
+fuel,Fuels (27),Fuels,315.232,348.125,442.947,40.5145
 ores,"Ores and base metals (25–26, 72–83)",Ores,258.426,269.515,434.217,68.0236
-chem,Chemicals and plastics (28–40),Chem,217.749,241.880,251.938,15.7007
-mach,"Other machinery and instruments (84–85, 90–92)",Mach,434.362,408.250,388.257,-10.6143
-veh,Vehicles (86–89),Veh,100.363,97.391,61.235,-38.9866
+ichem,"Industrial chemicals and plastics (28–29, 31–32, 34–40)",Chemic.,200.269,192.163,195.178,-2.5417
+pharm,"Medicines and cosmetics (30, 33)",Medic.,17.481,49.717,56.759,224.6931
+mach,"Other machinery and instruments (84–85, 90–92)",Machin.,434.362,408.250,388.257,-10.6143
+veh,Vehicles and aircraft (86–89),Vehic.,100.363,97.391,61.235,-38.9866

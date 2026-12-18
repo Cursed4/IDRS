@@ -13,6 +13,7 @@ Python standard library only. Run from the repository root:
     python analysis/world-trade/fetch.py --refresh   # downloads everything again (slow: one to three minutes a series)
 
     python analysis/world-trade/fetch.py --comtrade  # China's imports by product from UN Comtrade (added run 23)
+    python analysis/world-trade/fetch.py --comtrade-exports  # China's exports by chapter and heading (added run 25)
     python analysis/world-trade/fetch.py --china     # extra China-only series (added run 25): raw_wdi_china_extra.csv
 
 Then record the fetch date in docs/data/world-trade/SOURCES.md and re-run analyse.py.
@@ -128,15 +129,15 @@ CT_HS4 = "3901,8471,8473,8486,8524,8542,8703,9013"
 CT_YEARS = range(2005, 2026)
 
 
-def comtrade():
+def comtrade(flow="M"):
     out = []
     for y in CT_YEARS:
-        for tag, codes in (("ag2", "AG2"), ("hs6", CT_HS6), ("hs4", CT_HS4)):
-            path = os.path.join(CACHE, f"comtrade_{tag}_{y}.json")
+        for tag, codes in (("ag2", "AG2"), ("hs6", CT_HS6), ("hs4", CT_HS4)) if flow == "M" else (("ag2", "AG2"), ("hs4", CT_HS4)):
+            path = os.path.join(CACHE, f"comtrade_{tag}_{y}.json" if flow == "M" else f"comtrade_{flow}_{tag}_{y}.json")
             if not os.path.exists(path) or "--refresh" in sys.argv:
                 for attempt in range(4):
                     try:
-                        with urllib.request.urlopen(COMTRADE.format(y=y, c=codes), timeout=120) as r:
+                        with urllib.request.urlopen(COMTRADE.format(y=y, c=codes).replace("flowCode=M", f"flowCode={flow}"), timeout=120) as r:
                             body = r.read()
                         if json.loads(body).get("data") is not None:
                             os.makedirs(CACHE, exist_ok=True)
@@ -155,12 +156,13 @@ def comtrade():
                                 repr_value(r["netWgt"]), repr_value(r["altQty"]), r["altQtyUnitCode"],
                                 repr_value(r["qty"]), r["qtyUnitCode"]])
     out.sort(key=lambda r: (r[0], len(r[1]), r[1]))
-    with open(os.path.join(DATA, "raw_comtrade_china_imports.csv"), "w", newline="") as f:
+    name = "raw_comtrade_china_imports.csv" if flow == "M" else "raw_comtrade_china_exports.csv"
+    with open(os.path.join(DATA, name), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["year", "hs_code", "hs_edition", "value_usd", "net_weight_kg", "alt_qty", "alt_qty_unit_code",
                     "qty", "qty_unit_code"])
         w.writerows(out)
-    print("wrote raw_comtrade_china_imports.csv,", len(out), "rows")
+    print("wrote", name, len(out), "rows")
 
 
 # Added run 25 (v15): China-only series, one small call each, written to raw_wdi_china_extra.csv.
@@ -194,7 +196,9 @@ def repr_value(v):
 
 
 if __name__ == "__main__":
-    if "--comtrade" in sys.argv:
+    if "--comtrade-exports" in sys.argv:     # added run 25: China's exports, every chapter and the eight headings
+        comtrade("X")
+    elif "--comtrade" in sys.argv:
         comtrade()
     elif "--china" in sys.argv:
         china_extra()

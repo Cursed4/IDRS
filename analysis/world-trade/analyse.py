@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is China now making what it used to import?  (draft v15, 18 December 2026; slug world-trade)
+"""Is China now making what it used to import?  (draft v16, 18 December 2026; slug world-trade)
 
 The piece began as "Is the world really trading less, or only trading fewer goods?" (drafts v1 to v14, in
 _review/world-trade/). From v15 it asks one question about China; the world's figures appear in one sentence.
@@ -95,7 +95,7 @@ assert (2006, "8486") not in CT and all((y, "8486") in CT for y in range(2007, L
 
 # ---------- the world, one sentence (goods and services, national accounts, current dollars) ----------
 world_trade = lambda y: 100 * sum(w(y, s) for s in TRADE) / w(y, GDP)
-put("w_val_a", mean(world_trade, WA)); put("w_val_b", mean(world_trade, WB))
+put("w_val_a", mean(lambda y: w(y, "NE.TRD.GNFS.ZS"), WA)); put("w_val_b", mean(lambda y: w(y, "NE.TRD.GNFS.ZS"), WB))   # the WDI's own ratio
 china_trade = lambda y: 100 * sum(cn(y, s) for s in TRADE) / cn(y, GDP)      # the same measure as the world's
 put("cnt_a", mean(china_trade, WA)); put("cnt_b", mean(china_trade, WB))
 
@@ -109,15 +109,16 @@ def group(y, chapters=(), minus=(), plus=()):
 
 
 GROUPS = [   # key, label, short label for phones, chapters, headings taken out, headings added
-    ("comp", "Computing hardware (8471, 8473, 8486, 8542)", "Comp", (), (), COMP),
+    ("comp", "Computing hardware (8471, 8473, 8486, 8542)", "Comput.", (), (), COMP),
     ("food", "Food and farm goods (1–24)", "Food", tuple(range(1, 25)), (), ()),
-    ("fuel", "Fuels (27)", "Fuel", (27,), (), ()),
+    ("fuel", "Fuels (27)", "Fuels", (27,), (), ()),
     ("ores", "Ores and base metals (25–26, 72–83)", "Ores", (25, 26) + tuple(range(72, 84)), (), ()),
-    ("chem", "Chemicals and plastics (28–40)", "Chem", tuple(range(28, 41)), (), ()),
-    ("mach", "Other machinery and instruments (84–85, 90–92)", "Mach", MACH, COMP, ()),
-    ("veh", "Vehicles (86–89)", "Veh", tuple(range(86, 90)), (), ()),
+    ("ichem", "Industrial chemicals and plastics (28–29, 31–32, 34–40)", "Chemic.", tuple(c for c in range(28, 41) if c not in (30, 33)), (), ()),
+    ("pharm", "Medicines and cosmetics (30, 33)", "Medic.", (30, 33), (), ()),
+    ("mach", "Other machinery and instruments (84–85, 90–92)", "Machin.", MACH, COMP, ()),
+    ("veh", "Vehicles and aircraft (86–89)", "Vehic.", tuple(range(86, 90)), (), ()),
 ]
-CMV = ("chem", "mach", "veh")
+CMV = ("ichem", "pharm", "mach", "veh")
 G = {g[0]: (lambda g: lambda y: group(y, *g[3:]))(g) for g in GROUPS}
 cmv = lambda y: sum(G[k](y) for k in CMV)
 comp = G["comp"]
@@ -159,6 +160,7 @@ starts = range(2011, 2017)
 ratios = [gr(cmv, y, LATEST) / gr(inv, y, LATEST) for y in starts]
 assert all(x < 1 / 3 for x in ratios), ratios
 put("start_lo", str(starts[0])); put("start_hi", str(starts[-1]))
+put("pl_min_s", min(pl(y) for y in starts), 2); put("pl_max_s", max(pl(y) for y in starts), 2)
 put("cmv_max_since", max(gr(cmv, y, LATEST) for y in starts)); put("inv_min_since", min(gr(inv, y, LATEST) for y in starts))
 # the peak year of CMV imports
 put("cmv_peak_y", str(max(YC, key=cmv))); put("cmv_peak", bn(cmv(max(YC, key=cmv))), 0)
@@ -170,11 +172,38 @@ for key, lab, short, *_ in GROUPS:
     put(f"g_{key}_13", bn(a_), 0); put(f"g_{key}_25", bn(b_), 0); put(f"g_{key}_chg", gr(G[key], 2013, LATEST), 0)
     BROWS.append([key, lab, short, f"{bn(a_):.3f}", f"{bn(G[key](2019)):.3f}", f"{bn(b_):.3f}", f"{gr(G[key], 2013, LATEST):.4f}"])
 order = sorted(GROUPS, key=lambda g: -gr(G[g[0]], 2013, LATEST))
-assert [g[0] for g in order][-3:] == ["chem", "mach", "veh"], [g[0] for g in order]   # the three CMV groups grew least
-assert all(gr(G[k], 2013, LATEST) > gr(G["chem"], 2013, LATEST) for k in ("comp", "food", "fuel", "ores"))
+assert [g[0] for g in order][-3:] == ["ichem", "mach", "veh"], [g[0] for g in order]   # producer goods grew least
+assert [g[0] for g in order][0] == "pharm"
+assert 3 < G["pharm"](LATEST) / G["pharm"](2013) < 4          # "more than trebled"
+for k in ("ichem", "mach", "veh"):
+    assert gr(G[k], 2013, LATEST) < 0
+put("g_ichem_chg_abs", -gr(G["ichem"], 2013, LATEST), 0)
+for c in (29, 39):
+    put(f"ch{c}_13", bn(ch(2013, c)), 0); put(f"ch{c}_25", bn(ch(LATEST, c)), 0); put(f"ch{c}_chg_abs", -gr(lambda y: ch(y, c), 2013, LATEST), 0)
+put("ch88_13", bn(ch(2013, 88)), 0); put("ch88_25", bn(ch(LATEST, 88)), 0)
+put("g_veh_21", bn(G["veh"](2021)), 0); put("car_19", bn(hs(2019, "8703"))); put("car_21", bn(hs(2021, "8703")))
+put("q_car_21", float(CT[(2021, "8703")]["qty"]) / 1e6, 2)
+assert abs(gr(G["veh"], 2013, 2021)) < 2          # "flat until 2021"
+# producer goods only (without medicines and cosmetics): 2013-25
+prod = lambda y: G["ichem"](y) + G["mach"](y) + G["veh"](y)
+put("prod_13", bn(prod(2013)), 0); put("prod_25", bn(prod(LATEST)), 0); put("prod_fall", -gr(prod, 2013, LATEST))
 assert gr(G["veh"], 2013, LATEST) < 0 and gr(G["mach"], 2013, LATEST) < 0
 for k in ("veh", "mach"):
     put(f"g_{k}_chg_abs", -float(V[f"g_{k}_chg"]), 0)
+# with computers and parts left in the group
+cmv_in = lambda y: cmv(y) + hs(y, "8471") + hs(y, "8473")
+put("cmv_in_g1325", gr(cmv_in, 2013, LATEST))
+# chapter 99 (goods not specified): large in 2011-14
+put("ch99_13", bn(ch(2013, 99)), 1); put("ch99_15", bn(ch(2015, 99)), 1)
+put("ch99_sh13", 100 * ch(2013, 99) / sum(ch(2013, c) for c in range(1, 100)))
+# the price-neutral span 2013-19 and the 2015 base
+for y0, y1 in ((2013, 2019), (2015, LATEST)):
+    t = f"{str(y0)[2:]}{str(y1)[2:]}"
+    put(f"cmv_g{t}", gr(cmv, y0, y1)); put(f"mva_g{t}", gr(mva, y0, y1)); put(f"inv_g{t}", gr(inv, y0, y1))
+assert gr(cmv, 2013, 2019) < 0 < gr(cmv, 2015, LATEST)
+put("comp_g2125", gr(comp, 2021, LATEST))
+put("cmv_g1319_abs", -gr(cmv, 2013, 2019)); put("cmv_in_g1325_abs", -gr(cmv_in, 2013, LATEST))
+assert gr(cmv_in, 2013, LATEST) < 0
 # the chapter 71 (gold, stones) and all other chapters, left out of the bars
 rest = lambda y: sum(ch(y, c) for c in range(1, 100)) - sum(G[k](y) for k in G)
 put("rest_13", bn(rest(2013)), 0); put("rest_25", bn(rest(LATEST)), 0)
@@ -185,6 +214,34 @@ put("cp_23", bn(cp(2023)), 0); put("cp_25", bn(cp(LATEST)), 0)
 mach_incl = lambda y: G["mach"](y) + cp(y)          # machinery less chips and tools only (the v14 definition)
 put("mi_23", bn(mach_incl(2023)), 0); put("mi_25", bn(mach_incl(LATEST)), 0)
 assert cp(LATEST) - cp(2023) > mach_incl(LATEST) - mach_incl(2023)   # computers and parts more than the whole rise
+
+# ---------- the export side: China's exports of the same groups (UN Comtrade, China's reports) ----------
+CTX = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_comtrade_china_exports.csv"))):
+    CTX[(int(r["year"]), r["hs_code"])] = r
+hx = lambda y, c: float(CTX[(y, c)]["value_usd"]) if (y, c) in CTX else 0.0
+for y in (2013, LATEST):   # export chapters add to the WDI's merchandise exports within 1%
+    assert abs(sum(hx(y, f"{c:02d}") for c in range(1, 100)) / cn(y, GOODS[0]) - 1) < 0.01, y
+GX = {g[0]: (lambda g: lambda y: sum(hx(y, f"{c:02d}") for c in g[3]) - sum(hx(y, c) for c in g[4]) + sum(hx(y, c) for c in g[5]))(g)
+      for g in GROUPS}
+nt = ["| US$ billion | Imports, 2013 | Imports, 2025 | Exports, 2013 | Exports, 2025 |", "|---|---:|---:|---:|---:|"]
+NROWS = []
+for k, lab in (("ichem", "Industrial chemicals and plastics"), ("mach", "Other machinery and instruments"), ("veh", "Vehicles and aircraft")):
+    vals = [bn(G[k](2013)), bn(G[k](LATEST)), bn(GX[k](2013)), bn(GX[k](LATEST))]
+    nt.append(f"| {lab} | " + " | ".join(f"{r1(v, 0):,.0f}" for v in vals) + " |")
+    NROWS.append([k, lab] + [f"{v:.3f}" for v in vals])
+    put(f"x_{k}_13", vals[2], 0); put(f"x_{k}_25", vals[3], 0)
+    put(f"net_{k}_13", r1(vals[2], 0) - r1(vals[0], 0), 0); put(f"net_{k}_25", r1(vals[3], 0) - r1(vals[1], 0), 0)
+cars = [bn(hs(2013, "8703")), bn(hs(LATEST, "8703")), bn(hx(2013, "8703")), bn(hx(LATEST, "8703"))]
+nt.append("| *of which cars (8703)* | " + " | ".join(f"{r1(v, 0):,.0f}" for v in cars) + " |")
+NROWS.append(["cars", "Cars (8703)"] + [f"{v:.3f}" for v in cars])
+V["table_net"] = "\n".join(nt)
+put("carx_13", cars[2]); put("carx_25", cars[3], 0)
+assert GX["ichem"](2013) < G["ichem"](2013) and GX["ichem"](LATEST) > G["ichem"](LATEST)      # net importer -> net exporter
+assert abs(GX["veh"](2013) / G["veh"](2013) - 1) < 0.02 and GX["veh"](LATEST) > 5 * G["veh"](LATEST)   # balanced -> exports 5x imports
+put("x_veh_mult", r1(bn(GX["veh"](LATEST)), 0) / r1(bn(G["veh"](LATEST)), 0), 1)
+put("net_ichem_13_abs", -float(V["net_ichem_13"]), 0)
+assert float(V["net_ichem_13"]) < 0
 
 # ---------- quantities: cars in units, polyethylene and raw materials in tonnes ----------
 def tonnes(y, c):
@@ -247,9 +304,14 @@ assert f13 == [2015, 2016] and fails == [2009, 2015, 2016], fails
 put("n_rise", sum(1 for y in SP if rm(y + 2) >= rm(y)), 0); put("rise_list", ", ".join(span(y) for y in SP if rm(y + 2) >= rm(y)))
 put("fall_1618", rm(2016) - rm(2018), 2); put("cmv_g1618", gr(cmv, 2016, 2018)); put("mva_g1618", gr(mva, 2016, 2018))
 put("fall_2325", rm(2023) - rm(LATEST), 2); put("cmv_g2325", gr(cmv, 2023, LATEST)); put("mva_g2325", gr(mva, 2023, LATEST))
-# against investment instead: the ratio ri fell in every span since 2013
-assert all(ri(y + 2) < ri(y) for y in since13)
-print("test fails in", fails)
+# second leg: the share of fixed investment must fall (weak investment with flat imports fails it)
+failsb = [y for y in SP if ri(y + 2) >= ri(y)]
+put("n_failb", len(failsb), 0); put("failb_list", ", ".join(span(y) for y in failsb))
+either = sorted(set(fails) | set(failsb))
+put("n_either", len(either), 0); put("either_list", ", ".join(span(y) for y in either))
+put("ri_2023", ri(2023)); put("ri_2024", ri(2024), 2); put("ri_2025b", ri(LATEST), 2)
+put("fallb_2325", ri(2023) - ri(LATEST), 2)
+print("test fails in", fails, "leg b", failsb)
 
 # ---------- files ----------
 def write_csv(name, header, rws):
@@ -264,6 +326,8 @@ write_csv("chart_china_index.csv", ["year", "computing_hardware_2013_100", "manu
            for y in range(2013, LATEST + 1)])
 for k, f in (("comp", comp), ("mva", mva), ("cmv", cmv)):
     put(f"i_{k}_25", 100 * f(LATEST) / f(2013), 0)
+write_csv("chart_china_ratios.csv", ["year", "cmv_pct_manufacturing_va", "cmv_pct_fixed_investment"],
+          [[y, f"{rm(y):.3f}", f"{ri(y):.3f}"] for y in YC])
 write_csv("chart_china_import_groups.csv", ["group", "short", "change_2013_2025_pct"],
           [[g[1], g[2], f"{gr(G[g[0]], 2013, LATEST):.3f}"] for g in order])
 V["bar_order"] = ", ".join(g[0] for g in order)
@@ -276,6 +340,7 @@ write_csv("table_china_test_record.csv", ["span", "cmv_pct_manufacturing_va_star
                                           "margin_over_1_point", "verdict", "cmv_growth_pct", "manufacturing_va_growth_pct"],
           [[f"{y}-{y + 2}", f"{rm(y):.3f}", f"{rm(y + 2):.3f}", f"{rm(y) - rm(y + 2):.3f}", f"{marg(y):.3f}",
             "pass" if marg(y) > 0 else "fail", f"{gr(cmv, y, y + 2):.3f}", f"{gr(mva, y, y + 2):.3f}"] for y in SP])
+write_csv("table_china_trade_groups.csv", ["key", "group", "imports_usd_bn_2013", "imports_usd_bn_2025", "exports_usd_bn_2013", "exports_usd_bn_2025"], NROWS)
 write_csv("table_quantities.csv", ["hs_code", "product", "y2013", "y2019", "y2025"], QCSV)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)

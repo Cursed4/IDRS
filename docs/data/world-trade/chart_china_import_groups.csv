@@ -1,8 +1,9 @@
 group,short,change_2013_2025_pct
-"Computing hardware (8471, 8473, 8486, 8542)",Comp,98.236
+"Medicines and cosmetics (30, 33)",Medic.,224.693
+"Computing hardware (8471, 8473, 8486, 8542)",Comput.,98.236
 Food and farm goods (1–24),Food,97.664
 "Ores and base metals (25–26, 72–83)",Ores,68.024
-Fuels (27),Fuel,40.515
-Chemicals and plastics (28–40),Chem,15.701
-"Other machinery and instruments (84–85, 90–92)",Mach,-10.614
-Vehicles (86–89),Veh,-38.987
+Fuels (27),Fuels,40.515
+"Industrial chemicals and plastics (28–29, 31–32, 34–40)",Chemic.,-2.542
+"Other machinery and instruments (84–85, 90–92)",Machin.,-10.614
+Vehicles and aircraft (86–89),Vehic.,-38.987

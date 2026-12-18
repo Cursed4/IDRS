@@ -309,3 +309,7 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - **Table headers with year ranges wrap ("2006–/08")** and wide tables cut columns at 320 (designer r13, r14; r11).
 - **Markers at labelled points** on line charts (designer r13, r14).
 - **One question per page** (all reviewers, several rounds): the world title over a China claim reads as two pieces.
+
+## Round 15 (run 25, world-trade v15)
+- Designer: a page's test should be drawn, not only written; bar charts should be able to carry reference rules (a yardstick such as GDP growth); line-chart axes should label the base year; phone bar labels lose "%" and become cryptic when abbreviated (consider horizontal bars under about 600px); the reference bolds key numbers in the Evidence cell.
+- Tutor, finance, fact-checker: the standard of sourcing and reproducibility is high; finance: analytical ambition "a notch below good central-bank work".
