@@ -1400,8 +1400,94 @@ V["n_cy"] = str(len(CY) - 1)
 # the EU's part of Türkiye's goods exports in 2025 (UN Comtrade, dollars)
 V["eu_wt_2025"] = fmt(eu_x[2025] / tot[2025] * 100, 0)
 
+# ------------------------------------------------------------------ v10 additions (run 33, after round 9)
+# (a) shares by value beside shares by weight: group changes 2022-25 and the sales-weighted index (same weights)
+vsh = {g: {y: cx(y, "TR", cs, EUR) / cx(y, "EXT", cs, EUR) * 100 for y in CY} for g, cs in GRP.items()}
+d_vsh = {g: {y: rd(vsh[g][y], 2) for y in CY} for g in GRP}
+for g in GRP:
+    V[f"euv_{g}_g2225"] = fmt(pct(d_vsh[g]["2022"], d_vsh[g]["2025"]))
+    V[f"euv_{g}_2022"], V[f"euv_{g}_2025"] = fmt(vsh[g]["2022"], 2), fmt(vsh[g]["2025"], 2)
+
+
+def windex_v(a_, b_, chs, base):
+    num = den = 0.0
+    for c in chs:
+        s0 = cx(a_, "TR", [c], EUR) / cx(a_, "EXT", [c], EUR) if cx(a_, "EXT", [c], EUR) else 0
+        s1 = cx(b_, "TR", [c], EUR) / cx(b_, "EXT", [c], EUR) if cx(b_, "EXT", [c], EUR) else 0
+        k0 = cx(a_, "TR", [c], KG) / cx(a_, "EXT", [c], KG) if cx(a_, "EXT", [c], KG) else 0
+        k1 = cx(b_, "TR", [c], KG) / cx(b_, "EXT", [c], KG) if cx(b_, "EXT", [c], KG) else 0
+        w = cx(base, "TR", [c], EUR)
+        if s0 > 0 and s1 > 0 and k0 > 0 and k1 > 0 and w > 0:   # the same chapters as the weight index
+            num += w * s1 / s0
+            den += w
+    return (num / den - 1) * 100
+
+
+V["wiv_2225"] = fmt(windex_v("2022", "2025", NE, "2022"))
+V["wiv_1922"] = fmt(windex_v("2019", "2022", NE, "2019"))
+assert windex_v("2022", "2025", NE, "2022") > 0 > wi2225
+rows_g = [[GRP_NAME[g], V[f"eu_{g}_g2225"], V[f"euv_{g}_g2225"]] for g in GRP]
+rows_g.append(["All goods except fuels (weighted)", V["wi_2225"], V["wiv_2225"]])
+write_csv("chart_eu_share_by_group.csv", ["group", "change_by_weight_2022_2025_pct", "change_by_value_2022_2025_pct"], rows_g)
+# (b) clothing chart as indices, 2022 = 100, from displayed shares (2 dp) and displayed premiums (1 dp)
+d_prem = {y: rd(prem[y], 1) for y in CY}
+cl_idx = {y: d_kgsh["cloth"][y] / d_kgsh["cloth"]["2022"] * 100 for y in CY}
+rp_idx = {y: (1 + d_prem[y] / 100) / (1 + d_prem["2022"] / 100) * 100 for y in CY}
+write_csv("chart_eu_clothing.csv", ["year", "share_by_weight_pct", "premium_per_kg_pct", "share_index_2022_100", "relative_price_index_2022_100"],
+          [[y, fmt(kgsh["cloth"][y], 2), fmt(prem[y], 1), fmt(cl_idx[y], 1), fmt(rp_idx[y], 1)] for y in CY])
+V["clidx_2025"], V["rpidx_2025"] = fmt(cl_idx["2025"], 1), fmt(rp_idx["2025"], 1)
+V["clidx_2019"], V["rpidx_2019"] = fmt(cl_idx["2019"], 1), fmt(rp_idx["2019"], 1)
+V["clidx_2005"], V["rpidx_2005"] = fmt(cl_idx["2005"], 1), fmt(rp_idx["2005"], 1)
+assert fmt(100 - cl_idx["2025"]) == V["eu_cloth_g2225_abs"] and fmt(rp_idx["2025"] - 100) == V["relp_cloth_g"]
+# (c) the 2019 base: real lira (displayed lead-chart indices), clothing share and premium, OECD share
+V["real_2019"] = fmt(real[2019])
+V["real_g1925"] = fmt(ch(disp_real, 2019, 2025))
+V["share_g1925"] = fmt(ch(disp_share, 2019, 2025))
+V["eu_cloth_g1925"] = fmt(pct(d_kgsh["cloth"]["2019"], d_kgsh["cloth"]["2025"]))
+V["eu_cloth_g1925_abs"] = fmt(-pct(d_kgsh["cloth"]["2019"], d_kgsh["cloth"]["2025"]))
+assert float(V["real_g1925"]) < 0
+# peers from 2019
+pg19 = {c: pct(pe[2019][c], pe[2025][c]) for c in NAMES}
+V["n_peers_below_tr_1925"] = str(sum(1 for c in NAMES if pg19[c] < float(V["share_g1925"])))
+lo19 = sorted(NAMES, key=pg19.get)[:2]
+V["peer19_lo1_name"], V["peer19_lo1"] = NAMES[lo19[0]], fmt(pg19[lo19[0]])
+V["peer19_lo2_name"], V["peer19_lo2"] = NAMES[lo19[1]], fmt(pg19[lo19[1]])
+V["peer19_lo1_abs"], V["peer19_lo2_abs"] = fmt(-pg19[lo19[0]]), fmt(-pg19[lo19[1]])
+V["share_g1925_abs"] = fmt(-float(V["share_g1925"]))
+assert pg19[lo19[1]] < float(V["share_g1925"]) and V["n_peers_below_tr_1925"] == "2"
+# (d) clothing trends as percentages a year (exp of the log constant)
+V["cl_trend"] = fmt((math.exp(bc[0]) - 1) * 100)
+V["cl22_trend"] = fmt((math.exp(bc22[0]) - 1) * 100)
+# (e) the full-sample home-demand rule's lag on last year's demand (the rule whose estimate the page shows)
+# (f) years in which share and premium both rose, on displayed values (share 2 dp, premium 1 dp)
+both_up = [y for y in CY[1:] if d_kgsh["cloth"][y] > d_kgsh["cloth"][str(int(y) - 1)] and d_prem[y] > d_prem[str(int(y) - 1)]]
+V["n_both_up"] = str(len(both_up))
+V["both_up_years"] = " and ".join(both_up)
+assert both_up == ["2013", "2021"]
+# (g) premium per kilo within each chapter, and at Türkiye's 2022 chapter mix
+for c in GRP["cloth"]:
+    for y in ("2022", "2025"):
+        o = ((cx(y, "EXT", [c], EUR) - cx(y, "TR", [c], EUR) - cx(y, "CN", [c], EUR))
+             / (cx(y, "EXT", [c], KG) - cx(y, "TR", [c], KG) - cx(y, "CN", [c], KG)))
+        V[f"prem{c}_{y}"] = fmt((cx(y, "TR", [c], EUR) / cx(y, "TR", [c], KG) / o - 1) * 100)
+def prem_fixed(y, wy="2022"):
+    tr_ = sum(cx(wy, "TR", [c], KG) * cx(y, "TR", [c], EUR) / cx(y, "TR", [c], KG) for c in GRP["cloth"])
+    ot_ = sum(cx(wy, "TR", [c], KG) * (cx(y, "EXT", [c], EUR) - cx(y, "TR", [c], EUR) - cx(y, "CN", [c], EUR))
+              / (cx(y, "EXT", [c], KG) - cx(y, "TR", [c], KG) - cx(y, "CN", [c], KG)) for c in GRP["cloth"])
+    return (tr_ / ot_ - 1) * 100
+V["premfix_2022"], V["premfix_2025"] = fmt(prem_fixed("2022")), fmt(prem_fixed("2025"))
+assert all(float(V[f"prem{c}_2025"]) > float(V[f"prem{c}_2022"]) for c in GRP["cloth"])
+# (h) premium against the real lira in levels and in yearly changes, 2005-2025
+lx = [math.log(R[int(y)]) for y in CY]
+ly = [math.log(1 + prem[y] / 100) for y in CY]
+bl_, Vl_, _ = ols([(a,) for a in lx], ly)
+V["prem_lev_t"] = fmt(abs(bl_[1] / math.sqrt(Vl_[1][1])), 1)
+bd_, Vd_, _ = ols([(lx[i] - lx[i - 1],) for i in range(1, len(CY))], [ly[i] - ly[i - 1] for i in range(1, len(CY))])
+V["prem_chg_t"] = fmt(abs(bd_[1] / math.sqrt(Vd_[1][1])), 1)
+assert bd_[1] > 0
+
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
-for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita", "n_w_pass", "n_peers_real_up", "n_peers_real_up10", "n_sw", "n_sw_t2", "eu_n_up1922", "eu_n_down2225", "n_both_up"):
+for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita", "n_w_pass", "n_peers_real_up", "n_peers_real_up10", "n_sw", "n_sw_t2", "eu_n_up1922", "eu_n_down2225", "n_both_up", "n_peers_below_tr_1925"):
     V[k + "_w"] = WORDS.get(int(V[k]), V[k])
 
 # ------------------------------------------------------------------ write

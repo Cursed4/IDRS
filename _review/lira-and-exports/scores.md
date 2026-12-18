@@ -174,3 +174,23 @@ Main points:
 - **Designer:** lead chart on phones still drops "+24.5%" and runs to 318px at 320; four-line lead subtitle; quarterly text quotes changes against the 2022 average while the chart is on 2022 Q4 (use one base); uneven lead ticks; 17.3 phone screens at 390; peers desktop labels lack %; name the fit years of the 4.3% bar and the 3.2% path; the sweep's 77% label sits where both lines meet.
 
 Lesson: dropping a claim that could not fail (v7's location) and replacing it with a softer story (v8's lagged squeeze) raised the average by 0.2 but the economist again found the page's own evidence against the timing. v9 should present the post-2022 loss as Turkey-specific and open, state which evidence cuts against each story, and bring in new data (Comext shares by chapter) rather than re-word.
+
+## Round 9 (18 December 2026, run 33, v9)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.2 |
+| Finance professional | 7.8 |
+| Sceptical academic economist | 6.8 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.76** |
+
+Not published. v9 brought in new data: Eurostat Comext (EU imports by HS chapter from Türkiye, China and outside the EU, euros and kg, 2005 to October 2026) and rebuilt the post-2022 half around Turkey's share of EU clothing imports by weight (9.83% to 6.16%, 2022–25) and its premium per kilo over non-Chinese rivals (17.9% to 42.3%). About 70 figures recomputed by the fact-checker and every regression rebuilt by the economist and tutor: no figure wrong against the data. **Mismatches (blocking):** the clothing trends were quoted as log constants (−5.5%, −2.8% a year) where the page converts every other slope with exp() (−5.4%, −2.7%); "last year's demand carries 0.39" is from a 1998–2022 fit the page does not name (the shown rule has 0.32); "three of 20 years" counts 2012, whose premium rose 0.01 point (27.4 both years as displayed); "a third" for a 37.3% fall; SOURCES.md's "within 2%" holds for groups, not chapters; the phone legend and alt text give 6.2% beside a title of 6.16%.
+
+Main points:
+- **Economist (6.8):** 2022 is an extreme base (share peak, lira trough, freight peak): from 2019 the real lira is 7.2% cheaper in 2025, yet the clothing share fell 29% and the premium rose 24.5% to 42.3%; among peers Turkey is not an outlier from 2019 (Mexico −7.4%, Italy −6.0%). The premium is unrelated to the real lira in levels (slope −0.02, t 0.5), only in yearly changes (t 2.7): frame as Turkish costs, not "the dearer lira". EU import values are CIF, so freight sits in the premium (untested). By value the sales-weighted EU share rose 7.3% in 2022–25 (−8.6% by weight). Neither disproof test can realistically fail or separates rivals; suggests the premium falling below 30% without the share recovering.
+- **Finance (7.8):** same weight-versus-value point (machinery −14.4% by weight, +10.3% by value; vehicles +1.4% and +33.0%): "machinery lost share" is a weight artefact. Clothing chart on a 0–50% axis hides the share's fall: index to 2022 or separate scales. Add within-chapter premiums (61: 21.7% to 54.2%; 62: 9.9% to 35.0%; 63: 42.7% to 52.7%) and the near-identical chapter mix as the reply to the mix objection. Second disproof test has a likelihood ratio of 1.5.
+- **Tutor (8.2):** standfirst "most in clothing" not supported by the fair 2007–22 fit (5.2%, t 1.7); causal wording ("taking 4.6% off", "the lira's part", "China took share"); write "Hypothesis" in the claim; fixed-mix premium 19.0% to 45.7%; the overall disproof test cannot be checked for about ten years.
+- **Fact-checker (8.4):** see mismatches.
+- **Designer (7.6):** clothing chart labels 17.9% and 9.83% overlap at 2022 up to 768px; lead chart phone annotation clipped at 320 and drops "+24.5%"; three section headings sit straight on chart titles (move first paragraph above); text lines 87–94 characters; Evidence cell has no subject; 2022–25 bars should be the dark ones; peers desktop labels lack %; uneven x ticks; 18 phone screens.

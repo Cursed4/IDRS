@@ -1,6 +1,7 @@
-group,change_2019_2022_pct,change_2022_2025_pct
-Clothing and household textiles,13.0,-37.3
-"Fibres, yarn, fabrics, carpets",10.0,-4.3
-Iron and steel,-5.8,3.2
-"Machinery, electrical",9.1,-14.4
-Vehicles,-2.5,1.4
+group,change_by_weight_2022_2025_pct,change_by_value_2022_2025_pct
+Clothing and household textiles,-37.3,-26.0
+"Fibres, yarn, fabrics, carpets",-4.3,-1.7
+Iron and steel,3.2,3.6
+"Machinery, electrical",-14.4,10.5
+Vehicles,1.4,33.1
+All goods except fuels (weighted),-8.6,7.3

@@ -73,20 +73,20 @@
     {
       "id": "groups",
       "type": "bar",
-      "title": "In the EU, Turkey’s share by weight fell most in clothing in 2022–25: {{v:eu_cloth_g2225}}%, after +{{v:eu_cloth_g1922}}% in 2019–22",
-      "sub": "Change in Turkey’s share of the EU’s imports from outside the EU, by weight, in per cent, by product group (HS chapters 61–63, 50–60, 72–73, 84–85, 87). The real lira fell in 2019–22 and rose in 2022–25.",
-      "source": "Eurostat Comext DS-045409 (imports of the 27 EU members, 100 kg); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Bar chart, two bars per product group, of the change in Turkey’s share of EU imports by weight. Clothing and household textiles +{{v:eu_cloth_g1922}}% in 2019–22 and {{v:eu_cloth_g2225}}% in 2022–25; fibres, yarn, fabrics and carpets +{{v:eu_fab_g1922}}% and {{v:eu_fab_g2225}}%; iron and steel {{v:eu_steel_g1922}}% and +{{v:eu_steel_g2225}}%; machinery and electrical +{{v:eu_mach_g1922}}% and {{v:eu_mach_g2225}}%; vehicles {{v:eu_veh_g1922}}% and +{{v:eu_veh_g2225}}%.",
+      "title": "In 2022–25 Turkey’s EU shares fell most in clothing, by weight ({{v:eu_cloth_g2225}}%) and by value ({{v:euv_cloth_g2225}}%); overall they fell by weight and rose by value",
+      "sub": "Change from 2022 to 2025 in Turkey’s share of the EU’s imports from outside the EU, by weight and by value, in per cent, by product group (HS chapters 61–63, 50–60, 72–73, 84–85, 87); the last pair weights every chapter except fuels by Turkey’s 2022 euro sales.",
+      "source": "Eurostat Comext DS-045409 (imports of the 27 EU members, euros and 100 kg); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart, two bars per group, of the 2022–25 change in Turkey’s share of EU imports by weight and by value: clothing and household textiles {{v:eu_cloth_g2225}}% and {{v:euv_cloth_g2225}}%; fibres, yarn, fabrics and carpets {{v:eu_fab_g2225}}% and {{v:euv_fab_g2225}}%; iron and steel +{{v:eu_steel_g2225}}% and +{{v:euv_steel_g2225}}%; machinery and electrical {{v:eu_mach_g2225}}% and +{{v:euv_mach_g2225}}%; vehicles +{{v:eu_veh_g2225}}% and +{{v:euv_veh_g2225}}%; all goods except fuels, weighted, {{v:wi_2225}}% and +{{v:wiv_2225}}%.",
       "file": "chart_eu_share_by_group.csv",
       "x": "group",
       "series": [
         {
-          "col": "change_2019_2022_pct",
-          "name": "2019–22"
+          "col": "change_by_weight_2022_2025_pct",
+          "name": "By weight"
         },
         {
-          "col": "change_2022_2025_pct",
-          "name": "2022–25"
+          "col": "change_by_value_2022_2025_pct",
+          "name": "By value"
         }
       ],
       "yfmt": {
@@ -97,40 +97,26 @@
     {
       "id": "clothing",
       "type": "line",
-      "title": "Turkish clothing went from {{v:prem_2022}}% to {{v:prem_2025}}% dearer per kilo than rivals’ in 2022–25, and its EU share by weight fell from {{v:eu_cloth_2022}}% to {{v:eu_cloth_2025}}%",
-      "sub": "Clothing and household textiles (HS 61–63). Turkey’s share of the EU’s imports from outside the EU, by weight, and its euro price per kilo over that of other non-EU suppliers except China (premium), both in per cent, yearly, 2005 to 2025.",
+      "title": "Since 2022 Turkish clothing’s price per kilo has risen {{v:relp_cloth_g}}% against rivals’ and its share of EU clothing imports by weight has fallen {{v:eu_cloth_g2225_abs}}%",
+      "sub": "Clothing and household textiles (HS 61–63). Turkey’s share of the EU’s imports from outside the EU by weight, and its euro price per kilo relative to that of other non-EU suppliers except China (1 + premium). Indices, 2022 = 100, yearly, 2005 to 2025.",
       "source": "Eurostat Comext DS-045409 (imports of the 27 EU members, euros and 100 kg); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Line chart, 2005 to 2025. Turkey’s share of EU clothing imports by weight rises from {{v:eu_cloth_2019}}% in 2019 to {{v:eu_cloth_2022}}% in 2022 and falls to {{v:eu_cloth_2025}}% in 2025; its premium per kilo over other non-Chinese suppliers falls from {{v:prem_2019}}% in 2019 to {{v:prem_2022}}% in 2022 and rises to {{v:prem_2025}}% in 2025, above every earlier year (at most {{v:prem_max_pre}}% before 2024).",
+      "alt": "Line chart, 2005 to 2025, indices with 2022 = 100. Turkey’s share of EU clothing imports by weight falls from {{v:clidx_2005}} in 2005 to {{v:clidx_2019}} in 2019, rises to 100 in 2022 and falls to {{v:clidx_2025}} in 2025 ({{v:eu_cloth_2022}}% to {{v:eu_cloth_2025}}% of imports). Its relative price per kilo is {{v:rpidx_2005}} in 2005 and {{v:rpidx_2019}} in 2019, 100 in 2022 and {{v:rpidx_2025}} in 2025 (a premium of {{v:prem_2022}}% rising to {{v:prem_2025}}%).",
       "file": "chart_eu_clothing.csv",
       "x": "year",
       "series": [
         {
-          "col": "turkey_share_by_weight_pct",
-          "name": "Share by weight",
-          "fmt": {
-            "dec": 2
-          }
+          "col": "share_index_2022_100",
+          "name": "Share by weight"
         },
         {
-          "col": "turkey_price_premium_per_kg_pct",
-          "name": "Premium per kilo"
+          "col": "relative_price_index_2022_100",
+          "name": "Relative price"
         }
       ],
       "yfmt": {
-        "dec": 1,
-        "suffix": "%"
+        "dec": 1
       },
-      "labels": [
-        {
-          "x": "2022",
-          "s": 0
-        },
-        {
-          "x": "2022",
-          "s": 1,
-          "below": true
-        }
-      ]
+      "ybase": 100
     },
     {
       "id": "peers",
