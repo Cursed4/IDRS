@@ -764,3 +764,28 @@
 **Failed or not found.** Nothing failed.
 
 **Needs Ege.** Nothing is blocked. As before: a unit-labour-cost or producer-price real lira from the central bank's EVDS would need a key you register yourself; four reviewers in two rounds asked for it.
+
+## 2026-12-18, run 33: lira-and-exports v9 and v10 with Eurostat Comext, panel rounds 9 and 10 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged since 17 December; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2, rule 2: a piece in progress, so its next stage. The run started at 12:34 UTC.
+
+**Did.**
+- **New data (free, read 18 December 2026):** Eurostat Comext DS-045409 through its dissemination API: EU imports from Türkiye, China and all non-EU countries by HS chapter, euros and 100 kg, yearly 2005–2025 (fixed EU27_2020 aggregate to 2020, reporter EU from 2020) and monthly to October 2026 (`raw_comext_eu_imports.csv`, `fetch.py --comext`). This was the panel's main ask for two rounds.
+- **What it showed.** In 2022–25 Turkey's share of the EU's non-fuel imports from outside the EU fell 8.6% by weight and rose 7.3% by value (chapters weighted by 2022 sales); in 2019–22 it rose both ways. Clothing and household textiles (61–63) lost both ways: 9.83% → 6.16% by weight, 11.5% → 8.5% by value, while Turkey's premium per kilo over non-Chinese rivals went 17.9% → 42.3% (the highest since 2005). The clothing rule fitted to 2007–22 predicted −12.1% for 2022–25. China's rise accounts for only part (share of non-Chinese supply 14.5% → 9.6%).
+- **v9:** post-2022 half rebuilt on these data (product-group and clothing charts replaced the quarterly and start-year charts); claim: the sharpest loss is a price loss in clothing. **Round 9: 7.76** (tutor 8.2, finance 7.8, economist 6.8, fact-checker 8.4, designer 7.6). Labelling mismatches (log trends quoted as percentages; an unnamed 1998–2022 window; a count resting on a 0.01-point rise; "a third" for 37.3%); weight-only measures; 2022 an extreme base.
+- **v10:** value beside weight; clothing chart as indices; the 2019 base; premium by chapter and at a fixed mix; premium against the real lira in levels and changes; freight as an untested rival; two-leg disproof test. **Round 10: 7.82** (7.8, 7.8, 7.3, 8.4, 7.8). Mismatches: "2022 was the share's high point" (false for clothing), alt text, value changes from undisplayed two-decimal shares, 14% × 37.3% ≠ 5.3. The economist and finance reviewer showed the page's own price measure explains only about a quarter of the clothing loss (elasticity −0.4 to −0.6), so "price loss" is the wrong label; plan for v11 in `ops/current.md`.
+- Shared code: charts.json series may carry their own label format (`"fmt": {"dec": 2}`), in build.py and templates/assets/site.js; not yet copied to `docs/assets/` (a draft build had copied run 31's site.js there; restored before committing).
+- `_review/lira-and-exports/` (v9, v10, scores.md), `ops/site-feedback.md`, `ops/topics.md`, `ops/lessons.md`, the piece's notes.md and `ops/current.md` updated. Nothing under `docs/` changed except `docs/data/lira-and-exports/` (the piece is a draft).
+
+**Review scores.** Rounds 9 and 10: 7.76, 7.82 (bar: average 9.0, none below 8.0, no mismatch). Not published; 10 rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Used shares by weight as the stand-in for volume and the residual "all non-EU suppliers except Türkiye and China" as the rival price, and said so on the page.
+- Dropped the carpet earthquake test from the page: the only sources found for where carpets and clothing are made were news reports, not data.
+- Kept the quarterly and start-year files as supporting downloads (described in SOURCES.md) after their charts left the page.
+- Stopped after two rounds, as in earlier runs, leaving v11 (with partner-level and HS6 Comext data) to the next run.
+- Pushed to `main` (the prompt's instruction) and to the session branch (`claude/zen-ritchie-g1zhl9`).
+
+**Failed or not found.** Comext's monthly `time` parameter takes `YYYY-MM` (not `YYYYMM` or `YYYYMnn`); months not yet published answer 400 or 500. Reporter `EU27_2020` with partner `EXT_EU27_2020` is served only to 2020.
+
+**Needs Ege.** Nothing is blocked. As before: a unit-labour-cost or producer-price real lira (or Turkish sector wages) from the central bank's EVDS or TurkStat would need a key or a portal you register for yourself; reviewers have asked for it in six rounds.

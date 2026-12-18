@@ -194,3 +194,26 @@ Main points:
 - **Tutor (8.2):** standfirst "most in clothing" not supported by the fair 2007–22 fit (5.2%, t 1.7); causal wording ("taking 4.6% off", "the lira's part", "China took share"); write "Hypothesis" in the claim; fixed-mix premium 19.0% to 45.7%; the overall disproof test cannot be checked for about ten years.
 - **Fact-checker (8.4):** see mismatches.
 - **Designer (7.6):** clothing chart labels 17.9% and 9.83% overlap at 2022 up to 768px; lead chart phone annotation clipped at 320 and drops "+24.5%"; three section headings sit straight on chart titles (move first paragraph above); text lines 87–94 characters; Evidence cell has no subject; 2022–25 bars should be the dark ones; peers desktop labels lack %; uneven x ticks; 18 phone screens.
+
+v10 (same run) answered round 9: value shares beside weight (sales-weighted −8.6% by weight, +7.3% by value; groups chart by weight and value); clothing chart as indices, 2022 = 100; the 2019 base (clothing share −29.2%, premium 24.5% to 42.3%, real lira dearer in 2019; peers from 2019); premium by chapter and at a fixed mix; premium against the real lira in levels (t 0.5) and changes (t 2.7); freight named as an untested rival; trends as percentages; two-leg disproof test on clothing; "Hypothesis" in the claim.
+
+## Round 10 (18 December 2026, run 33, v10)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.8 |
+| Finance professional | 7.8 |
+| Sceptical academic economist | 7.3 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.82** |
+
+Not published. Over 100 figures recomputed (fact-checker) and every regression rebuilt (economist, tutor, finance): no figure wrong against the data. **Mismatches (blocking):** "2022 was the share's high point" is false for the clothing share the paragraph discusses (10.08% in 2021; 11–12.7% in 2005–07); the clothing chart's alt text says the share "rises to 100 in 2022" (102.5 in 2021); value changes computed from two-decimal shares the page does not show (clothing −26.0% beside 11.5% → 8.5%, which redoes to −26.1%; machinery +10.5%, unrounded +10.3%; steel 3.6% against 3.5%); "14% of sales … 5.3 points of 8.6%" redoes to 5.2; "the rule on that share gives 6.9% (t 2.5)" is the in-sample 2007–25 fit beside an out-of-sample 5.2% (2007–22 gives 3.2%, t 1.0); 2019–22 sentence says 2022 weights but uses 2019's.
+
+Main points:
+- **Economist (7.3) and finance (7.8): the "price loss" label is not supported by the page's own price measure.** Regressing yearly changes in the clothing share by weight on changes in (1 + premium), 2006–22 or 2006–25, gives an elasticity of −0.4 to −0.64; the 20.7% relative-price rise then predicts about −11%, against −37.3%. Price explains about a quarter of the loss; matching it needs an elasticity near 2.5. Turkey's own euro price rose only 8.5% (below EU HICP +11.8%) against a 24.5% real appreciation, so exporters absorbed most of it (margin squeeze), and half or more of the premium move is rivals getting cheaper (−10.1%). Suggested restatement: "a loss of volume far larger than price explains" (candidates: capacity leaving Turkey, buyers diversifying, margins squeezed). The disproof test on levels is close to an identity (unit value = value/kg) and mislabels outcomes; test changes against the slope, or value shares by chapter. Clothing rule by start year: 1.4% (t 0.4) from 2010, 5.8% from 2006: give the range, drop "close to the overall estimate". EU "dearer and lighter" depends on base: from 2019 the share rose by weight (+4.5%) and value (+13.1%). "From 2019 Turkey does not stand out" is contradicted by its own rule (predicted +4.6%, actual −3.7%). Rivals' price is a mix-sensitive residual (UK, Morocco, Bangladesh…): needs partner-level Comext.
+- **Tutor (7.8):** lead-chart title invites a causal reading while the 1998–2022 rule expected −0.2%; unit value is not price: HS6/CN8 unit values on fixed weights (same Comext dataset) would settle mix and should be the strongest objection; dropping 2018 and 2021 together gives 3.3% (t 1.6): say the significance rests on the two crises; plain glosses for "the rule" and "t-statistic"; a quicker test for the 4% claim.
+- **Designer (7.8):** strip numbers not introduced (say 6.16% is 2025's share; 5.71% in Jan–Oct 2026); lead-chart phone annotation (clips at 320, drops +24.5%, band line through 122.0 and 55.0); peers desktop labels lack %; uneven x ticks and no 2022 marker on the clothing chart; move Data and method below Findings to shorten the path to the charts on phones (second chart at 5,326px at 320); 33 screens at 320.
+- **Fact-checker (8.4):** see mismatches; "Europe's" should be "the EU's (from outside the EU)".
+
+Lesson: new data (Comext) lifted the fact-checker and designer and kept the average flat (7.76, 7.82). Every round since 7 has found the page's own data contradicting the post-2022 hypothesis of the moment (lagged lira, location, price loss). v11 should describe the clothing loss as a volume loss far larger than its price explains, test that with the share-on-premium slope, and not name a cause the files cannot test.

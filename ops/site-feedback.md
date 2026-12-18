@@ -383,3 +383,11 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - A chart's source line and CSV link sit on one line on some charts and on two on others (tutor and designer, round 8): make it one pattern.
 - A label for a point where two lines meet is not attached to either series (designer, round 8).
 - Opinions: "close to something I would show a colleague" (economist); "above the usual standard; dense" (fact-checker); "weakness is density, not credibility" (designer); "consensus on the desks; the original part is the weakest-supported" (finance).
+
+## From lira-and-exports round 9 (run 33, 18 December 2026)
+- Lead-chart phone annotation: "share −12.0%" runs 12–16px past the SVG at 390 and 320 and drops "lira +24.5%"; at 768 and 1024 the two band labels overlap by 5px (designer, rounds 3 to 9). Still the top shared chart fix.
+- Uneven x ticks on line charts (1995, 2000, 2004…; 2005, 2008, 2010…) (designer, tutor, round 9; earlier rounds too).
+- Body text lines of 87–94 characters at 1440 and 768 (designer): the approved design fixes the column; noted, not acted on.
+- Peers-style two-series bars print % on phones but not on desktop (designer, rounds 6 to 9).
+- Footer: straight apostrophe in "author's" where the page uses curly ones (designer). Kept: the footer line is fixed word for word by the owner's brief.
+- Opinions: "unusually honest work" (tutor); "better than most sell-side notes on the lira; the four-part strip is a real asset" (finance); "careful and transparent; the care goes into precision more than into testing how far the answer moves" (economist); "numbers unusually solid" (fact-checker); "serious, checkable work let down by finish on phones" (designer).
