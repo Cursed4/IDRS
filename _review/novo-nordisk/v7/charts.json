@@ -1,0 +1,261 @@
+{
+ "lead": "mat",
+ "charts": [
+  {
+   "id": "mat",
+   "type": "line",
+   "title": "Novo's 12-month obesity sales per patient-year have fallen in every quarter since the end of 2024, to about DKK {{v:mat_ppy_last}}",
+   "sub": "Obesity sales ÷ obesity people reached, both over the 12 months to each quarter, DKK per patient-year, Q4 2024 to Q3 2026. In kroner; 2026 quarters exclude the one-off US provision reversal.",
+   "source": "Novo Nordisk, financial reports for 2025 and Q1 to Q3 2026 (people reached, moving annual totals) and financial workbooks (obesity sales by quarter); per-patient-year figures computed here. Fetched 18 Dec 2026.",
+   "alt": "Line chart of Novo Nordisk's obesity sales per patient-year of supply, 12 months to each quarter: falling every quarter from {{v:mat_ppy_first}} kroner in the 12 months to Q4 2024 to {{v:mat_ppy_sep25}} to Q3 2025 and {{v:mat_ppy_last}} to Q3 2026.",
+   "file": "chart_obesity_mat.csv",
+   "x": "quarter",
+   "series": [
+    {
+     "col": "sales_per_patient_year_dkk",
+     "name": "DKK per patient-year"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "thousands": true
+   },
+   "ybase": 0
+  },
+  {
+   "id": "obesity",
+   "type": "bar",
+   "title": "On Novo's yearly figures at constant exchange rates, obesity sales per patient-year rose {{v:obpp_23_abs}}% in 2023, then fell {{v:obpp_24_abs}}% and {{v:obpp_25_abs}}%",
+   "sub": "(1 + obesity sales growth at constant exchange rates) ÷ (1 + growth in obesity patients reached) − 1, per cent. Patient-years grew {{v:obpat_g23}}%, {{v:obpat_g24}}% and {{v:obpat_g25}}%; sales {{v:obsal_g23}}%, {{v:obsal_g24}}% and {{v:obsal_g25}}%. 2023 and 2024 rest on counts rounded to 0.1 million.",
+   "source": "Novo Nordisk, Annual Report 2023 (obesity sales growth, p34), Annual Report 2024 (patients reached by product area, p75; obesity sales growth, p33) and Annual Report 2025 (patient growth, p52; sales growth, p15); per-patient-year change computed here. Fetched 18 Dec 2026.",
+   "alt": "Bar chart of the yearly change in Novo Nordisk's obesity sales per patient-year: 2023 {{v:obpp_23}} per cent, 2024 {{v:obpp_24}} per cent, 2025 {{v:obpp_25}} per cent.",
+   "file": "chart_obesity_per_patient.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "sales_per_patient_year_change_pct",
+     "name": "Sales per patient-year"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%",
+    "plus": true
+   },
+   "ybase": 0,
+   "highlight": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "wegovy",
+   "type": "bar",
+   "title": "In the US in Q3 2026, a Wegovy pill prescription brought in about DKK {{v:per_pill}}, {{v:pill_vs_sc_pct}}% of an injection's {{v:per_sc}}",
+   "sub": "US sales of each form in Q3 2026 divided by US prescriptions (sold units) in the quarter, DKK, rounded to the nearest 10. Novo prints the counts rounded (about {{v:sc_rx}} million injections, {{v:pill_rx}} million pills), so the figures lie in {{v:per_sc_lo}}–{{v:per_sc_hi}} and {{v:per_pill_lo}}–{{v:per_pill_hi}}.",
+   "source": "Novo Nordisk, financial workbook Q3 2026 (US sales of Wegovy injectable and pill) and Q3 2026 investor presentation, slide 9 (prescriptions, IQVIA and Novo estimates); per-prescription figures computed here. Fetched 18 Dec 2026.",
+   "alt": "Bar chart of Novo Nordisk's US sales per Wegovy prescription in the third quarter of 2026: injection about {{v:per_sc}} kroner, pill about {{v:per_pill}} kroner.",
+   "file": "chart_wegovy_us.csv",
+   "x": "label",
+   "xm": "short",
+   "series": [
+    {
+     "col": "dkk_per_prescription",
+     "name": "DKK per prescription"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "thousands": true
+   },
+   "highlight": [
+    1
+   ]
+  },
+  {
+   "id": "mix",
+   "type": "bar",
+   "title": "GLP-1 drugs for diabetes made {{v:mix_glp1}}% of Novo's 2025 sales and obesity drugs {{v:mix_obesity}}%",
+   "sub": "Share of net sales by product group, fiscal year 2025, per cent.",
+   "source": "Novo Nordisk, financial workbook Q4 2025 (sales by business segment, sum of the four quarters of 2025). Fetched 18 Dec 2026.",
+   "alt": "Bar chart of Novo Nordisk's 2025 sales by product group: GLP-1 for diabetes {{v:mix_glp1}}%, obesity {{v:mix_obesity}}%, insulin {{v:mix_insulin}}%, rare disease {{v:mix_rare}}%, other diabetes care {{v:mix_other}}%.",
+   "file": "chart_mix_2025.csv",
+   "x": "label",
+   "xm": "short",
+   "series": [
+    {
+     "col": "share_of_sales_pct",
+     "name": "Share of 2025 sales"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   },
+   "highlight": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "regions",
+   "type": "line",
+   "title": "In Q3 2026 Novo's US sales were DKK {{v:us_26q3}}bn and its sales elsewhere {{v:io_26q3}}bn",
+   "sub": "Net sales by region, DKK billion a quarter, Q1 2023 to Q3 2026, on Novo's 2025 regional structure (International Operations includes Canada). 2026 quarters exclude the one-off US provision reversal.",
+   "source": "Novo Nordisk, financial workbooks Q4 2025 (quarters of 2023 to 2025, restated) and Q1 to Q3 2026 (adjusted sales by area). Fetched 18 Dec 2026.",
+   "alt": "Line chart of Novo Nordisk's quarterly sales in US Operations and International Operations from 2023 to the third quarter of 2026. US sales rose from {{v:us_23q1}} billion kroner in Q1 2023 to a peak of {{v:us_peak}} billion in {{v:us_peak_q}} and were {{v:us_26q3}} billion in Q3 2026; International Operations rose from {{v:io_23q1}} billion to {{v:io_26q3}} billion.",
+   "file": "chart_regions.csv",
+   "x": "quarter",
+   "series": [
+    {
+     "col": "us_operations_dkk_bn",
+     "name": "US Operations"
+    },
+    {
+     "col": "international_operations_dkk_bn",
+     "name": "International Operations"
+    }
+   ],
+   "yfmt": {
+    "dec": 1
+   },
+   "ybase": 0
+  },
+  {
+   "id": "returns",
+   "type": "line",
+   "title": "Novo's return on capital fell from {{v:roic_2023}}% to {{v:roic_2025}}%; without unfinished plant and the Catalent premium, only from {{v:orgp_2023}}% to {{v:orgp_2025}}%",
+   "sub": "Operating profit after tax as a share of average net operating assets, per cent, 2021 to 2025. Dashed lines: the same with plant under construction taken out of the assets (from 2022), and with the Catalent sites' know-how (at carrying value), goodwill (DKK {{v:cat_gw}}bn) and other intangible assets also taken out (from 2023; approximate).",
+   "source": "Novo Nordisk, Annual Reports 2023 to 2025 (return on invested capital; net operating assets; property, plant and equipment note; final purchase price allocation for the fill-finish sites); dashed lines computed here. Fetched 18 Dec 2026.",
+   "alt": "Line chart of Novo Nordisk's return on invested capital, 2021 to 2025: {{v:roic_2021}}, {{v:roic_2022}}, {{v:roic_2023}}, {{v:roic_2024}} and {{v:roic_2025}} per cent. Without plant under construction: {{v:prod_2022}}, {{v:prod_2023}}, {{v:prod_2024}}, {{v:prod_2025}} per cent from 2022. Without construction and the Catalent premium: {{v:orgp_2023}}, {{v:orgp_2024}}, {{v:orgp_2025}} per cent from 2023.",
+   "file": "chart_returns.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "roic_pct_novo",
+     "name": "Return on invested capital"
+    },
+    {
+     "col": "return_excl_construction_pct",
+     "name": "Without construction",
+     "style": 3
+    },
+    {
+     "col": "return_excl_construction_and_catalent_premium_pct",
+     "name": "Without construction or Catalent premium"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "ybase": 0
+  },
+  {
+   "id": "bridge",
+   "type": "bar",
+   "title": "Of the DKK {{v:br_total}}bn added to net operating assets in 2023–25, {{v:br_construction}}bn is unfinished plant and {{v:br_intangibles}}bn intangible assets and goodwill",
+   "sub": "Change in net operating assets from the end of 2023 to the end of 2025, DKK billion, by component, computed from the year-end figures as shown: construction {{v:bs_auc23}} to {{v:bs_auc25}}; plant in use (including the Catalent plants and leased property) {{v:bs_use23}} to {{v:bs_use25}}; intangible assets and goodwill {{v:bs_int23}} to {{v:bs_int25}}; the rest is working capital, provisions and tax.",
+   "source": "Novo Nordisk, Annual Reports 2023 and 2025 (ROIC denominator tables; property, plant and equipment notes); differences computed here. Fetched 18 Dec 2026.",
+   "alt": "Bar chart of the change in Novo Nordisk's net operating assets from 2023 to 2025: plant under construction plus {{v:br_construction}} billion kroner, plant in use plus {{v:br_plant}} billion, intangible assets and goodwill plus {{v:br_intangibles}} billion, working capital and other plus {{v:br_other}} billion.",
+   "file": "chart_asset_bridge.csv",
+   "x": "label",
+   "xm": "short",
+   "series": [
+    {
+     "col": "change_2023_to_2025_dkk_bn",
+     "name": "Change, DKK bn"
+    }
+   ],
+   "yfmt": {
+    "dec": 1
+   },
+   "highlight": [
+    0,
+    2
+   ]
+  }
+ ],
+ "spark": {
+  "file": "chart_returns.csv",
+  "x": "year",
+  "col": "roic_pct_novo",
+  "name": "Return on invested capital, %",
+  "fmt": {
+   "dec": 1,
+   "suffix": "%"
+  }
+ },
+ "datasets": [
+  {
+   "file": "quarterly_figures.csv",
+   "label": "Novo Nordisk quarterly figures: sales by product and region, profit, capital spending",
+   "note": "Q1 2021 to Q3 2026, CSV"
+  },
+  {
+   "file": "annual_report_figures.csv",
+   "label": "Figures typed from the annual reports and presentations, with page numbers",
+   "note": "2021 to 2026, CSV"
+  },
+  {
+   "file": "chart_obesity_mat.csv",
+   "label": "Obesity sales per patient-year, 12 months to each quarter",
+   "note": "2024 to 2026, CSV"
+  },
+  {
+   "file": "obesity_people_reached_mat.csv",
+   "label": "Obesity people reached, 12-month totals, from the quarterly reports",
+   "note": "2024 to 2026, CSV"
+  },
+  {
+   "file": "chart_obesity_per_patient.csv",
+   "label": "Obesity patients reached and sales growth",
+   "note": "2024 and 2025, CSV"
+  },
+  {
+   "file": "chart_asset_bridge.csv",
+   "label": "Change in net operating assets by component",
+   "note": "2023 to 2025, CSV"
+  },
+  {
+   "file": "products_2025.csv",
+   "label": "Sales by product",
+   "note": "2025, CSV"
+  },
+  {
+   "file": "chart_returns.csv",
+   "label": "Return on invested capital, without construction, without Catalent",
+   "note": "2021 to 2025, CSV"
+  },
+  {
+   "file": "chart_regions.csv",
+   "label": "Sales by region",
+   "note": "quarterly, 2023 to 2026, CSV"
+  },
+  {
+   "file": "chart_wegovy_us.csv",
+   "label": "US sales per Wegovy prescription",
+   "note": "Q3 2026, CSV"
+  },
+  {
+   "file": "us_gross_to_net.csv",
+   "label": "US sales at list price and after discounts",
+   "note": "2023 to 2025, CSV"
+  },
+  {
+   "file": "balance_2026q3.csv",
+   "label": "Balance sheet at 30 September 2026 and net operating assets",
+   "note": "CSV"
+  },
+  {
+   "file": "share_price.csv",
+   "label": "Share price and shares in issue",
+   "note": "2025 and 2026, CSV"
+  },
+  {
+   "file": "chart_mix_2025.csv",
+   "label": "Sales by product group",
+   "note": "2025, CSV"
+  }
+ ]
+}

@@ -3,14 +3,14 @@ title: Novo Nordisk: more patient-years, less money for each
 short_title: Novo Nordisk
 topic: Pharmaceuticals
 standfirst: In the year to September 2026 Novo Nordisk supplied {{v:mat_pat_g}}% more patient-years of its obesity medicines than a year earlier, but sold only {{v:mat_sales_g}}% more in kroner. Its return on capital more than halved between 2023 and 2025, mostly because of plant not yet running and the price it paid for plants it bought. What that capacity earns depends on price, and the forecast here is that the price falls will run on.
-summary: The Danish maker of Ozempic and Wegovy. Its obesity sales per patient-year of supply have fallen on a 12-month basis in every quarter since 2024, by {{v:mat_yoy}}% in kroner in the year to September 2026, while its return on capital fell from {{v:roic_2023}}% in 2023 to {{v:roic_2025}}% in 2025 as it bought and built capacity.
-description: Novo Nordisk from its own reports: what it sells, what a patient-year of its obesity medicines brings in each quarter, five years of figures, why its return on capital fell (unfinished plant, the Catalent sites, acquired research), and dated tests for 2027.
+summary: The Danish maker of Ozempic and Wegovy. Its obesity sales per patient-year of supply have fallen on a 12-month basis in every quarter since the end of 2024, by {{v:mat_yoy}}% in kroner in the year to September 2026, while its return on capital fell from {{v:roic_2023}}% in 2023 to {{v:roic_2025}}% in 2025 as it bought and built capacity.
+description: Novo Nordisk from its own reports: what it sells, what a patient-year of its obesity medicines brings in, five years of figures, why its return on capital fell (unfinished plant, the Catalent sites, acquired research), and dated tests for 2027.
 claim: Novo's obesity sales per patient-year will keep falling: in 2027 they will be **at least {{v:test_line}}% lower** than in 2026 at constant exchange rates. Our hypothesis: prices within each form and market keep falling (cash sales, Medicare, patent expiries), on top of the shift to the cheaper pill.
 evidence: Obesity sales per patient-year fell **{{v:obpp_25_abs}}%** in 2025 at constant rates, and **{{v:mat_yoy}}%** in kroner in the year to September 2026. A US Wegovy pill prescription brought in **{{v:pill_vs_sc_pct}}%** of an injection's sales in Q3 2026.
-objection: The falls are mix: launches, the pill and cheaper markets. Once that settles, prices per form hold and the fall slows to single digits.
-reply: Mix is real but small: the pill's share of US Wegovy prescriptions rising to {{v:mix_share_to}}% would cut group sales per patient-year about {{v:mix_eff_group}}%. The {{v:test_line}}% line needs prices to fall too.
-disproof: Novo's Annual Report 2027 (early 2028) showing obesity sales per patient-year down less than {{v:test_line}}% on 2026 at constant rates. Early sign: the same measure over the 12 months to June 2027, from its Q2 2027 report, down less than {{v:test_line}}%.
-disproof_short: Novo's 2027 annual report showing obesity sales per patient-year down less than {{v:test_line}}% on 2026 at constant rates (2025: −{{v:obpp_25_abs}}%).
+objection: The falls are mix: launches, the pill and cheaper markets. Once that settles, prices per form hold, and the fall slows to about a tenth.
+reply: On 2026's average pill share, mix gives about {{v:mix_avg_group}}%; cheaper markets add a few points. The {{v:test_line}}% line needs prices within forms to fall too, and a mix-free test comes first.
+disproof: Novo's Annual Report 2027 (early 2028) showing obesity sales per patient-year down less than {{v:test_line}}% on 2026 at constant rates. Earlier and free of mix: US Wegovy injection sales per prescription in Q3 2027 down less than {{v:inj_line}}% on Q3 2026 (DKK {{v:per_sc}}) at constant rates.
+disproof_short: Novo's 2027 annual report showing obesity sales per patient-year down less than {{v:test_line}}% on 2026 at constant rates, or US Wegovy injection sales per prescription down less than {{v:inj_line}}% in Q3 2027.
 questions: Why has Novo Nordisk's return on capital fallen? | How much does Novo earn per patient-year of Wegovy?
 status: draft
 published: 2026-12-18
@@ -18,7 +18,7 @@ published: 2026-12-18
 
 ## What it sells and to whom
 
-Novo Nordisk, based in Bagsværd near Copenhagen, makes medicines for diabetes and obesity, and a smaller range for rare blood and hormone disorders. {{v:sema_share}}% of its 2025 sales came from one molecule, semaglutide, sold as Ozempic (a weekly injection for type 2 diabetes), Rybelsus (a tablet for diabetes, now joined by the Ozempic pill) and Wegovy (a weekly injection for weight loss, and since 2026 a daily pill, launched in the US in the first quarter and in other markets from the second). Insulin, its business for a century, is now {{v:mix_insulin}}% of sales.
+Novo Nordisk, based in Bagsværd near Copenhagen, makes medicines for diabetes and obesity, and a smaller range for rare blood and hormone disorders. {{v:sema_share}}% of its 2025 sales came from one molecule, semaglutide, sold as Ozempic (a weekly injection for type 2 diabetes), Rybelsus (a tablet for diabetes, re-launched in the US as the Ozempic pill) and Wegovy (a weekly injection for weight loss, and since 2026 a daily pill, launched in the US in the first quarter and in other markets from the second). Insulin, its business for a century, is now {{v:mix_insulin}}% of sales.
 
 Its buyers are health systems, insurers and patients. In the US, which took {{v:us_share_25}}% of 2025 sales, prices are set in contracts with insurers and pharmacy-benefit managers, and increasingly by cash sales direct to patients. Elsewhere governments mostly set or negotiate them.
 
@@ -32,29 +32,31 @@ The gross margin was {{v:gm_25}}% in 2025 ({{v:gm_24}}% in 2024). Novo attribute
 
 ## What a patient-year brings in
 
-Novo's "people reached" (earlier "patients reached") divides the volume it sells, plus samples and donations, by a year's dose of each product, so it measures supply in patient-years, not people. Each quarterly report gives it as a 12-month total, and the lead chart divides Novo's obesity sales over the same 12 months by it. In the year to September 2026, Novo says, people reached with its obesity medicines rose {{v:mat_pat_g_printed}}%, while obesity sales rose {{v:mat_sales_g}}% in kroner: {{v:mat_yoy}}% less per patient-year.
+Novo's "people reached" (earlier "patients reached") divides the volume it sells, plus samples and donations, by a year's dose of each product, so it measures supply in patient-years, not people. Each quarterly report gives it as a 12-month total, and the lead chart divides Novo's obesity sales over the same 12 months by it. In the year to September 2026, Novo says, people reached with its obesity medicines rose {{v:mat_pat_g_printed}}%, while obesity sales rose {{v:mat_sales_g}}% in kroner, from DKK {{v:mat_sales_sep25}}bn to {{v:mat_sales_last}}bn: {{v:mat_yoy}}% less per patient-year. With the counts printed to 0.1 million, the latest value lies between DKK {{v:mat_ppy_last_lo}} and {{v:mat_ppy_last_hi}}.
 
-Two cautions. A 12-month total keeps falling for some quarters after a single drop, so seven falls are not seven separate readings, and Novo publishes no single-quarter counts. And the chart is in kroner, so a weaker dollar pulls it down; a 5% move in the dollar shifts it by about three points.
+Two cautions. A 12-month total keeps falling for some quarters after a single drop, so seven falls are not seven separate readings; Novo publishes no single-quarter counts, and the fall may already have slowed within 2026. And the chart is in kroner, so a weaker dollar pulls it down; a 5% move in the dollar moves it by about 3%.
 
 {{chart:obesity}}
 
-The 2023 and 2024 figures rest on rounded counts ({{v:obpp_23_lo}}% to {{v:obpp_23_hi}}%; {{v:obpp_24_lo}}% to {{v:obpp_24_hi}}%), and samples entered the measure in 2024 without restating 2023, which Novo calls immaterial. The reports do not explain the 2023 rise. Diabetes went the other way in 2025: {{v:dpp_25}}% per patient-year, as sales of cheap human insulin fell.
+The 2023 and 2024 figures rest on rounded counts ({{v:obpp_23_lo}}% to {{v:obpp_23_hi}}%; {{v:obpp_24_lo}}% to {{v:obpp_24_hi}}%), and samples and donations were added to the measure in 2024 without restating 2023, which Novo calls immaterial. The reports do not explain the 2023 rise. Diabetes went the other way in 2025: {{v:dpp_25}}% per patient-year, as sales of cheap human insulin fell.
 
 Three things lie behind the obesity falls. The first is new markets: Wegovy launched in {{v:new_mkts}} of them in 2025, and the US share of Novo's obesity sales fell from {{v:us_ob_share_25}}% in 2025 to {{v:us_ob_share_9m26}}% in the first nine months of 2026. The second is form and channel.
 
 {{chart:wegovy}}
 
-The pill made {{v:pill_rx_share_pct}}% of US Wegovy prescriptions in the third quarter of 2026 and {{v:pill_sales_share_pct}}% of the sales. Novo says about {{v:selfpay}}% of pill prescriptions so far in 2026 were paid in cash and about {{v:highdose}}% were for the two highest doses.
+The pill made {{v:pill_rx_share_pct}}% of US Wegovy prescriptions in the third quarter of 2026 and {{v:pill_sales_share_pct}}% of the sales. Novo says about {{v:selfpay}}% of pill prescriptions so far in 2026 were self-pay and about {{v:highdose}}% were for the two highest doses.
 
 The third is patents. Novo gives the evidence for diabetes, not obesity, so it is indirect: where semaglutide's patent has expired, Canada among them, Novo says prices fell {{v:loe_price_lo}}% to {{v:loe_price_hi}}% in 2026, and its weekly diabetes injections there sold {{v:early_loe_h1_abs}}% less in the first half than a year earlier; where it still holds (mainly Europe, Oceania, Japan and Mexico) they sold {{v:late_loe_h1_abs}}% more.
 
 > **Hypothesis.** Prices within each form and market keep falling, through cash sales, the Medicare pilot and patent expiries, on top of the shift to the pill and cheaper markets, so sales per patient-year keep falling after the launches mature.
 
-The rival says the falls are mix: launches, starter doses, the pill and cheaper markets. Once they settle, prices per form hold and the fall slows. Mix keeps working even then, but slowly. If the pill's share of US Wegovy prescriptions rose from {{v:pill_rx_share_pct}}% to {{v:mix_share_to}}% with each form at its third-quarter price, US Wegovy sales per prescription would fall about {{v:mix_eff_abs}}%; as US Wegovy was {{v:usw_share}}% of Novo's obesity sales in that quarter, that is about {{v:mix_eff_group}}% for the group. A continuing shift to cheaper markets adds a few points more.
+The rival says the falls are mix, and mix keeps working only slowly once launches settle. Valuing each quarter's US sales at third-quarter prices per prescription, the pill was roughly {{v:pill_sh_q1}}%, {{v:pill_sh_q2}}% and {{v:pill_sh_q3}}% of US Wegovy prescriptions in the first three quarters of 2026 (an estimate; Novo printed the counts only for the third). If its 2027 average reached {{v:mix_share_to}}% against about {{v:pill_sh_avg}}% in 2026, with each form at its third-quarter price, US Wegovy sales per prescription would fall about {{v:mix_avg_us}}%; as US Wegovy was {{v:usw_share}}% of Novo's obesity sales in that quarter, that is about {{v:mix_avg_group}}% for the group.
 
-So the rival predicts a fall of about a tenth or less in 2027; the hypothesis, which adds falling prices, predicts one like 2024's and 2025's, about a fifth. The {{v:test_line}}% line sits between. A fall of {{v:test_line}}% or more could still come from price cuts Novo makes to win volume, which the hypothesis includes. Each quarterly report in 2027 gives an interim reading.
+A continuing shift to cheaper markets adds a few points, so the rival predicts a fall of about a tenth in 2027. The hypothesis adds falling prices within forms. The {{v:test_line}}% line sits between, but not by much, so a fall of 10% to 15% would be a narrow result for the rival rather than a clean one.
 
-**Biases, and which way they push.** Novo converts volume into patient-years "in accordance with the dose strength of the product" and does not say how starter doses count, so a shift in the dose mix could move the measure either way without any change in price. The annual test uses Novo's adjusted sales at constant rates, which exclude the 2026 reversal; if Novo publishes no adjusted obesity growth for 2026, the test takes out the DKK {{v:rev_ob}}bn of the reversal booked in obesity; and if Novo changes how it counts people reached, as it did in 2024, the test uses the figures as reported and says so.
+The cleaner test is free of mix: the price of one form in one market. US Wegovy injection sales per prescription were about DKK {{v:per_sc}} in the third quarter of 2026. If they are at least {{v:inj_line}}% lower in the third quarter of 2027 at constant exchange rates, prices within a form are falling, as the hypothesis says; if not, the rival gains. That reading needs Novo to print its prescription counts again, as it did on slide 9 of its Q3 2026 presentation.
+
+**Biases, and which way they push.** Novo converts volume into patient-years "in accordance with the dose strength of the product" and does not say how starter doses or the higher Wegovy HD dose (7.2 mg, launched in the US in April 2026) count. If a higher dose counts as more patient-years, its spread lowers sales per patient-year with no change in price, which favours the claim; samples and starter offers do the same. The annual test uses Novo's adjusted sales at constant rates, which exclude the 2026 reversal; if Novo publishes no adjusted obesity growth, the test takes out the DKK {{v:rev_ob}}bn of the reversal booked in obesity.
 
 ## Five years of financials
 
@@ -78,7 +80,7 @@ Operating profit after tax rose from DKK {{v:nopat_2023}}bn in 2023 to {{v:nopat
 
 Little of the extra capital is plant Novo built and finished: only DKK {{v:auc_tr_24}}bn (2024) and {{v:auc_tr_25}}bn (2025) of construction moved into use. The rest is three things:
 
-- **Plant still being built**, DKK {{v:auc_2025}}bn at the end of 2025, for active ingredients, aseptic filling, finished products and packaging.
+- **Plant still being built**, DKK {{v:auc_2025}}bn at the end of 2025, which Novo's report says is for active ingredients, aseptic production, finished products and packaging.
 - **The former Catalent sites**, three working fill-finish plants bought in December 2024 from Novo Holdings, Novo's controlling shareholder, which had acquired Catalent. Of the final price of DKK {{v:cat_price}}bn, {{v:cat_ppe}}bn was plant; most of the rest was know-how and goodwill. Novo's accounts say the valuation reflected "the current shortage of fill-finish capacity".
 - **Acquired research**: DKK {{v:intang_25}}bn of intangible assets bought in 2025, mainly the biotech company Akero.
 

@@ -222,3 +222,14 @@
 - **A test's timing must be worked out from the regression's own leads and lags**, not from the calendar of events.
 - **Panels with time effects identify cross-country differences within each quarter.** With quarter dummies, a country-quarter panel is not a "within-country" design; say what varies, scale bounds to the cross-country gap, and use t(G−1) for G clusters.
 - **Do not lean a reply on one pair of countries or on a bound the page itself calls biased**; reviewers find both at once.
+
+## Novo Nordisk (run 40)
+- **novonordisk.com serves everything to the shell**: annual reports, quarterly financial workbooks (xlsx; the 2026 ones store whole kroner, older ones DKK million) and investor presentations, all linked from `/investors/financial-results.html`. The full quarterly **financial reports** (company announcements, with the "people reached" table) are PDFs on `ml-eu.globenewswire.com/Resource/Download/<uuid>` (the link is in the news page's `downloadPDF(...)` call) or `via.ritzau.dk/files/...`; both serve the shell. Share prices: the weekly buy-back announcements (Ritzau) give daily average prices; api.nasdaq.com does not connect. lilly.com, investor.lilly.com, tsmc.com and investor.tsmc.com answer 403.
+- **Use final, not provisional, purchase price allocations**: the AR2025 note prints both columns side by side; round 2 was blocked by the provisional one.
+- **Generate or assert every SOURCES.md line that states a number or a method**: two rounds (3 and 5) were blocked by a SOURCES.md line describing an older version of the script. `analyse.py` now asserts the key constants appear in SOURCES.md and stale ones do not.
+- **Do not edit content, data or scripts while a round is running**: the round-2 fact-checker saw half-updated files.
+- **Python's `:.0f` rounds half to even** (36.5 → "36", 21.5 → "22"): use Decimal ROUND_HALF_UP (`_r()` in the Novo script) for every printed bound.
+- **A return "without X" must say what X is**: removing the whole Catalent price (incl. working plant) said "held up"; removing only the premium at carrying value says "fell far less". Reviewers recompute both.
+- **A volume measure in an ESG table can carry a price test** ("patients reached" = volume ÷ annual dose), but it is a 12-month total: say that consecutive falls are not independent, and give tests on the company's constant-currency basis, not in kroner.
+- **The rival must be sized before the line is set**: rounds 2–5 were held down by lines (10%, then 15%, then 20%) that the rival also passed or the hypothesis only just reached. Size each reading's prediction, then put the line between them.
+- Scores: 6.84, 7.24, 7.90 (SOURCES line), 7.74 (clean), 7.96 (SOURCES line), round 6 in progress.

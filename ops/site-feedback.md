@@ -453,3 +453,10 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - **Dashed style for a third data series reads as "reference rate" when the lead chart uses dashes for the ECB rate (designer, round 7).**
 - **Done in this run (shared code):** bar-chart screen-reader descriptions list up to 24 items (was 12, which cut off the last countries); line-chart descriptions give the number and span of periods when the lowest or highest shown value is tied at the displayed precision.
 - Opinions: "unusually honest; every number reproduces from committed files" (all reviewers, all rounds); "dense: reads like a referee response; move robustness into lists" (designer, tutor, finance).
+
+## Novo Nordisk rounds 1 to 6 (run 40, 18 December 2026)
+- **Company-card stats overflowed** at 390px (sideways scroll) and at desktop widths when values carry a currency word ("DKK 1.25trn"). Done in this run: `.stats` turns into two columns under 460px (shared CSS); Novo's values drop the "DKK" prefix (currency in the note). At 1024px the ASML and Maersk cards still push 7 and 15px past their card edge (pre-existing; check at the next site-wide check).
+- **320px tables drop the middle year** (`.tbl.years`), which on the Novo page is 2023, the base year of the argument (designer, rounds 3, 4, 5). Consider letting a piece choose which year to drop, or dropping the second year.
+- **Lead line charts label only the last value**; reviewers ask for the first value when the title quotes it, and quarter ticks on short quarterly axes (designer, round 5).
+- **Bar charts cannot show ranges** (whiskers) for estimates built on rounded inputs (designer, round 4).
+- Opinions: "every figure traces to a page number"; "dense with caveats placed inline; the price section is the core" (designer, tutor, finance).

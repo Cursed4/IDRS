@@ -189,6 +189,7 @@ AR = [
     (2023, "roic_pct", 88.5, "Annual Report 2025", 8), (2024, "roic_pct", 63.9, "Annual Report 2025", 8),
     (2025, "roic_pct", 39.3, "Annual Report 2025", 8),
     # Assets under construction (carrying amount, year end), note on property, plant and equipment
+    # 2021 construction: printed in AR2023 as the 2022 opening cost (construction carries no depreciation)
     (2021, "auc_end", 11091, "Annual Report 2023", 63), (2022, "auc_end", 22361, "Annual Report 2023", 63),
     (2023, "auc_end", 39663, "Annual Report 2023", 63), (2024, "auc_end", 85497, "Annual Report 2025", 96),
     (2025, "auc_end", 130622, "Annual Report 2025", 96),
@@ -430,6 +431,19 @@ def main():
     noa = (bs["TOTAL EQUITY"] - bs["Investments in associated companies"] - bs["Other financial assets"]
            - bs["Marketable securities"] - bs["Derivative financial instruments"] - bs["Cash at bank"]
            + bs["Borrowings"] + bs["Borrowings (2)"] + bs["Derivative financial instruments (2)"])
+    # the same formula on the 31 December 2025 balance sheet must give the annual report's 290,880
+    wb25 = openpyxl.load_workbook(paths["q4_2025_wb.xlsx"], data_only=True)
+    b25, seen25 = {}, {}
+    for r in wb25["BS"].iter_rows(values_only=True):
+        lab = norm(r[0])
+        if not lab or not isinstance(r[1], (int, float)):
+            continue
+        seen25[lab] = seen25.get(lab, 0) + 1
+        b25[lab if seen25[lab] == 1 else lab + " (2)"] = r[1]
+    noa25 = (b25["TOTAL EQUITY"] - b25["Investments in associated companies"] - b25["Other financial assets"]
+             - b25["Marketable securities"] - b25["Derivative financial instruments"] - b25["Cash at bank"]
+             + b25["Borrowings"] + b25["Borrowings (2)"] + b25["Derivative financial instruments (2)"])
+    assert round(noa25) == ar[(2025, "noa_end")], noa25
     with open(os.path.join(OUT, "balance_2026q3.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["item", "dkk_m_30_sep_2026"])

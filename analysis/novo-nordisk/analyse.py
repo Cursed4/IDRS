@@ -312,6 +312,7 @@ def main():
     pill_up = 15
     put("pill_up", str(pill_up))
     put("pill_q4_line", f"{round(round(per_pill, -1) * (1 + pill_up / 100), -1):,.0f}")
+    put("inj_line", "10")
     put("pill_vs_sc_lo", f"{100 * (pill_sales / (pill_rx + 0.05)) / (sc_sales / (sc_rx - 0.05)):.0f}")
     put("pill_vs_sc_hi", f"{100 * (pill_sales / (pill_rx - 0.05)) / (sc_sales / (sc_rx + 0.05)):.0f}")
     put("selfpay", f"{A('2026-08', 'us_wegovy_pill_selfpay_share_approx_pct'):.0f}")
@@ -388,8 +389,8 @@ def main():
         i = ks.index(per)
         sales = sum(ob_q(k) for k in ks[i - 3:i + 1])
         ppy[per] = sales / mat[per]
-        rows.append([per, round(sales / 1000, 1), mat[per], round(ppy[per], -1)])
-    wr("chart_obesity_mat.csv", ["quarter", "obesity_sales_12m_dkk_bn", "obesity_people_reached_12m_m", "sales_per_patient_year_dkk"], rows)
+        rows.append([per, round(sales), mat[per], round(ppy[per], -1)])
+    wr("chart_obesity_mat.csv", ["quarter", "obesity_sales_12m_dkk_m", "obesity_people_reached_12m_m", "sales_per_patient_year_dkk"], rows)
     first, last = sorted(mat)[0], sorted(mat)[-1]
     put("mat_first_q", first.replace("-", " "))
     put("mat_ppy_first", f"{round(ppy[first], -1):,.0f}")
@@ -400,8 +401,10 @@ def main():
     put("mat_pat_g_printed", "75")
     assert round(100 * (mat[last] / mat["2025-Q3"] - 1)) == 75
     s_last = float(rows[-1][1]); s_prev = [r for r in rows if r[0] == "2025-Q3"][0][1]
-    put("mat_sales_last", f"{s_last:.1f}")
-    put("mat_sales_sep25", f"{s_prev:.1f}")
+    put("mat_sales_last", bn(s_last))
+    put("mat_sales_sep25", bn(s_prev))
+    put("mat_ppy_last_lo", f"{round(s_last / (mat[last] + 0.05), -1):,.0f}")
+    put("mat_ppy_last_hi", f"{round(s_last / (mat[last] - 0.05), -1):,.0f}")
     put("mat_sales_g", f"{100 * (s_last / s_prev - 1):.0f}")
     put("mat_pat_last", f1(mat[last]))
     put("mat_pat_sep25", f1(mat["2025-Q3"]))
@@ -424,6 +427,18 @@ def main():
     usw_share = (sc_sales + pill_sales) / q["2026-Q3"]["obesity_adj_dkk_m"]
     put("usw_share", f"{100 * usw_share:.0f}")
     put("mix_eff_group", f"{-mix_eff * usw_share:.0f}")
+    # 2026 average pill share, Q1-Q3, from each quarter's US sales at Q3 2026 sales per prescription (an estimate)
+    shares = []
+    for i in (1, 2, 3):
+        pr_q = q[f"2026-Q{i}"]["us_wegovy_pill_dkk_m"] / per_pill
+        sc_q = q[f"2026-Q{i}"]["us_wegovy_dkk_m"] / per_sc
+        shares.append(pr_q / (pr_q + sc_q))
+        put(f"pill_sh_q{i}", f"{100 * shares[-1]:.0f}")
+    sh_avg = sum(shares) / 3
+    put("pill_sh_avg", f"{100 * sh_avg:.0f}")
+    mix_avg = 100 * ((0.60 * rel + 0.40) / (sh_avg * rel + (1 - sh_avg)) - 1)
+    put("mix_avg_us", f"{-mix_avg:.0f}")
+    put("mix_avg_group", f"{-mix_avg * usw_share:.0f}")
     # Catalent premium only (know-how, goodwill, other intangibles at acquisition)
     prem = A(2024, "catalent_knowhow") + A(2024, "catalent_goodwill") + A(2024, "catalent_other_intangibles")
     put("cat_prem", bn(prem))
@@ -461,7 +476,7 @@ def main():
             {"label": "Revenue", "value": f"{s25 / 1000:.0f}bn", "note": f"DKK, FY25, {100 * (s25 / s24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Net income", "value": f"{np25 / 1000:.0f}bn", "note": f"DKK, FY25, {100 * (np25 / np24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Op. margin", "value": f"{A(2025, 'op_margin_pct'):.1f}%", "note": f"FY25, {A(2025, 'op_margin_pct') - A(2024, 'op_margin_pct'):+.1f} pts y/y".replace("-", "−")},
-            {"label": "Market value", "value": f"{mv_now / 1000:.2f}tn", "note": "DKK; " + f"{100 * (p_now / p_25 - 1):+.0f}".replace("-", "−") + "% since end-2025"},
+            {"label": "Market value", "value": f"{mv_now / 1000:.2f}tn", "note": "DKK, 11 Dec 2026"},
         ],
         "revenue": {"labels": ["FY21", "FY25"], "values": [round(A(y, "net_sales") / 1000, 1) for y in years],
                     "range": f"DKK {A(2021, 'net_sales') / 1000:.0f}bn to DKK {A(2025, 'net_sales') / 1000:.0f}bn"},

@@ -1,0 +1,57 @@
+{
+ "sector": "Medicines for diabetes and obesity, Denmark",
+ "stats": [
+  {
+   "label": "Revenue",
+   "value": "309bn",
+   "note": "DKK, FY25, +6.4% y/y"
+  },
+  {
+   "label": "Net income",
+   "value": "102bn",
+   "note": "DKK, FY25, +1.4% y/y"
+  },
+  {
+   "label": "Op. margin",
+   "value": "41.3%",
+   "note": "FY25, −2.9 pts y/y"
+  },
+  {
+   "label": "Market value",
+   "value": "1.25tn",
+   "note": "DKK, 11 Dec 2026"
+  }
+ ],
+ "revenue": {
+  "labels": [
+   "FY21",
+   "FY25"
+  ],
+  "values": [
+   140.8,
+   177.0,
+   232.3,
+   290.4,
+   309.1
+  ],
+  "range": "DKK 141bn to DKK 309bn"
+ },
+ "mix": [
+  {
+   "name": "GLP-1 diabetes",
+   "pct": 49
+  },
+  {
+   "name": "obesity",
+   "pct": 27
+  },
+  {
+   "name": "insulin",
+   "pct": 17
+  },
+  {
+   "name": "other",
+   "pct": 7
+  }
+ ]
+}
