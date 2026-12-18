@@ -1,5 +1,7 @@
 # Current state
 
+**Run 41 (started 20:34 UTC, 18 December 2026) is working on an improvement of the dollar piece (`dollar-and-em-currencies`, oldest revised date).** Run 40 is still on Novo Nordisk; run 41 keeps clear of it.
+
 **Run 40 (started 19:34 UTC, 18 December 2026) is working on a new company deep dive: Novo Nordisk (`novo-nordisk`).** Run 39 was still committing mortgage rounds when run 40 started, so run 40 keeps clear of that piece.
 
 **Run 39 (18 December 2026) published the analysis "Do countries with variable-rate mortgages feel rate rises faster?"** (`variable-rate-mortgages`) under the owner's eight-round rule: v5 (average 7.98), the highest-scoring version whose fact-check found no figure that disagrees with the data, with round 5's wording corrections only (test re-dated to house prices to 2028 Q2). It is now the home page's lead. Rounds 2, 3, 6, 7 and 8 met the 8.0 bar but each was blocked by one figure; see `_review/variable-rate-mortgages/scores.md` and the piece's notes.md (start any improvement from v8).
