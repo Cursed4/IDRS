@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Is the world really trading less, or only trading fewer goods? (`world-trade`, analysis, stage 4: six panel rounds done, v7 next; see ops/current.md)
+- Is the world really trading less, or only trading fewer goods? (`world-trade`, analysis, stage 4: eight panel rounds done, v9 next; see ops/current.md)
 
 ## Analyses: queue
 - Does a weaker lira lift Turkish exports?
@@ -56,9 +56,12 @@
 - Raised by the world-trade piece (run 19): are connector economies absorbing trade diverted from China? Vietnam's and Mexico's trade shares rose (a round-3 reviewer: Vietnam 154% to 174%, Mexico 56% to 76% of GDP, 2008 to 2024; recompute before use).
 - Raised by the world-trade piece (run 19): has China's domestic content in exports kept rising since 2008? OECD Trade in Value Added (TiVA); check access.
 
-- Raised by the world-trade piece (run 20): was China's openness in 2008 the anomaly? On population alone, a round-6 economist put China's predicted trade ratio at 27–32% of GDP in both 2008 and 2024 (China: 56.7% and 38.0%). Needs SP.POP.TOTL; recompute before use. May belong inside the world-trade piece.
+- Raised by the world-trade piece (run 20): was China's openness in 2008 the anomaly? **Taken into the world-trade piece in run 21** (normal level on log population and log GDP per head).
 - Raised by the world-trade piece (run 20): has trade among the European Union's members driven the rise in measured trade since 2008? The 27 members went from 75.4% to 100.1% of their GDP in volume (2006–08 to 2022–24 averages), the other 99 measured economies from 45.2% to 49.4%. Eurostat's intra- and extra-EU trade split (free API) would separate the two.
 - Raised by the world-trade piece (run 20): are the other economies trading fewer goods with each other and more with China? Their goods trade net of China fell from 44.4% to 42.0% of their GDP while goods trade with China rose from 3.9% to 6.9% (averages). Bilateral data (IMF DOTS or UN Comtrade) would replace the mirror estimate; test free access first.
+- Raised by the world-trade piece (run 21): is China replacing imports? On the UNCTAD indices in the WDI, a round-8 reviewer found China's export volume up 73.5% and import volume up 32.3% from 2015 to 2025 against real GDP up 72% (recompute). China customs (processing and ordinary trade) would test the mechanism; check free access.
+- Raised by the world-trade piece (run 21): how much of the 2015–16 fall in goods trade among the non-China economies was prices? The others' goods trade with each other fell from 42.6% of their GDP in 2014 to 38.1% in 2016. The IMF commodity price index (FRED) and goods volume indices would split it.
+- Raised by the world-trade piece (run 21): is a trade-to-GDP 'normal level' stable over time? Yearly cross-country lines change their income slope from −0.09 (2006) to +0.15 (2024); a pooled line with year effects may be the better yardstick for any country comparison.
 
 ## Companies: queue
 - Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines

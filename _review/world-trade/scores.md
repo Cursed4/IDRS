@@ -152,3 +152,25 @@ Main points:
 - **Economist, fact-checker:** "size... normal level has not fallen" is false on two of the four lines (all economies 35.1→25.6; $250bn 30.6→27.3); base year switches (2006 in the title, 2008 in the text); the gap narrowed after 2015 only because the normal level rose; the line's prediction range is wide.
 - **All five:** "My hypothesis" implies a person wrote it; "by -2.4 points"; three dates for the end of the shift (2014, by 2015, around 2015); "held level" for a series that ranged 41.3–49.3; China went on falling to 34.3 in 2020.
 - **Designer, tutor, finance:** the lead chart set China's goods and services over its own GDP against world goods over world GDP; band label in China's colour for a world series; 51.1/44.1 labels on lines; h3 above a chart title; the home sparkline ("44.8% in 2025, from 38.8% in 2000") tells the opposite story.
+
+## Round 8 (18 December 2026, run 21, v8)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.8 |
+| Finance professional | 7.4 |
+| Sceptical academic economist | 7.0 |
+| Fact-checker | 8.5 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.66** |
+
+Not published. **One figure mismatch (hard rule):** "by up to 4.2 points" (the size rival): the all-economies line's window averages are 30.86 and 26.73, a fall of 4.1; 4.2 came from rounded averages the page does not print (found by the fact-checker and the finance reviewer; corrected in the draft after the round, so the live draft says 4.1). Everything else reproduced: 60+ figures, ten raw values against the API, the split (115–118%, 67–70%), the prediction range (10.9–86.3), ranks, test arithmetic. v8: goods measured alike on the lead chart, accounting split in both orders, the line's prediction range, prices as half of China's goods fall, test on 2026–27 averages.
+
+Main points:
+- **Tutor, economist:** the attribution depends on the base: 2006–08 to 2022–24 China 115–118%; 2006–08 to 2023–25 73–76%; 2011–13 to 2023–25 48–52% (tutor); 2008 against 2024 42–48% (economist). Grouped by flow, trade involving China rose 7.4→11.4% of world GDP and trade among the others fell 41.7→34.8. State the sensitivity; "most, on a 2006–08 base".
+- **Economist:** the normal level moves because the yearly line is refitted (income slope −0.09 in 2006, +0.15 in 2024; the nominal $100bn floor admits 35 then 68 economies). A pooled line with year effects gives 26.4 (2006), 25.3 (2015), 25.4 (2024): "the gap narrowed after 2015 because the normal level rose" is an artefact. Use a pooled line or a fixed-share floor; for size, a gravity benchmark ((1−s) 0.937→0.828) predicts about 7 of China's 23.1-point fall.
+- **Finance:** on the UNCTAD indices China's export volume rose 73.5% from 2015 to 2025 and import volume 32.3% while real GDP rose 72%: the steady dollar ratio is import replacement plus export prices falling, not "settled at an ordinary level". Economist: exports fell faster than imports between the windows (34.2→20.0 against 26.3→17.4), against pure import substitution.
+- **All analysts:** the test still mostly checks persistence (nine of ten two-year averages since 2015 inside 35–41); the 42% world line allows a fall bigger than the whole fall explained; a 2015–16 oil-and-dollar shock would fail it for reasons unrelated to China. Suggested: China's goods volume at 2015 prices (31.0–35.0 since 2015; 31.8 in 2025) in a band; others with each other at or above about 40%; world line about 43.5%.
+- **All five:** goods (63.1) and goods-and-services (63.6) figures for China side by side without labels; refit the line on goods (economist: 3rd of 53 in 2006, 19th of 70 in 2024).
+- **Wording:** "only because" → "mostly"; "added a little" (they offset 15–18%); "about half" needs its basis (logs 52%, points 63%); "a range covering about 95% of economies of China's population and income" → "the line's 95% prediction interval"; home teaser ties 44.4% to China; "The world is not trading less" true on these windows and in volume (value 2024 57.2, 2015–25 56.1).
+- **Designer:** China red on chart 1, navy on chart 2; range lines cut the 63.6% label; draw the range as one band; lead title of 33 words pushes the plot below the fold on phones and at 1100px; add the world goods line; "moved sideways since 2015" five times.

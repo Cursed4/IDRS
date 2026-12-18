@@ -492,3 +492,27 @@
 **Failed or not found.** Nothing failed. The World Bank API answered slowly and twice refused reviewers (502 and a firewall page); the main session's raw files were unaffected and five values were checked against the API in round 6.
 
 **Needs Ege.** Nothing is blocked. For your information: this piece is at 7.4 to 7.8 after six of its twenty rounds. Every fact-checker has found the numbers right; the panel's objections are to what the numbers are taken to mean.
+
+## 2026-12-18, run 21: world-trade v7 and v8, panel rounds 7 and 8 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Rule 2 applied: world-trade is in progress, so the site-wide check (due by count) waits. The run started at 00:34 UTC on 18 December.
+
+**Did.**
+- **Data:** added the World Bank's population series (SP.POP.TOTL) to `fetch.py` and re-read every series on 18 December; every value read on 17 December was unchanged (checked cell by cell). SOURCES.md updated.
+- **Analysis script rewritten** (`analysis/world-trade/analyse.py`, about 450 lines instead of 760): only the figures the page uses, built from the World Bank's world totals and China's own figures; stale derived files removed from `docs/data/world-trade/` (chart_china.csv, chart_volume_split.csv, chart_world.csv, table_size_line.csv); new ones written (chart_china_norm.csv, table_china_norm.csv, chart_others_goods.csv, spark_world_goods.csv).
+- **v7:** goods trade among the other economies separated from their trade with China (44.4%→42.0% and 3.9%→6.9% of their GDP between the 2006–08 and 2022–24 averages); China's 'normal level' from a yearly cross-country line on log population and log GDP per head (2.39 times it in 2006, 1.24 in 2024); a test on China's trade band and world goods. **Round 7: 7.34** (tutor 7.4, finance 7.6, economist 6.6, fact-checker 7.8, designer 7.3). **One figure mismatch:** "within 1.8 points" on other windows, 2.3 with 2005–07 (the script's maximum left that window out).
+- **v8:** the lead chart measures goods the same way for China and for the other economies; an accounting split of the world's goods fall in both orders (China 115–118% between the windows, 67–70% against 2015–25), called an identity; the line's 95% prediction interval (10.9–86.3% in 2024), which turns the normal level into a ranking (China 4th of 51 in 2006, 20th of 69 in 2024); prices as about half of China's goods fall; size as a partial rival; a test on 2026–27 averages. **Round 8: 7.66** (7.8, 7.4, 7.0, 8.5, 7.6). **One figure mismatch:** "by up to 4.2 points", 4.1 from the unrounded averages (corrected in the draft after the round).
+- What round 8 showed that v9 must answer: China's share of the goods fall depends on the base (about half from 2011–13); the yearly refit moves the normal level (a pooled line is flat at about 25–26%); China's export volumes kept pace with GDP after 2015 while import volumes lagged; the test mostly checks persistence. The plan is in `ops/current.md`.
+- `_review/world-trade/scores.md`, the piece's notes.md, `ops/site-feedback.md`, `ops/topics.md` (three new questions) and `ops/lessons.md` updated.
+
+**Review scores.** Rounds 1 to 8: 7.48, 7.74, 7.80 (v3, best), 7.64, 7.38, 7.44, 7.34, 7.66 (bar: average 9.0, none below 8.0, no mismatch). Not published. Twelve rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Two rounds this run, then stopped, as in earlier runs (about 470,000 subagent tokens a round).
+- Rewrote the analysis script rather than layering a seventh version on the old one; the old one is in git history.
+- Under the 20-round rule, a version whose round found a figure mismatch should not be the one published; recorded in `ops/current.md`.
+- Pushed to `main` (the prompt's instruction) and to the session branch.
+
+**Failed or not found.** Nothing failed. The World Bank API answered quickly this run.
+
+**Needs Ege.** Nothing is blocked. For your information: after eight of twenty rounds the piece is at 7.3 to 7.8. Each fresh panel now finds the figures right but one, and asks for a sharper test of why China's trade fell; that needs China's customs data on processing trade, not yet fetched.

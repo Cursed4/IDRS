@@ -21,8 +21,10 @@ World Bank WDI through the API, read 17 December 2026 (series last updated 16 De
 
 - Run 20 (rounds 5 and 6): v5 split the world volume total into 126 measured economies and an estimated rest (mostly China); v6 answered the title for the world (goods 49.0→46.2, without China 48.4→48.9). Round 6 showed that "without China" still counts trade with China: goods trade among the non-China economies fell 44.4→42.0 on the windows (46.5 in 2008, 39.9 in 2024), and their goods trade with China rose 3.9→6.9% of their GDP. The goods claim must be restated. The size test with log GDP alone mixes income with size; with population, 2008 may be China's outlier year.
 
+- Run 21 (rounds 7 and 8): v7 added population (SP.POP.TOTL) and China's 'normal level' from a yearly cross-country line (log trade/GDP on log population and log GDP per head, economies above $100bn): 2.39x in 2006, 1.24x in 2024. v8 measured goods alike on the lead chart, split the world's goods fall in both orders (China 115-118% between the windows, 67-70% against 2015-25), and showed the line's prediction range (10.9-86.3% in 2024): the line ranks, it cannot judge. Both rounds found one figure mismatch each (1.8 for 2.3; 4.2 for 4.1, from unprinted rounded averages). Round 8 showed the attribution depends on the base (2011-13 base: about half China), that the yearly refit moves the normal level (pooled line: flat at about 25-26), and that China's export volumes kept pace with GDP since 2015 while import volumes lagged (import replacement).
+
 ## Open issues
-0. v7 plan: see ops/current.md.
+0. v9 plan: see ops/current.md.
 1. Test the China hypothesis with OECD TiVA (domestic value added in China's exports; foreign value added in its final demand). Check access first.
 2. Disproof test (v3 lines): trade outside China below 55.8% of GDP in both 2025 and 2026, or at constant prices without Ireland below 57.7% in both. Check when the WDI has 2025 and 2026 for every panel economy (2025 was incomplete on 17 Dec 2026).
 3. Bilateral data (IMF DOTS or UN Comtrade) would replace the mirror approximation of trade with China. Check free access first.

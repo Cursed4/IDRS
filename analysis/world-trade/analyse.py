@@ -308,7 +308,8 @@ for tag, _, _ in SPECS:
 xs24 = [r1(r1(china_trade(END)) / r1(NORM[(t, END)][1]), 2) for t, _, _ in SPECS]
 put("x24_lo", min(xs24), 2); put("x24_hi", max(xs24), 2)
 # the largest fall in the normal level between the windows, against China's own fall (rounded figures shown)
-nfall = max(r1(mean(lambda y: NORM[(t, y)][1], WA)) - r1(mean(lambda y: NORM[(t, y)][1], WB)) for t, _, _ in SPECS)
+# computed from the unrounded window averages, which the page does not print (round 8 fact-checker: 4.1, not 4.2)
+nfall = max(mean(lambda y: NORM[(t, y)][1], WA) - mean(lambda y: NORM[(t, y)][1], WB) for t, _, _ in SPECS)
 put("n_fall_max", r1(nfall)); put("cn_fall_w", r1(r1(mean(china_trade, WA)) - r1(mean(china_trade, WB))))
 put("n_fall_share", r1(100 * r1(nfall) / r1(r1(mean(china_trade, WA)) - r1(mean(china_trade, WB))), 0), 0)
 # since 2015 China's own ratio has not fallen; the main line's normal level rose

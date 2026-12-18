@@ -237,3 +237,15 @@ Asked for by more than one reviewer (round 5):
 - Point labels at 2008 collide with lines at every width (designer, tutor, economist, finance). Same request as rounds 1 to 4: a shared placement rule in site.js that clears neighbouring segments. For the site-wide check.
 - Screen-reader text must name only the series drawn (designer, economist, finance, fact-checker; a stale alt text). A build check that the alt text's series match the chart's could catch it.
 - Table headers such as "2006–08" break at 320px (designer); `white-space: nowrap` on numeric column headers in site.css.
+
+## 2026-12-18, world-trade panel, round 7 (run 21)
+- Tutor: coherent and serious; the argument strip disciplines every piece and the data are downloadable. Recurring risk: precise figures resting on one well-chosen window.
+- Finance professional: looks like a well-run small research shop (consistent strip, honest limits, reproducible figures); its tests are kinder to the author than a desk would be.
+- Economist: reproducibility (raw files, a script for every number, assertions) is better than most professional notes; the weakness is a habit of turning identities into causes.
+- Fact-checker: numbers careful and reproducible; loose words ("held level", "ended", "barely moved") and convenient start years stretch the argument.
+- Designer: calm and credible; strips are a strength. The home-page sparkline for a piece can tell the opposite story to its claim (world-trade's ran from 2000, a low year); the home page said "first published" for a draft (preview only).
+
+Asked for by more than one reviewer:
+- Tests that can fail, not only persistence checks (finance, economist; earlier panels too).
+- Causal words only where the data carry them; say "accounting split" or "identity" (economist, tutor, finance).
+- Sparkline start years chosen to match the claim's comparison (designer; the tutor noted window choice generally). For world-trade the sparkline now runs from 2006 (spark_world_goods.csv).
