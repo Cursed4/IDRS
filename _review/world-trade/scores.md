@@ -261,3 +261,26 @@ Main points:
 - **Fact-checker:** the "shift of output towards China" (1.6) is mostly the EU's falling share (1.18) against China's rise (0.70) and the rest (−0.26). Bar subtitle reads as ×0.339 (say ×1.339). Goods 49.0 plus services 12.1 exceed the 58.7 total with no word on the different sources (also designer). Bar alt text names four groups above zero, six are. HS 71 is gold, stones and jewellery; "all other chapters" includes HS 99 ($11bn).
 - **Designer:** phone bar labels collide at 320px ("Raw" includes food); bar colours unexplained; the page reads as two essays (world, China) under one title; the lead chart title reads off values instead of making the point.
 - Supporting evidence the page does not yet show (economist): car imports (8703) halved, $47.1bn to $23.1bn; polyethylene (3901) −21%; chip-making tools (8486) $26.4bn to $50.3bn (stockpiling ahead of controls?). UNCTAD's France index implies export unit values in dollars +65% over 2015–25 against a GDP deflator +23%.
+
+## Round 13 (18 December 2026, run 24, v13)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.4 |
+| Finance professional | 7.0 |
+| Sceptical academic economist | 6.6 |
+| Fact-checker | 7.8 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.28** |
+
+Not published. **One labelling mismatch (hard rule; fact-checker, economist):** "gold alone $37bn" is the shortfall of all of chapter 71 (precious metals and stones, jewellery); gold (7108, not in the saved files) was $43.9bn → $102.2bn per the fact-checker's API pull. Every other figure (about 70 recomputed by the fact-checker, 20+ by finance, all by the tutor and economist) matched. v13 led with China's manufactured imports other than chips and chip-making tools as % of GDP in dollars (15.1% in 2005, 5.5% in 2019, 4.1% in 2025) as a twenty-year trend; machinery and instruments as one group across the HS 2022 break; chips and tools apart (+42.9%); a test of import volume against half of real GDP and of manufactures against GDP in dollars.
+
+Main points:
+- **All four analysts: the "twenty-year trend" is mostly prices before 2013.** China's GDP in dollars over GDP at 2015 prices went 0.513 (2005) → 0.993 (2013), flat after (0.999 in 2019, 1.005 in 2025): renminbi appreciation and rising non-traded prices inflate the denominator. Import volume over real GDP was flat 2005–13 (index 101 → 100) and fell about 3.1–3.3% a year in 2013–19 and 2019–25 (5% a year 2021–25). So the volume lag dates from about 2013 and has sped up, not slowed; "not a new break" and "at a slower pace" are true only of the dollar share.
+- **All four analysts: the test contradicts the claimed history.** Leg one would have refuted the hypothesis in 11 of 15 spans during the trend offered as support; leg two passed 16 of 17 spans, including 2005–13 when volumes kept pace, and passes under a pure price rival and under weak demand. "Both legs can only refute: the trend passes them" is false for leg one.
+- **Tutor, finance, economist: the discriminating evidence is unused.** 2019–25 export volume +50.5% against import volume +10.1% (goods surplus $421bn → $1,183bn); manufactured imports against exports in dollars 45.9% (2005), 31.9% (2019), 21.1% (2025). Weak demand or assembly moving abroad would cut exports too; name relocation of assembly as a rival; Made in China 2025 (2015) as the policy rival.
+- **Tutor, finance, economist: rivals answered with dollars.** Raw materials' rise is price and chapter 71; without 71 raw materials went 5.2 → 5.5% of GDP; iron ore in tonnes +19.4% against real GDP +33.1% fits a building slump; concede it and answer with machinery and car units.
+- **Finance, economist, tutor: the "Manufactures" label overreaches** (HS 28–40, 84–92 leaves out 41–70 and 93–97; "raw materials" 71–83 includes steel articles and tools). Rename "chemicals, machinery and vehicles" or show a wider definition (shortfall $296bn against $273bn; leg-two record unchanged, per the economist).
+- **Fact-checker:** "part of the rise in dollars is price" compares tonnes with real GDP; compare dollars with tonnes (dollars grew faster for five of six; coal the reverse). "The world is not trading less" (58.7 → 58.4) should be "about as much", or show 55.0 → 56.3 at constant prices. Polyethylene −21% is dollars (tonnes −17.4%). 2005–06 manufactures include chip tools: say so on the chart. CSV ratio 0.3043 against the page's 0.31 (rounded figures).
+- **Economist:** UNCTAD's France index implies export unit values in dollars +65% 2015–25 and volume −18% against national-accounts exports +24%: say the index looks broken, or say why China's UNCTAD import index deserves more trust.
+- **Designer:** bar values vanish at 320px and phone labels (Mach, Metal) are unexplained; axis ±$200 wastes height; gap of about 175px under the lead chart at 1440 (rail taller than chart); "5.5%" label ambiguous where lines cross at 2019 (add markers); Findings needs subheads (world, Europe, China); periods table cut at 320 and wrapping at 390; "all four since passed, some narrowly" cites spans before 2020; footer apostrophe straight.

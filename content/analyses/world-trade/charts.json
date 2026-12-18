@@ -1,56 +1,77 @@
 {
- "lead": "mix",
+ "lead": "volumes",
  "charts": [
   {
-   "id": "mix",
+   "id": "volumes",
    "type": "line",
-   "title": "China’s imports of manufactures fell from {{v:mx_2005}}% of its GDP in 2005 to {{v:mx_2025}}%; raw materials swung with prices",
-   "sub": "China’s goods imports by kind, % of China’s GDP, current US dollars, 2005 to 2025. Manufactures: HS 28–40 and 84–92, less chips (8542) and chip-making tools (8486). Raw materials: HS 1–27 and 71–83.",
-   "source": "UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NY.GDP.MKTP.CD, China); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Line chart, 2005 to 2025, of China’s imports as a share of its GDP in dollars: manufactures other than chips and chip-making tools fell from {{v:mx_2005}}% to {{v:mx_2019}}% in 2019 and {{v:mx_2025}}% in 2025; raw materials moved between {{v:rm_lo}}% and {{v:rm_hi}}% and ended at {{v:rm_2025}}%; chips and chip-making tools went from {{v:cp_2005}}% to {{v:cp_2025}}%.",
-   "file": "chart_china_import_mix.csv",
+   "title": "Since 2019 China’s export volume has grown {{v:ex_1925}}%, its imports {{v:im_1925}}%; from 2013 to 2019 the two had moved together",
+   "sub": "Index, 2019 = 100, 2013 to 2025. Export and import volume: UNCTAD indices. Real GDP: constant 2015 US dollars.",
+   "source": "World Bank, World Development Indicators (TX.QTY.MRCH.XD.WD, TM.QTY.MRCH.XD.WD, NY.GDP.MKTP.KD; China); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2013 to 2025, of China’s export volume, real GDP and import volume, each indexed to 100 in 2019. In 2013 exports stood at {{v:ex_i13}} and imports at {{v:im_i13}}; in 2025 exports at {{v:ex_i25}}, real GDP at {{v:gdp_i25}} and imports at {{v:im_i25}}.",
+   "file": "chart_china_volumes.csv",
    "x": "year",
    "series": [
     {
-     "col": "manufactures_ex_chips_pct_gdp",
-     "name": "Manufactures",
+     "col": "export_volume_2019_100",
+     "name": "Export volume",
      "style": 0
     },
     {
-     "col": "raw_materials_pct_gdp",
-     "name": "Raw materials",
-     "style": 1
+     "col": "real_gdp_2019_100",
+     "name": "Real GDP",
+     "style": 2
     },
     {
-     "col": "chips_and_tools_pct_gdp",
-     "name": "Chips and tools",
+     "col": "import_volume_2019_100",
+     "name": "Import volume",
+     "style": 1
+    }
+   ],
+   "yfmt": {
+    "dec": 1
+   },
+   "ybase": 100
+  },
+  {
+   "id": "ratio",
+   "type": "line",
+   "title": "China’s imports of chemicals, machinery and vehicles fell from {{v:xr_2019}}% of its exports in 2019 to {{v:xr_2025}}% in 2025",
+   "sub": "% of China’s goods exports, current US dollars, 2005 to 2025. Chemicals, machinery and vehicles: HS 28–40 and 84–92, less chips (8542) and chip-making tools (8486; in machinery before 2007).",
+   "source": "UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, China); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2005 to 2025, of China’s imports as a share of its goods exports in dollars: all goods imports went from {{v:ir_2005}}% to {{v:ir_2019}}% in 2019 and {{v:ir_2025}}% in 2025; chemicals, machinery and vehicles from {{v:xr_2005}}% to {{v:xr_2013}}% in 2013, {{v:xr_2019}}% in 2019 and {{v:xr_2025}}% in 2025.",
+   "file": "chart_china_imports_exports.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "all_imports_pct_exports",
+     "name": "All imports",
      "style": 2
+    },
+    {
+     "col": "chem_mach_vehicles_pct_exports",
+     "name": "Chem., mach., veh.",
+     "style": 0
     }
    ],
    "yfmt": {
     "dec": 1,
     "suffix": "%"
    },
+   "ymin": 0,
    "labels": [
     {
-     "x": "2005",
-     "s": 0,
-     "above": true
-    },
-    {
      "x": "2019",
-     "s": 0
+     "s": 1
     }
-   ],
-   "ymin": 0
+   ]
   },
   {
    "id": "shortfall",
    "type": "bar",
    "title": "Machinery, chemicals and vehicles account for China’s import shortfall since 2019; chips, food and metals grew faster than its GDP",
-   "sub": "Shortfall by group of HS chapters: value in 2019 times {{v:ngdp_x1925}} (the growth of China’s GDP in dollars to 2025), less value in 2025, US$ billion. Dark bars: manufactures. Below zero: grew faster than GDP.",
+   "sub": "Shortfall by group of HS chapters: value in 2019 times {{v:ngdp_x1925}} (the growth of China’s GDP in dollars to 2025), less value in 2025, US$ billion. Dark bars: chemicals, machinery and vehicles. Below zero: grew faster than GDP. Phone labels: Mach(inery), Chem(icals), Veh(icles), Chips, Other, Food, Fuel, Metal(s and stones).",
    "source": "UN Comtrade, China’s reported imports by HS chapter and heading, 2019 and 2025; World Bank, WDI (NY.GDP.MKTP.CD, China). Bars are rounded separately: they add to ${{v:sf_sum_bars}}bn against a total of ${{v:sf_tot}}bn. Read 18 Dec 2026.",
-   "alt": "Bar chart of the shortfall of China’s imports against its GDP growth from 2019 to 2025, in billions of dollars: machinery and instruments other than chips {{v:g_mach_sf}}, chemicals and plastics {{v:g_chem_sf}}, vehicles {{v:g_veh_sf}}, chips and chip-making tools {{v:g_chips_sf}}, wood, paper and all other chapters {{v:g_other_sf}}, food {{v:g_food_sf}}, fuels {{v:g_fuel_sf}}, ores, base metals and gold {{v:g_ores_sf}}.",
+   "alt": "Bar chart of the shortfall of China’s imports against its GDP growth from 2019 to 2025, in billions of dollars: machinery and instruments less chips {{v:g_mach_sf}}, chemicals and plastics {{v:g_chem_sf}}, vehicles {{v:g_veh_sf}}, chips and chip-making tools {{v:g_chips_sf}}, wood, paper and all other chapters {{v:g_other_sf}}, food {{v:g_food_sf}}, fuels {{v:g_fuel_sf}}, ores, metals and precious stones {{v:g_ores_sf}}.",
    "file": "chart_china_import_groups.csv",
    "x": "group",
    "xm": "short",
@@ -68,33 +89,35 @@
     0,
     1,
     2
-   ]
+   ],
+   "ymin": -150,
+   "ymax": 150
   }
  ],
  "spark": {
-  "file": "chart_china_import_mix.csv",
+  "file": "chart_china_imports_exports.csv",
   "x": "year",
-  "col": "manufactures_ex_chips_pct_gdp",
-  "name": "China’s manufactured imports, % of GDP",
+  "col": "chem_mach_vehicles_pct_exports",
+  "name": "China’s imports of chemicals, machinery and vehicles, % of exports",
   "fmt": {
    "dec": 1
   }
  },
  "datasets": [
   {
-   "file": "chart_china_import_mix.csv",
-   "label": "China’s imports of manufactures, raw materials, and chips and tools",
-   "note": "% of GDP, 2005 to 2025, CSV"
+   "file": "chart_china_volumes.csv",
+   "label": "China’s export volume, import volume and real GDP",
+   "note": "Index 2019 = 100, 2013 to 2025, CSV"
+  },
+  {
+   "file": "chart_china_imports_exports.csv",
+   "label": "China’s imports of chemicals, machinery and vehicles, % of its exports",
+   "note": "2005 to 2025, CSV"
   },
   {
    "file": "chart_china_import_groups.csv",
    "label": "China’s import shortfall against GDP, eight groups (the bar chart)",
    "note": "US$ billion, 2019 to 2025, CSV"
-  },
-  {
-   "file": "table_china_periods.csv",
-   "label": "China’s import volume, real GDP and manufactures over three periods",
-   "note": "%, CSV"
   },
   {
    "file": "table_china_test_record.csv",
@@ -108,7 +131,7 @@
   },
   {
    "file": "table_raw_materials.csv",
-   "label": "China’s imports of six raw materials, in tonnes",
+   "label": "China’s imports of six raw materials, in tonnes and dollars",
    "note": "2019, 2021, 2025, CSV"
   },
   {
