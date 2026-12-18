@@ -109,7 +109,9 @@ class Piece:
         """Newest change first when sorted in reverse. Dates carry no time of day, so on a shared date a
         revision of an older piece counts as later than a first publication (runs do one job each)."""
         later = 1 if self.revised and self.published and self.revised > self.published and self.revised == self.last_change else 0
-        return (self.last_change, later, self.slug)
+        # optional "run: N" in the front matter breaks ties between pieces published or revised on the same day
+        run = int(self.meta.get("run", 0) or 0)
+        return (self.last_change, later, run, self.slug)
 
     def fill(self, s):
         """Replace {{v:key}} with a value computed by the analysis script (values.json)."""

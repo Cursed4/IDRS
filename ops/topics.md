@@ -4,11 +4,11 @@
 (none)
 
 ## In progress
-- Do countries with variable-rate mortgages feel rate rises faster? (`variable-rate-mortgages`), started run 39 (18 December 2026); panel rounds in `_review/variable-rate-mortgages/scores.md`; see `ops/current.md`.
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
 
 ## Analyses: queue
+- (Done, run 39: do countries with variable-rate mortgages feel rate rises faster? Published 18 December 2026.)
 - Raised by the mortgages piece (run 39): who bore the euro area's 2022–23 rate rises, borrowers or banks? Banks' lending margins on outstanding loans (ECB RAI LMGOLNFCH) and deposit rates (MIR) by country, against the variable share. Overlaps "Who pays when central banks raise rates at the same time?": treat as its euro-area half.
 - Raised by the mortgages piece (run 39): will the fixed-rate countries' slow repricing bite in 2027–30? The fixed-rate group's existing-loan rate (2.63% in October 2026) is still 1.21 points below its new-loan rate; national central banks' fixation-reset schedules (Netherlands, Germany, France) and arrears data would show whether a delayed cash-flow squeeze appears.
 - Raised by the mortgages piece (run 39): do housing transactions, not prices, carry the cash-flow channel? Lock-in in fixed-rate markets and forced sales in variable-rate ones would show in volumes first; Eurostat or national transaction counts, if free.

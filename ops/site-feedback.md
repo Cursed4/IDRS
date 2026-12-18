@@ -441,3 +441,15 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - Designers (rounds 5-8): long "view" sections after a single chart read as a methods appendix; tables written as prose (sensitivities, quarter-on-quarter changes) would read faster as small tables; record tables should mark the cells the text counts; the five-year table's year columns are unevenly spaced and the 9M table is narrower than the five-year table (equal-width numeric columns site-wide would fix both).
 - Tutors (rounds 6-8): "rigorous and reproducible, but written for a referee rather than a reader"; define technical terms (impairment, pre-tax discount rate, root-mean-square) in a clause at first use.
 - Finance (every round): peer comparisons on rates only are thin; profit per unit across carriers is what a sector reader expects.
+
+## Variable-rate mortgages rounds 1 to 8 (run 39, 18 December 2026)
+- **Group markers on long bar charts (designer every round from 2; finance and tutor once):** an 18-country bar chart ordered by a measure needs thin dividers and small group labels where the groups change, and a tick or label for each group's average when the title quotes it. New chart feature (`groups` with start index, label and optional average); not added during the panel.
+- **Body figures wider than the lead figure (designer, rounds 2, 4, 6):** at 1440px the lead figure is 828px and body figures 884px (612 against 884 at 1024px), and body figures run past the text column to the rail. The reference has one figure width.
+- **Phone x-axis ticks uneven on short monthly and quarterly series (designer, rounds 4–7; tutor once):** 2021, 2023, 2026 on a 2021–26 axis reads as a mistake; the run-38 tick rule fixes yearly series but not these.
+- **End-label markers overlap at 390px when two series end close together (designer and tutor, several rounds):** 2.63% and 2.50% stack on one another.
+- **Straight apostrophes in the footer ("author's") and in rail text built from front matter (designer, rounds 2, 3, 4):** the body uses curly ones.
+- **Line-chart y-axis floor:** the axis goes to −2% when the lowest value is −0.5% (designer, rounds 4, 7, 8).
+- **Tables have no source line and long headers wrap badly at 320px (designer, round 7).**
+- **Dashed style for a third data series reads as "reference rate" when the lead chart uses dashes for the ECB rate (designer, round 7).**
+- **Done in this run (shared code):** bar-chart screen-reader descriptions list up to 24 items (was 12, which cut off the last countries); line-chart descriptions give the number and span of periods when the lowest or highest shown value is tied at the displayed precision.
+- Opinions: "unusually honest; every number reproduces from committed files" (all reviewers, all rounds); "dense: reads like a referee response; move robustness into lists" (designer, tutor, finance).

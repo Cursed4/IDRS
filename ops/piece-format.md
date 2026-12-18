@@ -14,7 +14,7 @@ analysis/<slug>/*.py                  script: raw CSV -> chart CSV, values.json 
 
 Required: `title`, `topic` (one or two words, e.g. Trade), `standfirst`, `summary` (one sentence for list rows and cards),
 `claim`, `evidence`, `objection`, `reply`, `disproof`, `status` (`draft` or `published`), `published` (YYYY-MM-DD).
-Optional: `revised` (YYYY-MM-DD), `revised_note` (few words, shown in "Recently revised"), `short_title` (companies: the name),
+Optional: `run` (the run number; breaks ties between pieces published or revised on the same day), `revised` (YYYY-MM-DD), `revised_note` (few words, shown in "Recently revised"), `short_title` (companies: the name),
 `disproof_short` (for the home row), `description` (meta description), `questions` (two example questions separated by ` | `).
 
 Any value and the body may contain `{{v:key}}`, replaced from values.json. `**bold**` works in the argument fields.
