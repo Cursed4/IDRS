@@ -15,6 +15,7 @@ Python standard library only. Run from the repository root:
     python analysis/world-trade/fetch.py --comtrade  # China's imports by product from UN Comtrade (added run 23)
     python analysis/world-trade/fetch.py --comtrade-exports  # China's exports by chapter and heading (added run 25)
     python analysis/world-trade/fetch.py --china     # extra China-only series (added run 25): raw_wdi_china_extra.csv
+    python analysis/world-trade/fetch.py --muv       # World Bank MUV index of manufactures prices (added run 26): raw_wb_muv.csv
 
 Then record the fetch date in docs/data/world-trade/SOURCES.md and re-run analyse.py.
 """
@@ -191,6 +192,53 @@ def china_extra():
     print("wrote raw_wdi_china_extra.csv; last updated:", upd)
 
 
+MUV_URL = ("https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/"
+           "CMO-Historical-Data-Annual.xlsx")    # the Pink Sheet's annual file, as linked from datacatalog.worldbank.org/search/dataset/0037798
+
+
+def muv():
+    """The Manufactures Unit Value index (2010 = 100) from the Pink Sheet's sheet "Annual Indices (Real)",
+    column "Deflator MUV Index". Read with the standard library: an .xlsx file is a zip of XML parts."""
+    import re
+    import zipfile
+    import xml.etree.ElementTree as ET
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, "CMO-Historical-Data-Annual.xlsx")
+    if not os.path.exists(path) or "--refresh" in sys.argv:
+        # thedocs.worldbank.org serves curl but answers 403 to Python's urllib (as federalreserve.gov does for the
+        # dollar piece): save the file with curl and parse the saved copy. The client's name is not changed.
+        import subprocess
+        subprocess.run(["curl", "-s", "-f", "-m", "120", "-o", path, MUV_URL], check=True)
+    z = zipfile.ZipFile(path)
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+          "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+    shared = [("".join(t.text or "" for t in si.iter(f"{{{ns['m']}}}t")))
+              for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns)]
+    book = ET.fromstring(z.read("xl/workbook.xml"))
+    rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
+    sheet = next(s for s in book.find("m:sheets", ns) if s.get("name") == "Annual Indices (Real)")
+    target = rels[sheet.get(f"{{{ns['r']}}}id")].lstrip("/")
+    xml = ET.fromstring(z.read(target if target.startswith("xl/") else "xl/" + target))
+
+    def cells(row):
+        out = {}
+        for c in row.findall("m:c", ns):
+            col = re.match(r"[A-Z]+", c.get("r")).group()
+            v = c.find("m:v", ns)
+            if v is not None:
+                out[col] = shared[int(v.text)] if c.get("t") == "s" else v.text
+        return out
+
+    rows = [cells(r) for r in xml.iter(f"{{{ns['m']}}}row")]
+    col = next(k for r in rows for k, v in r.items() if "MUV" in str(v))
+    out = [(int(float(r["A"])), r[col]) for r in rows if r.get("A", "").replace(".", "").isdigit() and col in r]
+    with open(os.path.join(DATA, "raw_wb_muv.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["year", "muv_index_2010_100"])
+        w.writerows(out)
+    print("wrote raw_wb_muv.csv:", out[0], "to", out[-1])
+
+
 def repr_value(v):
     return "" if v is None else repr(v)
 
@@ -202,5 +250,7 @@ if __name__ == "__main__":
         comtrade()
     elif "--china" in sys.argv:
         china_extra()
+    elif "--muv" in sys.argv:
+        muv()
     else:
         main()

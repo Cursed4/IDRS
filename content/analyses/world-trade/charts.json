@@ -4,17 +4,17 @@
   {
    "id": "index",
    "type": "line",
-   "title": "China’s imports of chemicals, machinery and vehicles fell {{v:cmv_fall1325}}% from 2013 to 2025; manufacturing value added rose {{v:mva_g1325}}%",
-   "sub": "China, index 2013 = 100, current US dollars. The imports exclude computing hardware (chips, chip-making tools, computers), drawn separately.",
+   "title": "China’s imports of industrial chemicals, machinery and vehicles fell {{v:cmv_fall1325}}% from 2013 to 2025; manufacturing value added rose {{v:mva_g1325}}%",
+   "sub": "China, index 2013 = 100, current US dollars. The imports leave out computing hardware (chips, chip-making tools, computers and their parts), drawn light. Shaded: 2013–19, before the property slump.",
    "source": "UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NV.IND.MANF.CD, China); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Line chart, 2013 to 2025, of three series for China, each indexed to 100 in 2013 in current dollars: imports of computing hardware ended at {{v:i_comp_25}}, manufacturing value added at {{v:i_mva_25}}, and imports of chemicals, machinery and vehicles at {{v:i_cmv_25}}.",
+   "alt": "Line chart, 2013 to 2025, of three series for China, each indexed to 100 in 2013 in current dollars: manufacturing value added ended at {{v:i_mva_25}}, imports of industrial chemicals, machinery and vehicles at {{v:i_cmv_25}}, and imports of computing hardware, drawn light, at {{v:i_comp_25}}. The years 2013 to 2019 are shaded.",
    "file": "chart_china_index.csv",
    "x": "year",
    "series": [
     {
      "col": "computing_hardware_2013_100",
      "name": "Computing imports",
-     "style": 2
+     "style": 3
     },
     {
      "col": "manufacturing_va_2013_100",
@@ -28,17 +28,24 @@
     }
    ],
    "yfmt": {
-    "dec": 0
+    "dec": 1
    },
-   "ybase": 100
+   "ybase": 100,
+   "bands": [
+    {
+     "from": "2013",
+     "to": "2019",
+     "label": "before the property slump"
+    }
+   ]
   },
   {
    "id": "groups",
    "type": "bar",
-   "title": "Imports of industrial chemicals, machinery and vehicles fell from 2013 to 2025; food, fuels and ores grew",
-   "sub": "China’s imports, change in current US dollars, 2013 to 2025, %. For comparison: GDP in dollars +{{v:gdp_g1325}}%, manufacturing value added +{{v:mva_g1325}}%. Dark bars: chemicals, machinery and vehicles.",
+   "title": "Imports of producer goods fell from 2013 to 2025; food, fuels and ores grew",
+   "sub": "China’s imports, change in current US dollars, 2013 to 2025, %. For comparison: GDP in dollars +{{v:gdp_g1325}}%, manufacturing value added +{{v:mva_g1325}}%. Dark bars: the three producer-goods groups this page studies.",
    "source": "UN Comtrade, China’s reported imports by HS chapter and heading, 2013 and 2025; IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Bar chart of the change in China’s imports from 2013 to 2025 in dollars, by group: medicines and cosmetics +{{v:g_pharm_chg}}%, computing hardware +{{v:g_comp_chg}}%, food +{{v:g_food_chg}}%, ores and base metals +{{v:g_ores_chg}}%, fuels +{{v:g_fuel_chg}}%, industrial chemicals and plastics {{v:g_ichem_chg}}%, other machinery and instruments {{v:g_mach_chg}}%, vehicles and aircraft {{v:g_veh_chg}}%.",
+   "alt": "Bar chart of the change in China’s imports from 2013 to 2025 in dollars, by group: medicines and cosmetics +{{v:g_pharm_chg}}%, computing hardware +{{v:g_comp_chg}}%, food +{{v:g_food_chg}}%, ores and base metals +{{v:g_ores_chg}}%, fuels +{{v:g_fuel_chg}}%, industrial chemicals and plastics {{v:g_ichem_chg}}%, other machinery and instruments {{v:g_mach_chg}}%, vehicles, ships and aircraft {{v:g_veh_chg}}%. The last three, the producer goods, are dark.",
    "file": "chart_china_import_groups.csv",
    "x": "group",
    "xm": "short",
@@ -54,7 +61,6 @@
     "plus": true
    },
    "highlight": [
-    0,
     5,
     6,
     7
@@ -63,22 +69,22 @@
   {
    "id": "ratios",
    "type": "line",
-   "title": "Against both yardsticks these imports fell after 2013, as they had before",
-   "sub": "China’s imports of chemicals, machinery and vehicles (less computing hardware), % of manufacturing value added and % of fixed investment, current US dollars, 2005 to 2025.",
-   "source": "UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NV.IND.MANF.CD, NE.GDI.FTOT.CD, China); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Line chart, 2005 to 2025, of China’s imports of chemicals, machinery and vehicles as a share of manufacturing value added ({{v:rm_2005}}% in 2005, {{v:rm_2013}}% in 2013, {{v:rm_2025}}% in 2025) and of fixed investment ({{v:ri_2005}}%, {{v:ri_2013}}% and {{v:ri_2025}}%).",
+   "title": "At constant prices the share fell little before 2013 and has nearly halved since",
+   "sub": "China’s imports of industrial chemicals, machinery and vehicles (less computing hardware), % of manufacturing value added, 2005 to 2025: at constant prices (imports deflated by the World Bank’s MUV index, value added by China’s price level) and in current dollars (light).",
+   "source": "UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NV.IND.MANF.CD, NY.GDP.MKTP.CD, NY.GDP.MKTP.KD, China) and Pink Sheet (MUV index); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2005 to 2025, of China’s imports of industrial chemicals, machinery and vehicles as a share of manufacturing value added: at constant prices {{v:rq_2005}}% in 2005, {{v:rq_2013}}% in 2013 and {{v:rq_2025}}% in 2025; in current dollars, drawn light, {{v:rm_2005}}%, {{v:rm_2013}}% and {{v:rm_2025}}%.",
    "file": "chart_china_ratios.csv",
    "x": "year",
    "series": [
     {
-     "col": "cmv_pct_manufacturing_va",
-     "name": "% of manuf. value added",
+     "col": "pct_manufacturing_va_constant_prices",
+     "name": "Constant prices",
      "style": 0
     },
     {
-     "col": "cmv_pct_fixed_investment",
-     "name": "% of fixed investment",
-     "style": 1
+     "col": "pct_manufacturing_va_current_dollars",
+     "name": "Current dollars",
+     "style": 3
     }
    ],
    "yfmt": {
@@ -88,12 +94,13 @@
    "ymin": 0,
    "labels": [
     {
-     "x": "2013",
-     "s": 0
+     "x": "2005",
+     "s": 0,
+     "below": true
     },
     {
      "x": "2013",
-     "s": 1,
+     "s": 0,
      "below": true
     }
    ]
@@ -103,7 +110,7 @@
   "file": "chart_china_index.csv",
   "x": "year",
   "col": "chem_mach_vehicles_2013_100",
-  "name": "China’s imports of chemicals, machinery and vehicles, 2013 = 100",
+  "name": "China’s imports of industrial chemicals, machinery and vehicles, 2013 = 100",
   "fmt": {
    "dec": 0
   }
@@ -111,23 +118,8 @@
  "datasets": [
   {
    "file": "chart_china_index.csv",
-   "label": "The lead chart: imports and manufacturing output",
+   "label": "The lead chart: imports and manufacturing value added",
    "note": "Index 2013 = 100, 2013 to 2025, CSV"
-  },
-  {
-   "file": "table_china_cmv_ratio.csv",
-   "label": "The imports as a share of manufacturing and investment",
-   "note": "2005 to 2025, CSV"
-  },
-  {
-   "file": "chart_china_ratios.csv",
-   "label": "The imports as a share of manufacturing value added and of fixed investment (the third chart)",
-   "note": "2005 to 2025, CSV"
-  },
-  {
-   "file": "table_china_test_record.csv",
-   "label": "The test over every past two-year span",
-   "note": "Percentage points, 2005 to 2025, CSV"
   },
   {
    "file": "chart_china_import_groups.csv",
@@ -135,19 +127,39 @@
    "note": "%, 2013 to 2025, CSV"
   },
   {
+   "file": "chart_china_ratios.csv",
+   "label": "The imports as a share of manufacturing value added, in dollars and at constant prices",
+   "note": "2005 to 2025, CSV"
+  },
+  {
+   "file": "table_china_test_record.csv",
+   "label": "The test over every past two-year span",
+   "note": "%, 2005–07 to 2023–25, CSV"
+  },
+  {
    "file": "table_china_trade_groups.csv",
-   "label": "China’s imports and exports of the three producer-goods groups and cars",
+   "label": "Imports and exports of the three producer-goods groups and cars",
    "note": "US$ billion, 2013 and 2025, CSV"
   },
   {
+   "file": "table_china_cmv_ratio.csv",
+   "label": "Every yearly input: imports, value added, investment, prices",
+   "note": "2005 to 2025, CSV"
+  },
+  {
    "file": "table_china_import_groups.csv",
-   "label": "China’s imports in seven groups, 2013, 2019 and 2025",
+   "label": "China’s imports in eight groups, 2013, 2019 and 2025",
    "note": "US$ billion, CSV"
   },
   {
    "file": "table_quantities.csv",
    "label": "Cars in number; polyethylene and raw materials in tonnes",
-   "note": "2013, 2019, 2025, CSV"
+   "note": "2013 to 2025, CSV"
+  },
+  {
+   "file": "raw_wb_muv.csv",
+   "label": "World Bank: Manufactures Unit Value (MUV) index",
+   "note": "2010 = 100, 1960 to 2025, CSV"
   },
   {
    "file": "raw_comtrade_china_exports.csv",

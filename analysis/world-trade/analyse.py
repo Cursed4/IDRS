@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is China now making what it used to import?  (draft v16, 18 December 2026; slug world-trade)
+"""Is China now making what it used to import?  (draft v17, 18 December 2026, run 26; slug world-trade)
 
 The piece began as "Is the world really trading less, or only trading fewer goods?" (drafts v1 to v14, in
 _review/world-trade/). From v15 it asks one question about China; the world's figures appear in one sentence.
@@ -15,8 +15,12 @@ Python standard library only. Run from the repository root:
 
 Definitions
 - Computing hardware: chips (HS 8542), chip-making tools (8486), computers (8471) and their parts (8473).
-- Chemicals, machinery and vehicles ("CMV"): HS chapters 28-40 (chemicals and plastics), 84-85 and 90-92 (machinery,
-  electrical goods and instruments) and 86-89 (vehicles), less computing hardware. Machinery and instruments are one
+- Producer goods ("CMV", chemicals, machinery and vehicles; from v17 without medicines and cosmetics, 30 and 33):
+  HS chapters 28-29, 31-32 and 34-40 (industrial chemicals and plastics), 84-85 and 90-92 (machinery, electrical goods
+  and instruments) and 86-89 (vehicles, ships and aircraft), less computing hardware.
+- Constant prices (v17): imports deflated by the World Bank's MUV index (dollar unit value of manufactured exports of
+  fifteen economies, raw_wb_muv.csv), manufacturing value added by China's price level (GDP in dollars over GDP at
+  2015 prices). Both rebased to 2015 = 1, so a renminbi move or a general change in manufactures prices cancels. Machinery and instruments are one
   group because HS 2022 moved display modules from 9013 (chapter 90) to 8524 (chapter 85).
 - Everything is in current US dollars. China's price level (GDP in dollars over GDP at 2015 prices) was about the
   same in 2013, 2019 and 2025, so from 2013 a dollar ratio is not driven by it end to end.
@@ -116,16 +120,17 @@ GROUPS = [   # key, label, short label for phones, chapters, headings taken out,
     ("ichem", "Industrial chemicals and plastics (28–29, 31–32, 34–40)", "Chemic.", tuple(c for c in range(28, 41) if c not in (30, 33)), (), ()),
     ("pharm", "Medicines and cosmetics (30, 33)", "Medic.", (30, 33), (), ()),
     ("mach", "Other machinery and instruments (84–85, 90–92)", "Machin.", MACH, COMP, ()),
-    ("veh", "Vehicles and aircraft (86–89)", "Vehic.", tuple(range(86, 90)), (), ()),
+    ("veh", "Vehicles, ships and aircraft (86–89)", "Vehic.", tuple(range(86, 90)), (), ()),
 ]
-CMV = ("ichem", "pharm", "mach", "veh")
+CMV = ("ichem", "mach", "veh")              # v17: medicines and cosmetics (30, 33) are consumer goods, outside the group
 G = {g[0]: (lambda g: lambda y: group(y, *g[3:]))(g) for g in GROUPS}
 cmv = lambda y: sum(G[k](y) for k in CMV)
 comp = G["comp"]
 assert all(G["mach"](y) > 0 for y in YC)
 # CMV equals chapters 28-40, 84-92 less computing hardware
 for y in YC:
-    assert abs(cmv(y) - (group(y, tuple(range(28, 41)) + MACH + tuple(range(86, 90))) - sum(hs(y, c) for c in COMP))) < 1
+    assert abs(cmv(y) - (group(y, tuple(c for c in range(28, 41) if c not in (30, 33)) + MACH + tuple(range(86, 90)))
+                         - sum(hs(y, c) for c in COMP))) < 1
 gdp = lambda y: cn(y, GDP)
 inv = lambda y: cn(y, GFCF)
 mva = lambda y: cn(y, MVA)
@@ -183,7 +188,7 @@ for c in (29, 39):
 put("ch88_13", bn(ch(2013, 88)), 0); put("ch88_25", bn(ch(LATEST, 88)), 0)
 put("g_veh_21", bn(G["veh"](2021)), 0); put("car_19", bn(hs(2019, "8703"))); put("car_21", bn(hs(2021, "8703")))
 put("q_car_21", float(CT[(2021, "8703")]["qty"]) / 1e6, 2)
-assert abs(gr(G["veh"], 2013, 2021)) < 2          # "flat until 2021"
+assert abs(gr(G["veh"], 2013, 2021)) < 2 and r1(bn(G["veh"](2021)), 0) >= r1(bn(G["veh"](2013)), 0)   # "about the same in 2021 as in 2013"
 # producer goods only (without medicines and cosmetics): 2013-25
 prod = lambda y: G["ichem"](y) + G["mach"](y) + G["veh"](y)
 put("prod_13", bn(prod(2013)), 0); put("prod_25", bn(prod(LATEST)), 0); put("prod_fall", -gr(prod, 2013, LATEST))
@@ -200,10 +205,18 @@ put("ch99_sh13", 100 * ch(2013, 99) / sum(ch(2013, c) for c in range(1, 100)))
 for y0, y1 in ((2013, 2019), (2015, LATEST)):
     t = f"{str(y0)[2:]}{str(y1)[2:]}"
     put(f"cmv_g{t}", gr(cmv, y0, y1)); put(f"mva_g{t}", gr(mva, y0, y1)); put(f"inv_g{t}", gr(inv, y0, y1))
-assert gr(cmv, 2013, 2019) < 0 < gr(cmv, 2015, LATEST)
+assert gr(cmv, 2013, 2019) < 0 and gr(cmv, 2015, LATEST) < 0     # v17: producer goods fell from either base
 put("comp_g2125", gr(comp, 2021, LATEST))
 put("cmv_g1319_abs", -gr(cmv, 2013, 2019)); put("cmv_in_g1325_abs", -gr(cmv_in, 2013, LATEST))
 assert gr(cmv_in, 2013, LATEST) < 0
+# v17: the group with medicines and cosmetics, and with all computing hardware (and medicines) in
+with_ph = lambda y: cmv(y) + G["pharm"](y)
+all_in = lambda y: with_ph(y) + comp(y)
+put("wph_g1325_abs", -gr(with_ph, 2013, LATEST)); assert gr(with_ph, 2013, LATEST) < 0
+put("all_13", bn(all_in(2013)), 0); put("all_25", bn(all_in(LATEST)), 0); put("all_g1325", gr(all_in, 2013, LATEST))
+assert abs(r1(bn(cmv(2013)), 0) - 735) < 1 and abs(r1(bn(cmv(LATEST)), 0) - 645) < 1
+chips = lambda y: hs(y, "8542") + hs(y, "8486")
+put("chips_g1319", gr(chips, 2013, 2019), 0)
 # the chapter 71 (gold, stones) and all other chapters, left out of the bars
 rest = lambda y: sum(ch(y, c) for c in range(1, 100)) - sum(G[k](y) for k in G)
 put("rest_13", bn(rest(2013)), 0); put("rest_25", bn(rest(LATEST)), 0)
@@ -224,9 +237,9 @@ for y in (2013, LATEST):   # export chapters add to the WDI's merchandise export
     assert abs(sum(hx(y, f"{c:02d}") for c in range(1, 100)) / cn(y, GOODS[0]) - 1) < 0.01, y
 GX = {g[0]: (lambda g: lambda y: sum(hx(y, f"{c:02d}") for c in g[3]) - sum(hx(y, c) for c in g[4]) + sum(hx(y, c) for c in g[5]))(g)
       for g in GROUPS}
-nt = ["| US$ billion | Imports, 2013 | Imports, 2025 | Exports, 2013 | Exports, 2025 |", "|---|---:|---:|---:|---:|"]
+nt = ["| US$ billion | Imp. 2013 | Imp. 2025 | Exp. 2013 | Exp. 2025 |", "|---|---:|---:|---:|---:|"]
 NROWS = []
-for k, lab in (("ichem", "Industrial chemicals and plastics"), ("mach", "Other machinery and instruments"), ("veh", "Vehicles and aircraft")):
+for k, lab in (("ichem", "Industrial chemicals and plastics"), ("mach", "Other machinery and instruments"), ("veh", "Vehicles, ships and aircraft")):
     vals = [bn(G[k](2013)), bn(G[k](LATEST)), bn(GX[k](2013)), bn(GX[k](LATEST))]
     nt.append(f"| {lab} | " + " | ".join(f"{r1(v, 0):,.0f}" for v in vals) + " |")
     NROWS.append([k, lab] + [f"{v:.3f}" for v in vals])
@@ -241,6 +254,10 @@ assert GX["ichem"](2013) < G["ichem"](2013) and GX["ichem"](LATEST) > G["ichem"]
 assert abs(GX["veh"](2013) / G["veh"](2013) - 1) < 0.02 and GX["veh"](LATEST) > 5 * G["veh"](LATEST)   # balanced -> exports 5x imports
 put("x_veh_mult", r1(bn(GX["veh"](LATEST)), 0) / r1(bn(G["veh"](LATEST)), 0), 1)
 put("net_ichem_13_abs", -float(V["net_ichem_13"]), 0)
+assert float(V["net_mach_25"]) / float(V["net_mach_13"]) > 2.5 and float(V["net_mach_25"]) / float(V["net_mach_13"]) < 3   # "nearly trebled"
+put("x_ship_25", bn(hx(LATEST, "89")))
+put("carxq_13", float(CTX[(2013, "8703")]["qty"]) / 1e6, 2); put("carxq_25", float(CTX[(LATEST, "8703")]["qty"]) / 1e6, 2)
+assert CTX[(2013, "8703")]["qty_unit_code"] == "5" and CTX[(LATEST, "8703")]["qty_unit_code"] == "5"
 assert float(V["net_ichem_13"]) < 0
 
 # ---------- quantities: cars in units, polyethylene and raw materials in tonnes ----------
@@ -266,7 +283,7 @@ for c, lab, f, d in QROWS:
     a_, m_, b_ = (r1(f(y), d) for y in (2013, 2019, LATEST))
     chg = 100 * (b_ / a_ - 1)                               # from the rounded figures shown
     qt.append(f"| {lab} | {a_:,.{d}f} | {m_:,.{d}f} | {b_:,.{d}f} | {'+' if chg >= 0 else '−'}{abs(r1(chg, 0)):.0f} |")
-    QCSV.append([c, lab, f"{f(2013):.4f}", f"{f(2019):.4f}", f"{f(LATEST):.4f}"])
+    QCSV.append([c, lab, f"{f(2013):.4f}", f"{f(2019):.4f}", f"{f(2021):.4f}" if c == "8703" else "", f"{f(LATEST):.4f}"])
     key = {"8703": "car", "3901": "pe", "260111": "ore", "270900": "oil", "120190": "soy"}[c]
     put(f"q_{key}_13", a_, d); put(f"q_{key}_19", m_, d); put(f"q_{key}_25", b_, d); put(f"q_{key}_chg", chg, 0)
 V["table_qty"] = "\n".join(qt)
@@ -284,34 +301,85 @@ put("sur_19", bn(cn(2019, GOODS[0]) - cn(2019, GOODS[1])), 0); put("sur_25", bn(
 put("ex_g1325", gr(lambda y: cn(y, GOODS[0]), 2013, LATEST))
 put("cn_wgdp_13", 100 * gdp(2013) / w(2013, GDP)); put("cn_wgdp_25", 100 * gdp(LATEST) / w(LATEST, GDP))
 
-# ---------- the test: CMV imports must keep falling relative to manufacturing value added ----------
-# Fails if, from 2025 to 2027, the ratio rm (CMV imports over manufacturing value added, both dollars) falls by less
-# than LINE points. LINE is about half the ratio's average two-year fall over 2013-25. Record over every two-year
-# span with data (2005-07 to 2023-25).
-LINE = 1.0
-pace = (rm(2013) - rm(LATEST)) / (LATEST - 2013) * 2
-assert 0.9 < pace / 2 < 1.0, pace                       # "about half its average two-year fall since 2013"
-put("pace2", pace); put("line", LINE)
+# ---------- constant prices (v17): imports deflated by the MUV index, value added by China's price level ----------
+MUVD = {int(r["year"]): float(r["muv_index_2010_100"]) for r in csv.DictReader(open(os.path.join(DATA, "raw_wb_muv.csv")))}
+mu = lambda y: MUVD[y] / MUVD[2015]
+for y in (2013, 2019, LATEST):
+    put(f"muv_{y}", MUVD[y], 1)
+rimp = lambda y: cmv(y) / mu(y)                 # producer-goods imports at 2015 manufactures prices
+rva = lambda y: mva(y) / pl(y)                  # manufacturing value added at 2015 prices (China's price level)
+rq = lambda y: 100 * rimp(y) / rva(y)           # the share at constant prices
+for y in (2005, 2013, 2019, LATEST):
+    put(f"rq_{y}", rq(y))
+for y0, y1 in ((2005, 2013), (2013, 2019), (2019, LATEST), (2013, LATEST), (2015, LATEST)):
+    t = f"{str(y0)[2:]}{str(y1)[2:]}"
+    put(f"rimp_g{t}", gr(rimp, y0, y1)); put(f"rva_g{t}", gr(rva, y0, y1)); put(f"rq_g{t}", gr(rq, y0, y1))
+assert gr(rimp, 2013, 2019) > 0 and gr(rimp, 2019, LATEST) < 0 and gr(rimp, 2013, LATEST) < 0
+assert -gr(rq, 2005, 2013) < 10 and -gr(rq, 2013, LATEST) > 45             # "hardly moved" before 2013, "about halved" after
+for k in ("rimp_g1325", "rimp_g1925"):
+    put(k + "_abs", -float(V[k].replace(",", "")))
+# changes in the share are quoted beside its levels (24.4, 22.2, 17.9, 11.3): compute them from the levels as printed
+for t, (y0, y1) in {"0513": (2005, 2013), "1319": (2013, 2019), "1925": (2019, LATEST), "1325": (2013, LATEST)}.items():
+    put(f"rqd_{t}_abs", -100 * (float(V[f"rq_{y1}"]) / float(V[f"rq_{y0}"]) - 1))
+assert 45 < float(V["rqd_1325_abs"]) < 50                  # "nearly halved"
+assert 60 < float(V["mva_g1325"]) < 200 / 3                 # "almost two-thirds"
+for k in ("food", "fuel", "ores"):
+    assert gr(G[k], 2013, LATEST) > 0                         # "grew from 2013 to 2025"
+# the same with China's import unit value index (WDI; jumps in 2020) instead of the MUV, as a check
+uv = lambda y: cn(y, "TM.UVI.MRCH.XD.WD") / cn(2015, "TM.UVI.MRCH.XD.WD")
+ru = lambda y: 100 * (cmv(y) / uv(y)) / rva(y)
+put("ru_g1325_abs", -gr(ru, 2013, LATEST)); put("ru_g1319_abs", -gr(ru, 2013, 2019))
+put("uvi_13", cn(2013, "TM.UVI.MRCH.XD.WD")); put("uvi_19", cn(2019, "TM.UVI.MRCH.XD.WD")); put("uvi_20", cn(2020, "TM.UVI.MRCH.XD.WD"))
+put("uvi_jump20", gr(lambda y: cn(y, "TM.UVI.MRCH.XD.WD"), 2019, 2020), 0)
+# all goods imports in volume over 2013-19 (UNCTAD index)
+put("imq_1319", gr(lambda y: cn(y, QTY[1]), 2013, 2019))
+# placebo: every other import (less producer goods, medicines, computing hardware and chapter 99), % of value added
+other = lambda y: sum(ch(y, c) for c in range(1, 100)) - with_ph(y) - comp(y) - ch(y, 99)
+for y in (2013, 2019, LATEST):
+    put(f"oth_{y}", 100 * other(y) / mva(y))
+put("oth_rq_13", 100 * (other(2013) / mu(2013)) / rva(2013)); put("oth_rq_25", 100 * (other(LATEST) / mu(LATEST)) / rva(LATEST))
+put("oth_rqd_abs", -100 * (float(V["oth_rq_25"]) / float(V["oth_rq_13"]) - 1))
+assert abs(float(V["oth_2025"]) - float(V["oth_2013"])) < 1    # "held their share" (dollars)
+
+
+# ---------- the test (v17): the share at constant prices must fall by at least 5% over 2025-27 ----------
+# One condition. Both sides at constant prices, so a renminbi move, or a fall in manufactures prices that the MUV
+# records, leaves the share unchanged and fails the test. LINE is about half the share's average two-year fall
+# over 2013-25 (compound). Record over every two-year span with data (2005-07 to 2023-25).
+LINE = 5.0
+pace = 100 * (1 - (rq(LATEST) / rq(2013)) ** (2 / (LATEST - 2013)))
+assert 9.5 < pace < 11.5, pace
+put("pace2", pace); put("line", LINE, 0)
 SP = list(range(2005, LATEST - 1))
-marg = lambda y: rm(y) - rm(y + 2) - LINE                # > 0: passes
+fallp = lambda y: 100 * (1 - rq(y + 2) / rq(y))          # % fall of the share over the span
+marg = lambda y: fallp(y) - LINE                          # > 0: passes
 span = lambda y: f"{y}–{str(y + 2)[2:]}"
 fails = [y for y in SP if marg(y) <= 0]
-since13 = [y for y in SP if y >= 2013]
-f13 = [y for y in since13 if marg(y) <= 0]
-put("n_sp", len(SP), 0); put("n_fail", len(fails), 0); put("n_sp13", len(since13), 0); put("n_fail13", len(f13), 0)
-put("fail_list", ", ".join(span(y) for y in fails)); put("fail13_list", " and ".join(span(y) for y in f13))
-assert f13 == [2015, 2016] and fails == [2009, 2015, 2016], fails
-put("n_rise", sum(1 for y in SP if rm(y + 2) >= rm(y)), 0); put("rise_list", ", ".join(span(y) for y in SP if rm(y + 2) >= rm(y)))
-put("fall_1618", rm(2016) - rm(2018), 2); put("cmv_g1618", gr(cmv, 2016, 2018)); put("mva_g1618", gr(mva, 2016, 2018))
-put("fall_2325", rm(2023) - rm(LATEST), 2); put("cmv_g2325", gr(cmv, 2023, LATEST)); put("mva_g2325", gr(mva, 2023, LATEST))
-# second leg: the share of fixed investment must fall (weak investment with flat imports fails it)
-failsb = [y for y in SP if ri(y + 2) >= ri(y)]
-put("n_failb", len(failsb), 0); put("failb_list", ", ".join(span(y) for y in failsb))
-either = sorted(set(fails) | set(failsb))
-put("n_either", len(either), 0); put("either_list", ", ".join(span(y) for y in either))
-put("ri_2023", ri(2023)); put("ri_2024", ri(2024), 2); put("ri_2025b", ri(LATEST), 2)
-put("fallb_2325", ri(2023) - ri(LATEST), 2)
-print("test fails in", fails, "leg b", failsb)
+pre, post = [y for y in SP if y < 2013], [y for y in SP if y >= 2013]
+put("n_sp", len(SP), 0); put("n_fail", len(fails), 0); put("n_pass", len(SP) - len(fails), 0)
+put("n_pre", len(pre), 0); put("n_post", len(post), 0)
+put("n_fail_pre", sum(1 for y in pre if y in fails), 0); put("n_fail_post", sum(1 for y in post if y in fails), 0)
+put("fail_list", ", ".join(span(y) for y in fails)); put("fail_post_list", " and ".join(span(y) for y in post if y in fails))
+print("real test fails in", fails, [round(fallp(y), 2) for y in SP])
+# what the spans that failed since 2013 were
+put("fall_1618", fallp(2016)); put("rimp_g1618", gr(rimp, 2016, 2018)); put("rva_g1618", gr(rva, 2016, 2018))
+put("fall_2325", fallp(2023)); put("rimp_g2325", gr(rimp, 2023, LATEST)); put("rva_g2325", gr(rva, 2023, LATEST))
+put("rimp_g2325_abs", -gr(rimp, 2023, LATEST)); put("cmv_g1525_abs", -gr(cmv, 2015, LATEST)); assert gr(rimp, 2023, LATEST) < 0
+assert fallp(2023) > LINE
+# stress cases (lesson 16): what the test returns when nothing China-specific happens
+#  - nothing moves: share unchanged, fall 0% -> fails;
+#  - recovery, imports and value added both +20% at constant prices: fall 0% -> fails;
+#  - renminbi 7% dearer: value added in dollars and China's price level both +7%, rva unchanged; imports unchanged -> fails;
+#  - manufactures 7% cheaper: imports in dollars and the MUV both -7%, rimp unchanged -> fails;
+#  - investment slump with export-led output: imports -6%, value added +9% (as in 2023-25) -> passes (the rival it cannot exclude).
+stress = {"nothing": (1, 1), "recovery": (1.2, 1.2), "renminbi": (1, 1), "cheaper": (1, 1), "slump": (0.94, 1.09)}
+for k, (fi, fv) in stress.items():
+    f_ = 100 * (1 - fi / fv)
+    assert (f_ > LINE) == (k == "slump"), k
+# fixed investment, dollars: one sentence (the v16 second leg, dropped in v17)
+ri = lambda y: 100 * cmv(y) / inv(y)
+for y in (2013, 2019, 2023, LATEST):
+    put(f"ri_{y}", ri(y))
 
 # ---------- files ----------
 def write_csv(name, header, rws):
@@ -325,23 +393,24 @@ write_csv("chart_china_index.csv", ["year", "computing_hardware_2013_100", "manu
           [[y, f"{100 * comp(y) / comp(2013):.3f}", f"{100 * mva(y) / mva(2013):.3f}", f"{100 * cmv(y) / cmv(2013):.3f}"]
            for y in range(2013, LATEST + 1)])
 for k, f in (("comp", comp), ("mva", mva), ("cmv", cmv)):
-    put(f"i_{k}_25", 100 * f(LATEST) / f(2013), 0)
-write_csv("chart_china_ratios.csv", ["year", "cmv_pct_manufacturing_va", "cmv_pct_fixed_investment"],
-          [[y, f"{rm(y):.3f}", f"{ri(y):.3f}"] for y in YC])
+    put(f"i_{k}_25", 100 * f(LATEST) / f(2013), 1)
+write_csv("chart_china_ratios.csv", ["year", "pct_manufacturing_va_current_dollars", "pct_manufacturing_va_constant_prices"],
+          [[y, f"{rm(y):.3f}", f"{rq(y):.3f}"] for y in YC])
 write_csv("chart_china_import_groups.csv", ["group", "short", "change_2013_2025_pct"],
           [[g[1], g[2], f"{gr(G[g[0]], 2013, LATEST):.3f}"] for g in order])
 V["bar_order"] = ", ".join(g[0] for g in order)
 write_csv("table_china_import_groups.csv", ["key", "group", "short", "usd_bn_2013", "usd_bn_2019", "usd_bn_2025", "change_2013_2025_pct"], BROWS)
 write_csv("table_china_cmv_ratio.csv", ["year", "cmv_usd_bn", "computing_usd_bn", "fixed_investment_usd_bn", "manufacturing_va_usd_bn", "gdp_usd_bn",
-                                        "cmv_pct_investment", "cmv_pct_manufacturing_va", "price_level_2015_1"],
+                                        "cmv_pct_investment", "cmv_pct_manufacturing_va", "price_level_2015_1",
+                                        "muv_2010_100", "cmv_pct_manufacturing_va_constant_prices"],
           [[y, f"{bn(cmv(y)):.3f}", f"{bn(comp(y)):.3f}", f"{bn(inv(y)):.3f}", f"{bn(mva(y)):.3f}", f"{bn(gdp(y)):.3f}",
-            f"{ri(y):.4f}", f"{rm(y):.4f}", f"{pl(y):.4f}"] for y in YC])
-write_csv("table_china_test_record.csv", ["span", "cmv_pct_manufacturing_va_start", "cmv_pct_manufacturing_va_end", "fall_points",
-                                          "margin_over_1_point", "verdict", "cmv_growth_pct", "manufacturing_va_growth_pct"],
-          [[f"{y}-{y + 2}", f"{rm(y):.3f}", f"{rm(y + 2):.3f}", f"{rm(y) - rm(y + 2):.3f}", f"{marg(y):.3f}",
-            "pass" if marg(y) > 0 else "fail", f"{gr(cmv, y, y + 2):.3f}", f"{gr(mva, y, y + 2):.3f}"] for y in SP])
+            f"{ri(y):.4f}", f"{rm(y):.4f}", f"{pl(y):.4f}", f"{MUVD[y]:.1f}", f"{rq(y):.4f}"] for y in YC])
+write_csv("table_china_test_record.csv", ["span", "share_constant_prices_start", "share_constant_prices_end", "fall_pct",
+                                          "margin_over_5_pct", "verdict", "imports_constant_prices_growth_pct", "manufacturing_va_constant_prices_growth_pct"],
+          [[f"{y}-{y + 2}", f"{rq(y):.3f}", f"{rq(y + 2):.3f}", f"{fallp(y):.3f}", f"{marg(y):.3f}",
+            "pass" if marg(y) > 0 else "fail", f"{gr(rimp, y, y + 2):.3f}", f"{gr(rva, y, y + 2):.3f}"] for y in SP])
 write_csv("table_china_trade_groups.csv", ["key", "group", "imports_usd_bn_2013", "imports_usd_bn_2025", "exports_usd_bn_2013", "exports_usd_bn_2025"], NROWS)
-write_csv("table_quantities.csv", ["hs_code", "product", "y2013", "y2019", "y2025"], QCSV)
+write_csv("table_quantities.csv", ["hs_code", "product", "y2013", "y2019", "y2021_cars_only", "y2025"], QCSV)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
 for k in sorted(V):
