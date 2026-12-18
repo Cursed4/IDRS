@@ -87,3 +87,26 @@ Main points:
 - **Finance, tutor:** test the common-shock rival with peers' XPERF from the same OECD release (fetched in run 30: 2022–25 Poland +6.2%, Czechia +3.4%, Korea +2.3%, Spain +1.7%, Hungary −3.1%, Mexico −5.7%, Italy −6.6%; Turkey −12.0%). Tutor: pandemic gain unwinding (lagged share change −0.39, t 2.1; the dynamic rule with it still predicts −0.4% for 2022–25, computed in run 30). Finance: the policy regime (the real lira partly a policy choice tied to the credit tightening; not exogenous) deserves a paragraph; add interval whiskers on the bars.
 - **Tutor:** the strip's objection is not the strongest: the CPI-based measure under 50–80% inflation, or tightening that raised the real lira and cut exporters' credit at once, both unanswered; explain t, log points, forecast error; give one number as the answer (4% at two years, nearer 2% lasting).
 - **Designer:** bar labels collide at 1440 ("2009–2025Home demand") and overprint at 768 ("1998–20082009–2025"); lead band annotation cut on phones and "+24.5%" lost; band edge through "122.0" and "55.0"; claim "two-fifths" pulls against chart 3's "roughly cancel"; split the table into falls and rises; shorter lead title; 15.7 phone screens at 390.
+
+## Round 5 (18 December 2026, run 31, v5)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.0 |
+| Finance professional | 7.8 |
+| Sceptical academic economist | 7.6 |
+| Fact-checker | 8.6 |
+| Editorial and visual designer | 8.2 |
+| **Average** | **8.04** |
+
+Not published. No wrong number (all five rebuilt the figures from the raw files). **Labelling mismatches (blocking):** "correlation … 1997–2025. In 13 of the 27 years … more than half in 22" (the counts are for 1996–2025; on 1997–2025 they are 12, 26 and 21; found by three reviewers); "24.5%" in free-standing prose where the unrounded rise is 24.6% (24.5% redoes only from the lead chart's 55.0 and 68.5); "a three-year fall of 12% or more" when Turkey's own is 11.96%; the 17 of 29 two-year spans had no window.
+
+Main points:
+- **Economist, tutor (headline):** "a quarter to two-thirds" mixes two denominators (fall; shortfall from the trend path) and is a spread of specifications, not the uncertainty (95% range on the central fit: about −11% to 85% of the fall); the hypothesis "not the main cause" is already crossed by four of ten readings, including export prices (53%); the page's own pre-2008 break argument favours the 2009–2022 fit (65%). Base-year sensitivity deserves a table (2019: the lira predicts a gain; 2020: 95%).
+- **Economist, finance:** make the peers a test with their own BIS real rates (free on FRED): Poland +27.5% real and +6.2% share; a pooled peer rule gives 1.5% per 10% (t 2.3), about a third of Turkey's.
+- **Finance:** the cost objection runs one way only; Turkish producer prices rose less than consumer prices in 2023–25, so a producer-price real lira may have risen less (Eurostat has both for Türkiye: in run 31 the approximation rose 15.2% against 24.6%, but earlier, so through the rule it gives the lira 45–60%, more, not less). Goods versus services; name the 2023 candidates (earthquakes, election, June 2023 policy turn).
+- **Tutor:** "explains" is causal; the lagged-share model (t 2.1) suggests the main rule omits a term (long-run 3.8%, t 3.0); the disproof test is weak (7% against 25%) and slow.
+- **Economist:** the first disproof test lacks a demand term; the Chow test cannot tell 1998–2008 from 2009–2025 apart (p about 0.5); the White t should be HC1.
+- **Designer:** lead band label "export share −12.0%" in oxblood (the lira's colour) and the lira's +24.5% lost on phones; uneven x ticks at 1440 (1995, 2000, 2004…); no uncertainty on the effect bars; tables too wide at 1440 and wrapping on phones; third chart title three lines; bold run includes "to"; 18 phone screens at 390.
+
+What v6 does: the claim becomes "at most two-thirds; at least a third is something else" (every central reading 17% to 65%); one denominator (share of the fall); table by rule with a producer-price column (Eurostat approximation) and the peers' pooled rule; base-year table; peers chart with each country's real rate; volume disproof test with home demand; the cost-based 32% line dropped (it ignored timing); windows named; heading and wording fixes; band label colour opt-in (`figInk`) and wider two-series bar groups in site.js.

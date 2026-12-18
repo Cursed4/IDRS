@@ -99,8 +99,9 @@
       [a, z].forEach(function (q) { svg.appendChild(el("line", { x1: q, x2: q, y1: T, y2: H - B, stroke: SLATE, "stroke-width": 0.75 })); });
       if (b.fig) {
         var t1 = el("text", { x: cx, y: T - (m ? 9 : 26), "text-anchor": "middle" });
-        if (b.figLabel) t1.appendChild(el("tspan", { style: "fill:" + OX }, m && b.figShort ? b.figShort : b.figLabel));
-        t1.appendChild(el("tspan", { dx: 5, "class": "fig", style: "font-size:" + (m ? 17 : 22) + "px" }, b.fig));
+        var fc = b.figInk ? INK : OX;      // figInk: the band's figure belongs to the ink (first) series
+        if (b.figLabel) t1.appendChild(el("tspan", { style: "fill:" + fc }, m && b.figShort ? b.figShort : b.figLabel));
+        t1.appendChild(el("tspan", { dx: 5, "class": "fig", style: "font-size:" + (m ? 17 : 22) + "px;fill:" + fc }, b.fig));
         svg.appendChild(t1);
       }
       if (b.label && !m) svg.appendChild(el("text", { x: cx, y: T - 8, "text-anchor": "middle" }, b.label));
@@ -224,7 +225,7 @@
       svg.appendChild(el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: z ? INK : RULE, "stroke-width": z ? 1 : 0.75 }));
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
     }
-    var slot = (W - L - R) / n, gw = Math.min(slot * (m && S > 1 ? 0.9 : 0.72), 90 * S), bw = gw / S;
+    var slot = (W - L - R) / n, gw = Math.min(slot * (S > 1 ? (m ? 0.9 : 0.84) : 0.72), 90 * S), bw = gw / S;
     var every = (m && spec.xm) ? 1 : Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 58)));
     /* value labels are measured as the browser sets them. One series: a label may be as wide as its slot; if the
        full label (with unit) would touch its neighbours, drop the unit and keep the decimals (the line under the

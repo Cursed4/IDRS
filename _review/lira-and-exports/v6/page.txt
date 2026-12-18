@@ -1,0 +1,330 @@
+Analysis  Currencies
+
+Does a weaker lira lift Turkish exports?
+
+Modestly, and only after inflation: a 10% real fall has come with about 4% more export share within two years. The dearer lira since 2022 accounts for at most two-thirds of the share lost.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026.
+
+Since 2022 the real lira has risen 24.5% and Turkey’s export share has fallen 12.0%
+
+Turkey’s export performance (its export volume relative to its markets’ import volume) and the BIS real effective lira (higher = dearer). Indices, 2015 = 100, yearly, 1995 to 2025.
+
+export share−12.0%
+real lira +24.5%
+40
+60
+80
+100
+120
+140
+1995
+2000
+2004
+2008
+2012
+2016
+2020
+2025
+122.0
+55.0
+Export share
+107.4
+Real lira
+68.5
+Source: OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rate via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+A lira cheaper after inflation has come with a modestly higher export share, about 4.2% within two years of a 10% real fall. Its real rise since 2022 accounts for at most two-thirds of the share lost; at least a third is something else.
+
+Evidence
+
+A 10% real fall: share +4.2% in two years (95% range 0.6% to 8.0%). Since 2022: share −12.0%; the lira’s part 17% to 65% across fits, prices and peers.
+
+Strongest objection
+
+Fits are loose: on the central rule the lira’s part could reach 85% at 95% confidence.
+
+Reply: Poland’s real rate rose more, +27.5%, and its share rose 6.2%; on the peers’ sensitivity the lira’s part is 17%.
+
+What would disprove it
+
+Export volume, with market and home demand held, no higher than predicted after each of the next two real falls of 8% or more; or a labour-cost real lira that gives the lira over two-thirds of the fall.
+
+The short answer
+
+From 1998 to 2025 a 10% fall in the real lira, measured against Turkey’s trading partners’ currencies and prices, came with a 4.2% higher share of Turkey’s export markets within two years (95% range 0.6% to 8.0%). Part of the gain fades: over three years the estimate is 2.8%, and the lasting effect in levels 1.8%. A nominal fall helps only as far as inflation leaves it standing, and on its own it predicts nothing.
+
+From 2022 to 2025 the real lira rose 24.5% (from 55.0 to 68.5 on the index) and Turkey’s share fell 12.0%. How much of that fall the lira accounts for depends on the rule used: 37% to 65% on Turkey’s own history, 17% on the sensitivity of seven other exporters. On no central reading is it more than two-thirds. The hypothesis here is that the rest, at least a third, is a Turkish shock other than the exchange rate, most of it in 2023.
+
+Background
+
+The lira cost 2.72 to the dollar on average in 2015, 16.56 in 2022 and 39.49 in 2025. Such falls help exporters only if domestic prices and wages do not catch up. Turkey is a useful test because its nominal and real rates have moved far apart: from 2023 the lira kept falling, but more slowly than Turkish prices rose.
+
+Data and method
+Export share. The OECD’s export performance (Economic Outlook No 120, series XPERF): Turkey’s export volume of goods and services over the import volume of its markets, each weighted by its share of Turkey’s exports. A rise means Turkey sold more than its customers’ demand alone would explain. Yearly, 1995 to 2025 (projections not used). The same measure, and each country’s own BIS real rate, is used for seven other manufacturing exporters: Poland, Czechia, Hungary, Italy, Spain, Mexico and Korea.
+Real and nominal lira. The Bank for International Settlements’ broad effective rates, real (deflated by consumer prices) and nominal, yearly averages, 2015 = 100. Higher means a dearer lira. A producer-price version is approximated from Eurostat: the real lira times Turkey’s manufacturing producer prices over its consumer prices, divided by the same ratio for the EU, which stands in for all partners.
+The rule. A regression of each year’s change in the export share on the change in the real lira that year and the year before, with a constant for the share’s underlying trend: 1.04% a year over 1998–2025, or 2.1% over two years. The two slopes add to −0.39: after a 10% real fall the share is 4.2% higher two years on than the trend alone would make it.
+Terms. A t-statistic is an estimate over its standard error; 2 or more is the usual bar against chance. A forecast error is the miss the rule expects, from its yearly misses and the uncertainty in its slopes. The lira’s part of a fall is its predicted change divided by the actual change, both as logarithms, so that parts add up.
+Findings
+Since 2009 the share and the real lira have moved in opposite directions
+
+From 2009 to 2025 the correlation of their yearly changes is −0.52. Before 2008 the share grew whatever the price: from 1995 to 2008 the real lira rose from 70.2 to 116.1 and the share still rose, from 63.2 to 75.5. That trend is why the rule carries a constant.
+
+Every method gives a positive estimate; five of eight clear a t-statistic of 2
+
+The main estimate, 4.2%, has a t-statistic of 2.4. The eight real-lira methods in the chart give 1.8% to 5.8% (two years after the fall unless marked), and five of them have a t-statistic of 2 or more. They share most of their data, so their agreement is not independent evidence. On the same year’s change alone it is 2.1%.
+
+Every method gives a 10% real fall in the lira a higher export share or volume, from 1.8% to 5.8%; the nominal lira alone, none
+
+Change in Turkey’s export performance, in per cent, after a 10% fall in the lira, by method, with each estimate’s t-statistic; the main estimate is dark. Two years after the fall unless the label says otherwise (three years; levels: lasting). Yearly data, 1998 to 2025; the quarterly estimate uses Eurostat volumes, 1997 to mid-2026; the export-volume estimate holds market growth separately.
+
+−2%
+0%
+2%
+4%
+6%
+4.2%
+Main
+t 2.4
+2.8%
+Three years
+t 1.4
+1.8%
+1998–08
+t 0.4
+5.8%
+2009–25
+t 2.4
+4.6%
+Home demand
+t 2.5
+1.8%
+Levels
+t 2.8
+4.7%
+Export
+volume
+t 2.6
+4.3%
+Quarterly,
+EU
+t 1.4
+−0.2%
+Nominal
+t 0.3
+Source: OECD Economic Outlook No 120 (XPERF, XGSV, XMKT, TDDV); BIS effective exchange rates via FRED (RBTRBIS, NBTRBIS); Eurostat (namq_10_gdp); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+The estimate since 2009 (5.8%) is larger than for 1998–2008 (1.8%), but the data cannot tell the two periods apart with confidence. Home crises, which cut demand as the lira fell in 2001 and 2018, do not drive it: with domestic demand in the rule it is 4.6%. Nor is it an artefact of the share’s denominator: on export volume, with market growth as a separate variable, it is 4.7% (t 2.6).
+
+Inflation has fully offset about half of the nominal falls
+
+The real change is the nominal change plus the change in Turkish prices relative to partners’, and the two parts have moved against each other (correlation of yearly changes −0.88, 1997–2025). From 1996 to 2025 the nominal lira fell in 27 years; Turkish inflation offset the fall fully in 13 and by more than half in 22. Put both parts in the rule and they carry similar two-year weights (−0.30, t 1.5, and −0.34, t 1.7). On its own the nominal lira predicts nothing (−0.2%, t 0.3).
+
+Large real moves, both ways
+
+Since 1997 the real lira has moved 8% or more in a year 15 times. After six of the seven falls the share beat the trend’s 2.1% over that year and the next; the exception is 2022. After five of the eight rises it fell short (not in 2000, 2002 and 2003). But 17 of all 29 two-year spans (1995–97 to 2023–25) beat the trend anyway, so luck alone would give the falls’ record 14% of the time and the rises’ 20%; and the falls come in four episodes (2001, 2011, 2017–2018, 2020–2022).
+
+Real falls of 8% or more
+
+Year	Real lira	Export share, year before to year after	Fits the rule
+2001	−18.8%	+5.8%	yes
+2011	−11.6%	+18.2%	yes
+2017	−10.8%	+13.1%	yes
+2018	−14.7%	+8.0%	yes
+2020	−9.6%	+6.5%	yes
+2021	−10.1%	+16.9%	yes
+2022	−8.3%	−1.7%	no
+
+Real rises of 8% or more
+
+Year	Real lira	Export share, year before to year after	Fits the rule
+1998	+9.7%	−9.4%	yes
+2000	+11.5%	+9.3%	no
+2002	+9.6%	+6.8%	no
+2003	+9.1%	+3.7%	no
+2005	+10.0%	−3.9%	yes
+2007	+8.3%	−5.6%	yes
+2010	+10.2%	+0.2%	yes
+2024	+12.3%	−7.9%	yes
+
+Real lira: change in the yearly average of the BIS real index. Export share: change in OECD export performance from the year before the move to the year after it (2025 is the last year). Fits the rule: after a fall, the share beat the trend’s 2.1%; after a rise, it fell short of it.
+
+Since 2022 the share has fallen further than the lira explains
+
+Fitted to 1998–2022 only, the rule says the real lira’s rise should have cut the share by 4.6% by 2025, and the trend, 1.5% a year, should have added 4.6%: the two roughly cancel, at 121.7. The share instead fell from 122.0 to 107.4. That is 11.8% below the rule with its trend, 1.1 times the forecast error; the largest three-year miss in 1998–2022 was 12.7% (2017–2020). It is 7.7% below the lira-only path (116.4).
+
+Since 2022 the share has fallen 12.0%; the rule fitted to 1998–2022 expected almost no change (−0.2%)
+
+Turkey’s export performance, and its path from 2022 predicted by the rule fitted to 1998–2022, with and without the trend gain. Index, 2015 = 100, yearly, 2015 to 2025.
+
+90
+100
+110
+120
+130
+2015
+2016
+2017
+2018
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+122.0
+Rule with trend
+121.7
+Rule, lira only
+116.4
+Export share
+107.4
+Source: OECD Economic Outlook No 120 (XPERF); BIS via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+On Turkey’s own rule the lira’s part is 37% to 65%, depending on the years fitted and the price measure. The producer-price real lira rose less over 2022–25 (15.2%, against 24.6% on consumer prices) but earlier (3.7% in 2022, when the consumer-price measure fell −8.3%), so on it the lira’s part is 45% to 60%. The uncertainty is wider than the spread: on the central fit the 95% range runs from a 1.4% gain to a 10.2% loss, up to 85% of the fall.
+
+The lira’s part of Turkey’s 2022–25 fall in export share
+
+Rule	Fitted to	Real lira on consumer prices	On producer prices (approx.)
+Turkey’s rule	1998–2022	37%	45%
+Turkey’s rule	2003–2022	54%	48%
+Turkey’s rule	2009–2022	65%	60%
+Turkey’s rule	1998–2025	42%	48%
+Turkey’s rule, export prices	1998–2022	53%	–
+Seven peers’ pooled rule	1998–2025	17%	17%
+
+Each rule is run over 2023–25 with the lira’s actual path and its constant left out; the lira’s part is that prediction over the actual change, in log terms. Producer prices: Turkey’s manufacturing producer prices over its consumer prices, relative to the EU’s (Eurostat), applied to the BIS real lira. The peers’ rule is fitted to the seven countries together, each with its own constant.
+
+The base year matters as much as the rule: 59% of the miss came in 2023, when the real lira rose only 3.7%. Measured from 2019 the share fell while the lira predicts a gain; from 2020 the lira accounts for nearly all of a small rise.
+
+Turkey’s export share and the lira-only prediction, from each base year to 2025
+
+From	Export share to 2025	Lira-only prediction
+2019	−3.7%	+4.6%
+2020	+2.9%	+2.8%
+2021	−9.5%	−1.0%
+2022	−12.0%	−4.6%
+2023	−7.9%	−5.9%
+
+Lira-only prediction: the rule fitted to 1998–2022, constant left out, run with the real lira’s actual path from the base year.
+
+Other exporters with dearer currencies did not lose share like Turkey
+Poland, Hungary and Mexico also became over 10% dearer in real terms from 2022 to 2025; their export shares moved +6.2% to −5.7%, Turkey’s −12.0%
+
+Change from 2022 to 2025 in each country’s BIS broad real effective exchange rate (yearly averages; higher = dearer) and in its export performance (export volume relative to its own markets’ import volume), in per cent. Turkey’s real rate is from the lead chart’s index values.
+
+Real exchange rate
+Export share
+
+−20%
+−10%
+0%
+10%
+20%
+30%
+27.5
+6.2
+Poland
+9.9
+3.4
+Czechia
+−5.8
+2.3
+Korea
+2.6
+1.7
+Spain
+17.0
+−3.1
+Hungary
+13.3
+−5.7
+Mexico
+0.6
+−6.6
+Italy
+24.5
+−12.0
+Turkey
+Source: OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rates via FRED (RBTRBIS, RBPLBIS, RBCZBIS, RBHUBIS, RBMXBIS, RBKRBIS, RBITBIS, RBESBIS); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+Over 2022–25 the real exchange rates of six of the seven peers rose, three of them by more than 10%. Yet only three lost share, and Turkey’s fall was 1.8 times Italy’s, the largest among them. It was also Turkey’s own largest fall over any three years since 1995; the next largest was 9.0% in 2005–2008. Among the seven, a three-year fall as large as Turkey’s happened in 7 of 196 spans since 1995–98, six of them Italy’s. Fitted to the seven together, the rule gives 1.5% more share per 10% real fall (t 2.3), about a third of Turkey’s estimate.
+
+The argument
+
+The data support a narrow version of the exporters’ case: a lira cheaper after inflation buys a few per cent of market share, part of which fades; a nominal fall buys nothing once prices catch up.
+
+The hypothesis here is that at least a third of Turkey’s loss of share since 2022 came from a shock to Turkish exporters that the exchange rate does not capture, concentrated in 2023. Every central reading leaves at least 35% of the fall unexplained, but the statistical range on any one reading is wide, so this is a hypothesis, not a finding.
+
+Four rivals were checked against the rest of the fall:
+
+A home boom pulling goods away from export. Domestic demand grew 18.2% over 2022–25; with it in the rule, the 1998–2022 fit predicts +2.0%.
+Weak demand abroad. The measure divides by it: Turkey’s markets’ imports grew 10.8% over 2022–25 while its export volume fell 2.5%.
+Pandemic gains unwinding. The share rose 6.5% from 2019 to 2021. With last year’s change in the rule (slope −0.39, t 2.1: gains partly reverse), the 1998–2022 fit still predicts −0.4% for 2022–25.
+Russia. Exports to Russia fell from $10.9bn in 2023 to $6.7bn in 2025 (UN Comtrade), 1.6% of 2023’s total exports: roughly an eighth of the share lost, on different measures. Re-routing through third countries is not measured.
+
+Candidates for the 2023 shock, none tested here: the February 2023 earthquakes in the south-east, the boom before the May 2023 elections, and the interest-rate rises that began in June 2023, along with minimum-wage rises and the mix of products.
+
+Objections and replies
+
+The consumer-price real rate misstates exporters’ costs. Turkish consumer prices relative to partners’ rose threefold (×3.0) from 2022 to 2025, and the tightening that lifted the real lira may also have cut exporters’ credit. Reply: Turkey’s producer prices rose less than its consumer prices (×2.77 against ×3.29, Eurostat), and on the producer-price measure the lira’s part is 45% to 60%, inside the range above. Unit labour costs are not available free; they are the second disproof test below.
+
+One odd year drives it. The share jumped 11.3% in 2012 while the real lira rose 3.7%. Reply: without 2012, 2020 and 2021 the estimate is 3.5%; dropping any single year leaves 3.3% to 5.1%.
+
+Limits
+The share covers goods and services together, so tourism is inside it.
+The rule is a correlation with a one-year lag, not a model of exporters’ decisions. Interest rates and credit are not in it.
+Yearly data with an error of about 5.6% a year cannot pin the effect down closely; hence the wide ranges.
+The producer-price measure uses the EU’s prices for all of Turkey’s partners.
+Dollar values differ: goods exports rose from $254.2bn in 2022 to $273.2bn in 2025 (UN Comtrade) while export volume fell 2.5%; dollars include prices and leave out services.
+For 2026 the rule forecasts a −1.3% change in the share, given the real lira 5.3% dearer in the first 11 months than its 2025 average. The first half points to a larger fall: Turkey’s export volume was 8.1% lower than a year earlier while EU imports rose 3.1% (Eurostat; EU imports include trade between members).
+What would disprove it
+
+For the effect: after each of the next two real falls of 8% or more, Turkey’s export volume growing no faster over that year and the next than the volume rule predicts from market and home demand alone. The rule expects 3.6% more after an 8% fall, with a two-year error of about 5.9%. One miss happens 27% of the time if the claim is right and 50% if the lira has no effect; two in a row, 7% and 25%. It is a weak and slow test: such falls have come in four episodes in about 30 years. Of the seven past falls, six passed; 2022 did not.
+
+For the loss since 2022: a real lira built on unit labour costs that, run through Turkey’s rule fitted to 1998–2022, gives the lira more than two-thirds of the fall. Turkey’s central bank publishes one; its history needs a registered key, so it was not used here.
+
+Sources
+OECD, Economic Outlook No 120, via the OECD data API: Türkiye, XPERF, XMKT, XGSV, RPXGS, EXCHUD, TDDV and others; XPERF for Poland, Czechia, Hungary, Mexico, Korea, Italy and Spain. Read 18 December 2026.
+Bank for International Settlements, broad effective exchange rates via FRED: the lira, real and nominal (RBTRBIS, NBTRBIS), and the seven peers’ real rates (RBPLBIS and others), monthly to 2026-11. Read 18 December 2026.
+Eurostat, quarterly national accounts (namq_10_gdp): Türkiye’s exports, imports and GDP and EU imports, chain-linked volumes; producer prices in industry (sts_inppd_a, manufacturing, domestic market) and harmonised consumer prices (prc_hicp_aind), Türkiye and the EU. Read 18 December 2026.
+United Nations, UN Comtrade, Türkiye’s exports in total and to Russia, 2019 and 2021 to 2025, public preview API. Read 18 December 2026.
+Every file, with its series codes and the date it was read, is listed in SOURCES.md.
+Revision history
+Draft, 18 December 2026.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Does a weaker lira help Turkish exporters?
+Why has Turkey lost export market share since 2022?
+Recently revised
+Is China now making what it used to import?
+18 December, first published
+When the dollar strengthens, why do emerging-market currencies fall together?
+17 December, Australian dollar test added; hypothesis changed
+Why did food prices stay high after energy prices fell?
+17 December, two figures corrected in the last digit
+Data for this analysis
+Export share and real lira
+1995 to 2025, CSV
+Large real moves and the share
+CSV
+All 14 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of Turkey’s export share and the real lira, 1995 to 2025, both indexed to 2015 = 100. The share rose from 63.2 to 122.0 in 2022 and fell to 107.4 in 2025; the real lira fell from 116.1 in 2008 to 55.0 in 2022 and rose to 68.5 in 2025. Export share: 63.2 in 1995, 107.4 in 2025; lowest 63.2 in 1995, highest 122.0 in 2022. Real lira: 70.2 in 1995, 68.5 in 2025; lowest 55.0 in 2022, highest 119.8 in 2010.
+Bar chart of 8 real-lira estimates of the change in Turkey’s export share after a 10% fall, from 1.8% to 5.8% (main estimate 4.2%), and the nominal lira, −0.2%. Change in export share: Main, t 2.4 4.2%; Three years, t 1.4 2.8%; 1998–08, t 0.4 1.8%; 2009–25, t 2.4 5.8%; Home demand, t 2.5 4.6%; Levels, t 2.8 1.8%; Export volume, t 2.6 4.7%; Quarterly, EU, t 1.4 4.3%; Nominal, t 0.3 −0.2%.
+Line chart of Turkey’s export share from 2015 to 2025 with the paths predicted from 2022 by the real-lira rule fitted to 1998–2022: with the trend it ends at 121.7 (−0.2%), from the lira alone at 116.4, against an actual 107.4. Export share: 100.0 in 2015, 107.4 in 2025; lowest 96.4 in 2016, highest 122.0 in 2022. Rule with trend: 122.0 in 2022, 121.7 in 2025; lowest 121.7 in 2025, highest 125.5 in 2023. Rule, lira only: 122.0 in 2022, 116.4 in 2025; lowest 116.4 in 2025, highest 123.7 in 2023.
+Bar chart, two bars per country, of the 2022–25 change in the real exchange rate and in export performance: Poland +27.5% and +6.2%; Turkey +24.5% and −12.0%; Italy’s share −6.6%, the largest fall among the seven others. Real exchange rate: Poland 27.5%; Czechia 9.9%; Korea −5.8%; Spain 2.6%; Hungary 17.0%; Mexico 13.3%; Italy 0.6%; Turkey 24.5%. Export share: Poland 6.2%; Czechia 3.4%; Korea 2.3%; Spain 1.7%; Hungary −3.1%; Mexico −5.7%; Italy −6.6%; Turkey −12.0%.

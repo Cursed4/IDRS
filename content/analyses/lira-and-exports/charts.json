@@ -31,7 +31,8 @@
           "figLabel": "export share",
           "figShort": "share",
           "fig": "−{{v:share_g2225_abs}}%",
-          "label": "real lira +{{v:real_g2225}}%"
+          "label": "real lira +{{v:real_g2225}}%",
+          "figInk": true
         }
       ],
       "labels": [
@@ -72,10 +73,10 @@
     {
       "id": "since2022",
       "type": "line",
-      "title": "Since 2022 the share has fallen {{v:share_g2225_abs}}%; the rule fitted to 1998–2022 expected {{v:oos_pred}}%, as the lira ({{v:oos_pred_lira}}%) and the trend (+{{v:oos_trend}}%) roughly cancelled",
+      "title": "Since 2022 the share has fallen {{v:share_g2225_abs}}%; the rule fitted to 1998–2022 expected almost no change ({{v:oos_pred}}%)",
       "sub": "Turkey’s export performance, and its path from 2022 predicted by the rule fitted to 1998–2022, with and without the trend gain. Index, 2015 = 100, yearly, 2015 to 2025.",
       "source": "OECD Economic Outlook No 120 (XPERF); BIS via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Line chart of Turkey’s export share from 2015 to 2025 with the paths predicted from 2022 by the real-lira rule fitted to 1998–2022: with the trend it ends at {{v:path_2025}}, from the lira alone at {{v:liraonly_2025}}, against an actual {{v:share_2025}}.",
+      "alt": "Line chart of Turkey’s export share from 2015 to 2025 with the paths predicted from 2022 by the real-lira rule fitted to 1998–2022: with the trend it ends at {{v:path_2025}} ({{v:oos_pred}}%), from the lira alone at {{v:liraonly_2025}}, against an actual {{v:share_2025}}.",
       "file": "chart_rule_since_2022.csv",
       "x": "year",
       "series": [
@@ -108,25 +109,26 @@
     {
       "id": "peers",
       "type": "bar",
-      "title": "From 2022 to 2025 Turkey’s export share fell {{v:share_g2225_abs}}%; seven other exporters ranged from +{{v:peer_hi}}% to {{v:peer_lo}}%",
-      "sub": "Change in export performance (export volume relative to the import volume of each country’s own markets), in per cent, 2022 to 2025. Yearly outturn from the same OECD release.",
-      "source": "OECD Economic Outlook No 120 (XPERF); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Bar chart of the change in export performance from 2022 to 2025: Poland +{{v:peer_hi}}%, Czechia, Korea and Spain also up, Hungary, Mexico and Italy down, Italy {{v:peer_lo}}%, and Turkey −{{v:share_g2225_abs}}%, the largest fall.",
+      "title": "Poland, Hungary and Mexico also became over 10% dearer in real terms from 2022 to 2025; their export shares moved +{{v:up10_share_hi}}% to {{v:up10_share_lo}}%, Turkey’s −{{v:share_g2225_abs}}%",
+      "sub": "Change from 2022 to 2025 in each country’s BIS broad real effective exchange rate (yearly averages; higher = dearer) and in its export performance (export volume relative to its own markets’ import volume), in per cent. Turkey’s real rate is from the lead chart’s index values.",
+      "source": "OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rates via FRED (RBTRBIS, RBPLBIS, RBCZBIS, RBHUBIS, RBMXBIS, RBKRBIS, RBITBIS, RBESBIS); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart, two bars per country, of the 2022–25 change in the real exchange rate and in export performance: Poland +{{v:pol_real_g}}% and +{{v:pol_share_g}}%; Turkey +{{v:real_g2225}}% and −{{v:share_g2225_abs}}%; Italy’s share {{v:peer_lo}}%, the largest fall among the seven others.",
       "file": "chart_peers_2022_2025.csv",
       "x": "country",
       "series": [
         {
+          "col": "real_exchange_rate_change_pct",
+          "name": "Real exchange rate"
+        },
+        {
           "col": "change_in_export_performance_pct",
-          "name": "Change in export performance"
+          "name": "Export share"
         }
       ],
       "yfmt": {
         "dec": 1,
         "suffix": "%"
-      },
-      "highlight": [
-        7
-      ]
+      }
     }
   ],
   "spark": {
@@ -165,6 +167,11 @@
       "note": "CSV"
     },
     {
+      "file": "table_base_years.csv",
+      "label": "The share and the lira from each base year",
+      "note": "CSV"
+    },
+    {
       "file": "chart_rule_since_2022.csv",
       "label": "Share and the rule since 2022",
       "note": "2015 to 2025, CSV"
@@ -193,6 +200,16 @@
       "file": "raw_comtrade_tur_exports.csv",
       "label": "Türkiye’s exports by product",
       "note": "US dollars, CSV"
+    },
+    {
+      "file": "raw_bis_peers_real_monthly.csv",
+      "label": "BIS real exchange rates, seven exporters",
+      "note": "monthly, CSV"
+    },
+    {
+      "file": "raw_eurostat_prices_annual.csv",
+      "label": "Producer and consumer prices, Türkiye and the EU",
+      "note": "2005 to 2025, CSV"
     }
   ]
 }

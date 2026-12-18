@@ -11,6 +11,11 @@ Writes, in docs/data/lira-and-exports/:
                             EU's imports, 1995-Q1 onwards
   raw_oecd_eo_peers_xperf.csv  OECD Economic Outlook No 120, export performance (XPERF) of comparison countries
                             (Poland, Czechia, Hungary, Mexico, Korea, Italy, Spain), annual, as served (reshaped)
+  raw_eurostat_prices_annual.csv  Eurostat, annual: domestic producer prices in manufacturing (sts_inppd_a, NACE C,
+                            2021 = 100) and the harmonised consumer price index (prc_hicp_aind, all items, 2015 = 100),
+                            Türkiye and the EU, 2005 to 2025
+  raw_bis_peers_real_monthly.csv  BIS broad real effective exchange rates (CPI-based) of the seven comparison
+                            countries, monthly, 1994 onwards, as served by FRED (RB<cc>BIS)
   raw_comtrade_tur_exports.csv  UN Comtrade: Türkiye's goods exports by HS chapter (all partners) and its
                             total exports to Russia, US dollars, 2019 and 2021 to 2025
 
@@ -114,6 +119,54 @@ def eurostat():
             w.writerow([q] + [cols[q].get(n, "") for n in names])
 
 
+PRICE_URLS = {
+    "PPI_C": ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inppd_a"
+              "?geo=TR&geo=EU27_2020&nace_r2=C&indic_bt=PRC_PRR_DOM&unit=I21&s_adj=NSA&sinceTimePeriod=2005"),
+    "HICP": ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind"
+             "?geo=TR&geo=EU27_2020&coicop=CP00&unit=INX_A_AVG&sinceTimePeriod=2005"),
+}
+
+
+PEER_BIS = {"POL": "RBPLBIS", "CZE": "RBCZBIS", "HUN": "RBHUBIS", "MEX": "RBMXBIS", "KOR": "RBKRBIS",
+            "ITA": "RBITBIS", "ESP": "RBESBIS"}
+
+
+def peers_bis():
+    """Real effective exchange rates of the comparison countries (added in run 31)."""
+    cols = {}
+    for c, code in PEER_BIS.items():
+        for r in csv.DictReader(io.StringIO(get(FRED_URL.format(code=code)))):
+            cols.setdefault(r["observation_date"][:7], {})[c] = r[code]
+    with open(os.path.join(DATA, "raw_bis_peers_real_monthly.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["month"] + list(PEER_BIS))
+        for k in sorted(cols):
+            w.writerow([k] + [cols[k].get(c, "") for c in PEER_BIS])
+
+
+def prices():
+    """Annual producer and consumer prices, Türkiye and the EU (added in run 31). One value per geo and year."""
+    cols = {}
+    for name, url in PRICE_URLS.items():
+        d = json.loads(get(url))
+        assert all(s_ == 1 for k, s_ in zip(d["id"], d["size"]) if k not in ("geo", "time"))
+        geos = d["dimension"]["geo"]["category"]["index"]
+        times = d["dimension"]["time"]["category"]["index"]
+        nt = len(times)
+        for g, gi in geos.items():
+            for t, ti in times.items():
+                v = d["value"].get(str(gi * nt + ti))
+                if v is not None:
+                    cols.setdefault(int(t), {})[f"{g}_{name}"] = v
+        time.sleep(1)
+    names = ["TR_PPI_C", "EU27_2020_PPI_C", "TR_HICP", "EU27_2020_HICP"]
+    with open(os.path.join(DATA, "raw_eurostat_prices_annual.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["year"] + names)
+        for y in sorted(cols):
+            w.writerow([y] + [cols[y].get(n, "") for n in names])
+
+
 def comtrade():
     out = []
     for y in CT_YEARS:
@@ -132,6 +185,10 @@ def comtrade():
 if __name__ == "__main__":
     import sys
     os.makedirs(DATA, exist_ok=True)
+    if "--prices" in sys.argv:         # producer and consumer prices, peers' real rates (added in run 31)
+        prices()
+        peers_bis()
+        raise SystemExit("done")
     if "--peers" in sys.argv:          # the comparison countries only (added in run 30)
         peers()
         raise SystemExit("done")
@@ -139,5 +196,7 @@ if __name__ == "__main__":
     peers()
     bis()
     eurostat()
+    prices()
+    peers_bis()
     comtrade()
     print("done")

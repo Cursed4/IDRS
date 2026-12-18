@@ -1,6 +1,7 @@
-measure,fitted_to,share_of_fall_pct,share_of_shortfall_from_trend_pct
-Real lira,1998–2022,36.7,27.2
-Real lira,2003–2022,53.6,41.0
-Real lira,2009–2022,65.3,54.3
-Real lira,1998–2025 (all years),42.3,34.0
-Relative export prices,1998–2022,53.2,38.5
+rule,fitted_to,share_of_fall_cpi_real_pct,share_of_fall_ppi_real_approx_pct
+Turkey’s rule,1998–2022,36.7,45.0
+Turkey’s rule,2003–2022,53.6,48.3
+Turkey’s rule,2009–2022,65.3,59.5
+Turkey’s rule,1998–2025,42.3,47.7
+"Turkey’s rule, export prices",1998–2022,53.2,
+Seven peers’ pooled rule,1998–2025,17.0,16.8
