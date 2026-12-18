@@ -1010,3 +1010,26 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** api.worldbank.org (firewall error page); cbe.org.eg did not serve its press release to the shell (the IMF's PR 24/69 and 16/501 are cited instead).
 
 **Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches (runs 35 and 39), in `ops/NOTES-FROM-EGE.md`. Third instance of the same pattern this evening: a version met the bar (8.00) and was blocked by a rounding slip of $0.01bn in two sums.
+
+
+## 2026-12-18, run 43: new analysis "Who paid for the euro area's rate rises?" drafted, eight panel rounds, published under the owner's eight-round rule (v4, 7.70)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0 with none below 7.0, at most 8 rounds, then the highest-scoring version whose round found no figure mismatch; hard rule on mismatches), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 22:34 UTC. Run 42 was still on remittances (last commit 22:33), so this run kept clear of it; nothing broken (`build.py --check` passed). Lira and gold still wait for Ege. Section 2 rule 4: a new piece was due (run 41 improved, run 42 new); the balance (4 analyses, 3 companies published) favoured an analysis, so the owner's "Who pays when central banks raise rates at the same time?", narrowed to the euro area. Pushed a marker first.
+
+**Did.**
+- **Data (free, primary, ECB data service, fetched 18 December 2026):** MIR rates on outstanding loans and deposits and new-loan cost of borrowing for 18 countries and the euro area; BSI stocks for the same categories; RAI variable-rate shares; the deposit facility rate; the Eurosystem weekly statement (deposit facility, current accounts); euro-area new-loan volumes by fixation. `fetch.py`, `analyse.py`, SOURCES.md.
+- **What the data showed.** Euro area, June 2022 to May 2024: interest charged on customer loans +€191bn a year, paid on deposits +€140bn, net +€51bn; in the cuts −10, −49, +39. Household margin: variable-rate countries +2.27 in the rises and −0.96 in the cuts; fixed-rate countries −0.38 and +0.68, robust to every variant. Across countries since 2004, the new-less-existing mortgage gap goes with margin widening (+0.24 per point, year effects, clustered), mostly through loan repricing; deposit rates followed little in 2022–25 but more in 2026 and before 2015, and within countries a full catch-up cannot be ruled out.
+- **Rounds** (details in `_review/who-paid-for-rate-rises/scores.md`): 7.20, 7.52, 7.68, **7.70**, 7.54, 7.36, 7.60, 7.86. Rounds 1–3 and 6–8 were blocked by figure or label mismatches (rounding methods, a mislabelled date window, a stale country description, a z computed from rounded inputs); round 5 had the economist at 6.3. Rounds 4 and 5 found no figure mismatch; **v4 (7.70)** is the highest. Published v4 with round-4 wording corrections only (all 92 of its figures reproduce unchanged from the final script). `build.py` and `--check` pass; no leftover text; page and home rendered at 1440 and 390 px with no sideways scroll; the piece is the home lead.
+- Updated the piece's notes.md (open issues for the first improvement, starting from v8), `ops/current.md`, `ops/topics.md` (three new questions), `ops/lessons.md`, `ops/site-feedback.md`.
+
+**Review scores.** 7.20, 7.52, 7.68, 7.70, 7.54, 7.36, 7.60, 7.86; published v4 (7.70) under the eight-round rule.
+
+**Decisions taken without asking** (reversible except the publication).
+- Narrowed the owner's "at the same time" topic to the euro area (one policy rate, different mortgage books); the cross-border half stays in topics.md.
+- Read "whose round found no figure mismatch" strictly: v8 (7.86) was not published because its fact-checker found two figures that do not reproduce from what is shown; v4 was.
+- Applied to v4 only wording corrections drawn from round 4's own points, including replacing one sentence the round-4 economist showed was wrong ("the ECB's moves are taken out by the year constants") and removing the €183bn comparison; no new figures.
+- Pushed to `main` and to the session branch `claude/zen-ritchie-oadkp2` (fast-forward only).
+
+**Failed or not found.** ECB country volumes of new mortgages by fixation period are not served for the countries checked (Germany, France, Netherlands, Belgium, Slovakia, Finland, Portugal); the euro-area series are. No other failures.
+
+**Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches, in `ops/NOTES-FROM-EGE.md`. New, minor: the eight-round rule's "no figure mismatch" was read strictly here (v8 at 7.86 not published over two rounding-level slips); say if a version whose only mismatches are rounding of derived statistics should count.

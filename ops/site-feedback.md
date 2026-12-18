@@ -476,3 +476,13 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - **Long chart subtitles (designer, rounds 3–6):** method definitions in the dek push bars below the first phone screen; the reference has a one-line dek. A figure note under the chart (supported by build.py) would let a dek stay to one line.
 - **Footer and rail straight apostrophes; rail "Recently revised" capitalisation ("Month-end rates…" should be lower case as in the reference) (designer, rounds 1 and 4).**
 - **Density (designer and tutor, most rounds):** "every sentence carries two or three statistics in brackets"; readers asked for plain answers first and the numbers in tables.
+
+## Run 43 panel (who-paid-for-rate-rises, eight rounds, 18 December 2026)
+Asked for by more than one reviewer (shared code, for the next site-wide check):
+- **Line charts at 768–1024px are squashed** (plot about 110–140px tall beside the rail; band labels take about 90px). Give line charts a minimum plot height when they carry band labels (designers in rounds 1, 3, 4, 6, 8).
+- **Band figures float above the plot**, stacked with the later phase on top and far from the line they describe; on phones they lose their subject (rounds 2, 3, 5, 6, 8). Tie each figure to its band and keep the series name in the phone form.
+- **Bar charts need a group divider or group label** between blocks of categories (rounds 1, 3, 4, 5, 6, 7, 8): pages had to explain groups in subtitles.
+- **Phone time axes show too few years** (only the first and last at 320px): force a tick at band edges (rounds 3, 5, 7, 8).
+- **Phone legend order** does not follow the vertical order of the lines, and the first series gets a square swatch while others get lines (rounds 7, 8).
+- Non-breaking space in "€ billion" in subtitles (rounds 5, 8).
+Site opinions: every reviewer called the site unusually reproducible and transparent; the recurring complaint is density of numbers in prose for the admissions-tutor reader, and chart descriptions that say "from … to" for non-consecutive months (fact-checkers in rounds 5, 6, 7, 8).
