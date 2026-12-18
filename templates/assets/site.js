@@ -149,7 +149,8 @@
       if (j < 0 || !sr || sr.values[j] == null) return;
       var st = STYLES[sr.style != null ? sr.style : (l.s || 0) % STYLES.length];
       /* the first point sits on the axis: its label goes to the right of the marker, clear of the axis labels ("above" or "below" moves it off the line) */
-      var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0), y: Y(sr.values[j]) + (l.below ? 19 : (first && !l.above ? 4 : -9)), "text-anchor": first ? "start" : "middle", style: "fill:" + (st.text || st.color) + ";font-weight:500" };
+      /* "dx"/"dy" shift a label by pixels and "anchor" sets its alignment, for labels that would sit on another line */
+      var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0) + (l.dx || 0), y: Y(sr.values[j]) + (l.below ? 19 : (first && !l.above ? 4 : -9)) + (l.dy || 0), "text-anchor": l.anchor || (first ? "start" : "middle"), style: "fill:" + (st.text || st.color) + ";font-weight:500" };
       svg.appendChild(el("text", a, l.text || fmt(sr.values[j], spec.yfmt)));
     });
     if (!m) {

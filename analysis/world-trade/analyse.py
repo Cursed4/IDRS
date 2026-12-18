@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is China now making what it used to import?  (draft v18, 18 December 2026, run 26; slug world-trade)
+"""Is China now making what it used to import?  (draft v19, 18 December 2026, run 27; slug world-trade)
 
 The piece began as "Is the world really trading less, or only trading fewer goods?" (drafts v1 to v14, in
 _review/world-trade/). From v15 it asks one question about China; the world's figures appear in one sentence.
@@ -153,7 +153,11 @@ put("cmv_g1321", gr(cmv, 2013, 2021)); put("inv_g1321", gr(inv, 2013, 2021)); pu
 put("mva_g1321", gr(mva, 2013, 2021))
 put("cmv_g1925", gr(cmv, 2019, LATEST)); put("comp_g1925", gr(comp, 2019, LATEST)); put("inv_g1925", gr(inv, 2019, LATEST))
 assert cmv(LATEST) < cmv(2013) and gr(gdp, 2013, LATEST) > 95          # "fell while GDP about doubled"
-put("cmv_fall1325", -gr(cmv, 2013, LATEST)); assert gr(cmv, 2013, LATEST) < 0
+assert gr(cmv, 2013, LATEST) < 0
+# v19: the fall quoted beside $735bn -> $645bn is computed from those displayed figures (house rule): 12.2%, not 12.3%
+put("cmv_fall1325", 100 * (1 - r1(bn(cmv(LATEST)), 0) / r1(bn(cmv(2013)), 0)))
+put("cmv_fall_i", -gr(cmv, 2013, LATEST), 0); put("mva_i", gr(mva, 2013, LATEST), 0)   # whole numbers for the lead title
+assert V["cmv_fall_i"] == f"{r1(float(V['cmv_fall1325']), 0):.0f}"   # the same whole number from either route
 assert gr(comp, 2013, LATEST) > gr(inv, 2013, LATEST)                  # computing hardware grew faster than investment
 # ratios: CMV to fixed investment and to manufacturing value added, both dollars
 ri = lambda y: 100 * cmv(y) / inv(y)
@@ -182,7 +186,7 @@ assert [g[0] for g in order][0] == "pharm"
 assert 3 < G["pharm"](LATEST) / G["pharm"](2013) < 4          # "more than trebled"
 for k in ("ichem", "mach", "veh"):
     assert gr(G[k], 2013, LATEST) < 0
-put("g_ichem_chg_abs", -gr(G["ichem"], 2013, LATEST), 0)
+put("g_ichem_chg_abs", -gr(G["ichem"], 2013, LATEST), 1)
 for c in (29, 39):
     put(f"ch{c}_13", bn(ch(2013, c)), 0); put(f"ch{c}_25", bn(ch(LATEST, c)), 0); put(f"ch{c}_chg_abs", -gr(lambda y: ch(y, c), 2013, LATEST), 0)
 put("ch88_13", bn(ch(2013, 88)), 0); put("ch88_25", bn(ch(LATEST, 88)), 0)
@@ -239,14 +243,14 @@ GX = {g[0]: (lambda g: lambda y: sum(hx(y, f"{c:02d}") for c in g[3]) - sum(hx(y
       for g in GROUPS}
 nt = ["| US$ billion | Imp. 2013 | Imp. 2025 | Exp. 2013 | Exp. 2025 |", "|---|---:|---:|---:|---:|"]
 NROWS = []
-for k, lab in (("ichem", "Industrial chemicals and plastics"), ("mach", "Other machinery and instruments"), ("veh", "Vehicles, ships and aircraft")):
+for k, lab in (("ichem", "Chemicals, plastics"), ("mach", "Machinery, instruments"), ("veh", "Vehicles, ships, aircraft")):
     vals = [bn(G[k](2013)), bn(G[k](LATEST)), bn(GX[k](2013)), bn(GX[k](LATEST))]
     nt.append(f"| {lab} | " + " | ".join(f"{r1(v, 0):,.0f}" for v in vals) + " |")
     NROWS.append([k, lab] + [f"{v:.3f}" for v in vals])
     put(f"x_{k}_13", vals[2], 0); put(f"x_{k}_25", vals[3], 0)
     put(f"net_{k}_13", r1(vals[2], 0) - r1(vals[0], 0), 0); put(f"net_{k}_25", r1(vals[3], 0) - r1(vals[1], 0), 0)
 cars = [bn(hs(2013, "8703")), bn(hs(LATEST, "8703")), bn(hx(2013, "8703")), bn(hx(LATEST, "8703"))]
-nt.append("| *of which cars (8703)* | " + " | ".join(f"{r1(v, 0):,.0f}" for v in cars) + " |")
+nt.append("| *of which cars* | " + " | ".join(f"{r1(v, 0):,.0f}" for v in cars) + " |")
 NROWS.append(["cars", "Cars (8703)"] + [f"{v:.3f}" for v in cars])
 V["table_net"] = "\n".join(nt)
 put("carx_13", cars[2]); put("carx_25", cars[3], 0)
@@ -334,6 +338,8 @@ for k in ("rimp_g1325", "rimp_g1925"):
     put(k + "_abs", -float(V[k].replace(",", "")))
 # v18: changes of the share are quoted unrounded only (rq_g..._abs); the levels are printed without percentages beside them
 put("rq_g1325_abs", -gr(rq, 2013, LATEST)); put("rq_g0513_abs", -gr(rq, 2005, 2013))
+# v19: the 2005-13 falls are quoted beside the 2005 and 2013 shares (chart labels), so compute them from those
+put("rq_g0513_d", 100 * (1 - r1(rq(2013)) / r1(rq(2005)))); put("rx_g0513_d", 100 * (1 - r1(rx(2013)) / r1(rx(2005))))
 assert 45 < -gr(rq, 2013, LATEST) < 55 and 45 < -gr(rx, 2013, LATEST) < 55        # "about halved" on either deflator
 assert 60 < float(V["mva_g1325"]) < 200 / 3                 # "almost two-thirds"
 for k in ("food", "fuel", "ores"):
@@ -342,6 +348,8 @@ for k in ("food", "fuel", "ores"):
 uv = lambda y: cn(y, "TM.UVI.MRCH.XD.WD") / cn(2015, "TM.UVI.MRCH.XD.WD")
 ru = lambda y: 100 * (cmv(y) / uv(y)) / rva(y)
 put("ru_g1325_abs", -gr(ru, 2013, LATEST)); put("ru_g1319_abs", -gr(ru, 2013, 2019))
+put("ru_i", -gr(ru, 2013, LATEST), 0); put("rq_i", -gr(rq, 2013, LATEST), 0)   # v19: compared in whole per cent
+assert V["rq_i"] == f"{r1(float(V['rq_fall_d']) if 'rq_fall_d' in V else -gr(rq, 2013, LATEST), 0):.0f}"
 put("uvi_13", cn(2013, "TM.UVI.MRCH.XD.WD")); put("uvi_19", cn(2019, "TM.UVI.MRCH.XD.WD")); put("uvi_20", cn(2020, "TM.UVI.MRCH.XD.WD"))
 put("uvi_jump20", gr(lambda y: cn(y, "TM.UVI.MRCH.XD.WD"), 2019, 2020), 0)
 # all goods imports in volume over 2013-19 (UNCTAD index)
@@ -378,7 +386,6 @@ assert len(fails) == 9 and sum(1 for y in post if y in fails) == 4, fails
 rimp_c = lambda y: (cmv(y) + hs(y, "8542") + hs(y, "8486")) / mu(y)
 fc = lambda y, d: 100 * (1 - (rimp_c(y + 2) / d(y + 2)) / (rimp_c(y) / d(y)))
 fails_c = [y for y in SP if min(fc(y, rva), fc(y, rvx)) <= LINE]
-put("n_fail_chips_post", sum(1 for y in post if y in fails_c), 0)
 put("rqc_g1325_abs", -gr(lambda y: rimp_c(y) / rva(y), 2013, LATEST))
 print("real test fails in", fails, [round(fallp(y), 2) for y in SP])
 # what the spans that failed since 2013 were
@@ -396,6 +403,79 @@ stress = {"nothing": (1, 1), "recovery": (1.2, 1.2), "renminbi": (1, 1), "cheape
 for k, (fi, fv) in stress.items():
     f_ = 100 * (1 - fi / fv)
     assert (f_ > LINE) == (k == "slump"), k
+# ---------- v19: the test that weak demand fails (round-18 economist) ----------
+# Fixed investment at constant prices = NE.GDI.FTOT.CD over China's price level (the value-added deflator).
+# Rule for 2025-27: if investment grows INV_T% or more, the hypothesis fails if these imports at constant prices grow by
+# more than half as much (weak demand predicts imports recovering with investment). If investment grows less, the
+# share rule above decides (fail below a 5% fall on either deflator), a weaker check that a slump can pass.
+INV_T = 5.0
+rinv = lambda y: inv(y) / pl(y)
+ginv = lambda y: gr(rinv, y, y + 2)
+gimp = lambda y: gr(rimp, y, y + 2)
+def verdict(y, imp=rimp, invf=rinv):
+    gi, gm = gr(invf, y, y + 2), gr(imp, y, y + 2)
+    if gi >= INV_T:
+        return "investment", gm > 0.5 * gi
+    return "share", min(fallp(y), fallx(y)) <= LINE
+vfail = [y for y in SP if verdict(y)[1]]
+put("inv_t", INV_T, 0)
+put("n_vfail_pre", sum(1 for y in pre if y in vfail), 0); put("n_vfail_post", sum(1 for y in post if y in vfail), 0)
+put("vfail_post_list", ", ".join(span(y) for y in post if y in vfail)); put("vfail_pre_list", ", ".join(span(y) for y in pre if y in vfail))
+assert [verdict(y)[0] for y in pre] == ["investment"] * len(pre)                 # every span before 2013 had investment >= 5%
+assert [y for y in post if verdict(y)[0] == "share"] == [2023]                   # only 2023-25 falls to the share rule
+assert vfail == [2005, 2006, 2008, 2009, 2012, 2016], vfail
+put("n_inv_post", sum(1 for y in post if verdict(y)[0] == "investment"), 0)
+for t, (y0, y1) in (("1319", (2013, 2019)), ("1925", (2019, LATEST)), ("2325", (2023, LATEST)), ("1618", (2016, 2018)), ("1325", (2013, LATEST))):
+    put(f"rinv_g{t}", gr(rinv, y0, y1))
+put("rva_g2325", gr(rva, 2023, LATEST)); put("rvx_g2325", gr(rvx, 2023, LATEST))
+# the same rule with gross capital formation at 2015 prices (NE.GDI.TOTL.KD, includes inventories) as the investment measure
+gcf = lambda y: cn(y, "NE.GDI.TOTL.KD")
+vfail_g = [y for y in SP if verdict(y, invf=gcf)[1]]
+put("n_vfail_pre_gcf", sum(1 for y in pre if y in vfail_g), 0); put("n_vfail_post_gcf", sum(1 for y in post if y in vfail_g), 0)
+assert vfail_g == [2005, 2008, 2009, 2016], vfail_g
+# with chips and chip-making tools back in the group (they fail more often since 2013)
+vfail_c = [y for y in SP if verdict(y, imp=rimp_c)[1]]
+put("n_fail_chips_post", sum(1 for y in post if y in vfail_c), 0)
+assert sum(1 for y in post if y in vfail_c) == 4
+# stress cases for the investment branch: in-step recovery (imports and investment +10%) fails; flat imports with
+# investment +10% passes; a relative-price shift that cuts imports passes (the rival it cannot exclude); a renminbi move
+# leaves both at constant prices unchanged.
+for gi, gm, expect_fail in ((10, 10, True), (10, 0, False), (10, -5, False), (6, 4, True)):
+    assert (gm > 0.5 * gi) == expect_fail
+# the relative price moves with the fall on the export-price deflator (round-18 economist): correlation across spans
+def corr(a, b):
+    ma, mb = sum(a) / len(a), sum(b) / len(b)
+    c = sum((x - ma) * (z - mb) for x, z in zip(a, b))
+    return c / math.sqrt(sum((x - ma) ** 2 for x in a) * sum((z - mb) ** 2 for z in b))
+put("corr_relp_x", corr([fallx(y) for y in SP], [gr(relp, y, y + 2) for y in SP]), 2)
+put("corr_relp_p", corr([fallp(y) for y in SP], [gr(relp, y, y + 2) for y in SP]), 2)
+# without cars (8703) inside the group
+nocar = lambda y: cmv(y) - hs(y, "8703")
+put("nocar_g1325_abs", -gr(nocar, 2013, LATEST))
+# placebo without gold and precious stones (chapter 71): every other import, % of value added, dollars
+other2 = lambda y: other(y) - ch(y, 71)
+for y in (2013, LATEST):
+    put(f"oth2_{y}", 100 * other2(y) / mva(y))
+assert float(V["oth2_2025"]) < float(V["oth2_2013"]) and -gr(other2, 2013, LATEST) < -gr(rm, 2013, LATEST) / 4   # fell far less
+put("rm_fall1325", 100 * (1 - float(V["rm_2025"]) / float(V["rm_2013"])))       # from the shares shown
+put("oth2_fall1325", 100 * (1 - float(V["oth2_2025"]) / float(V["oth2_2013"])))
+# polyethylene's unit value, US$ a tonne (value of 3901 over its weight)
+pe_uv = lambda y: hs(y, "3901") / (tonnes(y, "3901") / 1000)
+for y in (2013, 2019, LATEST):
+    put(f"pe_uv_{y}", pe_uv(y), 0)
+# shares of value added at constant prices: changes computed from the shares as displayed (house rule)
+put("rq_fall_d", 100 * (1 - float(V["rq_2025"]) / float(V["rq_2013"])))
+put("rx_fall_d", 100 * (1 - float(V["rx_2025"]) / float(V["rx_2013"])))
+QCSV.append(["3901uv", "Polyethylene unit value (US$ a tonne)", f"{pe_uv(2013):.1f}", f"{pe_uv(2019):.1f}", "", f"{pe_uv(LATEST):.1f}"])
+
+# ---------- every change quoted beside displayed figures, recomputed from the strings (house rule; rounds 17-18) ----------
+num = lambda k: float(V[k].replace(",", ""))
+for chg, a, b, sign in (("cmv_fall1325", "cmv_2013", "cmv_2025", -1), ("rq_fall_d", "rq_2013", "rq_2025", -1),
+                        ("rx_fall_d", "rx_2013", "rx_2025", -1), ("all_g1325", "all_13", "all_25", 1),
+                        ("rm_fall1325", "rm_2013", "rm_2025", -1), ("oth2_fall1325", "oth2_2013", "oth2_2025", -1)):
+    assert V[chg] == f"{r1(sign * 100 * (num(b) / num(a) - 1)):.1f}", (chg, V[chg])
+assert V["uvi_jump20"] == f"{r1(100 * (num('uvi_20') / num('uvi_19') - 1), 0):.0f}"
+
 # fixed investment, dollars: one sentence (the v16 second leg, dropped in v17)
 ri = lambda y: 100 * cmv(y) / inv(y)
 for y in (2013, 2019, 2023, LATEST):
@@ -427,13 +507,17 @@ write_csv("table_china_cmv_ratio.csv", ["year", "cmv_usd_bn", "computing_usd_bn"
                                         "cmv_pct_manufacturing_va_constant_export_prices"],
           [[y, f"{bn(cmv(y)):.3f}", f"{bn(comp(y)):.3f}", f"{bn(inv(y)):.3f}", f"{bn(mva(y)):.3f}", f"{bn(gdp(y)):.3f}",
             f"{ri(y):.4f}", f"{rm(y):.4f}", f"{pl(y):.4f}", f"{MUVD[y]:.1f}", f"{rq(y):.4f}", f"{rx(y):.4f}"] for y in YC])
-write_csv("table_china_test_record.csv", ["span", "share_price_level_start", "share_price_level_end", "fall_pct_price_level",
+write_csv("table_china_test_record.csv", ["span", "fixed_investment_constant_prices_growth_pct", "imports_constant_prices_growth_pct",
+                                          "half_of_investment_growth_pct", "rule_applied", "verdict",
+                                          "share_price_level_start", "share_price_level_end", "fall_pct_price_level",
                                           "share_export_prices_start", "share_export_prices_end", "fall_pct_export_prices",
-                                          "margin_over_5_pct_smaller_fall", "verdict", "imports_constant_prices_growth_pct",
-                                          "manufacturing_va_price_level_growth_pct", "manufacturing_va_export_prices_growth_pct"],
-          [[f"{y}-{y + 2}", f"{rq(y):.3f}", f"{rq(y + 2):.3f}", f"{fallp(y):.3f}", f"{rx(y):.3f}", f"{rx(y + 2):.3f}", f"{fallx(y):.3f}",
-            f"{marg(y):.3f}", "pass" if marg(y) > 0 else "fail", f"{gr(rimp, y, y + 2):.3f}", f"{gr(rva, y, y + 2):.3f}",
-            f"{gr(rvx, y, y + 2):.3f}"] for y in SP])
+                                          "share_rule_verdict", "manufacturing_va_price_level_growth_pct",
+                                          "manufacturing_va_export_prices_growth_pct", "gross_capital_formation_2015_prices_growth_pct",
+                                          "verdict_with_gross_capital_formation", "verdict_with_chips_and_tools_in"],
+          [[f"{y}-{y + 2}", f"{ginv(y):.3f}", f"{gimp(y):.3f}", f"{ginv(y) / 2:.3f}", verdict(y)[0], "fail" if verdict(y)[1] else "pass",
+            f"{rq(y):.3f}", f"{rq(y + 2):.3f}", f"{fallp(y):.3f}", f"{rx(y):.3f}", f"{rx(y + 2):.3f}", f"{fallx(y):.3f}",
+            "pass" if marg(y) > 0 else "fail", f"{gr(rva, y, y + 2):.3f}", f"{gr(rvx, y, y + 2):.3f}", f"{gr(gcf, y, y + 2):.3f}",
+            "fail" if verdict(y, invf=gcf)[1] else "pass", "fail" if verdict(y, imp=rimp_c)[1] else "pass"] for y in SP])
 write_csv("table_china_trade_groups.csv", ["key", "group", "imports_usd_bn_2013", "imports_usd_bn_2025", "exports_usd_bn_2013", "exports_usd_bn_2025"], NROWS)
 write_csv("table_quantities.csv", ["hs_code", "product", "y2013", "y2019", "y2021_cars_only", "y2025"], QCSV)
 with open(OUT, "w") as f:
