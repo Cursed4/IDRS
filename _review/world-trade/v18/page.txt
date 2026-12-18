@@ -1,0 +1,234 @@
+Analysis  Trade
+
+Is China now making what it used to import?
+
+China spent less on imported industrial chemicals, machinery and vehicles in 2025 than in 2013, while its factories’ value added grew by almost two-thirds. At constant prices the gap is wider.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026.
+
+China’s imports of industrial chemicals, machinery and vehicles fell 12.3% from 2013 to 2025; manufacturing value added rose 64.3%
+
+China, index 2013 = 100, current US dollars. The imports leave out computing hardware (chips, chip-making tools, computers and their parts), dashed. Shaded: 2013–19, before the property slump.
+
+before the property slump
+75
+100
+125
+150
+175
+200
+2014
+2016
+2018
+2020
+2022
+2024
+Computing imports
+198.2
+Manuf. value added
+164.3
+Chem., mach., veh.
+87.7
+Source: UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NV.IND.MANF.CD, China); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+China now makes more of the industrial chemicals, machinery and vehicles it used to import, so at constant prices these imports will keep falling relative to its manufacturing output. This is a hypothesis.
+
+Evidence
+
+2013 to 2025: these imports $735bn → $645bn; at constant prices −17.0%, against value added +62.3% to +75.8%. Chemicals and vehicles turned into large net exports.
+
+Strongest objection
+
+Weak demand at home, not new capacity, has held these imports down, above all since the 2021 property slump.
+
+Reply: In 2013–19, before the slump, these imports grew 4.8% at constant prices and value added 29.5% to 38.8%, though imported manufactures got relatively cheaper.
+
+What would disprove it
+
+It fails if, from 2025 to 2027, these imports fall by less than 5% relative to manufacturing value added at constant prices, on either deflator. 9 of 19 past two-year spans would have failed, 4 of the 11 starting in 2013 or later.
+
+The short answer
+
+Mostly yes. China imported $735bn of industrial chemicals, machinery and vehicles in 2013 and $645bn in 2025, while the value added by its factories grew 64.3% in dollars. At constant prices the imports fell 17.0% and value added rose 62.3% to 75.8%, depending on the deflator. In the same goods China went from importing more industrial chemicals than it exported to exporting $166bn more, and from balanced vehicle trade to a $277bn surplus.
+
+Weak demand at home is the main rival, and it explains part of the fall since 2021. It does not explain 2013–19, when these imports grew 4.8% at constant prices against 29.5% to 38.8% for value added, while raw materials bought for use at home kept rising.
+
+Background
+
+China’s exports plus imports of goods and services fell from 60.5% of its GDP in 2006–08 to 37.4% in 2022–24. Kee and Tang (2016) found Chinese exporters replacing imported inputs with domestic ones in 2000–07. This page asks whether whole industries have since done the same.
+
+Data and method
+
+Trade by product is China’s own reporting to UN Comtrade, in current US dollars. GDP, fixed investment, manufacturing value added and unit value indices are from the World Bank’s World Development Indicators; the price of manufactures is the World Bank’s MUV index. All were read on 17 and 18 December 2026.
+
+The group is industrial chemicals and plastics (HS chapters 28–29, 31–32, 34–40), machinery and instruments (84–85, 90–92) and vehicles, ships and aircraft (86–89). Medicines and cosmetics (30, 33), consumer goods, are left out; with them the fall from 2013 to 2025 is 6.8% instead of 12.3%.
+Computing hardware is left out: chips (8542), chip-making tools (8486), computers (8471) and their parts (8473). Chips and tools are what foreign export controls target, though their imports rose 38% even in 2013–19. The choice matters. With all computing hardware and medicines in, imports rose 22.2% ($1,040bn to $1,271bn); with computers and parts in, they fell 5.5%; with chips and tools in, the share below still falls 33.1% but the test would have failed in 8 of the 11 spans since 2013.
+Constant prices. Imports are divided by the MUV index, the dollar price of manufactures exported by fifteen economies including Japan, Germany, South Korea, the United States and China (109.8 in 2013, 99.5 in 2019, 116.1 in 2025; 2010 = 100). Value added is divided in two ways: by China’s price level (GDP in dollars over GDP at 2015 prices: 0.99, 1.00, 1.00), and by China’s export unit value index, closer to factory prices (102.4, 96.1, 95.7). A dearer renminbi or a general change in the price of manufactures cancels in both.
+Why 2013. China’s price level roughly doubled from 2005 to 2013 (0.51 to 0.99), so dollar ratios across those years mostly measure prices. Chapter 99 (goods not specified) held $104.7bn in 2013, 5.4% of imports, against $7.1bn in 2015; from 2015 to 2025 these imports fell 3.8% in dollars too.
+Findings
+Which imports fell
+Imports of the three producer-goods groups fell from 2013 to 2025; every other group grew
+
+China’s imports, change in current US dollars, 2013 to 2025, %. For comparison: GDP in dollars +100.1%, manufacturing value added +64.3%. Dark bars: the three producer-goods groups this page studies.
+
+−100%
+0%
+100%
+200%
+300%
++225%
+Medicines and
+cosmetics
+(30, 33)
++98%
+Computing
+hardware
+(8471, 8473,
+8486, 8542)
++98%
+Food and farm
+goods (1–24)
++68%
+Ores and base
+metals
+(25–26,
+72–83)
++41%
+Fuels (27)
+−3%
+Industrial
+chemicals and
+plastics
+(28–29,
+31–32, 34–40)
+−11%
+Other
+machinery and
+instruments
+(84–85,
+90–92)
+−39%
+Vehicles,
+ships and
+aircraft
+(86–89)
+Source: UN Comtrade, China’s reported imports by HS chapter and heading, 2013 and 2025; IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+Imports of other machinery fell 11% and vehicles, ships and aircraft 39%. Vehicles were about the same in 2021 as in 2013 ($100bn, $102bn) and fell after it. Industrial chemicals and plastics fell 3%, and organic chemicals and plastics (chapters 29 and 39) 25% and 22%, but much of that is price: polyethylene, the commonest plastic, rose from 9.7 million tonnes in 2013 to 19.2 million in 2019 and fell only after that, to 15.9 million.
+
+Exports of the same goods
+US$ billion	Imp. 2013	Imp. 2025	Exp. 2013	Exp. 2025
+Industrial chemicals and plastics	200	195	173	361
+Other machinery and instruments	434	388	746	1,303
+Vehicles, ships and aircraft	100	61	100	338
+of which cars (8703)	47	23	5	110
+
+China’s own reports to UN Comtrade, US$ billion. Groups as in the chart above. Rows are rounded separately. Download this table (CSV).
+
+Industrial chemicals and plastics went from net imports of $27bn in 2013 to net exports of $166bn in 2025, and vehicles, ships and aircraft from balance to a $277bn surplus (ships $63.8bn of 2025 exports). Machinery was already a net export in 2013; its surplus nearly trebled, from $312bn to $915bn. China imported 1.18 million cars in 2013, 0.93 million in 2021 and 0.47 million in 2025, and exported 1.10 million and then 8.44 million. Weak demand at home also raises net exports, so these figures show what China can now make, not why it imports less.
+
+Against factory output
+At constant prices the share has about halved since 2013, on either deflator
+
+China’s imports of industrial chemicals, machinery and vehicles (less computing hardware), % of manufacturing value added, 2005 to 2025. Imports deflated by the World Bank’s MUV index; value added by China’s price level or by its export unit value index. Current dollars dashed.
+
+0%
+10%
+20%
+30%
+40%
+50%
+2006
+2008
+2010
+2012
+2014
+2016
+2018
+2020
+2022
+2024
+22.2%
+25.1%
+Current dollars
+13.4%
+Export-price deflator
+11.9%
+Price-level deflator
+11.3%
+Source: UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NV.IND.MANF.CD, NY.GDP.MKTP.CD, NY.GDP.MKTP.KD, TX.UVI.MRCH.XD.WD, China) and Pink Sheet (MUV index); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+At constant prices these imports were 22.2% of manufacturing value added in 2013 and 11.3% in 2025 with value added deflated by the price level, or 25.1% and 11.9% with export prices: a fall of 48.9% or 52.8%. Before 2013 the two deflators disagree (9.1% against 42.3% from 2005), so this page does not date the start. Other imports bought for use at home did not follow: everything outside this group, medicines, computing hardware and chapter 99 was 27.4% of value added in 2013 and 26.9% in 2025 in dollars, and from 2013 to 2025 crude oil imports went from 282 to 579 million tonnes, iron ore from 793 to 1,237 million and soya beans from 63.4 to 111.8 million.
+
+The argument
+
+Hypothesis. China has been making more of the chemicals, machines and vehicles it used to buy, so its imports of them have fallen relative to its own manufacturing since at least 2013, and will keep doing so. This is the process Kee and Tang found in exporters’ inputs, spread to whole industries.
+
+The rivals.
+
+Weak demand at home would cut these imports, mostly after 2021. It fits cars, and part of the fall since 2019 (20.8% at constant prices). It does not fit 2013–19, when these imports grew 4.8% at constant prices while value added grew 29.5% to 38.8% and all goods imports 21.3% in volume.
+Relative prices. Foreign manufactures became dearer against China’s export prices (the MUV over China’s export unit value) by 17.2% from 2019 to 2025, which by itself would shift buyers to Chinese goods. In 2013–19 they got 3.4% cheaper, and imports still lagged.
+Foreign export controls hit computing hardware, which is left out.
+Assembly moving abroad would cut imported parts and exports of the finished goods. Machinery exports rose instead, from $746bn to $1,303bn. This page does not split trade processed for re-export from the rest.
+Policy, such as the Made in China 2025 plan of 2015, is a reason for substitution, not a rival to it. The data cannot tell Chinese-owned factories from foreign-owned ones in China.
+
+The test. The hypothesis fails if, from 2025 to 2027, these imports at constant prices fall by less than 5% relative to manufacturing value added at constant prices, with value added deflated either way. 5% is about half the average two-year fall since 2013 on the price-level deflator (10.6%).
+
+It fails if nothing changes or if a recovery brings imports back in step with output, and a dearer renminbi or cheaper manufactures cannot pass it alone. An investment slump with output held up by exports does pass it, as in 2023–25 (imports −5.9%, value added +8.9%, a fall of 13.7% or 13.9%), so a pass is weak support; a fail would count heavily against the hypothesis. Of the 19 two-year spans since 2005–07, 9 would have failed: 5 of the 8 starting before 2013 and 4 of the 11 since (2015–17, 2016–18, 2018–20, 2019–21). The record is in the data files. A first reading comes with the 2026 figures in 2027, the verdict with 2027’s in 2028.
+
+Objections and replies
+
+‘The MUV is the wrong price for these goods.’ It measures manufactures in general, not these goods, and includes China’s own exports. China’s import unit value index, which covers all goods and jumps 21% in 2020 (97.6 to 117.7), gives a fall in the share of 46.8% from 2013 to 2025, against 48.9%. Polyethylene shows that chemicals prices can move far from the MUV.
+
+‘Investment in 2013–21 was mostly housing, which needs few imported machines.’ That is why the test uses manufacturing value added, the output of the factories that buy these goods.
+
+‘Computing hardware almost doubled, so demand was not weak.’ This page does not use it that way: chips feed electronics that are exported, and from 2021 to 2025 computing hardware rose only 5.3%.
+
+Limits
+Unit values miss quality gains, which would overstate the fall. Neither deflator is specific to these goods.
+China’s customs records may differ from its partners’ records of exports to China, which this page does not use.
+HS editions (2007, 2012, 2017, 2022) move headings between chapters; chip-making tools have their own heading only from 2007.
+Comtrade quantities are patchy in some years (iron ore in 2023), so the tonnes and car numbers use 2013, 2019, 2021 and 2025. The 2025 figures are early and may be revised.
+Sources
+World Bank, World Development Indicators, via the World Bank API: NY.GDP.MKTP.CD, NY.GDP.MKTP.KD, NE.GDI.FTOT.CD, NV.IND.MANF.CD, NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, TM.UVI.MRCH.XD.WD, TM.QTY.MRCH.XD.WD, with TX.VAL.MRCH.CD.WT and TM.VAL.MRCH.CD.WT as checks. Read 17 and 18 December 2026.
+World Bank, Commodity Price Data (the Pink Sheet), annual file, sheet “Annual Indices (Real)”, Manufactures Unit Value (MUV) index, 2010 = 100. Read 18 December 2026.
+United Nations, UN Comtrade, China’s annual imports and exports by HS chapter and eight headings, and its imports of six subheadings, 2005 to 2025, public preview API. Read 18 December 2026.
+Hiau Looi Kee and Heiwai Tang (2016), ‘Domestic Value Added in Exports: Theory and Firm Evidence from China’, American Economic Review 106(6), 1402–1436.
+Every file, with its series codes and the date it was read, is listed in SOURCES.md.
+Revision history
+18 December 2026: first draft.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Is China importing fewer machines?
+Why have China’s car imports fallen?
+Recently revised
+When the dollar strengthens, why do emerging-market currencies fall together?
+17 December, Australian dollar test added; hypothesis changed
+Why did food prices stay high after energy prices fell?
+17 December, two figures corrected in the last digit
+ASML: South Korea took the growth of early 2026
+17 December, first published
+Data for this analysis
+The lead chart: imports and manufacturing value added
+Index 2013 = 100, 2013 to 2025, CSV
+Change in China’s imports by group (the bar chart)
+%, 2013 to 2025, CSV
+The imports as a share of manufacturing value added, on two deflators and in dollars
+2005 to 2025, CSV
+All 14 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart, 2013 to 2025, of three series for China, each indexed to 100 in 2013 in current dollars: manufacturing value added ended at 164.3, imports of industrial chemicals, machinery and vehicles at 87.7, and imports of computing hardware, dashed, at 198.2. The years 2013 to 2019 are shaded. Computing imports: 100.0 in 2013, 198.2 in 2025; lowest 96.8 in 2014, highest 198.2 in 2025. Manuf. value added: 100.0 in 2013, 164.3 in 2025; lowest 100.0 in 2013, highest 165.1 in 2021. Chem., mach., veh.: 100.0 in 2013, 87.7 in 2025; lowest 85.9 in 2016, highest 108.5 in 2021.
+Bar chart of the change in China’s imports from 2013 to 2025 in dollars, by group: medicines and cosmetics +225%, computing hardware +98%, food +98%, ores and base metals +68%, fuels +41%, industrial chemicals and plastics -3%, other machinery and instruments -11%, vehicles, ships and aircraft -39%. The last three, the producer goods, are dark. Change: Medicines and cosmetics (30, 33) +225%; Computing hardware (8471, 8473, 8486, 8542) +98%; Food and farm goods (1–24) +98%; Ores and base metals (25–26, 72–83) +68%; Fuels (27) +41%; Industrial chemicals and plastics (28–29, 31–32, 34–40) −3%; Other machinery and instruments (84–85, 90–92) −11%; Vehicles, ships and aircraft (86–89) −39%.
+Line chart, 2005 to 2025, of China’s imports of industrial chemicals, machinery and vehicles as a share of manufacturing value added. At constant prices with value added deflated by the price level: 24.4% in 2005, 22.2% in 2013 and 11.3% in 2025. With value added deflated by export prices: 43.5%, 25.1% and 11.9%. In current dollars, dashed: 42.6%, 25.0% and 13.4%. Price-level deflator: 24.4% in 2005, 11.3% in 2025; lowest 11.3% in 2025, highest 24.8% in 2006. Export-price deflator: 43.5% in 2005, 11.9% in 2025; lowest 11.9% in 2025, highest 43.5% in 2005. Current dollars: 42.6% in 2005, 13.4% in 2025; lowest 13.4% in 2025, highest 42.6% in 2005.
