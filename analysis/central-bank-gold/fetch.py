@@ -5,7 +5,6 @@ All from the IMF's public SDMX 2.1 API (https://api.imf.org/external/sdmx/2.1), 
   IL    International Liquidity (IMF.STA): gold reserves by volume (RGV_REVS, fine troy ounces), gold at market
         value (RGOLDMV_REVS, SDR) and total reserves with gold at market value (TRGMV_REVS, SDR and US$), monthly.
   PCPS  Primary Commodity Price System (IMF.RES): gold price, US$ per troy ounce (G001.PGOLD, USD), monthly.
-  COFER Currency Composition of Official Foreign Exchange Reserves (IMF.STA): shares of allocated reserves, quarterly.
 Writes raw_*.csv into docs/data/central-bank-gold/. Standard library only. Run from the repository root:
 
     python analysis/central-bank-gold/fetch.py
@@ -61,12 +60,6 @@ def main():
     t = get(f"{API}/data/IMF.RES,PCPS/G001.PGOLD.USD.M?startPeriod={START}&detail=dataonly")
     out = [(r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows(t) if r["OBS_VALUE"]]
     write("raw_imf_pcps_gold_price.csv", ["period", "usd_per_troy_ounce"], sorted(out))
-    # COFER: currency shares of allocated reserves, world, quarterly
-    t = get(f"{API}/data/IMF.STA,COFER/all?startPeriod=2010&detail=dataonly")
-    out = [(r["INDICATOR"], r["FXR_CURRENCY"], r["TYPE_OF_TRANSFORMATION"], r["TIME_PERIOD"], r["OBS_VALUE"])
-           for r in rows(t) if r["COUNTRY"] == "G001" and r["FREQUENCY"] == "Q" and r["OBS_VALUE"]
-           and r["INDICATOR"] in ("AFXRA", "TFXRA")]
-    write("raw_imf_cofer.csv", ["indicator", "currency", "measure", "period", "value"], sorted(out))
     # Country names from the IL code list
     t = get(f"{API}/dataflow/IMF.STA/IL/latest?references=descendants", csvfmt=False)
     m = re.search(r'<str:Codelist [^>]*id="CL_IL_COUNTRY"(.*?)</str:Codelist>', t, re.S)
