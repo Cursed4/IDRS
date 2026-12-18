@@ -71,7 +71,7 @@
 
   function drawLine(svg, spec, key, W) {
     var m = W < 560;
-    var hasBandLabels = (spec.bands || []).some(function (b) { return b.fig || b.label; });
+    var hasBandLabels = (spec.bands || []).some(function (b) { return b.fig || (m ? b.labelShort : b.label); });
     var H = m ? 270 : Math.round(Math.min(320, Math.max(240, W * 0.41)));
     var L = 44, R = m ? 18 : 150, T = hasBandLabels ? (m ? 30 : 54) : 14, B = 28;
     var xs = spec.x.map(tnum), n = xs.length, x0 = xs[0], x1 = xs[n - 1];
@@ -104,7 +104,9 @@
         t1.appendChild(el("tspan", { dx: 5, "class": "fig", style: "font-size:" + (m ? 17 : 22) + "px;fill:" + fc }, b.fig));
         svg.appendChild(t1);
       }
-      if (b.label && !m) svg.appendChild(el("text", { x: cx, y: T - 8, "text-anchor": "middle" }, b.label));
+      /* on phones a band keeps a short label ("labelShort") when it has one, so it is never left unexplained */
+      var bl = m ? b.labelShort : b.label;
+      if (bl && !(m && b.fig)) svg.appendChild(el("text", { x: cx, y: T - 8, "text-anchor": "middle" }, bl));
     });
     for (var v = lo; v <= hi + step / 2; v += step) {
       var base = spec.ybase != null && Math.abs(v - spec.ybase) < step / 1e6;

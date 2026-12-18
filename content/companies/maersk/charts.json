@@ -4,44 +4,78 @@
   {
    "id": "rate",
    "type": "line",
-   "title": "Maersk's ocean profit per container has followed the freight rate after fuel, which topped ${{v:line}} only in three spells of disruption",
-   "sub": "Ocean segment, US dollars per loaded forty-foot container (FFE), each quarter from Q1 2020 to Q3 2026. Rate after fuel: average loaded freight rate less Ocean's bunker (fuel) cost divided by loaded containers. Profit: Ocean's operating profit (EBIT) divided by loaded containers. Shaded: the quarters at or above ${{v:line}}.",
+   "title": "Maersk's ocean profit per container rose and fell with the freight rate after fuel",
+   "sub": "Ocean segment, US dollars per loaded forty-foot container (FFE), each quarter from Q1 2020 to Q3 2026. Rate after fuel: average loaded freight rate less Ocean's fuel (bunker) cost per loaded container. Profit: Ocean's operating profit (EBIT) per loaded container. Shaded: the two earlier spells in which profit per container was ${{v:pline}} or more, with their peaks.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026 (Ocean: loaded freight rate, loaded volumes, bunker costs, EBIT); rate after fuel and profit per container computed here. Fetched 18 Dec 2026.",
-   "alt": "Line chart of Maersk's ocean freight rate after fuel and its ocean operating profit per loaded container, quarterly from 2020 to the third quarter of 2026. The two lines rise and fall together. The rate after fuel was ${{v:line}} or more from Q1 2021 to Q1 2023, peaking at ${{v:run1_peak}} in Q2 2022; in Q3 and Q4 2024, peaking at ${{v:run2_peak}}; and in Q2 and Q3 2026, reaching ${{v:net_2026q3}}. In the {{v:calm_n}} quarters since 2023 below that line it averaged ${{v:calm_mean}}.",
+   "alt": "Line chart of Maersk's ocean freight rate after fuel and its ocean operating profit per loaded container, quarterly from 2020 to the third quarter of 2026. The two lines move together. Profit per container was ${{v:pline}} or more from Q1 2021 to Q2 2023, peaking at ${{v:ppk1}} in Q3 2022, and in Q3 and Q4 2024, peaking at ${{v:ppk2}}; it was ${{v:epf_2026q3}} in Q3 2026, when the rate after fuel was ${{v:net_2026q3}}.",
    "file": "chart_quarterly.csv",
    "x": "quarter",
    "series": [
-    {"col": "rate_net_of_fuel_usd_per_ffe", "name": "Rate after fuel"},
-    {"col": "ocean_ebit_per_loaded_ffe_usd", "name": "Profit per container"}
+    {
+     "col": "rate_net_of_fuel_usd_per_ffe",
+     "name": "Rate after fuel"
+    },
+    {
+     "col": "ocean_ebit_per_loaded_ffe_usd",
+     "name": "Profit per container"
+    }
    ],
-   "yfmt": {"dec": 0, "prefix": "$", "thousands": true},
-   "ybase": 2000,
+   "yfmt": {
+    "dec": 0,
+    "prefix": "$",
+    "thousands": true
+   },
+   "ybase": 0,
    "bands": [
-    {"from": "2021-Q1", "to": "2023-Q1", "label": "Covid congestion"},
-    {"from": "2024-Q3", "to": "2024-Q4", "label": "Red Sea"},
-    {"from": "2026-Q2", "to": "2026-Q3", "label": "Hormuz"}
+    {
+     "from": "2021-Q1",
+     "to": "2023-Q2",
+     "label": "Covid congestion",
+     "labelShort": "Covid",
+     "figLabel": "peak",
+     "fig": "${{v:ppk1}}"
+    },
+    {
+     "from": "2024-Q3",
+     "to": "2024-Q4",
+     "label": "Red Sea",
+     "labelShort": "Red Sea",
+     "figLabel": "peak",
+     "fig": "${{v:ppk2}}"
+    }
    ]
   },
   {
    "id": "segments",
    "type": "line",
-   "title": "Ocean's quarterly profit ran from a ${{v:qoc_min_pos}}m loss to ${{v:qoc_max}}m; logistics and terminals together stayed between ${{v:qnon_min}}m and ${{v:qnon_max}}m",
-   "sub": "Operating profit (EBIT), US$ million a quarter, Q1 2020 to Q3 2026. Logistics and terminals: the Logistics & Services and Terminals segments added together.",
+   "title": "Ocean's quarterly profit swung by billions; logistics and terminals together stayed between ${{v:qnon_min}}m and ${{v:qnon_max}}m",
+   "sub": "Operating profit (EBIT), US$ million a quarter, Q1 2020 to Q3 2026. Logistics and terminals: the Logistics & Services and Terminals segments added together. Their low (Q1 2022) includes Terminals' exit from Russia; their high (Q3 2025) a reversal of an earlier write-down.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026, segment EBIT (newest workbook for each quarter). Fetched 18 Dec 2026.",
    "alt": "Line chart of Maersk's quarterly operating profit in Ocean and in logistics and terminals together, 2020 to 2026. Ocean swings from a loss of {{v:qoc_min_pos}} million dollars in Q4 2023 to a profit of {{v:qoc_max}} million in Q3 2022; logistics and terminals together stay between {{v:qnon_min}} and {{v:qnon_max}} million.",
    "file": "chart_quarterly.csv",
    "x": "quarter",
    "series": [
-    {"col": "ocean_ebit_usd_m", "name": "Ocean"},
-    {"col": "logistics_plus_terminals_ebit_usd_m", "name": "Logistics and terminals"}
+    {
+     "col": "ocean_ebit_usd_m",
+     "name": "Ocean"
+    },
+    {
+     "col": "logistics_plus_terminals_ebit_usd_m",
+     "name": "Logistics and terminals"
+    }
    ],
-   "yfmt": {"dec": 0, "prefix": "$", "suffix": "m", "thousands": true},
+   "yfmt": {
+    "dec": 0,
+    "prefix": "$",
+    "suffix": "m",
+    "thousands": true
+   },
    "ybase": 0
   },
   {
    "id": "mix",
    "type": "bar",
-   "title": "Logistics brought {{v:rs_logistics}}% of Maersk's 2025 segment revenue but {{v:es_logistics}}% of segment profit; terminals {{v:rs_terminals}}% and {{v:es_terminals}}%",
+   "title": "Terminals made {{v:es_terminals}}% of Maersk's 2025 segment profit from {{v:rs_terminals}}% of revenue; logistics {{v:es_logistics}}% from {{v:rs_logistics}}%",
    "sub": "Share of the three segments' combined revenue (${{v:seg_rev_2025}}bn, before eliminations) and of their combined operating profit (EBIT, ${{v:seg_ebit_2025}}bn), fiscal year 2025, per cent.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbook Q1 2025 to Q3 2026 (segment revenue and EBIT, sum of the four quarters of 2025); shares computed here. Fetched 18 Dec 2026.",
    "alt": "Bar chart comparing each segment's share of Maersk's 2025 revenue and operating profit: Ocean {{v:rs_ocean}} and {{v:es_ocean}} per cent, Logistics and Services {{v:rs_logistics}} and {{v:es_logistics}} per cent, Terminals {{v:rs_terminals}} and {{v:es_terminals}} per cent.",
@@ -49,35 +83,91 @@
    "x": "label",
    "xm": "short",
    "series": [
-    {"col": "share_of_segment_revenue_pct", "name": "Share of revenue"},
-    {"col": "share_of_segment_ebit_pct", "name": "Share of operating profit"}
+    {
+     "col": "share_of_segment_revenue_pct",
+     "name": "Share of revenue"
+    },
+    {
+     "col": "share_of_segment_ebit_pct",
+     "name": "Share of operating profit"
+    }
    ],
-   "yfmt": {"dec": 0, "suffix": "%"}
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   }
   },
   {
    "id": "zim",
    "type": "line",
-   "title": "ZIM's freight rate rose and fell with Maersk's, with wider swings: the cycle belongs to the industry",
+   "title": "ZIM's freight rate rose and fell with Maersk's, with wider swings and an earlier peak",
    "sub": "Average freight rate, index, Q1 2021 = 100, each quarter to Q3 2026. Maersk: loaded freight rate per FFE (Ocean segment). ZIM: average freight rate per TEU. Year-on-year changes correlate at {{v:corr_zim_yoy}} over {{v:n_yoy}} quarters.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbooks; ZIM Integrated Shipping Services, quarterly results press releases Q1 2021 to Q3 2026 (highlights table). Indices computed here. Fetched 18 Dec 2026.",
    "alt": "Line chart of Maersk's and ZIM's average freight rates as indices with the first quarter of 2021 at 100. Both peak in 2022 (ZIM {{v:zi_peak}}, Maersk {{v:mi_peak}}), fall to their lows in Q4 2023 (ZIM {{v:zi_low}}, Maersk {{v:mi_low}}), rise in 2024 and again in 2026 (third quarter: ZIM {{v:zi_26q3}}, Maersk {{v:mi_26q3}}).",
    "file": "chart_zim.csv",
    "x": "quarter",
    "series": [
-    {"col": "maersk_loaded_rate_index_2021q1_100", "name": "Maersk"},
-    {"col": "zim_avg_rate_index_2021q1_100", "name": "ZIM"}
+    {
+     "col": "maersk_loaded_rate_index_2021q1_100",
+     "name": "Maersk"
+    },
+    {
+     "col": "zim_avg_rate_index_2021q1_100",
+     "name": "ZIM"
+    }
    ],
-   "yfmt": {"dec": 0},
+   "yfmt": {
+    "dec": 0
+   },
    "ybase": 100
   }
  ],
- "spark": {"file": "chart_quarterly.csv", "x": "quarter", "col": "rate_net_of_fuel_usd_per_ffe", "name": "Ocean rate after fuel, $ per FFE", "fmt": {"dec": 0, "prefix": "$", "thousands": true}},
+ "spark": {
+  "file": "chart_quarterly.csv",
+  "x": "quarter",
+  "col": "rate_net_of_fuel_usd_per_ffe",
+  "name": "Ocean rate after fuel, $ per FFE",
+  "fmt": {
+   "dec": 0,
+   "prefix": "$",
+   "thousands": true
+  }
+ },
  "datasets": [
-  {"file": "quarterly_figures.csv", "label": "Maersk quarterly figures, every line of the summary sheet", "note": "Q1 2020 to Q3 2026, CSV"},
-  {"file": "chart_quarterly.csv", "label": "Ocean rate after fuel, profit per container, segment EBIT", "note": "quarterly, 2020 to 2026, CSV"},
-  {"file": "raw_maersk_reports.csv", "label": "Figures typed from the annual and interim reports, with pages", "note": "2021 to 2026, CSV"},
-  {"file": "zim_quarterly.csv", "label": "ZIM freight rate and volume", "note": "quarterly, 2021 to 2026, CSV"},
-  {"file": "chart_mix_2025.csv", "label": "Segment shares of revenue and profit", "note": "2025, CSV"},
-  {"file": "chart_zim.csv", "label": "Maersk and ZIM freight-rate indices", "note": "quarterly, 2021 to 2026, CSV"}
+  {
+   "file": "quarterly_figures.csv",
+   "label": "Maersk quarterly figures, every line of the summary sheet",
+   "note": "Q1 2020 to Q3 2026, CSV"
+  },
+  {
+   "file": "chart_quarterly.csv",
+   "label": "Ocean rate after fuel, profit per container, segment EBIT",
+   "note": "quarterly, 2020 to 2026, CSV"
+  },
+  {
+   "file": "chart_base_rate.csv",
+   "label": "Every quarter at or above $400 per container, and four quarters later",
+   "note": "2021 to 2025, CSV"
+  },
+  {
+   "file": "raw_maersk_reports.csv",
+   "label": "Figures typed from the annual and interim reports, with pages",
+   "note": "2021 to 2026, CSV"
+  },
+  {
+   "file": "zim_quarterly.csv",
+   "label": "ZIM freight rate and volume",
+   "note": "quarterly, 2021 to 2026, CSV"
+  },
+  {
+   "file": "chart_mix_2025.csv",
+   "label": "Segment shares of revenue and profit",
+   "note": "2025, CSV"
+  },
+  {
+   "file": "chart_zim.csv",
+   "label": "Maersk and ZIM freight-rate indices",
+   "note": "quarterly, 2021 to 2026, CSV"
+  }
  ]
 }

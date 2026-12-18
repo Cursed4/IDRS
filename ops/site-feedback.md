@@ -414,3 +414,7 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - The y-axis top differs between desktop and phone for the same series ($25bn and $30bn) (designer, round 8).
 - Download links sit beside the source line on some charts and under it on others (designer, round 7).
 - Opinions: "unusually honest; separates reported from estimated; vintages used against itself" (all five, both rounds); "density: a busy sceptical reader needs the page a third shorter" (designer, tutor); "the statistics are where the site is weakest: a pattern found in a residual and then given a test it will almost always pass" (economist, both rounds).
+
+## Maersk round 1 (run 37, 18 December 2026)
+- Designer: line-chart band labels are dropped below 560px, leaving unexplained grey bands (fixed in the preview script with an optional `labelShort`); tables at 360px or less hide middle-year columns even when the text quotes them (`.tbl.more` scroll instead); year columns of uneven width; negative numbers in tables use a hyphen, not U+2212; a minus can wrap away from its number on phones.
+- Tutor, fact-checker, economist, finance: the site's sourcing and arithmetic are careful; "its arguments need the same scrutiny as its arithmetic" (tutor).

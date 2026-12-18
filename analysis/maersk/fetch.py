@@ -36,6 +36,9 @@ REPORTS = [
     ("8e9851f1-bcd2-425b-a588-7a39f0c6e302", "ar2022.pdf", "Annual Report 2022"),
     ("d2b58e5f-0772-4ec3-8a62-49533c45d4d1", "q3_2026.pdf", "Interim Report Q3 2026"),
 ]
+# the Q3 2026 financial presentation sits under a different path
+PRESENTATION = ("https://investor.maersk.com/system/files-encrypted/nasdaq_kms/assets/2026/11/04/21-10-45/"
+                "maersk_q3_2026_financial_presentation.pdf", "q3_2026_pres.pdf")
 
 
 def get(fid, name):
@@ -136,6 +139,10 @@ def main():
         print(name, len(data), "rows", file=sys.stderr)
     for fid, name, label in REPORTS:
         get(fid, name)
+    pres = os.path.join(CACHE, PRESENTATION[1])
+    if not os.path.exists(pres):
+        with urllib.request.urlopen(PRESENTATION[0], timeout=180) as r, open(pres, "wb") as f:
+            f.write(r.read())
     quarters = sorted({q for v in merged.values() for q in v})
     with open(os.path.join(OUT, "quarterly_figures.csv"), "w", newline="") as f:
         w = csv.writer(f)
