@@ -86,6 +86,7 @@ period,item,value,unit,document,pdf_page
 2025,obesity_market_volume_growth_pct,104,%,Annual Report 2025,15
 2025,obesity_volume_share_pct,59.6,%,Annual Report 2025,15
 2024,obesity_sales_growth_cer_pct,57,%,Annual Report 2024,33
+2023,obesity_sales_growth_cer_pct,154,%,Annual Report 2023,34
 2025,obesity_sales_growth_cer_pct,31,%,Annual Report 2025,15
 2025,diabetes_value_share_pct,30.1,%,Annual Report 2025,15
 2024,gross_margin_pct,84.7,%,Annual Report 2025,8
@@ -118,7 +119,8 @@ period,item,value,unit,document,pdf_page
 2024,auc_transfers_out,6453,DKK million,Annual Report 2025,96
 2025,auc_transfers_out,6613,DKK million,Annual Report 2025,96
 2023,intangibles_incl_goodwill,60406,DKK million,Annual Report 2023,84
-2025,intangibles_incl_goodwill,130053,DKK million,Annual Report 2025,117
+2025,intangible_assets,110208,DKK million,Annual Report 2025,117
+2025,goodwill,19845,DKK million,Annual Report 2025,117
 2025,diabetes_value_share_change_pts,-3.6,percentage points,Annual Report 2025,15
 2025,glp1_diabetes_value_share_pct,45.8,%,Annual Report 2025,15
 2026-Q3,us_wegovy_sc_rx_m_approx,4.1,million units,Q3 2026 investor presentation,9
@@ -132,6 +134,8 @@ period,item,value,unit,document,pdf_page
 2026-9M,adj_sales_growth_dkk_pct,0.2,%,Q3 2026 financial workbook (Performance highlights),0
 2026-9M,adj_sales_growth_cer_pct,2.4,%,Q3 2026 financial workbook (Performance highlights),0
 2026-9M,adj_obesity_growth_cer_pct,20,%,Q3 2026 financial workbook (Sales IFRS reconciliation - YTD),0
+2026,guidance_adj_sales_growth_cer_low_pct_may,-12,%,Q1 2026 investor presentation,11
+2026,guidance_adj_sales_growth_cer_high_pct_may,-4,%,Q1 2026 investor presentation,11
 2026,guidance_adj_sales_growth_cer_low_pct_aug,-6,%,Q3 2026 investor presentation,14
 2026,guidance_adj_sales_growth_cer_high_pct_aug,0,%,Q3 2026 investor presentation,14
 2026-H1,early_loe_markets_sales_growth_pct,-15,%,Q3 2026 investor presentation,88

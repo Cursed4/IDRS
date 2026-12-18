@@ -1,4 +1,4 @@
-measure,short,change_2024_pct,change_2025_pct
-Patients reached (patient-years of supply),Patient-years,100,64
-Sales at constant exchange rates,Sales,57,31
-Sales per patient-year,Per patient-year,-22,-20
+year,patients_reached_growth_pct,sales_growth_cer_pct,sales_per_patient_year_change_pct
+2023,83,154,39
+2024,100,57,-22
+2025,64,31,-20

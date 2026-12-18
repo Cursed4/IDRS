@@ -31,6 +31,7 @@ FILES = [
     ("pdfs/financial-results/2026/Financial%20Workbook%20Q2%202026.xlsx", "q2_2026_wb.xlsx"),
     ("pdfs/financial-results/2026/Q3-2026-financial-workbook.xlsx", "q3_2026_wb.xlsx"),
     ("pdfs/financial-results/2026/Q3-2026-full-presentation.pdf", "q3_2026_pres.pdf"),
+    ("pdfs/financial-results/2026/Q1-2026-investor-presentation.pdf", "q1_2026_pres.pdf"),
     ("pdfs/financial-results/2026/Q4-2025-investor-presentation-4Feb.pdf", "q4_2025_pres.pdf"),
     ("irmaterial/annual_report/2026/novo-nordisk-annual-report-2025.pdf", "ar2025.pdf"),
     ("irmaterial/annual_report/2025/novo-nordisk-annual-report-2024.pdf", "ar2024.pdf"),
@@ -222,6 +223,7 @@ AR = [
     (2025, "obesity_market_volume_growth_pct", 104, "Annual Report 2025", 15),
     (2025, "obesity_volume_share_pct", 59.6, "Annual Report 2025", 15),
     (2024, "obesity_sales_growth_cer_pct", 57, "Annual Report 2024", 33),
+    (2023, "obesity_sales_growth_cer_pct", 154, "Annual Report 2023", 34),
     (2025, "obesity_sales_growth_cer_pct", 31, "Annual Report 2025", 15),
     (2025, "diabetes_value_share_pct", 30.1, "Annual Report 2025", 15),
     (2024, "gross_margin_pct", 84.7, "Annual Report 2025", 8), (2025, "gross_margin_pct", 81.0, "Annual Report 2025", 8),
@@ -250,7 +252,7 @@ AR = [
     (2024, "auc_transfers_out", 6453, "Annual Report 2025", 96), (2025, "auc_transfers_out", 6613, "Annual Report 2025", 96),
     # ROIC denominator components (intangible assets including goodwill)
     (2023, "intangibles_incl_goodwill", 60406, "Annual Report 2023", 84),
-    (2025, "intangibles_incl_goodwill", 130053, "Annual Report 2025", 117),
+    (2025, "intangible_assets", 110208, "Annual Report 2025", 117), (2025, "goodwill", 19845, "Annual Report 2025", 117),
     (2025, "diabetes_value_share_change_pts", -3.6, "Annual Report 2025", 15),
     (2025, "glp1_diabetes_value_share_pct", 45.8, "Annual Report 2025", 15),
 ]
@@ -269,6 +271,8 @@ PRES = [
     ("2026-9M", "adj_sales_growth_dkk_pct", 0.2, "Q3 2026 financial workbook (Performance highlights)", 0),
     ("2026-9M", "adj_sales_growth_cer_pct", 2.4, "Q3 2026 financial workbook (Performance highlights)", 0),
     ("2026-9M", "adj_obesity_growth_cer_pct", 20, "Q3 2026 financial workbook (Sales IFRS reconciliation - YTD)", 0),
+    ("2026", "guidance_adj_sales_growth_cer_low_pct_may", -12, "Q1 2026 investor presentation", 11),
+    ("2026", "guidance_adj_sales_growth_cer_high_pct_may", -4, "Q1 2026 investor presentation", 11),
     ("2026", "guidance_adj_sales_growth_cer_low_pct_aug", -6, "Q3 2026 investor presentation", 14),
     ("2026", "guidance_adj_sales_growth_cer_high_pct_aug", 0, "Q3 2026 investor presentation", 14),
     ("2026-H1", "early_loe_markets_sales_growth_pct", -15, "Q3 2026 investor presentation", 88),
