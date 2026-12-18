@@ -18,6 +18,8 @@ Writes, in docs/data/lira-and-exports/:
                             countries, monthly, 1994 onwards, as served by FRED (RB<cc>BIS)
   raw_comtrade_tur_exports.csv  UN Comtrade: Türkiye's goods exports by HS chapter (all partners) and its
                             total exports to Russia, US dollars, 2019 and 2021 to 2025
+  raw_comtrade_tur_partners.csv  UN Comtrade: Türkiye's total goods exports to every partner, US dollars,
+                            2021 to 2025 (added in run 32; `--partners`)
 
 Python standard library and curl. Run from the repository root:
 
@@ -182,12 +184,30 @@ def comtrade():
         w.writerows(out)
 
 
+def partners():
+    out = []
+    for y in (2021, 2022, 2023, 2024, 2025):
+        d = json.loads(get(CT_URL.replace("&partnerCode={p}", "").format(y=y, c="TOTAL")))
+        for r in d["data"]:
+            if r.get("partner2Code") == 0 and r.get("customsCode") == "C00" and r.get("motCode") == 0:
+                out.append([y, r["partnerCode"], r["primaryValue"]])
+        time.sleep(2)
+    out.sort()
+    with open(os.path.join(DATA, "raw_comtrade_tur_partners.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["year", "partnerCode", "primaryValue_usd"])
+        w.writerows(out)
+
+
 if __name__ == "__main__":
     import sys
     os.makedirs(DATA, exist_ok=True)
     if "--prices" in sys.argv:         # producer and consumer prices, peers' real rates (added in run 31)
         prices()
         peers_bis()
+        raise SystemExit("done")
+    if "--partners" in sys.argv:       # exports by partner (added in run 32)
+        partners()
         raise SystemExit("done")
     if "--peers" in sys.argv:          # the comparison countries only (added in run 30)
         peers()
@@ -199,4 +219,5 @@ if __name__ == "__main__":
     prices()
     peers_bis()
     comtrade()
+    partners()
     print("done")

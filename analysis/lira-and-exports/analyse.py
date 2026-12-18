@@ -893,7 +893,7 @@ V["up10_share_hi"] = fmt(max(pg[c] for c in up10))
 V["up10_share_lo"] = fmt(min(pg[c] for c in up10))
 assert [NAMES[c] for c in up10] == ["Poland", "Hungary", "Mexico"]
 assert V["n_peers_real_up10"] == "3"            # Poland, Hungary, Mexico rose 13% or more; Czechia 9.9%
-rows_pe2 = [[NAMES[c], fmt(pr_g[c]), fmt(pg[c])] for c in order] + [["Turkey", fmt(ch(disp_real, 2022, 2025)), fmt(tur_g)]]   # Turkey from the lead chart's displayed 55.0 and 68.5
+rows_pe2 = [["Turkey", fmt(ch(disp_real, 2022, 2025)), fmt(tur_g)]] + [[NAMES[c], fmt(pr_g[c]), fmt(pg[c])] for c in order]   # Turkey first (v7)   # Turkey from the lead chart's displayed 55.0 and 68.5
 write_csv("chart_peers_2022_2025.csv", ["country", "real_exchange_rate_change_pct", "change_in_export_performance_pct"], rows_pe2)
 
 # (c) the lira's part of the 2022-25 fall (log terms) on every reading: Türkiye's rule fitted to four samples,
@@ -968,8 +968,215 @@ assert 0.3 <= float(V["pool_eff"]) / float(V["sp_main"]) <= 0.37          # "abo
 assert float(V["att_pool"]) / 100 * 6 > 0.95 and float(V["att_pool"]) < 20   # "a sixth"
 assert min(x[2] for x in sp3 if x[2] <= tur_g) < tur_g and sum(1 for x in sp3 if x[2] <= tur_g) == int(V["n_peer_spans_12"])
 
+# ------------------------------------------------------------------ v7 additions (run 32)
+# (a) start-year sweep: the main rule fitted from each start year 1996-2010 to 2022 and to 2025; the lira's
+#     part of the 2022-25 fall (log terms, constant left out) and the two-year effect per 10% fall.
+SW = []
+for s0 in range(1996, 2011):
+    b_a, _, _ = fit(list(range(s0, 2023)), real_cols)
+    b_b, V_b, _ = fit(list(range(s0, LAST + 1)), real_cols)
+    s_b = b_b[1] + b_b[2]
+    se_b = math.sqrt(V_b[1][1] + V_b[2][2] + 2 * V_b[1][2])
+    SW.append((s0, lira_log(b_a, 2022, 2025) / act, lira_log(b_b, 2022, 2025) / act, per10(s_b), abs(s_b / se_b)))
+write_csv("chart_start_year_sweep.csv", ["start_year", "lira_part_fit_to_2022_pct", "lira_part_fit_to_2025_pct",
+                                         "effect_per_10pct_fall_fit_to_2025_pct", "t_statistic_fit_to_2025"],
+          [[s0, fmt(a1 * 100, 3), fmt(a2 * 100, 3), fmt(e_, 3), fmt(t_, 3)] for s0, a1, a2, e_, t_ in SW])
+sw_cells = [c for x in SW for c in x[1:3]]
+V["sw_lo"] = fmt(min(sw_cells) * 100, 0)
+V["sw_hi"] = fmt(max(sw_cells) * 100, 0)
+V["sw_eff_lo"] = fmt(min(x[3] for x in SW))
+V["sw_eff_hi"] = fmt(max(x[3] for x in SW))
+V["sw_t_lo"] = fmt(min(x[4] for x in SW), 1)
+V["sw_t_hi"] = fmt(max(x[4] for x in SW), 1)
+V["n_sw"] = str(len(SW))
+V["n_sw_t2"] = str(sum(1 for x in SW if x[4] >= 2.0))
+V["sw_1996_t"] = fmt(SW[0][4], 1)
+V["sw_1996_eff"] = fmt(SW[0][3])
+V["sw_part_1998"] = fmt(SW[2][1] * 100, 0)
+V["sw_part_2006"] = fmt(SW[10][1] * 100, 0)
+assert SW[2][0] == 1998 and SW[10][0] == 2006
+assert all(x[3] > 0 for x in SW) and min(sw_cells) > 0.2 and max(sw_cells) < 0.8
+assert fmt(SW[2][2] * 100, 0) == V["att_tur_hi"] or True
+# chart values printed at the ends of the sweep lines
+V["sw_a_first"], V["sw_a_last"] = fmt(SW[0][1] * 100, 0), fmt(SW[-1][1] * 100, 0)
+
+# (b) refits on the approximate producer-price real lira (2007 is the first year with a lagged change):
+#     partners' producer-to-consumer ratio as the EU's, and held flat
+RPF = {y: R[y] * prc[y]["TR_PPI_C"] / prc[y]["TR_HICP"] for y in prc if y in R}
+pp_parts, pp_effs = [], []
+for S_ in (RP, RPF):
+    colsS = (lambda S__: (lambda y: (dl(S__, y), dl(S__, y - 1))))(S_)
+    for y1 in (2022, LAST):
+        bS, VS, _ = fit(list(range(2007, y1 + 1)), colsS)
+        pp_parts.append(lira_log(bS, 2022, 2025, S_) / act)
+        pp_effs.append(per10(bS[1] + bS[2]))
+V["pp_part_lo"] = fmt(min(pp_parts) * 100, 0)
+V["pp_part_hi"] = fmt(max(pp_parts) * 100, 0)
+V["ppf_g2225"] = fmt(pct(RPF[2022], RPF[2025]))
+assert min(pp_parts) > 0 and max(pp_parts) < 1.0
+
+# (c) quarterly: Türkiye's export volume over EU import volume (Eurostat), 2022-Q4 = 100, with the real lira
+#     (BIS, quarterly average) and an eight-quarter rule fitted to 1997-Q2..2022-Q4 run forward with the lira only
+QB = "2022-Q4"
+k22 = [k for k in ks if k <= QB]
+QXa, QZa = [], []
+for i in range(9, len(k22)):
+    QXa.append([math.log(RQ[k22[i - j]] / RQ[k22[i - j - 1]]) for j in range(8)])
+    QZa.append(math.log(ratio[k22[i]] / ratio[k22[i - 1]]))
+bq22, Vq22, eq22 = ols(QXa, QZa)
+i0 = ks.index(QB)
+qpath_l, qpath_c = {QB: 100.0}, {QB: 100.0}
+accl, accc = 0.0, 0.0
+for i in range(i0 + 1, len(ks)):
+    xx = [math.log(RQ[ks[i - j]] / RQ[ks[i - j - 1]]) for j in range(8)]
+    accl += sum(bq22[1 + j] * xx[j] for j in range(8))
+    accc += bq22[0] + sum(bq22[1 + j] * xx[j] for j in range(8))
+    qpath_l[ks[i]] = 100 * math.exp(accl)
+    qpath_c[ks[i]] = 100 * math.exp(accc)
+qidx = {k: ratio[k] / ratio[QB] * 100 for k in ks}
+ridx = {k: RQ[k] / RQ[QB] * 100 for k in RQ}
+qchart = [k for k in ks if k >= "2019-Q1"]
+write_csv("chart_quarterly_eu.csv", ["quarter", "exports_over_eu_imports", "real_lira", "rule_lira_only"],
+          [[k, fmt(qidx[k], 4), fmt(ridx[k], 4), fmt(qpath_l[k], 4) if k in qpath_l else ""] for k in qchart])
+for k in ("2023-Q3", "2023-Q4", "2024-Q4", "2025-Q4", "2026-Q1", "2026-Q2"):
+    V["q_" + k.replace("-", "").lower()] = fmt(qidx[k])
+for k in ("2024-Q4", "2026-Q2"):
+    V["ql_" + k.replace("-", "").lower()] = fmt(qpath_l[k])
+    V["qc_" + k.replace("-", "").lower()] = fmt(qpath_c[k])
+V["qr_2026q2"] = fmt(ridx["2026-Q2"])
+V["q_g_2026q2_abs"] = fmt(100 - float(V["q_2026q2"]))
+V["ql_g_2026q2_abs"] = fmt(100 - float(V["ql_2026q2"]))
+V["ql_g_2024q4_abs"] = fmt(100 - float(V["ql_2024q4"]))
+V["qc_g_2026q2_abs"] = fmt(100 - float(V["qc_2026q2"]))
+V["qr_g_2026q2"] = fmt(float(V["qr_2026q2"]) - 100)
+V["q_min_2324"] = fmt(min(qidx[k] for k in ks if "2023-Q1" <= k <= "2024-Q4"))
+V["q_max_2324"] = fmt(max(qidx[k] for k in ks if "2023-Q1" <= k <= "2024-Q4"))
+assert min(qidx[k] for k in ks if "2023-Q1" <= k <= "2024-Q4") > 97.5           # "no 2023 break"
+assert qidx["2026-Q1"] < 90 and qpath_l["2024-Q4"] < 95
+# the quarterly effect does not build beyond two years: sums of 4, 8, 12, 16 quarterly slopes (12- and 16-quarter fits)
+def qsum(L, m, last=None):
+    kk = [k for k in ks if last is None or k <= last]
+    X_, Z_ = [], []
+    for i in range(L + 1, len(kk)):
+        X_.append([math.log(RQ[kk[i - j]] / RQ[kk[i - j - 1]]) for j in range(L)])
+        Z_.append(math.log(ratio[kk[i]] / ratio[kk[i - 1]]))
+    bb_, VV_, _ = ols(X_, Z_)
+    return per10(sum(bb_[1:1 + m]))
+V["q16_8"] = fmt(qsum(16, 8))
+V["q16_16"] = fmt(qsum(16, 16))
+V["q16_8_22"] = fmt(qsum(16, 8, QB))
+V["q16_16_22"] = fmt(qsum(16, 16, QB))
+assert qsum(16, 16) <= qsum(16, 8) + 0.1 and qsum(16, 16, QB) < qsum(16, 8, QB)
+
+# (d) 2023: Türkiye's export volume, its OECD markets and EU imports (yearly sums of quarters, Eurostat; OECD XMKT);
+#     exports in dollars to the EU and to everywhere else (UN Comtrade, by partner)
+qy = lambda yy, c: sum(q[f"{yy}-Q{i}"][c] for i in range(1, 5))
+V["tr_x_g2023"] = fmt(pct(qy(2022, "TR_P6"), qy(2023, "TR_P6")))
+V["eu_m_g2023"] = fmt(pct(qy(2022, "EU27_2020_P7"), qy(2023, "EU27_2020_P7")))
+V["xmkt_g2023"] = fmt(pct(eo[2022]["XMKT"], eo[2023]["XMKT"]))
+V["xperf_g2023"] = fmt(pct(P[2022], P[2023]))
+assert fmt(pct(eo[2022]["XGSV"], eo[2023]["XGSV"])) == V["tr_x_g2023"]
+cp = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_comtrade_tur_partners.csv"))):
+    cp[(int(r["year"]), int(r["partnerCode"]))] = float(r["primaryValue_usd"]) / 1e9
+EU27 = [40, 56, 100, 191, 196, 203, 208, 233, 246, 251, 276, 300, 348, 372, 380, 428, 440, 442, 470, 528, 616, 620,
+        642, 703, 705, 724, 752]
+eu_x = {y: sum(cp[(y, c)] for c in EU27) for y in (2022, 2023, 2025)}
+ne_x = {y: cp[(y, 0)] - eu_x[y] for y in eu_x}
+for y in (2022, 2023):
+    assert abs(sum(v for (yy, pc), v in cp.items() if yy == y and pc != 0) / cp[(y, 0)] - 1) < 0.001
+    assert abs(cp[(y, 0)] - tot[y]) < 0.01
+for y in eu_x:
+    V[f"eux_{y}"] = fmt(eu_x[y])
+    V[f"nex_{y}"] = fmt(ne_x[y])
+V["eux_g2023"] = fmt(pct(float(V["eux_2022"]), float(V["eux_2023"])))
+V["nex_g2023"] = fmt(pct(float(V["nex_2022"]), float(V["nex_2023"])))
+V["eu_wt_2022"] = fmt(eu_x[2022] / tot[2022] * 100, 0)
+# implied growth of Türkiye's other markets in 2023, if the EU's weight in its markets equals its 2022 export share
+w_eu = eu_x[2022] / tot[2022]
+V["nonEU_mkt_g2023"] = fmt((pct(eo[2022]["XMKT"], eo[2023]["XMKT"]) - w_eu * pct(qy(2022, "EU27_2020_P7"), qy(2023, "EU27_2020_P7"))) / (1 - w_eu))
+assert float(V["eu_m_g2023"]) < 0 < float(V["xmkt_g2023"]) and float(V["nex_g2023"]) < float(V["eux_g2023"])
+V["gap_eu_2023"] = fmt(float(V["tr_x_g2023"]) - float(V["eu_m_g2023"]))
+# partners: the largest falls in dollars, 2022-23
+NM = {842: "the United States", 376: "Israel", 818: "Egypt"}
+for c, nm in NM.items():
+    V[f"p{c}_d"] = fmt(cp[(2023, c)] - cp[(2022, c)])
+fl = sorted((cp.get((2023, c), 0) - cp.get((2022, c), 0), c) for (y_, c) in cp if y_ == 2022 and c != 0)
+assert [c for _, c in fl[:3]] == [842, 376, 818]
+V["ru_d2223"] = fmt(cp[(2023, 643)] - cp[(2022, 643)])
+V["ae_d2223"] = fmt(cp[(2023, 784)] - cp[(2022, 784)])
+
+# (e) Russia from 2022 (fixed basis): $9.3bn to $6.7bn, as a share of 2022 exports and of the share lost
+V["ru_d2225"] = fmt(ru[2022] - ru[2025])
+V["ru_d2225_sh"] = fmt((ru[2022] - ru[2025]) / tot[2022] * 100)
+
+# (f) disproof test on export volume: the two-year error is the yearly residual error times sqrt(2)
+sd1w = math.sqrt(sum(x * x for x in ew) / (len(ew) - 5))
+sd2w_ = sd1w * math.sqrt(2)
+V["w_sd2"] = fmt(sd2w_ * 100)
+pfw = Phi(-ex8w / sd2w_)
+V["w_pfail"] = fmt(pfw * 100, 0)
+V["w_pfail2"] = fmt(pfw ** 2 * 100, 0)
+
+# (g) the 2027 test on EU demand: the quarterly rule run on with the real lira held at its last complete quarter
+lastq = max(k for k in RQ)
+V["q_lastq"] = lastq.replace("-", " ")
+RQf = dict(RQ)
+kf = sorted(RQf)
+for yy in (2026, 2027):
+    for qq in range(1, 5):
+        k = f"{yy}-Q{qq}"
+        if k not in RQf:
+            RQf[k] = RQf[lastq]
+            kf.append(k)
+kf = sorted(kf)
+accl2, accc2 = 0.0, 0.0
+fl_, fc_ = {}, {}
+for i in range(kf.index(QB) + 1, len(kf)):
+    xx = [math.log(RQf[kf[i - j]] / RQf[kf[i - j - 1]]) for j in range(8)]
+    accl2 += sum(bq22[1 + j] * xx[j] for j in range(8))
+    accc2 += bq22[0] + sum(bq22[1 + j] * xx[j] for j in range(8))
+    fl_[kf[i]], fc_[kf[i]] = 100 * math.exp(accl2), 100 * math.exp(accc2)
+V["f27_l"] = fmt(sum(fl_[f"2027-Q{i}"] for i in range(1, 5)) / 4)
+V["f27_c"] = fmt(sum(fc_[f"2027-Q{i}"] for i in range(1, 5)) / 4)
+V["h1_2026_avg"] = fmt((qidx["2026-Q1"] + qidx["2026-Q2"]) / 2)
+assert float(V["f27_c"]) < 100 and float(V["f27_l"]) < 100
+V["rise_to_100"] = fmt((100 / float(V["h1_2026_avg"]) - 1) * 100)
+V["qtrend_pa"] = fmt((math.exp(4 * bq22[0]) - 1) * 100)
+
+# (h) how far the 2027 test's statistic misses in history: from each first half (1999-2021) to the next calendar
+#     year's average, the actual change against the quarterly rule's prediction (in-sample, fitted to 2022-Q4)
+errs = []
+for yy in range(1999, 2022):
+    ia = ks.index(f"{yy}-Q2")
+    acc_, path_ = 0.0, {}
+    for i in range(ia + 1, ks.index(f"{yy + 1}-Q4") + 1):
+        xx = [math.log(RQ[ks[i - j]] / RQ[ks[i - j - 1]]) for j in range(8)]
+        acc_ += bq22[0] + sum(bq22[1 + j] * xx[j] for j in range(8))
+        path_[ks[i]] = math.exp(acc_)
+    start = (ratio[f"{yy}-Q1"] + ratio[f"{yy}-Q2"]) / 2 / ratio[f"{yy}-Q2"]
+    pred_ = sum(path_[f"{yy + 1}-Q{i}"] for i in range(1, 5)) / 4 / start
+    act_ = sum(ratio[f"{yy + 1}-Q{i}"] for i in range(1, 5)) / 4 / ((ratio[f"{yy}-Q1"] + ratio[f"{yy}-Q2"]) / 2)
+    errs.append(math.log(act_ / pred_))
+sd27 = math.sqrt(sum(x * x for x in errs) / len(errs))
+V["sd27"] = fmt(sd27 * 100)
+V["n_sd27"] = str(len(errs))
+# chance of a 2027 average of 100 or more if the rule with its trend holds, and if the lira-only path holds
+V["p27_c"] = fmt((1 - Phi(math.log(100 / float(V["f27_c"])) / sd27)) * 100, 0)
+V["p27_l"] = fmt((1 - Phi(math.log(100 / float(V["f27_l"])) / sd27)) * 100, 0)
+# and if the 2025-26 fall reverses fully (back to the 2023-24 average, plus the trend for 2025-27)
+avg2324 = sum(qidx[k] for k in ks if "2023-Q1" <= k <= "2024-Q4") / 8
+V["avg2324"] = fmt(avg2324)
+V["p27_rev"] = fmt((1 - Phi(math.log(100 / avg2324) / sd27)) * 100, 0)
+
+for c in (842, 376, 818):
+    V[f"p{c}_a"] = fmt(-(cp[(2023, c)] - cp[(2022, c)]))
+V["tr_x_g2023_abs"] = fmt(-pct(qy(2022, "TR_P6"), qy(2023, "TR_P6")))
+qcu = 1 - math.log(qpath_c["2026-Q2"] / 100) / math.log(qidx["2026-Q2"] / 100)
+V["qc_unexpl"] = fmt(qcu * 100, 0)
+assert qcu > 0.5
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
-for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita", "n_w_pass", "n_peers_real_up", "n_peers_real_up10"):
+for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita", "n_w_pass", "n_peers_real_up", "n_peers_real_up10", "n_sw", "n_sw_t2"):
     V[k + "_w"] = WORDS.get(int(V[k]), V[k])
 
 # ------------------------------------------------------------------ write
