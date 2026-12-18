@@ -4,8 +4,8 @@
   {
    "id": "rate",
    "type": "line",
-   "title": "Maersk's ocean profit per container fell back under the line within four quarters of each earlier peak; the test is Q4 2027",
-   "sub": "Ocean operating profit (EBIT) per loaded forty-foot container (FFE), US dollars, each quarter from Q1 2020 to Q3 2026. Dashed: the forecast's line, $400 before 2026 and ${{v:pline}} from 2026, when longer ship lives cut depreciation by up to about ${{v:dep_per_ffe_26}} a container, drawn to the test quarter, Q4 2027. Shaded: the two earlier spells at or above it.",
+   "title": "Maersk's ocean profit per container rose above the line in two earlier disruptions and fell back within a year of each peak",
+   "sub": "Ocean operating profit (EBIT) per loaded forty-foot container (FFE), US dollars, each quarter from Q1 2020 to Q3 2026. Dashed: the forecast's line, $400 before 2026 and ${{v:pline}} from 2026, when longer ship lives cut depreciation by up to about ${{v:dep_per_ffe_26}} a container. The test reads Q4 2027. Shaded: the two earlier spells at or above the line.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026 (Ocean: loaded volumes, EBIT); profit per container computed here. Fetched 18 Dec 2026.",
    "alt": "Line chart of Maersk's ocean operating profit per loaded container, quarterly from 2020 to the third quarter of 2026, with a dashed line at 400 dollars before 2026 and {{v:pline}} dollars from 2026. Profit per container was at or above the line from Q1 2021 to Q2 2023, peaking at ${{v:ppk1}} in Q3 2022 and falling to {{v:ppk1_plus4}} four quarters later; and in Q3 and Q4 2024, peaking at ${{v:ppk2}} and falling to ${{v:rs_plus2}} two quarters later. It was ${{v:epf_2026q3}} in Q3 2026.",
    "file": "chart_lead.csv",
@@ -17,7 +17,7 @@
     },
     {
      "col": "line_usd_per_ffe",
-     "name": "The line, tested Q4 2027",
+     "name": "The line",
      "style": 2
     }
    ],
@@ -77,7 +77,7 @@
    "id": "mix",
    "type": "bar",
    "title": "In 2025, a weak year for Ocean, Terminals made {{v:es_terminals}}% of Maersk's segment profit from {{v:rs_terminals}}% of revenue; logistics {{v:es_logistics}}% from {{v:rs_logistics}}%",
-   "sub": "Share of the three segments' combined revenue (${{v:seg_rev_2025}}bn, before eliminations) and of their combined operating profit (EBIT, ${{v:seg_ebit_2025}}bn), fiscal year 2025, per cent. Terminals' share of segment profit in other years: {{v:te_share_years}}.",
+   "sub": "Share of the three segments' combined revenue (${{v:seg_rev_2025}}bn, before eliminations) and of their combined operating profit (EBIT, ${{v:seg_ebit_2025}}bn), fiscal year 2025, per cent. Terminals' share of segment profit, 2021 to 2025: {{v:te_share_years}}.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbook Q1 2025 to Q3 2026 (segment revenue and EBIT, sum of the four quarters of 2025); shares computed here. Fetched 18 Dec 2026.",
    "alt": "Bar chart comparing each segment's share of Maersk's 2025 revenue and operating profit: Ocean {{v:rs_ocean}} and {{v:es_ocean}} per cent, Logistics and Services {{v:rs_logistics}} and {{v:es_logistics}} per cent, Terminals {{v:rs_terminals}} and {{v:es_terminals}} per cent.",
    "file": "chart_mix_2025.csv",
@@ -143,7 +143,7 @@
   {
    "file": "chart_lead.csv",
    "label": "Profit per container and the forecast's line",
-   "note": "quarterly, 2020 to 2027, CSV"
+   "note": "quarterly, 2020 to 2026, CSV"
   },
   {
    "file": "chart_quarterly.csv",

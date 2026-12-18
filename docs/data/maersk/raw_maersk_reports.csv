@@ -102,3 +102,5 @@ sens_bunker_nov_bn,0.1,USD billion,"Interim Report Q3 2026, Sensitivity guidance
 rating_moodys,Baa1 (stable),rating,"Interim Report Q3 2026, Review 9M 2026 (PDF page 7): Moody's rating"
 rating_sp,BBB+ (stable),rating,"Interim Report Q3 2026, Review 9M 2026 (PDF page 7): Standard & Poor's rating"
 ocean_headroom_disc_change,0.2,percentage points,"Maersk Annual Report 2025, note on impairment (PDF page 139): rise in Ocean's pre-tax discount rate that would eliminate the headroom"
+lease_interest_paid_2025,728,USD million,"Interim Report Q3 2026, condensed cash flow statement (PDF page 18), 12M 2025 column: financial expenses paid on lease liabilities"
+te_impairment_2025,46,USD million,"Maersk Annual Report 2025, note on impairment (PDF page 139): impairment in Terminals recognised in 2025"
