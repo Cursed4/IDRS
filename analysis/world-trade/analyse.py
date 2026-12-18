@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is China now making what it used to import?  (draft v19, 18 December 2026, run 27; slug world-trade)
+"""Is China now making what it used to import?  (draft v20, 18 December 2026, run 27; slug world-trade)
 
 The piece began as "Is the world really trading less, or only trading fewer goods?" (drafts v1 to v14, in
 _review/world-trade/). From v15 it asks one question about China; the world's figures appear in one sentence.
@@ -20,7 +20,8 @@ Definitions
   and instruments) and 86-89 (vehicles, ships and aircraft), less computing hardware.
 - Constant prices (v17): imports deflated by the World Bank's MUV index (dollar unit value of manufactured exports of
   fifteen economies, raw_wb_muv.csv), manufacturing value added by China's price level (GDP in dollars over GDP at
-  2015 prices). Both rebased to 2015 = 1, so a renminbi move or a general change in manufactures prices cancels. Machinery and instruments are one
+  2015 prices). Both rebased to 2015 = 1, so a renminbi move cancels on the price level (round-19 economist: a general change in
+  manufactures prices cancels on the export-price deflator, not on the price level, since manufacturing is about a quarter of GDP). Machinery and instruments are one
   group because HS 2022 moved display modules from 9013 (chapter 90) to 8524 (chapter 85).
 - Everything is in current US dollars. China's price level (GDP in dollars over GDP at 2015 prices) was about the
   same in 2013, 2019 and 2025, so from 2013 a dollar ratio is not driven by it end to end.
@@ -140,7 +141,7 @@ bn = lambda x: x / 1e9
 # China's price level (2015 = 1): about the same in 2013, 2019 and 2025, higher in between
 pl = lambda y: cn(y, GDP) / cn(y, KGDP)
 for y in (2005, 2013, 2019, 2021, LATEST):
-    put(f"pl_{y}", pl(y), 2)
+    put(f"pl_{y}", pl(y), 3)          # v20: three decimals, so constant-price growth can be recomputed from the page
 assert abs(pl(2013) - pl(2019)) < 0.02 and abs(pl(LATEST) - pl(2013)) < 0.02 and pl(2021) > 1.1
 
 # ---------- the lead finding: 2013, 2019, 2021, 2025 ----------
@@ -352,6 +353,9 @@ put("ru_i", -gr(ru, 2013, LATEST), 0); put("rq_i", -gr(rq, 2013, LATEST), 0)   #
 assert V["rq_i"] == f"{r1(float(V['rq_fall_d']) if 'rq_fall_d' in V else -gr(rq, 2013, LATEST), 0):.0f}"
 put("uvi_13", cn(2013, "TM.UVI.MRCH.XD.WD")); put("uvi_19", cn(2019, "TM.UVI.MRCH.XD.WD")); put("uvi_20", cn(2020, "TM.UVI.MRCH.XD.WD"))
 put("uvi_jump20", gr(lambda y: cn(y, "TM.UVI.MRCH.XD.WD"), 2019, 2020), 0)
+# v20: China's crude oil import unit value fell in 2020 (value of 270900 over its tonnes), so the index jump looks like a break
+oil_uv = lambda y: hs(y, "270900") / (tonnes(y, "270900") / 1000)
+put("oil_uv_fall20", -gr(oil_uv, 2019, 2020), 0); assert oil_uv(2020) < oil_uv(2019)
 # all goods imports in volume over 2013-19 (UNCTAD index)
 put("imq_1319", gr(lambda y: cn(y, QTY[1]), 2013, 2019))
 # placebo: every other import (less producer goods, medicines, computing hardware and chapter 99), % of value added
@@ -434,9 +438,38 @@ vfail_g = [y for y in SP if verdict(y, invf=gcf)[1]]
 put("n_vfail_pre_gcf", sum(1 for y in pre if y in vfail_g), 0); put("n_vfail_post_gcf", sum(1 for y in post if y in vfail_g), 0)
 assert vfail_g == [2005, 2008, 2009, 2016], vfail_g
 # with chips and chip-making tools back in the group (they fail more often since 2013)
-vfail_c = [y for y in SP if verdict(y, imp=rimp_c)[1]]
+# v20 (round-19 economist): with chips in, the share branch must use the chips-in shares too; the page quotes the
+# investment-rule count, on the same ten spans as the main record
+def verdict_c(y):
+    gi, gm = ginv(y), gr(rimp_c, y, y + 2)
+    if gi >= INV_T:
+        return "investment", gm > 0.5 * gi
+    return "share", min(fc(y, rva), fc(y, rvx)) <= LINE
+vfail_c = [y for y in SP if verdict_c(y)[1]]
+put("n_fail_chips_inv_post", sum(1 for y in post if y in vfail_c and verdict_c(y)[0] == "investment"), 0)
 put("n_fail_chips_post", sum(1 for y in post if y in vfail_c), 0)
-assert sum(1 for y in post if y in vfail_c) == 4
+assert [y for y in post if y in vfail_c] == [2013, 2015, 2016, 2019, 2023], vfail_c   # 2023-25 fails on the share branch with chips in
+assert V["n_fail_chips_inv_post"] == 4
+# v20: the rule on China's import unit value index instead of the MUV (round-19 economist)
+rimp_u = lambda y: cmv(y) / uv(y)
+put("n_vfail_post_uvi", sum(1 for y in post if verdict(y, imp=rimp_u)[0] == "investment" and verdict(y, imp=rimp_u)[1]), 0)
+assert V["n_vfail_post_uvi"] == 4
+# v20: the relationship since 2013 (two-year spans starting 2013-23): imports = a + b x investment; the rule fails when
+# a + b x > x / 2, i.e. above x = a / (0.5 - b)
+xs_, ys_ = [ginv(y) for y in post], [gimp(y) for y in post]
+mx_, my_ = sum(xs_) / len(xs_), sum(ys_) / len(ys_)
+b_ = sum((x - mx_) * (z - my_) for x, z in zip(xs_, ys_)) / sum((x - mx_) ** 2 for x in xs_)
+a_ = my_ - b_ * mx_
+put("fit_a", a_); put("fit_b", b_, 2); put("fit_break", a_ / (0.5 - b_), 0)
+assert 1.1 < b_ < 1.4 and 18 < a_ / (0.5 - b_) < 22
+# v20: the level of these imports at constant prices: up to 2021, down since; investment since 2021
+put("rimp_g1321", gr(rimp, 2013, 2021)); put("rimp_g2125_abs", -gr(rimp, 2021, LATEST)); put("rinv_g2125", gr(rinv, 2021, LATEST))
+assert gr(rimp, 2013, 2021) > 0 and gr(rimp, 2021, LATEST) < 0
+assert ginv(2023) < INV_T and ginv(2021) >= INV_T and ginv(2022) >= INV_T     # "slowed": only 2023-25 below 5%
+put("cmv_g1925_abs", -gr(cmv, 2019, LATEST))
+# v20 (finance): with medicines and all computing hardware in, the constant-price share still falls
+allin_r = lambda y: (all_in(y)) / mu(y)
+put("allin_rq_fall", -gr(lambda y: allin_r(y) / rva(y), 2013, LATEST)); put("allin_rx_fall", -gr(lambda y: allin_r(y) / rvx(y), 2013, LATEST))
 # stress cases for the investment branch: in-step recovery (imports and investment +10%) fails; flat imports with
 # investment +10% passes; a relative-price shift that cuts imports passes (the rival it cannot exclude); a renminbi move
 # leaves both at constant prices unchanged.
@@ -489,11 +522,17 @@ def write_csv(name, header, rws):
         wr.writerows(rws)
 
 
-write_csv("chart_china_index.csv", ["year", "computing_hardware_2013_100", "manufacturing_va_2013_100", "chem_mach_vehicles_2013_100"],
-          [[y, f"{100 * comp(y) / comp(2013):.3f}", f"{100 * mva(y) / mva(2013):.3f}", f"{100 * cmv(y) / cmv(2013):.3f}"]
+# v20: the lead chart is at constant prices (round-19 designer): these imports (over the MUV), fixed investment and
+# manufacturing value added (both over China's price level), 2013 = 100
+write_csv("chart_china_index.csv", ["year", "fixed_investment_constant_2013_100", "manufacturing_va_constant_2013_100",
+                                    "chem_mach_vehicles_constant_2013_100"],
+          [[y, f"{100 * rinv(y) / rinv(2013):.3f}", f"{100 * rva(y) / rva(2013):.3f}", f"{100 * rimp(y) / rimp(2013):.3f}"]
            for y in range(2013, LATEST + 1)])
-for k, f in (("comp", comp), ("mva", mva), ("cmv", cmv)):
-    put(f"i_{k}_25", 100 * f(LATEST) / f(2013), 1)
+for k, f in (("rinv", rinv), ("rva", rva), ("rimp", rimp)):
+    for y in (2019, LATEST):
+        put(f"i_{k}_{y}", 100 * f(y) / f(2013), 1)
+        assert V[f"i_{k}_{y}"] == f"{r1(100 + gr(f, 2013, y)):.1f}"          # the index labels agree with the growth rates quoted
+put("rimp_i", -gr(rimp, 2013, LATEST), 0); put("rva_i", gr(rva, 2013, LATEST), 0); put("rinv_i", gr(rinv, 2013, LATEST), 0)
 write_csv("chart_china_ratios.csv", ["year", "pct_manufacturing_va_current_dollars", "pct_manufacturing_va_constant_prices",
                                      "pct_manufacturing_va_constant_export_prices"],
           [[y, f"{rm(y):.3f}", f"{rq(y):.3f}", f"{rx(y):.3f}"] for y in YC])

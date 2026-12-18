@@ -396,3 +396,24 @@ Main points:
 - **Fact-checker:** "producer goods" includes cars ($24bn of the $90bn fall; without cars about −9.6%) and consumer electronics; "every other group grew" holds for the groups shown (the left-out chapters less 71 fell 6.6%); Sources omit TX.UVI.MRCH.XD.WD and list NE.GDI.FTOT.CD, unused; the UVI's base is 2014; "exported 1.10 million and then 8.44 million" lacks years; 8486 covers display-making machines too.
 - **Finance: the assembly reply is weak** (phones and displays could move to Vietnam while EVs and batteries grow): mark untested (needs customs regime or headings 8517, 8541).
 - **Designer:** lead title three lines at 1440, five at 390, plot below the first phone screen; subtitle "…, dashed" reads as if the imports line is dashed; table heading "Exports of the same goods" over a half-imports table, row labels wrap to three lines on phones; ratio chart "25.1%" sits on the line at 390, end markers overlap at 2025, 320 axis shows only 2010 and 2020; method bullets dense; bar chart at 320 loses values (horizontal bars under about 500px).
+
+## Round 19 (18 December 2026, run 27, v19)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.2 |
+| Finance professional | 7.8 |
+| Sceptical academic economist | 7.4 |
+| Fact-checker | 8.7 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.98** |
+
+Not published (below the bar). Best average of nineteen rounds, but **figure mismatches (hard rule; v19 is not a fallback candidate):** "With chips and chip-making machines in the group, 4 of the 11 since 2013 fail" is 5 of 11 (economist: the script's share branch for 2023–25 used the group without chips; with chips the share fell 4.94%); "investment, which has been weak since the 2021 property slump" is contradicted by the page's own data (fact-checker: +6.4% in 2021–23 and 2022–24, +9.6% in 2021–25; only 2023–25 was below 5%). The fact-checker matched every other figure, five WDI series and eleven Comtrade rows against the live APIs, and the MUV values against the Pink Sheet. v19 replaced the share test with a rule that weak demand fails (if investment at constant prices grows 5% or more over 2025–27, these imports must grow less than half as fast; 1 of 10 spans since 2013 fail, 3 to 5 of 8 before), kept the 5% share rule as a weaker branch, rested the evidence on 2013–19, recomputed every change beside displayed figures with assertions, and took gold out of the placebo.
+
+Main points:
+- **Tutor, finance, economist: the 0.82 correlation between the relative price and the fall on the export-price deflator is built in** (the export-price share is the dollar share × XUV/MUV). Against the dollar share it is 0.24 (0.05 since 2013).
+- **Economist: since 2013 imports at constant prices do move with investment, around a falling trend** (two-year spans: imports ≈ −15.3 + 1.27 × investment); the rule fails under that relationship only above about 20% investment growth. The level fall is all after 2021 (+8.9% 2013–21, −23.9% 2021–25). The record depends on the import deflator (China's import unit value: 4 of 10 since 2013). "A general change in manufactures prices cancels on both deflators" is false for the price level.
+- **Finance, economist: −20.8% for 2019–25 is −7.6% in dollars**; the MUV's rise does most of it; "as" implies cause. Finance: the all-in constant-price share still falls 28.8% / 34.2%; state why medicines are out in advance; total fixed investment is mostly property; the GDP deflator probably understates real factory growth (works against the claim).
+- **Tutor:** disproof and reply read as fragments; overlapping spans (about five independent readings); flag the import unit value's 2020 jump as a probable break; print the price level to three decimals (62.3% is not reproducible from 0.99 and 1.00).
+- **Fact-checker:** lead chart 87.7 against "12.2% less"; bar −3% against text 2.5%; 2021 car imports and 2025 car exports are Comtrade estimates; SOURCES.md opens "All raw data come from the World Bank" and says cars use 2013, 2019 and 2025 only.
+- **Designer:** the lead chart is in dollars while the strip is at constant prices (put the constant-price story on the lead chart and drop the dashed computing line); bar chart loses values at 320; 24.4% label near the lines at 320–390; method section before any finding (fold it); split "The test"; band label "before the property slump" ends 2019 while the objection dates the slump 2021.

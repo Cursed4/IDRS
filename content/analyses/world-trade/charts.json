@@ -4,25 +4,25 @@
   {
    "id": "index",
    "type": "line",
-   "title": "Imports of chemicals, machinery and vehicles fell {{v:cmv_fall_i}}% while factory value added rose {{v:mva_i}}%, 2013–25",
-   "sub": "China, index 2013 = 100, current US dollars. Computing hardware (chips, chip-making machines, computers and their parts), left out of the imports, is dashed. Shaded: 2013–19, before the property slump.",
-   "source": "UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NV.IND.MANF.CD, China); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Line chart, 2013 to 2025, of three series for China, each indexed to 100 in 2013 in current dollars: manufacturing value added ended at {{v:i_mva_25}}, imports of industrial chemicals, machinery and vehicles at {{v:i_cmv_25}}, and imports of computing hardware, dashed, at {{v:i_comp_25}}. The years 2013 to 2019 are shaded.",
+   "title": "At constant prices these imports fell {{v:rimp_i}}% from 2013 to 2025 while factory value added rose {{v:rva_i}}% and investment {{v:rinv_i}}%",
+   "sub": "China, index 2013 = 100. Imports of industrial chemicals, machinery and vehicles (less computing hardware) divided by the MUV index; manufacturing value added and fixed investment divided by China’s price level. With export prices as the deflator, value added rose {{v:rvx_g1325}}%.",
+   "source": "UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NV.IND.MANF.CD, NE.GDI.FTOT.CD, NY.GDP.MKTP.CD, NY.GDP.MKTP.KD, China) and Pink Sheet (MUV index); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2013 to 2025, of three series for China at constant prices, each indexed to 100 in 2013: fixed investment was {{v:i_rinv_2019}} in 2019 and {{v:i_rinv_2025}} in 2025; manufacturing value added {{v:i_rva_2019}} and {{v:i_rva_2025}}; imports of industrial chemicals, machinery and vehicles {{v:i_rimp_2019}} and {{v:i_rimp_2025}}. The years 2013 to 2019 are shaded.",
    "file": "chart_china_index.csv",
    "x": "year",
    "series": [
     {
-     "col": "computing_hardware_2013_100",
-     "name": "Computing imports",
+     "col": "fixed_investment_constant_2013_100",
+     "name": "Fixed investment",
      "style": 3
     },
     {
-     "col": "manufacturing_va_2013_100",
+     "col": "manufacturing_va_constant_2013_100",
      "name": "Manuf. value added",
      "style": 1
     },
     {
-     "col": "chem_mach_vehicles_2013_100",
+     "col": "chem_mach_vehicles_constant_2013_100",
      "name": "Chem., mach., veh.",
      "style": 0
     }
@@ -35,7 +35,23 @@
     {
      "from": "2013",
      "to": "2019",
-     "label": "before the property slump"
+     "label": "2013–19"
+    }
+   ],
+   "labels": [
+    {
+     "x": "2019",
+     "s": 0
+    },
+    {
+     "x": "2019",
+     "s": 1,
+     "below": true
+    },
+    {
+     "x": "2019",
+     "s": 2,
+     "below": true
     }
    ]
   },
@@ -126,8 +142,8 @@
  "spark": {
   "file": "chart_china_index.csv",
   "x": "year",
-  "col": "chem_mach_vehicles_2013_100",
-  "name": "China’s imports of industrial chemicals, machinery and vehicles, 2013 = 100",
+  "col": "chem_mach_vehicles_constant_2013_100",
+  "name": "China’s imports of industrial chemicals, machinery and vehicles at constant prices, 2013 = 100",
   "fmt": {
    "dec": 0
   }
@@ -135,7 +151,7 @@
  "datasets": [
   {
    "file": "chart_china_index.csv",
-   "label": "The lead chart: imports and manufacturing value added",
+   "label": "The lead chart: imports, value added and investment at constant prices",
    "note": "Index 2013 = 100, 2013 to 2025, CSV"
   },
   {
