@@ -298,6 +298,14 @@ PRES = [
     ("2026", "early_loe_price_decline_low_pct", -50, "Q3 2026 investor presentation", 88),
     ("2026", "early_loe_price_decline_high_pct", -70, "Q3 2026 investor presentation", 88),
     # slide 7 (IQVIA, July 2026, rolling three months) and slide 9 (IQVIA, 2 October 2026)
+    ("2026-Q3", "us_wegovy_inj_sales_growth_cer_pct", -13, "Q3 2026 financial report (company announcement)", 8),
+    ("2026-9M", "us_wegovy_inj_sales_growth_cer_pct", -15, "Q3 2026 financial report (company announcement)", 8),
+    ("2026-Q3", "us_wegovy_inj_selfpay_share_approx_pct", 35, "Q3 2026 financial report (company announcement)", 5),
+    ("2026-Q3", "us_wegovy_hd_share_of_inj_rx_approx_pct", 5, "Q3 2026 financial report (company announcement)", 5),
+    ("2026-Q1", "us_wegovy_pill_rx_m_approx", 1.3, "Q1 2026 financial report (company announcement)", 5),
+    ("2026-Q2", "us_wegovy_pill_rx_m_approx", 2.9, "Q2 2026 financial report (company announcement)", 5),
+    ("2027-01", "us_wegovy_list_price_cut_approx_pct", 50, "Q3 2026 financial report (company announcement)", 15),
+    ("2027-01", "us_wegovy_list_price_usd", 675, "Q3 2026 financial report (company announcement)", 15),
     ("2026-9M", "obesity_340b_reversal_dkk_bn", 2.4, "Q3 2026 financial workbook (Sales IFRS reconciliation - YTD)", 0),
     ("2025-Q2", "provision_340b_reversal_dkk_bn", 2.6, "Q2 2026 financial report (company announcement)", 4),
     ("2026-08", "us_wegovy_pill_selfpay_share_approx_pct", 90, "Q3 2026 investor presentation", 82),
@@ -374,7 +382,8 @@ def main():
             unit = "markets" if it.endswith("_markets") else "%" if it.endswith("_pct") else ("percentage points" if it.endswith("_pts") else ("DKK" if it.endswith("_dkk") else ("million" if it.endswith("_m") else "DKK million")))
             w.writerow([y, it, v, unit, doc, pg])
         for per, it, v, doc, pg in PRES:
-            unit = "%" if it.endswith("_pct") or "_pct_" in it else ("DKK billion" if "dkk_bn" in it else "million units")
+            pg = pg or ""
+            unit = "%" if it.endswith("_pct") or "_pct_" in it else ("DKK billion" if "dkk_bn" in it else ("USD" if it.endswith("_usd") else "million units"))
             w.writerow([per, it, v, unit, doc, pg])
     # 2025 sales by product (full-year sheet of the Q4 2025 workbook)
     wbp = openpyxl.load_workbook(paths["q4_2025_wb.xlsx"], data_only=True)

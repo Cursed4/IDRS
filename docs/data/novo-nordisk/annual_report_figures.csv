@@ -135,9 +135,9 @@ period,item,value,unit,document,pdf_page
 2026,guidance_adj_sales_growth_cer_high_pct_nov,2,%,Q3 2026 investor presentation,14
 2026,guidance_capex_dkk_bn_feb,55,DKK billion,Full year 2025 investor presentation,18
 2026,guidance_capex_dkk_bn_nov,50,DKK billion,Q3 2026 investor presentation,14
-2026-9M,adj_sales_growth_dkk_pct,0.2,%,Q3 2026 financial workbook (Performance highlights),0
-2026-9M,adj_sales_growth_cer_pct,2.4,%,Q3 2026 financial workbook (Performance highlights),0
-2026-9M,adj_obesity_growth_cer_pct,20,%,Q3 2026 financial workbook (Sales IFRS reconciliation - YTD),0
+2026-9M,adj_sales_growth_dkk_pct,0.2,%,Q3 2026 financial workbook (Performance highlights),
+2026-9M,adj_sales_growth_cer_pct,2.4,%,Q3 2026 financial workbook (Performance highlights),
+2026-9M,adj_obesity_growth_cer_pct,20,%,Q3 2026 financial workbook (Sales IFRS reconciliation - YTD),
 2026,guidance_adj_sales_growth_cer_low_pct_may,-12,%,Q1 2026 investor presentation,11
 2026,guidance_adj_sales_growth_cer_high_pct_may,-4,%,Q1 2026 investor presentation,11
 2026,guidance_adj_sales_growth_cer_low_pct_aug,-6,%,Q3 2026 investor presentation,14
@@ -146,12 +146,20 @@ period,item,value,unit,document,pdf_page
 2026-H1,late_loe_markets_sales_growth_pct,32,%,Q3 2026 investor presentation,88
 2026,early_loe_price_decline_low_pct,-50,%,Q3 2026 investor presentation,88
 2026,early_loe_price_decline_high_pct,-70,%,Q3 2026 investor presentation,88
-2026-9M,obesity_340b_reversal_dkk_bn,2.4,DKK billion,Q3 2026 financial workbook (Sales IFRS reconciliation - YTD),0
+2026-Q3,us_wegovy_inj_sales_growth_cer_pct,-13,%,Q3 2026 financial report (company announcement),8
+2026-9M,us_wegovy_inj_sales_growth_cer_pct,-15,%,Q3 2026 financial report (company announcement),8
+2026-Q3,us_wegovy_inj_selfpay_share_approx_pct,35,%,Q3 2026 financial report (company announcement),5
+2026-Q3,us_wegovy_hd_share_of_inj_rx_approx_pct,5,%,Q3 2026 financial report (company announcement),5
+2026-Q1,us_wegovy_pill_rx_m_approx,1.3,million units,Q1 2026 financial report (company announcement),5
+2026-Q2,us_wegovy_pill_rx_m_approx,2.9,million units,Q2 2026 financial report (company announcement),5
+2027-01,us_wegovy_list_price_cut_approx_pct,50,%,Q3 2026 financial report (company announcement),15
+2027-01,us_wegovy_list_price_usd,675,USD,Q3 2026 financial report (company announcement),15
+2026-9M,obesity_340b_reversal_dkk_bn,2.4,DKK billion,Q3 2026 financial workbook (Sales IFRS reconciliation - YTD),
 2025-Q2,provision_340b_reversal_dkk_bn,2.6,DKK billion,Q2 2026 financial report (company announcement),4
 2026-08,us_wegovy_pill_selfpay_share_approx_pct,90,%,Q3 2026 investor presentation,82
 2026-08,us_wegovy_pill_trx_9_25mg_share_approx_pct,30,%,Q3 2026 investor presentation,82
 2026-07,io_glp1_volume_share_pct,54,%,Q3 2026 investor presentation,7
 2026-10,us_wegovy_obesity_nbrx_share_min_pct,50,%,Q3 2026 investor presentation,9
 2026-10,us_wegovy_pill_oral_nbrx_share_approx_pct,80,%,Q3 2026 investor presentation,9
-2026-9M,major_impairments_dkk_bn,15.0,DKK billion,"Q3 2026 financial workbook (BS, note 2)",0
-2026-9M,impairment_manufacturing_rightsizing_dkk_bn,4.1,DKK billion,"Q3 2026 financial workbook (BS, note 2)",0
+2026-9M,major_impairments_dkk_bn,15.0,DKK billion,"Q3 2026 financial workbook (BS, note 2)",
+2026-9M,impairment_manufacturing_rightsizing_dkk_bn,4.1,DKK billion,"Q3 2026 financial workbook (BS, note 2)",
