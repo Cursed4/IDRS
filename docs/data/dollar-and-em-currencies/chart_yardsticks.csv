@@ -3,5 +3,5 @@ yardstick,short,variance_explained_pct,shared_movement_removed_pct
 "Euro, yen, pound: separately",3 sep,36,41
 Plus franc and krona,5 sep,42,48
 Federal Reserve index of seven,Fed 7,48,56
-All seven separately,7 sep,67,76
-Australian dollar alone,AUD,64,73
+All seven separately,7 sep,68,76
+Dollar v Australian dollar only,v AUD,64,74

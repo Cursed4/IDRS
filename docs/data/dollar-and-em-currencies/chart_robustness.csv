@@ -1,0 +1,5 @@
+version,short,dollar_removes_pct,dollar_and_aud_remove_pct,aud_adds_points,since_2020_dollar_removes_pct,since_2020_aud_adds_points
+"Seven currencies, monthly averages (as above)","Seven, averages",32,75,43,58,22
+"Seven currencies, month-end rates","Seven, month-end",48,79,31,67,14
+"Ten: plus renminbi, lira, rupiah",Ten,31,73,42,54,23
+Nine: the ten without the lira,"Nine, no lira",33,74,41,54,23

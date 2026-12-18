@@ -17,9 +17,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DATA = os.path.join(ROOT, "docs", "data", SLUG)
 OUT = os.path.join(ROOT, "content", "analyses", SLUG, "values.json")
 
-# The IMF commodity index (PALLFNFINDEXM) ends in 2026-10 on the download of 17 December 2026,
-# so the sample stops there for every series. Extend END when that series has a newer month.
-START, END = "2006-01", "2026-10"
+# The IMF commodity index (PALLFNFINDEXM) ends in 2026-11 on the download of 18 December 2026
+# (2026-10 on 17 December), so the sample stops there for every series. Extend END when that series has a newer month.
+START, END = "2006-01", "2026-11"
 
 EM = [("EXBZUS", "Brazilian real", "Brazil"), ("EXSFUS", "South African rand", "South Africa"),
       ("EXKOUS", "South Korean won", "South Korea"), ("EXINUS", "Indian rupee", "India"),
@@ -154,7 +154,7 @@ def dlog(level, months):
 
 def main():
     months = sorted(load("EXBZUS"))
-    assert months[0] == START and months[-1] == END and len(months) == 250, (months[0], months[-1], len(months))
+    assert months[0] == START and months[-1] == END and len(months) == 251, (months[0], months[-1], len(months))
     m1 = months[1:]
     T = len(m1)
 
@@ -172,7 +172,7 @@ def main():
     v = {}
     v["n_months"] = str(T)
     v["n_ccy"] = str(len(EM))
-    v["first_month"], v["last_month"] = "February 2006", "October 2026"
+    v["first_month"], v["last_month"] = "February 2006", "November 2026"
 
     # 1. Do they move together?
     series = [em[code] for code, _, _ in EM]
@@ -333,7 +333,7 @@ def main():
     v["stress_sd"] = f"{sd(stress):.2f}"
 
     # 6. Stability over time (three sub-periods) and by direction
-    periods = [("2006-02", "2012-12", "2006 to 2012"), ("2013-01", "2019-12", "2013 to 2019"), ("2020-01", "2026-10", "2020 to 2026")]
+    periods = [("2006-02", "2012-12", "2006 to 2012"), ("2013-01", "2019-12", "2013 to 2019"), ("2020-01", END, "2020 to 2026")]
     prow = []
     for lo, hi, label in periods:
         idx = [t for t in range(T) if lo <= m1[t] <= hi]
@@ -418,7 +418,7 @@ def main():
                ("Plus franc and krona", "5 sep", v["low5_r2"], v["low5_cov_removed"]),
                ("Federal Reserve index of seven", "Fed 7", v["afe_r2"], v["afe_cov_removed"]),
                ("All seven separately", "7 sep", v["seven_r2"], v["seven_cov_removed"]),
-               ("Australian dollar alone", "AUD", v["aud_r2"], v["aud_cov_removed"])])
+               ("Dollar v Australian dollar only", "v AUD", v["aud_r2"], v["aud_cov_removed"])])
     v["afe_major_corr"] = f"{corr(afe, major):.2f}"
     v["afe_beta"] = f"{ols1(basket, afe)[1]:.2f}"
     v["aud_beta"] = f"{ols1(basket, adv['AUD'])[1]:.2f}"
@@ -542,7 +542,7 @@ def main():
     hy2 = [mean([em[c][t] for c in codes if c not in asia]) for t in range(T)]
     grow = []
     for gname, gshort, g in (("Real and rand", "BRL, ZAR", hy2), ("Five Asian currencies", "Asia", asia5)):
-        for lo, hi, plabel, pshort in (("2006-02", "2019-12", "2006 to 2019", "to 2019"), ("2020-01", "2026-10", "2020 to 2026", "since 2020")):
+        for lo, hi, plabel, pshort in (("2006-02", "2019-12", "2006 to 2019", "to 2019"), ("2020-01", END, "2020 to 2026", "since 2020")):
             idx = [t for t in range(T) if lo <= m1[t] <= hi]
             cd = corr([g[t] for t in idx], [major[t] for t in idx])
             ca = corr([g[t] for t in idx], [audx[t] for t in idx])
@@ -552,7 +552,7 @@ def main():
             v[f"{key}_rate_corr"] = f"{corr([g[t] for t in idx], [d2y[t] for t in idx]):.2f}"
             v[f"{key}_n"] = str(len(idx))
             grow.append((f"{gname}, {plabel}", f"{gshort} {pshort}", v[f"{key}_corr_dollar"], v[f"{key}_corr_aud"]))
-    for key, lo, hi in (("pre", "2006-02", "2019-12"), ("post", "2020-01", "2026-10")):
+    for key, lo, hi in (("pre", "2006-02", "2019-12"), ("post", "2020-01", END)):
         idx = [t for t in range(T) if lo <= m1[t] <= hi]
         v[f"major_rate_corr_{key}"] = f"{corr([major[t] for t in idx], [d2y[t] for t in idx]):.2f}"
         v[f"audx_vix_corr_{key}"] = f"{corr([audx[t] for t in idx], [dvix[t] for t in idx]):.2f}"
@@ -563,7 +563,7 @@ def main():
     v["asia_last_r2_dollar"] = f"{100 * ols1([asia5[i] for i in last], [major[i] for i in last])[2]:.0f}"
     v["hy_last_r2_dollar"] = f"{100 * ols1([hy2[i] for i in last], [major[i] for i in last])[2]:.0f}"
 
-    for key, lo, hi in (("pre", "2006-02", "2019-12"), ("post", "2020-01", "2026-10")):
+    for key, lo, hi in (("pre", "2006-02", "2019-12"), ("post", "2020-01", END)):
         v[f"sd_d2y_{key}"] = f"{sd([d2y[t] for t in range(T) if lo <= m1[t] <= hi]):.2f}"
     # If every currency took the dollar's move one for one and added noise of its own, a yardstick's R squared would
     # fall in proportion to the variance of its own swings against the dollar. What the Australian dollar "should"
@@ -713,6 +713,235 @@ def main():
     _, bm, r2m, _ = ols1(mxn, major)
     v["beta_mexico"], v["r2_mexico"] = f"{bm:.2f}", f"{100 * r2m:.0f}"
     v["r2aud_mexico"] = f"{100 * ols(mxn, [major, audx])[1]:.0f}"
+
+    # 13. Added 18 December 2026 (run 41): the headline figures on month-end rates and on a wider basket.
+    # (a) Month-end rates (last business day, G.5 noon rates via FRED) instead of monthly averages.
+    def load_eom(code):
+        with open(os.path.join(DATA, f"raw_{code}_eom.csv"), newline="") as f:
+            return {r["date"][:7]: float(r["value"]) for r in csv.DictReader(f) if START <= r["date"][:7] <= END}
+    em_e = {code: dlog(load_eom("D" + code), months) for code, _, _ in EM}
+    eur_e, gbp_e = [-x for x in dlog(load_eom("DEXUSEU"), months)], [-x for x in dlog(load_eom("DEXUSUK"), months)]
+    jpy_e = dlog(load_eom("DEXJPUS"), months)
+    major_e = [(a_ + b_ + c_) / 3 for a_, b_, c_ in zip(eur_e, gbp_e, jpy_e)]
+    audx_e = [-a_ - m_ for a_, m_ in zip(dlog(load_eom("DEXUSAL"), months), major_e)]
+    basket_e = [mean([em_e[c][t] for c, _, _ in EM]) for t in range(T)]
+
+    def left(group, xs, idx=None):
+        idx = range(T) if idx is None else idx
+        g = [[s[t] for t in idx] for s in group]
+        X = [[x[t] for t in idx] for x in xs]
+        return 100 * avg_pairwise_cov([ols(s, X)[2] for s in g]) / avg_pairwise_cov(g)
+
+    def robust(key, group, mj, ax, hy=None, asia_=None):
+        a1, a2 = f"{100 - left(group, [mj]):.0f}", f"{100 - left(group, [mj, ax]):.0f}"
+        v[f"rob_{key}_usd"], v[f"rob_{key}_usdaud"] = a1, a2
+        v[f"rob_{key}_aud_added"] = f"{float(a2) - float(a1):.0f}"
+        p1, p2 = f"{100 - left(group, [mj], post):.0f}", f"{100 - left(group, [mj, ax], post):.0f}"
+        v[f"rob_{key}_post_usd"], v[f"rob_{key}_post_aud_added"] = p1, f"{float(p2) - float(p1):.0f}"
+        q1, q2 = f"{100 - left(group, [mj], pre):.0f}", f"{100 - left(group, [mj, ax], pre):.0f}"
+        v[f"rob_{key}_pre_usd"], v[f"rob_{key}_pre_aud_added"] = q1, f"{float(q2) - float(q1):.0f}"
+        if hy is not None:
+            r = lambda s_: cov(s_, ax) / cov(s_, mj)
+            v[f"rob_{key}_ratio_diff"] = f"{r(hy) - r(asia_):.2f}"
+        return (v[f"rob_{key}_usd"], v[f"rob_{key}_usdaud"], v[f"rob_{key}_aud_added"], v[f"rob_{key}_post_usd"], v[f"rob_{key}_post_aud_added"])
+
+    seven_e = [em_e[c] for c, _, _ in EM]
+    # "most of the rest": the Australian dollar's points as a share of what the dollar leaves, from the displayed figures
+    share_rest = lambda added, usd: 100 * float(added) / (100 - float(usd))
+    hy_e = [mean([em_e[c][t] for c in codes if c not in asia]) for t in range(T)]
+    asia_e = [mean([em_e[c][t] for c in codes if c in asia]) for t in range(T)]
+    base_row = robust("base", [em[c] for c, _, _ in EM], major, audx, hy2, asia5)
+    assert (base_row[0], base_row[1]) == (v["cov_removed_dollar"], v["usdaud_cov_removed"]), base_row
+    assert base_row[3] == v["post_usd_cov_removed"] and base_row[4] == v["post_aud_added"], base_row
+    eom_row = robust("eom", seven_e, major_e, audx_e, hy_e, asia_e)
+    v["rest_share_avg"] = f"{share_rest(v['rob_base_aud_added'], v['rob_base_usd']):.0f}"
+    v["rest_share_eom"] = f"{share_rest(v['rob_eom_aud_added'], v['rob_eom_usd']):.0f}"
+    assert float(v["rest_share_avg"]) > 50 and float(v["rest_share_eom"]) > 50
+    v["ac1_basket_eom"] = f"{corr(basket_e[1:], basket_e[:-1]):.2f}"
+    v["eom_basket_corr_avg"] = f"{corr(basket_e, basket):.2f}"
+    v["sd_basket_eom"], v["sd_basket_avg"] = f"{sd(basket_e):.1f}", f"{sd(basket):.1f}"
+    v["eom_audx_t"] = f"{tstat(basket_e, [major_e, audx_e], 1):.1f}"
+    v["audx_t_avg"] = f"{tstat(basket, [major, audx], 1):.1f}"
+    # month-end: latest five-year window, all five-year windows, and block-bootstrap ranges (same seed and blocks as 12d)
+    v["rob_eom_lastw_usd"] = f"{100 - left(seven_e, [major_e], lastl):.0f}"
+    v["rob_eom_lastw_usdaud"] = f"{100 - left(seven_e, [major_e, audx_e], lastl):.0f}"
+    v["rob_eom_lastw_aud_added"] = f"{float(v['rob_eom_lastw_usdaud']) - float(v['rob_eom_lastw_usd']):.0f}"
+    egaps = []
+    for t in range(WIN - 1, T):
+        idx = list(range(t - WIN + 1, t + 1))
+        egaps.append((round(100 - left(seven_e, [major_e, audx_e], idx)) - round(100 - left(seven_e, [major_e], idx)), m1[t]))
+    v["rob_eom_roll_gap_min"], v["rob_eom_roll_gap_min_end"] = str(min(egaps)[0]), mname(min(egaps)[1])
+    v["rob_eom_roll_gap_max"] = str(max(egaps)[0])
+    v["rob_eom_roll_under15"], v["rob_eom_roll_under5"], v["rob_eom_roll_n"] = str(sum(g < 15 for g, _ in egaps)), str(sum(g < 5 for g, _ in egaps)), str(len(egaps))
+    rng3 = random.Random(20261217)
+    b_u, b_a, b_r = [], [], []
+    rat_e = lambda s_, idx: cov([s_[t] for t in idx], [audx_e[t] for t in idx]) / cov([s_[t] for t in idx], [major_e[t] for t in idx])
+    for _ in range(DRAWS):
+        idx = []
+        while len(idx) < T:
+            s0 = rng3.randrange(T - BLOCK + 1)
+            idx.extend(range(s0, s0 + BLOCK))
+        idx = idx[:T]
+        u_ = 100 - left(seven_e, [major_e], idx)
+        b_u.append(u_)
+        b_a.append(100 - left(seven_e, [major_e, audx_e], idx) - u_)
+        b_r.append(rat_e(hy_e, idx) - rat_e(asia_e, idx))
+    v["rob_eom_usd_lo"], v["rob_eom_usd_hi"] = f"{pct(b_u, 0.025):.0f}", f"{pct(b_u, 0.975):.0f}"
+    v["rob_eom_aud_added_lo"], v["rob_eom_aud_added_hi"] = f"{pct(b_a, 0.025):.0f}", f"{pct(b_a, 0.975):.0f}"
+    v["rob_eom_ratio_diff_lo"], v["rob_eom_ratio_diff_hi"] = f"{pct(b_r, 0.025):.2f}", f"{pct(b_r, 0.975):.2f}"
+    v["rob_eom_ratio_hy"], v["rob_eom_ratio_asia"] = f"{rat_e(hy_e, list(range(T))):.2f}", f"{rat_e(asia_e, list(range(T))):.2f}"
+    # (b) Ten currencies: the seven plus the renminbi (G.5) and the Turkish lira and Indonesian rupiah
+    # (ECB monthly averages of reference rates per euro, divided by the ECB's dollar per euro: an approximation
+    # of the monthly average of the daily cross rate).
+    def load_ecb(ccy):
+        with open(os.path.join(DATA, f"raw_ECB_{ccy}.csv"), newline="") as f:
+            return {r["date"][:7]: float(r["value"]) for r in csv.DictReader(f) if START <= r["date"][:7] <= END}
+    usd_e = load_ecb("USD")
+    cross = lambda ccy: dlog({m: x / usd_e[m] for m, x in load_ecb(ccy).items()}, months)
+    cny, tryl, idr = dlog(load("EXCHUS"), months), cross("TRY"), cross("IDR")
+    ten = [em[c] for c, _, _ in EM] + [cny, tryl, idr]
+    ten_row = robust("ten", ten, major, audx)
+    nine_row = robust("nolira", [em[c] for c, _, _ in EM] + [cny, idr], major, audx)
+    for nm, s_ in (("cny", cny), ("try", tryl), ("idr", idr)):
+        v[f"r2_{nm}"] = f"{100 * ols1(s_, major)[2]:.0f}"
+        v[f"r2aud_{nm}"] = f"{100 * ols(s_, [major, audx])[1]:.0f}"
+        v[f"sd_{nm}"] = f"{sd(s_):.1f}"
+    v["pair_corr_ten"] = f"{avg_pairwise(ten)[0]:.2f}"
+    # (c) Added after review round 1 (run 41). Order of entry: each factor alone, and the average of both orders.
+    def shap(mj, ax, group):
+        u_, a_, b_ = 100 - left(group, [mj]), 100 - left(group, [ax]), 100 - left(group, [mj, ax])
+        return u_, a_, b_, (u_ + b_ - a_) / 2, (a_ + b_ - u_) / 2
+    for key, mj, ax, grp in (("avg", major, audx, [em[c] for c, _, _ in EM]), ("eom", major_e, audx_e, seven_e)):
+        u_, a_, b_, su, sa = shap(mj, ax, grp)
+        v[f"order_{key}_aud_alone"] = f"{a_:.0f}"
+        v[f"order_{key}_shap_usd"], v[f"order_{key}_shap_aud"] = f"{su:.0f}", f"{sa:.0f}"
+    # the dollar's own correlation with the basket when measured against the euro and pound only
+    v["noyen_dollar_corr"] = f"{corr(basket, major2):.2f}"
+    # a commodity bloc instead of the Australian dollar alone: Australian, New Zealand, Canadian dollars and krone v majors
+    blocx = [mean([adv[k][t] for k in ("AUD", "NZD", "CAD", "NOK")]) - major[t] for t in range(T)]
+    v["bloc_added"] = f"{100 - left([em[c] for c, _, _ in EM], [major, blocx]) - float(v['cov_removed_dollar']):.0f}"
+    v["bloc_usdbloc"] = f"{100 - left([em[c] for c, _, _ in EM], [major, blocx]):.0f}"
+    v["bloc_added"] = f"{float(v['bloc_usdbloc']) - float(v['cov_removed_dollar']):.0f}"
+    # the Asia-yen rival: add the yen's move against the euro and pound as a third factor
+    jpyx = [j_ - m_ for j_, m_ in zip(jpy, major2)]
+    v["jpyx_usdaudjpy"] = f"{100 - left([em[c] for c, _, _ in EM], [major, audx, jpyx]):.0f}"
+    v["jpyx_added"] = f"{float(v['jpyx_usdaudjpy']) - float(v['usdaud_cov_removed']):.0f}"
+    v["jpyx_post_usdaudjpy"] = f"{100 - left([em[c] for c, _, _ in EM], [major, audx, jpyx], post):.0f}"
+    v["jpyx_post_added"] = f"{float(v['jpyx_post_usdaudjpy']) - float(v['post_usdaud_cov_removed']):.0f}"
+    # every currency standardised to unit variance first (covariance then weights each pair equally)
+    zs = [[x / sd(em[c]) for x in em[c]] for c, _, _ in EM]
+    v["std_usd"], v["std_usdaud"] = f"{100 - left(zs, [major]):.0f}", f"{100 - left(zs, [major, audx]):.0f}"
+    # the ratio test: rank of the real-and-rand v Asian-five split among all 21 two-against-five splits
+    import itertools
+    rat = lambda s_, idx: cov([s_[t] for t in idx], [audx[t] for t in idx]) / cov([s_[t] for t in idx], [major[t] for t in idx])
+    allm_ = list(range(T))
+    diffs = []
+    for pair in itertools.combinations(codes, 2):
+        g2 = [mean([em[c][t] for c in pair]) for t in range(T)]
+        g5 = [mean([em[c][t] for c in codes if c not in pair]) for t in range(T)]
+        diffs.append((rat(g2, allm_) - rat(g5, allm_), pair))
+    diffs.sort(reverse=True)
+    v["ratio_rank"] = str(1 + [p_ for _, p_ in diffs].index(("EXBZUS", "EXSFUS")))
+    v["ratio_n_splits"] = str(len(diffs))
+    v["ratio_n_positive"] = str(sum(1 for d_, _ in diffs if d_ > 0))
+    # the ratio gap since 2020, in the latest five years, and in every five-year window
+    v["ratio_diff_post"] = f"{rat(hy2, post) - rat(asia5, post):.2f}"
+    v["ratio_diff_lastw"] = f"{rat(hy2, lastl) - rat(asia5, lastl):.2f}"
+    rgaps = [(rat(hy2, list(range(t - WIN + 1, t + 1))) - rat(asia5, list(range(t - WIN + 1, t + 1))), m1[t]) for t in range(WIN - 1, T)]
+    v["ratio_roll_min"], v["ratio_roll_min_end"] = f"{min(rgaps)[0]:.2f}", mname(min(rgaps)[1])
+    v["ratio_roll_n_le0"] = str(sum(1 for g_, _ in rgaps if g_ <= 0))
+    # five-year windows on monthly averages with the Australian dollar adding fewer than 15 points (differences of rounded shares)
+    v["roll_under15"] = str(sum(1 for g_, _ in gaps if g_ < 15))
+    # month-end: first window of the latest unbroken run under 15
+    run_start = None
+    for g_, m_ in egaps:
+        run_start = (m_ if run_start is None else run_start) if g_ < 15 else None
+    v["rob_eom_run_start"] = mname(run_start) if run_start else "none"
+
+    # (d) Added after review round 2 (run 41).
+    # Order-averaged split computed from the displayed (rounded) shares, so a reader can redo it.
+    for key, u_, a_, b_ in (("avg", v["rob_base_usd"], v["order_avg_aud_alone"], v["rob_base_usdaud"]),
+                            ("eom", v["rob_eom_usd"], v["order_eom_aud_alone"], v["rob_eom_usdaud"])):
+        u_, a_, b_ = float(u_), float(a_), float(b_)
+        f1 = lambda x: f"{x:.1f}".replace(".0", "") if abs(x - round(x)) < 1e-9 else f"{x:.1f}"
+        v[f"order_{key}_shap_usd"], v[f"order_{key}_shap_aud"] = f1((u_ + b_ - a_) / 2), f1((a_ + b_ - u_) / 2)
+    # since-2020 totals for the merged table
+    for key in ("base", "eom", "ten"):
+        v[f"rob_{key}_post_usdaud"] = f"{float(v[f'rob_{key}_post_usd']) + float(v[f'rob_{key}_post_aud_added']):.0f}"
+    # an equal-weighted dollar against all nine advanced-economy currencies (closer to the literature's dollar factor)
+    dol9 = [mean([adv[k][t] for k in ("EUR", "JPY", "GBP", "CHF", "SEK", "CAD", "AUD", "NZD", "NOK")]) for t in range(T)]
+    v["dol9_cov_removed"] = f"{100 - left([em[c] for c, _, _ in EM], [dol9]):.0f}"
+    # each currency's covariance ratio, for the rupee and the rand
+    for code, name, country in EM:
+        v[f"ratio_{country.lower().replace(' ', '_')}"] = f"{ratio(em[code]):.2f}"
+    # Joint test that all seven ratios are equal (what one factor with uneven reach implies): Wald statistic on the
+    # six differences from the seventh, with the covariance of the ratios from the six-month block bootstrap.
+    def chi2_sf6(x):  # survival function of chi-squared with 6 degrees of freedom (closed form for even df)
+        h = x / 2
+        return math.exp(-h) * (1 + h + h * h / 2)
+
+    def solve(Amat, bvec):
+        n_ = len(bvec)
+        M = [row[:] + [bvec[i]] for i, row in enumerate(Amat)]
+        for i in range(n_):
+            piv = max(range(i, n_), key=lambda r_: abs(M[r_][i]))
+            M[i], M[piv] = M[piv], M[i]
+            for r_ in range(n_):
+                if r_ != i:
+                    f_ = M[r_][i] / M[i][i]
+                    M[r_] = [a1 - f_ * a2 for a1, a2 in zip(M[r_], M[i])]
+        return [M[i][n_] / M[i][i] for i in range(n_)]
+
+    def wald(series, mj, ax, seed=20261218):
+        rt = lambda s_, idx: cov([s_[t] for t in idx], [ax[t] for t in idx]) / cov([s_[t] for t in idx], [mj[t] for t in idx])
+        full = list(range(T))
+        r0 = [rt(s_, full) for s_ in series]
+        d0 = [r0[i] - r0[-1] for i in range(len(r0) - 1)]
+        rng_ = random.Random(seed)
+        draws = []
+        for _ in range(DRAWS):
+            idx = []
+            while len(idx) < T:
+                st = rng_.randrange(T - BLOCK + 1)
+                idx.extend(range(st, st + BLOCK))
+            idx = idx[:T]
+            rb = [rt(s_, idx) for s_ in series]
+            draws.append([rb[i] - rb[-1] for i in range(len(rb) - 1)])
+        k_ = len(d0)
+        mu = [mean([d_[i] for d_ in draws]) for i in range(k_)]
+        S = [[sum((d_[i] - mu[i]) * (d_[j] - mu[j]) for d_ in draws) / (len(draws) - 1) for j in range(k_)] for i in range(k_)]
+        W = sum(a1 * a2 for a1, a2 in zip(d0, solve(S, d0)))
+        return W, chi2_sf6(W)
+    major_ep_ = [(e_ + g_) / 2 for e_, g_ in zip(eur, gbp)]
+    for key, ser, mj, ax in (("avg", [em[c] for c, _, _ in EM], major, audx), ("eom", seven_e, major_e, audx_e),
+                             ("noyen", [em[c] for c, _, _ in EM], major_ep_, audx_ep)):
+        W, pv = wald(ser, mj, ax)
+        v[f"wald_{key}"], v[f"wald_{key}_p"] = f"{W:.1f}", f"{pv:.2f}"
+    # the forward test on both bases: five-year windows with the gap at or below zero, and how often a random
+    # five-year stretch of six-month blocks drawn from 2006-2026 gives a gap at or below zero on either basis
+    rat_e2 = lambda s_, idx: cov([s_[t] for t in idx], [audx_e[t] for t in idx]) / cov([s_[t] for t in idx], [major_e[t] for t in idx])
+    egap_r = [(rat_e2(hy_e, list(range(t - WIN + 1, t + 1))) - rat_e2(asia_e, list(range(t - WIN + 1, t + 1))), m1[t]) for t in range(WIN - 1, T)]
+    v["ratio_eom_roll_n_le0"] = str(sum(1 for g_, _ in egap_r if g_ <= 0))
+    v["ratio_eom_roll_min"], v["ratio_eom_roll_min_end"] = f"{min(egap_r)[0]:.2f}", mname(min(egap_r)[1])
+    v["ratio_eom_diff_lastw"] = f"{rat_e2(hy_e, lastl) - rat_e2(asia_e, lastl):.2f}"
+    rng4 = random.Random(20261218)
+    hits = 0
+    for _ in range(DRAWS):
+        idx = []
+        while len(idx) < WIN:
+            st = rng4.randrange(T - BLOCK + 1)
+            idx.extend(range(st, st + BLOCK))
+        idx = idx[:WIN]
+        if rat(hy2, idx) - rat(asia5, idx) <= 0 or rat_e2(hy_e, idx) - rat_e2(asia_e, idx) <= 0:
+            hits += 1
+    v["fwd_fail_share"] = f"{100 * hits / DRAWS:.0f}"
+
+    write_csv("chart_robustness.csv", ["version", "short", "dollar_removes_pct", "dollar_and_aud_remove_pct", "aud_adds_points",
+                                        "since_2020_dollar_removes_pct", "since_2020_aud_adds_points"],
+              [("Seven currencies, monthly averages (as above)", "Seven, averages") + base_row,
+               ("Seven currencies, month-end rates", "Seven, month-end") + eom_row,
+               ("Ten: plus renminbi, lira, rupiah", "Ten") + ten_row,
+               ("Nine: the ten without the lira", "Nine, no lira") + nine_row])
 
     # Lead chart and the chart of explanations, written here because they include the Australian-dollar rows
     write_csv("chart_comovement.csv", ["after_removing", "short", "shared_variation_left_pct", "avg_pairwise_corr"],

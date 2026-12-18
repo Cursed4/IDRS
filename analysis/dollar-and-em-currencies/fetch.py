@@ -37,8 +37,18 @@ WEIGHTS = "https://www.federalreserve.gov/releases/h10/weights/default.htm"
 MONTHLY = ["EXBZUS", "EXSFUS", "EXKOUS", "EXINUS", "EXMAUS", "EXTHUS", "EXTAUS", "EXMXUS",      # emerging markets
            "EXUSEU", "EXJPUS", "EXUSUK", "EXSZUS", "EXSDUS", "EXCAUS", "EXUSAL", "EXUSNZ", "EXNOUS",  # advanced economies
            "TWEXAFEGSMTH", "TWEXEMEGSMTH", "GS2", "GS10", "KCFSI", "PALLFNFINDEXM"]
-# Daily series, converted by FRED to monthly averages of the daily closes (fq=Monthly, fas=avg).
+# Daily series, converted by FRED to monthly averages of the daily closes (fq=Monthly, fam=avg).
 DAILY_AS_MONTHLY_AVG = ["VIXCLS", "VXEEMCLS"]
+# Added 18 December 2026 (run 41): the renminbi, monthly average (G.5).
+MONTHLY += ["EXCHUS"]
+# Added 18 December 2026 (run 41): daily G.5 noon rates converted by FRED to the last business day of each
+# month (fq=Monthly, fam=eop), for the month-end check. Saved as raw_<CODE>_eom.csv.
+DAILY_AS_MONTH_END = ["DEXBZUS", "DEXSFUS", "DEXKOUS", "DEXINUS", "DEXMAUS", "DEXTHUS", "DEXTAUS",
+                      "DEXUSEU", "DEXJPUS", "DEXUSUK", "DEXUSAL"]
+# Added 18 December 2026 (run 41): ECB reference rates, monthly averages, for currencies not in G.5
+# (the Turkish lira and Indonesian rupiah) and the dollar, all per euro. Saved as raw_ECB_<CCY>.csv.
+ECB = "https://data-api.ecb.europa.eu/service/data/EXR/M.{ccy}.EUR.SP00.A?format=csvdata&startPeriod=2006-01"
+ECB_CCY = ["TRY", "IDR", "USD"]
 
 
 def get(url):
@@ -53,16 +63,27 @@ def get(url):
             time.sleep(5 * (attempt + 1))
 
 
-def fred(code, extra=""):
+def ecb(ccy):
+    rows = list(csv.DictReader(io.StringIO(get(ECB.format(ccy=ccy)))))
+    out = [(r["TIME_PERIOD"] + "-01", r["OBS_VALUE"]) for r in rows if r["OBS_VALUE"] not in ("", "NaN")]
+    assert out and out[0][0] == "2006-01-01" and rows[0]["KEY"] == f"EXR.M.{ccy}.EUR.SP00.A", (out[:1], rows[0]["KEY"])
+    with open(os.path.join(DATA, f"raw_ECB_{ccy}.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["date", "value"])
+        w.writerows(out)
+    print(f"ECB {ccy}          {len(out):4d} rows  {out[0][0]} to {out[-1][0]}")
+
+
+def fred(code, extra="", suffix=""):
     rows = list(csv.reader(io.StringIO(get(FRED.format(code=code, extra=extra)))))
     assert rows[0][0] == "observation_date" and rows[0][1] == code, rows[0]
     out = [(d, v) for d, v in rows[1:] if v not in ("", ".")]
     assert out and out[0][0] >= "2006-01-01", out[:1]
-    with open(os.path.join(DATA, f"raw_{code}.csv"), "w", newline="") as f:
+    with open(os.path.join(DATA, f"raw_{code}{suffix}.csv"), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["date", "value"])
         w.writerows(out)
-    print(f"{code:16s} {len(out):4d} rows  {out[0][0]} to {out[-1][0]}")
+    print(f"{code + suffix:16s} {len(out):4d} rows  {out[0][0]} to {out[-1][0]}")
 
 
 def weights(saved_page):
@@ -93,8 +114,13 @@ if __name__ == "__main__":
             fred(c)
             time.sleep(0.5)
         for c in DAILY_AS_MONTHLY_AVG:
-            fred(c, "&fq=Monthly&fas=avg")
+            fred(c, "&fq=Monthly&fam=avg")
             time.sleep(0.5)
+        for c in DAILY_AS_MONTH_END:
+            fred(c, "&fq=Monthly&fam=eop", "_eom")
+            time.sleep(0.5)
+        for c in ECB_CCY:
+            ecb(c)
     if page:
         weights(page)
     else:

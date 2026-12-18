@@ -4,10 +4,10 @@
     {
       "id": "comove",
       "type": "bar",
-      "title": "The dollar accounts for {{v:cov_removed_dollar}}% of what seven emerging-market currencies share; with the Australian dollar, {{v:usdaud_cov_removed}}%",
-      "sub": "Average covariance between pairs of the seven currencies' monthly changes left after removing each set of explanations (nothing removed = 100%). Both dollars measured against the euro, yen and pound. Feb 2006 to Oct 2026.",
-      "source": "Federal Reserve Board G.5 and H.15, Kansas City Fed and IMF series via FRED; IDRS calculations. Fetched 17 Dec 2026.",
-      "alt": "Bar chart of how much of the shared movement among seven emerging-market currencies is left after removing different explanations.",
+      "title": "Removing the dollar's move leaves {{v:cov_left_dollar}}% of what seven emerging-market currencies share; adding the Australian dollar's rate leaves {{v:usdaud_cov_left}}%",
+      "sub": "Average covariance between pairs of the seven currencies' monthly changes (monthly averages of daily rates) left after removing each set of explanations (nothing removed = 100%). Both dollars measured against the euro, yen and pound. Feb 2006 to Nov 2026.",
+      "source": "Federal Reserve Board G.5 and H.15, Kansas City Fed and IMF series via FRED; IDRS calculations. Fetched 18 Dec 2026.",
+      "alt": "Bar chart of how much of the shared movement among seven emerging-market currencies is left after removing different explanations: the dollar's move, the dollar with stress, commodities and yields, and the dollar with the Australian dollar's rate.",
       "file": "chart_comovement.csv",
       "x": "after_removing",
       "xm": "short",
@@ -26,8 +26,8 @@
       "id": "buckets",
       "type": "bar",
       "title": "A dollar rise of more than 2% against the majors comes with a {{v:up2_em}}% rise against the emerging-market basket",
-      "sub": "Average monthly change of the dollar against seven emerging-market currencies (equal weights, log per cent), by size of its move against the euro, yen and pound. {{v:n_months}} months, February 2006 to October 2026.",
-      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 17 Dec 2026.",
+      "sub": "Average monthly change of the dollar against seven emerging-market currencies (equal weights, log per cent), by size of its move against the euro, yen and pound. {{v:n_months}} months, February 2006 to November 2026.",
+      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 18 Dec 2026.",
       "alt": "Bar chart of the dollar's average monthly change against seven emerging-market currencies in five groups of months, sorted by the dollar's move against the euro, yen and pound.",
       "file": "chart_buckets.csv",
       "x": "dollar_move_vs_majors",
@@ -47,8 +47,8 @@
       "id": "yardsticks",
       "type": "bar",
       "title": "The answer depends on the yardstick: {{v:cov_removed_dollar}}% of the shared movement against the euro, yen and pound, {{v:aud_cov_removed}}% against the Australian dollar alone",
-      "sub": "Share of the emerging-market basket's monthly variance explained, and share of the seven currencies' shared movement (average pairwise covariance) removed, when the dollar is measured against different advanced-economy currencies. February 2006 to October 2026.",
-      "source": "Federal Reserve Board G.5 exchange rates and advanced foreign economies dollar index via FRED; IDRS calculations. Fetched 17 Dec 2026.",
+      "sub": "Share of the emerging-market basket's monthly variance explained, and share of the seven currencies' shared movement (average pairwise covariance) removed, when the dollar is measured against different advanced-economy currencies. February 2006 to November 2026.",
+      "source": "Federal Reserve Board G.5 exchange rates and advanced foreign economies dollar index via FRED; IDRS calculations. Fetched 18 Dec 2026.",
       "alt": "Bar chart comparing six ways of measuring the dollar by how much of the emerging-market basket's variance each explains and how much shared movement each removes.",
       "file": "chart_yardsticks.csv",
       "x": "yardstick",
@@ -71,9 +71,9 @@
     {
       "id": "rolling",
       "type": "line",
-      "title": "The dollar alone now accounts for {{v:lastw_usd_cov_removed}}% of the shared movement, up from {{v:first_usd_cov_removed}}%; the Australian dollar still adds {{v:lastw_aud_added}} points",
-      "sub": "Share of the seven currencies' shared movement (average pairwise covariance) removed by the dollar's move alone, and by it together with the Australian dollar's (AUD) rate, both against the euro, yen and pound. Five-year windows, plotted at the last month of each, January 2011 to October 2026.",
-      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 17 Dec 2026.",
+      "title": "The dollar alone accounts for {{v:lastw_usd_cov_removed}}% of the shared movement in the latest five years, against {{v:first_usd_cov_removed}}% in the five years to January 2011; the Australian dollar adds {{v:lastw_aud_added}} points",
+      "sub": "Monthly averages. Share of the seven currencies' shared movement (average pairwise covariance) removed by the dollar's move alone, and by it together with the Australian dollar's (AUD) rate, both against the euro, yen and pound. Five-year windows, plotted at the last month of each, January 2011 to November 2026.",
+      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 18 Dec 2026.",
       "alt": "Line chart of the share of shared movement among seven emerging-market currencies removed in rolling five-year windows by the dollar's move alone and by the dollar's move together with the Australian dollar's rate.",
       "file": "chart_rolling.csv",
       "x": "window_end",
@@ -95,9 +95,9 @@
     {
       "id": "groups",
       "type": "bar",
-      "title": "Since 2020 the dollar explains {{v:asia_post_r2_dollar}}% of the Asian currencies' swings, up from {{v:asia_pre_r2_dollar}}%; for the real and the rand it is still {{v:hy_post_r2_dollar}}%",
-      "sub": "Share of the variance of each group's average monthly change against the dollar explained by the dollar's move alone, and together with the Australian dollar's rate, both against the euro, yen and pound. February 2006 to December 2019 and January 2020 to October 2026.",
-      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 17 Dec 2026.",
+      "title": "Since 2020 the dollar explains {{v:asia_post_r2_dollar}}% of the Asian currencies' swings, up from {{v:asia_pre_r2_dollar}}%; for the real and the rand it is only {{v:hy_post_r2_dollar}}%",
+      "sub": "Share of the variance of each group's average monthly change against the dollar explained by the dollar's move alone, and together with the Australian dollar's rate, both against the euro, yen and pound. February 2006 to December 2019 and January 2020 to November 2026.",
+      "source": "Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 18 Dec 2026.",
       "alt": "Bar chart of the variance explained for two groups of currencies, the real and rand and five Asian currencies, in two periods, by the dollar's move alone and with the Australian dollar's rate added.",
       "file": "chart_groups.csv",
       "x": "group_and_period",
@@ -131,7 +131,12 @@
     {
       "file": "monthly_changes.csv",
       "label": "Monthly changes, all series",
-      "note": "Feb 2006 to Oct 2026, CSV"
+      "note": "Feb 2006 to Nov 2026, CSV"
+    },
+    {
+      "file": "chart_robustness.csv",
+      "label": "Month-end rates and the ten-currency basket",
+      "note": "CSV"
     },
     {
       "file": "chart_comovement.csv",
@@ -151,7 +156,7 @@
     {
       "file": "chart_rolling.csv",
       "label": "Five-year rolling shares and correlations",
-      "note": "Jan 2011 to Oct 2026, CSV"
+      "note": "Jan 2011 to Nov 2026, CSV"
     },
     {
       "file": "chart_groups.csv",

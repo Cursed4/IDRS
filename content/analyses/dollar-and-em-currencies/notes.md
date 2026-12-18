@@ -2,7 +2,7 @@
 
 **Question.** When the dollar strengthens, why do emerging-market currencies fall together? Is it the dollar (the shared denominator) or something the currencies share besides?
 
-**Stage.** 4, published 2026-12-16, substantially revised 2026-12-17 (run 7).
+**Stage.** 4, published 2026-12-16, substantially revised 2026-12-17 (run 7) and 2026-12-18 (run 41, five-reviewer panel: round 2 passed at 8.02).
 
 ## What changed my mind in the revision
 - First version: the dollar (against euro, yen, pound) is the smaller part; the rest is "an emerging-market factor of their own".
@@ -40,3 +40,15 @@
 ## Site-wide check, 18 December 2026 (run 28)
 - A fresh fact-checker recomputed about 90 figures with its own code (score 9.5) and found no mismatch; four raw series were identical to live FRED downloads.
 - For the next revision: "the Canadian dollar has 26% of the weight" rests on the 2024 trade weights, which the Federal Reserve carries forward into its 2025 and 2026 columns of `raw_H10_weights.csv`; say "on 2024 trade weights". "A third to just under half" starts from 32%: say "about a third". The second factor "still present" and "since 2020 more than half" are dated claims to re-check when the series are refreshed.
+
+## Revision of 18 December 2026 (run 41)
+- **What changed.** Data to November 2026 (IMF commodity index now has November). New: month-end rates (11 daily H.10 series via FRED `fam=eop`), a ten-currency basket (renminbi from G.5; lira and rupiah from ECB monthly euro rates divided by the ECB dollar rate), order of entry (each factor alone, average of both orders), a commodity bloc (AUD, NZD, CAD, NOK v majors: 78%), the yen cross as a third factor (adds nothing), standardised currencies (37%, 75%). Claim now "a third to a half" (32% averages, 48% month-end). The strip's forward test is now the ratio gap (real and rand v Asian five, 2027-31, monthly averages, at or below zero = one factor suffices); the 17 December line (AUD adding under 15 points) is kept in the text as a test of size, crossed once on averages (to March 2025) and on month-end rates in every window from November 2024.
+- **Result that embarrassed the first idea.** On month-end rates the dollar's share is 48%, not 32%, and the second factor adds 31 points, not 43; since 2020 only 14 on that basis.
+- **Panel:** round 1 7.64 (blocked: a cut made "0.49 without the yen" read as the dollar's figure; economist 6.8); round 2 8.02 (tutor 8.4, finance 8.3, economist 7.3, fact-checker 8.8, designer 7.3; no mismatch). Published v2 with corrections only: the fact-checker's five wording slips, the order-averaged split computed from the figures shown (42.5 and 36.5 on month-end), the bloc's 78% total shown, the intercept note on rises v falls, "one factor does not fit, but the evidence is weaker than its range suggests". Details in `_review/dollar-and-em-currencies/scores.md`.
+
+## Open issues after run 41 (start the next improvement here)
+1. **The case against one factor is marginal (round-2 economist).** analyse.py already computes a joint Wald test that all seven covariance ratios are equal (six-month block bootstrap, 1,000 draws): chi-squared(6) 12.2, p 0.06 on averages; 17.7, p 0.01 on month-end rates; 8.6, p 0.20 without the yen (`wald_*` in values.json, not yet on the page). The real-and-rand split is the largest of 21; the rupee's ratio (2.03) equals the rand's, so the split is not cleanly regional. On month-end rates the ratio gap has been at or below zero in 19 of 191 windows (lowest -0.41, to September 2016); a random five-year block sample gives a gap at or below zero on either basis in 7% of draws (`fwd_fail_share`). Under one factor the gap would be at or below zero about half the time, so a pass is weak evidence. Put the joint test on the page, state what a pass is worth, and consider testing on both bases.
+2. **Yardstick (finance, round 2).** An equal-weighted dollar against nine advanced currencies removes 68% (`dol9_cov_removed`): "a third to a half" holds only for the dollar measured against the euro, yen and pound. Say so in the claim; consider a DOL-plus-carry row. Since 2020 the order-averaged split is about 64/15 and in the latest five years 82/11 (reviewer's figures; the AUD cross alone removes about 1% there: a suppressor pattern). Compute and show.
+3. Designer (round 2): merge the two robustness tables into one with row groups; short names and a caption, period and download for the per-currency table; one colour for "dollar and AUD" across charts; group-chart labels ("Asian five, 2006-19"); the rolling chart's 1440 x-axis jumps 2023 to 2026 (shared code); the screen-reader text reports "3 periods from 2016-09 to 2016-12" for non-consecutive months (shared code in build.py).
+4. Why do monthly averages and month-end rates split the result differently (16 points on the dollar's share)? Untested.
+5. Word count is at the limit (about 2,600 counting placeholders). Any addition needs a cut.
