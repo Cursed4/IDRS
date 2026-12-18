@@ -31,7 +31,13 @@ A piece takes a position where the data supports one. Where it offers its own ex
 
 ## Checks before publication
 
-Before a piece is published the site is rebuilt, every link and data file is tested, and every number in the text is recomputed from the data files. Two automated reviews, one taking the part of an economics admissions tutor and one of a finance professional, then try to break the claim and redo a sample of the figures; their fixes are applied before the piece goes out. These reviews are carried out by AI tools, not by people.
+Before a piece is published the site is rebuilt, every link and data file is tested, and every number in the text is recomputed from the data files. A panel of five automated reviewers then reads the built page and its data: one takes the part of an economics admissions tutor, one a finance professional, one a sceptical economist whose job is to break the claim, one a fact-checker who redoes at least five figures from the raw files, and one an editorial designer who judges the page on a wide screen and a phone. Each gives a score out of ten and a list of fixes; the fixes are applied and a fresh panel reads the next version.
+
+A version is published when the five scores average 8.0 or more and none is below 7.0. If no version gets there within the set number of rounds, the best-scoring version is published and its revision history says so, with its score. A version in which the fact-checker finds a figure that does not match the data is never published. These reviews are carried out by AI tools, not by people.
+
+## Names
+
+Countries are named as in everyday English (Turkey, not Türkiye) except inside the name of a source or series, which is given as its publisher writes it.
 
 ## Revisions
 

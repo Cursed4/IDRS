@@ -71,9 +71,35 @@
 
   function drawLine(svg, spec, key, W) {
     var m = W < 560;
-    var hasBandLabels = (spec.bands || []).some(function (b) { return b.fig || (m ? b.labelShort : b.label); });
     var H = m ? 270 : Math.round(Math.min(320, Math.max(240, W * 0.41)));
-    var L = 44, R = m ? 18 : 150, T = hasBandLabels ? (m ? 30 : 54) : 14, B = 28;
+    var L = 44, R = m ? 18 : 150, T = 14, B = 28;
+    /* on wider screens the right margin holds the end labels: it widens for a long series name */
+    if (!m) spec.series.forEach(function (s) { R = Math.max(R, Math.ceil(textW(svg, s.name, "font-weight:500;font-size:14px")) + 22); });
+    /* band notes are laid out before the plot: every band keeps its figure and its label at every width.
+       A line too wide for the chart wraps at spaces (phones use "figShort" and "labelShort" first when given);
+       notes of bands that would touch sideways are stacked one above the other. The plot keeps its height on phones. */
+    var FIG = m ? 17 : 22, notes = (spec.bands || []).map(function (b) {
+      var lines = [], room = W - 8;
+      var wrap = function (text, style) {
+        var out = [], cur = "";
+        String(text).split(" ").forEach(function (w) { var t = cur ? cur + " " + w : w; if (cur && textW(svg, t, style) > room) { out.push(cur); cur = w; } else cur = t; });
+        if (cur) out.push(cur);
+        return out;
+      };
+      if (b.fig) {
+        var fl = (m && b.figShort) ? b.figShort : (b.figLabel || ""), fw = textW(svg, b.fig, "font-size:" + FIG + "px");
+        if (fl && textW(svg, fl) + 5 + fw > room) { if (b.figShort && fl !== b.figShort) fl = b.figShort; }
+        if (fl && textW(svg, fl) + 5 + fw > room) { wrap(fl).forEach(function (t) { lines.push({ t: t }); }); fl = ""; }
+        lines.push({ t: fl, fig: b.fig, w: (fl ? textW(svg, fl) + 5 : 0) + fw });
+      }
+      var bl = (m && b.labelShort) ? b.labelShort : b.label;
+      if (bl) wrap(bl).forEach(function (t) { lines.push({ t: t }); });
+      lines.forEach(function (ln) { if (ln.w == null) ln.w = textW(svg, ln.t); });
+      var h = 0; lines.forEach(function (ln, i) { h += i ? 18 : (ln.fig ? FIG + 4 : 15); });
+      return { b: b, lines: lines, h: h, w: Math.max.apply(null, lines.map(function (ln) { return ln.w; }).concat([0])) };
+    });
+    var noteTop = 0;   /* filled in below, once the x scale is known */
+    if (notes.some(function (nb) { return nb.lines.length; })) T = m ? 30 : 54;
     var xs = spec.x.map(tnum), n = xs.length, x0 = xs[0], x1 = xs[n - 1];
     /* a dozen points or fewer (years, half-years, quarters): every point is marked, and with a label column
        ("xl") every point is named on the axis: "H1 2024" prints H1 under each point and the year once below */
@@ -93,20 +119,38 @@
     var X = function (t) { return L + (t - x0) * (W - L - R) / (x1 - x0 || 1); };
     var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo || 1); };
 
+    /* place the band notes: each sits over the middle of its band, moved in so it never passes the chart's edge;
+       a note that would touch an earlier one goes on a row above it */
+    var rows = [];
+    notes.forEach(function (nb) {
+      if (!nb.lines.length) return;
+      var cx = (X(tnum(nb.b.from)) + X(tnum(nb.b.to))) / 2;
+      nb.cx = Math.max(4 + nb.w / 2, Math.min(W - 4 - nb.w / 2, cx));
+      var lift = 0;
+      rows.forEach(function (r) { if (nb.cx - nb.w / 2 < r.cx + r.w / 2 + 12 && nb.cx + nb.w / 2 > r.cx - r.w / 2 - 12) lift = Math.max(lift, r.lift + r.h + 6); });
+      nb.lift = lift; rows.push(nb);
+      noteTop = Math.max(noteTop, lift + nb.h);
+    });
+    var grow = Math.max(0, noteTop + (m ? 12 : 10) - T);
+    if (grow) { T += grow; if (m) H += grow; svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.height = H + "px"; }
     (spec.bands || []).forEach(function (b) {
-      var a = X(tnum(b.from)), z = X(tnum(b.to)), cx = (a + z) / 2;
+      var a = X(tnum(b.from)), z = X(tnum(b.to));
       svg.appendChild(el("rect", { x: a, y: T, width: Math.max(1, z - a), height: H - T - B, fill: BAND }));
       [a, z].forEach(function (q) { svg.appendChild(el("line", { x1: q, x2: q, y1: T, y2: H - B, stroke: SLATE, "stroke-width": 0.75 })); });
-      if (b.fig) {
-        var t1 = el("text", { x: cx, y: T - (m ? 9 : 26), "text-anchor": "middle" });
-        var fc = b.figInk ? INK : OX;      // figInk: the band's figure belongs to the ink (first) series
-        if (b.figLabel) t1.appendChild(el("tspan", { style: "fill:" + fc }, m && b.figShort ? b.figShort : b.figLabel));
-        t1.appendChild(el("tspan", { dx: 5, "class": "fig", style: "font-size:" + (m ? 17 : 22) + "px;fill:" + fc }, b.fig));
-        svg.appendChild(t1);
+    });
+    notes.forEach(function (nb) {
+      if (!nb.lines.length) return;
+      var fc = nb.b.figInk ? INK : OX;      // figInk: the band's figure belongs to the ink (first) series
+      var y = T - 8 - nb.lift;
+      for (var i = nb.lines.length - 1; i >= 0; i--) {
+        var ln = nb.lines[i], t = el("text", { x: nb.cx, y: y, "text-anchor": "middle" });
+        if (ln.fig) {
+          if (ln.t) t.appendChild(el("tspan", { style: "fill:" + fc }, ln.t));
+          t.appendChild(el("tspan", { dx: ln.t ? 5 : null, "class": "fig", style: "font-size:" + FIG + "px;fill:" + fc }, ln.fig));
+        } else t.textContent = ln.t;
+        svg.appendChild(t);
+        y -= 18;
       }
-      /* on phones a band keeps a short label ("labelShort") when it has one, so it is never left unexplained */
-      var bl = m ? b.labelShort : b.label;
-      if (bl && !(m && b.fig)) svg.appendChild(el("text", { x: cx, y: T - 8, "text-anchor": "middle" }, bl));
     });
     for (var v = lo; v <= hi + step / 2; v += step) {
       var base = spec.ybase != null && Math.abs(v - spec.ybase) < step / 1e6;
@@ -114,7 +158,7 @@
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
     }
     var ys = Math.ceil(x0), ye = Math.floor(x1), span = ye - ys, maxT = Math.max(2, Math.floor((W - L - R) / 62));
-    var ystep = [1, 2, 4, 5, 10, 20, 25, 50].filter(function (s) { return span / s <= maxT; })[0] || 50;
+    var ystep = [1, 2, 5, 10, 20, 25, 50].filter(function (s) { return span / s <= maxT; })[0] || 50;
     if (xl) {
       var widest = 0; xl.forEach(function (p) { widest = Math.max(widest, textW(svg, p[0])); });
       var skip = Math.max(1, Math.ceil((widest + 8) / ((W - L - R) / Math.max(1, n - 1)))), prev = null, edge = -1e9;
@@ -130,8 +174,10 @@
     } else {
       /* the first and last whole years are always named (the base and the end of the period); regular ticks
          that would touch either are left out */
+      /* ticks are evenly spaced: on round years when the first year is one (2000, 2005, 2010), otherwise counted
+         from the first year (2003, 2008, 2013), so no gap differs from the step except the last one */
       var yrs = [ys], gapX = textW(svg, "2000") + 10;
-      for (var yv = Math.ceil(ys / ystep) * ystep; yv <= ye; yv += ystep)
+      for (var yv = ys + ystep; yv <= ye; yv += ystep)
         if (X(yv) - X(ys) >= gapX && X(ye) - X(yv) >= gapX && yv - ys >= ystep * 0.6 && ye - yv >= ystep * 0.6) yrs.push(yv);
       if (ye !== ys) yrs.push(ye);
       yrs.forEach(function (yv) { svg.appendChild(el("text", { x: X(yv), y: H - 8, "text-anchor": "middle" }, yv)); });
@@ -346,7 +392,9 @@
         if (!W || (W === lastW && force !== true)) return;
         lastW = W; clear(svg);
         var named = spec.type === "bar" && spec.x.some(function (x) { return /[A-Za-z]{2}/.test(String(x)); });
-        (spec.type === "bar" ? (W < 560 && named ? drawHBar : drawBar) : drawLine)(svg, spec, key, W);
+        /* named bars turn horizontal on phones, and at any width when a word or year range cannot fit under its bar */
+        var crowded = named && spec.x.some(function (x) { return String(x).split(/[ |]/).some(function (w) { return textW(svg, w) > (W - 54) / spec.x.length - 6; }); });
+        (spec.type === "bar" ? ((W < 560 || crowded) && named ? drawHBar : drawBar) : drawLine)(svg, spec, key, W);
       }
       draw(); all.push(draw);
       if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(svg); else window.addEventListener("resize", function () { draw(); });

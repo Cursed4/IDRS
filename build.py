@@ -280,6 +280,10 @@ def sparkline(piece):
 
 def inline(s):
     s = esc(s)
+    # keep number ranges and negative numbers whole on narrow screens: a word joiner (U+2060) after the dash of
+    # "2006–08" and after a minus sign ("−€483m"), so neither breaks at the end of a line
+    s = re.sub(r"(?<=\d)–(?=\d)", "–\u2060", s)
+    s = re.sub(r"−(?=\S)", "−\u2060", s)
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
