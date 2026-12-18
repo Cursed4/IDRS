@@ -32,9 +32,9 @@
     {
      "from": "2021-12",
      "to": "2023-12",
-     "figLabel": "existing-loan rates",
-     "figShort": "rises",
-     "fig": "+{{v:hi_rise}} and +{{v:lo_rise}} pts",
+     "figLabel": "variable",
+     "figShort": "variable",
+     "fig": "+{{v:hi_rise}}, fixed +{{v:lo_rise}} pts",
      "label": "December 2021 to December 2023",
      "labelShort": "Dec 2021 to Dec 2023"
     }
@@ -126,7 +126,18 @@
    "yfmt": {
     "dec": 1,
     "suffix": "%"
-   }
+   },
+   "bands": [
+    {
+     "from": "2021-Q4",
+     "to": "2023-Q4",
+     "figLabel": "Finland",
+     "figShort": "Finland",
+     "fig": "+{{v:dsr_rise_FI}} pts",
+     "label": "end of 2021 to the 2023 Q4 peak",
+     "labelShort": "end-2021 to 2023 Q4"
+    }
+   ]
   }
  ],
  "spark": {

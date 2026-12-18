@@ -240,8 +240,8 @@ lead_months = month_range("2021-01", RN)
 rows = []
 grp = {}
 for m in lead_months:
-    h = r2(mean([ro[c][m] for c in HI]))
-    lo = r2(mean([ro[c][m] for c in LO]))
+    h3, lo3 = mean([ro[c][m] for c in HI]), mean([ro[c][m] for c in LO])
+    h, lo = r2(h3), r2(lo3)
     d = dfr_month_end(m)
     grp[m] = (h, lo)
     rows.append([m, f"{h:.2f}", f"{lo:.2f}", f"{d:.2f}"])
@@ -794,6 +794,9 @@ V["panel_old"], V["panel_old_se"], V["panel_old_t"] = fmt(bo_, 1), fmt(so_, 1), 
 (b1_,), (s1_,), _, _ = panel([0])
 (b2_,), (s2_,), _, _ = panel([1])
 V["panel_new_only"], V["panel_new_only_se"] = fmt(b1_, 1), fmt(s1_, 1)
+V["t_new_only"], V["t_new_only_se"] = fmt(b1_, 2), fmt(s1_, 2)
+V["t_old_only"], V["t_old_only_se"] = fmt(b2_, 2), fmt(s2_, 2)
+V["t_new"], V["t_new_se"], V["t_old"], V["t_old_se"] = fmt(bn_, 2), fmt(sn_, 2), fmt(bo_, 2), fmt(so_, 2)
 V["panel_old_only"], V["panel_old_only_se"], V["panel_old_only_t"] = fmt(b2_, 1), fmt(s2_, 1), fmt(b2_ / s2_, 1)
 V["panel_q0"], V["panel_q1"] = PANEL_Q0.replace("-", " "), PANEL_Q1.replace("-", " ")
 assert bo_ / so_ > -2
@@ -871,19 +874,59 @@ def spec(q0, q1, countries=EA18, lead=True, col=1):
     (b_,), (s_,), n_, g_ = panel([col])
     prow = keep
     t_ = {18: 2.110, 17: 2.120, 16: 2.131, 15: 2.145, 14: 2.160, 13: 2.179}[g_]     # t(G - 1), 97.5%
-    return b_, s_, n_, g_, max(0.0, -(b_ - t_ * s_) * GAP)
+    return b_, s_, n_, g_, max(0.0, -(round(b_, 2) - t_ * round(s_, 2)) * GAP)
 
 
 specs = [("main", PANEL_Q0, PANEL_Q1, EA18, True),
          ("from2011", "2011-Q1", PANEL_Q1, EA18, True),
          ("nobaltic", PANEL_Q0, PANEL_Q1, [c for c in EA18 if c not in ("EE", "LV", "LT")], True),
-         ("sameyear", PANEL_Q0, "2026-Q2", EA18, False),
+         ("sameyear", PANEL_Q0, PANEL_Q1, EA18, False),
          ("from2021", "2021-Q3", PANEL_Q1, EA18, True)]
 bounds = {}
 for tag, q0, q1, cs_, lead in specs:
     b_, s_, n_, g_, bd = spec(q0, q1, cs_, lead)
     V[f"ps_{tag}"], V[f"ps_{tag}_se"], V[f"ps_{tag}_n"], V[f"ps_{tag}_drag"] = fmt(b_, 1), fmt(s_, 1), str(n_), fmt(bd, 1)
+    V[f"ps_{tag}_2"], V[f"ps_{tag}_se2"] = fmt(b_, 2), fmt(s_, 2)
     bounds[tag] = bd
+# country trends: its bound too
+bounds["trend"] = max(0.0, -(round(bt, 2) - T17 * round(st_, 2)) * GAP)
+V["ps_trend_drag"] = fmt(bounds["trend"], 1)
+# split periods and longer horizons (existing-loan rate alone unless stated)
+for tag, q0, q1, col in (("quiet_old", "2016-Q1", "2021-Q2", 1), ("quiet_new", "2016-Q1", "2021-Q2", 0),
+                         ("ep_old", "2021-Q3", PANEL_Q1, 1), ("ep_new", "2021-Q3", PANEL_Q1, 0)):
+    b_, s_, n_, g_, _ = spec(q0, q1, EA18, True, col)
+    V[f"pp_{tag}"], V[f"pp_{tag}_se"] = fmt(b_, 1), fmt(s_, 1)
+def spec_h(h):
+    global prow
+    keep = prow
+    out = []
+    for c in EA18:
+        for q in qrange(PANEL_Q0, PANEL_Q1):
+            try:
+                y = 100 * (real_hp(c, qshift(q, 4 * h)) / real_hp(c, q) - 1)
+                xn = qavg(rn, c, q) - qavg(rn, c, qshift(q, -4))
+                xo = qavg(ro, c, q) - qavg(ro, c, qshift(q, -4))
+            except (KeyError, TypeError):
+                continue
+            out.append((c, q, y, xn, xo))
+    prow = out
+    (b_,), (s_,), n_, _ = panel([1])
+    prow = keep
+    return b_, s_, n_
+for h in (2, 3):
+    b_, s_, n_ = spec_h(h)
+    V[f"ph{h}_old"], V[f"ph{h}_old_se"], V[f"ph{h}_n"] = fmt(b_, 1), fmt(s_, 1), str(n_)
+# a predetermined exposure: each country's variable share times the yearly change in the deposit rate
+keep = prow
+def dfr_q(q):
+    return mean([dfr_month_end(m) for m in quarter_months(q)])
+prow = [(c, q, y, expo[c] / 100 * (dfr_q(q) - dfr_q(qshift(q, -4))), xo) for c, q, y, xn, xo in keep]
+(bx,), (sx,), _, _ = panel([0])
+prow = keep
+V["px_share"], V["px_share_se"] = fmt(bx, 1), fmt(sx, 1)
+V["hp_nom_hi"] = fmt(mean([cdat[c]["hp_nom"] for c in HI]))
+V["hp_nom_lo"] = fmt(mean([cdat[c]["hp_nom"] for c in LO]))
+V["extra_year_100k"] = f"{round(float(V['hi_rise']) / 100 * 100000, -1):,.0f}"
 V["ps_drag_min"], V["ps_drag_max"] = fmt(min(bounds.values()), 1), fmt(max(bounds.values()), 1)
 V["gap_grp"] = fmt(GAP, 2)
 # an earlier, separate stretch: 2006 Q1 to 2015 Q4 (rates moved then too)

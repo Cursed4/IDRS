@@ -19,7 +19,7 @@ All files were downloaded on **18 December 2026** by `analysis/variable-rate-mor
 
 | File | What it holds |
 |---|---|
-| chart_lead_rates.csv | Simple average of the rate on outstanding mortgages in the variable-rate group (FI, LV, LT, PT, CY, EE) and the fixed-rate group (NL, BE, DE, SK, FR), each rounded to two decimals, and the deposit facility rate in force at the end of each month, January 2021 to October 2026. |
+| chart_lead_rates.csv | Simple average of the rate on outstanding mortgages in the variable-rate group (FI, LV, LT, PT, CY, EE) and the fixed-rate group (NL, BE, DE, SK, FR), each rounded to two decimals (halves rounded up), and the deposit facility rate in force at the end of each month, January 2021 to October 2026. |
 | chart_rates_by_country.csv | Change in the rates on outstanding and new mortgages, December 2021 to December 2023, percentage points, by country, ordered by the variable share from each series' start to 2021. |
 | chart_house_prices_by_country.csv | Change in real house prices (house price index over the quarterly average of the HICP), 2022 Q2 to 2024 Q4, %, by country. |
 | table_countries.csv | Every figure used for each of the 18 countries: variable share (from each series' start to 2021, and 2015–21, with the first month and number of months), rates, house prices (real, nominal, lowest point, to 2026 Q2), household spending, spending growth 2015–19 (yearly rate over 19 quarters), real house price rise 2015 Q1–2022 Q2, mortgage lending growth. |

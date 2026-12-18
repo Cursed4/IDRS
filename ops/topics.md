@@ -4,10 +4,14 @@
 (none)
 
 ## In progress
+- Do countries with variable-rate mortgages feel rate rises faster? (`variable-rate-mortgages`), started run 39 (18 December 2026); panel rounds in `_review/variable-rate-mortgages/scores.md`; see `ops/current.md`.
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
 
 ## Analyses: queue
+- Raised by the mortgages piece (run 39): who bore the euro area's 2022–23 rate rises, borrowers or banks? Banks' lending margins on outstanding loans (ECB RAI LMGOLNFCH) and deposit rates (MIR) by country, against the variable share. Overlaps "Who pays when central banks raise rates at the same time?": treat as its euro-area half.
+- Raised by the mortgages piece (run 39): will the fixed-rate countries' slow repricing bite in 2027–30? The fixed-rate group's existing-loan rate (2.63% in October 2026) is still 1.21 points below its new-loan rate; national central banks' fixation-reset schedules (Netherlands, Germany, France) and arrears data would show whether a delayed cash-flow squeeze appears.
+- Raised by the mortgages piece (run 39): do housing transactions, not prices, carry the cash-flow channel? Lock-in in fixed-rate markets and forced sales in variable-rate ones would show in volumes first; Eurostat or national transaction counts, if free.
 - Raised by the site-wide check (run 38), between the food and Maersk pieces: how fast do container freight costs pass into US import prices? BLS import price indices on FRED against a freight-cost series; check first that a free primary freight series exists (BLS has import/export air and ocean freight indices; Maersk's own rate per container is a company figure, not a market index).
 - Raised by the site-wide check (run 38): did the 2024 Red Sea detours raise European goods prices more than US ones? Eurostat HICP goods against US CPI goods (FRED), 2023–26; a rival is the euro's own moves.
 - Raised by the gold piece (run 36): is the industry's "unreported" central-bank buying steadier in dollars than in tonnes once the Council's OTC line is added back? Its quarterly tables (cached in `analysis/central-bank-gold/_cache/`) carry "OTC and other"; the 187 t Q1 2026 revision moved straight into it.
@@ -37,7 +41,6 @@
 - Raised by the lira piece (run 33): do Turkish exporters price to market? Since 2022 Turkey's EU share fell 8.6% by weight and rose 7.3% by value: euro prices up, kilos down, while the real lira rose 24.5% and Turkish clothing's euro price rose only 8.5%. A pass-through piece (euro unit values by chapter against the real lira, 2005–2026, Comext) would measure how much of a real appreciation exporters absorb.
 - Raised by the lira piece (run 32): does a country's export response to its real exchange rate depend on what it sells? Pooled slopes for seven peers are a third of Turkey's, and four of seven single-country slopes are near zero; product mix (labour-intensive share) as the explanation, OECD and Comtrade data.
 - Who pays when central banks raise rates at the same time?
-- Do countries with variable-rate mortgages feel rate rises faster?
 - Do remittances cushion a country when its currency falls?
 - (Done in the 17 Dec revision of the dollar piece: the dollar's share since 2020, by yardstick and by region.)
 - Raised by the dollar piece's revision: why have Asian currencies moved with the yen since 2020? (Correlation of the five-currency Asian average with the dollar-yen move: 0.07 in 2006 to 2019, 0.69 since.) Needs policy or short rates by country to build real rate gaps; the simple yield test was inconclusive.
