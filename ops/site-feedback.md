@@ -424,3 +424,15 @@ Asked for by more than one reviewer (rounds 13 and 14):
 
 ## Maersk round 3 (run 37)
 - Designer: a lead chart whose scale is set by a second series can bury the series the forecast is about; pages are "written to be checked more than to be read" (density); tables still hide a middle year at 320px.
+
+## Site-wide check, 18 December 2026 (run 38): items asked for by more than one reviewer
+- **Band notes on phones: done.** Every band keeps its figure and its label at every width (lira, food, Maersk). A line too wide for the chart wraps at spaces (`figShort` and `labelShort` are used first on phones when given); a note is moved in so it never passes the chart's edge; notes that would touch sideways are stacked; on phones the chart grows so the plot keeps its height. Checked at 1440, 390 and 320 on food (published), lira, gold and Maersk (drafts).
+- **Uneven year ticks (1995, 2000, 2004…): done.** Ticks are now counted from the first year in steps of 1, 2, 5, 10, 20, 25 or 50 (the step of 4 is gone); only the gap before the last year can differ.
+- **Long end labels running off the chart at desktop width: done** (found on the Maersk draft, "The line, tested Q4 2027"). The right margin widens to the longest series name.
+- **Bar labels colliding when a chart has many categories ("2009–2025Home demand"): done.** Named bar charts turn horizontal at any width when a single word or year range is wider than its slot.
+- **Year ranges and minus signs breaking at line ends on phones: done.** `build.py` puts a word joiner (U+2060) after the dash of a number range and after a minus sign in all text, tables and strips.
+- **Two company cards on phones: done** (found by this check: with Maersk published the home page would have scrolled sideways at 390px; `.cos.two` kept two columns under 980px). The card figures' notes now wrap.
+- **"Turkey" against "Türkiye": done.** The method page says countries are named in everyday English except inside a source's or series' name.
+- **Footer "every figure links to its source": changed** to "Every chart names its source, and every dataset can be downloaded." The fixed line on AI tools is unchanged.
+- **Method page:** "Checks before publication" now describes the five-reviewer gate, the 8.0 bar, the round limit and the hard rule (it still described two reviewers).
+- **Not changed, with reason:** source line and CSV link on one line or two (the approved design lets them share a line when the source is short); interval whiskers on estimate bars, a shared bracket or average-line annotation, point labels on line points or band edges, and "%" on desktop two-series bar labels (new chart features; take them up when a piece needs one); tables of four short columns at 884px and the 320px fold-out tables (asked for by the designer only); density and h3-above-chart (writing rules, already in `ops/lessons.md`).

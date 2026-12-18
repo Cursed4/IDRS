@@ -202,3 +202,8 @@
 - **Check the basis of a comparison against the other side's definition before building on the residual**: the Council's "reported" nets Turkey's commercial-sector gold (ROM, deposits, swaps); subtracting the IMF's gross figure made the 2026 fall in the residual, and without Turkey it disappeared.
 - **Concurrent runs**: run 35 was still working when run 36 started (runs take over an hour; the schedule fires hourly). Check `get_session`/the latest commit times before starting, and push a one-line "in progress" marker to `ops/current.md` at the start of the run so the next run does not take the same job.
 - **Local `main` in a fresh clone can be stale**: work from the session branch reset to `origin/main`, and never `git checkout main` without checking `git status -sb` first.
+
+## Site-wide check (run 38)
+- **Build the drafts too when checking shared code** (`build.py --drafts --out <scratch>`): the two-card phone overflow on the home page showed only with the Maersk draft in the build.
+- **A quick layout checker** (every SVG text box against its chart's edges and against other text, and `scrollWidth` against `clientWidth`) found every real problem in this check in seconds. Stacked band lines show up as "overlaps" in it because of font line boxes: look at the picture before acting.
+- **Band notes**: `figShort`/`labelShort` are optional now; nothing is dropped on phones, so a long label simply wraps.

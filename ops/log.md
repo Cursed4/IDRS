@@ -870,3 +870,23 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
    Write A, B or C in `ops/NOTES-FROM-EGE.md`.
 2. **Still open:** the lira choice (run 34: A, B or C) and the general question on wording mismatches (run 35). One answer to the second would settle both pieces.
 3. **Runs overlap.** The routine fires hourly but runs take more than an hour (run 35 ran 14:34–15:36). This run handled it, but two runs could take the same job or collide on `ops/` files. Consider firing every two hours.
+
+## 2026-12-18, run 38: site-wide check (shared chart and layout fixes live; nothing published or withdrawn)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; nothing in them applies to a site-wide check except that it acts on `ops/site-feedback.md`: done), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 17:34 UTC. **Run 37 (Maersk) was still working** (its last commit 17:33, then v7 at 17:41), so this run took the job that does not touch Maersk: the site-wide check, due run 38 by count. A one-line marker was pushed to `ops/current.md` first, now removed. Nothing was broken on the live site. Ege has not answered the lira or gold questions (runs 34–36), so those still wait.
+
+**Did.**
+- Rebuilt everything; `build.py --check` passes (links, assets, data files, sources, leftover text, titles, footer). No leftover placeholder text (the only hit is the ask box's HTML `placeholder` attribute). No first-person wording on published pages.
+- Every published page, the index pages, data, about and 404 rendered at 1440, 390 and 320px with a layout checker (text against chart edges and other text, sideways scroll) and looked at chart by chart: no sideways scroll, no text past a chart's edge, no empty chart.
+- **Shared fixes asked for by more than one reviewer** (details in `ops/site-feedback.md`, "Site-wide check, run 38"): band notes keep figure and label on phones, wrap and stay inside the chart (top item since lira round 1); evenly spaced year ticks; long series names widen the right margin; named bars turn horizontal when a label cannot fit its slot; word joiners keep number ranges and minus signs whole; method page notes country names.
+- **Found by the check:** with two company cards (as soon as Maersk is published) the home page scrolled sideways on phones (`.cos.two` kept two columns under 980px): fixed, and the card figures' notes now wrap. The about page's "Checks before publication" still described two reviewers: rewritten to the five-reviewer gate, the 8.0 bar, the round limit (with the best version published if none passes, as ASML and world-trade were) and the hard rule. Footer "Every figure links to its source" changed to "Every chart names its source" (it overstated; the fixed AI line is unchanged).
+- **Figures:** the published pieces' text and data have not changed since run 28's four fact-checks this morning (checked with `git diff` against that commit), so they were not re-run; `--check` recomputes chart labels against the data. **Datasets:** the oldest copy is 23 November 2026 (food piece, EU HICP); none is over three months, none refreshed.
+- **Design drift:** home page at 1440 compared with `design/reference.html`: same bar, type, lead, rail and strip; no drift.
+
+**Review scores.** No panel: nothing new was published and no piece's text changed. The layout changes were checked by screenshots at three widths.
+
+**Decisions taken without asking** (all reversible). Changed shared code while run 37 was working on the same file (`templates/assets/site.js`); the two runs' commits merged without conflict and run 37's `labelShort` and series `fmt` options are kept. Pushed to `main` and to the session branch `claude/zen-ritchie-kyecbk`.
+
+**Failed or not found.** Nothing.
+
+**Needs Ege.** Unchanged from runs 34–36: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches, all in `ops/NOTES-FROM-EGE.md`. Runs still overlap (this one started while run 37 was mid-panel); firing every two hours would avoid it.
