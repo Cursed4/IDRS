@@ -131,3 +131,24 @@ Main points:
 - **Finance:** the fragmentation rival (rerouting through connector economies) predicts rising ratios outside China, so rising ratios do not reject it; needs bilateral data. The test resolves only in 2028 and on an aggregate only IDRS computes; report the 2025 early reading and name a series a reader can follow monthly (CPB World Trade Monitor; China customs), both new data. Window choice: 2005–07 gives 46.1, 2011–13 49.7, 2023–24 47.1 for goods without China: say "level within about ±2 points".
 - **Tutor:** the US fell in value (28.3→25.6) while rising in volume; Indonesia 56.7→43.3 in value: "not a price effect" is true for the panel only. The strongest objection (2008 as base) is too easy; use trade with China or the estimates.
 - **Designer:** the lead chart shows no window averages, so its 2024 end label (46.6) reads as a fall against a title that says "the same"; draw the averages; h3 subheads sit directly over longer chart titles; band labels vanish on phones; China chart y-axis starts at 15%; China chart alt text names one window; the rail says "All 11 files" with two stale files from v4 (chart_goods_services.csv says 43.6% where the page says 46.6%) — removed after the round.
+
+## Round 7 (18 December 2026, run 21, v7)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.4 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 6.6 |
+| Fact-checker | 7.8 |
+| Editorial and visual designer | 7.3 |
+| **Average** | **7.34** |
+
+Not published. **One figure mismatch (hard rule):** "on other windows (2005–07, 2011–13, 2023–24) and in 2024 it stays within 1.8 points of the 2006–08 level": 2005–07 gives 46.1 against 48.4, a gap of 2.3; the script's maximum left 2005–07 out. Every other figure reproduced (fact-checker: table, charts, text, refitted regressions; nine raw values against the API). v7 rebuilt the piece around goods trade among the other economies against their trade with China, and China's "normal level" from a cross-country line on log population and log GDP per head ($100bn floor; 2.39× in 2006, 1.24× in 2024).
+
+Main points:
+- **Tutor, finance, economist:** "the cause is China" is an identity, not a cause, and depends on the window: on 2015–25 averages the others' goods trade was 46.7% (48.4 in 2006–08) and China accounts for about two-thirds of the world's fall; on 2008–15 (the lead title's years) the others' trade with each other did most of the falling. Show the shift-share split.
+- **Finance, economist:** about half of China's goods fall is relative prices (UNCTAD volume 40.9→31.0 against 59.5→33.2 in dollars): real appreciation is a rival, not a footnote. The processing-trade mechanism is untested (needs customs processing shares or TiVA).
+- **All three analysts:** the test only checks persistence (China 34–44 has a probability near zero of failing; world goods below 41 needs more than the whole fall). Tighten it to the post-2015 range.
+- **Economist, fact-checker:** "size... normal level has not fallen" is false on two of the four lines (all economies 35.1→25.6; $250bn 30.6→27.3); base year switches (2006 in the title, 2008 in the text); the gap narrowed after 2015 only because the normal level rose; the line's prediction range is wide.
+- **All five:** "My hypothesis" implies a person wrote it; "by -2.4 points"; three dates for the end of the shift (2014, by 2015, around 2015); "held level" for a series that ranged 41.3–49.3; China went on falling to 34.3 in 2020.
+- **Designer, tutor, finance:** the lead chart set China's goods and services over its own GDP against world goods over world GDP; band label in China's colour for a world series; 51.1/44.1 labels on lines; h3 above a chart title; the home sparkline ("44.8% in 2025, from 38.8% in 2000") tells the opposite story.

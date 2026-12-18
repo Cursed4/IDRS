@@ -193,7 +193,7 @@ put("oe_2025", others_each(LATEST))
 # the step in 2015: value of world trade relative to its volume (2015 = 100 by construction of the volume series)
 relp = lambda y: 100 * world_trade(y) / world_vol(y)
 put("relp_2014", relp(2014), 0); put("relp_2015", relp(2015), 0)
-put("oe_2014", others_each(2014)); put("oe_2015", others_each(2015))
+put("oe_2014", others_each(2014)); put("oe_2015", others_each(2015)); put("oe_2016", others_each(2016))
 
 # ---------- other windows, as a check ----------
 for tag, ys in (("0507", (2005, 2006, 2007)), ("1113", (2011, 2012, 2013)), ("2324", (2023, 2024))):
@@ -201,7 +201,7 @@ for tag, ys in (("0507", (2005, 2006, 2007)), ("1113", (2011, 2012, 2013)), ("23
     put(f"wg_{tag}", mean(world_goods, ys))
     put(f"w_val_{tag}", mean(world_trade, ys))
 # within how many points of the 2006-08 average the others' goods share sits on each later window and in 2024
-gaps = [abs(r1(mean(others_goods, ys)) - r1(mean(others_goods, WA))) for ys in ((2011, 2012, 2013), WB, (2023, 2024), (END,))]
+gaps = [abs(r1(mean(others_goods, ys)) - r1(mean(others_goods, WA))) for ys in ((2005, 2006, 2007), (2011, 2012, 2013), WB, (2023, 2024), (END,))]
 put("og_maxgap", max(gaps))
 
 # ---------- China's normal level for its population and income ----------
@@ -224,6 +224,22 @@ def ols(ys, xs):
     return b, math.sqrt(sum(e * e for e in res) / (n - k)), res
 
 
+def inverse(M):
+    """Inverse of a small square matrix (Gauss-Jordan)."""
+    k = len(M)
+    A = [list(row) + [1.0 if i == j else 0.0 for j in range(k)] for i, row in enumerate(M)]
+    for p in range(k):
+        piv = max(range(p, k), key=lambda r: abs(A[r][p]))
+        A[p], A[piv] = A[piv], A[p]
+        d = A[p][p]
+        A[p] = [x / d for x in A[p]]
+        for r in range(k):
+            if r != p:
+                f = A[r][p]
+                A[r] = [x - f * y for x, y in zip(A[r], A[p])]
+    return [row[k:] for row in A]
+
+
 def norm(y, floor=100e9, squared=False):
     """China's normal trade/GDP in year y. Returns (n, normal %, rank of China's gap among n + 1, residual sd)."""
     def xs(c):
@@ -235,7 +251,12 @@ def norm(y, floor=100e9, squared=False):
     fit = b[0] + sum(bb * xx for bb, xx in zip(b[1:], xs("CHN")))
     gap = math.log(china_trade(y) / 100) - fit
     rank = 1 + sum(1 for e in res if e > gap)
-    return len(pts), 100 * math.exp(fit), rank, sd
+    # prediction range for one economy at China's population and income: fit +/- 2 standard errors of prediction
+    A = [[1.0] + list(xs(c)) for c in pts]
+    Minv = inverse([[sum(r[p] * r[q] for r in A) for q in range(len(b))] for p in range(len(b))])
+    x0 = [1.0] + list(xs("CHN"))
+    se = sd * math.sqrt(1 + sum(x0[p] * Minv[p][q] * x0[q] for p in range(len(b)) for q in range(len(b))))
+    return len(pts), 100 * math.exp(fit), rank, sd, 100 * math.exp(fit - 2 * se), 100 * math.exp(fit + 2 * se)
 
 
 SPECS = [("n100", 100e9, False), ("n50", 50e9, False), ("n250", 250e9, False), ("nall", 0, True)]
@@ -243,14 +264,14 @@ NORM = {(tag, y): norm(y, fl, sq) for tag, fl, sq in SPECS for y in range(START,
 for y in (2006, 2008, 2015, END):
     put(f"cn_{y}", china_trade(y))
     for tag, _, _ in SPECS:
-        n_, p_, rk, sd = NORM[(tag, y)]
+        n_, p_, rk, sd = NORM[(tag, y)][:4]
         put(f"{tag}_{y}", p_)
         put(f"{tag}_n_{y}", n_, 0)
         put(f"{tag}_rank_{y}", rk, 0)
 # China's rank among the economies above $100bn (1 = furthest above its own line), and its gap in standard deviations
 ordinal = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 for y in (2006, END):
-    n_, p_, rk, sd = NORM[("n100", y)]
+    n_, p_, rk, sd = NORM[("n100", y)][:4]
     put(f"rank_{y}", ordinal(rk)); put(f"of_{y}", n_ + 1, 0)
     put(f"z_{y}", math.log(china_trade(y) / p_) / sd)
 # one standard deviation of the gaps, as a factor (the lowest and highest years)
@@ -273,6 +294,70 @@ put("lin_all_2008", norm(2008, 0, False)[1]); put("lin_all_2024", norm(END, 0, F
 put("n100_lo", min(NORM[("n100", y)][0] for y in range(START, END + 1)), 0)
 put("n100_hi", max(NORM[("n100", y)][0] for y in range(START, END + 1)), 0)
 
+# ---------- v8: the prediction range, the four lines on the windows, the multiples in 2024 ----------
+for y in (2006, 2015, END):
+    put(f"pr_lo_{y}", NORM[("n100", y)][4]); put(f"pr_hi_{y}", NORM[("n100", y)][5])
+# China is inside the range in every year: the line cannot call even 2006 abnormal at that level of confidence
+assert all(NORM[("n100", y)][4] < china_trade(y) < NORM[("n100", y)][5] for y in range(START, END + 1))
+# China's rank as a share of the economies compared (top x%), 2006 and 2024
+for y in (2006, END):
+    put(f"top_{y}", r1(100 * NORM[("n100", y)][2] / (NORM[("n100", y)][0] + 1), 0), 0)
+for tag, _, _ in SPECS:
+    put(f"{tag}_wa", mean(lambda y: NORM[(tag, y)][1], WA)); put(f"{tag}_wb", mean(lambda y: NORM[(tag, y)][1], WB))
+    put(f"{tag}_x24", r1(r1(china_trade(END)) / r1(NORM[(tag, END)][1]), 2), 2)
+xs24 = [r1(r1(china_trade(END)) / r1(NORM[(t, END)][1]), 2) for t, _, _ in SPECS]
+put("x24_lo", min(xs24), 2); put("x24_hi", max(xs24), 2)
+# the largest fall in the normal level between the windows, against China's own fall (rounded figures shown)
+nfall = max(r1(mean(lambda y: NORM[(t, y)][1], WA)) - r1(mean(lambda y: NORM[(t, y)][1], WB)) for t, _, _ in SPECS)
+put("n_fall_max", r1(nfall)); put("cn_fall_w", r1(r1(mean(china_trade, WA)) - r1(mean(china_trade, WB))))
+put("n_fall_share", r1(100 * r1(nfall) / r1(r1(mean(china_trade, WA)) - r1(mean(china_trade, WB))), 0), 0)
+# since 2015 China's own ratio has not fallen; the main line's normal level rose
+put("n100_2015", NORM[("n100", 2015)][1]); put("cnx_2015", r1(r1(china_trade(2015)) / r1(NORM[("n100", 2015)][1]), 2), 2)
+
+# India, the only economy of similar population, against the same line (fitted without China, India included)
+def own_gap(c, y, floor=100e9):
+    pts = [e for e in ECON if e != "CHN" and all((e, y, k) in X for k in TRADE + [GDP, POP]) and X[(e, y, GDP)] >= floor]
+    xs = lambda e: (math.log(X[(e, y, POP)]), math.log(X[(e, y, GDP)] / X[(e, y, POP)]))
+    b_, _, _ = ols([math.log(sum(X[(e, y, k)] for k in TRADE) / X[(e, y, GDP)]) for e in pts], [xs(e) for e in pts])
+    return 100 * sum(X[(c, y, k)] for k in TRADE) / X[(c, y, GDP)], 100 * math.exp(b_[0] + sum(bb * xx for bb, xx in zip(b_[1:], xs(c))))
+ia, ip = own_gap("IND", END)
+put("ind_2024", ia); put("ind_norm_2024", ip); put("ind_x24", r1(r1(ia) / r1(ip), 2), 2)
+assert ia / ip > 1.5
+
+# ---------- v8: accounting split of the change in world goods trade ----------
+# world goods / world GDP = (1 - s) * others' goods ratio + s * China's goods ratio, s = China's share of world GDP
+def parts(ys):
+    return (mean(lambda y: cn(y, GDP) / w(y, GDP), ys), mean(others_goods, ys), mean(china_goods, ys))
+
+
+def split(A, B):
+    """Change in world goods/GDP split into China's own ratio, China's weight and the other economies' ratio,
+    in both orders of calculation. Returns (total, [own, weight, others] for each order)."""
+    (s0, o0, c0), (s1, o1, c1) = parts(A), parts(B)
+    tot = ((1 - s1) * o1 + s1 * c1) - ((1 - s0) * o0 + s0 * c0)
+    one = [s0 * (c1 - c0), (s1 - s0) * (c1 - o1), (1 - s0) * (o1 - o0)]
+    two = [s1 * (c1 - c0), (s1 - s0) * (c0 - o0), (1 - s1) * (o1 - o0)]
+    assert abs(sum(one) - tot) < 1e-9 and abs(sum(two) - tot) < 1e-9
+    return tot, one, two
+
+
+S1525 = tuple(range(2015, LATEST + 1))
+for tag, B in (("b", WB), ("s", S1525)):
+    tot, one, two = split(WA, B)
+    put(f"sp_{tag}_tot", tot)
+    for i, nm in enumerate(("own", "wt", "oth")):
+        put(f"sp_{tag}_{nm}_lo", min(one[i], two[i])); put(f"sp_{tag}_{nm}_hi", max(one[i], two[i]))
+    cpart = [one[0] + one[1], two[0] + two[1]]
+    put(f"sp_{tag}_cn_lo", min(cpart)); put(f"sp_{tag}_cn_hi", max(cpart))
+    pcts = sorted(100 * c / tot for c in cpart)
+    put(f"sp_{tag}_cn_pct_lo", r1(pcts[0], 0), 0); put(f"sp_{tag}_cn_pct_hi", r1(pcts[1], 0), 0)
+# the other economies over 2015-25
+put("og_s", mean(others_goods, S1525)); put("oe_s", mean(others_each, S1525)); put("oc_s", mean(others_with_cn, S1525))
+put("wg_s", mean(world_goods, S1525))
+put("og_s_fall", r1(r1(mean(others_goods, WA)) - r1(mean(others_goods, S1525))))
+put("oe_s_fall", r1(r1(mean(others_each, WA)) - r1(mean(others_each, S1525))))
+put("og_2006", others_goods(2006)); put("cng_2006", china_goods(2006)); put("cng_2024", china_goods(END)); put("cng_2025", china_goods(LATEST)); put("og_2025", others_goods(LATEST)); put("oe_2006", others_each(2006))
+
 # ---------- China: exports and imports, goods volume against value ----------
 for k, f in (("cnex", china_ex), ("cnim", china_im), ("cng", china_goods)):
     put(f"{k}_a", mean(f, WA)); put(f"{k}_b", mean(f, WB))
@@ -289,6 +374,11 @@ put("cngv_a", mean(lambda y: goods_vol("CHN", y), WA)); put("cngv_b", mean(lambd
 put("cngv_fallpct", r1(100 * (1 - r1(mean(lambda y: goods_vol("CHN", y), WB)) / r1(mean(lambda y: goods_vol("CHN", y), WA))), 0), 0)
 put("cng_fallpct", r1(100 * (1 - r1(mean(china_goods, WB)) / r1(mean(china_goods, WA))), 0), 0)
 
+# share of China's goods fall (in logs) that is relative prices, from the rounded figures shown
+lv = math.log(r1(mean(lambda y: goods_vol("CHN", y), WB)) / r1(mean(lambda y: goods_vol("CHN", y), WA)))
+lval = math.log(r1(mean(china_goods, WB)) / r1(mean(china_goods, WA)))
+put("price_share", r1(100 * (1 - lv / lval), 0), 0)
+
 # ---------- background: growth of world trade and output in volume ----------
 def cagr(v0, v1, n):
     return 100 * ((v1 / v0) ** (1 / n) - 1)
@@ -299,31 +389,27 @@ put("wtv_g_pre", cagr(tv(1990), tv(2008), 18)); put("wgv_g_pre", cagr(w(1990, KG
 put("wtv_g_post", cagr(tv(2008), tv(END), END - 2008)); put("wgv_g_post", cagr(w(2008, KGDP), w(END, KGDP), END - 2008))
 put("wdi_trd_2008", WLD[(2008, "NE.TRD.GNFS.ZS")])
 
-# ---------- the test ----------
-CN_LO, CN_HI, WG_LO = 34.0, 44.0, 41.0
+# ---------- the test: two-year averages over 2026-27 ----------
+CN_LO, CN_HI, WG_LO = 35.0, 41.0, 42.0
 put("cn_line_lo", CN_LO, 0); put("cn_line_hi", CN_HI, 0); put("wg_line", WG_LO, 0)
-# China's lower line is below every year since 2000; its upper line is above every year since 2015 (2014: 44.1)
-assert CN_LO < min(china_trade(y) for y in range(START, LATEST + 1))
-assert CN_HI > max(china_trade(y) for y in S15) and china_trade(2014) > CN_HI
-put("cn_min", min(china_trade(y) for y in range(START, LATEST + 1)))
-put("cn_min_year", min(range(START, LATEST + 1), key=china_trade), 0)
-# the world goods line is below every year since 2004 (2003: 39.3)
-assert WG_LO < min(world_goods(y) for y in range(2004, LATEST + 1)) and world_goods(2003) < WG_LO
-# what it takes: from 2025, the falls needed, and the largest one-year falls on record since 2000
-put("cn_drop_needed", r1(r1(china_trade(LATEST)) - CN_LO))
-put("wg_drop_needed", r1(r1(world_goods(LATEST)) - WG_LO))
-falls = sorted(((china_trade(y - 1) - china_trade(y), y) for y in range(START + 1, LATEST + 1)), reverse=True)
-put("cn_fall_2009", china_trade(2008) - china_trade(2009)); put("cn_fall_2015", china_trade(2014) - china_trade(2015))
-assert [f[1] for f in falls[:2]] == [2009, 2015]
-wfalls = sorted(((world_goods(y - 1) - world_goods(y), y) for y in range(START + 1, LATEST + 1)), reverse=True)
-put("wg_fall_2009", world_goods(2008) - world_goods(2009))
-put("wg_fall_2023", world_goods(2022) - world_goods(2023))
-assert [f[1] for f in wfalls[:2]] == [2009, 2023]
-# a repeat of 2015-16 (two years of falling goods prices) from the 2025 level: first year above the line, second below
-rep = [r1(world_goods(LATEST) - (world_goods(2014) - world_goods(2015))),
-       r1(world_goods(LATEST) - (world_goods(2014) - world_goods(2016)))]
-put("rep15", rep[0]); put("rep16", rep[1])
-assert rep[0] > WG_LO > rep[1]
+avg2 = lambda f, y: (f(y) + f(y + 1)) / 2          # the average of y and y + 1
+pairs = range(2015, LATEST)                        # 2015-16 to 2024-25
+cn2 = {y: avg2(china_trade, y) for y in range(START, LATEST)}
+wg2 = {y: avg2(world_goods, y) for y in range(START, LATEST)}
+# China: the lower line is below every two-year average since 2015 except 2019-20; the upper above all of them
+assert [y for y in pairs if cn2[y] < CN_LO] == [2019] and all(cn2[y] < CN_HI for y in pairs) and cn2[2014] > CN_HI
+put("cn2_1920", cn2[2019]); put("cn2_2425", cn2[2024]); put("cn2_1415", cn2[2014])
+put("cn2_lo", min(cn2[y] for y in pairs if y != 2019)); put("cn2_hi", max(cn2[y] for y in pairs))
+# world goods: below every two-year average since 2003-04 (2003-04: 40.9)
+assert all(wg2[y] > WG_LO for y in range(2004, LATEST)) and wg2[2003] < WG_LO
+put("wg2_lo", min(wg2[y] for y in range(2004, LATEST))); put("wg2_lo_year", min(range(2004, LATEST), key=lambda y: wg2[y]), 0)
+put("wg2_lo_year2", min(range(2004, LATEST), key=lambda y: wg2[y]) + 1, 0)
+put("wg2_2425", wg2[2024])
+# a repeat of 2015-16 from the 2025 level (each year's change in points added to 2025): the average fails the line
+rep = [world_goods(LATEST) - (world_goods(2014) - world_goods(2015)), world_goods(LATEST) - (world_goods(2014) - world_goods(2016))]
+put("rep15", rep[0]); put("rep16", rep[1]); put("rep_avg", sum(rep) / 2)
+assert sum(rep) / 2 < WG_LO
+put("cn_2025", china_trade(LATEST)); put("wg_2025", world_goods(LATEST))
 
 # ---------- files ----------
 def write_csv(name, header, rws):
@@ -337,14 +423,17 @@ def fmt(v, d=4):
     return "" if v is None else f"{v:.{d}f}"
 
 
-write_csv("chart_goods_world.csv", ["year", "world_goods", "china_trade", "world_services"],
-          [[y, fmt(world_goods(y)), fmt(china_trade(y)), fmt(world_serv(y) if y <= END else None)]
+write_csv("chart_goods_world.csv", ["year", "others_goods_all_partners", "china_goods", "others_goods_with_each_other", "world_goods", "world_services"],
+          [[y, fmt(others_goods(y)), fmt(china_goods(y)), fmt(others_each(y)), fmt(world_goods(y)), fmt(world_serv(y) if y <= END else None)]
            for y in range(START, LATEST + 1)])
-write_csv("chart_china_norm.csv", ["year", "china_trade", "normal_level_100bn_line", "normal_level_all_economies"],
-          [[y, fmt(china_trade(y)), fmt(NORM[("n100", y)][1]), fmt(NORM[("nall", y)][1])] for y in range(START, END + 1)])
+write_csv("spark_world_goods.csv", ["year", "world_goods"], [[y, fmt(world_goods(y))] for y in range(2006, LATEST + 1)])
+write_csv("chart_china_norm.csv", ["year", "china_trade", "normal_level", "range_top", "range_bottom"],
+          [[y, fmt(china_trade(y)), fmt(NORM[("n100", y)][1]), fmt(NORM[("n100", y)][5]), fmt(NORM[("n100", y)][4])] for y in range(START, END + 1)])
 write_csv("table_china_norm.csv",
-          ["year", "china_trade_pct_gdp"] + [f"{t}_{c}" for t, _, _ in SPECS for c in ("economies", "normal_level", "china_rank")],
+          ["year", "china_trade_pct_gdp"] + [f"{t}_{c}" for t, _, _ in SPECS for c in ("economies", "normal_level", "china_rank")]
+          + ["n100_range_bottom", "n100_range_top"],
           [[y, fmt(china_trade(y), 2)] + [v for t, _, _ in SPECS for v in (NORM[(t, y)][0], fmt(NORM[(t, y)][1], 2), NORM[(t, y)][2])]
+           + [fmt(NORM[("n100", y)][4], 2), fmt(NORM[("n100", y)][5], 2)]
            for y in range(START, END + 1)])
 write_csv("table_windows.csv", ["series_pct_of_gdp", "average_2006_2008", "average_2022_2024", "year_2024"], TROWS)
 write_csv("chart_others_goods.csv", ["year", "others_goods_all_partners", "others_goods_with_china", "others_goods_with_each_other"],

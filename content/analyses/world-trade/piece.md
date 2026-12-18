@@ -1,15 +1,15 @@
 ---
 title: Is the world really trading less, or only trading fewer goods?
 topic: Trade
-standfirst: Neither, quite. Trade has kept pace with world output. Goods lost ground because China’s unusually high trade ratio fell back towards the norm for its size, and that fall ended around 2015.
-summary: World trade has kept pace with output; goods fell from {{v:wg_a}}% to {{v:wg_b}}% of world GDP as China’s trade fell back towards normal, and have held level since 2015.
-description: World Bank data show the world trades as much of its output as before 2008. Goods trade fell as a share of world output until 2015, as China’s trade returned towards the norm for its population and income, and has held level since.
-claim: World goods trade fell because China’s trade fell back towards the norm for its population and income. That fall is over: through 2027 China’s trade will stay near its present level and world goods trade will hold its share of output.
-evidence: China’s trade: {{v:cn_2006}}% of GDP in 2006 against a normal level of {{v:n100_2006}}%; {{v:cn_2024}}% in 2024 against {{v:n100_2024}}%. World goods trade: {{v:wg_2008}}% of world output in 2008, {{v:wg_2015}}% in 2015, an average of {{v:wg15_avg}}% since. World trade in total: {{v:w_val_a}}% in 2006–08, {{v:w_val_b}}% in 2022–24.
-objection: The other economies trade fewer goods with each other: {{v:oe_a}}% of their GDP in 2006–08, {{v:oe_b}}% in 2022–24.
-reply: Their goods trade with China rose from {{v:oc_a}}% to {{v:oc_b}}%, so their total held. The shift ended in 2014.
-disproof: China’s trade outside {{v:cn_line_lo}}–{{v:cn_line_hi}}% of its GDP in both 2026 and 2027, or world goods trade below {{v:wg_line}}% of world output in both years.
-disproof_short: China’s trade outside {{v:cn_line_lo}}–{{v:cn_line_hi}}% of its GDP, or world goods trade below {{v:wg_line}}% of world output, in 2026 and 2027.
+standfirst: Only fewer goods, and mostly because of China. Its trade ratio, near the top of the range for an economy of its size and income in the 2000s, fell towards the middle and has moved sideways since 2015.
+summary: World trade has kept pace with output; goods fell from {{v:wg_a}}% to {{v:wg_b}}% of world GDP, mostly because China’s trade ratio fell, and has averaged {{v:wg_s}}% since 2015.
+description: World Bank data show the world trades as much of its output as before 2008. Goods trade fell as a share of world output, mostly because China’s trade ratio fell back from near the top of the range for its population and income; world goods trade has held its share since 2015 on average.
+claim: Most of the fall in world goods trade is China’s: its trade ratio fell from near the top of the range for its size and income towards the middle, and has moved sideways since 2015. Through 2027 it will not resume its fall, and world goods trade will hold its share of output.
+evidence: China’s trade: {{v:cn_2006}}% of GDP in 2006, {{v:rank_2006}} of {{v:of_2006}} large economies against normal; {{v:cn_2024}}% in 2024, {{v:rank_2024}}. Since 2015 it has stayed between {{v:cn15_lo}}% and {{v:cn15_hi}}%. From 2006–08 to 2022–24, China accounts for more than all the world’s goods fall.
+objection: Over 2015–25 the others’ goods trade was lower too: {{v:og_s}}% of their GDP against {{v:og_a}}% in 2006–08.
+reply: China still accounts for about two-thirds of the world’s fall; the others’ fall came mostly in 2015–16.
+disproof: Over 2026–27, China’s trade averaging below {{v:cn_line_lo}}% or above {{v:cn_line_hi}}% of its GDP, or world goods trade below {{v:wg_line}}% of world output.
+disproof_short: China’s trade averaging outside {{v:cn_line_lo}}–{{v:cn_line_hi}}% of its GDP, or world goods trade below {{v:wg_line}}% of world output, over 2026–27.
 questions: Is the world trading less than in 2008? | Why does China trade less of its output?
 status: draft
 published: 2026-12-17
@@ -19,9 +19,9 @@ published: 2026-12-17
 
 The world is not trading less. On averages for 2006–08 and 2022–24, world trade was {{v:w_val_a}}% and {{v:w_val_b}}% of world output in value ({{v:w_val_2024}}% in 2024 alone), and {{v:w_vol_a}}% and {{v:w_vol_b}}% in volume ({{v:w_vol_2024}}%).
 
-It does trade fewer goods: {{v:wg_a}}% of world output, then {{v:wg_b}}% ({{v:wg_2024}}% in 2024), while services rose from {{v:ws_a}}% to {{v:ws_b}}%. The goods share came down by 2015 and has not fallen since.
+It does trade fewer goods: {{v:wg_a}}% of world output, then {{v:wg_b}}% ({{v:wg_2024}}% in 2024), while services rose from {{v:ws_a}}% to {{v:ws_b}}%.
 
-The cause is China. Its trade fell from {{v:cn_a}}% of its GDP to {{v:cn_b}}% while its share of world output grew {{v:cn_sh_x}} times. My hypothesis is that China’s trade in the 2000s was far above the norm for an economy of its population and income, and that the fall was a return towards that norm, which was largely over by 2015.
+The fall in goods is mostly China’s. Its goods trade fell from {{v:cng_a}}% of its GDP to {{v:cng_b}}% while its share of world output grew {{v:cn_sh_x}} times. The other economies’ goods trade was {{v:og_a}}% of their GDP in 2006–08 and {{v:og_b}}% in 2022–24. The hypothesis here is that China’s trade in the 2000s was unusually high for an economy of its population and income, and has since settled at a more ordinary level.
 
 ## Background
 
@@ -33,7 +33,7 @@ Constantinescu, Mattoo and Ruta (2020) traced part of the slowdown to slower gro
 
 All data are annual, from the World Bank’s World Development Indicators (WDI), read on 17 and 18 December 2026. Trade is exports plus imports of goods and services as a share of GDP; goods are customs figures and services balance-of-payments figures, so they need not add up to trade.
 
-- **Windows.** ‘Then’ and ‘now’ are the averages of 2006–08 and 2022–24, so that neither rests on one year’s prices; the latest year is given beside them.
+- **Windows.** ‘Then’ and ‘now’ are the averages of 2006–08 and 2022–24; both include a year of high commodity prices. The latest year, and the average for 2015–25, are given as checks.
 - **World and China.** Ratios of the World Bank’s world totals and of China’s own figures, in current dollars. Volume uses the same totals at 2015 prices; China has no constant-price trade in the WDI, so the world volume total includes the World Bank’s estimates for China.
 - **The other economies.** The world less China. Their goods trade *with China* is taken as China’s own goods exports plus imports; their trade *with each other* is world goods less twice China’s. Both are over world GDP less China’s.
 - **China’s normal level.** For each year, a least-squares line across the other economies with GDP above $100bn ({{v:n100_lo}} to {{v:n100_hi}} of them) relates the log of trade/GDP to the log of population and the log of GDP per head. China’s normal level is the line’s value at China’s population and income. As checks, the line is refitted above $50bn and $250bn, and across all economies with a squared population term.
@@ -44,44 +44,38 @@ All data are annual, from the World Bank’s World Development Indicators (WDI),
 
 ^ % of GDP, averages of three years and 2024; China’s share of world GDP is % of world GDP. Rows are rounded separately, so parts may not add to totals.
 
-### China came down to near its normal level
+In accounting terms, world goods trade is the other economies’ ratio and China’s ratio, weighted by their shares of world output. Between the two windows, China’s falling ratio and growing weight account for {{v:sp_b_cn_pct_lo}}–{{v:sp_b_cn_pct_hi}}% of the world’s fall, and the other economies added a little. Against the average for 2015–25, China accounts for {{v:sp_s_cn_pct_lo}}–{{v:sp_s_cn_pct_hi}}%. The ranges come from the two orders in which the split can be calculated. This is an identity, not a cause; the cause is the question below.
+
+China’s position relative to its normal level is shown in the next chart. The line is loose: one standard deviation of the gaps is a factor of {{v:sdx_lo}} to {{v:sdx_hi}}, and a range covering about 95% of economies of China’s population and income runs from {{v:pr_lo_2024}}% to {{v:pr_hi_2024}}% in 2024. China has been inside that range in every year.
 
 {{chart:norm}}
 
-In 2006 China traded {{v:cnx_2006}} times its normal level; in 2024, {{v:cnx_2024}} times. Ranked by how far each economy above $100bn sat above its own normal level, China was {{v:rank_2006}} of {{v:of_2006}} in 2006 and {{v:rank_2024}} of {{v:of_2024}} in 2024. The normal level itself barely moved, from {{v:n100_2008}}% in 2008 to {{v:n100_2024}}%; on the three floors it lies between {{v:nr_lo_2008}}% and {{v:nr_hi_2008}}% in 2008 and between {{v:nr_lo_2024}}% and {{v:nr_hi_2024}}% in 2024. China’s fall was its own gap closing, not its size or income catching up.
+So the line ranks rather than judges. Among the economies above $100bn, ranked by how far each sat above its own normal level, China was {{v:rank_2006}} of {{v:of_2006}} in 2006 (the top {{v:top_2006}}%) and {{v:rank_2024}} of {{v:of_2024}} in 2024 (the top {{v:top_2024}}%). On the four lines, China traded {{v:x24_lo}} to {{v:x24_hi}} times its normal level in 2024.
 
-The fall is in both directions: China’s exports went from {{v:cnex_a}}% to {{v:cnex_b}}% of its GDP and its imports from {{v:cnim_a}}% to {{v:cnim_b}}%. Since 2015 its trade has stayed between {{v:cn15_lo}}% ({{v:cn15_lo_year}}) and {{v:cn15_hi}}% ({{v:cn15_hi_year}}); it was {{v:cn_2025}}% in 2025.
+China’s own ratio has moved sideways since 2015: it has stayed between {{v:cn15_lo}}% ({{v:cn15_lo_year}}) and {{v:cn15_hi}}% ({{v:cn15_hi_year}}), and it was {{v:cn_2025}}% in 2025. Its gap to the main line narrowed after 2015 only because the normal level rose, from {{v:n100_2015}}% to {{v:n100_2024}}%. Exports fell from {{v:cnex_a}}% to {{v:cnex_b}}% of its GDP between the windows, and imports from {{v:cnim_a}}% to {{v:cnim_b}}%.
 
-### Outside China, goods held their share but changed partners
-
-The other economies’ goods trade with all partners was {{v:og_a}}% of their GDP in 2006–08 and {{v:og_b}}% in 2022–24. On other windows (2005–07, 2011–13, 2023–24) and in 2024 it stays within {{v:og_maxgap}} points of the 2006–08 level.
-
-Within that total the partners changed. Goods trade with China rose from {{v:oc_2000}}% of the others’ GDP in 2000 to {{v:oc_2014}}% in 2014, and has stayed between {{v:oc14_lo}}% and {{v:oc14_hi}}% since. Goods trade with each other averaged {{v:oe_2011_13}}% in 2011–13, stepped down to {{v:oe_2015}}% in 2015, when the value of world trade fell relative to its volume, and has averaged {{v:oe15_avg}}% since. In volume, the {{v:n_vpanel}} economies that publish constant-price trade ({{v:m_kwt_b}}% of world output) went from {{v:mv_a}}% to {{v:mv_b}}% of their GDP.
+The other economies changed partners. Their goods trade with China rose from {{v:oc_2000}}% of their GDP in 2000 to {{v:oc_2014}}% in 2014, and has stayed between {{v:oc14_lo}}% and {{v:oc14_hi}}% since. Their trade with each other averaged {{v:oe_2011_13}}% in 2011–13, fell to {{v:oe_2015}}% in 2015 and {{v:oe_2016}}% in 2016, years in which the value of world trade fell relative to its volume, and has averaged {{v:oe15_avg}}% since 2015. In volume, the {{v:n_vpanel}} economies that publish constant-price trade ({{v:m_kwt_b}}% of world output at 2015 prices) went from {{v:mv_a}}% to {{v:mv_b}}% of their GDP.
 
 ## The argument
 
-**What the data show.** The world trades as much of its output as before 2008, with services in place of some goods. The fall in goods is China’s: its trade fell from far above the norm for its size and income to a little above it, while its weight in the world grew. The other economies trade as many goods as before, more of them with China.
+> **Hypothesis.** China’s trade in the 2000s was unusually high for its size and income and has settled at a more ordinary level, by two routes. About half of the fall in its goods ratio is prices: on the UNCTAD volume index in the WDI, China’s goods trade fell from {{v:cngv_a}}% to {{v:cngv_b}}% of its GDP at 2015 prices, against {{v:cng_a}}% to {{v:cng_b}}% in dollars, so its output became dearer relative to its traded goods. The rest is volume, consistent with Chinese firms replacing imported parts, which Kee and Tang (2016) found among processing exporters in 2000–07. These data do not test that mechanism.
 
-> **Hypothesis.** China’s trade in 2003–08 was inflated by a boom in processing trade, the assembly of imported parts for export, which counts the parts twice. As Chinese suppliers replaced imported parts (Kee and Tang, 2016, found this among processing exporters in 2000–07), trade fell back towards what an economy of China’s population and income normally does. That return was largely complete by 2015.
+**The rivals.** *Size*: China trades less because it grew. On two of the four lines its normal level fell between the windows, by up to {{v:n_fall_max}} points, about {{v:n_fall_share}}% of China’s {{v:cn_fall_w}}-point fall; on the other two it rose. *A turn inward*, through self-reliance policies, predicts that the fall continues; China’s ratio has not fallen since 2015. *A retreat by the world* predicts falling ratios outside China: their goods trade held between the windows and their measured volumes rose, but against 2015–25 it was {{v:og_s_fall}} points lower, after a drop in 2015–16.
 
-**The rivals.** A *turn inward* by China, through self-reliance policies, predicts a fall that continues through the normal level; since 2015 China’s trade has been flat and is still above it. *Size* predicts that China trades less as it grows, but its normal level has not fallen. A *retreat by the world* predicts falling ratios outside China, where goods held their share and measured volumes rose. *Prices* move the value of goods trade from year to year, and the windows are chosen to dampen them; they cannot explain why China fell and the others did not.
+**The test.** The claim fails if China’s trade averages below {{v:cn_line_lo}}% of its GDP over 2026–27, which would mean the fall has resumed (only 2019–20, at {{v:cn2_1920}}%, has averaged lower since 2015), or above {{v:cn_line_hi}}%, a new boom (2014–15 averaged {{v:cn2_1415}}%). It also fails if world goods trade averages below {{v:wg_line}}% of world output, lower than any two years since 2003–04 (the lowest since was {{v:wg2_lo}}% in {{v:wg2_lo_year}}–{{v:wg2_lo_year2}}). A repeat of 2015–16 from the 2025 level would average {{v:rep_avg}}% and fail it: a goods share that falls that far has not held.
 
-**The test.** The claim fails if, in both 2026 and 2027, China’s trade is below {{v:cn_line_lo}}% of its GDP (below every year since 2000; the lowest was {{v:cn_min}}% in {{v:cn_min_year}}) or above {{v:cn_line_hi}}% (about its level in 2014). The first would be a turn inward through the norm; the second a new boom in trade. From {{v:cn_2025}}% in 2025, the lower line needs a fall of {{v:cn_drop_needed}} points; China fell {{v:cn_fall_2015}} points in 2015 and {{v:cn_fall_2009}} in 2009.
-
-It also fails if world goods trade is below {{v:wg_line}}% of world output in both years: below every year since 2004, including 2009 and 2020. From {{v:wg_2025}}% in 2025 that needs a fall of {{v:wg_drop_needed}} points. A repeat of 2015–16, when goods prices fell for two years, would give {{v:rep15}}% and then {{v:rep16}}%: close, but one year below the line does not fail it. Both lines need the WDI’s figures for 2027, which should appear in 2028.
+The test checks that the fall has stopped, not why it happened. A ratio that has moved little since 2015 will probably pass; the mechanism needs China’s customs figures on processing trade, which this piece does not use. Both lines need the WDI’s figures for 2027, which should appear in 2028.
 
 ## Objections and replies
 
-**‘The other economies trade fewer goods with each other.’** They do, by {{v:oe_d}} points between the windows. Their trade with China rose by more, so their goods trade in total held. Both moves were over by 2015 and neither has continued since.
+**‘The other economies trade fewer goods with each other.’** They do: {{v:oe_a}}% of their GDP in 2006–08, {{v:oe_b}}% in 2022–24 and {{v:oe_s}}% over 2015–25. Their trade with China rose, from {{v:oc_a}}% to {{v:oc_b}}%, which offsets most of it.
 
-**‘The normal level depends on the line.’** Lines like this are loose: one standard deviation of the gaps is a factor of {{v:sdx_lo}} to {{v:sdx_hi}}. China’s gap was {{v:z_2006}} standard deviations in 2006 and {{v:z_2024}} in 2024. A straight line through every economy, small islands included, gives China a normal level of {{v:lin_all_2008}}% in 2008 and {{v:lin_all_2024}}% in 2024; it fits large economies badly, which is why the main line uses those above $100bn.
-
-**‘Part of China’s fall is prices.’** Probably. On the UNCTAD goods volume index in the WDI, China’s goods trade fell from {{v:cngv_a}}% to {{v:cngv_b}}% of its GDP at 2015 prices, about a quarter, against {{v:cng_fallpct}}% in dollars. The normal level is measured in dollars for every economy, so the comparison is like for like.
+**‘A straight line through every economy gives a different normal level.’** It does: {{v:lin_all_2008}}% in 2008 and {{v:lin_all_2024}}% in 2024, with China below it in 2024. Such a line fits large economies badly, which is why the main line uses economies above $100bn and the check adds a squared population term.
 
 ## Limits
 
 - Trade with China is inferred from China’s side of the books, not from bilateral records, and Taiwan is not in the WDI.
-- The normal level is a cross-country association, not a model of what China should trade.
+- The normal level is a cross-country association, not a model of what China should trade; India, the only economy of similar population, traded {{v:ind_2024}}% of its GDP in 2024 against {{v:ind_norm_2024}}% on the same line, so the line may sit too low for the largest populations.
 - World volume includes the World Bank’s estimates for China and others without constant-price data.
 - Trade within the European Union counts as trade and trade within China does not.
 
