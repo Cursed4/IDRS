@@ -1,0 +1,292 @@
+Analysis  Reserves
+
+Why have central banks been buying so much gold since 2022?
+
+On their own reports, central banks have not bought more gold since 2022 than in the 2010s. What changed is who buys, and that most of the buyers now ignore the price.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026.
+
+Outside China, central banks bought 1.6 times as much gold in 2025 as in 2022 while its price nearly doubled; China bought less
+
+Reported net purchases, tonnes a year (2026: January to September). Under each year, gold’s average price in US$ an ounce. Left out of both: Turkey, whose holdings swing both ways by up to 150 tonnes a quarter, and Russia, which has reported almost no net change since March 2020.
+
+All others
+China
+
+0 t
+200 t
+400 t
+600 t
+194 t
+96 t
+2019
+$1,392
+99 t
+0 t
+2020
+$1,770
+420 t
+0 t
+2021
+$1,800
+158 t
+62 t
+2022
+$1,802
+225 t
+225 t
+2023
+$1,943
+216 t
+44 t
+2024
+$2,387
+260 t
+27 t
+2025
+$3,440
+235 t
+103 t
+2026 Jan–Sep
+$4,552
+Source: IMF, International Liquidity (gold reserves by volume, RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+Outside China, central banks buy gold as insurance, by quantity, not as an investment: its 23.8% fall since February 2026 will neither stop nor speed up their buying. A hypothesis.
+
+Evidence
+
+Central banks other than China, Turkey and Russia bought 158 t in 2022 and 260 t in 2025 as gold’s average price rose from $1,802 to $3,440. Their quarterly buying is unrelated to the price (correlation −0.06). China bought 5 t a quarter in sharp rises, 35 t in falls.
+
+Strongest objection
+
+A few banks are not a motive: Poland made 52% of the others’ 2026 buying, to a tonnage target now reached.
+
+Reply: Without Poland the correlation is −0.04, and the others bought 76 t in 2026 Q1 as gold rose 17.2%.
+
+What would disprove it
+
+From October 2026 to June 2027, with gold below its February 2026 high, central banks other than China, Turkey, Russia and Poland buying under 14 t a quarter on average (following the price down) or over 82 t (buying the fall).
+
+The short answer
+
+On what they report, they have not. Central banks’ reported net purchases averaged 351 tonnes a year in 2022–25, against 389 in 2010–21. The figures of around a thousand tonnes a year often quoted are an industry estimate that adds buying no central bank has reported; in 2024 it was 3.6 times the reported amount.
+
+Three things did change. Russia, which made 35% of reported buying in 2010–21, has added almost nothing, net, since March 2020; without it, buying rose 37%. Two central banks, China and Poland, made 54% of the net purchases since the end of 2021. And outside China, the buyers kept buying as the price nearly doubled.
+
+The hypothesis here is that these central banks are buying a quantity of insurance, not making an investment. Gold in a central bank’s own vault cannot be blocked by a foreign government, as Russia’s reserves held abroad were in February 2022. A buyer of insurance decides how much cover it wants and buys it whatever the price. China is the exception: it buys more when gold is cheap.
+
+Background
+
+Central banks hold reserves to defend their currencies and pay for imports in a crisis. Most of it is foreign bonds and deposits, held abroad. On 28 February 2022 the US Treasury barred Americans from dealing with Russia’s central bank, which in effect immobilised its assets held in the United States or by US persons; its allies had committed to similar steps two days earlier. Gold in a central bank’s own vault is the one large reserve asset outside that reach.
+
+Since then gold has more than doubled. Its average price was $1,800 an ounce in 2021 and $3,440 in 2025; it peaked at $5,015 in February 2026 and was $3,822 in November 2026, 23.8% lower. Central bank buying is often given as a reason for the rise. This page asks how much they bought, who bought it, and what their timing says about why.
+
+Data and method
+
+Holdings are the gold reserves each central bank reports to the IMF, in fine troy ounces, monthly, converted to tonnes (32,150.7466 ounces a tonne). The IMF and the BIS are left out, since they are not central banks. A purchase over a period is the change in holdings between its last month and the last month of the period before, summed over the central banks that reported both months (121 for 2025, 98 for January to September 2026). Purchases are net of sales.
+
+The gold price is the IMF’s monthly average in US dollars. A quarter’s price change compares its average with the previous quarter’s. Turkey is shown on its own: its holdings move both ways by up to 150 tonnes a quarter (−150 tonnes in 2023 Q2, −118 tonnes in 2026 Q1), which would swamp everything else. Russia is shown on its own too, as the 2010s’ largest buyer. “The others” means every reporter except China, Turkey and Russia.
+
+Findings
+
+Reported buying is not higher than in the 2010s. Reported net purchases were 380 tonnes in 2022, 390 in 2023, 305 in 2024 and 327 in 2025. The often-quoted totals come from the World Gold Council, an industry body, which adds its consultants’ estimate of purchases nobody reports. Its figures and the reported ones were close in the 2010s and far apart since:
+
+	Reported to the IMF (t)	Industry estimate (t)	Estimate as multiple of reported
+2010–21, a year	389	473	1.2
+2024	305	1,092	3.6
+2025	327	863	2.6
+
+Industry estimate: World Gold Council, Gold Demand Trends Full Year 2025 (central banks and other institutions, with an estimate for unreported buying). Reported: IMF, central banks reporting both Decembers.
+
+The buyers changed. Russia bought 138 tonnes a year in 2010–21 and has reported almost no net change since March 2020 (2,299 tonnes then, 2,327 in November 2025, its latest report). Without Russia, reported buying rose from 251 tonnes a year to 343. From December 2021 to the latest month, 35 central banks added a tonne or more and 9 cut a tonne or more; net purchases were 1,768 tonnes, and the ten largest buyers made 87% of them.
+
+China and Poland made 54% of central banks’ net gold purchases from the end of 2021
+
+Change in reported gold holdings, tonnes, from December 2021 to each central bank’s latest month (September to November 2026 for most; Uzbekistan July 2026, Iraq August 2026). The twelve largest buyers.
+
+0 t
+200 t
+400 t
+600 t
+487 t
+China
+469 t
+Poland
+126 t
+India
+81 t
+Czechia
+79 t
+Iraq
+73 t
+Turkey
+69 t
+Uzbekistan
+59 t
+Qatar
+50 t
+Singapore
+49 t
+Egypt
+43 t
+Brazil
+38 t
+Kyrgyzstan
+Source: IMF, International Liquidity (gold reserves by volume, RGV_REVS); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+Poland is a member of NATO and the European Union, which sits badly with the idea that the buying is only a turn away from the West. Poland’s central bank decided in January 2026 to raise its holdings to 700 tonnes; it had 550.2 tonnes at the end of 2025 and 700.3 in November 2026.
+
+Outside China, the buyers ignore the price. The others bought 158 tonnes in 2022 and 260 in 2025 (and 420 in 2021, before the price rose), so their spending rose from about $9bn to $29bn a year at the average prices. Quarter by quarter, the correlation between their purchases and the price change since 2022 is −0.06 (19 quarters; t = −0.2). They bought more in the four biggest rises than in the ten quieter quarters.
+
+China bought little when gold jumped; the others bought more in the biggest rises than in quieter quarters
+
+Average reported net purchases per quarter, tonnes, 2022 Q1 to 2026 Q3, by the change in gold’s average price from the previous quarter. Number of quarters in brackets. “All others” leaves out China, Turkey and Russia.
+
+All others
+China
+
+0 t
+25 t
+50 t
+75 t
+100 t
+96 t
+35 t
+Gold fell
+5 quarters
+40 t
+27 t
+Rose 0–10%
+10 quarters
+73 t
+5 t
+Rose over 10%
+4 quarters
+Source: IMF, International Liquidity (RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+China times its buying. It reported no change for 6 months from May to October 2024, as gold rose 12.7% in the second quarter, then bought little through 2025. After the February 2026 peak it added 122 tonnes from April to October. Its correlation with the price change is −0.41 (t = −1.9).
+
+Gold’s weight in reserves doubled, mostly by price. World official holdings rose 4.3% in tonnes from December 2021 to September 2026, while their value went from $2,068bn to $4,937bn. Of that rise in value, 93% came from the price.
+
+Gold’s share of the world’s reserves rose from 13.1% to 26.5% after 2021, almost all of it because of the price
+
+Gold at market value as a share of all official reserves, world, %, December of each year and September 2026. Official gold holdings rose 4.3% in tonnes over the same span.
+
+Since 2022
+5%
+10%
+15%
+20%
+25%
+30%
+2006
+2008
+2010
+2012
+2014
+2016
+2018
+2020
+2022
+2024
+2026
+Gold share
+26.5%
+Source: IMF, International Liquidity (RGOLDMV_REVS, TRGMV_REVS, RGV_REVS, world); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+The dollar is not losing share faster. Its share of the world’s foreign-exchange reserves fell 4.8 points in the six years to 2021 Q4 (64.2% to 59.4%) and 3.1 points in the 19 quarters since (to 56.3%). The renminbi’s share fell, from 2.9% to 2.1%.
+
+The argument
+
+The hypothesis here is that, outside China, central banks now buy gold as insurance against losing access to reserves held abroad: they decide how many tonnes they want and buy them whatever the price. China wants the same cover but buys it like an investor, more when it is cheap.
+
+Three readings compete with it. Investment for return predicts buying that follows the price, either up (momentum) or down (bargains); the others show neither. Rebalancing to a fixed share of reserves predicts less buying, even selling, as a rising price lifts gold’s share; the share doubled and the others bought more, and Poland moved to a target in tonnes. A flight from the dollar predicts the dollar losing share faster than before 2022 and other currencies gaining; it lost share at a similar pace, and the renminbi lost too.
+
+What the data show is the timing and the quantities; the motive is inferred. And the timing does not single out the freeze of Russia’s reserves: outside Russia, reported buying was already 355, 262 and 361 tonnes in 2019–21, close to its 2022–25 average of 343. The freeze may have hardened a shift that had begun; these data cannot show that it started one.
+
+Objections and replies
+
+A handful of central banks is not a motive. Poland made 52% of the others’ purchases in January to September 2026 (123 of 235 tonnes). Without Poland the correlation with the price change is −0.04, and the rest bought 76 tonnes in 2026 Q1, when gold rose 17.2%. Still, ten central banks made 87% of the net buying: this is a policy of a few, and the hypothesis is about them.
+
+The rise in buying may simply follow the price trend, a year at a time. The others bought more in 2025 than in 2022 while the price rose, which is what momentum buyers would also do. The 2026 fall separates the two. Gold fell 7.2% in 2026 Q2 and 5.4% in Q3; the others bought 116 and 63 tonnes, against 67 a quarter in 2025. The test below asks whether that lasts.
+
+Before 2022 the others did buy less when gold rose (correlation −0.24, 2010–21). Most of that came from Kazakhstan and Uzbekistan: without them it is −0.05. Price-blind buying is not new for the others; what is new is the amount, 23 tonnes a quarter on that basis in 2010–21 and 59 since 2022, and that it held while the price doubled.
+
+The reported data miss purchases. True, and the industry estimate suggests they miss a lot. If the unreported buyers behave like China, the price-blind group is smaller than it looks. The claim is about reported buyers only.
+
+What would disprove it
+
+From October 2026 to June 2027, if gold stays below its February 2026 high, the claim fails if central banks other than China, Turkey, Russia and Poland buy on average under 14 tonnes a quarter (a third of their 2025 average of 41: they followed the price down) or over 82 tonnes (double it: they bought the fall). Poland is left out because it has reached its stated target. In the 17 three-quarter spans since 2022, the average fell below 14 tonnes once (5 tonnes, in the three quarters to 2024 Q2, when gold rose 12.7% in the last of them) and never rose above 82 (highest 70; latest 55).
+
+Every quarter since 2022
+Quarter	Gold price change	China (t)	Turkey (t)	The rest (t)	Of which Poland (t)
+2022 Q1	+4.4%	0	23	−23	−2
+2022 Q2	−0.0%	0	25	105	0
+2022 Q3	−7.8%	0	30	90	0
+2022 Q4	+0.1%	62	50	−13	0
+2023 Q1	+9.1%	58	33	60	0
+2023 Q2	+4.8%	45	−150	73	48
+2023 Q3	−2.5%	78	5	109	57
+2023 Q4	+2.6%	44	51	2	25
+2024 Q1	+4.8%	27	40	17	0
+2024 Q2	+12.7%	2	10	39	19
+2024 Q3	+6.0%	0	−32	79	42
+2024 Q4	+7.4%	15	28	82	29
+2025 Q1	+7.6%	13	−2	52	49
+2025 Q2	+14.8%	6	20	47	19
+2025 Q3	+5.2%	5	10	71	0
+2025 Q4	+20.0%	3	13	97	35
+2026 Q1	+17.2%	7	−118	108	31
+2026 Q2	−7.2%	33	36	116	51
+2026 Q3	−5.4%	63	65	63	40
+
+Tonnes, reported net purchases; gold price change: the quarter’s average over the previous quarter’s. The rest: every reporter except China, Turkey and Russia, Poland included. Rows are rounded separately.
+
+Limits
+Reported holdings only. Some central banks report late (Russia’s last report is November 2025, Uzbekistan’s July 2026), some may not report all their gold, and 2026 figures cover fewer reporters than 2025.
+Nineteen quarters is a short record; a correlation of −0.06 cannot rule out a modest link to price in either direction.
+Gold held by governments outside the central bank, such as sovereign funds, is not in these data.
+The motive is inferred from behaviour. Central banks rarely say why they buy, and this page quotes none of them on it.
+Sources
+IMF, International Liquidity: gold reserves by volume (RGV_REVS), gold at market value (RGOLDMV_REVS), total reserves (TRGMV_REVS). Primary Commodity Prices: gold (PGOLD). Currency Composition of Official Foreign Exchange Reserves (COFER). Read through the IMF data API, 18 December 2026.
+World Gold Council, Gold Demand Trends Full Year 2025, executive summary and central banks chapter (industry estimates including unreported buying).
+US Treasury, Treasury Prohibits Transactions with Central Bank of Russia and Imposes Sanctions on Key Sources of Russia’s Wealth, 28 February 2022.
+Narodowy Bank Polski, announcement of the decision to raise gold reserves to 700 tonnes, January 2026.
+Every file, with its series codes and the date it was read, is listed in SOURCES.md.
+Revision history
+18 December 2026: first draft.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Who has been buying gold since 2022?
+Does China buy gold when the price falls?
+Recently revised
+Is China now making what it used to import?
+18 December, first published
+Does a weaker lira lift Turkish exports?
+18 December, first published
+When the dollar strengthens, why do emerging-market currencies fall together?
+17 December, Australian dollar test added; hypothesis changed
+Data for this analysis
+Reported gold purchases by quarter, with the gold price
+2010 to 2026 Q3, CSV
+Change in gold holdings by central bank since December 2021
+CSV
+All 16 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of central banks’ reported net gold purchases each year from 2019 to September 2026, China beside all others except Turkey and Russia. The others bought 158 tonnes in 2022, 225 in 2023, 216 in 2024, 260 in 2025 and 235 in January to September 2026. China bought 62, 225, 44, 27 and 103. Gold averaged $1,802 an ounce in 2022 and $3,440 in 2025. All others: 2019, $1,392 194 t; 2020, $1,770 99 t; 2021, $1,800 420 t; 2022, $1,802 158 t; 2023, $1,943 225 t; 2024, $2,387 216 t; 2025, $3,440 260 t; 2026 Jan–Sep, $4,552 235 t. China: 2019, $1,392 96 t; 2020, $1,770 0 t; 2021, $1,800 0 t; 2022, $1,802 62 t; 2023, $1,943 225 t; 2024, $2,387 44 t; 2025, $3,440 27 t; 2026 Jan–Sep, $4,552 103 t.
+Bar chart of the twelve largest increases in central banks’ gold holdings from December 2021: China 487 tonnes, Poland 469, India 126, Czechia 81, Iraq 79, Turkey 73, Uzbekistan 69, Qatar 59, Singapore 50, Egypt 49, Brazil 43, Kyrgyzstan 38. Net purchases by all reporters were 1,768 tonnes. Change: China 487 t; Poland 469 t; India 126 t; Czechia 81 t; Iraq 79 t; Turkey 73 t; Uzbekistan 69 t; Qatar 59 t; Singapore 50 t; Egypt 49 t; Brazil 43 t; Kyrgyzstan 38 t.
+Bar chart of average quarterly gold purchases by the quarter’s price change, 2022 to 2026. When gold fell (5 quarters) the others bought 96 tonnes a quarter and China 35; when it rose up to 10% (10 quarters) 40 and 27; when it rose more than 10% (4 quarters) 73 and 5. All others: Gold fell, 5 quarters 96 t; Rose 0–10%, 10 quarters 40 t; Rose over 10%, 4 quarters 73 t. China: Gold fell, 5 quarters 35 t; Rose 0–10%, 10 quarters 27 t; Rose over 10%, 4 quarters 5 t.
+Line chart of gold’s share of world official reserves at market value: 10.5% in December 2005, 13.1% in December 2021, 26.9% in December 2025 and 26.5% in September 2026. Gold share: 10.5% in 2005-12, 26.5% in 2026-09; lowest 9.1% in 2015-12, highest 26.9% in 2025-12.

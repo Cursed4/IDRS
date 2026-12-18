@@ -1,0 +1,76 @@
+{
+  "lead": "years",
+  "charts": [
+    {
+      "id": "years",
+      "type": "bar",
+      "title": "Outside China, central banks bought {{v:rest_x_2225}} times as much gold in 2025 as in 2022 while its price nearly doubled; China bought less",
+      "sub": "Reported net purchases, tonnes a year (2026: January to September). Under each year, gold’s average price in US$ an ounce. Left out of both: Turkey, whose holdings swing both ways by up to 150 tonnes a quarter, and Russia, which has reported almost no net change since March 2020.",
+      "source": "IMF, International Liquidity (gold reserves by volume, RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of central banks’ reported net gold purchases each year from 2019 to September 2026, China beside all others except Turkey and Russia. The others bought {{v:rest_2022}} tonnes in 2022, {{v:rest_2023}} in 2023, {{v:rest_2024}} in 2024, {{v:rest_2025}} in 2025 and {{v:rest_2026_9m}} in January to September 2026. China bought {{v:chn_2022}}, {{v:chn_2023}}, {{v:chn_2024}}, {{v:chn_2025}} and {{v:chn_2026_9m}}. Gold averaged ${{v:p2022}} an ounce in 2022 and ${{v:p2025}} in 2025.",
+      "file": "chart_buyers_by_year.csv",
+      "x": "label",
+      "xm": "year",
+      "series": [
+        {"col": "rest_t", "name": "All others"},
+        {"col": "china_t", "name": "China"}
+      ],
+      "yfmt": {"dec": 0, "suffix": " t"}
+    },
+    {
+      "id": "quarters",
+      "type": "bar",
+      "title": "China bought little when gold jumped; the others bought more in the biggest rises than in quieter quarters",
+      "sub": "Average reported net purchases per quarter, tonnes, 2022 Q1 to 2026 Q3, by the change in gold’s average price from the previous quarter. Number of quarters in brackets. “All others” leaves out China, Turkey and Russia.",
+      "source": "IMF, International Liquidity (RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of average quarterly gold purchases by the quarter’s price change, 2022 to 2026. When gold fell ({{v:nb_fell}} quarters) the others bought {{v:b_rest_fell}} tonnes a quarter and China {{v:b_chn_fell}}; when it rose up to 10% ({{v:nb_mid}} quarters) {{v:b_rest_mid}} and {{v:b_chn_mid}}; when it rose more than 10% ({{v:nb_big}} quarters) {{v:b_rest_big}} and {{v:b_chn_big}}.",
+      "file": "chart_quarters_by_price.csv",
+      "x": "group",
+      "xm": "short",
+      "series": [
+        {"col": "rest_t", "name": "All others"},
+        {"col": "china_t", "name": "China"}
+      ],
+      "yfmt": {"dec": 0, "suffix": " t"}
+    },
+    {
+      "id": "buyers",
+      "type": "bar",
+      "title": "China and Poland made {{v:top2_share}}% of central banks’ net gold purchases from the end of 2021",
+      "sub": "Change in reported gold holdings, tonnes, from December 2021 to each central bank’s latest month (September to November 2026 for most; Uzbekistan July 2026, Iraq August 2026). The twelve largest buyers.",
+      "source": "IMF, International Liquidity (gold reserves by volume, RGV_REVS); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of the twelve largest increases in central banks’ gold holdings from December 2021: China {{v:buy_chn}} tonnes, Poland {{v:buy_pol}}, India {{v:buy_ind}}, Czechia {{v:buy_cze}}, Iraq {{v:buy_irq}}, Turkey {{v:buy_tur}}, Uzbekistan {{v:buy_uzb}}, Qatar {{v:buy_qat}}, Singapore {{v:buy_sgp}}, Egypt {{v:buy_egy}}, Brazil {{v:buy_bra}}, Kyrgyzstan {{v:buy_kgz}}. Net purchases by all reporters were {{v:net_since21}} tonnes.",
+      "file": "chart_top_buyers.csv",
+      "x": "country",
+      "series": [{"col": "change_t", "name": "Change"}],
+      "yfmt": {"dec": 0, "suffix": " t"},
+      "highlight": [0, 1]
+    },
+    {
+      "id": "share",
+      "type": "line",
+      "title": "Gold’s share of the world’s reserves rose from {{v:sh_2021}}% to {{v:sh_2026_9}}% after 2021, almost all of it because of the price",
+      "sub": "Gold at market value as a share of all official reserves, world, %, December of each year and September 2026. Official gold holdings rose {{v:world_t_rise_pct}}% in tonnes over the same span.",
+      "source": "IMF, International Liquidity (RGOLDMV_REVS, TRGMV_REVS, RGV_REVS, world); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Line chart of gold’s share of world official reserves at market value: {{v:sh_2005}}% in December 2005, {{v:sh_2021}}% in December 2021, {{v:sh_2025}}% in December 2025 and {{v:sh_2026_9}}% in September 2026.",
+      "file": "chart_gold_share.csv",
+      "x": "period",
+      "series": [{"col": "gold_share_pct", "name": "Gold share"}],
+      "yfmt": {"dec": 1, "suffix": "%"},
+      "bands": [{"from": "2022-01", "to": "2026-09", "label": "Since 2022"}]
+    }
+  ],
+  "spark": {"file": "chart_gold_share.csv", "x": "period", "col": "gold_share_pct", "name": "Gold, % of world reserves", "fmt": {"dec": 1, "suffix": "%"}},
+  "datasets": [
+    {"file": "table_quarters.csv", "label": "Reported gold purchases by quarter, with the gold price", "note": "2010 to 2026 Q3, CSV"},
+    {"file": "table_change_by_reporter.csv", "label": "Change in gold holdings by central bank since December 2021", "note": "CSV"},
+    {"file": "chart_buyers_by_year.csv", "label": "Purchases by year: China, Turkey and the others", "note": "2019 to 2026, CSV"},
+    {"file": "table_reported_by_year.csv", "label": "Reported purchases by year, with Russia", "note": "2010 to 2025, CSV"},
+    {"file": "table_test_record.csv", "label": "The test’s past record", "note": "2022 to 2026, CSV"},
+    {"file": "chart_gold_share.csv", "label": "Gold’s share of world reserves", "note": "2005 to 2026, CSV"},
+    {"file": "table_cofer_shares.csv", "label": "Currency shares of foreign-exchange reserves", "note": "2016 to 2026, CSV"},
+    {"file": "ext_wgc_estimates.csv", "label": "Industry estimates including unreported buying", "note": "World Gold Council, CSV"},
+    {"file": "raw_imf_il_gold_ounces.csv", "label": "Gold reserves by country, fine troy ounces (IMF)", "note": "monthly from 2005, CSV"},
+    {"file": "raw_imf_pcps_gold_price.csv", "label": "Gold price, US$ an ounce (IMF)", "note": "monthly from 2005, CSV"}
+  ]
+}
