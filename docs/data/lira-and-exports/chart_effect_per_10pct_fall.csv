@@ -1,4 +1,11 @@
-measure,short,change_in_share_pct
-Real lira,Real,4.2
-"Real lira, home demand held constant","Real, home demand fixed",4.6
-Nominal lira,Nominal,-0.2
+specification,short,change_in_share_pct,t_statistic
+"Main: real lira, this year and last, 1998–2025",Main (t 2.4),4.2,2.4
+"Real lira, this year only",This year only (t 1.6),2.1,1.6
+"Real lira, three years",Three years (t 1.4),2.8,1.4
+1998–2008 only,1998–2008 (t 0.4),1.8,0.4
+2009–2025 only,2009–2025 (t 2.4),5.8,2.4
+Home demand held constant,Home demand fixed (t 2.5),4.6,2.5
+Relative export prices (OECD) instead of the real lira,Export prices (t 1.8),7.0,1.8
+"Levels with a trend, 1995–2025",Levels (t 3.4),1.8,3.4
+"Quarterly: exports relative to EU imports, eight quarters","Quarterly, EU (t 1.4)",4.3,1.4
+Nominal lira,Nominal (t 0.3),-0.2,0.3

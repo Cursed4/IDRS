@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-(none)
+- Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 and 2 done. See `ops/current.md`.
 
 ## Analyses: queue
 - Back in the queue (run 25): is the world really trading less, or only trading fewer goods? From the owner's starting list; drafted as world-trade v1 to v14 and moved aside when that piece became a China question. What the drafts found: world exports plus imports of goods and services were 58.7% of world GDP in 2006–08 and 58.4% in 2022–24 (55.0 and 56.3 at constant prices); goods fell in dollars (49.0 to 46.2) and services rose; at constant prices the goods answer turns on Europe's UNCTAD unit-value indices, which its national accounts contradict. A short piece once Eurostat's goods volume indices settle the European question (see below). Code and findings in `_review/world-trade/v14` and git history.
@@ -23,7 +23,6 @@
 - Raised by world-trade (run 22): is China replacing imports, or is it the building slump? China's import volume rose 10.1% from 2019 to 2025 against real GDP +33.1% and investment +20.8%. UN Comtrade (free preview API) or China customs by product: ores and fuels against machinery and parts. Could become the world-trade piece's separating test rather than a new piece.
 - Raised by world-trade (run 22): why do the other economies trade less with each other? At 2015 prices their goods trade with each other fell from 42.3% to 36.3% of their GDP (2006–08 to 2022–24), about 4.2 points of it what China's growth alone predicts on a gravity benchmark; their all-partner ratio fell 46.5 to 43.4 where size predicts flat. Europe's energy shock, nearshoring or measurement? Needs bilateral data (UN Comtrade, intra-EU separately).
 - Raised by world-trade (run 22): how much does the price base change trade-volume stories? On UNCTAD unit-value indices the others' share of the world's goods fall is 47–63% on 2015 prices and 73–80% on 2008 prices (round-10 economist). A methods note on unit values and quality change.
-- Does a weaker lira lift Turkish exports?
 - Who pays when central banks raise rates at the same time?
 - Do countries with variable-rate mortgages feel rate rises faster?
 - Why have central banks been buying so much gold since 2022?
@@ -85,6 +84,10 @@
 
 - Raised by the site-wide check (run 28): did the 2026 oil spike reach shop prices by any route but food commodities? Brent rose 75% from December 2025 to October 2026 and fell back to about 95 dollars in November; US consumer prices for energy-intensive goods (transport-heavy items, FRED CPI components) against food at home would show whether energy has a route to the shelf that the food piece says is closed. Joins the food piece's disproof test; better as its next revision than a new piece.
 - Raised by the site-wide check (run 28): how stale are trade weights in currency indices? The Federal Reserve carries its 2024 trade weights forward into 2025 and 2026 (raw_H10_weights.csv), while China's and Mexico's shares of US trade moved; a methods note comparing the broad dollar index on old and recomputed weights (Census trade by partner, free) would size the error.
+
+- Raised by lira-and-exports (run 29): why did Turkey's export share stop rising after 2022? The OECD's export performance fell 12.0% in 2022–25 where the real-lira rule (fitted to 1998–2022, with its 1.5% a year trend) predicted −0.2%; most of the miss is 2023. Earthquake, domestic boom, tight credit, product mix? Needs goods-only volumes (TurkStat or Eurostat Comext quantities) and sector data.
+- Raised by lira-and-exports (run 29): do other high-inflation economies show the same real-not-nominal pattern? A panel of OECD export performance (XPERF) against BIS real and nominal effective rates for Argentina, Brazil, South Africa, Mexico, Indonesia would judge Turkey's 2–7% against peers (all free: OECD API, FRED BIS series).
+- Raised by lira-and-exports (run 29): does Turkey's tourism respond to the real lira more than its goods? Goods and services split (TurkStat or the balance of payments in the IMF's free data) against the BIS real rate.
 
 ## Companies: queue
 - Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines

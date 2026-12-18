@@ -152,9 +152,9 @@ assert ch(disp_share, 2022, 2025) < 0 and ch(disp_real, 2022, 2025) > 0 and ch(d
 # nominal lira: how much it fell, from displayed index values
 disp_nom = {y: rd(nom[y], 1) for y in YEARS}
 V["nom_2025"] = fmt(nom[2025])
-V["nom_g1525_abs"] = fmt(-ch(disp_nom, 2015, 2025))
+V["nom_g1525_abs"] = fmt(-pct(nom[2015], nom[2025]))
 V["nom_2022"] = fmt(nom[2022])
-V["nom_g2225_abs"] = fmt(-ch(disp_nom, 2022, 2025))
+V["nom_g2225_abs"] = fmt(-pct(nom[2022], nom[2025]))
 # lira per dollar (OECD EXCHUD), yearly average
 V["usd_2015"] = fmt(eo[2015]["EXCHUD"], 2)
 V["usd_2022"] = fmt(eo[2022]["EXCHUD"], 2)
@@ -182,8 +182,11 @@ V["rule_sum"] = fmt(s, 2)
 V["rule_t"] = fmt(abs(s / se), 1)
 eff_real = per10(s)
 V["eff_real"] = fmt(eff_real)
-lo = per10(s + 1.96 * se) if s + 1.96 * se < 0 else 0.0
-hi = per10(s - 1.96 * se)
+T975 = {25: 2.060}            # Student's t, 97.5th percentile, for the main regression's degrees of freedom
+assert len(EST) - 3 in T975
+tc = T975[len(EST) - 3]
+lo = per10(s + tc * se)
+hi = per10(s - tc * se)
 V["eff_real_lo"] = fmt(lo)
 V["eff_real_hi"] = fmt(hi)
 V["resid_sd"] = fmt(math.sqrt(sum(x * x for x in e) / (len(e) - 3)) * 100)
@@ -372,11 +375,121 @@ ys_ = [math.log(P[y]) for y in range(1995, 2009)]
 mx, my = sum(xs) / len(xs), sum(ys_) / len(ys_)
 V["corr_9508"] = fmt(sum((a - mx) * (c - my) for a, c in zip(xs, ys_)) / math.sqrt(sum((a - mx) ** 2 for a in xs) * sum((c - my) ** 2 for c in ys_)), 2)
 
+# ---- v2: specifications table, decomposition, relative export prices, 2019 base, misses, tests
+X = {y: eo[y]["RPXGS"] for y in YEARS}
+Q_ = {y: R[y] / N[y] for y in YEARS}          # relative consumer prices implied by real over nominal
+def spec(years, cols, k):
+    bb, VV, _ = fit(years, cols)
+    ssum = sum(bb[1:1 + k])
+    sse = math.sqrt(sum(VV[i][j] for i in range(1, 1 + k) for j in range(1, 1 + k)))
+    return per10(ssum), abs(ssum / sse)
+specs = []
+specs.append(("Main: real lira, this year and last, 1998–2025", "Main", *spec(EST, real_cols, 2)))
+specs.append(("Real lira, this year only", "This year only", *spec(EST, lambda y: (dl(R, y),), 1)))
+specs.append(("Real lira, three years", "Three years", *spec(EST, lambda y: (dl(R, y), dl(R, y - 1), dl(R, y - 2)), 3)))
+specs.append(("1998–2008 only", "1998–2008", *spec(list(range(1998, 2009)), real_cols, 2)))
+specs.append(("2009–2025 only", "2009–2025", *spec(list(range(2009, LAST + 1)), real_cols, 2)))
+specs.append(("Home demand held constant", "Home demand fixed", *spec(EST, dd_cols, 2)))
+specs.append(("Relative export prices (OECD) instead of the real lira", "Export prices", *spec(EST, lambda y: (dl(X, y), dl(X, y - 1)), 2)))
+# levels with a trend, 1995-2025: log share on a constant, year and log real lira
+A = [(y - 2010, math.log(R[y])) for y in YEARS]
+bl, Vl, _ = ols(A, [math.log(P[y]) for y in YEARS])
+specs.append(("Levels with a trend, 1995–2025", "Levels", per10(bl[2]), abs(bl[2] / math.sqrt(Vl[2][2]))))
+# quarterly: Turkey's exports over EU imports (Eurostat volumes) on eight quarters of the real lira
+qm = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_bis_lira_monthly.csv"))):
+    yy, mm = int(r["month"][:4]), int(r["month"][5:7])
+    qm.setdefault(f"{yy}-Q{(mm - 1) // 3 + 1}", []).append(float(r["RBTRBIS"]))
+RQ = {k: sum(v) / 3 for k, v in qm.items() if len(v) == 3}
+ratio = {k: v["TR_P6"] / v["EU27_2020_P7"] for k, v in q.items() if "TR_P6" in v and "EU27_2020_P7" in v and k in RQ}
+ks = sorted(ratio)
+QX, QZ = [], []
+for i in range(9, len(ks)):
+    QX.append([math.log(RQ[ks[i - j]] / RQ[ks[i - j - 1]]) for j in range(8)])
+    QZ.append(math.log(ratio[ks[i]] / ratio[ks[i - 1]]))
+bq, Vq, _ = ols(QX, QZ)
+sq = sum(bq[1:9]); seq = math.sqrt(sum(Vq[i][j] for i in range(1, 9) for j in range(1, 9)))
+V["q_first"], V["q_last"] = ks[9], ks[-1]
+specs.append(("Quarterly: exports relative to EU imports, eight quarters", "Quarterly, EU", per10(sq), abs(sq / seq)))
+specs.append(("Nominal lira", "Nominal", eff_nom, abs(sn / sen)))
+write_csv("chart_effect_per_10pct_fall.csv", ["specification", "short", "change_in_share_pct", "t_statistic"],
+          [[a, f"{b_} (t {fmt(t_, 1)})", fmt(e_), fmt(t_, 1)] for a, b_, e_, t_ in specs])
+real_specs = [x for x in specs if x[1] != "Nominal"]
+V["n_specs"] = str(len(real_specs))
+V["spec_lo"] = fmt(min(x[2] for x in real_specs))
+V["spec_hi"] = fmt(max(x[2] for x in real_specs))
+V["n_specs_sig"] = str(sum(1 for x in real_specs if x[3] >= 2.0))
+assert all(x[2] > 0 for x in real_specs)
+for a, b_, e_, t_ in specs:
+    key = {"Main": "main", "This year only": "y0", "Three years": "y3", "1998–2008": "p1", "2009–2025": "p2",
+           "Home demand fixed": "dd", "Export prices": "rpx", "Levels": "lev", "Quarterly, EU": "q", "Nominal": "nom"}[b_]
+    V[f"sp_{key}"] = fmt(e_)
+    V[f"sp_{key}_t"] = fmt(t_, 1)
+
+# decomposition: the real change = nominal change + relative-price change; same two-year weight?
+bdc, Vdc, _ = fit(EST, lambda y: (dl(N, y) + dl(N, y - 1), dl(Q_, y) + dl(Q_, y - 1)))
+V["dec_nom"] = fmt(bdc[1], 2)
+V["dec_rel"] = fmt(bdc[2], 2)
+xs_ = [dl(N, y) for y in range(1997, LAST + 1)]
+zs_ = [dl(Q_, y) for y in range(1997, LAST + 1)]
+mx_, mz_ = sum(xs_) / len(xs_), sum(zs_) / len(zs_)
+V["corr_nom_rel"] = fmt(sum((a - mx_) * (c - mz_) for a, c in zip(xs_, zs_)) /
+                        math.sqrt(sum((a - mx_) ** 2 for a in xs_) * sum((c - mz_) ** 2 for c in zs_)), 2)
+assert abs(bdc[1] - bdc[2]) < 0.05
+
+# relative export prices since 2022, and their lira-only path
+xi = {y: X[y] / X[BASE] * 100 for y in YEARS}
+V["rpx_2022"], V["rpx_2025"] = fmt(xi[2022]), fmt(xi[2025])
+V["rpx_g2225"] = fmt(pct(float(V["rpx_2022"]), float(V["rpx_2025"])))
+bx22, _, _ = fit(list(range(1998, 2023)), lambda y: (dl(X, y), dl(X, y - 1)))
+V["rpx_oos_lira"] = fmt(-(math.exp(sum(bx22[1] * dl(X, y) + bx22[2] * dl(X, y - 1) for y in (2023, 2024, 2025))) - 1) * 100)
+
+# from 2019 instead of 2022
+V["share_2019"], V["real_2019"] = fmt(share[2019]), fmt(real[2019])
+V["share_g1925"] = fmt(ch(disp_share, 2019, 2025))
+V["real_g1925"] = fmt(ch(disp_real, 2019, 2025))
+assert ch(disp_share, 2019, 2025) < 0 and ch(disp_real, 2019, 2025) < 0
+V["share_g1925_abs"] = fmt(-ch(disp_share, 2019, 2025))
+V["real_g1925_abs"] = fmt(-ch(disp_real, 2019, 2025))
+
+
+# the 2023-25 miss in per cent of the rule's path, against the largest three-year miss of 1998-2022
+V["oos_miss"] = fmt(-pct(float(V["path_2025"]), float(V["share_2025"])))
+s3 = [sum(e22[i:i + 3]) for i in range(len(e22) - 2)]
+big = max(s3, key=abs)
+V["max_miss3"] = fmt(abs(math.exp(big) - 1) * 100)
+V["max_miss3_dir"] = "above" if big > 0 else "below"
+assert big < 0  # the text says "also below"
+yrs22 = list(range(1998, 2023))
+V["max_miss3_span"] = f"{yrs22[s3.index(big)] - 1}–{yrs22[s3.index(big)] + 2}"
+oos_res = {y: dl(P, y) - (b22[0] + b22[1] * dl(R, y) + b22[2] * dl(R, y - 1)) for y in (2023, 2024, 2025)}
+for y in oos_res:
+    V[f"oos_res_{y}"] = fmt(oos_res[y] * 100)
+assert min(oos_res, key=oos_res.get) == 2023
+V["trend22_2y"] = fmt((math.exp(2 * b22[0]) - 1) * 100)
+
+# test 1 record: two-year share change after every real fall of 8% or more, against the trend alone
+V["trend_2y"] = fmt((math.exp(2 * b[0]) - 1) * 100)
+fall8 = [(y, pct(R[y - 1], R[y]), pct(P[y - 1], P[min(y + 1, LAST)])) for y in range(1997, LAST + 1) if pct(R[y - 1], R[y]) <= -8]
+V["n_fall8"] = str(len(fall8))
+V["n_fall8_pass"] = str(sum(1 for f in fall8 if f[2] > (math.exp(2 * b[0]) - 1) * 100))
+fails8 = [f for f in fall8 if f[2] <= (math.exp(2 * b[0]) - 1) * 100]
+sg = lambda x: ("+" if x > 0 else "−") + fmt(abs(x))
+V["fall8_fail_years"] = ", ".join(f"{f[0]} (real lira {sg(f[1])}%, share {sg(f[2])}% over {f[0] - 1}–{min(f[0] + 1, LAST)})" for f in fails8)
+V["n_2y_gain"] = str(sum(1 for y in range(1996, LAST) if P[y + 1] > P[y - 1]))
+V["n_2y"] = str(len(range(1996, LAST)))
+# test 2: the full-sample rule's residuals since 2023
+res_full = {y: dl(P, y) - (b[0] + b[1] * dl(R, y) + b[2] * dl(R, y - 1)) for y in (2023, 2024, 2025)}
+V["n_res_neg"] = str(sum(1 for v in res_full.values() if v < 0))
+V["ru_base_2023"] = V["tot_2023"]
+V["ru_drop_share23"] = fmt((ru[2023] - ru[2025]) / tot[2023] * 100)
 V["tr_x_h1_abs"] = fmt(-float(V["tr_x_h1"]))
 V["xgsv_g2225_abs"] = fmt(-float(V["xgsv_g2225"]))
 assert float(V["tr_x_h1"]) < 0 and float(V["xgsv_g2225"]) < 0
+
+
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
-for k in ("n_moves", "n_falls", "n_rises", "n_rises_loss", "n_rises_noloss", "n_falls_gain"):
+for k in ("n_moves", "n_falls", "n_rises", "n_rises_loss", "n_rises_noloss", "n_falls_gain", "n_specs", "n_specs_sig", "n_fall8", "n_fall8_pass", "n_res_neg"):
     V[k + "_w"] = WORDS.get(int(V[k]), V[k])
 
 # ------------------------------------------------------------------ write

@@ -4,7 +4,7 @@
     {
       "id": "main",
       "type": "line",
-      "title": "Turkey gained export share while the lira cheapened in real terms, and has lost {{v:share_g2225_abs}}% since the real lira turned up in 2022",
+      "title": "Turkey gained export share while the lira cheapened in real terms; since 2022 the real lira has risen {{v:real_g2225}}% and the share fallen {{v:share_g2225_abs}}%",
       "sub": "Turkey’s export performance (its export volume relative to its markets’ import volume) and the BIS real effective lira (higher = dearer). Indices, 2015 = 100, yearly, 1995 to 2025.",
       "source": "OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rate via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Line chart of Turkey’s export market share and the real lira since 1995, both indexed to 2015 = 100.",
@@ -38,13 +38,12 @@
     {
       "id": "effect",
       "type": "bar",
-      "title": "A 10% real fall in the lira has added {{v:eff_real}}% to Turkey’s export share within two years; a 10% nominal fall, nothing",
-      "sub": "Change in Turkey’s export performance, in per cent, two years after a 10% fall in the BIS effective lira. Regressions on yearly data, 1998 to 2025.",
-      "source": "OECD Economic Outlook No 120 (XPERF, TDDV); BIS effective exchange rates via FRED (RBTRBIS, NBTRBIS); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Bar chart of the two-year change in Turkey’s export share after a 10% fall in the real lira, the real lira with home demand held constant, and the nominal lira.",
+      "title": "Every method gives a 10% real fall in the lira a higher export share within two years, from {{v:spec_lo}}% to {{v:spec_hi}}%; the nominal lira alone, none",
+      "sub": "Change in Turkey’s export performance, in per cent, after a 10% fall in the lira, by method, with each estimate’s t-statistic. Yearly data, 1998 to 2025, unless the label says otherwise; the quarterly estimate uses Eurostat volumes, 1997 to mid-2026.",
+      "source": "OECD Economic Outlook No 120 (XPERF, TDDV, RPXGS); BIS effective exchange rates via FRED (RBTRBIS, NBTRBIS); Eurostat (namq_10_gdp); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of ten estimates of the change in Turkey’s export share after a 10% fall in the lira: nine real-lira methods, all positive, and the nominal lira, close to zero.",
       "file": "chart_effect_per_10pct_fall.csv",
-      "x": "measure",
-      "xm": "short",
+      "x": "short",
       "series": [
         {
           "col": "change_in_share_pct",
@@ -59,7 +58,7 @@
     {
       "id": "since2022",
       "type": "line",
-      "title": "Since 2022 the share has fallen {{v:share_g2225_abs}}%; fitted to earlier years, the rule predicted {{v:oos_pred}}%",
+      "title": "Since 2022 the share has fallen {{v:share_g2225_abs}}%; the rule fitted to 1998–2022 predicted {{v:oos_pred}}%, of which the lira {{v:oos_pred_lira}}%",
       "sub": "Turkey’s export performance, and its path from 2022 predicted by the rule fitted to 1998–2022, with and without the trend gain. Index, 2015 = 100, yearly, 2015 to 2025.",
       "source": "OECD Economic Outlook No 120 (XPERF); BIS via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Line chart of Turkey’s export share from 2015 to 2025 with the paths predicted from 2022 by the real-lira rule, with and without the trend.",
@@ -86,7 +85,8 @@
       "labels": [
         {
           "x": "2022",
-          "s": 0
+          "s": 0,
+          "below": true
         }
       ]
     }
@@ -113,7 +113,7 @@
     },
     {
       "file": "chart_effect_per_10pct_fall.csv",
-      "label": "Effect of a 10% fall",
+      "label": "The effect of a 10% fall, by method",
       "note": "CSV"
     },
     {
