@@ -92,15 +92,26 @@
       "yfmt": {
         "dec": 0,
         "suffix": "%"
-      }
+      },
+      "labels": [
+        {
+          "x": "1996",
+          "s": 0,
+          "below": true
+        },
+        {
+          "x": "2006",
+          "s": 0
+        }
+      ]
     },
     {
       "id": "quarterly",
       "type": "line",
-      "title": "Against EU demand, Turkey’s exports held through 2024, then fell {{v:q_g_2026q2_abs}}% by mid-2026, close to the lira-only rule’s −{{v:ql_g_2026q2_abs}}%",
-      "sub": "Turkey’s export volume over the EU’s import volume, the BIS real lira (higher = dearer) and the quarterly rule’s lira-only path from 2022 Q4 (eight quarters of the real lira, fitted to 1997–2022). Indices, 2022 Q4 = 100, quarterly, 2019 Q1 to 2026 Q2.",
+      "title": "Turkey’s exports kept pace with EU import volume until 2025, then fell to {{v:q_2026q2}} by mid-2026 (2022 Q4 = 100)",
+      "sub": "Turkey’s total export volume over the EU’s import volume (not sales to the EU), the BIS real lira (higher = dearer) and the quarterly rule’s lira-only path from 2022 Q4 (eight quarters of the real lira, fitted to 1997–2022, t {{v:q22_t}}). Indices, 2022 Q4 = 100, quarterly, 2019 Q1 to 2026 Q2.",
       "source": "Eurostat namq_10_gdp (Türkiye P6, EU P7, chain-linked volumes, seasonally adjusted); BIS via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Line chart, 2019 to mid-2026, indices with 2022 Q4 = 100. Turkey’s exports over EU imports stay between {{v:q_min_2324}} and {{v:q_max_2324}} in 2023–24, then fall to {{v:q_2026q1}} in 2026 Q1 and {{v:q_2026q2}} in 2026 Q2. The real lira rises to {{v:qr_2026q2}}. The rule’s lira-only path falls to {{v:ql_2024q4}} by 2024 Q4 and {{v:ql_2026q2}} by 2026 Q2.",
+      "alt": "Line chart, 2019 to mid-2026, indices with 2022 Q4 = 100. Turkey’s total exports over EU imports stay between {{v:q_min_2324}} and {{v:q_max_2324}} in 2023–24, then fall to {{v:q_2026q1}} in 2026 Q1 and {{v:q_2026q2}} in 2026 Q2. The real lira rises to {{v:qr_2026q2}}. The rule’s lira-only path falls to {{v:ql_2024q4}} by 2024 Q4 and {{v:ql_2026q2}} by 2026 Q2.",
       "file": "chart_quarterly_eu.csv",
       "x": "quarter",
       "series": [
@@ -221,11 +232,6 @@
       "file": "raw_eurostat_prices_annual.csv",
       "label": "Producer and consumer prices, Türkiye and the EU",
       "note": "2005 to 2025, CSV"
-    },
-    {
-      "file": "raw_comtrade_tur_partners.csv",
-      "label": "Türkiye’s exports by partner",
-      "note": "US dollars, 2021 to 2025, CSV"
     }
   ]
 }

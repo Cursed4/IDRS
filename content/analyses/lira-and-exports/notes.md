@@ -11,7 +11,7 @@ Does a weaker lira lift Turkish exports? (From the owner's starting list.)
 - CBRT EVDS needs a registered key (not used); TurkStat's data portal redirects (not tried further).
 
 ## Stage reached
-Stage 4 (panel). Round 1 (v1) 7.56, round 2 (v2) 7.56, round 3 (v3) 7.96, round 4 (v4) 7.90, round 5 (v5) 8.04, round 6 (v6) 7.66. Not published; 14 rounds remain under the 20-round rule. v5 and v6 both carry labelling mismatches. The v7 plan, with the evidence computed in run 31 (start-year sweep, producer-price refits, quarterly EU-relative volumes, Comtrade products), is in `ops/current.md`. v4 states the effect (4.2% per 10% real fall, 95% range 0.6–8.0%; export volume with market growth held 4.7%, t 2.6) and the lira's part of the 2022–25 fall with its range (−4.6%, 95% range +1.4% to −10.2%). The plan for v5 is in `ops/current.md`.
+Stage 4 (panel). Rounds 1–8: 7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70. Not published; 12 rounds remain under the 20-round rule. v8 leads with the effect (about 4% per 10% real fall, 95% range 0.6–8.0%; 3.2–6.3% across start years 1996–2010; post-2009) and calls the lira's part of the 2022–25 loss unmeasured (27–77% by start year; 11–99% on producer-price refits). v7's claim that the 2023 loss lay outside the EU was dropped (round 7's economist: total exports over EU imports cannot locate a loss). v8's "lagged cost squeeze" (product split in dollars; exports over EU import volume −0.7%, −1.4%, −5.4%, −14.4% against 2022 in 2023, 2024, 2025, H1 2026) was marked "not contradicted at best" in round 8, partly against the page's own lag evidence. Plan for v9 in `ops/current.md` (Comext shares by chapter first).
 
 Earlier: v2 changed the claim: the real lira has come with a modestly higher share (1.8–7.0% across nine methods, main 4.2%) and explains only part (4.6 points) of the 12.0% fall since 2022. The plan for v3 is in `ops/current.md`.
 
@@ -23,6 +23,8 @@ Earlier: v2 changed the claim: the real lira has come with a modestly higher sha
 - Russia: $10.9bn (2023) to $6.7bn (2025), 1.6% of 2022 exports.
 
 ## Open issues
+- Run 32: v8 mismatches to fix (vehicles 37.0%, machinery 20.0% from unrounded values; steel's fall all in 2023, partly regained). The sixteen-quarter quarterly fit (2.3% after eight quarters, 0.6% after sixteen, to 2022 Q4) argues against a long lira lag.
+- Run 32: Comext (EU imports by chapter and partner, value and kg) is the next data to try: volume shares by product, and Chinese diversion into Europe.
 - Run 31: the 2022–25 attribution is not identified (27% to 77% by start year; 11% to 99% on producer-price refits). Quarterly Eurostat data show no 2023 break against EU demand; the fall against the EU comes from late 2025. Lead v7 with the effect and this finding.
 - Run 31: the producer-price approximation uses the EU's prices for all partners (with partners' ratio held flat it rises 4.6%, not 15.2%).
 - Comparison exporters' XPERF and real rates are on the page since v5 and v6; their slopes split country by country (Korea and Italy carry the pooled 1.5%).

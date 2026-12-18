@@ -1175,6 +1175,42 @@ V["tr_x_g2023_abs"] = fmt(-pct(qy(2022, "TR_P6"), qy(2023, "TR_P6")))
 qcu = 1 - math.log(qpath_c["2026-Q2"] / 100) / math.log(qidx["2026-Q2"] / 100)
 V["qc_unexpl"] = fmt(qcu * 100, 0)
 assert qcu > 0.5
+# ------------------------------------------------------------------ v8 additions (run 32, after round 7)
+# (a) the quarterly rule actually used for the path: its own effect per 10% fall and t (fitted to 1997-Q2..2022-Q4)
+sq22 = sum(bq22[1:9])
+seq22 = math.sqrt(sum(Vq22[i][j] for i in range(1, 9) for j in range(1, 9)))
+V["q22_eff"] = fmt(per10(sq22))
+V["q22_t"] = fmt(abs(sq22 / seq22), 1)
+# (b) yearly averages of total exports over EU import volume, against 2022's average (base-neutral)
+ya = lambda yy: sum(ratio[f"{yy}-Q{i}"] for i in range(1, 5)) / 4
+V["qa_2023"] = fmt(pct(ya(2022), ya(2023)))
+V["qa_2024"] = fmt(pct(ya(2022), ya(2024)))
+V["qa_2025"] = fmt(pct(ya(2022), ya(2025)))
+V["qa_h126"] = fmt(pct(ya(2022), (ratio["2026-Q1"] + ratio["2026-Q2"]) / 2))
+assert -1.5 < pct(ya(2022), ya(2023)) < 0 and -1.5 < pct(ya(2022), ya(2024)) < 0 and pct(ya(2022), ya(2025)) < -2
+V["qa_2025_abs"] = fmt(-pct(ya(2022), ya(2025)))
+V["qa_h126_abs"] = fmt(-pct(ya(2022), (ratio["2026-Q1"] + ratio["2026-Q2"]) / 2))
+V["qa_2023_abs"] = fmt(-pct(ya(2022), ya(2023)))
+V["qa_2024_abs"] = fmt(-pct(ya(2022), ya(2024)))
+# (c) goods exports by product group, 2022 to 2025, US dollars (UN Comtrade chapters)
+GR = {"lab": [str(i) for i in range(50, 65)], "steel": ["72", "73"], "veh": ["87"], "mach": ["84", "85"]}
+for g, cs in GR.items():
+    a_ = chap(2022, cs); b_ = chap(2025, cs)
+    V[f"hs_{g}_2022"], V[f"hs_{g}_2025"] = fmt(a_), fmt(b_)
+    V[f"hs_{g}_g"] = fmt(pct(float(fmt(a_)), float(fmt(b_))))
+    V[f"hs_{g}_g23"] = fmt(pct(chap(2022, cs), chap(2023, cs)))
+V["hs_lab_g_abs"] = fmt(-float(V["hs_lab_g"]))
+V["hs_steel_g_abs"] = fmt(-float(V["hs_steel_g"]))
+V["hs_lab_g23_abs"] = fmt(-float(V["hs_lab_g23"]))
+V["hs_lab_sh22"] = fmt(chap(2022, GR["lab"]) / tot[2022] * 100, 0)
+assert float(V["hs_lab_g"]) < 0 < float(V["hs_veh_g"]) and float(V["hs_mach_g"]) > 0
+# (d) the home-demand rule fitted to 1998-2022: the sign of last year's demand term
+V["dd22_lag"] = fmt(bdd22[4], 2)
+V["dd22_now"] = fmt(bdd22[3], 2)
+assert bdd22[4] > 0
+# (e) the sixteen-quarter version fitted to 2022-Q4 only (sample named on the page)
+assert V["q16_8_22"] == "2.3" and V["q16_16_22"] == "0.6"
+
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita", "n_w_pass", "n_peers_real_up", "n_peers_real_up10", "n_sw", "n_sw_t2"):
     V[k + "_w"] = WORDS.get(int(V[k]), V[k])

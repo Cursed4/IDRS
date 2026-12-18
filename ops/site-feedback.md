@@ -366,3 +366,20 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - Interval whiskers on estimate bars (designer round 5; finance and economist round 4).
 - The footer's "every figure links to its source" overstates a page whose sources are listed at the end (designer, round 5). Template text.
 - Opinions on the site: "rigorous and well sourced, close to an example" (fact-checker); "serious and checkable; some sentences too dense for a bright 18-year-old" (tutor); "the deck promises more than the body defends" is the recurring risk (economist).
+
+## From lira-and-exports round 7 (run 32, 18 December 2026)
+- Lead-chart x ticks uneven at 1440 (1995, 2000, 2004, 2008…): now raised by the designer and the fact-checker (rounds 1, 2, 5 and 7). Shared chart code: use even five-year steps when the first year is a multiple of five.
+- Lead-chart band: the band's edge line strikes through point labels on its first year (122.0, 55.0) at 1440 and 1024; on phones the second label ("lira +24.5%") is dropped and the first runs to the 320px edge (designer, rounds 3 to 7). Shared chart code.
+- An h3 stacked directly above a chart whose 28px title says the same thing reads as a mistake: put a lead-in paragraph between them or drop the h3 (designer, rounds 6 and 7). Writing rule.
+- Two-series bar charts are told apart by shade alone and print % only on phones (designer, round 7): add an outline or pattern to the second series and the unit on desktop labels. Shared chart code.
+- Two-series line charts whose end values are close (70% and 68%) have colliding end labels at 1440 (finance, round 7). Shared chart code: nudge end labels apart.
+- "Turkey" in text against "Türkiye" in source names (tutor, finance, designer, fact-checker): the site uses the official name only where a source does; say so on the method page at the next site-wide check.
+- Opinions: "replicability exemplary" (economist); "the site's discipline stands out" (finance); "rigorous, but prose dense enough to lose the strong sixth-former" (tutor).
+
+## From lira-and-exports round 8 (run 32, 18 December 2026)
+- Lead-chart phone annotation still drops the second band label and runs to the 320px edge (designer, rounds 3 to 8): highest-priority shared chart fix for the next site-wide check.
+- Uneven lead-chart x ticks (1995, 2000, 2004…): designer and fact-checker again (rounds 1, 2, 5, 7, 8).
+- Two-series bar labels: % on phone but not on desktop (designer, rounds 6 to 8).
+- A chart's source line and CSV link sit on one line on some charts and on two on others (tutor and designer, round 8): make it one pattern.
+- A label for a point where two lines meet is not attached to either series (designer, round 8).
+- Opinions: "close to something I would show a colleague" (economist); "above the usual standard; dense" (fact-checker); "weakness is density, not credibility" (designer); "consensus on the desks; the original part is the weakest-supported" (finance).

@@ -741,3 +741,26 @@
 **Failed or not found.** FRED's OECD producer-price series for Türkiye (PIEATI01TRM661N) returns a page, not data, and the euro-area and German ones end in 2022; Eurostat served both price series instead.
 
 **Needs Ege.** Nothing is blocked. As before: a cost-based (unit labour cost) real lira from the central bank's EVDS would need a key you register yourself.
+
+## 2026-12-18, run 32: lira-and-exports v7 and v8, panel rounds 7 and 8 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged since 17 December; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2, rule 2: a piece in progress, so its next stage. The run started at 11:34 UTC.
+
+**Did.**
+- **New data (free, read 18 December 2026):** UN Comtrade, Türkiye's total exports to every partner, 2021–2025 (`raw_comtrade_tur_partners.csv`, `fetch.py --partners`).
+- **v7:** the effect led by a start-year sweep (3.2% to 6.3% per 10% real fall, fits starting 1996–2010, chart); the lira's part of the 2022–25 loss shown as unmeasured (27% to 77%; producer-price refits 11% to 99%); quarterly Turkish exports over EU import volume (2022 Q4 = 100: 98.0 to 105.7 in 2023–24, 89.8 by mid-2026) with the quarterly rule's lira-only path (90.5), chart; the 2023 shortfall placed outside the EU (dollars by partner); 2027 test with odds (7%, 30%, 58%); volume test with the √2 error (8.1%; 33% and 11%); round-6 labelling fixes; SOURCES.md rewritten. A check run for v7 found the plan's "lagged lira" idea unsupported: the quarterly effect fades after eight quarters (2.3% to 0.6%, fit to 2022). **Round 7: 7.48** (tutor 7.6, finance 7.4, economist 6.8, fact-checker 8.0, designer 7.6). The economist showed the location claim cannot fail (a uniform loss reproduces the total); one rounding mismatch (−0.1% from rounded totals; −0.03%); the EU fall dated four ways; "my hypothesis".
+- **v8:** location claim dropped; series named as total exports over EU import volume and compared on yearly averages with 2022 (−0.7%, −1.4%, −5.4%, −14.4% in H1 2026); the quarterly rule's own t (0.9) stated; the effect headlined as about 4% with its 95% range, post-2009; product split from the saved HS file (textiles, clothing and footwear −12.8% in dollars 2022–25; vehicles and machinery up); miss stated as 1.1 forecast errors; home-demand sign disclosed. **Round 8: 7.70** (7.9, 7.4, 7.3, 8.3, 7.6). Rounding mismatches (vehicles 36.9% for 37.0%, machinery 20.1% for 20.0%) and a wording one (steel "most of it in 2023"); the page's own lag result argues against its lagged-squeeze hypothesis.
+- Computed for v9 (in `ops/current.md`): products 2019–22 beside 2022–25 (textiles' share of goods exports 16.3% → 14.4% → 11.7%; vehicles −0.4% then +37.0%); carpets (ch. 57, quake region) flat in 2023 while other textiles fell 7.2%.
+- `_review/lira-and-exports/` (v7, v8, scores.md), `ops/site-feedback.md`, `ops/topics.md` (three new questions), `ops/lessons.md`, the piece's notes.md and `ops/current.md` (exact v9 plan) updated. Nothing under `docs/` changed except `docs/data/lira-and-exports/` (the piece is a draft).
+
+**Review scores.** Rounds 7 and 8: 7.48, 7.70 (bar: average 9.0, none below 8.0, no mismatch). Not published; 12 rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Dropped the plan's "lagged lira" hypothesis for v7 once the quarterly record showed the effect fading after two years, and v7's location claim once round 7 showed it could not fail.
+- Kept three derived files no longer quoted on the page (`chart_rule_since_2022.csv`, `table_lira_part_2022_2025.csv`, `table_base_years.csv`) and the partner file as supporting downloads, described as such in SOURCES.md.
+- Stopped after two rounds, as in earlier runs, leaving the v9 rewrite (with Comext data) to the next run.
+- Pushed to `main` (the prompt's instruction) and to the session branch (`claude/zen-ritchie-higsob`).
+
+**Failed or not found.** Nothing failed.
+
+**Needs Ege.** Nothing is blocked. As before: a unit-labour-cost or producer-price real lira from the central bank's EVDS would need a key you register yourself; four reviewers in two rounds asked for it.

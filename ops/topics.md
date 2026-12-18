@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 6 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66). See `ops/current.md`.
+- Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 8 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70). See `ops/current.md`.
 
 ## Analyses: queue
 - Back in the queue (run 25): is the world really trading less, or only trading fewer goods? From the owner's starting list; drafted as world-trade v1 to v14 and moved aside when that piece became a China question. What the drafts found: world exports plus imports of goods and services were 58.7% of world GDP in 2006–08 and 58.4% in 2022–24 (55.0 and 56.3 at constant prices); goods fell in dollars (49.0 to 46.2) and services rose; at constant prices the goods answer turns on Europe's UNCTAD unit-value indices, which its national accounts contradict. A short piece once Eurostat's goods volume indices settle the European question (see below). Code and findings in `_review/world-trade/v14` and git history.
@@ -23,6 +23,9 @@
 - Raised by world-trade (run 22): is China replacing imports, or is it the building slump? China's import volume rose 10.1% from 2019 to 2025 against real GDP +33.1% and investment +20.8%. UN Comtrade (free preview API) or China customs by product: ores and fuels against machinery and parts. Could become the world-trade piece's separating test rather than a new piece.
 - Raised by world-trade (run 22): why do the other economies trade less with each other? At 2015 prices their goods trade with each other fell from 42.3% to 36.3% of their GDP (2006–08 to 2022–24), about 4.2 points of it what China's growth alone predicts on a gravity benchmark; their all-partner ratio fell 46.5 to 43.4 where size predicts flat. Europe's energy shock, nearshoring or measurement? Needs bilateral data (UN Comtrade, intra-EU separately).
 - Raised by world-trade (run 22): how much does the price base change trade-volume stories? On UNCTAD unit-value indices the others' share of the world's goods fall is 47–63% on 2015 prices and 73–80% on 2008 prices (round-10 economist). A methods note on unit values and quality change.
+- Raised by the lira piece (run 32): did Chinese goods diverted from the US crowd Turkish clothing and steel out of Europe in 2025–26? Eurostat Comext: EU extra-EU imports by chapter and partner (value and kg), Turkey's and China's shares, 2019–2026.
+- Raised by the lira piece (run 32): why did Turkey's car exports rise 37% in dollars (2022–25) while its clothing exports fell 16%? Supply-chain integration with EU carmakers against price-sensitive goods; a sector piece once Comext volumes are on file.
+- Raised by the lira piece (run 32): does a country's export response to its real exchange rate depend on what it sells? Pooled slopes for seven peers are a third of Turkey's, and four of seven single-country slopes are near zero; product mix (labour-intensive share) as the explanation, OECD and Comtrade data.
 - Who pays when central banks raise rates at the same time?
 - Do countries with variable-rate mortgages feel rate rises faster?
 - Why have central banks been buying so much gold since 2022?

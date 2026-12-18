@@ -131,3 +131,46 @@ Main points:
 - **Designer:** the two moves tables cost 2.5 phone screens (replace with a sentence and the CSV); h3s echo the chart titles below them; peers chart: Turkey not distinguished, no % on desktop labels, three-line title; lead band label runs into the margin on phones and drops "real lira +24.5%"; attribution table wraps badly at 320 (year ranges break, long row labels). 19 phone screens at 390.
 
 Lesson: two rounds in a row the attribution claim was the weak point; each tighter wording ("a quarter to two-thirds", "at most two-thirds") was broken by a new sweep. v7 should lead with the effect and present the 2022–25 attribution as an openly wide range, with new evidence on 2023 (quarters, products) rather than a bound.
+
+## Round 7 (18 December 2026, run 32, v7)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.4 |
+| Sceptical academic economist | 6.8 |
+| Fact-checker | 8.0 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.48** |
+
+Not published. No figure wrong against the data (about 45 recomputed by the fact-checker; every regression rebuilt by the economist). **Mismatch (blocking):** "those to everywhere else changed by −0.1%" was computed from rounded dollar totals not shown on the page (unrounded −0.03%). Wording problems all five found: the EU fall dated four ways ("from 2025", "late 2025", "held through 2024", "nothing was lost"; 2025 Q2 was already 96.7); "my hypothesis" (first person, against the site rule); causal verbs in the strip's claim; "over sixteen quarters 3.0% against 3.5% over eight" beside a bar of 4.3% for eight quarters (different fits; full sample, so not "in the past"); "two years late" (one to two); "run 32" and "not on the page since run 32" process notes in Sources and SOURCES.md.
+
+Main points:
+- **Economist (the new claim cannot fail):** the quarterly ratio divides Turkey's exports to everyone by EU imports. A uniform 4.4% loss of share in every market gives total exports −2.3%, exactly what was observed, so "sales against EU demand did not fall" and "the 2023 loss sits outside the EU" are not tested by it; only the dollar split bears on location, and it mixes gold (+$3.4bn) and steel prices. The quarterly rule behind the lira-only path, fitted to 1997–2022, has t 0.9 and missed by about 6 points for eight quarters; it "matches" only without its trend (57% unexplained with it). The 3–6% range is 15 overlapping fits; the effect is a post-2009 one (1998–2008: 1.8%, t 0.4). Home-demand rule: lagged demand +0.39, so it cannot detect crowding-out.
+- **Tutor:** the same mislabelling; the quarterly "match" is post hoc; plainer terms and a worked example of "the lira's part".
+- **Finance:** the same; test sector rivals with the saved HS-chapter file (labour-intensive 61–64 against autos and metals); say the 2022–25 miss is only about 1.1–1.3 forecast errors; dollar values flatter the EU (euro rose in 2023).
+- **Fact-checker:** see mismatches; table_lira_part's producer-price column (consumer-price slopes) disagrees with the page's refitted 11–99%.
+- **Designer:** title figures not on charts (27% and 77% on the sweep; −10.2% and −9.5% on the quarterly); lead band's edge strikes through 122.0 and 55.0, phone drops "+24.5%" and cuts "export share"; uneven x ticks on the lead (1995, 2000, 2004 …); h3s stacked over chart titles that say the same; peers chart told apart by shade only, no % on desktop (suggests a scatter); evidence should carry the main estimate and its 95% range; 17 phone screens at 390.
+
+v8 (same run) answered: location claim dropped; series named "total exports over EU import volume" everywhere and compared on yearly averages against 2022 (−0.7%, −1.4%, −5.4%, −14.4% in H1 2026); quarterly rule's own t (0.9) stated and "consistent with, does not show"; effect headlined as about 4% with its 95% range, post-2009; product split from the HS file (textiles, clothing and footwear −12.8% in dollars 2022–25, vehicles +36.9%, machinery +20.1%) as the new evidence for a lagged cost squeeze (lira or wages, not separated); the miss stated as 1.1 forecast errors; home-demand sign disclosed; first person and causal verbs removed; process notes removed; sweep labels at 1996 and 2006.
+
+## Round 8 (18 December 2026, run 32, v8)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.9 |
+| Finance professional | 7.4 |
+| Sceptical academic economist | 7.3 |
+| Fact-checker | 8.3 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.70** |
+
+Not published. About 40 figures recomputed by the fact-checker and every regression rebuilt by the economist: no figure wrong against the data. **Mismatches (blocking):** "vehicles rose 36.9%" and "machinery 20.1%" were computed from rounded dollar totals the page does not show (raw 37.0% and 20.0%; tutor, fact-checker, economist); "Iron and steel fell 19.0%, most of it in 2023" (the 2023 fall alone was 25.0%, partly regained since); "the losses were in labour-intensive goods" while steel lost slightly more dollars ($4.83bn against $4.71bn); "when its price fell" has no price series on file (economist).
+
+Main points:
+- **Economist and fact-checker (the logic runs the wrong way):** the sixteen-quarter result (2.3% after eight quarters, 0.6% after sixteen) is evidence against a lagged lira effect, yet it was used against the rival. On the OECD share and on textiles' dollars the biggest fall was 2023, so "deepened from 2025" holds only for exports over EU imports, and about half of the 2026 drop in that ratio is EU imports rising. Product split cannot separate the squeeze from a vehicle-supply rebound (vehicles −0.4% in 2019–22 while total exports rose 40%), a long textile decline (share of goods exports 16.3% to 14.4% in 2019–22, while the lira cheapened) or Chinese diversion into Europe (untested; needs Eurostat Comext by partner and chapter). Show 2019–22 beside 2022–25. Strip should carry 11–99% with 27–77%, say neither disproof test can decide, and state the peers' implication (Poland +27.5% real, +6.2% share; four of seven single-country slopes near zero): causes specific to Turkey. Lead headline uses the extreme base; give 2019 too (real lira −7.2%, share −3.7%, rule +4.6%).
+- **Finance:** the February 2023 earthquake hit textile and carpet centres: test chapter 57 against other textile chapters, 2022–23 (data on file); textiles' 2022 level was a post-pandemic high ($29.5bn in 2019); dollar values cannot show share: use Turkey's share of EU extra-EU imports by chapter (Comext) or TurkStat volume indices; CBRT PPI and ULC real rates.
+- **Tutor:** the 14% luck figure treats seven overlapping falls as independent (count by episode: 3 of 4, or drop); put the peers' implication in the argument; draw the t 0.9 path with a caveat in its label; one worked example; claim says "since 2009" beside 1998–2025 evidence.
+- **Designer:** lead chart on phones still drops "+24.5%" and runs to 318px at 320; four-line lead subtitle; quarterly text quotes changes against the 2022 average while the chart is on 2022 Q4 (use one base); uneven lead ticks; 17.3 phone screens at 390; peers desktop labels lack %; name the fit years of the 4.3% bar and the 3.2% path; the sweep's 77% label sits where both lines meet.
+
+Lesson: dropping a claim that could not fail (v7's location) and replacing it with a softer story (v8's lagged squeeze) raised the average by 0.2 but the economist again found the page's own evidence against the timing. v9 should present the post-2022 loss as Turkey-specific and open, state which evidence cuts against each story, and bring in new data (Comext shares by chapter) rather than re-word.
