@@ -1,0 +1,306 @@
+Analysis  Currencies
+
+Does a weaker lira lift Turkish exports?
+
+Modestly. A 10% fall in the real lira has come with about 4% more export share within two years. Since 2022 Turkey has lost more than a third of its share of the clothing the EU buys from outside the EU, in almost every product line and by far more than its rising prices predict.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026.
+
+Since 2022 the real lira has risen 24.5% and Turkey’s export share has fallen 12.0%
+
+Turkey’s export performance (its export volume relative to its markets’ import volume) and the BIS real effective lira (higher = dearer). Indices, 2015 = 100, yearly, 1995 to 2025. Fitted to 1998–2022, the rule expected −0.2% for the share in 2022–25.
+
+export share−12.0%
+lira +24.5%
+40
+60
+80
+100
+120
+140
+1995
+2000
+2004
+2008
+2012
+2016
+2020
+2025
+122.0
+55.0
+Export share
+107.4
+Real lira
+68.5
+Source: OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rate via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+A 10% real fall in the lira has come with about 4% more export share within two years. Since 2022 Turkish clothing has lost EU share far beyond what its rising relative price predicts. Hypothesis: a continuing loss of Turkish supply or orders that price does not capture.
+
+Evidence
+
+Share after a 10% real fall: +4.2% (95% range 0.6% to 8.0%). EU clothing, 2022–25: share by weight −37.3%; predicted from its price, −4.1% to −21.1%. Where its relative price did not rise (6.0% of sales), its share by value fell 36.6%.
+
+Strongest objection
+
+2022 is a flattering base: Asian freight was dear, Turkey’s share high.
+
+Reply: From 2019 the share by weight is down 29.2%, against 2.9% to 15.5% predicted, though from that base price lines up better across products.
+
+What would disprove it
+
+In 2026’s full-year figures (February 2027), Turkey’s share by value holding (down less than 5%) where its relative price did not rise, or falling clearly more where it rose more (slope −0.5 or steeper, t 2 or more).
+
+The short answer
+
+From 1998 to 2025 a 10% fall in the real lira, measured against Turkey’s trading partners’ currencies and prices, came with a 4.2% higher share of Turkey’s export markets within two years (95% range 0.6% to 8.0%), mainly in the years since 2009. Nominal falls have come with no gain once inflation caught up.
+
+From 2022 to 2025 the real lira rose 24.5% and Turkey’s export share fell 12.0%. In its largest market, the EU, the sharpest loss is in clothing: Turkey’s share of the EU’s clothing imports from outside the EU fell from 9.83% to 6.16% by weight. Its clothing became dearer against rivals’, but on Turkey’s own record that predicts a fall of 4.1% to 21.1%, not 37.3%, and the loss spans almost every product line, including those where its price did not rise. The hypothesis here is a loss of Turkish supply or orders that price does not capture; the files cannot say whether factories closed or buyers moved.
+
+Background
+
+The lira cost 2.72 to the dollar on average in 2015, 16.56 in 2022 and 39.49 in 2025. Such falls help exporters only if domestic prices and wages do not catch up. From 2023 the lira kept falling, but more slowly than Turkish prices rose, so in real terms it became dearer. The EU took 44% of Turkey’s goods exports in 2025 (UN Comtrade).
+
+Two terms recur. The rule is a regression of each year’s change in a share on that year’s and the previous year’s change in the real lira, with a constant for the share’s own trend. A t-statistic is an estimate divided by its standard error: 2 or more is the usual bar against chance.
+
+Findings
+The share and the real lira have moved in opposite directions since 2009
+
+From 2009 to 2025 the correlation of their yearly changes is −0.52. Before that both rose: from 1995 to 2008 the real lira went from 70.2 to 116.1 and the share from 63.2 to 75.5. That catch-up is why the rule carries a constant. Fitted to 1998–2022, the rule expected almost no change in the share for 2022–25 (−0.2%): the dearer lira’s pull down was offset by the trend.
+
+A 10% real fall: about 4% more share within two years
+
+The main estimate, 4.2%, has a t-statistic of 2.4. The eight methods in the chart give 1.8% to 5.8%; they share most of their data. Fits starting in each year from 1996 to 2010 give 3.2% to 6.3%. The effect belongs to the later years: fitted to 1998–2008 the estimate is 1.8% (t 0.4), to 2009–2025 5.8% (t 2.4). Without 2018 and 2021, the two currency crises, it is 3.3% (t 1.6), so its strength rests on those years.
+
+Every method gives a 10% real fall in the lira a higher export share or volume, 1.8% to 5.8%; the nominal lira alone, none
+
+Change in Turkey’s export performance, in per cent, after a 10% fall in the lira, by method, with each estimate’s t-statistic; the main estimate is dark. Two years after the fall unless the label says otherwise (three years; levels: lasting). Yearly data, 1998 to 2025 (levels: 1995 to 2025); the quarterly estimate uses Eurostat volumes, 1997 to mid-2026.
+
+−2%
+0%
+2%
+4%
+6%
+4.2%
+Main
+t 2.4
+2.8%
+Three years
+t 1.4
+1.8%
+1998–08
+t 0.4
+5.8%
+2009–25
+t 2.4
+4.6%
+Home demand
+t 2.5
+1.8%
+Levels
+t 2.8
+4.7%
+Export
+volume
+t 2.6
+4.3%
+Quarterly,
+EU
+t 1.4
+−0.2%
+Nominal
+t 0.3
+Source: OECD Economic Outlook No 120 (XPERF, XGSV, XMKT, TDDV); BIS effective exchange rates via FRED (RBTRBIS, NBTRBIS); Eurostat (namq_10_gdp); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+On export volume, with market growth as a separate variable, the estimate is 4.7% (t 2.6). Part of the gain fades: over three years it is 2.8%. The nominal lira alone predicts nothing (−0.2%, t 0.3): in 13 of the 27 years since 1996 in which it fell, Turkish inflation offset the fall fully.
+
+In the EU since 2022, Turkey has sold dearer and lighter, and lost most in clothing
+
+Weighting each product chapter by Turkey’s euro sales in it in 2022, Turkey’s share of the EU’s imports of goods other than fuels fell 8.6% by weight from 2022 to 2025 and rose 7.3% by value: it sold fewer kilos at higher prices relative to rivals. That holds from 2022 only. From 2019, on 2019 weights, the share rose both ways (4.5% by weight, 13.1% by value).
+
+In 2022–25 Turkey’s EU shares fell most in clothing, by weight (−37.3%) and by value (−26.0%); overall they fell by weight and rose by value
+
+Change from 2022 to 2025 in Turkey’s share of the EU’s imports from outside the EU, by weight and by value, in per cent, by product group (HS chapters 61–63, 50–60, 72–73, 84–85, 87); the last pair weights every chapter except fuels by Turkey’s 2022 euro sales.
+
+By weight
+By value
+
+−40%
+−20%
+0%
+20%
+40%
+−37.3%
+−26.0%
+Clothing and
+household textiles
+−4.3%
+−1.7%
+Fibres, yarn,
+fabrics, carpets
+3.2%
+3.6%
+Iron and steel
+−14.4%
+10.5%
+Machinery,
+electrical
+1.4%
+33.1%
+Vehicles
+−8.6%
+7.3%
+All goods except
+fuels (weighted)
+Source: Eurostat Comext DS-045409 (imports of the 27 EU members, euros and 100 kg); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+Clothing and household textiles lost share both ways: by weight from 9.83% to 6.16%, by value from 11.48% to 8.50%. Turkish clothing cost €18.80 a kilo in the EU in 2022 and €20.39 in 2025 (+8.5%), while other suppliers, China aside, cut theirs from €15.94 to €14.33 (−10.1%; −8.1% holding their 2022 mix of countries fixed). Turkey’s premium per kilo over them went from 17.9% to 42.3%, the highest since the series begins in 2005.
+
+Since 2022 Turkish clothing’s price per kilo has risen 20.7% against rivals’ and its share of the EU’s clothing imports by weight has fallen 37.3%
+
+Clothing and household textiles (HS 61–63). Turkey’s share of the EU’s imports from outside the EU by weight, and its euro price per kilo relative to that of other non-EU suppliers except China (1 + premium). Indices, 2022 = 100, yearly, 2005 to 2025.
+
+60
+80
+100
+120
+140
+2005
+2008
+2010
+2012
+2014
+2016
+2018
+2020
+2022
+2025
+Relative price
+120.7
+Share by weight
+62.7
+Source: Eurostat Comext DS-045409 (imports of the 27 EU members, euros and 100 kg); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+Clothing lost far more than its price predicts
+
+How much share should such a price rise cost? On Turkey’s record before 2022, little. A 1% rise in its relative price has gone with a fall in its share by weight of 0.22% to 1.26%, depending on the method (yearly changes, with last year’s change added, or levels with a trend) and the start year (2005 to 2010; every fit ends in 2022). Applied to 2022–25 that predicts a fall of 4.1% to 21.1%. Matching 37.3% needs about 2.5. The shortfall grew each year: the simplest rule (yearly changes, 2006–22) fell short by 0.7, 1.9 and 3.4 times its usual yearly error (5.8%) in 2023, 2024 and 2025; its largest shortfall in 2006–22 was 1.9.
+
+Two other measures agree. Across the 13 other largest suppliers, a 1% rise in relative price went with about 0.5% less share in 2022–25 (t 1.5, a loose fit), which predicts −8.4% for Turkey. And the loss does not follow price product by product: across 262 six-digit product lines covering all of Turkey’s 2022 clothing sales, its share by value fell 20.5% to 25.1% whether its relative price rose by under 10% or by over 30%, and by 36.6% in the 53 lines where it did not rise.
+
+Turkey’s clothing lost 20.5% to 36.6% of its EU share by value in 2022–25 in every band of price change, most where its price did not rise
+
+Change from 2022 to 2025 in Turkey’s share of the EU’s clothing imports from outside the EU, by weight and by value, in per cent, for 262 six-digit product lines grouped by how much Turkey’s price per kilo rose against rivals’ (all suppliers outside the EU except Turkey and China). Each group’s lines are weighted by Turkey’s 2022 euro sales.
+
+By weight
+By value
+
+−60%
+−40%
+−20%
+0%
+−36.9%
+−36.6%
+No rise (53 lines, 6%
+of sales)
+−28.5%
+−20.5%
+0–10% (22 lines, 11%
+of sales)
+−36.2%
+−25.1%
+10–20% (31 lines, 20%
+of sales)
+−39.3%
+−24.2%
+20–30% (44 lines, 38%
+of sales)
+−45.4%
+−24.8%
+Over 30% (112 lines,
+26% of sales)
+Source: Eurostat Comext DS-045409 (imports of the 27 EU members by HS6 line, euros and 100 kg); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+China took the kilos: its share by weight rose 3.63 points to 35.68%, as Turkey’s fell 3.67 points. But suppliers near the EU did not suffer alike: Morocco, Tunisia and Egypt together went from 3.59% to 3.35% (−6.7%), and among suppliers other than China, Turkey’s share fell from 14.5% to 9.6%. Every supplier’s share and price are in the supplier table.
+
+The overall loss since 2022 cannot be split
+
+The OECD share fell from 122.0 in 2022 to 107.4 in 2025 (2015 = 100), Turkey’s largest three-year fall since 1995. How much of it the lira explains depends on the years fitted: 27% to 77% by start year (CSV). Of seven exporters compared, three also became over 10% dearer in real terms in 2022–25; their shares moved +6.2% to −5.7%, Turkey’s −12.0%. From 2019 Mexico’s and Italy’s shares fell 7.4% and 6.0%, Turkey’s 3.7% (CSV).
+
+The argument
+
+The data support a narrow version of the exporters’ case: a lira cheaper after inflation has come with a few per cent of market share within two years, part of which fades, and the effect leans on two crisis years.
+
+The years since 2022 show the reverse side, but not only price. In the EU, Turkish exporters charged more relative to rivals and sold fewer kilos, as a dearer lira would predict, and outside clothing their sales by value held up. Clothing is different. Its loss, 37.3% by weight, compares with 4.1% to 21.1% predicted from its relative price on Turkey’s own record and 8.4% on other suppliers’, and by value it is spread across product lines rather than concentrated where Turkish prices rose most. A loss of capacity or of buyers’ orders, rather than buyers comparing prices line by line, would look like this. That is the hypothesis; nothing on file measures factories, wages or orders.
+
+The real lira is a weak guide to clothing on its own: fitted to 2022 from start years 2007 to 2012, the rule gives clothing 0.1% to 5.2% more share per 10% real fall.
+
+Objections and replies
+
+China displaced every supplier. Reply: China’s gain matches Turkey’s loss in points, but had it come evenly from all suppliers, Turkey’s share would be 9.30%, not 6.16%; and suppliers near the EU lost far less.
+
+Rising prices per kilo mean dearer garments, not dearer production. Reply: holding Turkey’s 2022 mix of six-digit lines fixed, its premium went from 21.1% to 49.3%; it rose in lines making up 94.0% of sales. Within a six-digit line, finer differences remain.
+
+2022 is a flattering base. Freight from Asia was dear and Turkey’s share high. Reply: from 2019 the share by weight fell 29.2% and the premium rose from 24.5% to 42.3%; Turkey’s record predicts 2.9% to 15.5%. From 2019, though, lines where Turkey did not get dearer lost 12.8% by value against 17.6% to 27.7% elsewhere, so price lines up better from that base (CSV).
+
+Buyers may be far more price-sensitive than Turkey’s past suggests. Reply: possible. Fitted with 2023–25 included, the rules give up to 2.1, near the 2.5 needed, but those are the years in question. The test below separates the two.
+
+Limits
+The OECD share covers goods and services together, so tourism is inside it. The EU data cover goods and one market, though the largest.
+Shares by weight stand in for volume. Prices per kilo are unit values: noisy within a line, and noise pulls the product-line slope towards zero, which favours the hypothesis. EU import values include freight.
+The rules are correlations. Wages, credit and interest rates are not in them, and no wage or unit-labour-cost data for Turkey are on file.
+Data and method
+Export share. The OECD’s export performance (Economic Outlook No 120, series XPERF): Turkey’s export volume of goods and services over its markets’ import volume, yearly, 1995 to 2025. The same for seven other exporters.
+Real and nominal lira. The Bank for International Settlements’ broad effective rates, real (deflated by consumer prices) and nominal. Higher means dearer.
+The EU’s imports. Eurostat’s Comext: imports of the 27 EU members from outside the EU, in euros and kilograms, by product chapter (2005 to October 2026), for clothing by supplier and by six-digit line. Clothing means chapters 61 to 63 (clothing and household textiles). The premium per kilo is Turkey’s euro price per kilo over that of all suppliers outside the EU except Turkey and China, less one; its relative price is one plus the premium.
+What would disprove it
+
+The hypothesis says Turkey’s clothing is losing share whatever happens to its price line by line. When 2026’s full-year figures are published (February 2027), it fails if either: Turkey’s share by value holds (falls less than 5%) in the lines where its price relative to rivals did not rise in 2025–26, or it falls clearly more where its price rose more, with a slope of −0.5 or steeper and a t-statistic of 2 or more. In 2022–25 the slope was 0.09 (t 0.6); from 2019, −0.22 (t 1.8).
+
+A first reading, January to October 2026 against the same months of 2025, over 262 lines: in the lines where Turkey’s relative price did not rise (43% of sales) its share by value fell 9.0%, and the slope was 0.08 (t 1.0), so on this reading the hypothesis survives.
+
+For the overall effect only a slow test exists: after each of the next two real falls of 8% or more, Turkey’s export volume growing no faster over that year and the next than a rule from market and home demand alone predicts. The rule expects 3.6% more after an 8% fall, with a two-year error of about 8.1%, so one fall cannot decide it.
+
+Sources
+OECD, Economic Outlook No 120, via the OECD data API: Türkiye, XPERF, XMKT, XGSV, TDDV and others; XPERF for Poland, Czechia, Hungary, Mexico, Korea, Italy and Spain. Read 18 December 2026.
+Eurostat, Comext dataset DS-045409 (EU trade by HS2, HS4 and HS6), via its dissemination API: imports of the 27 EU members by chapter from Türkiye, China and all countries outside the EU (2005 to October 2026), clothing by fourteen suppliers (2005–2025) and by six-digit line (2019–2025, and January to October of 2025 and 2026). Read 18 December 2026.
+Bank for International Settlements, broad effective exchange rates via FRED: the lira, real and nominal (RBTRBIS, NBTRBIS), and the seven peers’ real rates (RBPLBIS and others), monthly to 2026-11. Read 18 December 2026.
+Eurostat, producer prices in industry (sts_inppd_a) and harmonised consumer prices (prc_hicp_aind), Türkiye and the EU. Read 18 December 2026.
+United Nations, UN Comtrade, Türkiye’s exports in total and by partner, 2021 to 2025, public preview API. Read 18 December 2026.
+Every file, with its series codes and the date it was read, is listed in SOURCES.md.
+Revision history
+Draft, 18 December 2026.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Does a weaker lira help Turkish exporters?
+Why is Turkey losing the EU’s clothing market?
+Recently revised
+Is China now making what it used to import?
+18 December, first published
+When the dollar strengthens, why do emerging-market currencies fall together?
+17 December, Australian dollar test added; hypothesis changed
+Why did food prices stay high after energy prices fell?
+17 December, two figures corrected in the last digit
+Data for this analysis
+Export share and real lira
+1995 to 2025, CSV
+Clothing in the EU: share and premium
+2005 to 2025, CSV
+All 28 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of Turkey’s export share and the real lira, 1995 to 2025, both indexed to 2015 = 100. The share rose from 63.2 to 122.0 in 2022 and fell to 107.4 in 2025; the real lira fell from 116.1 in 2008 to 55.0 in 2022 and rose to 68.5 in 2025. Export share: 63.2 in 1995, 107.4 in 2025; lowest 63.2 in 1995, highest 122.0 in 2022. Real lira: 70.2 in 1995, 68.5 in 2025; lowest 55.0 in 2022, highest 119.8 in 2010.
+Bar chart of 8 real-lira estimates of the change in Turkey’s export share after a 10% fall, from 1.8% to 5.8% (main estimate 4.2%), and the nominal lira, −0.2%. Change in export share: Main, t 2.4 4.2%; Three years, t 1.4 2.8%; 1998–08, t 0.4 1.8%; 2009–25, t 2.4 5.8%; Home demand, t 2.5 4.6%; Levels, t 2.8 1.8%; Export volume, t 2.6 4.7%; Quarterly, EU, t 1.4 4.3%; Nominal, t 0.3 −0.2%.
+Bar chart, two bars per group, of the 2022–25 change in Turkey’s share of EU imports by weight and by value: clothing and household textiles −37.3% and −26.0%; fibres, yarn, fabrics and carpets −4.3% and −1.7%; iron and steel +3.2% and +3.6%; machinery and electrical −14.4% and +10.5%; vehicles +1.4% and +33.1%; all goods except fuels, weighted, −8.6% and +7.3%. By weight: Clothing and household textiles −37.3%; Fibres, yarn, fabrics, carpets −4.3%; Iron and steel 3.2%; Machinery, electrical −14.4%; Vehicles 1.4%; All goods except fuels (weighted) −8.6%. By value: Clothing and household textiles −26.0%; Fibres, yarn, fabrics, carpets −1.7%; Iron and steel 3.6%; Machinery, electrical 10.5%; Vehicles 33.1%; All goods except fuels (weighted) 7.3%.
+Line chart, 2005 to 2025, indices with 2022 = 100. Turkey’s share of EU clothing imports by weight is 129.6 in 2005, 88.5 in 2019, 102.5 in 2021, 100 in 2022 and 62.7 in 2025 (9.83% of imports in 2022, 6.16% in 2025). Its relative price per kilo is 95.9 in 2005, 105.6 in 2019, 100 in 2022 and 120.7 in 2025 (a premium of 17.9% rising to 42.3%). Share by weight: 129.6 in 2005, 62.7 in 2025; lowest 62.7 in 2025, highest 129.6 in 2005. Relative price: 95.9 in 2005, 120.7 in 2025; lowest 95.9 in 2005, highest 120.7 in 2025.
+Bar chart, two bars per group, of the 2022–25 change in Turkey’s share of EU clothing imports by weight and by value, by rise in its relative price: no rise (53 lines, 6.0% of sales) −36.9% and −36.6%; 0–10% −28.5% and −20.5%; 10–20% −36.2% and −25.1%; 20–30% −39.3% and −24.2%; over 30% −45.4% and −24.8%. By weight: No rise (53 lines, 6% of sales) −36.9%; 0–10% (22 lines, 11% of sales) −28.5%; 10–20% (31 lines, 20% of sales) −36.2%; 20–30% (44 lines, 38% of sales) −39.3%; Over 30% (112 lines, 26% of sales) −45.4%. By value: No rise (53 lines, 6% of sales) −36.6%; 0–10% (22 lines, 11% of sales) −20.5%; 10–20% (31 lines, 20% of sales) −25.1%; 20–30% (44 lines, 38% of sales) −24.2%; Over 30% (112 lines, 26% of sales) −24.8%.

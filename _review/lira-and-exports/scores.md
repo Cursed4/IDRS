@@ -217,3 +217,49 @@ Main points:
 - **Fact-checker (8.4):** see mismatches; "Europe's" should be "the EU's (from outside the EU)".
 
 Lesson: new data (Comext) lifted the fact-checker and designer and kept the average flat (7.76, 7.82). Every round since 7 has found the page's own data contradicting the post-2022 hypothesis of the moment (lagged lira, location, price loss). v11 should describe the clothing loss as a volume loss far larger than its price explains, test that with the share-on-premium slope, and not name a cause the files cannot test.
+
+## Round 11 (18 December 2026, run 34, v11)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.3 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.4 |
+| Fact-checker | 8.5 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.72** |
+
+Not published. v11 brought in new data: Eurostat Comext clothing imports by fourteen suppliers and by four-digit heading (2005–25), and every six-digit clothing line (2019–25 and January–October 2025 and 2026). About 120 figures recomputed by the fact-checker and every estimate rebuilt by the economist, tutor and finance reviewer: no figure wrong against the data. **Mismatches (blocking):** the elasticity range 0.22–1.26 was described as covering start years 2005–2010 but came from two chosen start years per method (every start year gives 0.16–1.37, predicted falls 3.0% to 22.7%); SOURCES.md said "six fits" and listed five; the supplier table's "all other suppliers" row was 100 minus rounded shares (6.01, −7.7% against 6.00, −7.5%). Wording: "more than a third" without "by weight" (by value 26.0%); "almost every product line" (by count 85% by weight, 74% by value; by sales 99% and 97%); "covering all" of sales (99.8%); "suppliers near the EU lost far less" (Tunisia −21.2%); home card quoted 98.9%, not on the page.
+
+Main points:
+- **Tutor, finance, economist (the product-line reading is wrong):** a flat value share across bands is what a quantity elasticity near 1 produces (value slope = σ − 1; Turkey's own range predicts +0.78 to −0.26), so it is not evidence against price. By weight the slope is −0.62 (t 3.7), partly mechanical. The evidence for the hypothesis is the common fall at zero relative price change (intercept −32.5% by weight, −28.1% by value). The no-rise band (6% of sales) is 31% one catch-all line, 630790; without it −29.2%. Disproof threshold (value slope −0.5) means σ ≈ 1.5 and has little power: unit-value noise attenuates line slopes (successive changes correlate −0.31 to −0.45); the economist's instrumented slope (2023–24 change as instrument) is +0.41 (95% −0.27 to 1.24), which rules out σ ≈ 2.5; the 2022–25 price change does not predict the 2025–26 loss (0.10, t 1.2). The supplier cross-section rests on the UK (t 0.8 without it): uninformative. From 2019 Turkey's own unit value has slope −0.50 (t 3.1) on value share by line.
+- **Finance:** show the money (Turkey's EU clothing sales €13.0bn → €9.4bn; EU extra-EU clothing imports −2.6% by value, +6% by weight); test supply against buyers with Comtrade clothing exports EU versus rest of world (world −16% in dollars, 2022–25).
+- **Tutor:** gloss elasticity, six-digit line, unit value; Evidence cell has six numbers; Egypt +28% could be relocated Turkish production; price and share jointly determined (losing cheap orders raises unit value).
+- **Designer (7.8):** lead chart shows the half that does not carry the claim (promote the clothing chart with a band); phone lead annotation drops "+24.5%"; clothing chart's title figures only as indices; product-line chart's dark bars (weight) run against its title; desktop band labels break mid-phrase; body measure about 90 characters; uneven x ticks.
+
+Lesson: new six-digit data lifted nobody because the page read the flat value bars as evidence against price. Before quoting a value-share result as a test of price, work out what a given quantity elasticity predicts for it (value slope = σ − 1); test the common (intercept) component, and check its robustness to unit-value noise (instrument with a non-overlapping change).
+
+v12 (same run) answered round 11: the clothing chart became the lead (with a 2022–25 band); the elasticity range from a full start-year sweep (0.16–1.37, predicted falls 3.0% to 22.7%); the product-line evidence restated as the common loss at zero relative price change (32.5% by weight, 28.1% by value; weight slope −0.62, t 3.7, within Turkey's own range); the value slope's expected range from the elasticities (σ − 1); an instrumented slope (2023–24 change as instrument: 0.38, 95% −0.36 to 1.13) and a delayed-price check (0.01, t 0.1); 630790 named; the money (€13.0bn → €9.4bn); Turkey's own clothing exports by market (UN Comtrade, new file: −18.4% to the EU, −13.2% elsewhere, in dollars); disproof test on the 2026 common loss (under 5% fails; January–October reading 6.5%); supplier cross-section dropped; supplier table residual fixed.
+
+## Round 12 (18 December 2026, run 34, v12)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.8 |
+| Finance professional | 7.7 |
+| Sceptical academic economist | 7.4 |
+| Fact-checker | 8.6 |
+| Editorial and visual designer | 8.1 |
+| **Average** | **7.92** |
+
+Not published. About 120 figures recomputed by the fact-checker and every fit rebuilt by the economist, tutor and finance reviewer: no figure wrong against the data. **Mismatches (blocking):** "16 fits" counts one fit twice (`els["chg06"]` duplicates `chg2006`): 15; the line chart's title "by weight the loss deepens as price rises" is false for the no-rise band (−36.9% against −28.5% in the 0–10% band); "elasticities that large are common in long-run trade studies" has no saved source; Sources says Comtrade "2019 to 2025" (no 2020 on file). SOURCES.md's band description read as log cuts at 0.10 (the code cuts at log 1.10, i.e. 10%): clarify. Bootstrap ranges should be called simulated.
+
+Main points:
+- **Economist and finance (the non-EU evidence points the other way once split):** the UK fell 30.0% ($2.07bn → $1.45bn), Israel went to zero (Turkey's own embargo), and markets outside the EU, UK and Israel were flat in dollars ($6.18bn both years; −8.0% without the UK). So the market split points at least as much to European buyers moving orders as to Turkish supply. Show EU, UK, Israel and the rest.
+- **Tutor, economist, finance (the common loss does not separate supply from a country-level price response):** retailers choose a sourcing country; a buyer reacting to Turkey's overall cost rise cuts every line, which is the measured constant. The hypothesis must be stated as a fall in demand for (or rationing of) Turkish clothing not driven by line prices, and the page must say the constant cannot tell capacity, buyer diversification and a country-level cost response apart.
+- **Economist:** the 2026 test sits within one standard error of its line (6.5%, se 1.7; unweighted 5.0%); set the line from the price-only prediction plus two standard errors and say a reading between is undecided; yearly constants 10.5% (2023–24) and 16.5% (2024–25). The instrument is weak (first-stage t 2.5): report the Anderson–Rubin set (−0.54 to 1.79, still excludes −1.5) and the 2019–21 instrument (−0.37, se 0.57). Value shares (no kilos) fell 26%, needing an elasticity of about 2.6: lead on "beyond Turkey's own record", not beyond plausible elasticities. Attacks that failed: rivals including China (constant unchanged), base years (19% from 2019, 33% from 2021), demand shift to cheap suppliers.
+- **Finance:** the lead uses weight; add the value share. Double negative "by −18.4%".
+- **Tutor:** explain value slope = 1 − elasticity in one sentence; "several times" is 1.6 times against the top prediction; Egypt's gain is 0.16 points against Turkey's 3.67 (give the size); explain why China is left out of the rival price (against China alone Turkey's relative price rose about 16%).
+- **Designer (8.1):** weight/value colours swap between the group and line charts (use one mapping); lead-chart year labels collide with the 2022 band edge; phone callouts drop the second number; home card's sparkline note "from 12.74 in 2005" not on the page (use 2022); 18 phone screens, claim arrives at screen 7.6; band sales shares add to 101%; % dropped on bar labels at 768.
+
+Lesson: splitting a residual ("everywhere else") is lesson 27 again: the non-EU total hid the UK (Europe-like) and an embargo (Israel). Split every comparison group before reading it as evidence.

@@ -1,11 +1,11 @@
 {
-  "lead": "main",
+  "lead": "clothing",
   "charts": [
     {
       "id": "main",
       "type": "line",
       "title": "Since 2022 the real lira has risen {{v:real_g2225}}% and Turkey’s export share has fallen {{v:share_g2225_abs}}%",
-      "sub": "Turkey’s export performance (its export volume relative to its markets’ import volume) and the BIS real effective lira (higher = dearer). Indices, 2015 = 100, yearly, 1995 to 2025.",
+      "sub": "Turkey’s export performance (its export volume relative to its markets’ import volume) and the BIS real effective lira (higher = dearer). Indices, 2015 = 100, yearly, 1995 to 2025. Fitted to 1998–2022, the rule expected {{v:oos_pred}}% for the share in 2022–25.",
       "source": "OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rate via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Line chart of Turkey’s export share and the real lira, 1995 to 2025, both indexed to 2015 = 100. The share rose from {{v:share_1995}} to {{v:share_2022}} in 2022 and fell to {{v:share_2025}} in 2025; the real lira fell from {{v:real_2008}} in 2008 to {{v:real_2022}} in 2022 and rose to {{v:real_2025}} in 2025.",
       "file": "chart_share_and_real_lira.csv",
@@ -97,10 +97,10 @@
     {
       "id": "clothing",
       "type": "line",
-      "title": "Since 2022 Turkish clothing’s price per kilo has risen {{v:relp_cloth_g}}% against rivals’ and its share of EU clothing imports by weight has fallen {{v:eu_cloth_g2225_abs}}%",
-      "sub": "Clothing and household textiles (HS 61–63). Turkey’s share of the EU’s imports from outside the EU by weight, and its euro price per kilo relative to that of other non-EU suppliers except China (1 + premium). Indices, 2022 = 100, yearly, 2005 to 2025.",
+      "title": "Since 2022 Turkish clothing’s price per kilo has risen {{v:relp_cloth_g}}% against rivals’ and its share of the EU’s clothing imports by weight has fallen {{v:eu_cloth_g2225_abs}}%",
+      "sub": "Clothing and household textiles (HS 61–63). Turkey’s share of the EU’s imports from outside the EU by weight, and its euro price per kilo relative to that of all other suppliers outside the EU except China (1 + premium; the premium went from {{v:prem_2022}}% in 2022 to {{v:prem_2025}}% in 2025). Indices, 2022 = 100, yearly, 2005 to 2025.",
       "source": "Eurostat Comext DS-045409 (imports of the 27 EU members, euros and 100 kg); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Line chart, 2005 to 2025, indices with 2022 = 100. Turkey’s share of EU clothing imports by weight falls from {{v:clidx_2005}} in 2005 to {{v:clidx_2019}} in 2019, rises to 100 in 2022 and falls to {{v:clidx_2025}} in 2025 ({{v:eu_cloth_2022}}% to {{v:eu_cloth_2025}}% of imports). Its relative price per kilo is {{v:rpidx_2005}} in 2005 and {{v:rpidx_2019}} in 2019, 100 in 2022 and {{v:rpidx_2025}} in 2025 (a premium of {{v:prem_2022}}% rising to {{v:prem_2025}}%).",
+      "alt": "Line chart, 2005 to 2025, indices with 2022 = 100. Turkey’s share of EU clothing imports by weight is {{v:clidx_2005}} in 2005, {{v:clidx_2019}} in 2019, {{v:clidx_2021}} in 2021, 100 in 2022 and {{v:clidx_2025}} in 2025 ({{v:eu_cloth_2022}}% of imports in 2022, {{v:eu_cloth_2025}}% in 2025). Its relative price per kilo is {{v:rpidx_2005}} in 2005, {{v:rpidx_2019}} in 2019, 100 in 2022 and {{v:rpidx_2025}} in 2025 (a premium of {{v:prem_2022}}% rising to {{v:prem_2025}}%).",
       "file": "chart_eu_clothing.csv",
       "x": "year",
       "series": [
@@ -116,25 +116,36 @@
       "yfmt": {
         "dec": 1
       },
-      "ybase": 100
+      "ybase": 100,
+      "bands": [
+        {
+          "from": "2022",
+          "to": "2025",
+          "figLabel": "share by weight",
+          "figShort": "share",
+          "fig": "−{{v:eu_cloth_g2225_abs}}%",
+          "label": "price +{{v:relp_cloth_g}}%",
+          "figInk": true
+        }
+      ]
     },
     {
-      "id": "peers",
+      "id": "lines",
       "type": "bar",
-      "title": "Poland, Hungary and Mexico also became over 10% dearer in 2022–25; their shares moved +{{v:up10_share_hi}}% to {{v:up10_share_lo}}%, Turkey’s −{{v:share_g2225_abs}}%",
-      "sub": "Change from 2022 to 2025 in each country’s BIS broad real effective exchange rate (yearly averages; higher = dearer) and in its export performance (export volume relative to its own markets’ import volume), in per cent. Turkey first; its real rate is from the lead chart’s index values.",
-      "source": "OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rates via FRED (RBTRBIS, RBPLBIS, RBCZBIS, RBHUBIS, RBMXBIS, RBKRBIS, RBITBIS, RBESBIS); IDRS calculations. Read 18 Dec 2026.",
-      "alt": "Bar chart, two bars per country, of the 2022–25 change in the real exchange rate and in export performance: Poland +{{v:pol_real_g}}% and +{{v:pol_share_g}}%; Turkey +{{v:real_g2225}}% and −{{v:share_g2225_abs}}%; Italy’s share {{v:peer_lo}}%, the largest fall among the seven others.",
-      "file": "chart_peers_2022_2025.csv",
-      "x": "country",
+      "title": "Turkey’s clothing lost {{v:bin_v_lo_abs}}% to {{v:bin_v_hi_abs}}% of its EU share by value in 2022–25 in every band of price change; by weight the loss deepens from the 0–10% band up",
+      "sub": "Change from 2022 to 2025 in Turkey’s share of the EU’s clothing imports from outside the EU, by weight and by value, in per cent, for {{v:h6_n_2225}} six-digit product lines grouped by how much Turkey’s price per kilo rose against rivals’ (all suppliers outside the EU except Turkey and China). Each group’s lines are weighted by Turkey’s 2022 euro sales.",
+      "source": "Eurostat Comext DS-045409 (imports of the 27 EU members by HS6 line, euros and 100 kg); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart, two bars per group, of the 2022–25 change in Turkey’s share of EU clothing imports by weight and by value, by rise in its relative price: no rise ({{v:bin0_n}} lines, {{v:bin0_w}}% of sales) {{v:bin0_k}}% and {{v:bin0_v}}%; 0–10% {{v:bin1_k}}% and {{v:bin1_v}}%; 10–20% {{v:bin2_k}}% and {{v:bin2_v}}%; 20–30% {{v:bin3_k}}% and {{v:bin3_v}}%; over 30% {{v:bin4_k}}% and {{v:bin4_v}}%.",
+      "file": "chart_eu_clothing_lines.csv",
+      "x": "relative_price_change_2022_2025",
       "series": [
         {
-          "col": "real_exchange_rate_change_pct",
-          "name": "Real exchange rate"
+          "col": "share_by_weight_change_pct",
+          "name": "By weight"
         },
         {
-          "col": "change_in_export_performance_pct",
-          "name": "Export share"
+          "col": "share_by_value_change_pct",
+          "name": "By value"
         }
       ],
       "yfmt": {
@@ -144,12 +155,12 @@
     }
   ],
   "spark": {
-    "file": "chart_share_and_real_lira.csv",
+    "file": "chart_eu_clothing.csv",
     "x": "year",
-    "col": "export_share",
-    "name": "Turkey’s export share, 2015 = 100",
+    "col": "share_by_weight_pct",
+    "name": "Turkey’s share of EU clothing imports by weight, %",
     "fmt": {
-      "dec": 1
+      "dec": 2
     }
   },
   "datasets": [

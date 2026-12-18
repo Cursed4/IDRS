@@ -1426,9 +1426,14 @@ def windex_v(a_, b_, chs, base):
 V["wiv_2225"] = fmt(windex_v("2022", "2025", NE, "2022"))
 V["wiv_1922"] = fmt(windex_v("2019", "2022", NE, "2019"))
 assert windex_v("2022", "2025", NE, "2022") > 0 > wi2225
-rows_g = [[GRP_NAME[g], V[f"eu_{g}_g2225"], V[f"euv_{g}_g2225"]] for g in GRP]
-rows_g.append(["All goods except fuels (weighted)", V["wi_2225"], V["wiv_2225"]])
-write_csv("chart_eu_share_by_group.csv", ["group", "change_by_weight_2022_2025_pct", "change_by_value_2022_2025_pct"], rows_g)
+rows_g = [[GRP_NAME[g], V[f"eu_{g}_g2225"], V[f"euv_{g}_g2225"], fmt(kgsh[g]["2022"], 2), fmt(kgsh[g]["2025"], 2),
+           fmt(vsh[g]["2022"], 2), fmt(vsh[g]["2025"], 2)] for g in GRP]
+rows_g.append(["All goods except fuels (weighted)", V["wi_2225"], V["wiv_2225"], "", "", "", ""])
+write_csv("chart_eu_share_by_group.csv", ["group", "change_by_weight_2022_2025_pct", "change_by_value_2022_2025_pct",
+          "share_by_weight_2022_pct", "share_by_weight_2025_pct", "share_by_value_2022_pct", "share_by_value_2025_pct"], rows_g)
+for g in GRP:   # every change redoes from the two-decimal shares in the file
+    assert fmt(pct(rd(kgsh[g]["2022"], 2), rd(kgsh[g]["2025"], 2))) == V[f"eu_{g}_g2225"].replace("−", "-")
+    assert fmt(pct(rd(vsh[g]["2022"], 2), rd(vsh[g]["2025"], 2))) == V[f"euv_{g}_g2225"].replace("−", "-")
 # (b) clothing chart as indices, 2022 = 100, from displayed shares (2 dp) and displayed premiums (1 dp)
 d_prem = {y: rd(prem[y], 1) for y in CY}
 cl_idx = {y: d_kgsh["cloth"][y] / d_kgsh["cloth"]["2022"] * 100 for y in CY}
@@ -1437,6 +1442,7 @@ write_csv("chart_eu_clothing.csv", ["year", "share_by_weight_pct", "premium_per_
           [[y, fmt(kgsh["cloth"][y], 2), fmt(prem[y], 1), fmt(cl_idx[y], 1), fmt(rp_idx[y], 1)] for y in CY])
 V["clidx_2025"], V["rpidx_2025"] = fmt(cl_idx["2025"], 1), fmt(rp_idx["2025"], 1)
 V["clidx_2019"], V["rpidx_2019"] = fmt(cl_idx["2019"], 1), fmt(rp_idx["2019"], 1)
+V["clidx_2021"] = fmt(cl_idx["2021"], 1)
 V["clidx_2005"], V["rpidx_2005"] = fmt(cl_idx["2005"], 1), fmt(rp_idx["2005"], 1)
 assert fmt(100 - cl_idx["2025"]) == V["eu_cloth_g2225_abs"] and fmt(rp_idx["2025"] - 100) == V["relp_cloth_g"]
 # (c) the 2019 base: real lira (displayed lead-chart indices), clothing share and premium, OECD share
@@ -1485,6 +1491,482 @@ V["prem_lev_t"] = fmt(abs(bl_[1] / math.sqrt(Vl_[1][1])), 1)
 bd_, Vd_, _ = ols([(lx[i] - lx[i - 1],) for i in range(1, len(CY))], [ly[i] - ly[i - 1] for i in range(1, len(CY))])
 V["prem_chg_t"] = fmt(abs(bd_[1] / math.sqrt(Vd_[1][1])), 1)
 assert bd_[1] > 0
+
+# ------------------------------------------------------------------ v11 additions (run 34, after round 10)
+# Comext clothing detail: suppliers (raw_comext_eu_clothing.csv) and every six-digit line (raw_comext_eu_clothing_hs6.csv)
+CL = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_comext_eu_clothing.csv"))):
+    CL[(r["reporter"], r["period"], r["partner"], r["product"], r["indicator"])] = float(r["value"])
+
+
+def cl(y, p, prods, ind):
+    rep_ = "EU27_2020" if int(y) <= 2019 else "EU"
+    return sum(CL.get((rep_, y, p, c, ind), 0.0) for c in prods)
+
+
+CH3 = GRP["cloth"]
+for y in CY:   # the supplier file agrees with the chapter file for Türkiye, China and all suppliers
+    for p_ in ("TR", "CN", "EXT"):
+        assert abs(cl(y, p_, CH3, KG) / cx(y, p_, CH3, KG) - 1) < 1e-6
+SUP = ["TR", "CN", "BD", "VN", "IN", "PK", "KH", "LK", "MM", "ID", "MA", "TN", "EG", "GB"]
+SUP_NAME = {"TR": "Türkiye", "CN": "China", "BD": "Bangladesh", "VN": "Vietnam", "IN": "India", "PK": "Pakistan",
+            "KH": "Cambodia", "LK": "Sri Lanka", "MM": "Myanmar", "ID": "Indonesia", "MA": "Morocco", "TN": "Tunisia",
+            "EG": "Egypt", "GB": "United Kingdom"}
+ksh = lambda y, p_: cl(y, p_, CH3, KG) / cl(y, "EXT", CH3, KG) * 100
+d_ksh = {(y, p_): rd(ksh(y, p_), 2) for y in CY for p_ in SUP}
+V["sup_tr_pts"] = fmt(d_ksh[("2025", "TR")] - d_ksh[("2022", "TR")], 2)
+V["sup_cn_pts"] = fmt(d_ksh[("2025", "CN")] - d_ksh[("2022", "CN")], 2)
+V["sup_cn_2022"], V["sup_cn_2025"] = fmt(d_ksh[("2022", "CN")], 2), fmt(d_ksh[("2025", "CN")], 2)
+V["sup_tr_pts_abs"] = fmt(-float(V["sup_tr_pts"]), 2)
+# had China's gain come evenly from every other supplier: Türkiye's 2022 share x (100 - China 2025) / (100 - China 2022), displayed values
+V["cloth_prop_2025"] = fmt(d_ksh[("2022", "TR")] * (100 - d_ksh[("2025", "CN")]) / (100 - d_ksh[("2022", "CN")]), 2)
+assert d_ksh[("2022", "TR")] == float(V["eu_cloth_2022"]) and d_ksh[("2025", "TR")] == float(V["eu_cloth_2025"])
+# suppliers near the EU: Morocco, Tunisia, Egypt together
+near = ["MA", "TN", "EG"]
+nr22 = sum(d_ksh[("2022", p_)] for p_ in near)
+nr25 = sum(d_ksh[("2025", p_)] for p_ in near)
+V["near_2022"], V["near_2025"] = fmt(nr22, 2), fmt(nr25, 2)
+V["near_g"] = fmt(pct(nr22, nr25))
+V["near_g_abs"] = fmt(-pct(nr22, nr25))
+assert pct(nr22, nr25) < 0
+# every supplier's price per kilo and share by weight, 2022 and 2025 (a downloadable table)
+sup_rows = []
+for p_ in SUP:
+    u22 = cl("2022", p_, CH3, EUR) / cl("2022", p_, CH3, KG) / 100
+    u25 = cl("2025", p_, CH3, EUR) / cl("2025", p_, CH3, KG) / 100
+    sup_rows.append([SUP_NAME[p_], fmt(d_ksh[("2022", p_)], 2), fmt(d_ksh[("2025", p_)], 2),
+                     fmt(pct(d_ksh[("2022", p_)], d_ksh[("2025", p_)])), fmt(u22, 2), fmt(u25, 2), fmt(pct(rd(u22, 2), rd(u25, 2)))])
+rest22 = rd((cl("2022", "EXT", CH3, KG) - sum(cl("2022", q, CH3, KG) for q in SUP)) / cl("2022", "EXT", CH3, KG) * 100, 2)
+rest25 = rd((cl("2025", "EXT", CH3, KG) - sum(cl("2025", q, CH3, KG) for q in SUP)) / cl("2025", "EXT", CH3, KG) * 100, 2)
+sup_rows.append(["All other suppliers outside the EU", fmt(rest22, 2), fmt(rest25, 2), fmt(pct(rest22, rest25)), "", "", ""])
+write_csv("table_eu_clothing_suppliers.csv", ["supplier", "share_by_weight_2022_pct", "share_by_weight_2025_pct",
+          "change_pct", "euro_per_kg_2022", "euro_per_kg_2025", "price_change_pct"], sup_rows)
+# rivals' price at a fixed mix of suppliers (2022 weights), every supplier except Türkiye and China
+def rival_fixed(y, base):
+    num = den = 0.0
+    for p_ in [q for q in SUP if q not in ("TR", "CN")] + ["REST"]:
+        if p_ == "REST":
+            kb = cl(base, "EXT", CH3, KG) - sum(cl(base, q, CH3, KG) for q in SUP)
+            uy = (cl(y, "EXT", CH3, EUR) - sum(cl(y, q, CH3, EUR) for q in SUP)) / (cl(y, "EXT", CH3, KG) - sum(cl(y, q, CH3, KG) for q in SUP))
+            ub = (cl(base, "EXT", CH3, EUR) - sum(cl(base, q, CH3, EUR) for q in SUP)) / kb
+        else:
+            kb = cl(base, p_, CH3, KG)
+            uy = cl(y, p_, CH3, EUR) / cl(y, p_, CH3, KG)
+            ub = cl(base, p_, CH3, EUR) / kb
+        num += kb * uy
+        den += kb * ub
+    return (num / den - 1) * 100
+
+
+V["rival_fixed_g"] = fmt(rival_fixed("2025", "2022"))
+assert rival_fixed("2025", "2022") < 0
+
+# ---- six-digit lines (HS6), Türkiye against every supplier outside the EU except Türkiye and China
+H6 = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_comext_eu_clothing_hs6.csv"))):
+    H6[(r["period"], r["partner"], r["product"], r["indicator"])] = float(r["value"])
+H6C = sorted({k[2] for k in H6})
+h6 = lambda y, p_, c, i: H6.get((y, p_, c, i), 0.0)
+
+
+def h6_ok(y, c):
+    tk = h6(y, "TR", c, KG)
+    ok_ = h6(y, "EXT", c, KG) - tk - h6(y, "CN", c, KG)
+    oe = h6(y, "EXT", c, EUR) - h6(y, "TR", c, EUR) - h6(y, "CN", c, EUR)
+    return tk > 0 and ok_ > 0 and oe > 0 and h6(y, "TR", c, EUR) > 0
+
+
+def h6_rel(y, c):   # Türkiye's price per kilo over rivals' (1 + premium)
+    tk = h6(y, "TR", c, KG)
+    ok_ = h6(y, "EXT", c, KG) - tk - h6(y, "CN", c, KG)
+    oe = h6(y, "EXT", c, EUR) - h6(y, "TR", c, EUR) - h6(y, "CN", c, EUR)
+    return (h6(y, "TR", c, EUR) / tk) / (oe / ok_)
+
+
+BINS = [("No rise", -9, 0.0), ("0–10%", 0.0, math.log(1.10)), ("10–20%", math.log(1.10), math.log(1.20)),
+        ("20–30%", math.log(1.20), math.log(1.30)), ("Over 30%", math.log(1.30), 9)]
+
+
+def h6_study(a_, b_, tag):
+    L = [c for c in H6C if h6_ok(a_, c) and h6_ok(b_, c)]
+    w = {c: h6(a_, "TR", c, EUR) for c in L}
+    W = sum(w.values())
+    cover = W / sum(h6(a_, "TR", c, EUR) for c in H6C) * 100
+    x = {c: math.log(h6_rel(b_, c) / h6_rel(a_, c)) for c in L}
+    sk = {c: (h6(b_, "TR", c, KG) / h6(b_, "EXT", c, KG)) / (h6(a_, "TR", c, KG) / h6(a_, "EXT", c, KG)) for c in L}
+    sv = {c: (h6(b_, "TR", c, EUR) / h6(b_, "EXT", c, EUR)) / (h6(a_, "TR", c, EUR) / h6(a_, "EXT", c, EUR)) for c in L}
+    V[f"h6_n_{tag}"] = str(len(L))
+    V[f"h6_cover_{tag}"] = fmt(cover)
+    V[f"h6_up_w_{tag}"] = fmt(sum(w[c] for c in L if x[c] > 0) / W * 100)
+    V[f"h6_down_w_{tag}"] = fmt(sum(w[c] for c in L if sk[c] < 1) / W * 100)
+    V[f"h6_k_{tag}"] = fmt((sum(w[c] * sk[c] for c in L) / W - 1) * 100)
+    V[f"h6_v_{tag}"] = fmt((sum(w[c] * sv[c] for c in L) / W - 1) * 100)
+    # premium at Türkiye's base-year mix of lines (kilos)
+    def fp(y):
+        num = sum(h6(a_, "TR", c, KG) * h6(y, "TR", c, EUR) / h6(y, "TR", c, KG) for c in L)
+        den = sum(h6(a_, "TR", c, KG) * (h6(y, "EXT", c, EUR) - h6(y, "TR", c, EUR) - h6(y, "CN", c, EUR))
+                  / (h6(y, "EXT", c, KG) - h6(y, "TR", c, KG) - h6(y, "CN", c, KG)) for c in L)
+        return (num / den - 1) * 100
+    V[f"h6_prem_a_{tag}"], V[f"h6_prem_b_{tag}"] = fmt(fp(a_)), fmt(fp(b_))
+    rows = []
+    for name, lo_, hi_ in BINS:
+        ii = [c for c in L if lo_ < x[c] <= hi_]
+        Wb = sum(w[c] for c in ii)
+        kb = (sum(w[c] * sk[c] for c in ii) / Wb - 1) * 100
+        vb = (sum(w[c] * sv[c] for c in ii) / Wb - 1) * 100
+        rows.append([name, str(len(ii)), fmt(Wb / W * 100), fmt(kb), fmt(vb)])
+    # sales-weighted least squares of the change in log value share on the change in log relative price (robust t)
+    xs = [x[c] for c in L]
+    zs = [math.log(sv[c]) for c in L]
+    ws = [w[c] * len(L) / W for c in L]
+    mx = sum(a * b for a, b in zip(ws, xs)) / len(L)
+    mz = sum(a * b for a, b in zip(ws, zs)) / len(L)
+    sxx = sum(a * (b - mx) ** 2 for a, b in zip(ws, xs))
+    bb_ = sum(a * (b - mx) * (c - mz) for a, b, c in zip(ws, xs, zs)) / sxx
+    aa_ = mz - bb_ * mx
+    ee_ = [c - aa_ - bb_ * b for b, c in zip(xs, zs)]
+    hc = sum((a * (b - mx)) ** 2 * r * r for a, b, r in zip(ws, xs, ee_)) / sxx ** 2 * len(L) / (len(L) - 2)
+    V[f"h6_vslope_{tag}"] = fmt(bb_, 2)
+    V[f"h6_vslope_t_{tag}"] = fmt(abs(bb_ / math.sqrt(hc)), 1)
+    V[f"h6_vconst_{tag}"] = fmt((math.exp(aa_) - 1) * 100)
+    return rows, L, w, x, sk, sv
+
+
+rows2225, L2225, w2225, x2225, sk2225, sv2225 = h6_study("2022", "2025", "2225")
+rows1925, *_ = h6_study("2019", "2025", "1925")
+for i_, r_ in enumerate(rows2225):
+    V[f"bin{i_}_n"], V[f"bin{i_}_w"], V[f"bin{i_}_k"], V[f"bin{i_}_v"] = r_[1], r_[2], r_[3], r_[4]
+for i_, r_ in enumerate(rows1925):
+    V[f"bin19_{i_}_n"], V[f"bin19_{i_}_w"], V[f"bin19_{i_}_k"], V[f"bin19_{i_}_v"] = r_[1], r_[2], r_[3], r_[4]
+write_csv("chart_eu_clothing_lines.csv", ["relative_price_change_2022_2025", "short", "lines", "share_of_2022_sales_pct",
+          "share_by_weight_change_pct", "share_by_value_change_pct"],
+          [["%s|%s lines, %s%% of sales" % (r_[0], r_[1], fmt(float(r_[2]), 0)), r_[0]] + r_[1:] for r_ in rows2225])
+for i_ in range(5):
+    V[f"bin{i_}_v_abs"] = fmt(-float(V[f"bin{i_}_v"]))
+    V[f"bin19_{i_}_v_abs"] = fmt(-float(V[f"bin19_{i_}_v"]))
+rise_v = [float(V[f"bin{i_}_v"]) for i_ in range(1, 5)]
+V["binr_v_lo_abs"], V["binr_v_hi_abs"] = fmt(-max(rise_v)), fmt(-min(rise_v))
+all_v = [float(V[f"bin{i_}_v"]) for i_ in range(5)]
+V["bin_v_lo_abs"], V["bin_v_hi_abs"] = fmt(-max(all_v)), fmt(-min(all_v))
+rise19_v = [float(V[f"bin19_{i_}_v"]) for i_ in range(1, 5)]
+V["bin19r_v_lo_abs"], V["bin19r_v_hi_abs"] = fmt(-max(rise19_v)), fmt(-min(rise19_v))
+assert min(all_v) == float(V["bin0_v"])
+write_csv("table_eu_clothing_lines_2019_2025.csv", ["relative_price_change_2019_2025", "lines", "share_of_2019_sales_pct",
+          "share_by_weight_change_pct", "share_by_value_change_pct"], rows1925)
+# every value-share bin lost at least a fifth in 2022-25, and the line with no price rise lost as much as the rest
+assert all(float(r_[4]) < -20 for r_ in rows2225) and float(rows2225[0][3]) < float(V["h6_k_2225"]) + 5
+assert float(V["h6_vslope_t_2225"]) < 2
+# the largest lines by Türkiye's 2022 sales (a downloadable table)
+top = sorted(L2225, key=lambda c: -w2225[c])[:15]
+write_csv("table_eu_clothing_top_lines.csv", ["hs6", "turkey_sales_2022_eur_m", "premium_2022_pct", "premium_2025_pct",
+          "share_by_weight_2022_pct", "share_by_weight_2025_pct"],
+          [[c, fmt(w2225[c] / 1e6, 0), fmt((h6_rel("2022", c) - 1) * 100), fmt((h6_rel("2025", c) - 1) * 100),
+            fmt(h6("2022", "TR", c, KG) / h6("2022", "EXT", c, KG) * 100, 2), fmt(h6("2025", "TR", c, KG) / h6("2025", "EXT", c, KG) * 100, 2)] for c in top])
+V["top15_cover"] = fmt(sum(w2225[c] for c in top) / sum(w2225.values()) * 100, 0)
+V["top15_up"] = str(sum(1 for c in top if h6_rel("2025", c) > h6_rel("2022", c)))
+V["top15_down"] = str(sum(1 for c in top if h6("2025", "TR", c, KG) / h6("2025", "EXT", c, KG) < h6("2022", "TR", c, KG) / h6("2022", "EXT", c, KG)))
+
+# ---- the price rule for clothing: yearly change in log share by weight on the yearly change in log(1 + premium)
+rel = {y: 1 + prem[y] / 100 for y in CY}
+shw = {y: kgsh["cloth"][y] for y in CY}
+def pr_rule(years, lag=False):
+    if lag:
+        X_ = [(math.log(rel[y] / rel[str(int(y) - 1)]), math.log(rel[str(int(y) - 1)] / rel[str(int(y) - 2)])) for y in years]
+    else:
+        X_ = [(math.log(rel[y] / rel[str(int(y) - 1)]),) for y in years]
+    z_ = [math.log(shw[y] / shw[str(int(y) - 1)]) for y in years]
+    return ols(X_, z_)
+
+
+def pr_levels(years):
+    X_ = [(int(y) - 2005, math.log(rel[y])) for y in years]
+    z_ = [math.log(shw[y]) for y in years]
+    return ols(X_, z_)
+
+
+yrs = lambda a, b: [str(y) for y in range(a, b + 1)]
+dp2225 = math.log(rel["2025"] / rel["2022"])
+ds2225 = math.log(shw["2025"] / shw["2022"])
+els = {}
+b1, V1, e1 = pr_rule(yrs(2006, 2022))     # the simplest rule, also used for the yearly misses
+# every start year from 2005 to 2010 that each method allows, every fit ending in 2022 (v12: a full sweep)
+for st in range(2006, 2011):
+    bb_, VV_, _ = pr_rule(yrs(st, 2022)); els[f"chg{st}"] = (-bb_[1], 0)
+for st in range(2007, 2011):
+    bb_, VV_, _ = pr_rule(yrs(st, 2022), lag=True); els[f"lag{st}"] = (-(bb_[1] + bb_[2]), 0)
+for st in range(2005, 2011):
+    bb_, VV_, _ = pr_levels(yrs(st, 2022)); els[f"lev{st}"] = (-bb_[2], 0)
+V["n_el_fits"] = str(len(els))
+assert len(els) == 15   # 5 in yearly changes, 4 with last year's change, 6 in levels
+V["el_lo_fit"] = min(els, key=lambda k: els[k][0])
+V["el_hi_fit"] = max(els, key=lambda k: els[k][0])
+el_lo, el_hi = min(v[0] for v in els.values()), max(v[0] for v in els.values())
+V["el_lo"], V["el_hi"] = fmt(el_lo, 2), fmt(el_hi, 2)
+# predictions redone from what the page shows: elasticities to two decimals, premiums to one, shares to two
+el_lo, el_hi = float(V["el_lo"]), float(V["el_hi"])
+dp2225 = math.log((1 + float(V["prem_2025"]) / 100) / (1 + float(V["prem_2022"]) / 100))
+ds2225 = math.log(float(V["eu_cloth_2025"]) / float(V["eu_cloth_2022"]))
+V["el_chg06"], V["el_chg06_t"] = fmt(-b1[1], 2), fmt(abs(b1[1] / math.sqrt(V1[1][1])), 1)
+V["el_need"] = fmt(-ds2225 / dp2225, 1)
+V["el_pred_lo"] = fmt(-(math.exp(-el_lo * dp2225) - 1) * 100)
+V["el_pred_hi"] = fmt(-(math.exp(-el_hi * dp2225) - 1) * 100)
+V["el_part_hi"] = fmt(el_hi / (-ds2225 / dp2225) * 100, 0)
+# the same from 2019 (premium 24.5% to 42.3%, share by weight -29.2%)
+dp1925 = math.log((1 + float(V["prem_2025"]) / 100) / (1 + float(V["prem_2019"]) / 100))
+ds1925 = math.log(float(V["eu_cloth_2025"]) / float(V["eu_cloth_2019"]))
+V["el_need19"] = fmt(-ds1925 / dp1925, 1)
+V["el_pred19_lo"] = fmt(-(math.exp(-el_lo * dp1925) - 1) * 100)
+V["el_pred19_hi"] = fmt(-(math.exp(-el_hi * dp1925) - 1) * 100)
+assert el_hi < -ds1925 / dp1925 / 1.5
+# fitted with 2023-25 included (the years in question)
+b7, _, _ = pr_rule(yrs(2010, 2025), lag=True)
+V["el_in_hi"] = fmt(-(b7[1] + b7[2]), 1)
+b8, _, _ = pr_rule(yrs(2006, 2025))
+V["el_in_lo"] = fmt(-b8[1], 1)
+assert el_hi < -ds2225 / dp2225 / 1.5
+# the yearly misses of the 2006-22 rule in 2023, 2024 and 2025, in yearly errors; the largest before 2023
+sd_pr = math.sqrt(sum(v * v for v in e1) / (len(e1) - 2))
+V["pr_sd"] = fmt(sd_pr * 100)
+for y in ("2023", "2024", "2025"):
+    pp_ = b1[0] + b1[1] * math.log(rel[y] / rel[str(int(y) - 1)])
+    V[f"pr_miss_{y}"] = fmt((math.log(shw[y] / shw[str(int(y) - 1)]) - pp_) / sd_pr, 1)
+V["pr_miss_max_pre"] = fmt(min(e1) / sd_pr, 1)
+for k_ in ("pr_miss_2023", "pr_miss_2024", "pr_miss_2025", "pr_miss_max_pre"):
+    V[k_ + "_abs"] = fmt(-float(V[k_]), 1)
+assert min(e1) / sd_pr > float(V["pr_miss_2025"])
+# January to October 2026 against the same months of 2025: share by weight and premium (already on the page), the rule's miss
+rel25m, rel26m = 1 + prem_m(m25) / 100, 1 + prem_m(m26) / 100
+sh25m = cxm(m25, "TR", CH3, KG) / cxm(m25, "EXT", CH3, KG)
+sh26m = cxm(m26, "TR", CH3, KG) / cxm(m26, "EXT", CH3, KG)
+pp26 = b1[0] + b1[1] * math.log(rel26m / rel25m)
+V["pr_pred_26"] = fmt((math.exp(pp26) - 1) * 100)
+V["pr_act_26"] = fmt(pct(float(V["cl26_25"]), float(V["cl26_26"])))
+V["pr_miss_26"] = fmt((math.log(sh26m / sh25m) - pp26) / sd_pr, 1)
+# the line for the 2026 test: the share change that sits one yearly error below the rule's prediction for 2026
+# (computed from the full-year premium when it is published; with January-October's premium it is:)
+V["pr_line_26"] = fmt((math.exp(pp26 - sd_pr) - 1) * 100)
+# first reading of the test: January to October 2026 against the same months of 2025, six-digit lines
+MF = os.path.join(DATA, "raw_comext_eu_clothing_hs6_monthly.csv")
+HM = {}
+for r in csv.DictReader(open(MF)):
+    HM[(r["period"][:4], r["partner"], r["product"], r["indicator"])] = HM.get((r["period"][:4], r["partner"], r["product"], r["indicator"]), 0.0) + float(r["value"])
+assert len({k for k in csv.DictReader(open(MF)) for k in [k["period"]]}) == 2 * LASTM
+H6_saved = dict(H6)
+H6.clear()
+H6.update(HM)
+rowsm, Lm, wm, xm, skm, svm = h6_study("2025", "2026", "m26")
+H6.clear()
+H6.update(H6_saved)
+V["m26_nr_v"] = rowsm[0][4]
+V["m26_nr_w"] = rowsm[0][2]
+V["m26_nr_v_abs"] = fmt(-float(rowsm[0][4]))
+write_csv("table_eu_clothing_lines_jan_oct_2026.csv", ["relative_price_change_jan_oct_2025_to_2026", "lines", "share_of_2025_sales_pct",
+          "share_by_weight_change_pct", "share_by_value_change_pct"], rowsm)
+nr_hold = float(rowsm[0][4]) > -5
+steep = float(V["h6_vslope_m26"]) <= -0.5 and float(V["h6_vslope_t_m26"]) >= 2
+V["m26_sentence"] = ("A first reading, January to %s 2026 against the same months of 2025, over %s lines: in the lines where Turkey’s "
+                     "relative price did not rise (%s%% of sales) its share by value %s %s%%, and the slope was %s (t %s), %s." % (
+                         V["cx_lastm"], V["h6_n_m26"], fmt(float(rowsm[0][2]), 0), "fell" if float(rowsm[0][4]) < 0 else "rose",
+                         fmt(abs(float(rowsm[0][4]))), V["h6_vslope_m26"].replace("-", "−"), V["h6_vslope_t_m26"],
+                         "so on this reading the hypothesis fails" if (nr_hold or steep) else "so on this reading the hypothesis survives"))
+# the cross-section of suppliers: change in log share by weight on change in log price per kilo relative to all suppliers
+xs_, zs_ = [], []
+for p_ in SUP:
+    up_ = math.log((cl("2025", p_, CH3, EUR) / cl("2025", p_, CH3, KG)) / (cl("2022", p_, CH3, EUR) / cl("2022", p_, CH3, KG)))
+    ue_ = math.log((cl("2025", "EXT", CH3, EUR) / cl("2025", "EXT", CH3, KG)) / (cl("2022", "EXT", CH3, EUR) / cl("2022", "EXT", CH3, KG)))
+    s_ = math.log(ksh("2025", p_) / ksh("2022", p_))
+    if p_ == "TR":
+        tr_x, tr_z = up_ - ue_, s_
+    else:
+        xs_.append((up_ - ue_,))
+        zs_.append(s_)
+bx_, Vx_, _ = ols(xs_, zs_)
+V["xs_slope"], V["xs_t"] = fmt(-bx_[1], 1), fmt(abs(bx_[1] / math.sqrt(Vx_[1][1])), 1)
+V["xs_tr_pred"] = fmt((math.exp(bx_[0] + bx_[1] * tr_x) - 1) * 100)
+V["xs_tr_pred_abs"] = fmt(-float(V["xs_tr_pred"]))
+V["n_sup_oth"] = str(len(xs_))
+# the clothing rule on the real lira, fitted to 2022 from each start year 2007 to 2012
+cl22_sw = [(per10(cl_rule(range(st, 2023))[3]), st) for st in range(2007, 2013)]
+V["cl22_sw_lo"], V["cl22_sw_hi"] = fmt(min(cl22_sw)[0]), fmt(max(cl22_sw)[0])
+# the overall rule without 2018 and 2021 (the two currency crises)
+bq, Vq, _ = fit([y for y in EST if y not in (2018, 2021)], real_cols)
+sq, seq = two_year(bq, Vq)
+V["eff_no1821"], V["eff_no1821_t"] = fmt(per10(sq)), fmt(abs(sq / seq), 1)
+# the EU index from 2019 to 2025 (2019 sales weights)
+V["wi_1925"] = fmt(windex("2019", "2025", NE, "2019")[0])
+V["wiv_1925"] = fmt(windex_v("2019", "2025", NE, "2019"))
+# Türkiye from 2019 against its own rule (fitted to 2019): predicted and actual share change, 2019-25
+b19, _, _ = fit(list(range(1998, 2020)), real_cols)
+p19 = sum(b19[0] + b19[1] * dl(R, y) + b19[2] * dl(R, y - 1) for y in range(2020, 2026))
+V["oos19_pred"] = fmt((math.exp(p19) - 1) * 100)
+
+# ------------------------------------------------------------------ v12 additions (run 34, after round 11)
+def wfit(xs, ys, ws, zs=None):
+    """Sales-weighted least squares of ys on xs (or instrumented by zs), with an HC1 t-statistic for the slope."""
+    n = len(xs)
+    W = sum(ws)
+    wn = [w * n / W for w in ws]
+    mx = sum(a * b for a, b in zip(wn, xs)) / n
+    my = sum(a * b for a, b in zip(wn, ys)) / n
+    if zs is None:
+        zs = xs
+    mz = sum(a * b for a, b in zip(wn, zs)) / n
+    szx = sum(a * (z - mz) * (x - mx) for a, z, x in zip(wn, zs, xs))
+    b = sum(a * (z - mz) * (y - my) for a, z, y in zip(wn, zs, ys)) / szx
+    a0 = my - b * mx
+    e = [y - a0 - b * x for x, y in zip(xs, ys)]
+    hc = sum((a * (z - mz)) ** 2 * r * r for a, z, r in zip(wn, zs, e)) / szx ** 2 * n / (n - 2)
+    return a0, b, b / math.sqrt(hc)
+
+
+xl = [x2225[c] for c in L2225]
+yk = [math.log(sk2225[c]) for c in L2225]
+yv = [math.log(sv2225[c]) for c in L2225]
+wl = [w2225[c] for c in L2225]
+ak, bk, tk_ = wfit(xl, yk, wl)
+av, bv, tv_ = wfit(xl, yv, wl)
+V["h6_kslope"], V["h6_kslope_t"] = fmt(bk, 2), fmt(abs(tk_), 1)
+V["h6_kconst"], V["h6_vconst"] = fmt((math.exp(ak) - 1) * 100), fmt((math.exp(av) - 1) * 100)
+V["h6_kconst_abs"], V["h6_vconst_abs"] = fmt(-(math.exp(ak) - 1) * 100), fmt(-(math.exp(av) - 1) * 100)
+assert V["h6_vconst"] == V["h6_vconst_2225"]
+# what Turkey's own record predicts for the value slope: share by value moves by (elasticity - 1) per 1% of price
+V["vslope_pred_lo"], V["vslope_pred_hi"] = fmt(1 - el_hi, 2), fmt(1 - el_lo, 2)
+# unit-value noise: instrument each line's 2022-25 change in relative price with its 2023-24 change (errors of
+# different years), lines with trade in all four years; bootstrap over lines for a 95% range
+L4 = [c for c in L2225 if h6_ok("2023", c) and h6_ok("2024", c)]
+zi = {c: math.log(h6_rel("2024", c) / h6_rel("2023", c)) for c in L4}
+a_iv, b_iv, t_iv = wfit([x2225[c] for c in L4], [math.log(sv2225[c]) for c in L4], [w2225[c] for c in L4], [zi[c] for c in L4])
+import random
+rng = random.Random(34)
+boots = []
+for _ in range(999):
+    smp = [L4[rng.randrange(len(L4))] for _ in L4]
+    try:
+        boots.append(wfit([x2225[c] for c in smp], [math.log(sv2225[c]) for c in smp], [w2225[c] for c in smp], [zi[c] for c in smp]))
+    except ZeroDivisionError:
+        pass
+bs_b = sorted(b_[1] for b_ in boots)
+bs_a = sorted(b_[0] for b_ in boots)
+V["iv_slope"], V["iv_lo"], V["iv_hi"] = fmt(b_iv, 2), fmt(bs_b[int(0.025 * len(bs_b))], 2), fmt(bs_b[int(0.975 * len(bs_b)) - 1], 2)
+V["iv_const"] = fmt((math.exp(a_iv) - 1) * 100)
+V["iv_const_lo"] = fmt((math.exp(bs_a[int(0.025 * len(bs_a))]) - 1) * 100)
+V["iv_const_hi"] = fmt((math.exp(bs_a[int(0.975 * len(bs_a)) - 1]) - 1) * 100)
+V["n_iv"] = str(len(L4))
+# the elasticity buyers would need (2.5) implies a value slope of about -1.5: inside or outside the range?
+V["iv_excl_need"] = "yes" if float(V["iv_lo"]) > 1 - float(V["el_need"]) else "no"
+# the band with no price rise, without its largest line (HS 630790, other made-up textile articles)
+nr = [c for c in L2225 if x2225[c] <= 0]
+big = max(nr, key=lambda c: w2225[c])
+V["nr_big"] = big
+V["nr_big_w"] = fmt(w2225[big] / sum(w2225[c] for c in nr) * 100, 0)
+nr2 = [c for c in nr if c != big]
+V["nr_ex_v"] = fmt((sum(w2225[c] * sv2225[c] for c in nr2) / sum(w2225[c] for c in nr2) - 1) * 100)
+V["nr_ex_v_abs"] = fmt(-float(V["nr_ex_v"]))
+# the delayed-price check: does the 2022-25 change in relative price predict the change from Jan-Oct 2025 to Jan-Oct 2026?
+H6.clear(); H6.update(HM)
+Lg = [c for c in L2225 if h6_ok("2025", c) and h6_ok("2026", c)]
+yg = [math.log((h6("2026", "TR", c, EUR) / h6("2026", "EXT", c, EUR)) / (h6("2025", "TR", c, EUR) / h6("2025", "EXT", c, EUR))) for c in Lg]
+H6.clear(); H6.update(H6_saved)
+_, b_lag, t_lag = wfit([x2225[c] for c in Lg], yg, [w2225[c] for c in Lg])
+V["lagp_slope"], V["lagp_t"] = fmt(b_lag, 2), fmt(abs(t_lag), 1)
+# the first reading's common loss: the January-October 2026 fit (value) and the sales-weighted mean change in relative price
+H6.clear(); H6.update(HM)
+Lm2 = [c for c in H6C if h6_ok("2025", c) and h6_ok("2026", c)]
+xm2 = [math.log(h6_rel("2026", c) / h6_rel("2025", c)) for c in Lm2]
+wm2 = [h6("2025", "TR", c, EUR) for c in Lm2]
+ym2 = [math.log((h6("2026", "TR", c, EUR) / h6("2026", "EXT", c, EUR)) / (h6("2025", "TR", c, EUR) / h6("2025", "EXT", c, EUR))) for c in Lm2]
+H6.clear(); H6.update(H6_saved)
+am2, bm2, tm2 = wfit(xm2, ym2, wm2)
+V["m26_vconst"] = fmt((math.exp(am2) - 1) * 100)
+V["m26_vconst_abs"] = fmt(-(math.exp(am2) - 1) * 100)
+V["m26_vslope"], V["m26_vslope_t"] = fmt(bm2, 2), fmt(abs(tm2), 1)
+V["m26_meanx"] = fmt((math.exp(sum(a * b for a, b in zip(wm2, xm2)) / sum(wm2)) - 1) * 100)
+assert V["m26_vconst"] == V["h6_vconst_m26"]
+# the money: Türkiye's EU clothing sales and the EU's clothing imports from outside the EU, 2022 and 2025
+V["tr_cl_eur_2022"], V["tr_cl_eur_2025"] = fmt(cx("2022", "TR", CH3, EUR) / 1e9, 1), fmt(cx("2025", "TR", CH3, EUR) / 1e9, 1)
+V["tr_cl_eur_g"] = fmt(pct(float(V["tr_cl_eur_2022"]), float(V["tr_cl_eur_2025"])))
+V["ext_cl_eur_g"] = fmt(pct(cx("2022", "EXT", CH3, EUR), cx("2025", "EXT", CH3, EUR)))
+V["ext_cl_kg_g"] = fmt(pct(cx("2022", "EXT", CH3, KG), cx("2025", "EXT", CH3, KG)))
+# Türkiye's own records: the EU's share of its clothing exports (dollars), and their total
+CTW = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_comtrade_tur_clothing_partners.csv"))):
+    CTW[(int(r["year"]), r["cmdCode"], int(r["partnerCode"]))] = float(r["primaryValue_usd"])
+EU27 = [40, 56, 100, 191, 196, 203, 208, 233, 246, 251, 276, 300, 348, 372, 380, 428, 440, 442, 470, 528, 616, 620, 642, 703, 705, 724, 752]
+ctw = lambda y, ps: sum(CTW.get((y, c, p_), 0.0) for c in CH3 for p_ in ps)
+for y in (2019, 2022, 2025):
+    assert abs(sum(v for (yy, c, p_), v in CTW.items() if yy == y and p_ != 0) / ctw(y, [0]) - 1) < 0.01
+    V[f"ct_cl_eu_sh_{y}"] = fmt(ctw(y, EU27) / ctw(y, [0]) * 100, 1)
+    V[f"ct_cl_w_{y}"] = fmt(ctw(y, [0]) / 1e9, 1)
+V["ct_cl_w_g"] = fmt(pct(float(V["ct_cl_w_2022"]), float(V["ct_cl_w_2025"])))
+V["ct_cl_eu_g"] = fmt(pct(ctw(2022, EU27), ctw(2025, EU27)))
+V["ct_cl_neu_g"] = fmt(pct(ctw(2022, [0]) - ctw(2022, EU27), ctw(2025, [0]) - ctw(2025, EU27)))
+# suppliers: Tunisia and Egypt named; the United Kingdom's price rise
+for p_ in ("MA", "TN", "EG"):
+    V[f"sup_{p_}_g"] = fmt(pct(d_ksh[("2022", p_)], d_ksh[("2025", p_)]))
+    V[f"sup_{p_}_g_abs"] = fmt(-pct(d_ksh[("2022", p_)], d_ksh[("2025", p_)]))
+V["iv_const_abs"] = fmt(-float(V["iv_const"]))
+V["iv_const_lo_abs"], V["iv_const_hi_abs"] = fmt(-float(V["iv_const_hi"])), fmt(-float(V["iv_const_lo"]))
+# h6 coverage of the chapter totals
+V["h6_cover_ch"] = fmt(sum(h6("2022", "TR", c, EUR) for c in L2225) / cx("2022", "TR", CH3, EUR) * 100)
+# count of lines where the share fell, by weight and by value
+V["h6_n_down_k"] = str(sum(1 for c in L2225 if sk2225[c] < 1))
+V["h6_n_down_v"] = str(sum(1 for c in L2225 if sv2225[c] < 1))
+V["h6_down_vw_2225"] = fmt(sum(w2225[c] for c in L2225 if sv2225[c] < 1) / sum(wl) * 100)
+
+# ------------------------------------------------------------------ v13 additions (run 34, after round 12)
+# Türkiye's clothing exports by market, dollars: the EU, the United Kingdom (826), Israel (376), the rest
+UK_, IL_ = [826], [376]
+rest_ = lambda y: ctw(y, [0]) - ctw(y, EU27) - ctw(y, UK_) - ctw(y, IL_)
+for y in (2022, 2025):
+    V[f"ct_cl_eu_{y}"] = fmt(ctw(y, EU27) / 1e9, 1)
+    V[f"ct_cl_uk_{y}"] = fmt(ctw(y, UK_) / 1e9, 2)
+    V[f"ct_cl_il_{y}"] = fmt(ctw(y, IL_) / 1e9, 2)
+    V[f"ct_cl_rest_{y}"] = fmt(rest_(y) / 1e9, 2)
+V["ct_cl_eu_g_abs"] = fmt(-pct(ctw(2022, EU27), ctw(2025, EU27)))
+V["ct_cl_uk_g_abs"] = fmt(-pct(ctw(2022, UK_), ctw(2025, UK_)))
+V["ct_cl_rest_g"] = fmt(pct(rest_(2022), rest_(2025)))
+assert abs(pct(rest_(2022), rest_(2025))) < 1.0 and ctw(2025, IL_) < 0.05 * ctw(2022, IL_)
+# Türkiye's industrial production (Eurostat, 2021 = 100): wearing apparel, textiles, manufacturing
+PRD = {(r["nace_r2"], r["year"]): float(r["index_2021_100"]) for r in csv.DictReader(open(os.path.join(DATA, "raw_eurostat_tr_production.csv")))}
+for n_ in ("C", "C13", "C14"):
+    for y in ("2019", "2022", "2025"):
+        V[f"ip_{n_}_{y}"] = fmt(PRD[(n_, y)])
+    V[f"ip_{n_}_g"] = fmt(pct(PRD[(n_, "2022")], PRD[(n_, "2025")]))
+V["ip_C14_g_abs"] = fmt(-float(V["ip_C14_g"]))
+V["ip_C13_g_abs"] = fmt(-float(V["ip_C13_g"]))
+assert PRD[("C14", "2025")] < PRD[("C14", "2022")] and PRD[("C", "2025")] > PRD[("C", "2022")]
+# the 2026 common loss with its standard error (HC1), and the test line: two standard errors from zero
+def wconst_se(xs, ys, ws):
+    n = len(xs); W = sum(ws); wn = [w * n / W for w in ws]
+    mx = sum(a * b for a, b in zip(wn, xs)) / n
+    a0, b, _ = wfit(xs, ys, ws)
+    e = [y - a0 - b * x for x, y in zip(xs, ys)]
+    sxx = sum(a * (x - mx) ** 2 for a, x in zip(wn, xs))
+    # HC1 variance of the constant: rows (1, x) with weights; sandwich
+    S00 = sum(wn); S01 = sum(a * x for a, x in zip(wn, xs)); S11 = sum(a * x * x for a, x in zip(wn, xs))
+    det = S00 * S11 - S01 * S01
+    i00, i01, i11 = S11 / det, -S01 / det, S00 / det
+    M00 = sum((a * r) ** 2 for a, r in zip(wn, e)); M01 = sum((a * r) ** 2 * x for a, r, x in zip(wn, e, xs)); M11 = sum((a * r * x) ** 2 for a, r, x in zip(wn, e, xs))
+    v00 = (i00 * i00 * M00 + 2 * i00 * i01 * M01 + i01 * i01 * M11) * n / (n - 2)
+    return a0, math.sqrt(v00)
+a26, se26 = wconst_se(xm2, ym2, wm2)
+V["m26_vconst_se"] = fmt(se26 * 100, 1)
+V["test_line"] = fmt(2 * float(V["m26_vconst_se"]), 1)
+# yearly common losses within 2022-25 (value), for scale
+for a_, b_ in (("2023", "2024"), ("2024", "2025")):
+    Ly = [c for c in H6C if h6_ok(a_, c) and h6_ok(b_, c)]
+    ay, _, _ = wfit([math.log(h6_rel(b_, c) / h6_rel(a_, c)) for c in Ly],
+                    [math.log((h6(b_, "TR", c, EUR) / h6(b_, "EXT", c, EUR)) / (h6(a_, "TR", c, EUR) / h6(a_, "EXT", c, EUR))) for c in Ly],
+                    [h6(a_, "TR", c, EUR) for c in Ly])
+    V[f"vconst_{b_}_abs"] = fmt(-(math.exp(ay) - 1) * 100)
+# first stage of the instrument (2023-24 change on 2022-25 change)
+_, b_fs, t_fs = wfit([zi[c] for c in L4], [x2225[c] for c in L4], [w2225[c] for c in L4])
+V["iv_fs_t"] = fmt(abs(t_fs), 1)
+# Egypt's gain in points; Türkiye's relative price against China alone
+V["sup_EG_pts"] = fmt(d_ksh[("2025", "EG")] - d_ksh[("2022", "EG")], 2)
+V["rel_cn_g"] = fmt(pct(float(V["uv_tr_2022"]) / float(V["uv_cn_2022"]), float(V["uv_tr_2025"]) / float(V["uv_cn_2025"])))
+# the value-share change needs an elasticity of: 1 - (log change in value share)/(log change in relative price)
+V["el_need_v"] = fmt(1 - math.log(float(V["euv_cloth_2025"]) / float(V["euv_cloth_2022"])) / dp2225, 1)
 
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita", "n_w_pass", "n_peers_real_up", "n_peers_real_up10", "n_sw", "n_sw_t2", "eu_n_up1922", "eu_n_down2225", "n_both_up", "n_peers_below_tr_1925"):
