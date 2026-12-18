@@ -19,7 +19,10 @@ Writes, in docs/data/lira-and-exports/:
   raw_comtrade_tur_exports.csv  UN Comtrade: Türkiye's goods exports by HS chapter (all partners) and its
                             total exports to Russia, US dollars, 2019 and 2021 to 2025
   raw_comtrade_tur_partners.csv  UN Comtrade: Türkiye's total goods exports to every partner, US dollars,
-                            2021 to 2025 (added in run 32; `--partners`)
+                            2021 to 2025 (`--partners`)
+  raw_comext_eu_imports.csv  Eurostat Comext (DS-045409): imports of the 27 EU members from Türkiye, China and all
+                            countries outside the EU (partner EXT), by HS chapter and in total, value in euros and
+                            quantity in 100 kg; yearly 2005 to 2025 and monthly from January 2025 (`--comext`)
 
 Python standard library and curl. Run from the repository root:
 
@@ -183,6 +186,57 @@ def comtrade():
         w.writerow(["year", "partnerCode", "cmdCode", "primaryValue_usd"])
         w.writerows(out)
 
+COMEXT_URL = ("https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409"
+              "?format=JSON&lang=en&freq={freq}&reporter={rep}&flow=1&partner=TR&partner=CN&partner={ext}"
+              "&indicators=VALUE_IN_EUROS&indicators=QUANTITY_IN_100KG{prods}&time={t}")
+COMEXT_PRODUCTS = ["TOTAL"] + ["%02d" % c for c in range(1, 98) if c != 77]
+# Reporter "EU" follows the Union's membership at the time (in 2019 it includes the United Kingdom), so the
+# years to 2020 are read for the fixed 27-member aggregate (EU27_2020, partner EXT_EU27_2020), and the years
+# from 2020 for "EU" (partner EXT_EU), which the API serves for those years only. 2020 is read both ways.
+COMEXT_CALLS = ([("A", "EU27_2020", "EXT_EU27_2020", str(y)) for y in range(2005, 2021)]
+                + [("A", "EU", "EXT_EU", str(y)) for y in range(2020, 2026)]
+                + [("M", "EU", "EXT_EU", "%d-%02d" % (y, m)) for y in (2025, 2026) for m in range(1, 13)])
+
+
+def jsonstat_rows(d):
+    """Flatten a JSON-stat 2.0 dataset into dicts keyed by dimension id (codes, not labels)."""
+    ids, size = d["id"], d["size"]
+    codes = []
+    for dim in ids:
+        idx = d["dimension"][dim]["category"]["index"]
+        codes.append(sorted(idx, key=idx.get))
+    rows = []
+    for k, v in d["value"].items():
+        k = int(k)
+        pos = []
+        for n in reversed(size):
+            pos.append(k % n)
+            k //= n
+        pos.reverse()
+        rows.append({dim: codes[i][pos[i]] for i, dim in enumerate(ids)} | {"value": v})
+    return rows
+
+
+def comext():
+    out = []
+    prods = "".join("&product=" + c for c in COMEXT_PRODUCTS)
+    for freq, rep, ext, t in COMEXT_CALLS:
+        try:
+            body = get(COMEXT_URL.format(freq=freq, rep=rep, ext=ext, prods=prods, t=t), tries=2)
+        except SystemExit:              # months not yet published answer 400 or 500: stop there
+            if freq == "M" and t.startswith("2026"):
+                break
+            raise
+        for r in jsonstat_rows(json.loads(body)):
+            part = "EXT" if r["partner"] == ext else r["partner"]
+            out.append([freq, rep, r["time"], part, r["product"], r["indicators"], r["value"]])
+        time.sleep(1)
+    out.sort()
+    with open(os.path.join(DATA, "raw_comext_eu_imports.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["freq", "reporter", "period", "partner", "product", "indicator", "value"])
+        w.writerows(out)
+
 
 def partners():
     out = []
@@ -209,6 +263,9 @@ if __name__ == "__main__":
     if "--partners" in sys.argv:       # exports by partner (added in run 32)
         partners()
         raise SystemExit("done")
+    if "--comext" in sys.argv:         # EU imports by chapter and partner (Eurostat Comext)
+        comext()
+        raise SystemExit("done")
     if "--peers" in sys.argv:          # the comparison countries only (added in run 30)
         peers()
         raise SystemExit("done")
@@ -220,4 +277,5 @@ if __name__ == "__main__":
     peers_bis()
     comtrade()
     partners()
+    comext()
     print("done")

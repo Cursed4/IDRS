@@ -1211,8 +1211,197 @@ assert bdd22[4] > 0
 # (e) the sixteen-quarter version fitted to 2022-Q4 only (sample named on the page)
 assert V["q16_8_22"] == "2.3" and V["q16_16_22"] == "0.6"
 
+# ------------------------------------------------------------------ v9 additions (run 33): the EU's imports by product
+# Eurostat Comext (raw_comext_eu_imports.csv): imports of the 27 EU members from Türkiye, China and all countries
+# outside the EU, by HS chapter, value (euros) and weight (100 kg). Years to 2019 come from the fixed EU27_2020
+# aggregate, years from 2020 from reporter "EU" (the same 27 members); both are on file for 2020 and agree closely.
+CX = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_comext_eu_imports.csv"))):
+    CX[(r["freq"], r["reporter"], r["period"], r["partner"], r["product"], r["indicator"])] = float(r["value"])
+KG, EUR = "QUANTITY_IN_100KG", "VALUE_IN_EUROS"
+CHS = ["%02d" % c for c in range(1, 98) if c != 77]
+NE = [c for c in CHS if c != "27"]                       # all goods except mineral fuels
+GRP = {"cloth": ["61", "62", "63"], "fab": ["%02d" % c for c in range(50, 61)], "steel": ["72", "73"],
+       "mach": ["84", "85"], "veh": ["87"]}
+GRP_NAME = {"cloth": "Clothing and household textiles", "fab": "Fibres, yarn, fabrics, carpets",
+            "steel": "Iron and steel", "mach": "Machinery, electrical", "veh": "Vehicles"}
+CY = [str(y) for y in range(2005, 2026)]
+
+
+def cx(y, p, chs, ind):
+    rep_ = "EU27_2020" if int(y) <= 2019 else "EU"
+    return sum(CX.get(("A", rep_, y, p, c, ind), 0.0) for c in chs)
+
+
+def cxm(months, p, chs, ind):
+    return sum(CX.get(("M", "EU", m, p, c, ind), 0.0) for m in months for c in chs)
+
+
+for g_ in ("cloth", "ne"):   # the two aggregates agree in 2020
+    chs_ = GRP["cloth"] if g_ == "cloth" else NE
+    a_ = sum(CX[("A", "EU27_2020", "2020", "TR", c, KG)] for c in chs_ if ("A", "EU27_2020", "2020", "TR", c, KG) in CX)
+    b_ = sum(CX[("A", "EU", "2020", "TR", c, KG)] for c in chs_ if ("A", "EU", "2020", "TR", c, KG) in CX)
+    assert abs(a_ / b_ - 1) < 0.02
+# Türkiye's share of the EU's imports from outside the EU, by weight, per cent, each group
+kgsh = {g: {y: cx(y, "TR", cs, KG) / cx(y, "EXT", cs, KG) * 100 for y in CY} for g, cs in GRP.items()}
+d_kgsh = {g: {y: rd(kgsh[g][y], 2) for y in CY} for g in GRP}
+for g in GRP:
+    for a_, b_, tag in (("2019", "2022", "1922"), ("2022", "2025", "2225")):
+        V[f"eu_{g}_g{tag}"] = fmt(pct(d_kgsh[g][a_], d_kgsh[g][b_]))
+    for y in ("2019", "2022", "2023", "2025"):
+        V[f"eu_{g}_{y}"] = fmt(kgsh[g][y], 2)
+V["eu_cloth_g2225_abs"] = fmt(-float(V["eu_cloth_g2225"]))
+V["eu_cloth_g2223_abs"] = fmt(-pct(d_kgsh["cloth"]["2022"], d_kgsh["cloth"]["2023"]))
+# the largest 2022-25 fall among the five groups is clothing; every group rose or held in 2019-22 except where stated
+falls_ = {g: float(V[f"eu_{g}_g2225"]) for g in GRP}
+assert min(falls_, key=falls_.get) == "cloth"
+V["eu_n_up1922"] = str(sum(1 for g in GRP if float(V[f"eu_{g}_g1922"]) > 0))
+V["eu_n_down2225"] = str(sum(1 for g in GRP if float(V[f"eu_{g}_g2225"]) < 0))
+write_csv("chart_eu_share_by_group.csv", ["group", "change_2019_2022_pct", "change_2022_2025_pct"],
+          [[GRP_NAME[g], V[f"eu_{g}_g1922"], V[f"eu_{g}_g2225"]] for g in GRP])
+# clothing: Türkiye's price per kilo over that of other suppliers outside the EU other than China, and China's
+def uv(y, p, cs=GRP["cloth"]):
+    return cx(y, p, cs, EUR) / cx(y, p, cs, KG)
+
+
+def uv_oth(y, cs=GRP["cloth"]):
+    return ((cx(y, "EXT", cs, EUR) - cx(y, "TR", cs, EUR) - cx(y, "CN", cs, EUR))
+            / (cx(y, "EXT", cs, KG) - cx(y, "TR", cs, KG) - cx(y, "CN", cs, KG)))
+
+
+prem = {y: (uv(y, "TR") / uv_oth(y) - 1) * 100 for y in CY}
+for y in ("2019", "2022", "2023", "2024", "2025"):
+    V[f"prem_{y}"] = fmt(prem[y])
+V["prem_max_pre"] = fmt(max(prem[y] for y in CY if y < "2024"))
+V["prem_max_pre_year"] = max((y for y in CY if y < "2024"), key=lambda y: prem[y])
+V["prem_min"] = fmt(min(prem.values()))
+assert max(prem[y] for y in CY if y < "2025") < prem["2025"]
+write_csv("chart_eu_clothing.csv", ["year", "turkey_share_by_weight_pct", "turkey_price_premium_per_kg_pct"],
+          [[y, fmt(kgsh["cloth"][y], 2), fmt(prem[y], 1)] for y in CY])
+# price per kilo in euros: Türkiye, China, other suppliers
+for y in ("2022", "2025"):
+    V[f"uv_tr_{y}"] = fmt(uv(y, "TR") / 100, 2)      # 100 kg -> per kg
+    V[f"uv_cn_{y}"] = fmt(uv(y, "CN") / 100, 2)
+    V[f"uv_oth_{y}"] = fmt(uv_oth(y) / 100, 2)
+V["uv_tr_g"] = fmt(pct(float(V["uv_tr_2022"]), float(V["uv_tr_2025"])))
+V["uv_oth_g"] = fmt(pct(float(V["uv_oth_2022"]), float(V["uv_oth_2025"])))
+V["uv_cn_g"] = fmt(pct(float(V["uv_cn_2022"]), float(V["uv_cn_2025"])))
+# rivals: China's share, and Türkiye's share of the non-Chinese part; value share (up-market shift)
+for y in ("2022", "2025"):
+    V[f"cn_cloth_{y}"] = fmt(cx(y, "CN", GRP["cloth"], KG) / cx(y, "EXT", GRP["cloth"], KG) * 100, 1)
+    V[f"trnc_cloth_{y}"] = fmt(cx(y, "TR", GRP["cloth"], KG) / (cx(y, "EXT", GRP["cloth"], KG) - cx(y, "CN", GRP["cloth"], KG)) * 100, 1)
+    V[f"val_cloth_{y}"] = fmt(cx(y, "TR", GRP["cloth"], EUR) / cx(y, "EXT", GRP["cloth"], EUR) * 100, 1)
+V["trnc_cloth_g"] = fmt(pct(float(V["trnc_cloth_2022"]), float(V["trnc_cloth_2025"])))
+V["trnc_cloth_g_abs"] = fmt(-float(V["trnc_cloth_g"]))
+# if China's gain had come proportionally out of every other supplier, Türkiye's share in 2025 would have been
+V["cloth_prop_2025"] = fmt(kgsh["cloth"]["2022"] * (100 - float(V["cn_cloth_2025"])) / (100 - float(V["cn_cloth_2022"])), 1)
+# carpets (chapter 57, made largely in the region the February 2023 earthquakes hit) against clothing, 2022-23
+cp57 = {y: cx(y, "TR", ["57"], KG) / cx(y, "EXT", ["57"], KG) * 100 for y in ("2022", "2023")}
+V["carpet_2022"], V["carpet_2023"] = fmt(cp57["2022"], 1), fmt(cp57["2023"], 1)
+# all goods except fuels: chapter shares by weight, weighted by Türkiye's euro sales in the base year
+def windex(a_, b_, chs, base, months=None):
+    num = den = 0.0
+    for c in chs:
+        if months:
+            s0 = cxm(months[0], "TR", [c], KG) / cxm(months[0], "EXT", [c], KG) if cxm(months[0], "EXT", [c], KG) else 0
+            s1 = cxm(months[1], "TR", [c], KG) / cxm(months[1], "EXT", [c], KG) if cxm(months[1], "EXT", [c], KG) else 0
+            w = cxm(months[0], "TR", [c], EUR)
+        else:
+            s0 = cx(a_, "TR", [c], KG) / cx(a_, "EXT", [c], KG) if cx(a_, "EXT", [c], KG) else 0
+            s1 = cx(b_, "TR", [c], KG) / cx(b_, "EXT", [c], KG) if cx(b_, "EXT", [c], KG) else 0
+            w = cx(base, "TR", [c], EUR)
+        if s0 > 0 and s1 > 0 and w > 0:
+            num += w * s1 / s0
+            den += w
+    return (num / den - 1) * 100, den
+
+
+wi1922, _ = windex("2019", "2022", NE, "2019")
+wi2225, den2225 = windex("2022", "2025", NE, "2022")
+V["wi_1922"], V["wi_2225"] = fmt(wi1922), fmt(wi2225)
+V["wi_2225_abs"] = fmt(-wi2225)
+# clothing's contribution, in points of the 2022-25 change
+cl_pts = sum(cx("2022", "TR", [c], EUR) * (cx("2025", "TR", [c], KG) / cx("2025", "EXT", [c], KG)
+             / (cx("2022", "TR", [c], KG) / cx("2022", "EXT", [c], KG)) - 1) for c in GRP["cloth"]) / den2225 * 100
+V["wi_cloth_pts"] = fmt(-cl_pts)
+V["wi_rest_pts"] = fmt(-(wi2225 - cl_pts))
+assert abs(float(V["wi_cloth_pts"]) + float(V["wi_rest_pts"]) - float(V["wi_2225_abs"])) < 0.051
+V["cloth_wt_2022"] = fmt(sum(cx("2022", "TR", [c], EUR) for c in GRP["cloth"]) / den2225 * 100, 0)
+# 2026, January to October, against the same months of 2025
+LASTM = max(int(k[2][5:]) for k in CX if k[0] == "M" and k[2].startswith("2026"))
+m25 = ["2025-%02d" % m for m in range(1, LASTM + 1)]
+m26 = ["2026-%02d" % m for m in range(1, LASTM + 1)]
+MONTH_NAME = {9: "September", 10: "October", 11: "November", 12: "December"}
+V["cx_lastm"] = MONTH_NAME[LASTM]
+wi26, _ = windex(None, None, NE, None, months=(m25, m26))
+V["wi_26"] = fmt(wi26)
+V["wi_26_abs"] = fmt(-wi26)
+V["cl26_25"] = fmt(cxm(m25, "TR", GRP["cloth"], KG) / cxm(m25, "EXT", GRP["cloth"], KG) * 100, 2)
+V["cl26_26"] = fmt(cxm(m26, "TR", GRP["cloth"], KG) / cxm(m26, "EXT", GRP["cloth"], KG) * 100, 2)
+V["veh26_tr"] = fmt(pct(cxm(m25, "TR", ["87"], KG), cxm(m26, "TR", ["87"], KG)))
+V["veh26_ext"] = fmt(pct(cxm(m25, "EXT", ["87"], KG), cxm(m26, "EXT", ["87"], KG)))
+V["veh26_cn25"] = fmt(cxm(m25, "CN", ["87"], KG) / cxm(m25, "EXT", ["87"], KG) * 100, 1)
+V["veh26_cn26"] = fmt(cxm(m26, "CN", ["87"], KG) / cxm(m26, "EXT", ["87"], KG) * 100, 1)
+def prem_m(ms):
+    cs = GRP["cloth"]
+    o = ((cxm(ms, "EXT", cs, EUR) - cxm(ms, "TR", cs, EUR) - cxm(ms, "CN", cs, EUR))
+         / (cxm(ms, "EXT", cs, KG) - cxm(ms, "TR", cs, KG) - cxm(ms, "CN", cs, KG)))
+    return (cxm(ms, "TR", cs, EUR) / cxm(ms, "TR", cs, KG) / o - 1) * 100
+V["prem26_25"], V["prem26_26"] = fmt(prem_m(m25)), fmt(prem_m(m26))
+wi26r, _ = windex(None, None, [c for c in NE if c not in GRP["cloth"]], None, months=(m25, m26))
+V["wi_26_rest_abs"] = fmt(-wi26r)
+assert wi26r < 0
+# wording checks: 2022's premium is the lowest since 2006; most of the 2022-25 fall in clothing came after 2023
+assert min(prem[y] for y in CY if "2007" <= y <= "2022") == prem["2022"] and prem["2006"] < prem["2022"]
+assert abs(math.log(kgsh["cloth"]["2023"] / kgsh["cloth"]["2022"])) < 0.5 * abs(math.log(kgsh["cloth"]["2025"] / kgsh["cloth"]["2022"]))
+# Türkiye's price per kilo relative to other suppliers', change from the displayed premiums
+V["relp_cloth_g"] = fmt(pct(1 + float(V["prem_2022"]) / 100, 1 + float(V["prem_2025"]) / 100))
+assert float(V["prem_2025"]) > 2 * float(V["prem_2022"])
+# the clothing rule: yearly change in log share by weight on the real lira this year and last, with a constant
+def cl_rule(years):
+    X_ = [(dl(R, y), dl(R, y - 1)) for y in years]
+    z_ = [math.log(kgsh["cloth"][str(y)] / kgsh["cloth"][str(y - 1)]) for y in years]
+    bb, VV, ee = ols(X_, z_)
+    s_, se_ = two_year(bb, VV)
+    return bb, VV, ee, s_, se_
+
+
+bc, Vc, ec, sc, sec = cl_rule(range(2007, 2026))
+V["cl_eff"], V["cl_t"] = fmt(per10(sc)), fmt(abs(sc / sec), 1)
+V["cl_trend"] = fmt(bc[0] * 100)
+bc22, Vc22, ec22, sc22, sec22 = cl_rule(range(2007, 2023))
+V["cl22_eff"], V["cl22_t"] = fmt(per10(sc22)), fmt(abs(sc22 / sec22), 1)
+V["cl22_trend"] = fmt(bc22[0] * 100)
+pl_ = sum(bc22[1] * dl(R, y) + bc22[2] * dl(R, y - 1) for y in (2023, 2024, 2025))
+V["cl22_lira"] = fmt((math.exp(pl_) - 1) * 100)
+V["cl22_both"] = fmt((math.exp(pl_ + 3 * bc22[0]) - 1) * 100)
+V["cl22_both_abs"] = fmt(-(math.exp(pl_ + 3 * bc22[0]) - 1) * 100)
+V["cl22_ratio"] = fmt(float(V["eu_cloth_g2225"]) / float(V["cl22_both"]), 1)
+sd_c = math.sqrt(sum(x * x for x in ec22) / (len(ec22) - 3))
+V["cl22_sd3"] = fmt(sd_c * math.sqrt(3) * 100)
+V["cl22_miss_sd"] = fmt(abs(math.log(1 + float(V["eu_cloth_g2225"]) / 100) - (pl_ + 3 * bc22[0])) / (sd_c * math.sqrt(3)), 1)
+# start-year sweep of the clothing rule (to 2025), and without each year
+cl_sw = [per10(cl_rule(range(st, 2026))[3]) for st in range(2007, 2013)]
+V["cl_sw_lo"], V["cl_sw_hi"] = fmt(min(cl_sw)), fmt(max(cl_sw))
+cl_loo = [per10(cl_rule([y for y in range(2007, 2026) if y != d_])[3]) for d_ in range(2007, 2026)]
+V["cl_loo_lo"], V["cl_loo_hi"] = fmt(min(cl_loo)), fmt(max(cl_loo))
+# the same rule on Türkiye's share of non-Chinese supply (China's rise taken out)
+trnc = {y: cx(y, "TR", GRP["cloth"], KG) / (cx(y, "EXT", GRP["cloth"], KG) - cx(y, "CN", GRP["cloth"], KG)) for y in CY}
+Xn = [(dl(R, y), dl(R, y - 1)) for y in range(2007, 2026)]
+zn = [math.log(trnc[str(y)] / trnc[str(y - 1)]) for y in range(2007, 2026)]
+bn_, Vn_, _ = ols(Xn, zn)
+sn_, sen_ = two_year(bn_, Vn_)
+V["cl_nc_eff"], V["cl_nc_t"] = fmt(per10(sn_)), fmt(abs(sn_ / sen_), 1)
+# past record for the disproof test: years in which the share by weight rose while the premium rose
+both_up = [y for y in CY[1:] if kgsh["cloth"][y] > kgsh["cloth"][str(int(y) - 1)] and prem[y] > prem[str(int(y) - 1)]]
+V["n_both_up"] = str(len(both_up))
+V["both_up_years"] = ", ".join(both_up)
+V["n_cy"] = str(len(CY) - 1)
+# the EU's part of Türkiye's goods exports in 2025 (UN Comtrade, dollars)
+V["eu_wt_2025"] = fmt(eu_x[2025] / tot[2025] * 100, 0)
+
 WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
-for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita", "n_w_pass", "n_peers_real_up", "n_peers_real_up10", "n_sw", "n_sw_t2"):
+for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita", "n_w_pass", "n_peers_real_up", "n_peers_real_up10", "n_sw", "n_sw_t2", "eu_n_up1922", "eu_n_down2225", "n_both_up"):
     V[k + "_w"] = WORDS.get(int(V[k]), V[k])
 
 # ------------------------------------------------------------------ write

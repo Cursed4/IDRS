@@ -184,6 +184,8 @@ def chart_spec(piece, c):
         item = {"name": s["name"], "values": [num(r[s["col"]]) for r in rows]}
         if "style" in s:
             item["style"] = s["style"]
+        if "fmt" in s:  # a series' own number format for its labels (two decimals for a share beside a premium)
+            item["fmt"] = s["fmt"]
         spec["series"].append(item)
     if c.get("xm"):  # shorter category labels for phones
         spec["xm"] = [r[c["xm"]] for r in rows]
@@ -747,6 +749,7 @@ def check(out, pieces):
             dec = (c.get("yfmt") or {}).get("dec", 1)
             rows = load_csv(p.slug, c["file"]) if os.path.exists(os.path.join(DATA_DIR, p.slug, c["file"])) else []
             for sr in c["series"]:
+                dec = (sr.get("fmt") or c.get("yfmt") or {}).get("dec", 1)
                 vals = [(r[c["x"]], (r.get(sr["col"]) or "").strip()) for r in rows]
                 vals = [(x, t) for x, t in vals if num(t) is not None]
                 if not vals:

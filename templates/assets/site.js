@@ -149,7 +149,7 @@
       if (k < 0) return;
       if (pm) s.values.forEach(function (val, j) { if (val != null && j !== k) svg.appendChild(marker(st.marker, X(xs[j]), Y(val), st.color, true)); });
       svg.appendChild(marker(st.marker, X(xs[k]), Y(s.values[k]), st.color));
-      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], spec.yfmt), color: st.text || st.color });
+      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], s.fmt ? Object.assign({}, spec.yfmt, s.fmt) : spec.yfmt), color: st.text || st.color });
     });
     /* chosen points may carry their value ("labels": [{"x": "2024-Q4", "s": 1}]), so that a number in the title can be found on the chart */
     (spec.labels || []).forEach(function (l) {
@@ -159,7 +159,7 @@
       /* the first point sits on the axis: its label goes to the right of the marker, clear of the axis labels ("above" or "below" moves it off the line) */
       /* "dx"/"dy" shift a label by pixels and "anchor" sets its alignment, for labels that would sit on another line */
       var first = j === 0, a = { x: X(xs[j]) + (first ? 9 : 0) + (l.dx || 0), y: Y(sr.values[j]) + (l.below ? 19 : (first && !l.above ? 4 : -9)) + (l.dy || 0), "text-anchor": l.anchor || (first ? "start" : "middle"), style: "fill:" + (st.text || st.color) + ";font-weight:500" };
-      svg.appendChild(el("text", a, l.text || fmt(sr.values[j], spec.yfmt)));
+      svg.appendChild(el("text", a, l.text || fmt(sr.values[j], sr.fmt ? Object.assign({}, spec.yfmt, sr.fmt) : spec.yfmt)));
     });
     if (!m) {
       ends.sort(function (a, b) { return a.y - b.y; });
