@@ -789,3 +789,31 @@
 **Failed or not found.** Comext's monthly `time` parameter takes `YYYY-MM` (not `YYYYMM` or `YYYYMnn`); months not yet published answer 400 or 500. Reporter `EU27_2020` with partner `EXT_EU27_2020` is served only to 2020.
 
 **Needs Ege.** Nothing is blocked. As before: a unit-labour-cost or producer-price real lira (or Turkish sector wages) from the central bank's EVDS or TurkStat would need a key or a portal you register for yourself; reviewers have asked for it in six rounds.
+
+## 2026-12-18, run 34: lira-and-exports v11 to v13, panel rounds 11 and 12 (not published; Needs Ege)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (17 December gate; followed), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2, rule 2: a piece in progress, so its next stage. The run started at 13:34 UTC. **During the run** Ege's note of 18 December ("publishing bar lowered to 8.0"; at most two more rounds for this piece, then publish under the rule) reached `main`; it was found when the first push was rejected, merged, and followed from then on: no third round was run.
+
+**Did.**
+- **New data (free, read 18 December 2026):** Eurostat Comext, the EU's clothing imports (HS 61–63 and their 44 headings) from fourteen suppliers, 2005–2025; every six-digit clothing line from Türkiye, China and all non-EU suppliers, 2019–2025 and January–October 2025 and 2026 (codes read from the dataset's own codelist); UN Comtrade, Türkiye's clothing exports by partner, 2019 and 2022–25; Eurostat, Türkiye's industrial production (manufacturing, textiles, apparel). `fetch.py --clothing`, `--clothing-monthly`, `--clothing-world`, `--production`.
+- **What it showed.** China took Turkey's kilos (+3.63 points against −3.67). Turkey's premium per kilo rose at a fixed six-digit mix too (21.1% → 49.3%), in lines with 94% of its sales. Turkey's own record of price and share (elasticity 0.16–1.37 over 15 fits) predicts a 3.0–22.7% fall against 37.3%. Across 262 lines the share falls with each line's price at about that rate, on top of a common loss of 28.1% by value (32.5% by weight). Turkey's clothing exports fell 18.4% to the EU and 30.0% to the UK, went to zero to Israel, and were flat elsewhere ($6.18bn); apparel output fell 18.1% while manufacturing rose 4.6%.
+- **v11:** claim restated as a loss beyond price, with product-line bands. **Round 11: 7.72** (tutor 7.3, finance 7.6, economist 7.4, fact-checker 8.5, designer 7.8). The flat value bars were read as evidence against price, which a quantity elasticity near 1 produces anyway; mismatches: an elasticity range described as a start-year sweep, a residual row in the supplier table.
+- **v12:** clothing chart as lead; full start-year sweep; the common loss as the evidence; instrumented slope; delayed-price check; Turkey's own exports by market; disproof test on the 2026 common loss. **Round 12: 7.92** (7.8, 7.7, 7.4, 8.6, 8.1). Mismatches: "16 fits" (15 distinct), a chart title false for one band, an unsourced sentence on trade studies, Comtrade years. The economist and finance reviewer split "everywhere else" (UK −30%, Israel to zero, the rest flat): the loss is European.
+- **v13 (prepared, not reviewed):** every round-12 mismatch fixed; hypothesis restated as European buyers moving orders away from Turkey as a source; markets split; apparel output; test line at two standard errors (3.4%; January–October reading 6.5%). Committed as a draft.
+- `_review/lira-and-exports/` (v11–v13, scores.md), notes.md, `ops/topics.md`, `ops/lessons.md`, `ops/site-feedback.md`, `ops/current.md` updated. Nothing under `docs/` changed except `docs/data/lira-and-exports/` (the piece is a draft).
+
+**Review scores.** Rounds 11 and 12: 7.72, 7.92. Under the owner's new rule this piece's rounds are used up.
+
+**Decisions taken without asking** (all reversible).
+- Merged the owner's note from `main` mid-run and stopped the panel after round 12, as it says.
+- Did not publish: see Needs Ege.
+- Pushed to `main` and to the session branch (`claude/zen-ritchie-4jtrkc`).
+
+**Failed or not found.** UN Comtrade's preview API caps a call at 500 rows (three chapters at once were cut off): one call per chapter and year, with 6-second pauses (one 429-type failure on the first try). Eurostat's product codelist endpoint answers 404; the codes come from the dataflow structure (`?references=descendants`, 24 MB).
+
+**Needs Ege.** **Which version of the lira piece to publish.** Your note says to publish the highest-scoring version whose round found no figure mismatch. Every one of the twelve rounds recorded at least one mismatch (most were wording or rounding; the hard rule blocks them all on a strict reading), so no version qualifies as written, and a published piece cannot be withdrawn. The candidates:
+- **(A, recommended) v13 after one fresh fact-check.** v12 with every round-12 mismatch fixed, plus the evidence that the loss is European. It has not had a panel round; one fact-checker (not a round) would apply the hard rule before it goes out.
+- **(B) v12 with its corrections.** Scored 7.92 (below 8.0); its only figure-level mismatch was "16 fits" for 15.
+- **(C) v5.** Scored 8.04 (meets the new bar) with labelling mismatches only, but it carries the older claim about the 2022–25 fall that later rounds broke, and its data files have since been rewritten, so it would need regenerating.
+Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pieces. As before: a unit-labour-cost or producer-price real lira (CBRT EVDS) needs a key you register yourself.
+

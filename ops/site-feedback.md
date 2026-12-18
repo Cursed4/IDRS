@@ -391,3 +391,11 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - Peers-style two-series bars print % on phones but not on desktop (designer, rounds 6 to 9).
 - Footer: straight apostrophe in "author's" where the page uses curly ones (designer). Kept: the footer line is fixed word for word by the owner's brief.
 - Opinions: "unusually honest work" (tutor); "better than most sell-side notes on the lira; the four-part strip is a real asset" (finance); "careful and transparent; the care goes into precision more than into testing how far the answer moves" (economist); "numbers unusually solid" (fact-checker); "serious, checkable work let down by finish on phones" (designer).
+
+## From lira-and-exports rounds 11 and 12 (run 34, 18 December 2026)
+- Phone band callouts drop the second number ("price +20.7%", "lira +24.5%") and run to the screen edge at 320 (designer, both rounds; every earlier round too). Still the top shared chart fix.
+- Year labels at the band edge collide with the band line at 1440 and 768 ("122.0", "55.0") (designer).
+- Desktop two-series bar labels drop "%" at 768 (designer, round 12); band labels on desktop break mid-phrase unless split with "|" (fixed in the lira charts by "|").
+- Home card's sparkline note gives the series' first year (2005) where the card's text speaks of 2022: allow a sparkline start year in charts.json (designer, round 12).
+- Body lines 80–90 characters at 1440 and 768 (designer, both rounds): fixed by the approved design; noted.
+- Opinions: "unusually careful; the weakness is conceptual, not arithmetical" (tutor); "sourcing discipline better than most sell-side work" (finance, both rounds); "a Turkey-specific loss beyond price is a robust fact; the interpretation runs ahead of the data" (economist); "numbers unusually clean" (fact-checker, both rounds); "one consistent publication; the clutter is in prose density" (designer).
