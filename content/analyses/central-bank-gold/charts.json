@@ -86,7 +86,7 @@
     {
       "id": "china_bands",
       "type": "bar",
-      "title": "Within its buying runs, China reported {{v:rb_low}} t a month when gold was near its past-year average, {{v:rb_high}} t when well above it",
+      "title": "Within its buying runs, China reported {{v:rb_low}} t a month when gold was at most 5% above its past-year average, {{v:rb_high}} t when well above it",
       "sub": "China’s reported net purchases, tonnes a month on average, in its three runs (Jul 2015–Oct 2016, Dec 2018–Sep 2019, Nov 2022–Oct 2026), by gold’s price the month before, % above its average over the twelve months to then.",
       "source": "IMF, International Liquidity (China’s gold reserves by volume, RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Bar chart of China’s average monthly gold purchases in its three buying runs since 2015, by how far gold’s price stood above its average of the past twelve months: {{v:rb_low}} tonnes a month when it was 5% above or less ({{v:rbn_low}} months), {{v:rb_mid}} tonnes when 5 to 15% above ({{v:rbn_mid}} months), {{v:rb_high}} tonnes when more than 15% above ({{v:rbn_high}} months).",

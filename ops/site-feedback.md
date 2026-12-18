@@ -407,3 +407,10 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - Two-series bars on phones: labels of the 2010–21 pair touch at 320 and 390; reported bars drawn thicker than estimate bars (designer, round 3).
 - Narrow tables (three numeric columns) span 884px against a 720px prose column (designer, round 4).
 - Opinions: "sourcing discipline and reproducibility well above most sell-side notes" (finance, every round); "every figure traced to the raw files reproduces" (fact-checker, every round); "honest framing; dense prose, one number per sentence would read faster" (designer, tutor).
+
+## From central-bank-gold rounds 7 and 8 (run 36, 18 December 2026)
+- A chart whose title quotes an average or a period ("since 2024", "2022–25") should mark it: a shaded span and a dashed average line on line charts, a bracket over grouped bars (designer, both rounds). Line-chart `labels` now work when `"s"` names an existing series (index 0 for one series).
+- Fold-out tables on phones: long headers wrap to three lines and the last column hides behind a sideways scroll at 320px; the "Scroll sideways" hint sits below the table (designer, both rounds; earlier rounds too). Short headers with units in the note, or a hide-below-400px column option.
+- The y-axis top differs between desktop and phone for the same series ($25bn and $30bn) (designer, round 8).
+- Download links sit beside the source line on some charts and under it on others (designer, round 7).
+- Opinions: "unusually honest; separates reported from estimated; vintages used against itself" (all five, both rounds); "density: a busy sceptical reader needs the page a third shorter" (designer, tutor); "the statistics are where the site is weakest: a pattern found in a residual and then given a test it will almost always pass" (economist, both rounds).

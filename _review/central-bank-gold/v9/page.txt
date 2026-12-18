@@ -1,0 +1,267 @@
+Analysis  Reserves
+
+Have central banks really been buying more gold since 2022?
+
+Not in total, on their own reports. The surge is in an industry estimate of buying nobody reports; since 2024 that part has bought fewer tonnes as gold got dearer, which may reflect a roughly fixed dollar budget.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026.
+
+Central banks reported about as much gold a quarter in 2022–25 as in 2010–21; the part nobody reported fell from 195 tonnes a quarter in 2024 to 101 in 2026
+
+Net gold purchases, tonnes a quarter on average in each period: reported to the IMF, and the part of the World Gold Council’s estimate that no central bank reported. 2026: first three quarters. Under each year: that part in US$ a quarter, and gold’s average price an ounce.
+
+Reported to the IMF
+Not reported (rest of the industry estimate)
+
+0 t
+50 t
+100 t
+150 t
+200 t
+98 t
+20 t
+2010–21
+a year ÷ 4
+95 t
+176 t
+2022
+$9.9bn at $1,802
+102 t
+158 t
+2023
+$9.9bn at $1,943
+77 t
+195 t
+2024
+$15.0bn at $2,387
+83 t
+130 t
+2025
+$14.0bn at $3,440
+124 t
+101 t
+2026, Q1–Q3
+$14.5bn at $4,552
+Source: IMF, International Liquidity (RGV_REVS), all reporters but the IMF and the BIS, and Primary Commodity Prices (PGOLD); World Gold Council, Gold Demand Trends (Q1 2023 to Q3 2026 releases; Full Year 2025 for 2010–21); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+The buying no central bank reports (65% of the industry’s 2022–25 total) has, since 2024, taken fewer tonnes as gold got dearer, as a roughly fixed dollar budget would. A hypothesis.
+
+Evidence
+
+A quarter: 195 t in 2024, 130 t in 2025, 101 t in 2026 to September, as gold rose from $2,387 to $4,552; in dollars $15.0bn, $14.0bn, $14.5bn.
+
+Strongest objection
+
+Price and time rose together, so a steady decline fits as well; on the Council’s first estimates, before revision, the pattern is absent.
+
+Reply: Granted. The test below can fail a budget (about 110 t) or a steady decline, but cannot tell a budget from a steady recent quantity.
+
+What would disprove it
+
+In the Council’s second estimate for 2026’s fourth quarter (about May 2027), the part not reported to the IMF is under 80 t or 150 t or more.
+
+The short answer
+
+Not in total, on their own reports. Central banks’ reported net purchases averaged 357 tonnes a year in 2022–25 (380, 409, 306 and 331), against 392 in 2010–21 (342 without China’s one-off disclosure of 604 tonnes in 2015). That rests on Russia, which stopped buying in 2020: without it, reported buying rose from 254 to 349 tonnes a year (37%; 71% without China’s 2015 disclosure as well). In dollars they rose, from $17.6bn to $27.2bn a year, because gold got dearer. The figures of about a thousand tonnes a year often quoted are an industry estimate that adds buying no central bank has reported: 1.2 times the reported amount in 2010–21, 2.5 to 3.6 times in 2022–25.
+
+Reported buying did pick up in 2026: 373 tonnes in January to September, all of it in the second and third quarters (377 tonnes, after a small net sale in the first). Over those nine months the estimate was 1.8 times the reported amount.
+
+The hypothesis here is about the part nobody reports: since 2024 it has bought fewer tonnes as gold got dearer, as it would if its buyers spent a roughly fixed number of dollars. The record is short, and it depends on how Turkey is counted; a two-sided test on the last quarter of 2026 can reject it, not confirm it.
+
+Background
+
+Central banks hold reserves to defend their currencies and pay for imports in a crisis; most of it is foreign bonds and deposits held abroad. On 28 February 2022 the US Treasury barred US persons from dealing with Russia’s central bank, which in effect immobilised its assets held in the United States or by US persons. Gold in a central bank’s own vault is the one large reserve asset outside that reach, and central-bank buying is often given as a reason for gold’s rise: its average price nearly doubled from $1,800 an ounce in 2021 to $3,440 in 2025, peaked at $5,015 in February 2026 and was $3,822 in November 2026.
+
+Data and method
+
+Reported purchases are changes in the gold each central bank reports to the IMF, in fine troy ounces each month, converted to tonnes (32,150.7466 ounces a tonne) and summed over the central banks that reported both months. The IMF and the BIS are left out, since they are not central banks. Quarters run between quarter-end holdings; years are sums of quarters. Reporting thins at the end: 115 central banks for 2026 Q2, 98 for Q3.
+
+The industry estimate is the World Gold Council’s figure for central banks and other official institutions, compiled for it by the consultancy Metals Focus. The Council calls the gap between it and reported buying “unreported buying”; here it is the estimate less what the IMF file shows. Each quarter is taken as the Council last published it (releases from 2023 Q1 to 2026 Q3); years are sums of those quarters, so they can differ a little from its full-year totals (2023: 1,040.5 tonnes against 1,050.8). For 2010–21 only its stated average, 473 tonnes a year, is used.
+
+The Council’s own count of reported buying differs from the IMF file: for Turkey it takes gross reserves less gold held under commercial-sector arrangements (the Reserve Option Mechanism, collateral, deposits and swaps), and it adds reports made outside the IMF. For 2026 Q3 it counts 120 tonnes; the IMF file gives 191, or 126 without Turkey. Every dollar figure values each quarter’s tonnes at that quarter’s average gold price (IMF).
+
+Findings
+
+Reported buying has not risen; the estimate has. The gap between the two was 81 tonnes a year in 2010–21 and 659 in 2022–25: 65% of the estimate in those four years was buying nobody reported.
+
+Since 2024 the unreported part has fallen in tonnes as gold rose. Over the 11 quarters since 2024 its tonnes have a correlation of −0.81 with the price; a 1% higher price has come with 1.12% fewer tonnes (95% range 0.5% to 1.7%), close to the 1% a fixed budget implies. In dollars there is no clear link with the price (−0.15) or with time (0.06): single quarters run from $9.5bn to $20.7bn.
+
+In dollars, the unreported part has ranged from $9.5bn to $20.7bn a quarter since 2024, with no clear trend
+
+The World Gold Council’s estimate less purchases reported to the IMF, each quarter’s tonnes at its average gold price, US$ billion, 2022 Q1 to 2026 Q3. Estimates as last published.
+
+$0bn
+$5bn
+$10bn
+$15bn
+$20bn
+$25bn
+2022
+2023
+2024
+2025
+2026
+$20.7bn
+$9.5bn
+Not reported, $bn
+$17.8bn
+Source: World Gold Council, Gold Demand Trends; IMF, International Liquidity (RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+Three things limit this. Price and time moved together (correlation 0.95), so a steady decline over time fits the tonnes as well. In 2022–23 the same part averaged $9.9bn a quarter, with single quarters from $0.6bn to $18.5bn, so a budget, if that is what it is, rose in 2024. On the Council’s first estimates, before revision, the pattern is absent (tonnes against price −0.11); on its second estimates it is there (−0.80). And the start matters: from 2022 the correlation is only −0.42.
+
+The buyers who report changed. Russia, 35% of reported buying in 2010–21, has reported a net rise of only 27 tonnes to the IMF since March 2020 (its last report there is for November 2025). From December 2021, China and Poland made 54% of reported net purchases. In the second and third quarters of 2026, China reported 96 tonnes, Poland 91 and Turkey 102, much of Turkey’s a reversal of its first-quarter fall of 118 tonnes.
+
+China and Poland made more than half of central banks’ reported net gold purchases from the end of 2021: 487 t and 469 t of 1,768 t
+
+Change in reported gold holdings, tonnes, from December 2021 to each central bank’s latest month (September to November 2026 for most; Kyrgyzstan June, Uzbekistan July, Iraq August 2026). The twelve largest buyers. All reporters together, net: 1,768 t; China and Poland: 956 t.
+
+0 t
+200 t
+400 t
+600 t
+487 t
+China
+469 t
+Poland
+126 t
+India
+81 t
+Czechia
+79 t
+Iraq
+73 t
+Turkey
+69 t
+Uzbekistan
+59 t
+Qatar
+50 t
+Singapore
+49 t
+Egypt
+43 t
+Brazil
+38 t
+Kyrgyzstan
+Source: IMF, International Liquidity (gold reserves by volume, RGV_REVS); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+China, the largest reported buyer, has bought in runs, and within them less when gold was dear. It has reported monthly since July 2015 and bought in three runs (2015–16, 2018–19 and from November 2022), with long gaps between. Within the runs it reported 16.5 tonnes a month when gold’s price stood at most 5% above its average of the past twelve months, and 2.9 tonnes when more than 15% above (correlation −0.69). Over its whole record the link is weak (−0.23), because it often bought nothing while gold was cheap, and 17 of the 18 dear months fall in one episode, 2024–26. It is a pattern in what China reports, not a rule.
+
+Within its buying runs, China reported 16.5 t a month when gold was at most 5% above its past-year average, 2.9 t when well above it
+
+China’s reported net purchases, tonnes a month on average, in its three runs (Jul 2015–Oct 2016, Dec 2018–Sep 2019, Nov 2022–Oct 2026), by gold’s price the month before, % above its average over the twelve months to then.
+
+0 t
+5 t
+10 t
+15 t
+20 t
+16.5 t
+5% above or less
+32 months
+8.2 t
+5–15% above
+24 months
+2.9 t
+Over 15% above
+18 months
+Source: IMF, International Liquidity (China’s gold reserves by volume, RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+The argument
+
+The hypothesis here: the buyers behind the unreported part have, since 2024, spent a roughly fixed number of dollars a quarter on gold, so they take fewer tonnes when it is dear and more when it is cheaper.
+
+Four readings compete with it.
+
+A steady decline over time, for reasons unrelated to the price. The data since 2024 cannot reject it, since the price rose almost steadily. It parts from the budget when the price falls: run on from the second estimates since 2024, it points to about 56 tonnes for the fourth quarter of 2026, the budget to about 110.
+
+A steady quantity. At the level of 2022–25, 165 tonnes a quarter, it does not fit the fall since 2024. At the recent level (the average of the last six second estimates, 2025 Q1 to 2026 Q2), about 116 tonnes, it fits as well as the budget and lands near the same figure for the fourth quarter.
+
+A revision artefact. The Council cut its first estimate for 2026 Q1 from 243.7 to 56.5 tonnes in its next release: Metals Focus revised it on new market data and analysis, and the whole 187 tonnes was reclassified as over-the-counter and other demand. On the first figure, 2026 so far would show 163 tonnes and $24.2bn a quarter. The fall is there without that quarter: 130 tonnes a quarter in 2025, and 120 ($17.0bn) in 2026 Q2 and Q3.
+
+Turkey’s swings. Turkey’s reported holdings have moved by up to 150 tonnes a quarter since 2022, often for reasons other than buying. Leaving Turkey out of the reported side, which is closer to the Council’s own count, the estimate was 2.2 to 4.3 times reported buying in 2022–25 and the tonnes since 2024 still fall with the price (correlation −0.64), but the 2026 fall disappears: 171 tonnes a quarter in 2026 Q2 and Q3 against 140 in 2025, and $21.4bn and $26.8bn, the highest in the record. On that basis the hypothesis is weaker.
+
+Objections and replies
+
+The unreported part is not data. It is what is left when reported buying is taken from a consultancy’s estimate whose sources are not public, and the estimate moves: of 14 quarters first published from 2023 Q1 to 2026 Q2, 10 were later revised up, by as much as 71 tonnes, 3 down by up to 20, and 2026 Q1 down by 186 to its latest figure. A steady dollar figure could be a feature of the estimate, for example if parts of it are first measured in value. The page cannot rule that out; a step from about $9.9bn to about $15bn a quarter in 2024 rules out only a constant.
+
+Eleven quarters are few. They are, and with price and time moving together they hold about three distinct readings, one a year. The claim is narrow: what the unreported part does as the price moves. A quarter with a lower price tests it.
+
+What would disprove it
+
+The hypothesis fails if, in the World Gold Council’s second estimate for the fourth quarter of 2026 (in its release for the first quarter of 2027, expected about May 2027), the part not reported to the IMF, as the IMF data stand on the day of that release, is under 80 tonnes or 150 tonnes or more. The second estimate is used because first estimates have been revised by up to 186 tonnes.
+
+At October and November’s average price, $3,962 an ounce, the band runs from $10.2bn to $19.1bn. A budget at the average of the second estimates since 2024, $14.0bn a quarter, buys about 110 tonnes.
+
+With the same spread for every reading (theirs, 27 tonnes), the budget lands inside the band about 79% of the time, a steady quantity at the recent level about 80%, a steady decline about 19% (43% if the decline is fitted without 2026 Q1, when it points to 75 tonnes) and a steady quantity at the 2022–25 level about 29%. A fail would count against the budget; a pass would not single it out. A lower December price raises the budget’s tonnage. Turkey’s change in the quarter will be shown beside the result.
+
+Every quarter since 2022: the estimate, reported buying and the part nobody reported
+Quarter	Estimate, t	Reported, t	Not reported, t	Not reported, $bn
+2022 Q1	82.7	3.1	79.6	4.8
+2022 Q2	158.6	148.5	10.1	0.6
+2022 Q3	458.8	126.3	332.5	18.5
+2022 Q4	382.1	102.0	280.1	15.6
+2023 Q1	286.2	145.2	141.0	8.6
+2023 Q2	173.6	−29.3	202.9	12.9
+2023 Q3	363.9	195.6	168.3	10.4
+2023 Q4	216.8	97.1	119.7	7.6
+2024 Q1	309.9	84.2	225.7	15.0
+2024 Q2	211.5	53.4	158.1	11.9
+2024 Q3	199.5	43.8	155.7	12.4
+2024 Q4	366.6	124.6	242.0	20.7
+2025 Q1	237.0	59.6	177.4	16.3
+2025 Q2	177.9	73.2	104.7	11.1
+2025 Q3	226.3	85.9	140.4	15.6
+2025 Q4	209.9	112.5	97.4	13.0
+2026 Q1	57.7	−3.1	60.8	9.5
+2026 Q2	296.3	185.2	111.1	16.1
+2026 Q3	321.2	191.4	129.8	17.8
+
+Estimate: World Gold Council, each quarter as last published. Reported: net change in holdings reported to the IMF, all central banks that reported both quarter-ends. Not reported: the two as shown, one less the other. $bn: at the quarter’s average gold price (IMF), in the download with the price. Values are rounded separately.
+
+Limits
+The unreported part depends on one industry estimate and on how complete the IMF file is. Late reporters lower it when their reports arrive: the 17 central banks that reported June 2026 but not September bought 13 tonnes a quarter on average since 2024 (21 in 2026 Q2), so 2026 Q3’s figure is probably overstated.
+Gold held by governments outside the central bank, such as sovereign funds, is in the estimate’s “other institutions” but not in the IMF file.
+Who the unreported buyers are, these data cannot say. Motives are not shown: central banks rarely explain their timing, and this page quotes none of them on it.
+China’s pattern rests on three runs and a few independent episodes; the cut-offs were chosen on its record.
+Sources
+IMF, International Liquidity: gold reserves by volume (RGV_REVS). Primary Commodity Prices: gold (PGOLD). Read through the IMF data API, 18 December 2026.
+World Gold Council, Gold Demand Trends, releases from Q1 2023 to Q3 2026 (supply and demand table on each release’s page; the Q3 2026 central banks section for its count of reported buying; the Q2 2026 and Q1 2026 central banks sections for the revision of Q1 2026), and the Full Year 2025 central banks chapter for the 2010–21 average: industry estimates, read 18 December 2026.
+US Treasury, Treasury Prohibits Transactions with Central Bank of Russia and Imposes Sanctions on Key Sources of Russia’s Wealth, 28 February 2022.
+Every file, with its series codes and the date it was read, is listed in SOURCES.md.
+Revision history
+18 December 2026: first draft.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Who has been buying gold since 2022?
+What is unreported central bank gold buying?
+Recently revised
+Is China now making what it used to import?
+18 December, first published
+Does a weaker lira lift Turkish exports?
+18 December, first published
+When the dollar strengthens, why do emerging-market currencies fall together?
+17 December, Australian dollar test added; hypothesis changed
+Data for this analysis
+Reported and unreported buying, tonnes a quarter, by year
+2010 to 2026, CSV
+Estimate, reported buying and the part nobody reported, by quarter
+2022 to 2026 Q3, CSV
+All 20 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of central-bank gold purchases, tonnes a quarter on average. Reported to the IMF: 2010 to 2021 98, 2022 95, 2023 102, 2024 77, 2025 83, 2026 to September 124. Not reported, the rest of the industry estimate: 2010 to 2021 20, 2022 176, 2023 158, 2024 195, 2025 130, 2026 to September 101; in dollars a quarter, 2022 to 2026: 9.9, 9.9, 15.0, 14.0 and 14.5 billion. Reported to the IMF: 2010–21, a year ÷ 4 98 t; 2022, $9.9bn at $1,802 95 t; 2023, $9.9bn at $1,943 102 t; 2024, $15.0bn at $2,387 77 t; 2025, $14.0bn at $3,440 83 t; 2026, Q1–Q3, $14.5bn at $4,552 124 t. Not reported (rest of the industry estimate): 2010–21, a year ÷ 4 20 t; 2022, $9.9bn at $1,802 176 t; 2023, $9.9bn at $1,943 158 t; 2024, $15.0bn at $2,387 195 t; 2025, $14.0bn at $3,440 130 t; 2026, Q1–Q3, $14.5bn at $4,552 101 t.
+Line chart of the unreported part of central-bank gold buying in dollars a quarter, 2022 Q1 to 2026 Q3. In 2022 and 2023 it ran from 0.6 to 18.5 billion dollars; since 2024 from 9.5 billion (2026 Q1) to 20.7 billion (2024 Q4), averaging 14.5 billion. Not reported, $bn: $4.8bn in 2022-Q1, $17.8bn in 2026-Q3; lowest $0.6bn in 2022-Q2, highest $20.7bn in 2024-Q4.
+Bar chart of the twelve largest increases in central banks’ gold holdings from December 2021: China 487 tonnes, Poland 469, India 126, Czechia 81, Iraq 79, Turkey 73, Uzbekistan 69, Qatar 59, Singapore 50, Egypt 49, Brazil 43, Kyrgyzstan 38. Net purchases by all reporters were 1,768 tonnes. Change: China 487 t; Poland 469 t; India 126 t; Czechia 81 t; Iraq 79 t; Turkey 73 t; Uzbekistan 69 t; Qatar 59 t; Singapore 50 t; Egypt 49 t; Brazil 43 t; Kyrgyzstan 38 t.
+Bar chart of China’s average monthly gold purchases in its three buying runs since 2015, by how far gold’s price stood above its average of the past twelve months: 16.5 tonnes a month when it was 5% above or less (32 months), 8.2 tonnes when 5 to 15% above (24 months), 2.9 tonnes when more than 15% above (18 months). China, t a month: 5% above or less, 32 months 16.5 t; 5–15% above, 24 months 8.2 t; Over 15% above, 18 months 2.9 t.

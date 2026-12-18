@@ -4,10 +4,12 @@
 (none)
 
 ## In progress
-- Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); see `_review/central-bank-gold/scores.md` and `ops/current.md`.
+- Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
 
 ## Analyses: queue
+- Raised by the gold piece (run 36): is the industry's "unreported" central-bank buying steadier in dollars than in tonnes once the Council's OTC line is added back? Its quarterly tables (cached in `analysis/central-bank-gold/_cache/`) carry "OTC and other"; the 187 t Q1 2026 revision moved straight into it.
+- Raised by the gold piece (run 36): a constant-reporter version of central banks' reported gold buying, and how much late reporters add once their reports arrive (17 banks were missing for 2026 Q3; about 13 t a quarter since 2024). IMF IL vintages would measure the reporting-edge bias.
 - Raised by the gold piece (run 35): how much central-bank gold buying goes unreported, and whose? The industry estimate exceeded IMF-reported purchases by about 660 t a year in 2022–25 (81 t in 2010–21). Swiss and UK customs exports to China and China's customs gold imports (free: Swiss FOCBS/Comtrade) against PBoC-reported changes.
 - Raised by the gold piece (run 35): does Poland's gold buying follow its targets or the price? NBP raised its share target from 20% to 30% (October 2025) and set 700 t (January 2026) during a rally; it reached 700.3 t in November 2026. What it does next is a test.
 - Raised by the gold piece (run 35): did real interest rates stop explaining gold after 2022? US 10-year real yield (FRED DFII10) against the gold price, 2006–2026, with central-bank and ETF flows.

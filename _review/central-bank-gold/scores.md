@@ -145,3 +145,23 @@ Main points:
 - **Tutor:** "reported buyers did the opposite" is a logical slip: buying more tonnes as the price falls is what a budget predicts; what differs is that their dollar spending rose.
 - **Designer:** chart 2's title is about dollars but it draws tonnes; the lead chart does not show the strip's evidence; the fold-out table cuts the two columns the argument rests on at 390 and 320px; buyers chart title's 54% is not drawn; repetition of 195/130/101 and $9.9bn.
 - **Site:** all five call the sourcing and reproducibility unusually strong; the gap is test design and words around the figures.
+
+## Round 8 (18 December 2026, run 36, v8): the last round under the owner's 8-round limit
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.8 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 6.4 |
+| Fact-checker | 8.5 |
+| Editorial and visual designer | 8.2 |
+| **Average** | **7.70** |
+
+v8: lead chart of reported and unreported tonnes a quarter by year; quarterly dollar chart; hypothesis restated with its limits; two-sided test on the Council's second estimate for 2026 Q4 (80 to 150 t) with pass rates under four rivals. Not published (below 8.0; one score below 7.0). **No number on the page disagrees with the data** (the fact-checker rebuilt every figure, all 72 Council rows against the cached pages, 35 IMF rows against the live API). **Listed as mismatches:** fact-checker: "it leaves out gold Turkey's central bank holds for commercial banks and under swaps" has no cited source (the Council's Q1 2026 central banks page says it, but that page was not cited or cached); "including a reclassification" where the Council's erratum moved the whole 187 t to OTC; SOURCES.md says the reserve-values file feeds a figure the page no longer shows. Designer: "357 tonnes a year" is built from rounded yearly totals the page does not print (the quarterly table sums to 356.4; the lead chart's bars reproduce 357; tutor, finance and fact-checker accepted it).
+
+Main points:
+- **Economist (6.4), finance, tutor: the hypothesis goes further than the evidence.** Pass rates used different spreads; with one spread (27 t) the budget passes 79% and a steady recent quantity 80%, so Q4 cannot separate them. The trend rival's 56 t rests on the reclassified 2026 Q1 (75 t and 42% without it). Without Turkey the 2026 fall disappears (Q2–Q3 171 t, $21.4bn and $26.8bn, the highest in the record), and the Council's count is close to the ex-Turkey basis. Elasticity by start quarter: −0.33 from 2022, −0.71 from 2023, −1.12 from 2024. Late reporters (17 banks) averaged about 13 t a quarter since 2024, so 2026 Q3's 130 t is probably overstated by 10–20 t. Part of the fall is reported buying rising inside a falling estimate.
+- **Tutor:** "not on their own reports" depends on Russia: without Russia reported buying rose 37% (71% without China's 2015 lump as well); say so in the short answer. The standfirst states the hypothesis as fact.
+- **Finance:** test the artefact reading with the Council's OTC line; a constant-reporter version; the 2026 Q2–Q3 price fall is already an out-of-sample reading (130 t against the budget's 102 t).
+- **Designer (8.2):** mark 2024–26 and its average on the dollar chart; a 2022–25 average on the lead chart; shorter table headers on phones; China chart title says "near" for "at most 5% above"; the hypothesis is stated five times.
+- **Site:** all five call the sourcing, vintages and stated rivals well above typical commentary; the weak point is a headline hypothesis on three yearly readings of a revised residual.

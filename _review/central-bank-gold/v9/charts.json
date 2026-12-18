@@ -1,0 +1,210 @@
+{
+  "lead": "lead",
+  "charts": [
+    {
+      "id": "lead",
+      "type": "bar",
+      "title": "Central banks reported about as much gold a quarter in 2022–25 as in 2010–21; the part nobody reported fell from {{v:u_t_2024}} tonnes a quarter in 2024 to {{v:u_t_2026}} in 2026",
+      "sub": "Net gold purchases, tonnes a quarter on average in each period: reported to the IMF, and the part of the World Gold Council’s estimate that no central bank reported. 2026: first three quarters. Under each year: that part in US$ a quarter, and gold’s average price an ounce.",
+      "source": "IMF, International Liquidity (RGV_REVS), all reporters but the IMF and the BIS, and Primary Commodity Prices (PGOLD); World Gold Council, Gold Demand Trends (Q1 2023 to Q3 2026 releases; Full Year 2025 for 2010–21); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of central-bank gold purchases, tonnes a quarter on average. Reported to the IMF: 2010 to 2021 {{v:rq_pre}}, 2022 {{v:rq_2022}}, 2023 {{v:rq_2023}}, 2024 {{v:rq_2024}}, 2025 {{v:rq_2025}}, 2026 to September {{v:rq_2026}}. Not reported, the rest of the industry estimate: 2010 to 2021 {{v:uq_pre}}, 2022 {{v:u_t_2022}}, 2023 {{v:u_t_2023}}, 2024 {{v:u_t_2024}}, 2025 {{v:u_t_2025}}, 2026 to September {{v:u_t_2026}}; in dollars a quarter, 2022 to 2026: {{v:u_d_2022}}, {{v:u_d_2023}}, {{v:u_d_2024}}, {{v:u_d_2025}} and {{v:u_d_2026}} billion.",
+      "file": "chart_lead_by_year.csv",
+      "x": "label",
+      "series": [
+        {
+          "col": "reported_t_a_quarter",
+          "name": "Reported to the IMF"
+        },
+        {
+          "col": "not_reported_t_a_quarter",
+          "name": "Not reported (rest of the industry estimate)"
+        }
+      ],
+      "yfmt": {
+        "dec": 0,
+        "suffix": " t",
+        "thousands": true
+      }
+    },
+    {
+      "id": "dollars",
+      "type": "line",
+      "title": "In dollars, the unreported part has ranged from ${{v:d24_min}}bn to ${{v:d24_max}}bn a quarter since 2024, with no clear trend",
+      "sub": "The World Gold Council’s estimate less purchases reported to the IMF, each quarter’s tonnes at its average gold price, US$ billion, 2022 Q1 to 2026 Q3. Estimates as last published.",
+      "source": "World Gold Council, Gold Demand Trends; IMF, International Liquidity (RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Line chart of the unreported part of central-bank gold buying in dollars a quarter, 2022 Q1 to 2026 Q3. In 2022 and 2023 it ran from {{v:d22_min}} to {{v:d22_max}} billion dollars; since 2024 from {{v:d24_min}} billion (2026 Q1) to {{v:d24_max}} billion (2024 Q4), averaging {{v:d24_mean}} billion.",
+      "file": "table_unreported_quarters.csv",
+      "x": "quarter",
+      "series": [
+        {
+          "col": "not_reported_usd_bn",
+          "name": "Not reported, $bn"
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "prefix": "$",
+        "suffix": "bn"
+      },
+      "labels": [
+        {
+          "x": "2024-Q4",
+          "s": 0
+        },
+        {
+          "x": "2026-Q1",
+          "s": 0,
+          "below": true
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "type": "bar",
+      "title": "China and Poland made more than half of central banks’ reported net gold purchases from the end of 2021: {{v:buy_chn}} t and {{v:buy_pol}} t of {{v:net_since21}} t",
+      "sub": "Change in reported gold holdings, tonnes, from December 2021 to each central bank’s latest month (September to November 2026 for most; Kyrgyzstan June, Uzbekistan July, Iraq August 2026). The twelve largest buyers. All reporters together, net: {{v:net_since21}} t; China and Poland: {{v:top2_t}} t.",
+      "source": "IMF, International Liquidity (gold reserves by volume, RGV_REVS); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of the twelve largest increases in central banks’ gold holdings from December 2021: China {{v:buy_chn}} tonnes, Poland {{v:buy_pol}}, India {{v:buy_ind}}, Czechia {{v:buy_cze}}, Iraq {{v:buy_irq}}, Turkey {{v:buy_tur}}, Uzbekistan {{v:buy_uzb}}, Qatar {{v:buy_qat}}, Singapore {{v:buy_sgp}}, Egypt {{v:buy_egy}}, Brazil {{v:buy_bra}}, Kyrgyzstan {{v:buy_kgz}}. Net purchases by all reporters were {{v:net_since21}} tonnes.",
+      "file": "chart_top_buyers.csv",
+      "x": "country",
+      "series": [
+        {
+          "col": "change_t",
+          "name": "Change"
+        }
+      ],
+      "yfmt": {
+        "dec": 0,
+        "suffix": " t",
+        "thousands": true
+      },
+      "highlight": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "china_bands",
+      "type": "bar",
+      "title": "Within its buying runs, China reported {{v:rb_low}} t a month when gold was at most 5% above its past-year average, {{v:rb_high}} t when well above it",
+      "sub": "China’s reported net purchases, tonnes a month on average, in its three runs (Jul 2015–Oct 2016, Dec 2018–Sep 2019, Nov 2022–Oct 2026), by gold’s price the month before, % above its average over the twelve months to then.",
+      "source": "IMF, International Liquidity (China’s gold reserves by volume, RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of China’s average monthly gold purchases in its three buying runs since 2015, by how far gold’s price stood above its average of the past twelve months: {{v:rb_low}} tonnes a month when it was 5% above or less ({{v:rbn_low}} months), {{v:rb_mid}} tonnes when 5 to 15% above ({{v:rbn_mid}} months), {{v:rb_high}} tonnes when more than 15% above ({{v:rbn_high}} months).",
+      "file": "chart_china_by_premium.csv",
+      "x": "band",
+      "xm": "short",
+      "series": [
+        {
+          "col": "china_t_a_month",
+          "name": "China, t a month"
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "suffix": " t",
+        "thousands": true
+      },
+      "ymax": 20,
+      "highlight": [
+        0
+      ]
+    }
+  ],
+  "spark": {
+    "file": "table_unreported_quarters.csv",
+    "x": "quarter",
+    "col": "not_reported_t",
+    "name": "Central-bank gold buying nobody reported, t a quarter",
+    "fmt": {
+      "dec": 0,
+      "suffix": " t"
+    }
+  },
+  "datasets": [
+    {
+      "file": "chart_lead_by_year.csv",
+      "label": "Reported and unreported buying, tonnes a quarter, by year",
+      "note": "2010 to 2026, CSV"
+    },
+    {
+      "file": "table_unreported_quarters.csv",
+      "label": "Estimate, reported buying and the part nobody reported, by quarter",
+      "note": "2022 to 2026 Q3, CSV"
+    },
+    {
+      "file": "table_reported_vs_estimate.csv",
+      "label": "Reported purchases against the industry estimate, by year",
+      "note": "2010 to 2026, CSV"
+    },
+    {
+      "file": "ext_wgc_quarterly.csv",
+      "label": "Industry estimates of central-bank buying, every release since Q1 2023",
+      "note": "World Gold Council, CSV"
+    },
+    {
+      "file": "table_wgc_revisions.csv",
+      "label": "First and latest industry estimates by quarter",
+      "note": "2023 to 2026, CSV"
+    },
+    {
+      "file": "table_unreported_by_vintage.csv",
+      "label": "The part nobody reported on the first and second estimates, since 2024",
+      "note": "CSV"
+    },
+    {
+      "file": "ext_wgc_estimates.csv",
+      "label": "Other industry figures used (2010–21 average, yearly totals, reported count)",
+      "note": "World Gold Council, CSV"
+    },
+    {
+      "file": "table_quarters.csv",
+      "label": "Reported gold purchases by quarter, by buyer, with the gold price",
+      "note": "2010 to 2026 Q3, CSV"
+    },
+    {
+      "file": "chart_reported_by_year.csv",
+      "label": "Reported purchases by year, by buyer",
+      "note": "2010 to 2025, CSV"
+    },
+    {
+      "file": "table_change_by_reporter.csv",
+      "label": "Change in gold holdings by central bank since December 2021",
+      "note": "CSV"
+    },
+    {
+      "file": "chart_top_buyers.csv",
+      "label": "The twelve largest buyers since December 2021",
+      "note": "CSV"
+    },
+    {
+      "file": "chart_china_by_premium.csv",
+      "label": "China’s purchases by gold’s premium over its past year",
+      "note": "CSV"
+    },
+    {
+      "file": "chart_china_monthly.csv",
+      "label": "China’s monthly gold purchases and gold’s premium",
+      "note": "2015 to 2026, CSV"
+    },
+    {
+      "file": "raw_imf_il_gold_ounces.csv",
+      "label": "Gold reserves by country, fine troy ounces (IMF)",
+      "note": "monthly from 2005, CSV"
+    },
+    {
+      "file": "raw_imf_pcps_gold_price.csv",
+      "label": "Gold price, US$ an ounce (IMF)",
+      "note": "monthly from 2005, CSV"
+    },
+    {
+      "file": "raw_imf_il_reserve_values.csv",
+      "label": "World reserves and gold at market value (IMF)",
+      "note": "monthly from 2005, CSV"
+    },
+    {
+      "file": "raw_imf_country_names.csv",
+      "label": "IMF country codes and names",
+      "note": "CSV"
+    }
+  ]
+}

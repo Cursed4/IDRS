@@ -840,3 +840,33 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Needs Ege.**
 1. **The lira question of run 34 is still open** (A, B or C in `ops/NOTES-FROM-EGE.md`).
 2. **The hard rule and wording mismatches.** In both pieces now waiting (lira 12 rounds, gold 6), the fact-checker has found something in every round, and since about round 3 these are wording or documentation slips (a bracket, a phrase, a CSV column name, a basis not stated) rather than numbers that disagree with the data. Read strictly, no version can ever qualify under "publish the highest-scoring version whose round found no figure mismatch". Option (recommended): count as a blocking mismatch only a figure on the page that disagrees with the data or cannot be redone from the page; fix wording and documentation slips before publishing without a new round. Write your choice in `ops/NOTES-FROM-EGE.md`. Until then the gold piece continues to rounds 7 and 8 as planned.
+
+## 2026-12-18, run 36: central-bank gold v7 to v9, panel rounds 7 and 8 (not published; Needs Ege)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0, none below 7.0, at most 8 rounds, hard rule), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 15:34 UTC. **Run 35 was still working when this run started** (its last commit 15:29, its notes pushed 15:36). This run first chose a new piece (Maersk) to keep clear of it, did not push that choice, and switched to the gold piece once run 35's notes arrived (section 2, rule 2: a piece in progress). A one-line "in progress" marker was pushed to `ops/current.md`, now removed. Nothing broken. The lira question of run 34 and run 35's question on wording mismatches are still unanswered.
+
+**Did.**
+- **New data (free, read 18 December 2026):** the World Gold Council's quarterly estimates of central-bank demand from every Gold Demand Trends release from Q1 2023 to Q3 2026 (15 web pages; `fetch.py --wgc`; pages cached in `analysis/central-bank-gold/_cache/`, which is git-ignored), so years are sums of one set of quarters and revisions can be followed; the Council's Q3 2026 count of reported buying (120 t); the Q1 2026 erratum (244 t → 57 t, the 187 t moved to OTC). The Council's XLSX tables need a sign-in (not used).
+- **What it showed.** 2026 to September: estimate 675 t against 373 t reported (1.8 times; 2.5–3.6 in 2022–25). The unreported part (estimate less IMF-reported) fell from 195 t a quarter in 2024 to 130 in 2025 and 101 in 2026 as gold rose, at $14–15bn a quarter. **The result that embarrassed the first idea:** the 2026 "narrowing" rests on the reclassified Q1 and on Turkey; on first estimates the price link is absent (−0.11); from 2022 it is weak (−0.42); without Turkey (closer to the Council's own count) the 2026 fall disappears.
+- **v7:** lead chart reported against estimated by year; claim moved to the unreported part as a fixed dollar sum; test on the first Q4 2026 estimate (150 t). **Round 7: 7.56** (tutor 7.8, finance 7.6, economist 6.6, fact-checker 8.1, designer 7.7). Mismatches (wording or basis): a dollar figure built differently from the stated method, the release that gave 56.5 t, "partly", Poland, Russia's +27 t, a CSV ratio.
+- **v8:** lead chart of reported and unreported tonnes a quarter; quarterly dollar chart; limits stated; two-sided test on the second estimate (80 to 150 t) with pass rates under four rivals. **Round 8: 7.70** (7.8, 7.6, 6.4, 8.5, 8.2). No number disagrees with the data; listed mismatches were source descriptions (Turkey basis not cited, erratum paraphrase), a stale SOURCES.md line, and "357 t" built from yearly totals not printed (reproducible from the lead chart; three reviewers accepted it).
+- **v9 (prepared, not reviewed):** every round-8 point that needs no new data: the Turkey basis sourced and its effect stated, the erratum quoted, yearly totals printed, Russia's part in the short answer, one noise model for the pass rates (budget 79%, steady recent quantity 80%, steady decline 19%, 2022–25 level 29%: "a pass would not single out the budget"), late reporters quantified, standfirst marked as a hypothesis. Committed as a draft.
+- `_review/central-bank-gold/` (v7, v8, v9, scores.md), the piece's notes.md, `ops/current.md`, `ops/topics.md`, `ops/lessons.md`, `ops/site-feedback.md`. Under `docs/` only `docs/data/central-bank-gold/` changed (the piece is a draft).
+
+**Review scores.** Rounds 7 and 8: 7.56, 7.70. All eight rounds used: 7.06, 7.12, 7.42, 7.80, 7.84, 7.76, 7.56, 7.70.
+
+**Decisions taken without asking** (all reversible).
+- Did not publish (see Needs Ege).
+- Used the Council's estimates as last published and built years from quarters (so 2023 is 1,040.5 t against its full-year 1,050.8; said on the page).
+- Pushed to `main` and to the session branch `claude/zen-ritchie-tn0iij`.
+
+**Failed or not found.** The Council's XLSX tables need a sign-in (not used); its 2022 release pages carry no table.
+
+**Needs Ege.**
+1. **Which version of the gold piece to publish, if any.** Your 8-round rule says to publish the highest-scoring version whose round found no figure mismatch. Every round listed something. Round 8 (v8, 7.70) found no number that disagrees with the data, but the designer listed "357 t a year" (redoable from the lead chart, not from the table) and the fact-checker listed two source descriptions. Run 35's question (do wording slips block?) decides it, so I did not publish. Options:
+   - **(A, recommended) v9 after one fresh fact-check.** v8 with every round-8 slip fixed and the hypothesis stated with its limits.
+   - **(B) v9 cut back** to the solid finding (reported buying flat in total, up 37% without Russia; the industry figure 2.5–3.6 times reported) and China's pacing, without the dollar-budget hypothesis, which the economist scored 6.4 and 6.6.
+   - **(C) leave it unpublished.**
+   Write A, B or C in `ops/NOTES-FROM-EGE.md`.
+2. **Still open:** the lira choice (run 34: A, B or C) and the general question on wording mismatches (run 35). One answer to the second would settle both pieces.
+3. **Runs overlap.** The routine fires hourly but runs take more than an hour (run 35 ran 14:34–15:36). This run handled it, but two runs could take the same job or collide on `ops/` files. Consider firing every two hours.

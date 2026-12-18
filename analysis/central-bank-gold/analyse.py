@@ -873,3 +873,35 @@ d22 = [r["unrep_usd"] for r in EQ if r["y"] in (2022, 2023)]
 put("d22_min", min(d22), 1); put("d22_max", max(d22), 1)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v9 (prepared after round 8; not reviewed) ----------
+# one noise model for every reading: the budget's spread (second estimates since 2024, at the Q4 price)
+SD1 = tq_(sdd)
+put("c_budget", 100 * pass_rate(tq_(md), SD1), 0); put("c_steady", 100 * pass_rate(m6, SD1), 0)
+put("c_trend", 100 * pass_rate(at + bt * q4i, SD1), 0); put("c_old", 100 * pass_rate(m3, SD1), 0)
+# the trend without the reclassified 2026 Q1
+ix2 = [i for i, (r, e) in zip(ix, sec) if r["q"] != "2026-Q1"]; ts2 = [t for t, (r, e) in zip(ts, sec) if r["q"] != "2026-Q1"]
+b2, _t2 = ols(ix2, ts2); a2 = sum(ts2) / len(ts2) - b2 * sum(ix2) / len(ix2)
+put("trend2_q4", a2 + b2 * q4i, 0); put("c_trend2", 100 * pass_rate(a2 + b2 * q4i, SD1), 0)
+# without Turkey: 2025 and 2026 Q2-Q3 a quarter, tonnes and dollars
+xt25 = [r for r in EQ if r["y"] == 2025]
+put("xt_2025_t", sum(r["unrep_xt"] for r in xt25) / 4, 0)
+put("xt_q23_t", sum(r["unrep_xt"] for r in q23) / 2, 0)
+put("xt_q2_d", q23[0]["unrep_xt"] * q23[0]["price"] * OZ / 1e9, 1); put("xt_q3_d", q23[1]["unrep_xt"] * q23[1]["price"] * OZ / 1e9, 1)
+allxt_d = [r["unrep_xt"] * r["price"] * OZ / 1e9 for r in EQ]
+put("xt_dmax", max(allxt_d), 1)
+assert max(allxt_d) == allxt_d[-1]
+# late reporters: central banks that reported June 2026 but not September, their purchases a quarter since 2024
+late = [c for c in REP if (c, "2026-M06") in G and (c, "2026-M09") not in G]
+lq = []
+for r in EQ:
+    if r["y"] >= 2024 and r["q"] <= "2026-Q2":
+        lq.append(flow(qend(*prevq(r["y"], r["qq"])), qend(r["y"], r["qq"]), lambda c: c in late)[0])
+put("late_n", len(late)); put("late_avg", sum(lq) / len(lq), 0); put("late_q2", lq[-1], 0)
+# revisions: how many down besides 2026 Q1, and by how much at most
+downs = [l - f for q, f, l in REV if l < f and q != "2026-Q1"]
+put("n_rev_down_other", len(downs)); put("rev_down_max", max(abs(d) for d in downs), 0)
+# without Russia (and without China's 2015 lump)
+put("exrus_rise_xlump", 100 * (round(exr(range(2022, 2026))) / round((sum(pre) - lump - 12 * rus_pre) / 12) - 1), 0) if False else None
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
