@@ -1,0 +1,30 @@
+# Sources: Who paid for the euro area's rate rises: borrowers, savers or banks?
+
+All files were downloaded on **18 December 2026** by `analysis/who-paid-for-rate-rises/fetch.py` from the European Central Bank's data service (https://data-api.ecb.europa.eu/). Raw files are kept as served, reshaped to long format (`series, country, period, value`). Derived files are written by `analysis/who-paid-for-rate-rises/analyse.py`. Country codes are ISO two-letter codes; U2 is the euro area (changing composition, the ECB's own aggregate). *cc* stands for AT+BE+CY+DE+EE+ES+FI+FR+GR+IE+IT+LT+LU+LV+MT+NL+PT+SI+SK+HR+U2.
+
+## Raw files
+
+| File | Source | Series | Address |
+|---|---|---|---|
+| raw_ecb_mir_rates.csv | ECB, MFI interest rate statistics (MIR) | Euro-denominated business with euro-area residents, % a year, monthly from January 2003 (later where a country's series starts later). Outstanding loans: `loan_hh_house` M.*cc*.B.A22.A.R.A.2250.EUR.O (households, house purchase); `loan_hh_other` M.*cc*.B.A25.A.R.A.2250.EUR.O (households, consumption and other purposes); `loan_nfc` M.*cc*.B.A20.A.R.A.2240.EUR.O (non-financial corporations). Deposits: `dep_hh_overnight` M.*cc*.B.L21.A.R.A.2250.EUR.N; `dep_hh_notice` M.*cc*.B.L23.D.R.A.2250.EUR.N (redeemable at notice up to three months; not published for Spain after May 2005, Portugal after July 2006, Greece after April 2013); `dep_hh_agreed` M.*cc*.B.L22.A.R.A.2250.EUR.O (agreed maturity, outstanding); `dep_nfc_overnight` M.*cc*.B.L21.A.R.A.2240.EUR.N; `dep_nfc_agreed` M.*cc*.B.L22.A.R.A.2240.EUR.O. New loans (composite cost of borrowing): `new_hh_house` M.*cc*.B.A2C.AM.R.A.2250.EUR.N; `new_hh_other` M.*cc*.B.A2N.AM.R.A.2250.EUR.N; `new_nfc` M.*cc*.B.A2I.AM.R.A.2240.EUR.N. Greece's outstanding mortgage rate ends April 2021. | https://data-api.ecb.europa.eu/service/data/MIR/M.AT+…+U2.B.A22.A.R.A.2250.EUR.O?format=csvdata&startPeriod=2003-01 (one call per series) |
+| raw_ecb_bsi_stocks.csv | ECB, balance sheet items (BSI) | Stocks held by MFIs excluding the Eurosystem with euro-area residents, all currencies, EUR millions, end of month, from January 2003: `loan_hh_total` M.*cc*.N.A.A20.A.1.U2.2250.Z01.E; `loan_hh_house` M.*cc*.N.A.A22.A.1.U2.2250.Z01.E; `loan_nfc` M.*cc*.N.A.A20.A.1.U2.2240.Z01.E; `dep_hh_overnight` …L21.A.1.U2.2250…; `dep_hh_agreed` …L22.A.1.U2.2250…; `dep_hh_notice` …L23.D.1.U2.2250…; `dep_nfc_overnight` …L21.A.1.U2.2240…; `dep_nfc_agreed` …L22.A.1.U2.2240…. | https://data-api.ecb.europa.eu/service/data/BSI/M.AT+…+U2.N.A.A20.A.1.U2.2250.Z01.E?format=csvdata&startPeriod=2003-01 (one call per series) |
+| raw_ecb_variable_share.csv | ECB, risk assessment indicators (RAI) | M.*cc*.SVLHPHH.EUR.MIR.Z: share of variable-rate loans (floating or with an initial fixation of up to one year) in new loans to households for house purchase, %, monthly. | https://data-api.ecb.europa.eu/service/data/RAI/M.AT+…+U2.SVLHPHH.EUR.MIR.Z?format=csvdata&startPeriod=2003-01 |
+| raw_ecb_dfr.csv | ECB, key interest rates (FM) | D.U2.EUR.4F.KR.DFR.LEV, deposit facility rate, %; only the dates on which it changed are kept. | https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=1999-01-01 |
+| raw_ecb_ilm.csv | ECB, Eurosystem weekly financial statement (ILM) | `deposit_facility` W.U2.C.L020200.U2.EUR; `current_accounts` W.U2.C.L020100.U2.EUR (credit institutions' current accounts); EUR millions, weekly. | https://data-api.ecb.europa.eu/service/data/ILM/W.U2.C.L020200.U2.EUR?format=csvdata&startPeriod=2003-01 |
+
+## Calculations and gaps
+
+- Loan rate: the three outstanding-loan rates weighted by their stocks that month (households' consumption and other loans = all household loans less house purchase). Deposit rate: the five deposit rates weighted by their stocks. A deposit category whose rate is not published is left out if its stock is under 2% of the deposits counted (Spain's and Portugal's notice deposits); otherwise the month is left out. New-loan rate: the three cost-of-borrowing rates weighted by the outstanding stocks.
+- A rate missing for one month between two published months is filled with their average. Used in the page's figures: Slovakia, `dep_nfc_overnight`, January 2020; Luxembourg, `dep_nfc_agreed`, January 2023 (Luxembourg's `new_hh_other` also has single-month gaps in 2024–26, filled the same way; it enters no figure on the page).
+- The ECB's deposit rate for a month is the average of its daily values. Deposit facility holdings for a month are the average of the weekly statements dated (by their Friday) in that month; interest on them is holdings times that month's average rate.
+- Groups: variable-rate countries have 85% or more of new mortgages at variable rates on average from the first month of each country's RAI series to December 2021 (FI, LV, LT, PT, CY, EE); fixed-rate countries 25% or less (NL, BE, DE, SK, FR). Greece (no outstanding mortgage rate since April 2021) and Croatia (euro from 2023) are left out.
+
+## Derived files (analyse.py)
+
+| File | What it holds |
+|---|---|
+| chart_lead_spread.csv | Loan rate less deposit rate, percentage points: simple average of the variable-rate and of the fixed-rate countries, and the euro-area aggregate, monthly, January 2019 to October 2026. |
+| chart_phases.csv | Change in the group-average loan rate and deposit rate, June 2022 to May 2024 (rises) and May 2024 to May 2026 (cuts), percentage points, from the group averages rounded to two decimals. |
+| chart_countries.csv | Change in each country's margin during the rises and during the cuts, percentage points, from margins rounded to two decimals; ordered by variable share. |
+| table_countries.csv | Each of the 18 countries: group, variable share, margin in June 2022, May 2024, May 2026 and October 2026, the two changes, and deposits over loans in June 2022. |
+| chart_flows.csv | Euro area: outstanding customer loans times the loan rate, outstanding customer deposits times the deposit rate, and the difference, € billion a year at each month's stocks and rates, January 2019 to October 2026. |
