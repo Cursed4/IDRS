@@ -83,6 +83,9 @@
 - Raised by world-trade (run 27): does China's machinery import cycle follow manufacturing investment rather than total investment? Since 2013 imports at constant prices move about 1.3 for 1 with total fixed investment around a falling trend; NBS manufacturing fixed-asset investment (check free access) is the better yardstick.
 - Raised by world-trade (run 27): how much do deflators decide "real" trade stories? China's imports of these goods fell 17.0% at constant prices on the World Bank's MUV index, 6.1% on China's own export unit values, and the import unit value index jumps 21% in 2020. A methods note, joins the run-22 question on price bases.
 
+- Raised by the site-wide check (run 28): did the 2026 oil spike reach shop prices by any route but food commodities? Brent rose 75% from December 2025 to October 2026 and fell back to about 95 dollars in November; US consumer prices for energy-intensive goods (transport-heavy items, FRED CPI components) against food at home would show whether energy has a route to the shelf that the food piece says is closed. Joins the food piece's disproof test; better as its next revision than a new piece.
+- Raised by the site-wide check (run 28): how stale are trade weights in currency indices? The Federal Reserve carries its 2024 trade weights forward into 2025 and 2026 (raw_H10_weights.csv), while China's and Mexico's shares of US trade moved; a methods note comparing the broad dollar index on old and recomputed weights (Census trade by partner, free) would size the error.
+
 ## Companies: queue
 - Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.

@@ -62,11 +62,11 @@
 ## Charts
 - The lead chart must end above 900px at 1440 wide: standfirst at most three lines (about 190 characters), lead chart title two lines, the line under it two lines (about 230 characters), bar labels short enough for one or two lines. Measure the SVG's bottom edge in the headless browser.
 - Axis ticks now print as many decimals as the step needs (0.25 no longer shows as 0.3).
-- Two-series bar charts and two-line charts work as they are; on phones two-series bars drop the value labels.
+- Since run 28, bar charts of named categories are drawn as horizontal bars under 560px (full names, values at the bar ends; the `xm` short labels are no longer used on phones for them; a second series is drawn thinner). Bar charts of years stay vertical. Line charts always name their first and last year.
 - Bar charts: category labels wrap to the slot width. For more than four bars give a short-label column and set `"xm": "<column>"` in charts.json; phones use it.
 - `xm` short labels now work when they have no words ("3m"); every bar is labelled on phones when `xm` is given.
 - Line-end labels have about 150px: keep series names under about 20 characters.
-- The rail lists the first three datasets and links to the data page for the rest. Put the most useful three first.
+- The rail lists the first two datasets (as the reference does) and links to the data page for the rest. Put the most useful two first. (Three made the rail run 100 to 150px below the lead chart at 1440, leaving a gap above the strip.)
 - "How much co-movement is left" must be measured with covariance, not a ratio of correlations (reviewers caught this). Residual months must come from the same regression the sentence talks about.
 
 - Since the site-wide check of 17 December 2026 (run 10): labels inside charts are **measured** (`textW` in site.js) and every chart is redrawn when the web fonts arrive, so do not go back to per-character estimates. Bars below zero get room for their value labels. The left margin grows to hold the widest axis label. Line charts of twelve points or fewer mark every point; add `"xl": "<column>"` in charts.json to name each point on the axis ("H1 2024", "Q3 2025"; the part after the space is printed once per change, on a second line).
@@ -154,3 +154,8 @@
 - Panels reward pruning and punish additions (run 17): v18, a cut-down rewrite with two tests and the derivations folded away, scored 8.12, the best of 19 rounds; v19 added a section and more readings to answer the same panel and fell to 7.98. Answer a panel's points by replacing text, not adding it, and keep a page under about 18,000px at 390.
 - A growth rate quoted in words beside a rounded line fails review if it does not survive the rounding (run 17: "under 25%" where €8.9bn over €7.1bn is 25.4% and the unrounded line 25.8%). Compute it from the figures displayed and say "about".
 - Fold-outs: `+++ Summary` on its own line opens a native `<details>` block in piece.md and `+++` closes it (build.py). Reviewers accept it for derivations but want the key caveats left visible outside it.
+
+## Site-wide check (run 28, 18 December 2026)
+- One fresh fact-checker per published piece, run in the background while the rest of the check goes on, costs about 90,000 to 110,000 tokens each and takes three to five minutes. Three pieces came back clean; the food piece (the oldest, not panel-reviewed) had a false word claim in its standfirst, three present-tense sentences overtaken by newer data, and two figures that did not redo from the page. **Date every "since X" claim to the sample's last month** ("from December 2025 to October 2026"): a present-tense rise goes stale as soon as the source publishes another month.
+- `rm -rf` on scratch folders is blocked by the session's safety check even inside the scratchpad; copy a fresh build into a new folder and serve it on a new port instead (`cp -r docs/. <dir>/IDRS/` refreshes in place without removing anything).
+- The worker: Claude Haiku 5.5 thinks by default and thinking counts against `max_tokens`; the relay now sends `output_config: {effort: "low"}` and `max_tokens: 1500`, and treats a `refusal` or `max_tokens` stop as no answer. API version `2026-10-21` rejects `temperature`, `top_p` and `top_k`: never add them.

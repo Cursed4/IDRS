@@ -312,9 +312,12 @@ def main():
                ("Not explained by either", "Unexplained", v["dec_gap"])])
     wage_trend = sum(d_wage[t] for t in ts) / len(ts)
     wage_actual = sum(d_wage[t] for t in test)
-    v["wage_trend_annual"] = f"{12 * wage_trend:.1f}"
+    # printed to two decimals so that the excess can be redone from the figures on the page (site-wide check, run 28)
+    v["wage_trend_annual"] = f"{12 * wage_trend:.2f}"
     v["wage_actual"] = f"{wage_actual:.1f}"
-    v["wage_excess"] = f"{wage_actual - wage_trend * len(test):.1f}"
+    v["wage_excess"] = f"{float(v['wage_actual']) - float(v['wage_trend_annual']) * len(test) / 12:.1f}"
+    assert abs(float(v["wage_excess"]) - (wage_actual - wage_trend * len(test))) < 0.051, "wage excess does not survive rounding"
+    v["wage_months"] = str(len(test))
 
     la = lp = lw = 0.0
     rows, gap_at, wex_at = [("2019-12", "100.0", "100.0", "100.0")], {}, {}
@@ -375,7 +378,7 @@ def main():
     comm_z = sum(sum(c * x for c, x in zip(bz[1:], design(t, parts)[1:])) for t in test)
     v["dec_comm_post"] = f"{comm_z:.1f}"
     v["dec_comm_post_share"] = f"{100 * float(v['dec_comm_post']) / float(v['dec_actual']):.0f}"
-    v["fao_fall_log"] = f"{-100 * math.log(fao[TROUGH] / fao[PEAK]):.0f}"
+    v["fao_fall_log"] = f"{-100 * math.log(fao[TROUGH] / fao[PEAK]):.1f}"
     # standard error of the post-2020 commodity contribution, and its 95% range as a share of the rise
     cw = [0.0] + [sum(design(t, parts)[j] for t in test) for j in range(1, nb + 1)]
     _, cz_se = lincomb(bz, Vz, cw)
@@ -388,6 +391,11 @@ def main():
         o, o_se = lincomb(bo, Vo, [0.0] * (1 + nb) + [6.0, 6.0])
         v[f"oil_10_{tag}"], v[f"oil_t_{tag}"] = f"{10 * o:.2f}", f"{o / o_se:.1f}"
     v["fall_effect_post"] = f"{lz * 100 * math.log(fao[TROUGH] / fao[PEAK]):.1f}".replace("-", "")
+    # both effects are redone from the figures the page prints (10% effect and log fall), and must agree with the exact ones
+    for k, coef, exact in (("fall_effect", "lr_10", lr), ("fall_effect_post", "lr_10_post", lz)):
+        shown = float(v[coef]) / 10 * float(v["fao_fall_log"])
+        assert abs(shown - float(v[k])) < 0.051, (k, shown, v[k])
+        v[k] = f"{shown:.1f}"
     ba, Va, _, _, _ = fit(d_usf, [(d_pos, BLOCKS), (d_neg, BLOCKS)], TEST_START, END)
     up, _ = lincomb(ba, Va, [0.0] + wl + [0.0] * nb)
     dn, _ = lincomb(ba, Va, [0.0] + [0.0] * nb + wl)

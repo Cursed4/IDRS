@@ -44,7 +44,7 @@
     },
     {
       "id": "ratio", "type": "line",
-      "title": "Against hourly wages, groceries peaked {{v:ratio_peak_rise}}% above their 2019 level in the winter of 2022 to 2023 and are now {{v:ratio_end_fall}}% below it",
+      "title": "Against hourly wages, groceries reached a post-2020 high {{v:ratio_peak_rise}}% above their 2019 level in the winter of 2022 to 2023 and are now {{v:ratio_end_fall}}% below it",
       "sub": "US consumer prices for food at home divided by average hourly earnings of production and non-supervisory employees. Index, December 2019 = 100, monthly, January 2005 to October 2026.",
       "source": "US Bureau of Labor Statistics via FRED (CUSR0000SAF11, AHETPI); IDRS calculations. Copies dated 16 Dec 2026.",
       "alt": "Line chart of US grocery prices relative to hourly wages since 2005.",

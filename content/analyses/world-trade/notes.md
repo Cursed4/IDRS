@@ -65,3 +65,7 @@ World Bank WDI through the API, read 17 December 2026 (series last updated 16 De
 14. **Deflator bound:** imports deflated by China's export unit value fall 6.1% (2013-25) and 7.2% (2019-25); show as a bound beside the MUV figures. Give the current-dollar share (25.0 → 13.4) as the deflator-free measure. Say the constant-price shares are at 2015 prices (lines meet in 2015).
 15. **Yardstick:** manufacturing fixed-asset investment (NBS) instead of total fixed investment; check free access.
 16. **Design:** bar chart on phones (horizontal bars with full names; values vanish at 320; shorten the axis to about −50%); lighter strip; one name for the machinery group; split the test paragraph's robustness checks into a small table; x-axis labels for 2013 and 2025.
+
+## Site-wide check, 18 December 2026 (run 28)
+- A fresh fact-checker recomputed every headline figure, the test counts, the fitted line and the trade table (score 9.5) and found no mismatch on the page or the home-page lead. Live Comtrade (cars 2013, chapter 84 in 2025) and WDI (manufacturing value added 2025) matched.
+- Fixed: SOURCES.md said heading 8524 has rows only from 2022; both Comtrade files also have 2005 and 2006 rows under its HS 2002 meaning (recorded media). No figure is affected, since 8524 is never taken out of chapter 85.

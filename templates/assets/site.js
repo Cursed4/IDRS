@@ -124,8 +124,15 @@
         }
         prev = p[1];
       });
-    } else for (var yv = Math.ceil(ys / ystep) * ystep; yv <= ye; yv += ystep)
-      svg.appendChild(el("text", { x: X(yv), y: H - 8, "text-anchor": "middle" }, yv));
+    } else {
+      /* the first and last whole years are always named (the base and the end of the period); regular ticks
+         that would touch either are left out */
+      var yrs = [ys], gapX = textW(svg, "2000") + 10;
+      for (var yv = Math.ceil(ys / ystep) * ystep; yv <= ye; yv += ystep)
+        if (X(yv) - X(ys) >= gapX && X(ye) - X(yv) >= gapX && yv - ys >= ystep * 0.6 && ye - yv >= ystep * 0.6) yrs.push(yv);
+      if (ye !== ys) yrs.push(ye);
+      yrs.forEach(function (yv) { svg.appendChild(el("text", { x: X(yv), y: H - 8, "text-anchor": "middle" }, yv)); });
+    }
 
     var ends = [];
     spec.series.forEach(function (s, i) {
@@ -156,7 +163,7 @@
     if (!m) {
       ends.sort(function (a, b) { return a.y - b.y; });
       for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 46) ends[i].y = ends[i - 1].y + 46;
-      var over = ends.length ? ends[ends.length - 1].y + 20 - (H - 4) : 0;
+      var over = ends.length ? ends[ends.length - 1].y + 17 - (H - 28) : 0;   /* the lowest value stays clear of the year labels */
       if (over > 0) ends.forEach(function (e) { e.y -= over; });
       ends.forEach(function (e) {
         svg.appendChild(el("text", { x: e.x + 12, y: e.y - 3, style: "fill:" + e.color + ";font-weight:500;font-size:14px" }, e.name));
@@ -263,6 +270,66 @@
     if (key) key.classList.toggle("on", S > 1);
   }
 
+  /* bar charts of named categories on phones (under 560px) are drawn as horizontal bars: the full category name
+     on its own line, the bar under it from a zero line, the value at the bar's end. A second series is drawn
+     thinner as well as lighter, so the two differ by more than colour. Years and other short labels keep
+     vertical bars */
+  function drawHBar(svg, spec, key, W) {
+    var n = spec.x.length, S = spec.series.length, lf = spec.yfmt || {};
+    var lo = 0, hi = 0;
+    spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
+    var negW = 0, posW = 0, VS = "font-weight:500";
+    spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v == null) return; var w = textW(svg, fmt(v, lf), VS); if (v < 0) negW = Math.max(negW, w); else posW = Math.max(posW, w); }); });
+    var P0 = lo < 0 ? Math.ceil(negW) + 8 : 0, P1 = W - Math.ceil(posW) - 8;
+    var X = function (v) { return P0 + (v - lo) * (P1 - P0) / (hi - lo || 1); };
+    var fit = function (text, style) {
+      var out = [], cur = "";
+      String(text).split(" ").forEach(function (w) {
+        var t = cur ? cur + " " + w : w;
+        if (cur && textW(svg, t, style) > W) { out.push(cur); cur = w; } else cur = t;
+      });
+      if (cur) out.push(cur);
+      return out;
+    };
+    var y = 0, items = [];
+    spec.x.forEach(function (lab, j) {
+      var p = String(lab).split("|"), first = p[0], second = p.length > 1 ? p.slice(1).join(" ") : null;
+      var lines = fit(first, null).map(function (t) { return { t: t }; });
+      if (second) {
+        var last = lines[lines.length - 1], joined = last.t + " · " + second;
+        if (textW(svg, joined, VS) <= W) { last.second = second; } else fit(second, VS).forEach(function (t) { lines.push({ t: t, dark: true }); });
+      }
+      lines.forEach(function (ln) { y += 17; items.push(["label", ln, y]); });
+      y += 5;
+      var top = y - 2;
+      spec.series.forEach(function (s, i) {
+        var val = s.values[j], bh = S > 1 ? (i === 0 ? 14 : 9) : 16;
+        if (val != null) items.push(["bar", val, y, bh, i, j]);
+        y += bh + 4;
+      });
+      items.push(["zero", top, y - 1]);   /* the zero line runs beside each row's bars only, never through a label */
+      y += 9;
+    });
+    var H = Math.ceil(y);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.style.height = H + "px";
+    items.forEach(function (it) {
+      if (it[0] === "zero") { svg.appendChild(el("line", { x1: X(0), x2: X(0), y1: it[1], y2: it[2], stroke: INK, "stroke-width": 1 })); return; }
+      if (it[0] === "label") {
+        var t = el("text", { x: 0, y: it[2], style: it[1].dark ? "fill:" + INK + ";" + VS : null }, it[1].t);
+        if (it[1].second) { t.appendChild(el("tspan", { style: "fill:" + INK + ";" + VS }, " · " + it[1].second)); }
+        svg.appendChild(t);
+        return;
+      }
+      var val = it[1], by = it[2], bh = it[3], i = it[4], j = it[5];
+      var hl = S === 1 ? (spec.highlight == null ? j === n - 1 : (spec.highlight === j || (spec.highlight.indexOf && spec.highlight.indexOf(j) >= 0))) : i === 0;
+      var x0 = Math.min(X(val), X(0)), w = Math.max(1, Math.abs(X(val) - X(0)));
+      svg.appendChild(el("rect", { x: x0, y: by, width: w, height: bh, fill: hl ? INK : BAR2 }));
+      svg.appendChild(el("text", { x: val < 0 ? X(val) - 5 : X(val) + 5, y: by + bh / 2 + 4.5, "text-anchor": val < 0 ? "end" : "start", style: "fill:" + INK + ";" + VS }, fmt(val, lf)));
+    });
+    if (key) key.classList.toggle("on", S > 1);
+  }
+
   function initCharts() {
     var figs = document.querySelectorAll("figure.chart[data-chart]"), all = [];
     Array.prototype.forEach.call(figs, function (fig) {
@@ -275,7 +342,8 @@
         var W = Math.round(svg.clientWidth);
         if (!W || (W === lastW && force !== true)) return;
         lastW = W; clear(svg);
-        (spec.type === "bar" ? drawBar : drawLine)(svg, spec, key, W);
+        var named = spec.type === "bar" && spec.x.some(function (x) { return /[A-Za-z]{2}/.test(String(x)); });
+        (spec.type === "bar" ? (W < 560 && named ? drawHBar : drawBar) : drawLine)(svg, spec, key, W);
       }
       draw(); all.push(draw);
       if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(svg); else window.addEventListener("resize", function () { draw(); });

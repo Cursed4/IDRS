@@ -12,11 +12,15 @@
  *   MODEL              text     optional, default claude-haiku-5-5
  * Binding (Worker > Settings > Bindings): a KV namespace bound as LIMITS.
  *
- * Request format follows the Claude API documentation as read on 2026-12-16:
+ * Request format follows the Claude API documentation as read on 2026-12-16 and re-checked on 2026-12-18:
  *   POST https://api.anthropic.com/v1/messages
  *   headers: content-type, x-api-key, anthropic-version: 2026-10-21
- *   body: { model, max_tokens, messages: [{ role: "user", content }] }
- *   reply text: content[i].text where content[i].type === "text"
+ *   body: { model, max_tokens, output_config: { effort: "low" }, messages: [{ role: "user", content }] }
+ *   (no temperature, top_p or top_k: version 2026-10-21 rejects them)
+ *   reply text: content[i].text where content[i].type === "text"; stop_reason "refusal" or
+ *   "max_tokens" is treated as no answer, and the site falls back to its own search.
+ *   Claude Haiku 5.5 thinks by default and its thinking counts against max_tokens, so the
+ *   effort is set low and max_tokens leaves room for thinking plus a 120-word reply.
  */
 const API_URL = "https://api.anthropic.com/v1/messages";
 const API_VERSION = "2026-10-21";
@@ -25,6 +29,7 @@ const MAX_QUESTION = 300;      // characters
 const PER_VISITOR_HOUR = 10;   // questions per visitor per hour
 const DEFAULT_MONTHLY = 1500;  // questions per calendar month, all visitors together
 const PASSAGES = 5;
+const MAX_TOKENS = 1500;       // thinking plus a reply of at most 120 words
 
 const STOP = new Set("a an and are as at be but by do does did for from has have how in into is it its of on or that the their this to was were what when which who why will with would than then so if not no can could should about over under after before more most much many very any all each".split(" "));
 
@@ -150,10 +155,11 @@ export default {
       const r = await fetch(API_URL, {
         method: "POST",
         headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": API_VERSION },
-        body: JSON.stringify({ model: env.MODEL || DEFAULT_MODEL, max_tokens: 400, messages: [{ role: "user", content: prompt }] }),
+        body: JSON.stringify({ model: env.MODEL || DEFAULT_MODEL, max_tokens: MAX_TOKENS, output_config: { effort: "low" }, messages: [{ role: "user", content: prompt }] }),
       });
       const data = await r.json();
       if (!r.ok) throw new Error((data && data.error && data.error.type) || "status " + r.status);
+      if (data.stop_reason === "refusal" || data.stop_reason === "max_tokens") throw new Error("no complete answer");
       reply = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
       if (!reply) throw new Error("empty reply");
     } catch (e) {

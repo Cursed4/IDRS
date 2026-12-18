@@ -403,8 +403,8 @@ def rail(root, pieces, piece=None, questions=None, compact=False):
     if piece and piece.charts.get("datasets"):
         items = "".join(
             f'      <li><a href="{root}data/{piece.slug}/{esc(d["file"])}" download>{esc(d["label"])}</a><span>{esc(piece.fill(d["note"]))}</span></li>\n'
-            for d in piece.charts["datasets"][:3])
-        if len(piece.charts["datasets"]) > 3:
+            for d in piece.charts["datasets"][:2])   # two, as in design/reference.html, so the rail ends near the lead chart
+        if len(piece.charts["datasets"]) > 2:
             n_csv = len([f for f in os.listdir(os.path.join(DATA_DIR, piece.slug)) if f.endswith(".csv")])  # as the data page lists them
             items += f'      <li><a href="{root}data/#{piece.slug}">All {n_csv} files and their sources</a><span>On the data page</span></li>\n'
         word = "analysis" if piece.section == "analyses" else "company"

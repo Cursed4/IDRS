@@ -651,3 +651,25 @@
 **Failed or not found.** Nothing failed. A command that would have removed an old preview folder with `rm -rf` was blocked by the session's safety check; new scratch folders were used instead (lesson already recorded). One reviewer briefly wrote screenshots into the repository and moved them out; `git status` was clean before every commit.
 
 **Needs Ege.** Nothing is blocked. For your information: world-trade went live today under your 20-round rule at 8.02 (bar 9.0). Its weakest point, according to three reviewers, is that its forward test is hard to fail; the fixes are listed for its first revision. The site-wide check is overdue and comes next.
+
+## 2026-12-18, run 28: site-wide check
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged since 17 December; followed: the site-feedback rule, acting on items more than one reviewer asked for), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2, rule 4: the site-wide check was overdue (run 20 by count) and `ops/current.md` named it as the next job. The run started at 07:34 UTC.
+
+**Did.**
+- Rebuilt; re-ran all four `analyse.py` scripts: no change in any `values.json` or chart file before the corrections below. `build.py --check` passes (links, assets, data files, sources, leftover text, titles, footer). No placeholder text in `docs/`. 96 external links checked: all answer except two home pages that refuse automated requests (comtradeplus.un.org, data.worldbank.org, 403) and the three doi.org links, which redirect correctly (302). No dataset is older than three months.
+- **Fact-checkers, one fresh subagent per piece, own code from the raw files:** dollar 9.5 (no mismatch), ASML 9.5 (no mismatch; raw rows checked against the 2026 interim report), world-trade 9.5 (no page mismatch; one wrong line in SOURCES.md), food 8.5 (one false word claim, a stale present-tense figure, two figures that did not redo from the page, one chart-title word).
+- **Corrected (evidence rules first, so without a panel round, as in run 10):** food piece: standfirst now says farm commodities, not oil, never fell back; "Brent has risen 75% since December 2025" (three places) now dated to October 2026, the sample's last month; FAO log fall printed to one decimal and the wage pace to two so that 3.7, 6.8 and 13.8 redo from the page (assertions added; no figure changed); ratio chart title "a post-2020 high". Revision history entry dated 18 December. World-trade SOURCES.md: heading 8524 also has 2005–06 rows (its HS 2002 meaning); no figure affected.
+- **Site feedback acted on (asked for by more than one reviewer):** horizontal bar charts on phones for named categories (full names, values at the bar ends, zero line beside each row, a thinner second series); first and last year named on every line chart's x-axis, end-of-line values kept clear of them; the rail lists two datasets as the reference does, so the gap between the lead chart and the strip at 1440 fell from 100–157px to 33–52px. Strip length and chart widths left as recorded in `ops/site-feedback.md`.
+- Pages audited at 1440, 390 and 320 (home, both indexes, data, about, four pieces): no sideways scroll, no empty chart, no overlapping chart text except the food lead chart's two-line band label (known, by design). Palette in the CSS and chart code matches `design/reference.html`.
+- **Worker:** checked against the current Claude API documentation (the skill's reference, cached November 2026): API version `2026-10-21` and `claude-haiku-5-5` are current. Haiku 5.5 thinks by default and its thinking counts against `max_tokens`, so the 400-token limit could have produced empty answers; it now sends `output_config: {effort: "low"}` with `max_tokens: 1500` and treats a refusal or a cut-off answer as no answer (the site then falls back to its own search).
+- Notes files of all four pieces, `ops/site-feedback.md`, `ops/lessons.md`, `ops/topics.md` (two new questions) and `ops/current.md` updated.
+
+**Decisions taken without asking** (all reversible).
+- The food corrections went out without the five-reviewer panel: they are corrections required by the evidence rules (a false sentence and stale figures on a live page), not an improvement, as in run 10.
+- The food piece's `revised` date was left at 17 December so that corrections do not make it the home page's lead over the newer world-trade piece; the revision history carries the 18 December entry.
+- Present-tense "since December 2025" claims were dated to the sample's end rather than refreshing one series alone, which would have mixed sample ends.
+
+**Failed or not found.** A command that would have removed an old preview folder was blocked by the session's safety check; a new folder and port were used instead (lesson recorded). Nothing else failed.
+
+**Needs Ege.** Nothing is blocked. For your information: the chat relay in `worker/` changed (effort and token limit); if you have already deployed it, paste the new `worker.js` into Cloudflare to pick up the change.

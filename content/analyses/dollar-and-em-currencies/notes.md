@@ -36,3 +36,7 @@
 
 ## Hard-coded in the text (check if data are refreshed)
 - "from 2011" for the emerging-market volatility index; "21 pairs"; "14 series"; thresholds 0.20 and 15; the crisis windows September 2008 to June 2009 and February to June 2020; "five of its seven members are Asian".
+
+## Site-wide check, 18 December 2026 (run 28)
+- A fresh fact-checker recomputed about 90 figures with its own code (score 9.5) and found no mismatch; four raw series were identical to live FRED downloads.
+- For the next revision: "the Canadian dollar has 26% of the weight" rests on the 2024 trade weights, which the Federal Reserve carries forward into its 2025 and 2026 columns of `raw_H10_weights.csv`; say "on 2024 trade weights". "A third to just under half" starts from 32%: say "about a third". The second factor "still present" and "since 2020 more than half" are dated claims to re-check when the series are refreshed.
