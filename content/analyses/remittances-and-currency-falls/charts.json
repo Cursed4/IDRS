@@ -4,8 +4,8 @@
   {
    "id": "groups",
    "type": "bar",
-   "title": "In the year after a sharp fall, remittance dollars in the former Soviet economies fell {{v:in_med_abs}} points behind other economies’; elsewhere the median gap was {{v:out_med}}",
-   "sub": "Median gap: the change in a country’s remittances in US dollars (four-quarter sums) less the median change of every other economy over the same quarters, percentage points. Year before: the four quarters before the fall against the four before those ({{v:lead_pre_out_n}} and {{v:lead_pre_in_n}} falls with data); year after: the fall’s quarter and the three after against the four before it; over two years: the four quarters a year later against the same base. {{v:out_n}} falls of 20% or more in a year outside the former Soviet economies and {{v:in_n}} inside them, {{v:first_event}} to {{v:last_event}}, where remittances were at least 2% of GDP.",
+   "title": "In the year from a sharp fall, the median remittance gap was {{v:in_med}} points in former Soviet economies and {{v:out_med}} elsewhere",
+   "sub": "Median gap: the change in a country’s remittances in US dollars (four-quarter sums) less the median change of every other economy over the same quarters, percentage points. {{v:out_n}} falls of 20% or more in a year outside the former Soviet economies and {{v:in_n}} inside them, {{v:first_event}} to {{v:last_event}}, where remittances were at least 2% of GDP. Year before the slide: the four quarters ending five quarters before the fall against the four before those ({{v:lead_pre2_out_n}} and {{v:lead_pre2_in_n}} falls with data). Year from the fall: the fall’s quarter and the three after, against the four quarters before the fall. Over two years: the four quarters a year later, against the same base.",
    "source": "IMF, Balance of Payments (BOP: personal transfers and compensation of employees, credit), Exchange Rates (ER) and World Economic Outlook (NGDPD); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of the median gap in remittance growth before and after sharp currency falls, for former Soviet economies and for the others.",
    "file": "chart_lead_groups.csv",
@@ -54,20 +54,20 @@
     {
      "from": "2009-Q2",
      "to": "2009-Q4",
-     "label": "rouble down",
-     "labelShort": "down"
+     "label": "2009",
+     "labelShort": "2009"
     },
     {
      "from": "2014-Q4",
      "to": "2016-Q3",
-     "label": "rouble down 15%+",
-     "labelShort": "down"
+     "label": "2014–16",
+     "labelShort": "2014–16"
     },
     {
      "from": "2023-Q4",
      "to": "2024-Q2",
-     "label": "rouble down 15%+",
-     "labelShort": "down"
+     "label": "2023–24",
+     "labelShort": "2023–24"
     }
    ]
   }
