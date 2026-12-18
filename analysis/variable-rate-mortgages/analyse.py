@@ -1,0 +1,516 @@
+#!/usr/bin/env python3
+"""Do countries with variable-rate mortgages feel rate rises faster?
+
+Reads the raw files in docs/data/variable-rate-mortgages/ (written by fetch.py) and writes the chart
+and table CSVs next to them, plus content/analyses/variable-rate-mortgages/values.json.
+Python standard library only. Run from the repository root:
+
+    python analysis/variable-rate-mortgages/analyse.py
+
+Design. The 19 countries that used the euro throughout the ECB's 2022-23 rises faced one policy rate.
+They differ in how their mortgages are priced. Greece is left out because the ECB has not published its
+rate on outstanding mortgages since April 2021; Croatia because it joined the euro in January 2023.
+That leaves 18. A country's exposure is the average share of variable-rate loans (floating or fixed for
+up to a year) in its new mortgage lending from 2003 (or the series' start) to December 2021, because the
+loans outstanding in 2022 were made over those years.
+"""
+import csv
+import json
+import math
+import os
+import random
+
+SLUG = "variable-rate-mortgages"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA = os.path.join(ROOT, "docs", "data", SLUG)
+OUT = os.path.join(ROOT, "content", "analyses", SLUG, "values.json")
+
+EA18 = ["AT", "BE", "CY", "DE", "EE", "ES", "FI", "FR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"]
+NAMES = {"AT": "Austria", "BE": "Belgium", "CY": "Cyprus", "DE": "Germany", "EE": "Estonia", "ES": "Spain",
+         "FI": "Finland", "FR": "France", "IE": "Ireland", "IT": "Italy", "LT": "Lithuania", "LU": "Luxembourg",
+         "LV": "Latvia", "MT": "Malta", "NL": "Netherlands", "PT": "Portugal", "SI": "Slovenia", "SK": "Slovakia"}
+HI_CUT, LO_CUT = 85.0, 25.0          # group thresholds on the 2003-21 variable share, per cent
+EXPO_END = "2021-12"
+R0 = "2021-12"                        # base month for mortgage rates: before rates on new loans rose
+R1 = "2023-12"                        # end of the window: three months after the ECB's last rise
+RN = "2026-10"                        # latest month on file
+P0, P1 = "2022-Q2", "2024-Q4"         # house prices and spending: the quarter before the first rise, and later
+T_HIKE26_0 = "2025-12"                # before the 2026 rises (June and September 2026)
+V = {}
+
+
+def load(name):
+    out = {}
+    with open(os.path.join(DATA, name), newline="") as f:
+        for r in csv.DictReader(f):
+            out.setdefault(r["series"], {}).setdefault(r["country"], {})[r["period"]] = float(r["value"])
+    return out
+
+
+def write_csv(name, header, rows):
+    with open(os.path.join(DATA, name), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
+        w.writerows(rows)
+
+
+def r1(x):
+    return round(x + 1e-12, 1) if x >= 0 else -round(-x + 1e-12, 1)
+
+
+def r2(x):
+    return round(x + 1e-12, 2) if x >= 0 else -round(-x + 1e-12, 2)
+
+
+def fmt(x, d=1):
+    """Text form of a number: a true minus sign for negatives, no "-0.0"."""
+    s = f"{x:.{d}f}"
+    if s.startswith("-") and float(s) == 0:
+        s = s[1:]
+    return s.replace("-", "\u2212")
+
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+
+
+def month_name(m):
+    return f"{MONTHS[int(m[5:7]) - 1]} {m[:4]}"
+
+
+WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+
+
+def mean(xs):
+    return sum(xs) / len(xs)
+
+
+def corr(a, b):
+    ma, mb = mean(a), mean(b)
+    sa = math.sqrt(sum((x - ma) ** 2 for x in a))
+    sb = math.sqrt(sum((y - mb) ** 2 for y in b))
+    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / (sa * sb)
+
+
+def ranks(a):
+    order = sorted(range(len(a)), key=lambda i: a[i])
+    rk = [0.0] * len(a)
+    i = 0
+    while i < len(a):
+        j = i
+        while j + 1 < len(a) and a[order[j + 1]] == a[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            rk[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return rk
+
+
+def solve(A, b):
+    n = len(A)
+    M = [row[:] + [b[i]] for i, row in enumerate(A)]
+    for c in range(n):
+        p = max(range(c, n), key=lambda r: abs(M[r][c]))
+        M[c], M[p] = M[p], M[c]
+        for r in range(n):
+            if r != c:
+                f = M[r][c] / M[c][c]
+                M[r] = [x - f * y for x, y in zip(M[r], M[c])]
+    return [M[i][n] / M[i][i] for i in range(n)]
+
+
+def inverse(A):
+    n = len(A)
+    cols = [solve(A, [1.0 if i == j else 0.0 for i in range(n)]) for j in range(n)]
+    return [[cols[j][i] for j in range(n)] for i in range(n)]
+
+
+def ols(y, xs):
+    """OLS with a constant; returns coefficients and classical standard errors."""
+    n = len(y)
+    X = [[1.0] + [x[i] for x in xs] for i in range(n)]
+    k = len(X[0])
+    XtX = [[sum(X[r][i] * X[r][j] for r in range(n)) for j in range(k)] for i in range(k)]
+    Xty = [sum(X[r][i] * y[r] for r in range(n)) for i in range(k)]
+    b = solve(XtX, Xty)
+    res = [y[r] - sum(b[i] * X[r][i] for i in range(k)) for r in range(n)]
+    s2 = sum(e * e for e in res) / (n - k)
+    inv = inverse(XtX)
+    se = [math.sqrt(s2 * inv[i][i]) for i in range(k)]
+    return b, se
+
+
+def months(a, b):
+    ya, ma = int(a[:4]), int(a[5:7])
+    yb, mb = int(b[:4]), int(b[5:7])
+    return (yb - ya) * 12 + (mb - ma)
+
+
+def month_range(a, b):
+    out, y, m = [], int(a[:4]), int(a[5:7])
+    while f"{y}-{m:02d}" <= b:
+        out.append(f"{y}-{m:02d}")
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    return out
+
+
+def quarter_months(q):
+    y, n = q.split("-Q")
+    return [f"{y}-{3 * (int(n) - 1) + i:02d}" for i in (1, 2, 3)]
+
+
+T_STAT_975_16 = 2.120    # Student t, 97.5th percentile, 16 degrees of freedom (18 countries, slope and constant)
+T_STAT_975_15 = 2.131    # 15 degrees of freedom (one control added)
+
+
+# ---------------------------------------------------------------- load
+mir = load("raw_ecb_mir_rates.csv")
+ro, rn = mir["rate_outstanding"], mir["rate_new"]
+vshare = load("raw_ecb_variable_share.csv")["variable_share_new"]
+loans = load("raw_ecb_housing_loans.csv")
+hpi = load("raw_eurostat_hpi.csv")["hpi_2015_100"]
+hicp = load("raw_eurostat_hicp.csv")["hicp_2025_100"]
+cons = load("raw_eurostat_consumption.csv")["hh_consumption_clv10_meur"]
+dsr = load("raw_bis_dsr.csv")["dsr_households"]
+dfr_changes = sorted(load("raw_ecb_dfr.csv")["deposit_facility_rate"]["U2"].items())
+
+
+def dfr_month_end(m):
+    """Deposit facility rate in force on the last day of month m."""
+    rate = None
+    for d, v in dfr_changes:
+        if d[:7] <= m:
+            rate = v
+    return rate
+
+
+def qcpi(c, q):
+    return mean([hicp[c][m] for m in quarter_months(q)])
+
+
+def real_hp(c, q):
+    return hpi[c][q] / qcpi(c, q)
+
+
+# ---------------------------------------------------------------- exposure and groups
+expo = {}
+expo_n = {}
+expo_start = {}
+for c in EA18:
+    ks = sorted(k for k in vshare[c] if k <= EXPO_END)
+    expo[c] = mean([vshare[c][k] for k in ks])
+    expo_n[c] = len(ks)
+    expo_start[c] = ks[0]
+expo1521 = {c: mean([v for k, v in vshare[c].items() if "2015-01" <= k <= EXPO_END]) for c in EA18}
+HI = sorted([c for c in EA18 if expo[c] >= HI_CUT], key=lambda c: -expo[c])
+LO = sorted([c for c in EA18 if expo[c] <= LO_CUT], key=lambda c: -expo[c])
+MID = sorted([c for c in EA18 if c not in HI and c not in LO], key=lambda c: -expo[c])
+ORDER = sorted(EA18, key=lambda c: -expo[c])
+V["hi_n"], V["lo_n"], V["n_countries"] = str(len(HI)), str(len(LO)), str(len(EA18))
+V["hi_names"] = ", ".join(NAMES[c] for c in HI[:-1]) + " and " + NAMES[HI[-1]]
+V["lo_names"] = ", ".join(NAMES[c] for c in LO[:-1]) + " and " + NAMES[LO[-1]]
+V["hi_expo_min"] = fmt(min(expo[c] for c in HI), 0)
+V["lo_expo_max"] = fmt(max(expo[c] for c in LO), 0)
+for c in EA18:
+    V[f"expo_{c}"] = fmt(expo[c], 0)
+    V[f"expo1521_{c}"] = fmt(expo1521[c], 0)
+assert len(HI) == 6 and len(LO) == 5, (HI, LO)
+
+# ---------------------------------------------------------------- the lead chart: group rates
+lead_months = month_range("2021-01", RN)
+rows = []
+grp = {}
+for m in lead_months:
+    h = r2(mean([ro[c][m] for c in HI]))
+    lo = r2(mean([ro[c][m] for c in LO]))
+    d = dfr_month_end(m)
+    grp[m] = (h, lo)
+    rows.append([m, f"{h:.2f}", f"{lo:.2f}", f"{d:.2f}"])
+write_csv("chart_lead_rates.csv", ["month", "variable_rate_countries", "fixed_rate_countries", "ecb_deposit_rate"], rows)
+
+hi0, lo0 = grp[R0]
+hi1, lo1 = grp[R1]
+hin, lon = grp[RN]
+V["hi_r0"], V["lo_r0"] = fmt(hi0, 2), fmt(lo0, 2)
+V["hi_r1"], V["lo_r1"] = fmt(hi1, 2), fmt(lo1, 2)
+V["hi_rn"], V["lo_rn"] = fmt(hin, 2), fmt(lon, 2)
+V["hi_rise"] = fmt(hi1 - hi0, 2)
+V["lo_rise"] = fmt(lo1 - lo0, 2)
+V["rise_ratio"] = fmt((hi1 - hi0) / (lo1 - lo0), 0)
+hi_pk = max((m for m in lead_months if m >= R0), key=lambda m: (grp[m][0], m))
+V["hi_peak"], V["hi_peak_month"] = fmt(grp[hi_pk][0], 2), month_name(hi_pk)
+V["hi_fall_since_peak"] = fmt(grp[hi_pk][0] - grp["2025-12"][0], 2)
+V["lo_rise_now"] = fmt(lon - lo0, 2)
+V["hi_rise_now"] = fmt(hin - hi0, 2)
+V["lo_rise_since_r1"] = fmt(lon - lo1, 2)
+V["gap_r1"] = fmt(hi1 - lo1, 2)
+V["gap_rn"] = fmt(hin - lon, 2)
+# the ECB's rises
+d_before, d_top = dfr_month_end("2022-06"), dfr_month_end("2023-09")
+V["dfr_before"], V["dfr_top"], V["dfr_rise"] = fmt(d_before, 1), fmt(d_top, 1), fmt(d_top - d_before, 1)
+V["dfr_low25"] = fmt(dfr_month_end("2025-12"), 1)
+V["dfr_now"] = fmt(dfr_month_end(RN), 1)
+V["hi_pass_r1"] = fmt(100 * (hi1 - hi0) / (d_top - d_before), 0)
+V["lo_pass_r1"] = fmt(100 * (lo1 - lo0) / (d_top - d_before), 0)
+
+
+# speed: months from the first rise (July 2022) until the group rate had covered half its rise to December 2023
+def half_month(series_idx):
+    target = grp[R0][series_idx] + (grp[R1][series_idx] - grp[R0][series_idx]) / 2
+    return next(m for m in lead_months if m >= R0 and grp[m][series_idx] >= target)
+
+
+V["hi_half_month"] = month_name(half_month(0))
+V["hi_half_after"] = WORDS.get(months("2022-07", half_month(0)), str(months("2022-07", half_month(0))))
+# months after the first rise until the fixed-rate group's rate had risen by as much as the variable group's did by 2022-12
+V["hi_rise_2022"] = fmt(grp["2022-12"][0] - hi0, 2)
+V["lo_rise_2022"] = fmt(grp["2022-12"][1] - lo0, 2)
+
+# rates on new loans, by group (in the text)
+nhi0, nlo0 = mean([rn[c][R0] for c in HI]), mean([rn[c][R0] for c in LO])
+nhi1, nlo1 = mean([rn[c][R1] for c in HI]), mean([rn[c][R1] for c in LO])
+nhin, nlon = mean([rn[c][RN] for c in HI]), mean([rn[c][RN] for c in LO])
+V["hi_new_r0"], V["lo_new_r0"] = fmt(nhi0, 2), fmt(nlo0, 2)
+V["hi_new_r1"], V["lo_new_r1"] = fmt(nhi1, 2), fmt(nlo1, 2)
+V["hi_new_rise"] = fmt(r2(nhi1) - r2(nhi0), 2)
+V["lo_new_rise"] = fmt(r2(nlo1) - r2(nlo0), 2)
+V["lo_new_rn"] = fmt(nlon, 2)
+V["lo_gap_new_stock_rn"] = fmt(r2(nlon) - lon, 2)
+# the base month: the euro-area rate on new mortgages was at its low in the months before
+u2_low = min((m for m in rn["U2"] if "2020-01" <= m <= "2022-06"), key=lambda m: (rn["U2"][m], m))
+V["u2_new_low_month"], V["u2_new_low"] = month_name(u2_low), fmt(rn["U2"][u2_low], 2)
+V["u2_new_r0"] = fmt(rn["U2"][R0], 2)
+
+# extra interest on a loan of EUR 100,000, January 2022 to the latest month, at each group's average rate
+extra = {}
+for i, g in ((0, "hi"), (1, "lo")):
+    base = grp[R0][i]
+    extra[g] = sum((grp[m][i] - base) / 100 / 12 * 100000 for m in month_range("2022-01", RN))
+V["extra_hi"] = f"{round(extra['hi'], -2):,.0f}"
+V["extra_lo"] = f"{round(extra['lo'], -2):,.0f}"
+V["extra_ratio"] = fmt(round(extra["hi"], -2) / round(extra["lo"], -2), 1)
+V["extra_months"] = str(len(month_range("2022-01", RN)))
+
+# the 2026 rises
+V["hi_r_dec25"], V["lo_r_dec25"] = fmt(grp[T_HIKE26_0][0], 2), fmt(grp[T_HIKE26_0][1], 2)
+V["hi_rise_26"] = fmt(hin - grp[T_HIKE26_0][0], 2)
+V["lo_rise_26"] = fmt(lon - grp[T_HIKE26_0][1], 2)
+V["dfr_rise_26"] = fmt(dfr_month_end(RN) - dfr_month_end(T_HIKE26_0), 2)
+
+# ---------------------------------------------------------------- per country: rates
+crow = []
+cdat = {}
+for c in EA18:
+    d = {}
+    d["stock_rise"] = r2(ro[c][R1] - ro[c][R0])
+    d["new_rise"] = r2(rn[c][R1] - rn[c][R0])
+    d["stock_rise_now"] = r2(ro[c][RN] - ro[c][R0])
+    cdat[c] = d
+for c in ORDER:
+    lab = f"{NAMES[c]} ({fmt(expo[c], 0)}%)"
+    crow.append([lab, c, f"{cdat[c]['stock_rise']:.2f}", f"{cdat[c]['new_rise']:.2f}"])
+write_csv("chart_rates_by_country.csv", ["country", "short", "existing_loans_pp", "new_loans_pp"], crow)
+V["stock_rise_hi_min"] = fmt(min(cdat[c]["stock_rise"] for c in HI), 2)
+V["stock_rise_hi_max"] = fmt(max(cdat[c]["stock_rise"] for c in HI), 2)
+V["stock_rise_lo_min"] = fmt(min(cdat[c]["stock_rise"] for c in LO), 2)
+V["stock_rise_lo_max"] = fmt(max(cdat[c]["stock_rise"] for c in LO), 2)
+V["new_rise_min"] = fmt(min(cdat[c]["new_rise"] for c in EA18 if c != "MT"), 2)
+V["new_rise_max"] = fmt(max(cdat[c]["new_rise"] for c in EA18 if c != "MT"), 2)
+V["new_rise_hi_mean"] = fmt(mean([cdat[c]["new_rise"] for c in HI]), 2)
+V["new_rise_lo_mean"] = fmt(mean([cdat[c]["new_rise"] for c in LO]), 2)
+V["mt_stock_rise"] = fmt(cdat["MT"]["stock_rise"], 2)
+V["mt_new_rise"] = fmt(cdat["MT"]["new_rise"], 2)
+X = [expo[c] for c in EA18]
+V["corr_expo_stock"] = fmt(corr(X, [cdat[c]["stock_rise"] for c in EA18]), 2)
+V["corr_expo_new"] = fmt(corr(X, [cdat[c]["new_rise"] for c in EA18]), 2)
+xs_nm = [c for c in EA18 if c != "MT"]
+V["corr_expo_stock_xmt"] = fmt(corr([expo[c] for c in xs_nm], [cdat[c]["stock_rise"] for c in xs_nm]), 2)
+for c in EA18:
+    V[f"stock_rise_{c}"] = fmt(cdat[c]["stock_rise"], 2)
+    V[f"new_rise_{c}"] = fmt(cdat[c]["new_rise"], 2)
+
+# ---------------------------------------------------------------- house prices, spending, lending
+for c in EA18:
+    d = cdat[c]
+    base = real_hp(c, P0)
+    d["hp"] = r1(100 * (real_hp(c, P1) / base - 1))
+    qs = [q for q in sorted(hpi[c]) if P0 <= q <= P1]
+    tq = min(qs, key=lambda q: real_hp(c, q))
+    d["hp_trough"] = r1(100 * (real_hp(c, tq) / base - 1))
+    d["hp_trough_q"] = tq
+    d["hp_nom"] = r1(100 * (hpi[c][P1] / hpi[c][P0] - 1))
+    d["hp_from21"] = r1(100 * (real_hp(c, P1) / real_hp(c, "2021-Q4") - 1))
+    d["hp_latest"] = r1(100 * (real_hp(c, "2026-Q2") / base - 1))
+    d["cons"] = r1(100 * (cons[c][P1] / cons[c][P0] - 1))
+    d["pre"] = 100 * ((cons[c]["2019-Q4"] / cons[c]["2015-Q1"]) ** (4 / 19) - 1)   # 19 quarters, a yearly rate
+    d["run"] = r1(100 * (real_hp(c, P0) / real_hp(c, "2015-Q1") - 1))
+    g = loans["growth_yoy_pct"][c]
+    d["loan_g0"], d["loan_g1"] = r1(g["2022-06"]), r1(g["2023-12"])
+    d["loan_dg"] = r1(g["2023-12"] - g["2022-06"])
+
+rows = []
+for c in ORDER:
+    d = cdat[c]
+    rows.append([f"{NAMES[c]} ({fmt(expo[c], 0)}%)", c, f"{d['hp']:.1f}"])
+write_csv("chart_house_prices_by_country.csv", ["country", "short", "real_house_prices_pct"], rows)
+
+hp = [cdat[c]["hp"] for c in EA18]
+b, se = ols(hp, [X])
+V["hp_slope85"] = fmt(b[1] * 85, 1)          # difference implied by 85 points of variable share
+V["hp_slope85_lo"] = fmt((b[1] - T_STAT_975_16 * se[1]) * 85, 1)
+V["hp_slope85_hi"] = fmt((b[1] + T_STAT_975_16 * se[1]) * 85, 1)
+V["hp_corr"] = fmt(corr(X, hp), 2)
+V["hp_spearman"] = fmt(corr(ranks(X), ranks(hp)), 2)
+pre = [cdat[c]["pre"] for c in EA18]
+b2, se2 = ols(hp, [X, pre])
+V["hp_slope85_ctrl"] = fmt(b2[1] * 85, 1)
+V["hp_slope85_ctrl_lo"] = fmt((b2[1] - T_STAT_975_15 * se2[1]) * 85, 1)
+V["hp_slope85_ctrl_hi"] = fmt((b2[1] + T_STAT_975_15 * se2[1]) * 85, 1)
+V["hp_pre_coef"] = fmt(b2[2], 1)
+V["hp_corr_pre"] = fmt(corr(pre, hp), 2)
+V["hp_corr_new"] = fmt(corr([cdat[c]["new_rise"] for c in EA18], hp), 2)
+V["hp_corr_stock"] = fmt(corr([cdat[c]["stock_rise"] for c in EA18], hp), 2)
+V["hp_corr_run"] = fmt(corr([cdat[c]["run"] for c in EA18], hp), 2)
+V["hp_corr_trough"] = fmt(corr(X, [cdat[c]["hp_trough"] for c in EA18]), 2)
+V["hp_corr_nom"] = fmt(corr(X, [cdat[c]["hp_nom"] for c in EA18]), 2)
+V["hp_corr_from21"] = fmt(corr(X, [cdat[c]["hp_from21"] for c in EA18]), 2)
+V["hp_corr_1521"] = fmt(corr([expo1521[c] for c in EA18], hp), 2)
+V["hp_corr_latest"] = fmt(corr(X, [cdat[c]["hp_latest"] for c in EA18]), 2)
+# group means (displayed to one decimal; differences from the displayed figures)
+hp_hi = r1(mean([cdat[c]["hp"] for c in HI]))
+hp_lo = r1(mean([cdat[c]["hp"] for c in LO]))
+V["hp_hi"], V["hp_lo"], V["hp_gap"] = fmt(hp_hi), fmt(hp_lo), fmt(hp_hi - hp_lo)
+V["hp_lo_abs"] = fmt(-hp_lo)
+assert hp_lo < 0 < hp_hi
+V["hp_tr_hi"] = fmt(-r1(mean([cdat[c]["hp_trough"] for c in HI])))      # shown as a fall
+V["hp_tr_lo"] = fmt(-r1(mean([cdat[c]["hp_trough"] for c in LO])))
+n_hi_fell = sum(1 for c in HI if cdat[c]["hp"] < 0)
+n_lo_fell = sum(1 for c in LO if cdat[c]["hp"] < 0)
+V["hp_hi_fell_n"], V["hp_lo_fell_n"] = WORDS[n_hi_fell], WORDS[n_lo_fell]
+for c in EA18:
+    V[f"hp_{c}"] = fmt(cdat[c]["hp"])
+    V[f"hp_abs_{c}"] = fmt(abs(cdat[c]["hp"]))
+    V[f"hp_latest_{c}"] = fmt(cdat[c]["hp_latest"])
+    V[f"hp_trough_{c}"] = fmt(cdat[c]["hp_trough"])
+    V[f"hp_trough_q_{c}"] = cdat[c]["hp_trough_q"].replace("-", " ")
+    V[f"cons_{c}"] = fmt(cdat[c]["cons"])
+    V[f"pre_{c}"] = fmt(cdat[c]["pre"], 1)
+    V[f"loan_g1_{c}"] = fmt(cdat[c]["loan_g1"])
+    V[f"run_{c}"] = fmt(cdat[c]["run"])
+# slower-growing economies only: pre-2020 spending growth below the euro area's own
+ea_pre = 100 * ((cons["EA20"]["2019-Q4"] / cons["EA20"]["2015-Q1"]) ** (4 / 19) - 1)
+V["ea_pre"] = fmt(ea_pre, 1)
+mature = [c for c in EA18 if cdat[c]["pre"] < ea_pre]
+V["mature_names"] = ", ".join(NAMES[c] for c in sorted(mature, key=lambda c: -expo[c]))
+V["mature_n"] = WORDS[len(mature)]
+V["mature_corr"] = fmt(corr([expo[c] for c in mature], [cdat[c]["hp"] for c in mature]), 2)
+# the same with the two countries just above that line (Germany and the Netherlands, 2.0% a year) added
+mature2 = [c for c in EA18 if cdat[c]["pre"] < 2.05]
+assert sorted(set(mature2) - set(mature)) == ["DE", "NL"], mature2
+V["mature2_corr"] = fmt(corr([expo[c] for c in mature2], [cdat[c]["hp"] for c in mature2]), 2)
+
+# group paths of real house prices (for the text and a table)
+rows = []
+for q in sorted(hpi["FI"]):
+    if q < "2021-Q1" or q > "2026-Q2":
+        continue
+    h = mean([real_hp(c, q) / real_hp(c, P0) for c in HI]) * 100
+    lo = mean([real_hp(c, q) / real_hp(c, P0) for c in LO]) * 100
+    rows.append([q, f"{h:.1f}", f"{lo:.1f}"])
+gq = {r[0]: (float(r[1]), float(r[2])) for r in rows}
+for q in ("2022-Q4", "2023-Q4", "2026-Q2"):
+    V[f"ghp_hi_{q}"], V[f"ghp_lo_{q}"] = fmt(gq[q][0]), fmt(gq[q][1])
+write_csv("table_house_prices_groups.csv", ["quarter", "variable_rate_countries", "fixed_rate_countries"], rows)
+
+# spending
+cs = [cdat[c]["cons"] for c in EA18]
+V["cons_corr"] = fmt(corr(X, cs), 2)
+V["cons_corr_stock"] = fmt(corr([cdat[c]["stock_rise"] for c in EA18], cs), 2)
+bc, sec = ols(cs, [[cdat[c]["stock_rise"] for c in EA18], pre])
+V["cons_stock_coef"] = fmt(bc[1], 1)
+V["cons_stock_lo"] = fmt(bc[1] - T_STAT_975_15 * sec[1], 1)
+V["cons_stock_hi"] = fmt(bc[1] + T_STAT_975_15 * sec[1], 1)
+V["cons_hi"] = fmt(r1(mean([cdat[c]["cons"] for c in HI])))
+V["cons_lo"] = fmt(r1(mean([cdat[c]["cons"] for c in LO])))
+# lending
+V["loan_corr"] = fmt(corr(X, [cdat[c]["loan_dg"] for c in EA18]), 2)
+V["loan_dg_hi"] = fmt(-r1(mean([cdat[c]["loan_dg"] for c in HI])))      # shown as a slowdown
+V["loan_dg_lo"] = fmt(-r1(mean([cdat[c]["loan_dg"] for c in LO])))
+assert all(cdat[c]["loan_dg"] < 0 for c in HI + LO)
+
+rows = []
+for c in ORDER:
+    d = cdat[c]
+    grp_name = "variable" if c in HI else ("fixed" if c in LO else "middle")
+    rows.append([NAMES[c], c, grp_name, fmt(expo[c], 1), expo_start[c], str(expo_n[c]), fmt(expo1521[c], 1),
+                 f"{ro[c][R0]:.2f}", f"{ro[c][R1]:.2f}", f"{ro[c][RN]:.2f}", f"{rn[c][R0]:.2f}", f"{rn[c][R1]:.2f}",
+                 f"{d['stock_rise']:.2f}", f"{d['new_rise']:.2f}", f"{d['hp']:.1f}", f"{d['hp_trough']:.1f}",
+                 d["hp_trough_q"], f"{d['hp_nom']:.1f}", f"{d['hp_latest']:.1f}", f"{d['cons']:.1f}",
+                 f"{d['pre']:.2f}", f"{d['run']:.1f}", f"{d['loan_g0']:.1f}", f"{d['loan_g1']:.1f}"])
+write_csv("table_countries.csv",
+          ["country", "code", "group", "variable_share_2003_21_pct", "share_series_start", "share_months",
+           "variable_share_2015_21_pct", "rate_existing_2021_12", "rate_existing_2023_12", "rate_existing_2026_10",
+           "rate_new_2021_12", "rate_new_2023_12", "rise_existing_pp", "rise_new_pp",
+           "real_house_prices_2022q2_2024q4_pct", "real_house_prices_trough_pct", "trough_quarter",
+           "nominal_house_prices_2022q2_2024q4_pct", "real_house_prices_2022q2_2026q2_pct",
+           "real_household_spending_2022q2_2024q4_pct", "spending_growth_2015_19_pct_a_year",
+           "real_house_prices_2015q1_2022q2_pct", "housing_loan_growth_2022_06_pct", "housing_loan_growth_2023_12_pct"],
+          rows)
+
+# ---------------------------------------------------------------- debt service (BIS, eight countries)
+DSR_C = ["FI", "PT", "ES", "IT", "NL", "BE", "DE", "FR"]
+rows = []
+qs = sorted(q for q in dsr["FI"] if "2019-Q1" <= q)
+for q in qs:
+    rows.append([q] + [f"{dsr[c][q]:.1f}" for c in ("FI", "PT", "DE")])
+write_csv("chart_debt_service.csv", ["quarter", "finland", "portugal", "germany"], rows)
+for c in DSR_C:
+    base = dsr[c]["2021-Q4"]
+    pk_q = max((q for q in dsr[c] if "2022-Q1" <= q <= "2024-Q4"), key=lambda q: (dsr[c][q], q))
+    V[f"dsr0_{c}"] = fmt(base, 1)
+    V[f"dsrpk_{c}"] = fmt(dsr[c][pk_q], 1)
+    V[f"dsrpk_q_{c}"] = pk_q.replace("-", " ")
+    V[f"dsr_rise_{c}"] = fmt(dsr[c][pk_q] - base, 1)
+    V[f"dsr_last_{c}"] = fmt(dsr[c][max(dsr[c])], 1)
+V["dsr_last_q"] = max(dsr["FI"]).replace("-", " ")
+V["dsr_corr"] = fmt(corr([expo[c] for c in DSR_C], [dsr[c][max((q for q in dsr[c] if "2022-Q1" <= q <= "2024-Q4"), key=lambda q: (dsr[c][q], q))] - dsr[c]["2021-Q4"] for c in DSR_C]), 2)
+
+# ---------------------------------------------------------------- the test: how often have the two groups' real house prices
+# parted by 3 points or more over four quarters? (2006 to 2026, every four-quarter window on file)
+diffs = []
+allq = sorted(q for q in hpi["FI"] if q >= "2006-Q1")
+for i in range(len(allq) - 4):
+    q0, q1 = allq[i], allq[i + 4]
+    try:
+        h = mean([real_hp(c, q1) / real_hp(c, q0) for c in HI]) * 100 - 100
+        lo = mean([real_hp(c, q1) / real_hp(c, q0) for c in LO]) * 100 - 100
+    except KeyError:
+        continue
+    diffs.append((q0, q1, h - lo))
+V["test_windows"] = str(len(diffs))
+V["test_first_window"] = diffs[0][0].replace("-", " ")
+V["test_le3"] = str(sum(1 for d in diffs if d[2] <= -3))
+V["test_le3_since2012"] = str(sum(1 for d in diffs if d[2] <= -3 and d[0] >= "2012-Q1"))
+V["test_windows_since2012"] = str(sum(1 for d in diffs if d[0] >= "2012-Q1"))
+since22 = [d for d in diffs if d[0] >= "2022-Q2"]
+V["test_min_since22"] = fmt(min(d[2] for d in since22), 1)
+V["test_min_since22_q"] = min(since22, key=lambda d: d[2])[0].replace("-", " ")
+bad = [d for d in diffs if d[2] <= -3]
+V["test_le3_from_first"], V["test_le3_from_last"] = bad[0][0].replace("-", " "), bad[-1][0].replace("-", " ")
+# the Baltic states' own real house prices over the worst of those spans
+for c in ("EE", "LV", "LT"):
+    V[f"baltic_0809_{c}"] = fmt(-(100 * (real_hp(c, "2009-Q3") / real_hp(c, "2008-Q3") - 1)), 0)
+write_csv("table_test_windows.csv", ["from", "to", "variable_minus_fixed_pts"], [[a, b, f"{d:.2f}"] for a, b, d in diffs])
+first_hp_q = {c: min(hpi[c]) for c in HI + LO}
+V["test_hp_start_latest"] = max(first_hp_q.values()).replace("-", " ")
+
+# ---------------------------------------------------------------- spark and checks
+assert abs(float(V["hi_rise"]) - (hi1 - hi0)) < 0.006
+for k, v in V.items():
+    assert isinstance(v, str), k
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+    f.write("\n")
+print(len(V), "values written")
