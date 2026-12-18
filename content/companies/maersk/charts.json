@@ -4,11 +4,11 @@
   {
    "id": "rate",
    "type": "line",
-   "title": "Maersk's ocean profit per container fell back under the line within four quarters of each earlier peak",
-   "sub": "Ocean operating profit (EBIT) per loaded forty-foot container (FFE), US dollars, each quarter from Q1 2020 to Q3 2026. Dashed: the forecast's line, $400 before 2026 and ${{v:pline}} from 2026, when longer ship lives cut depreciation by about ${{v:dep_per_ffe_26}} a container. Shaded: the two earlier spells at or above it.",
-   "source": "A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026 (Ocean: loaded freight rate, loaded volumes, bunker costs, EBIT); rate after fuel and profit per container computed here. Fetched 18 Dec 2026.",
+   "title": "Maersk's ocean profit per container fell back under the line within four quarters of each earlier peak; the test is Q4 2027",
+   "sub": "Ocean operating profit (EBIT) per loaded forty-foot container (FFE), US dollars, each quarter from Q1 2020 to Q3 2026. Dashed: the forecast's line, $400 before 2026 and ${{v:pline}} from 2026, when longer ship lives cut depreciation by up to about ${{v:dep_per_ffe_26}} a container, drawn to the test quarter, Q4 2027. Shaded: the two earlier spells at or above it.",
+   "source": "A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026 (Ocean: loaded volumes, EBIT); profit per container computed here. Fetched 18 Dec 2026.",
    "alt": "Line chart of Maersk's ocean operating profit per loaded container, quarterly from 2020 to the third quarter of 2026, with a dashed line at 400 dollars before 2026 and {{v:pline}} dollars from 2026. Profit per container was at or above the line from Q1 2021 to Q2 2023, peaking at ${{v:ppk1}} in Q3 2022 and falling to {{v:ppk1_plus4}} four quarters later; and in Q3 and Q4 2024, peaking at ${{v:ppk2}} and falling to ${{v:rs_plus2}} two quarters later. It was ${{v:epf_2026q3}} in Q3 2026.",
-   "file": "chart_quarterly.csv",
+   "file": "chart_lead.csv",
    "x": "quarter",
    "series": [
     {
@@ -16,8 +16,8 @@
      "name": "Profit per container"
     },
     {
-     "col": "forecast_line_usd_per_ffe",
-     "name": "The line",
+     "col": "line_usd_per_ffe",
+     "name": "The line, tested Q4 2027",
      "style": 2
     }
    ],
@@ -39,7 +39,7 @@
     {
      "from": "2024-Q3",
      "to": "2024-Q4",
-     "label": "Red Sea peak",
+     "label": "Red Sea detour",
      "labelShort": "Red Sea",
      "figLabel": "peak",
      "fig": "${{v:ppk2}}"
@@ -50,7 +50,7 @@
    "id": "segments",
    "type": "line",
    "title": "Ocean's quarterly profit swung by billions; logistics and terminals together stayed between ${{v:qnon_min}}m and ${{v:qnon_max}}m",
-   "sub": "Operating profit (EBIT), US$ million a quarter, Q1 2020 to Q3 2026. Logistics and terminals: the Logistics & Services and Terminals segments added together. Their low (Q1 2022) includes Terminals' exit from Russia; their high (Q3 2025) a reversal of an earlier write-down.",
+   "sub": "Operating profit (EBIT), US$ million a quarter, Q1 2020 to Q3 2026. Logistics and terminals: the Logistics & Services and Terminals segments added together. Their low (Q1 2022) includes Terminals' exit from Russia; their high (Q3 2025) a reversal of an earlier write-down. In 2020 Terminals includes towage, as Maersk then reported it.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026, segment EBIT (newest workbook for each quarter). Fetched 18 Dec 2026.",
    "alt": "Line chart of Maersk's quarterly operating profit in Ocean and in logistics and terminals together, 2020 to 2026. Ocean swings from a loss of {{v:qoc_min_pos}} million dollars in Q4 2023 to a profit of {{v:qoc_max}} million in Q3 2022; logistics and terminals together stay between {{v:qnon_min}} and {{v:qnon_max}} million.",
    "file": "chart_quarterly.csv",
@@ -101,7 +101,7 @@
   {
    "id": "zim",
    "type": "line",
-   "title": "ZIM's freight rate rose and fell with Maersk's, with wider swings and an earlier peak",
+   "title": "ZIM's freight rate rose and fell with Maersk's, with wider swings, and peaked earlier in 2022",
    "sub": "Average freight rate, index, Q1 2021 = 100, each quarter to Q3 2026. Maersk: loaded freight rate per FFE (Ocean segment). ZIM: average freight rate per TEU. Year-on-year changes correlate at {{v:corr_zim_yoy}} over {{v:n_yoy}} quarters; the changes overlap, so this shows a common market more than anything particular to Maersk.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbooks; ZIM Integrated Shipping Services, quarterly results press releases Q1 2021 to Q3 2026 (highlights table). Indices computed here. Fetched 18 Dec 2026.",
    "alt": "Line chart of Maersk's and ZIM's average freight rates as indices with the first quarter of 2021 at 100. Both peak in 2022 (ZIM {{v:zi_peak}}, Maersk {{v:mi_peak}}), fall to their lows in Q4 2023 (ZIM {{v:zi_low}}, Maersk {{v:mi_low}}), rise in 2024 and again in 2026 (third quarter: ZIM {{v:zi_26q3}}, Maersk {{v:mi_26q3}}).",
@@ -141,13 +141,18 @@
    "note": "Q1 2020 to Q3 2026, CSV"
   },
   {
+   "file": "chart_lead.csv",
+   "label": "Profit per container and the forecast's line",
+   "note": "quarterly, 2020 to 2027, CSV"
+  },
+  {
    "file": "chart_quarterly.csv",
    "label": "Ocean rate after fuel, profit per container, segment EBIT",
    "note": "quarterly, 2020 to 2026, CSV"
   },
   {
    "file": "chart_base_rate.csv",
-   "label": "Every quarter at or above $400 per container, and four quarters later",
+   "label": "Every quarter at or above the line ($400 before 2026), and four quarters later",
    "note": "2021 to 2025, CSV"
   },
   {

@@ -99,7 +99,17 @@ for s_ in (g_rev, g_ebit, oc_rev, oc_ebit, ls_rev, ls_ebit, te_rev, te_ebit, rat
 
 # typed figures from the reports (five-year summary, interim Q3 2026, guidance, sensitivities)
 with open(os.path.join(DATA, "raw_maersk_reports.csv"), newline="", encoding="utf-8") as f:
-    rep = {r["item"]: float(r["value"]) for r in csv.DictReader(f)}
+    rep_raw = {r["item"]: r["value"] for r in csv.DictReader(f)}
+
+
+def _num(x):
+    try:
+        return float(x)
+    except ValueError:
+        return x
+
+
+rep = {k: _num(x) for k, x in rep_raw.items()}
 
 
 def yr(s_, y):
@@ -436,7 +446,45 @@ for _ in range(5):
     proj = c0 + c1 * proj
 v["ar1_5q"] = n0(proj)
 # companion reading on the rate: the loaded rate at which the since-2023 fit gives the line
-v["rate_at_line"] = n0((OLDLINE - a23) / b23)   # the fit is on the earlier basis, so use the $400 line
+# refit on ONE depreciation basis: take the 2026 cut in depreciation per loaded container back out of 2026's quarters
+dep_ffe = rep["dep_reduction_9m_2026"] * 1e6 / (m9(vol, "2026") * 1000)
+epf_old = {q: epf[q] - (dep_ffe if q >= "2026-Q1" else 0) for q in QS}
+Qf = [q for q in QS if q >= "2023-Q1"]
+ao, bo = ols([rate[q] for q in Qf], [epf_old[q] for q in Qf])
+v["be_old"] = n0(-ao / bo)
+v["slope_old"] = f"{bo:.2f}"
+res_o = [epf_old[q] - (ao + bo * rate[q]) for q in Qf]
+v["be_old_sd"], v["be_old_max"] = n0(st.pstdev(res_o)), n0(max(abs(x) for x in res_o))
+v["rate_at_line"] = n0((OLDLINE - ao) / bo)   # $400 on the earlier basis = $450 on the 2026 basis
+# Maersk's own after-tax ROIC
+v["roic_mae_2025"] = f"{100 * ser('Group', 'Return on invested capital after tax')['2025-Q4']:.1f}"
+v["roic_mae_ltm"] = f"{100 * ser('Group', 'Return on invested capital after tax')['2026-Q3']:.1f}"
+# other revenue (including hubs) per loaded container: a second congestion channel
+orv = ser("Ocean", "Other revenue, including hubs")
+v["orv_25q3"], v["orv_26q3"] = n0(orv["2025-Q3"] / vol["2025-Q3"] * 1000), n0(orv["2026-Q3"] / vol["2026-Q3"] * 1000)
+v["orv_2022"] = n0(yr(orv, "2022") / yr(vol, "2022") * 1000)
+# fleet
+v["fleet_total_26q3"] = n0(ser("Ocean", "Fleet owned")["2026-Q3"] + ser("Ocean", "Fleet chartered")["2026-Q3"])
+v["owned_26q3"], v["chartered_26q3"] = n0(ser("Ocean", "Fleet owned")["2026-Q3"]), n0(ser("Ocean", "Fleet chartered")["2026-Q3"])
+# Logistics from the 2023 trough
+ls_ic = ser("Logistics & Services", "Invested capital")
+v["ls_d_ebit23"] = n0(yr(ls_ebit, "2025") - yr(ls_ebit, "2023"))
+v["ls_d_ic23"] = b1(ls_ic["2025-Q4"] - ls_ic["2023-Q4"])
+v["ls_inc_ret23"] = f"{100 * (yr(ls_ebit, '2025') - yr(ls_ebit, '2023')) / (ls_ic['2025-Q4'] - ls_ic['2023-Q4']):.0f}"
+# fourth against third quarter, group underlying EBIT, 2022-2025, and what the guidance implies for 2026
+uebit = {}
+for (b_, l_), vals in D.items():
+    if b_ == "Group" and l_ in ("Underlying EBIT", "Underlying EBIT3"):
+        uebit.update(vals)
+assert round(uebit["2026-Q3"]) == rep["underlying_ebit_q3_2026"]
+v["q3q4_hist"] = ", ".join(f"{100 * (uebit[y + '-Q4'] / uebit[y + '-Q3'] - 1):+.0f}%".replace("-", "\u2212") for y in ("2022", "2023", "2024", "2025"))
+v["q4_imp_lo"] = f"{100 * ((rep['guid_nov_ebit_lo'] * 1000 - u9) / rep['underlying_ebit_q3_2026'] - 1):+.0f}".replace("-", "\u2212")
+v["q4_imp_hi"] = f"{100 * ((rep['guid_nov_ebit_hi'] * 1000 - u9) / rep['underlying_ebit_q3_2026'] - 1):+.0f}".replace("-", "\u2212")
+# how often quarters from Q3 2023 to Q2 2026 were under the line: the base rate a pass must beat
+v["calm_share"] = f"{sum(1 for q in QS if '2023-Q3' <= q <= '2026-Q2' and EPF[q] < L(q))} of {sum(1 for q in QS if '2023-Q3' <= q <= '2026-Q2')}"
+# lead chart file, extended to the test quarter
+lead = [[q, f"{EPF[q]}", str(L(q))] for q in QS] + [[q, "", str(PLINE)] for q in ("2026-Q4", "2027-Q1", "2027-Q2", "2027-Q3", "2027-Q4")]
+write_csv("chart_lead.csv", ["quarter", "ocean_ebit_per_loaded_ffe_usd", "line_usd_per_ffe"], lead)
 # the AR(1) benchmark from other start years
 ar = {}
 for y0 in ("2020", "2021", "2022", "2023", "2024"):
@@ -498,6 +546,7 @@ v["sens_vol_1pct"] = f"{rep['sens_vol_bn'] / (100000 / (yr(vol, '2025') * 1000) 
 v["sens_rate_pct"] = f"{100 * 100 / rate25:.1f}"
 v["sens_vol_pct"] = f"{100 * 100000 / (yr(vol, '2025') * 1000):.1f}"
 v["util"] = n0(rep["utilisation_q3_2026"])
+v["rating_moodys"], v["rating_sp"] = rep["rating_moodys"].split(" (")[0], rep["rating_sp"].split(" (")[0]
 v["q4_mid"] = f"{(rep['guid_nov_ebit_lo'] + rep['guid_nov_ebit_hi']) / 2 - u9 / 1000:.1f}"
 # guidance path and balance sheet
 for k_ in ("jun", "aug"):
