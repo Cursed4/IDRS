@@ -1,60 +1,124 @@
 {
- "lead": "lead",
+ "lead": "groups",
  "charts": [
   {
-   "id": "lead",
+   "id": "groups",
    "type": "bar",
-   "title": "In the year after a sharp fall in the currency, remittance dollars grew faster than in other economies in only {{v:ex1_pos}} of {{v:n}} cases",
-   "sub": "Number of cases by excess growth: the change in a country’s remittances in US dollars, less the median change of every other economy over the same quarters, percentage points. Year after: the four quarters from the fall against the four before it; two years: the four quarters a year later against the same base. {{v:n}} falls of 20% or more in a year, {{v:first_event}} to {{v:last_event}}, in {{v:n_countries}} economies where remittances were at least 2% of GDP.",
+   "title": "After a sharp fall at home, remittance dollars kept pace with other economies’, except in former Soviet and rand-area economies, where they fell {{v:in_med_abs}} points behind",
+   "sub": "Median gap: the change in a country’s remittances in US dollars (four-quarter sums) less the median change of every other economy over the same quarters, percentage points. Year before: the four quarters before the fall against the four before those; year after: the fall’s quarter and the three after against the four before it; over two years: the four quarters a year later against the same base. {{v:out_n}} falls of 20% or more in a year outside the former Soviet and rand-area economies, and {{v:in_n}} inside them, {{v:first_event}} to {{v:last_event}}, where remittances were at least 2% of GDP.",
    "source": "IMF, Balance of Payments (BOP: personal transfers and compensation of employees, credit), Exchange Rates (ER) and World Economic Outlook (NGDPD); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Bar chart of how many of 46 sharp currency falls were followed by faster or slower remittance growth than in other economies, in the year after and over two years.",
-   "file": "chart_lead_distribution.csv",
-   "x": "excess_growth_pp",
-   "series": [
-    {"col": "first_year", "name": "Year after"},
-    {"col": "second_year", "name": "Over two years"}
-   ],
-   "yfmt": {"dec": 0, "suffix": ""}
-  },
-  {
-   "id": "medians",
-   "type": "bar",
-   "title": "The typical country’s remittance dollars changed {{v:g1_med}}% in the year after its currency fell, against {{v:m1_med}}% elsewhere",
-   "sub": "Median change in remittances received, in US dollars, four-quarter sums, per cent: the {{v:n}} countries whose currency fell 20% or more in a year, and the median of every other economy over the same quarters (median of those medians). Year before: the four quarters before the fall against the four before those ({{v:n_pre}} cases with data). Over two years: the four quarters a year after the fall against the four before it.",
-   "source": "IMF, Balance of Payments (BOP) and Exchange Rates (ER); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Bar chart of median remittance growth before and after sharp currency falls, against other economies.",
-   "file": "chart_medians.csv",
+   "alt": "Bar chart of the median gap in remittance growth before and after sharp currency falls, for former Soviet and rand-area economies and for the others.",
+   "file": "chart_lead_groups.csv",
    "x": "window",
    "series": [
-    {"col": "countries_whose_currency_fell", "name": "Countries whose currency fell"},
-    {"col": "other_economies_same_quarters", "name": "Other economies"}
+    {
+     "col": "other_economies_whose_currency_fell",
+     "name": "31 other falls"
+    },
+    {
+     "col": "former_soviet_and_rand_area",
+     "name": "15 former Soviet and rand-area falls"
+    }
    ],
-   "yfmt": {"dec": 1, "suffix": "%"}
+   "yfmt": {
+    "dec": 1,
+    "suffix": "",
+    "plus": true
+   }
   },
   {
-   "id": "egypt",
+   "id": "rouble",
    "type": "line",
-   "title": "Egypt’s recorded remittances fell from ${{v:egy_2022q2}}bn to ${{v:egy_2023q3}}bn a quarter while its official rate was held, and reached ${{v:egy_2026q1}}bn after it was left to the market",
-   "sub": "Personal transfers received by Egypt, US$ billion a quarter, 2015 Q1 to {{v:egy_lastq}}. Shaded: the official rate held at {{v:egy_er_2023q2}} pounds per dollar (2023 Q2 to Q4), and the quarters after the central bank let the market set the rate (6 March 2024).",
-   "source": "IMF, Balance of Payments (BOP: D752, credit) and Exchange Rates (ER); Central Bank of Egypt, special MPC press release, 6 March 2024. Read 18 Dec 2026.",
-   "alt": "Line chart of Egypt's quarterly remittances from 2015 to 2026.",
-   "file": "chart_egypt.csv",
+   "title": "Remittances to the former Soviet economies fell when the rouble fell, in 2014–16 and again in 2023–24",
+   "sub": "Index, 2013 = 100. Remittances received by the nine former Soviet economies in the data, US dollars, four-quarter sums (four quarters to 2013 Q4 = 100); the rouble’s value in US dollars, four-quarter average (2013 = 100). Quarterly, 2007 Q4 to {{v:fs_last_q}}. Shaded: quarters in which the rouble was 15% or more below a year earlier.",
+   "source": "IMF, Balance of Payments (BOP) and Exchange Rates (ER); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart of former Soviet economies' remittances and the rouble's dollar value, both indexed to 2013, from 2007 to 2025.",
+   "file": "chart_rouble.csv",
    "x": "quarter",
    "series": [
-    {"col": "remittances_usd_bn", "name": "Remittances"}
+    {
+     "col": "former_soviet_remittances_index",
+     "name": "Remittances"
+    },
+    {
+     "col": "rouble_dollar_value_index",
+     "name": "Rouble in dollars"
+    }
    ],
-   "yfmt": {"dec": 2, "prefix": "$", "suffix": "bn"},
+   "yfmt": {
+    "dec": 1,
+    "suffix": ""
+   },
+   "ybase": 100,
    "bands": [
-    {"from": "2023-Q2", "to": "2023-Q4", "label": "rate held", "labelShort": "held"},
-    {"from": "2024-Q1", "to": "2026-Q2", "label": "rate set by the market", "labelShort": "market rate"}
+    {
+     "from": "2009-Q2",
+     "to": "2009-Q4"
+    },
+    {
+     "from": "2014-Q4",
+     "to": "2016-Q3",
+     "label": "rouble down 15%+",
+     "labelShort": "rouble down"
+    },
+    {
+     "from": "2023-Q4",
+     "to": "2024-Q2",
+     "label": "rouble down 15%+",
+     "labelShort": "rouble down"
+    }
    ]
   }
  ],
- "spark": {"file": "chart_egypt.csv", "x": "quarter", "col": "remittances_usd_bn", "name": "Egypt’s remittances, US$bn a quarter", "fmt": {"dec": 2, "prefix": "$", "suffix": "bn"}},
+ "spark": {
+  "file": "chart_rouble.csv",
+  "x": "quarter",
+  "col": "former_soviet_remittances_index",
+  "name": "Former Soviet economies’ remittances, index 2013 = 100",
+  "fmt": {
+   "dec": 1
+  }
+ },
  "datasets": [
-  {"file": "table_events.csv", "label": "Every sharp fall in the sample, with remittance growth and the comparison", "note": "46 cases, CSV"},
-  {"file": "table_robustness.csv", "label": "The result under other thresholds", "note": "12 variants, CSV"},
-  {"file": "chart_egypt.csv", "label": "Egypt: remittances and the official rate", "note": "quarterly, 2015 to 2026, CSV"},
-  {"file": "chart_nigeria.csv", "label": "Nigeria: remittances and the parallel-rate premium", "note": "quarterly, 2019 to 2026, CSV"}
+  {
+   "file": "chart_lead_groups.csv",
+   "label": "Median gaps by group",
+   "note": "3 windows, CSV"
+  },
+  {
+   "file": "table_events.csv",
+   "label": "Every sharp fall in the sample, with remittance growth and the comparison",
+   "note": "46 cases, CSV"
+  },
+  {
+   "file": "chart_rouble.csv",
+   "label": "Former Soviet remittances and the rouble",
+   "note": "quarterly, 2007 to 2025, CSV"
+  },
+  {
+   "file": "table_rouble_record.csv",
+   "label": "Every quarter with the rouble 15% down on a year earlier",
+   "note": "14 quarters, CSV"
+  },
+  {
+   "file": "table_timing.csv",
+   "label": "The result by window",
+   "note": "4 windows, CSV"
+  },
+  {
+   "file": "table_robustness.csv",
+   "label": "The result under other thresholds",
+   "note": "12 variants, CSV"
+  },
+  {
+   "file": "chart_egypt.csv",
+   "label": "Egypt: remittances and the official rate",
+   "note": "quarterly, 2015 to 2026, CSV"
+  },
+  {
+   "file": "chart_nigeria.csv",
+   "label": "Nigeria: remittances and the parallel-rate premium",
+   "note": "quarterly, 2019 to 2026, CSV"
+  }
  ]
 }

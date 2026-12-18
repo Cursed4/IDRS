@@ -27,6 +27,7 @@ SLUG = "remittances-and-currency-falls"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "docs", "data", SLUG)
 API = "https://api.imf.org/external/sdmx/2.1"
+HOSTS = {"RUS", "ZAF"}   # exchange rates of two host economies, kept even where their BOP is absent
 
 
 def get(url, csvfmt=True):
@@ -58,7 +59,7 @@ def main():
     have = {r[0] for r in out}
     # Exchange rates, monthly averages, domestic currency per US$
     t = get(f"{API}/data/IMF.STA,ER/.XDC_USD.PA_RT.M?startPeriod=2004-01&detail=dataonly")
-    out = [(r["COUNTRY"], r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows(t) if r["OBS_VALUE"] and r["COUNTRY"] in have]
+    out = [(r["COUNTRY"], r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows(t) if r["OBS_VALUE"] and (r["COUNTRY"] in have or r["COUNTRY"] in HOSTS)]
     write("raw_imf_er_monthly.csv", ["country", "month", "lcu_per_usd"], sorted(out))
     # Consumer prices, quarterly index
     t = get(f"{API}/data/IMF.STA,CPI/.CPI._T.IX.Q?startPeriod=2004&detail=dataonly")

@@ -104,7 +104,7 @@ def qer(c, t):
     return sum(v) / 3 if all(v) else None
 
 
-QE = {c: {t: qer(c, t) for t in Q if qer(c, t)} for c in REM}
+QE = {c: {t: qer(c, t) for t in Q if qer(c, t)} for c in set(REM) | {"RUS", "ZAF"}}
 
 
 def s4(d, i):
@@ -424,7 +424,7 @@ put("ng_oth_n", len(oth))
 put("ng_oth_med", f1(st.median(oth), True))
 
 # ---------- forward test: how often would the claim fail by chance? ----------
-# draw 6 events from the 47 with replacement; failure line: more than two-thirds (5 or 6 of 6) grew faster
+# draw events from the past cases with replacement; failure line: more than two-thirds (5 or 6 of 6) grew faster
 rnd = random.Random(7)
 reps = 20000
 fails = 0
@@ -452,6 +452,239 @@ if os.path.exists(PIECE):
         if len(cells) == 6 and cells[0].endswith("%") and cells[0][0].isdigit():
             g = G[(cells[0], cells[1])]
             assert [cells[2], cells[3], cells[4], cells[5]] == [str(g[2]), g[3], str(g[4]), g[6]], (cells, g)
+
+# ---------- v2: the migrants' currency ----------
+# Former Soviet economies (their remittance dollars move with the rouble, tested below) and the economies whose
+# currency is pegged at par to the rand in the IMF rate file (checked: Lesotho and Eswatini).
+FSU = ["ARM", "AZE", "BLR", "GEO", "KGZ", "MDA", "TJK", "UKR", "UZB"]
+for c in ("LSO", "SWZ"):
+    ratios = [QE[c][t] / QE["ZAF"][t] for t in Q if t in QE[c] and t in QE["ZAF"] and t >= "2006-Q1"]
+    assert ratios and max(abs(x - 1) for x in ratios) < 0.02, c
+RAND = ["LSO", "SWZ"]
+HOSTGRP = set(FSU + RAND)
+ins = [r for r in S1 if r["c"] in HOSTGRP]
+out = [r for r in S1 if r["c"] not in HOSTGRP]
+put("in_n", len(ins)); put("out_n", len(out))
+for tag, grp in (("in", ins), ("out", out)):
+    ee = [r["ex"] * 100 for r in grp]
+    put(f"{tag}_med", f1(st.median(ee)))
+    put(f"{tag}_pos", sum(x > 0 for x in ee))
+    put(f"{tag}_p", f"{sign_p(sum(x > 0 for x in ee), len(ee)):.2f}")
+    e2 = [S2[(r["c"], r["t"])]["ex"] * 100 for r in grp]
+    put(f"{tag}_med2", f1(st.median(e2), True))
+    put(f"{tag}_pos2", sum(x > 0 for x in e2))
+    ep = [r["exp"] * 100 for r in grp if r["exp"] is not None]
+    put(f"{tag}_pre", f1(st.median(ep)))
+    put(f"{tag}_pre_pos", sum(x > 0 for x in ep)); put(f"{tag}_pre_n", len(ep))
+lo_o, hi_o = boot_ci([r["ex"] * 100 for r in out])
+put("out_ci", f"{f1(lo_o)} to {f1(hi_o, True)}")
+put("out_mean", f1(st.mean(r["ex"] * 100 for r in out)))
+put("in_names_n", len({r["c"] for r in ins}))
+# lead chart: median gap by window and group
+def gapw(r, b0, b1, a0, a1):
+    """gap for the four quarters ending a1 against the four ending b1 (b0, a0 unused: four-quarter sums)"""
+    i = IX[r["t"]]
+    g = growth(REM[r["c"]], i + b1, i + a1)
+    if g is None:
+        return None
+    return (g - med_others(i + b1, i + a1, r["c"])[0]) * 100
+WIN = [("Year before the fall", -5, -1), ("Year after", -1, 3), ("Over two years", -1, 7)]
+lead2 = []
+for lab, b, a_ in WIN:
+    vals = []
+    for grp in (out, ins):
+        xs = [gapw(r, 0, b, 0, a_) for r in grp]
+        xs = [x for x in xs if x is not None]
+        vals.append(f"{st.median(xs):.1f}")
+    lead2.append((lab, *vals))
+write_csv("chart_lead_groups.csv", ["window", "other_economies_whose_currency_fell", "former_soviet_and_rand_area"], lead2)
+assert lead2[1][1] == f"{float(V['out_med'].replace('−', '-')):.1f}" and lead2[1][2] == f"{float(V['in_med'].replace('−', '-')):.1f}"
+put("out_pre_chart", f1(float(lead2[0][1]))); put("in_pre_chart", f1(float(lead2[0][2])))
+# timing of the window
+lagrows = []
+for lab, b, a_ in [("Fall quarter and the three after, against the four before", -1, 3),
+                   ("One quarter later", -1, 4), ("Two quarters later", -1, 5),
+                   ("Four quarters after the fall, against the four up to and including it", 0, 4)]:
+    row = [lab]
+    for grp in (S1, out):
+        xs = [gapw(r, 0, b, 0, a_) for r in grp]
+        xs = [x for x in xs if x is not None]
+        row += [f"{st.median(xs):.1f}", f"{sum(x > 0 for x in xs)} of {len(xs)}"]
+    lagrows.append(row)
+write_csv("table_timing.csv", ["window", "all_median_gap_pp", "all_faster", "outside_median_gap_pp", "outside_faster"], lagrows)
+put("lag_all_lo", f1(min(float(r[1]) for r in lagrows))); put("lag_all_hi", f1(max(float(r[1]) for r in lagrows), True))
+put("lag_out_lo", f1(min(float(r[3]) for r in lagrows))); put("lag_out_hi", f1(max(float(r[3]) for r in lagrows), True))
+TIMING = lagrows
+
+# panel regressions, yearly non-overlapping steps ending in Q4, 2006-2025, remittances >= 2% of GDP the year before
+def lchg(c, i, j):
+    x, y = QE[c].get(Q[i]), QE[c].get(Q[j])
+    return math.log(x / y) if x and y else None   # change in the currency's dollar value from j to i... see call
+def panel_rows(countries, host=None, lead=0):
+    rows = []
+    for c in countries:
+        for i in range(IX["2006-Q4"], len(Q) - 4 * lead, 4):
+            sh = share(c, int(Q[i][:4]) - 1)
+            if sh is None or sh < MINSH:
+                continue
+            g = growth(REM[c], i - 4 + 4 * lead, i + 4 * lead)
+            own = lchg(c, i - 4, i)          # log(e[i-4]/e[i]): change in the currency's dollar value
+            h = lchg(host, i - 4, i) if host else 0.0
+            if g is None or own is None or h is None:
+                continue
+            rows.append([c, Q[i], math.log(1 + g), own, h])
+    return rows
+def ols_fe(rows, k, time_fe):
+    """OLS of y on k regressors after removing country (and time) means; country-clustered s.e."""
+    d = [list(r) for r in rows]
+    for _ in range(30 if time_fe else 1):
+        for key in ([0, 1] if time_fe else [0]):
+            grp = defaultdict(list)
+            for r in d:
+                grp[r[key]].append(r)
+            for rs in grp.values():
+                for col in range(2, 3 + k):
+                    m = st.mean(r[col] for r in rs)
+                    for r in rs:
+                        r[col] -= m
+    X = [[r[3 + j] for j in range(k)] for r in d]
+    y = [r[2] for r in d]
+    XtX = [[sum(x[a] * x[b] for x in X) for b in range(k)] for a in range(k)]
+    Xty = [sum(x[a] * yy for x, yy in zip(X, y)) for a in range(k)]
+    if k == 1:
+        inv = [[1 / XtX[0][0]]]
+    else:
+        det = XtX[0][0] * XtX[1][1] - XtX[0][1] * XtX[1][0]
+        inv = [[XtX[1][1] / det, -XtX[0][1] / det], [-XtX[1][0] / det, XtX[0][0] / det]]
+    b = [sum(inv[a][j] * Xty[j] for j in range(k)) for a in range(k)]
+    res = [yy - sum(b[j] * x[j] for j in range(k)) for x, yy in zip(X, y)]
+    meat = [[0.0] * k for _ in range(k)]
+    cl = defaultdict(lambda: [0.0] * k)
+    for r, x, e in zip(d, X, res):
+        for j in range(k):
+            cl[r[0]][j] += x[j] * e
+    for v in cl.values():
+        for a in range(k):
+            for bb in range(k):
+                meat[a][bb] += v[a] * v[bb]
+    V_ = [[sum(inv[a][i] * meat[i][j] * inv[j][bb] for i in range(k) for j in range(k)) for bb in range(k)] for a in range(k)]
+    return b, [math.sqrt(V_[a][a]) for a in range(k)], len(d), len(cl)
+others_c = [c for c in REM if c not in HOSTGRP]
+b, se, nn, nc = ols_fe(panel_rows(others_c), 1, True)
+put("pan_same", f1(-b[0] * 10, True)); put("pan_same_se", f"{se[0] * 10:.1f}"); put("pan_n", nn); put("pan_c", nc)
+b, se, nn2, nc2 = ols_fe(panel_rows(others_c, lead=1), 1, True)
+put("pan_next", f1(-b[0] * 10, True)); put("pan_next_se", f"{se[0] * 10:.1f}"); put("pan_n2", nn2)
+b, se, nf, ncf = ols_fe(panel_rows(FSU, host="RUS"), 2, False)
+put("fsu_own", f"{b[0] * 10:.1f}"); put("fsu_own_se", f"{se[0] * 10:.1f}")  # per 10% fall: this many per cent fewer dollars
+put("fsu_rub", f"{b[1] * 10:.1f}"); put("fsu_rub_se", f"{se[1] * 10:.1f}"); put("fsu_n", nf); put("fsu_c", ncf)
+
+# chart: former Soviet remittances against the rouble, index 2013 = 100 (four-quarter sums; rouble quarterly average)
+rows_r = []
+base_r = sum(QE["RUS"][f"2013-Q{k}"] for k in range(1, 5)) / 4
+fs_sum = {}
+for t in Q:
+    if t < "2007-Q4":
+        continue
+    i = IX[t]
+    vals = [s4(REM[c], i) for c in FSU]
+    if all(v is not None for v in vals):
+        fs_sum[t] = sum(vals)
+base_f = fs_sum["2013-Q4"]
+for t in sorted(fs_sum):
+    i = IX[t]
+    rq = [QE["RUS"].get(Q[j]) for j in range(i - 3, i + 1)]
+    if not all(rq):
+        continue
+    rub = base_r / (sum(rq) / 4) * 100      # dollar value of the rouble, four-quarter average, 2013 = 100
+    rows_r.append((t, f"{fs_sum[t] / base_f * 100:.1f}", f"{rub:.1f}"))
+write_csv("chart_rouble.csv", ["quarter", "former_soviet_remittances_index", "rouble_dollar_value_index"], rows_r)
+rr = {t: (float(a_), float(b_)) for t, a_, b_ in rows_r}
+put("fs_2016q2", f"{rr['2016-Q2'][0]:.1f}"); put("rub_2016q2", f"{rr['2016-Q2'][1]:.1f}")
+put("fs_last_q", rows_r[-1][0].replace("-", " "))
+put("fs_last", f"{float(rows_r[-1][1]):.1f}"); put("rub_last", f"{float(rows_r[-1][2]):.1f}")
+put("fs_2022q4", f"{rr['2022-Q4'][0]:.1f}"); put("rub_2022q4", f"{rr['2022-Q4'][1]:.1f}")
+
+# purchasing power without falls over 40% (where official rates are least likely to be the rates people used)
+rl40 = [r["real"] * 100 for r in S1 if r["real"] is not None and -r["fall"] <= 0.40]
+put("real40_med", f1(st.median(rl40), True)); put("real40_n", len(rl40)); put("real40_pos", sum(x > 0 for x in rl40))
+# local-currency remittances
+loc = []
+for r in S1:
+    i = IX[r["t"]]
+    dl = {t: REM[r["c"]][t] * QE[r["c"]][t] for t in REM[r["c"]] if t in QE[r["c"]]}
+    g = growth(dl, i - 1, i + 3)
+    if g is not None:
+        loc.append(g * 100)
+put("loc_med", f1(st.median(loc), True)); put("loc_pos", sum(x > 0 for x in loc)); put("loc_n", len(loc))
+# remittances' share of GDP in the median case, for scale
+put("sh_med", f"{st.median(r['sh'] for r in S1):.1f}")
+
+# Egypt: monthly hold of the official rate
+held_m = sorted(m for m, v in ERM["EGY"].items() if m >= "2023-M01" and m <= "2024-M06" and abs(v - 30.84) < 0.02)
+put("egy_hold_from", held_m[0]); put("egy_hold_to", held_m[-1])
+put("egy_2023q1", f"{e['2023-Q1']:.2f}"); put("egy_2024q1", f"{e['2024-Q1']:.2f}")
+put("egy_er_2022q2", f"{egr['2022-Q2']:.2f}"); put("egy_er_2023q1", f"{egr['2023-Q1']:.2f}")
+put("egy_x", f"{e['2026-Q1'] / e['2024-Q1']:.2f}")
+put("egy_held_vals", ", ".join(f"{e[t]:.2f}" for t in ("2023-Q2", "2023-Q3", "2023-Q4")))
+# forward test on the outside group: median first-year gap of four new cases above +5 points
+oe = [r["ex"] * 100 for r in out]
+rnd2 = random.Random(11)
+put("fwd2_ff", f"{100 * sum(st.median(rnd2.choices(oe, k=4)) > 5 for _ in range(reps)) / reps:.0f}")
+# what a 'migrants send more' world would give: shift the past outside gaps up by 10 points
+put("fwd2_pass_if_cushion", f"{100 * sum(st.median([x + 10 for x in rnd2.choices(oe, k=4)]) > 5 for _ in range(reps)) / reps:.0f}")
+
+# capped panel: leave out years in which a currency lost or gained more than 39% (|log change| >= 0.5)
+for lead, tag in ((0, "cap_same"), (1, "cap_next")):
+    rows_p = [r for r in panel_rows(others_c, lead=lead) if abs(r[3]) < 0.5]
+    b, se, nn_, nc_ = ols_fe(rows_p, 1, True)
+    put(tag, f1(-b[0] * 10, True)); put(tag + "_se", f"{se[0] * 10:.1f}"); put(tag + "_n", nn_); put(tag + "_c", nc_)
+# the rouble record: quarters in which the rouble's four-quarter average dollar value was 15%+ below a year earlier
+rrec = []
+for j, (t, fsx, rbx) in enumerate(rows_r):
+    if j < 4:
+        continue
+    t0 = rows_r[j - 4][0]
+    rub_chg = float(rbx) / float(rows_r[j - 4][2]) - 1
+    if rub_chg > -0.15:
+        continue
+    i, i0 = IX[t], IX[t0]
+    g = sum(s4(REM[c], i) for c in FSU) / sum(s4(REM[c], i0) for c in FSU) - 1
+    m = st.median(x for x in (growth(REM[c], i0, i) for c in REM if c not in FSU) if x is not None)
+    rrec.append((t, f"{rub_chg * 100:.1f}", f"{g * 100:.1f}", f"{m * 100:.1f}", f"{(g - m) * 100:.1f}"))
+write_csv("table_rouble_record.csv", ["quarter", "rouble_dollar_value_change_pct", "former_soviet_remittances_change_pct",
+                                      "other_economies_median_change_pct", "gap_pp"], rrec)
+put("rrec_n", len(rrec)); put("rrec_pos", sum(float(x[4]) > 0 for x in rrec)); put("rrec_neg", sum(float(x[4]) < 0 for x in rrec))
+put("rrec_years", ", ".join(sorted({x[0][:4] for x in rrec})))
+put("rrec_med", f1(st.median(float(x[4]) for x in rrec)))
+
+put("in_med_abs", f"{abs(float(V['in_med'].replace('−', '-'))):.1f}")
+put("out_p2", f"{sign_p(int(V['out_pos2']), len(out)):.2f}")
+fsu_t = 0.0
+put("egy_fall_pct", f"{(e['2023-Q3'] / e['2022-Q2'] - 1) * 100:.1f}")
+put("egy_fall1_pct", f"{(e['2023-Q1'] / e['2022-Q2'] - 1) * 100:.1f}")
+
+rnd3 = random.Random(13)
+put("fwd3_ff", f"{100 * sum(st.median(rnd3.choices(oe, k=4)) > 10 for _ in range(reps)) / reps:.0f}")
+put("fwd3_cushion", f"{100 * sum(st.median([x + 15 for x in rnd3.choices(oe, k=4)]) > 10 for _ in range(reps)) / reps:.0f}")
+
+put("fwd4_ff", f"{100 * sum(sum(x > 0 for x in rnd3.choices(oe, k=6)) >= 5 for _ in range(reps)) / reps:.0f}")
+first = []
+for j, x in enumerate(rrec):
+    if float(x[1]) <= -20 and not any(float(y[1]) <= -20 and IX[x[0]] - 8 <= IX[y[0]] < IX[x[0]] for y in rrec):
+        first.append(x)
+put("rfirst", "; ".join(f"{x[0].replace('-', ' ')} ({x[4].replace('-', '−')})" for x in first))
+put("rfirst_n", len(first)); put("rfirst_neg", sum(float(x[4]) < 0 for x in first))
+
+LABS = ["Fall quarter and three after", "One quarter later", "Two quarters later", "Four quarters after the fall"]
+for k, row in enumerate(TIMING, 1):
+    put(f"tm{k}_lab", LABS[k - 1])
+    put(f"tm{k}_a", f1(float(row[1]), True)); put(f"tm{k}_b", row[2])
+    put(f"tm{k}_c", f1(float(row[3]), True)); put(f"tm{k}_d", row[4])
+
+# chart legend names typed in charts.json
+CJ = json.load(open(os.path.join(ROOT, 'content', 'analyses', SLUG, 'charts.json')))
+names_ = [s_['name'] for c_ in CJ['charts'] for s_ in c_['series']]
+assert f"{len(out)} other falls" in names_ and f"{len(ins)} former Soviet and rand-area falls" in names_, names_
 
 # headline checks
 assert k1 < n / 2, "the claim needs fewer than half rising faster"
