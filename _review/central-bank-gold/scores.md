@@ -106,3 +106,22 @@ Main points:
 - **Finance:** over China's whole record the Spearman correlation is +0.04, and China reported a purchase in 76% of months with the premium over 15% against 40% below zero: the link holds only inside runs. Pooled lead/lag: same month and next month −0.77, month before −0.69 (show pooled). Wants the renminbi premium, China's own gold share, TIC, customs data.
 - **Wording (tutor, finance, economist, fact-checker):** "cheap" in the lead title (the band runs to 5% above); "after" in the standfirst (timing not shown).
 - **Designer:** band labels dropped on phones; run-start dots; per-run markers on the lead bars; fold-out columns cut off at 320–390px; strip sentences as plain sentences.
+
+## Round 6 (18 December 2026, run 35, v6)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.4 |
+| Finance professional | 8.0 |
+| Sceptical academic economist | 7.3 |
+| Fact-checker | 8.5 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.76** |
+
+Not published (below 8.0; mismatches). **Mismatches (none a wrong number on the page; all wording or basis):** strip leg 1 says "within 5%" where the body and the test file say "at most 5% above" (at −13.8% the strip's wording would not apply); "central banks' own holdings rose 5.6%" is to each bank's latest month beside December 2021–September 2026 figures (5.5% on that window); "against the price level −0.25" is the log price (−0.22 on the price); "of the rise in their value, 93%" is world gold including the IMF's (central banks alone about 91.5%); "373 … 377 of them" reads as an error (Q1 −3 t); SOURCES.md's general "others" definition contradicts the `others_t` columns; designer: Poland 2025 "102" against 103 from the table's rounded quarters, 2026 Q2+Q3 "377" against 376, Poland January–September "123" against 122. About 90 figures and all 41,931 IMF rows reproduced.
+
+Main points:
+- **Tutor, economist (and tutor and designer in rounds 3 and 5): the title and the strip argue different questions.** The economist calls the reported-versus-estimated section "the stronger, publishable finding"; the tutor wants the title's answer above the lead chart or a China title.
+- **Economist:** test rates by simulation: leg 1 passed by persistence 93%, by a noisy steady plan 42%; the 12 t line equals the claim's own forecast at a 5% premium (12.4 t); leg 2 false-fails 24–42% at premiums of 10–15%, no deadline. Effective samples about 6, 3, 6 by run (t about 2.3, 0.8, 2.1); run 1 is run age (premium after age −0.21). The correlation peaks at the same month and falls away both sides. The 2024–26 one-tonne months fit a disclosure routine as well as a price response.
+- **Finance (8.0):** whole record bands 7.0 / 5.0 / 2.5 t still fall; block-bootstrap p about 0.001 (run 3 0.004), Newey-West t about −5.2, effective sample about 9; momentum yardsticks (six-month change −0.68, distance below the 12-month high −0.66) fit as well; premium in yuan (FRED EXCHUS) −0.68 with bands 16.6 / 9.9 / 2.6; wants China's own gold share, real yields, Turkey's swings explained, a scatter.
+- **Designer:** run-chart band labels dropped on phones; title numbers not on charts (54%, run starts, "17 of 18"); argument section hierarchy; non-breaking spaces between numbers and units; fold-out at 320px.

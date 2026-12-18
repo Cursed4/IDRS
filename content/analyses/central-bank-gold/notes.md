@@ -1,11 +1,11 @@
 # Notes: central-bank-gold
 
-**Question.** Why have central banks been buying so much gold since 2022? (From the owner's starting list.)
+**Question.** Have central banks really been buying more gold since 2022? (From v4; started as the owner's "Why have central banks been buying so much gold since 2022?".)
 
-**Stage.** Draft v1 written and snapshotted (run 35, 18 December 2026); panel round 1 under the owner's gate (bar 8.0, none below 7.0, at most 8 rounds). Scores in `_review/central-bank-gold/scores.md`.
+**Stage.** Draft v6 (run 35, 18 December 2026); panel rounds 1–6: 7.06, 7.12, 7.42, 7.80, 7.84, 7.76; not published (bar 8.0, none below 7.0, at most 8 rounds; every round found a mismatch, from round 3 on wording or basis only). Next: v7 and round 7 (plan in `ops/current.md`). Scores in `_review/central-bank-gold/scores.md`.
 
 ## Data
-All IMF, read 18 December 2026 through `https://api.imf.org/external/sdmx/2.1` (no key): International Liquidity (IL) for gold by volume and value, PCPS for the gold price, COFER for currency shares. `fetch.py` then `analyse.py`. The old IFS address (dataservices.imf.org) no longer answers; the new API serves SDMX CSV with `Accept: application/vnd.sdmx.data+csv;version=1.0.0`. World Gold Council figures typed from its Full Year 2025 PDFs (industry estimates; used only as the comparison). NBP's site and its PDFs answer the shell and the page reader with a bot check (not worked around); the UN Digital Library answers 202 with no content (so UN votes, as an alignment measure, could not be used).
+All IMF, read 18 December 2026 through `https://api.imf.org/external/sdmx/2.1` (no key): International Liquidity (IL) for gold by volume and value, PCPS for the gold price (COFER currency shares were used in v1 and dropped in v2). `fetch.py` then `analyse.py`. The old IFS address (dataservices.imf.org) no longer answers; the new API serves SDMX CSV with `Accept: application/vnd.sdmx.data+csv;version=1.0.0`. World Gold Council figures typed from its Full Year 2025 PDFs (industry estimates; used only as the comparison). NBP's site and its PDFs answer the shell and the page reader with a bot check (not worked around); the UN Digital Library answers 202 with no content (so UN votes, as an alignment measure, could not be used).
 
 ## What changed my mind on the way
 - First idea: central banks buy on dips, so they cushion gold's falls (quarterly correlation of all reported purchases with the price change since 2022: −0.55). It does not survive: without China and Turkey the correlation is about zero (−0.02 to −0.10 depending on the panel), and Turkey's two big sales sit in rally quarters. China alone times its buying (−0.41). The claim became the opposite for everyone else: price-blind.
@@ -18,3 +18,6 @@ All IMF, read 18 December 2026 through `https://api.imf.org/external/sdmx/2.1` (
 - The test's lower line (14 t a quarter) was met once in 17 past spans, in a rally (three quarters to 2024 Q2), which fits price-sensitivity, not price-blindness. Said on the page.
 - 2026 coverage: 98 reporters for January–September 2026 against 121 for 2025.
 - Before 2022 the others bought less in rising quarters (−0.24), driven by Kazakhstan and Uzbekistan (−0.05 without them); their motive is not examined.
+
+- v2–v6 (run 35): China's pacing holds within its three buying runs (−0.69; 0 of 109 placebo shifts; every gap rule and cut-off pair keeps the order) but not over its whole record (−0.23; 44 cheap months without buying; purchases reported in 76% of dear months against 40% of months below zero). The same-month and next-month premiums fit as well as the month before, so timing is not shown; run age explains run 1; the 2024–26 one-tonne months look like a reporting routine. Effective sample about 9.
+- Reviewers repeatedly call the reported-versus-estimated finding the fair, publishable part, and the China claim one episode with honest caveats. Four of them asked for the page to lead with it.

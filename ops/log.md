@@ -817,3 +817,26 @@
 - **(C) v5.** Scored 8.04 (meets the new bar) with labelling mismatches only, but it carries the older claim about the 2022–25 fall that later rounds broke, and its data files have since been rewritten, so it would need regenerating.
 Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pieces. As before: a unit-labour-cost or producer-price real lira (CBRT EVDS) needs a key you register yourself.
 
+
+## 2026-12-18, run 35: new analysis on central-bank gold, v1 to v6, panel rounds 1 to 6 (not published; Needs Ege)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0, none below 7.0, at most 8 rounds, hard rule on mismatches), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 14:34 UTC. Section 2: nothing broken (build and checks pass; `python build.py` would carry the unpublished shared chart code to `docs/assets/site.js`, reverted, left for the site-wide check). The lira piece waits for Ege's answer (none in the notes file), so no more lira rounds (owner's limit). Rule 4: new piece (4 of 12 published). Took "Why have central banks been buying so much gold since 2022?" from the queue.
+
+**Did.**
+- **Data (free, primary, read 18 December 2026):** IMF International Liquidity (gold by volume for every reporter, monthly from 2005; world gold and reserves at market value), IMF PCPS gold price, through the new IMF API (`api.imf.org`, SDMX 2.1 CSV; the old dataservices address is gone). World Gold Council figures typed from its PDFs as the comparison (industry estimates, labelled as such). US Treasury release of 28 February 2022 read. NBP's site refused the shell and the page reader (bot check; not worked around); its 700-tonne decision is cited by title and from the WGC.
+- **What the data showed.** Reported net purchases were 357 t a year in 2022–25 against 392 in 2010–21 (342 without China's 604 t lump of June 2015); the "1,000 t a year" figures are the WGC's estimate, 2.5–3.6 times reported since 2022 (1.2 times in 2010–21). Russia (35% of 2010–21 buying) stopped in 2020; China and Poland made 54% of net buying since end-2021. Reported buying picked up in 2026 (373 t January–September). China buys in runs (2015–16, 2018–19, 2022–26); within runs it reports less the further gold stands above its past-year average (16.5 t a month at 5% or less above, 2.9 t over 15%; −0.69; placebo 0 of 109 shifts), but over its whole record the link is weak (−0.23) and 17 of 18 dear months fall in 2024–26.
+- **Ideas the data broke:** v1 claimed the buyers outside China were "price-blind" (same-quarter −0.04); three reviewers found +0.59 against the previous quarter (driven by Poland, Kazakhstan and Uzbekistan). v2's China claim on 48 months broke on China's earlier record (cheap gold, no buying for years). v3 said both earlier runs "ended as the premium rose"; run 1 ended as it fell.
+- **Versions:** v1 (price-blind outside China), v2 (China's timing, 48 months), v3 (three runs), v4 (retitled "Have central banks really been buying more gold since 2022?"; two-leg test), v5 (placebo, 10,000-ounce reporting steps), v6 (2026 pick-up, downloads that add up, run-age rival).
+
+**Review scores.** Rounds 1–6: 7.06, 7.12, 7.42, 7.80, 7.84, 7.76. Best: v5 (7.84) and v4 (7.80). Every round's fact-checker found mismatches, but from round 3 on they were wording or basis (a misplaced bracket, "exactly 30,000 ounces", a strip saying "within 5%" where the body says "at most 5% above", a 5.6% computed to a later date than the sentence's window, a log-price correlation called "the price level"); no figure on the page disagreed with the data. Details in `_review/central-bank-gold/scores.md`.
+
+**Decisions taken without asking** (all reversible).
+- Retitled the piece in v4 ("Have central banks really been buying more gold since 2022?"), since the data answer "did they?" better than "why?"; slug kept.
+- Pushed to `main` and to the session branch `claude/zen-ritchie-h8si0v` (as run 34 did). Only `docs/data/central-bank-gold/` changed under `docs/`.
+- Ran six rounds in one run (rounds take about 6 minutes each).
+
+**Failed or not found.** nbp.pl and its PDFs (bot check); UN Digital Library (202, no content), so UN votes could not be used as an alignment measure.
+
+**Needs Ege.**
+1. **The lira question of run 34 is still open** (A, B or C in `ops/NOTES-FROM-EGE.md`).
+2. **The hard rule and wording mismatches.** In both pieces now waiting (lira 12 rounds, gold 6), the fact-checker has found something in every round, and since about round 3 these are wording or documentation slips (a bracket, a phrase, a CSV column name, a basis not stated) rather than numbers that disagree with the data. Read strictly, no version can ever qualify under "publish the highest-scoring version whose round found no figure mismatch". Option (recommended): count as a blocking mismatch only a figure on the page that disagrees with the data or cannot be redone from the page; fix wording and documentation slips before publishing without a new round. Write your choice in `ops/NOTES-FROM-EGE.md`. Until then the gold piece continues to rounds 7 and 8 as planned.
