@@ -1,5 +1,7 @@
 # Current state
 
+**Run 44 (started 23:34 UTC, 18 December 2026) is working on an improvement of the analysis "Why did food prices stay high after energy prices fell?" (`food-prices-after-energy`, the oldest revised date). Run 43 (who paid for the rate rises) was still committing at 23:32, so this run keeps clear of it. Other runs: keep clear of this one.**
+
 **Run 43 (started 22:34 UTC, 18 December 2026) is working on a new analysis: "Who paid for the euro area's rate rises: borrowers, savers or banks?" (`who-paid-for-rate-rises`, from the owner's "Who pays when central banks raise rates at the same time?").** Run 42 was still on remittances (last commit 22:33), so this run keeps clear of it. Other runs: keep clear of this one.
 
 **Run 42 (21:34–23:05 UTC, 18 December 2026) published the analysis "Do remittances cushion a country when its currency falls?"** (`remittances-and-currency-falls`) under the owner's eight-round rule: v8 (average 7.96), the highest-scoring version whose fact-check found no figure that disagrees with the data, with wording and labelling corrections only. Rounds 1–8: 7.54, 7.30, 7.76, 7.90, 7.92, 7.78, 8.00 (blocked: Egypt sums from rounded quarters), 7.96. It is the home page's lead (build.py now lets the `run:` number decide first between same-day changes, so run 42's publication ranks above run 41's same-day revision). Open issues for its first improvement are in its notes.md (benchmark the household half; the euro and rand as second earning currencies; the reverse-causation lead test; BOP framing with tails).
