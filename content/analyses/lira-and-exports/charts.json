@@ -1,0 +1,145 @@
+{
+  "lead": "main",
+  "charts": [
+    {
+      "id": "main",
+      "type": "line",
+      "title": "Turkey gained export share while the lira cheapened in real terms, and has lost {{v:share_g2225_abs}}% since the real lira turned up in 2022",
+      "sub": "Turkey’s export performance (its export volume relative to its markets’ import volume) and the BIS real effective lira (higher = dearer). Indices, 2015 = 100, yearly, 1995 to 2025.",
+      "source": "OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rate via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Line chart of Turkey’s export market share and the real lira since 1995, both indexed to 2015 = 100.",
+      "file": "chart_share_and_real_lira.csv",
+      "x": "year",
+      "series": [
+        {
+          "col": "export_share",
+          "name": "Export share"
+        },
+        {
+          "col": "real_lira",
+          "name": "Real lira"
+        }
+      ],
+      "yfmt": {
+        "dec": 1
+      },
+      "ybase": 100,
+      "bands": [
+        {
+          "from": "2022",
+          "to": "2025",
+          "figLabel": "export share",
+          "figShort": "share",
+          "fig": "−{{v:share_g2225_abs}}%",
+          "label": "real lira +{{v:real_g2225}}%"
+        }
+      ]
+    },
+    {
+      "id": "effect",
+      "type": "bar",
+      "title": "A 10% real fall in the lira has added {{v:eff_real}}% to Turkey’s export share within two years; a 10% nominal fall, nothing",
+      "sub": "Change in Turkey’s export performance, in per cent, two years after a 10% fall in the BIS effective lira. Regressions on yearly data, 1998 to 2025.",
+      "source": "OECD Economic Outlook No 120 (XPERF, TDDV); BIS effective exchange rates via FRED (RBTRBIS, NBTRBIS); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of the two-year change in Turkey’s export share after a 10% fall in the real lira, the real lira with home demand held constant, and the nominal lira.",
+      "file": "chart_effect_per_10pct_fall.csv",
+      "x": "measure",
+      "xm": "short",
+      "series": [
+        {
+          "col": "change_in_share_pct",
+          "name": "Change in export share"
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "suffix": "%"
+      }
+    },
+    {
+      "id": "since2022",
+      "type": "line",
+      "title": "Since 2022 the share has fallen {{v:share_g2225_abs}}%; fitted to earlier years, the rule predicted {{v:oos_pred}}%",
+      "sub": "Turkey’s export performance, and its path from 2022 predicted by the rule fitted to 1998–2022, with and without the trend gain. Index, 2015 = 100, yearly, 2015 to 2025.",
+      "source": "OECD Economic Outlook No 120 (XPERF); BIS via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Line chart of Turkey’s export share from 2015 to 2025 with the paths predicted from 2022 by the real-lira rule, with and without the trend.",
+      "file": "chart_rule_since_2022.csv",
+      "x": "year",
+      "series": [
+        {
+          "col": "export_share",
+          "name": "Export share"
+        },
+        {
+          "col": "rule_with_trend",
+          "name": "Rule with trend"
+        },
+        {
+          "col": "rule_lira_only",
+          "name": "Rule, lira only"
+        }
+      ],
+      "yfmt": {
+        "dec": 1
+      },
+      "ybase": 100,
+      "labels": [
+        {
+          "x": "2022",
+          "s": 0
+        }
+      ]
+    }
+  ],
+  "spark": {
+    "file": "chart_share_and_real_lira.csv",
+    "x": "year",
+    "col": "export_share",
+    "name": "Turkey’s export share, 2015 = 100",
+    "fmt": {
+      "dec": 1
+    }
+  },
+  "datasets": [
+    {
+      "file": "chart_share_and_real_lira.csv",
+      "label": "Export share and real lira",
+      "note": "1995 to 2025, CSV"
+    },
+    {
+      "file": "table_large_real_moves.csv",
+      "label": "Large real moves and the share",
+      "note": "CSV"
+    },
+    {
+      "file": "chart_effect_per_10pct_fall.csv",
+      "label": "Effect of a 10% fall",
+      "note": "CSV"
+    },
+    {
+      "file": "chart_rule_since_2022.csv",
+      "label": "Share and the rule since 2022",
+      "note": "2015 to 2025, CSV"
+    },
+    {
+      "file": "raw_oecd_eo_tur.csv",
+      "label": "OECD Economic Outlook, Türkiye",
+      "note": "1995 to 2028, CSV"
+    },
+    {
+      "file": "raw_bis_lira_monthly.csv",
+      "label": "BIS effective lira, monthly",
+      "note": "CSV"
+    },
+    {
+      "file": "raw_eurostat_quarterly.csv",
+      "label": "Eurostat quarterly volumes",
+      "note": "CSV"
+    },
+    {
+      "file": "raw_comtrade_tur_exports.csv",
+      "label": "Türkiye’s exports by product",
+      "note": "US dollars, CSV"
+    }
+  ]
+}

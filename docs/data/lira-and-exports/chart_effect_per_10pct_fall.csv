@@ -1,0 +1,4 @@
+measure,short,change_in_share_pct
+Real lira,Real,4.2
+"Real lira, home demand held constant","Real, home demand fixed",4.6
+Nominal lira,Nominal,-0.2
