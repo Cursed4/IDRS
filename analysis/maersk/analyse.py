@@ -394,7 +394,7 @@ v["prun1"], v["prun2"], v["prun3"] = (f"{r_[0]} to {r_[-1]}" if len(r_) > 1 else
 for i, r_ in enumerate(pruns[:2], 1):
     pk = max(r_, key=lambda q: EPF[q])
     v[f"ppk{i}_q"], v[f"ppk{i}"] = pk, n0(EPF[pk])
-    for k_ in (3, 4):
+    for k_ in (2, 3, 4):
         q_ = QS[QS.index(pk) + k_]
         v[f"ppk{i}_plus{k_}_q"], v[f"ppk{i}_plus{k_}"] = q_, ("\u2212$" + n0(-EPF[q_])) if EPF[q_] < 0 else "$" + n0(EPF[q_])
 assert v["ppk1_q"] == "2022-Q3" and v["ppk2_q"] == "2024-Q3"
@@ -477,7 +477,14 @@ for (b_, l_), vals in D.items():
     if b_ == "Group" and l_ in ("Underlying EBIT", "Underlying EBIT3"):
         uebit.update(vals)
 assert round(uebit["2026-Q3"]) == rep["underlying_ebit_q3_2026"]
-v["q3q4_hist"] = ", ".join(f"{100 * (uebit[y + '-Q4'] / uebit[y + '-Q3'] - 1):+.0f}%".replace("-", "\u2212") for y in ("2021", "2022", "2023", "2024", "2025"))
+def _qq(y):
+    a_, b_ = uebit[y + "-Q3"], uebit[y + "-Q4"]
+    if a_ > 0 and b_ < 0:   # a change across zero is not a percentage
+        return f"from ${n0(a_)}m to a loss of ${n0(-b_)}m in {y}"
+    return f"{100 * (b_ / a_ - 1):+.0f}% in {y}".replace("-", "\u2212")
+
+
+v["q3q4_hist"] = ", ".join(_qq(y) for y in ("2021", "2022", "2023", "2024", "2025"))
 v["q4_lo_m"] = n0(rep["guid_nov_ebit_lo"] * 1000 - u9)
 v["q4_hi_m"] = n0(rep["guid_nov_ebit_hi"] * 1000 - u9)
 v["q4_mid_m"] = n0((rep["guid_nov_ebit_lo"] + rep["guid_nov_ebit_hi"]) * 500 - u9)
@@ -497,6 +504,19 @@ coc = rep["disc_rate_ocean_pretax_2025"] / 100 * ser("Ocean", "Invested capital"
 v["coc_ffe"] = n0(coc)
 v["coc_ffe_new"] = n0(round(coc + dep_ffe, -1))
 v["oc_ic_26q3"] = b1(ser("Ocean", "Invested capital")["2026-Q3"])
+# the same on average 2025 invested capital (end-2024 and end-2025), the year whose volumes are used
+oic = ser("Ocean", "Invested capital")
+coc25 = rep["disc_rate_ocean_pretax_2025"] / 100 * (oic["2024-Q4"] + oic["2025-Q4"]) / 2 * 1e6 / (yr(vol, "2025") * 1000)
+v["coc_ffe"] = n0(coc25)
+v["coc_ffe_new"] = n0(round(coc25 + dep_ffe, -1))
+v["oc_ic_25avg"] = b1((oic["2024-Q4"] + oic["2025-Q4"]) / 2)
+# Terminals' rise since 2021 without the 2025 reversal
+v["te_rise_ex"] = f"{100 * ((yr(te_ebit, '2025') - rep['te_reversal_q3_2025']) / yr(te_ebit, '2021') - 1):.0f}"
+# Logistics: amortisation in 2024 (EBITA less EBIT), the last year the workbooks give EBITA
+ebita = ser("Logistics & Services", "Profit after depreciation and impairment losses, before amortisations")
+v["ls_ebita_2024"] = n0(yr(ebita, "2024"))
+v["ls_amort_2024"] = n0(yr(ebita, "2024") - yr(ls_ebit, "2024"))
+v["lease_int_2025"] = n0(rep["lease_interest_paid_2025"])
 # operated fleet capacity (TEU) per loaded FFE in the quarter: higher when ships are tied up
 cpf = {q: cap[q] / vol[q] for q in QS if q in cap}
 v["cpf_26q3"], v["cpf_25q3"] = f"{cpf['2026-Q3']:.3f}", f"{cpf['2025-Q3']:.3f}"
@@ -540,6 +560,7 @@ v["ls_d_ebit"], v["ls_d_ic"], v["ls_inc_ret"] = n0(d_e), b1(d_ic), f"{100 * d_e 
 v["dr_oc"], v["dr_ls"] = f"{rep['disc_rate_ocean_pretax_2025']:.1f}", f"{rep['disc_rate_ls_pretax_2025']:.1f}"
 v["hr_25"], v["hr_24"] = f"{rep['ocean_headroom_2025']:.1f}", f"{rep['ocean_headroom_2024']:.1f}"
 v["hr_dr"] = f"{rep['ocean_headroom_disc_change']:.1f}"
+v["te_imp_46"] = n0(rep["te_impairment_2025"])
 v["te_rev_108"] = n0(rep["te_reversal_q3_2025"])
 # what the line means in dollars: line x the average loaded volume of the last four quarters
 vol4 = st.mean([vol[q] for q in QS[-4:]])
@@ -603,6 +624,11 @@ v["deliveries_2025"] = f"{rep['industry_deliveries_2025_m_teu']:.1f}"
 with open(os.path.join(DATA, "zim_quarterly.csv"), newline="", encoding="utf-8") as f:
     zim = {r["quarter"]: r for r in csv.DictReader(f)}
 zr = {q: float(zim[q]["avg_freight_rate_usd_per_teu"]) for q in QZ}
+zr_all = zr
+# ZIM and Maersk in Q3 2026 against their Red Sea peaks (Q3 2024)
+v["zim_rs_peak"], v["mae_rs_peak"] = n0(zr_all["2024-Q3"]), n0(rate["2024-Q3"])
+v["rate_26q3"] = n0(rate["2026-Q3"])
+
 zrows = []
 for q in QZ:
     zrows.append([q, f"{100 * rate[q] / rate['2021-Q1']:.0f}", f"{100 * zr[q] / zr['2021-Q1']:.0f}"])

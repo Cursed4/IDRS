@@ -44,3 +44,12 @@ Tutor 8.2, finance 7.9, economist 7.6, fact-checker 8.4, designer 7.4.
 - Tutor: Hormuz condition belongs in the strip; why $400; two fits mixed.
 - Designer: lead chart labels collide at 768-1279px with the line carried to 2027; "The test" buried; 2023 hidden at 320px (site-wide CSS); long last third.
 - v6: slope 0.77 from the adjusted fit; Q4 in millions; AR(1) on one basis; cost-of-capital anchor ($263, about $320 on the 2026 basis) and weak-pass band; first-quarter count in the strip; Hormuz in the claim; "Fewer new ships" as a rival; 2021 in the Q3-to-Q4 list; Terminals' share by year on the mix chart; headroom and +0.2 points; "The test" as its own section with numbered points; lead chart back to Q3 2026.
+
+## Round 6 (run 37): v6, average 7.90
+Tutor 7.8, finance 8.3, economist 7.3, fact-checker 8.5, designer 7.6.
+- Fact-checker: no blocking mismatch. Slips: lead chart caption said the line was "drawn to the test quarter, Q4 2027" and the rail said "2020 to 2027" after the chart was cut back to Q3 2026 (tutor and designer also listed this); the "$320 on the 2026 basis" step undocumented; "−216%" across a change of sign; November fuel sensitivity per FOE tonne; Terminals also had a $46m impairment in 2025.
+- Economist: the rival that predicts a fail is contract repricing plus slow fleet growth, not "the disruption holds rates up"; 2026 congestion (typhoons) can clear without new ships; ZIM's Q3 2026 rate equals its Red Sea peak and Maersk's is level with its own, which favours the Red Sea comparison; add Q3 2027 (four quarters on, no seasonal tilt) and a numeric contract-lag reading.
+- Tutor: a flat Q4 looks like 2021, before the Covid peak; two quarters after the peaks: $723 and $253; scoring rule for a pass belongs in the strip; cost-of-capital capital dated.
+- Finance: SCFI against Maersk's average compares different baskets; Logistics amortisation ($172m in 2024); IFRS 16 charter costs and lease interest.
+- Designer: caption contradicts chart; no rate-profit chart; test section hierarchy; end labels overrun.
+- v7: strip with scoring rule (pass counts only with Hormuz still reported closed and rate under $2,687), Red Sea comparison as evidence, contract lag and the flat Q4 as the objection; test as numbered points with earlier readings (Q3 2027; H1 2027 rate above $3,287); cost of capital on average 2025 capital ($240); 2023 Q3-to-Q4 shown in amounts; captions and rail fixed.
