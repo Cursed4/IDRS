@@ -844,6 +844,62 @@ V["panel_sd_old_post"] = fmt(sd([r[4] for r in prow if r[1] >= "2021-Q3"]), 2)
 V["hp_corr_new_rise"] = V["hp_corr_new"]
 V["hp_corr_stock_rise"] = fmt(corr([cdat[c]["stock_rise"] for c in EA18], hp), 2)
 
+# ---------------------------------------------------------------- the panel's bound on a drag, across specifications
+T17 = 2.110          # Student t, 97.5th percentile, 17 degrees of freedom (18 country clusters)
+GAP = r2(mean([cdat[c]["stock_rise"] for c in HI])) - r2(mean([cdat[c]["stock_rise"] for c in LO]))
+
+
+def build_rows(q0, q1, countries, lead=True):
+    out = []
+    for c in countries:
+        for q in qrange(q0, q1):
+            try:
+                y = (100 * (real_hp(c, qshift(q, 4)) / real_hp(c, q) - 1)) if lead else \
+                    (100 * (real_hp(c, q) / real_hp(c, qshift(q, -4)) - 1))
+                xn = qavg(rn, c, q) - qavg(rn, c, qshift(q, -4))
+                xo = qavg(ro, c, q) - qavg(ro, c, qshift(q, -4))
+            except (KeyError, TypeError):
+                continue
+            out.append((c, q, y, xn, xo))
+    return out
+
+
+def spec(q0, q1, countries=EA18, lead=True, col=1):
+    global prow
+    keep = prow
+    prow = build_rows(q0, q1, countries, lead)
+    (b_,), (s_,), n_, g_ = panel([col])
+    prow = keep
+    t_ = {18: 2.110, 17: 2.120, 16: 2.131, 15: 2.145, 14: 2.160, 13: 2.179}[g_]     # t(G - 1), 97.5%
+    return b_, s_, n_, g_, max(0.0, -(b_ - t_ * s_) * GAP)
+
+
+specs = [("main", PANEL_Q0, PANEL_Q1, EA18, True),
+         ("from2011", "2011-Q1", PANEL_Q1, EA18, True),
+         ("nobaltic", PANEL_Q0, PANEL_Q1, [c for c in EA18 if c not in ("EE", "LV", "LT")], True),
+         ("sameyear", PANEL_Q0, "2026-Q2", EA18, False),
+         ("from2021", "2021-Q3", PANEL_Q1, EA18, True)]
+bounds = {}
+for tag, q0, q1, cs_, lead in specs:
+    b_, s_, n_, g_, bd = spec(q0, q1, cs_, lead)
+    V[f"ps_{tag}"], V[f"ps_{tag}_se"], V[f"ps_{tag}_n"], V[f"ps_{tag}_drag"] = fmt(b_, 1), fmt(s_, 1), str(n_), fmt(bd, 1)
+    bounds[tag] = bd
+V["ps_drag_min"], V["ps_drag_max"] = fmt(min(bounds.values()), 1), fmt(max(bounds.values()), 1)
+V["gap_grp"] = fmt(GAP, 2)
+# an earlier, separate stretch: 2006 Q1 to 2015 Q4 (rates moved then too)
+b_, s_, n_, g_, bd = spec("2006-Q1", "2015-Q4", EA18, True, 1)
+V["pe_drag"] = fmt(bd, 1)
+V["pe_old"], V["pe_old_se"], V["pe_n"], V["pe_g"] = fmt(b_, 1), fmt(s_, 1), str(n_), str(g_)
+b_, s_, _, _, _ = spec("2006-Q1", "2015-Q4", EA18, True, 0)
+V["pe_new"], V["pe_new_se"] = fmt(b_, 1), fmt(s_, 1)
+prow_e = build_rows("2006-Q1", "2015-Q4", EA18)
+V["pe_sd_old"] = fmt(sd([r[4] for r in prow_e]), 2)
+# the weighted variable-rate group: Finland's and Portugal's shares of its mortgage stock
+V["w_fi_pt_share"] = fmt(100 * (wst["FI"] + wst["PT"]) / sum(wst[c] for c in HI), 0)
+V["infl_hi"] = fmt(mean([100 * (qcpi(c, P1) / qcpi(c, P0) - 1) for c in HI]))
+V["infl_lo"] = fmt(mean([100 * (qcpi(c, P1) / qcpi(c, P0) - 1) for c in LO]))
+V["cy_stock_rise"], V["cy_new_rise"] = V["stock_rise_CY"], V["new_rise_CY"]
+
 # ---------------------------------------------------------------- spark and checks
 assert abs(float(V["hi_rise"]) - (hi1 - hi0)) < 0.006
 for k, v in V.items():
