@@ -45,7 +45,7 @@ Strongest objection
 
 This is just the negative-rate squeeze unwinding with a lag.
 
-Reply: For fixed books the two overlap. But a squeeze ending would lift both groups at once; the variable-rate margin recovered in 2022–⁠23, the fixed-rate one only after 2024.
+Reply: For fixed books the two overlap. But a squeeze ending would lift both groups at once; the variable-rate margin recovered in 2022–⁠23, the fixed-rate one only from 2024.
 
 What would disprove it
 
@@ -226,10 +226,10 @@ Answers come only from the research on this site.
 Did banks pass the ECB’s rate rises on to savers?
 Why did bank margins widen while the ECB was cutting?
 Recently revised
-When the dollar strengthens, why do emerging-market currencies fall together?
-18 December, Month-end rates and a ten-currency basket added
 Do remittances cushion a country when its currency falls?
 18 December, first published
+When the dollar strengthens, why do emerging-market currencies fall together?
+18 December, Month-end rates and a ten-currency basket added
 Do countries with variable-rate mortgages feel rate rises faster?
 18 December, first published
 Data for this analysis

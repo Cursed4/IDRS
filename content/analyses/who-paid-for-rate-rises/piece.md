@@ -7,7 +7,7 @@ description: ECB data for 18 euro countries: after the 2022–23 rate rises borr
 claim: Banks’ margin on household business follows mortgage repricing. Where mortgages are fixed, old loans are still being replaced at higher rates while deposit rates follow the ECB, so that margin will be wider in October 2027 than in October 2026.
 evidence: Margin on households, rises then cuts: **{{v:rob_hh_lo01}}** and **{{v:rob_hh_lo12}} points** in five fixed-rate countries; **{{v:rob_hh_hi01}}** and **{{v:rob_hh_hi12}}** in six variable-rate ones. Fixed-rate cuts: loans {{v:lo_hh_loan_d12}}, deposits {{v:lo_hh_dep_d12}}.
 objection: This is just the negative-rate squeeze unwinding with a lag.
-reply: For fixed books the two overlap. But a squeeze ending would lift both groups at once; the variable-rate margin recovered in 2022–23, the fixed-rate one only after 2024.
+reply: For fixed books the two overlap. But a squeeze ending would lift both groups at once; the variable-rate margin recovered in 2022–23, the fixed-rate one only from 2024.
 disproof: October 2027 (published December 2027), ECB rate within half a point of 2.50%: the fixed-rate group’s household margin **no higher than {{v:lo_hh_p3}}**, or its household loan rate **below {{v:lo_hh_loan_p3_plus}}%** (now {{v:lo_hh_loan_p3}}%).
 disproof_short: In October 2027, with the ECB within half a point of 2.50%, the fixed-rate countries’ household margin no higher than {{v:lo_hh_p3}} points, or their household loan rate below {{v:lo_hh_loan_p3_plus}}%.
 questions: Did banks pass the ECB’s rate rises on to savers? | Why did bank margins widen while the ECB was cutting?
