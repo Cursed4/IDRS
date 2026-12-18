@@ -382,7 +382,7 @@ eg = []
 for t in Q:
     if t < "2015-Q1" or t not in REM["EGY"]:
         continue
-    eg.append((t, f"{REM['EGY'][t] / 1e9:.2f}", f"{QE['EGY'][t]:.2f}" if t in QE["EGY"] else ""))
+    eg.append((t, f"{REM['EGY'][t] / 1e9:.4f}", f"{QE['EGY'][t]:.2f}" if t in QE["EGY"] else ""))
 write_csv("chart_egypt.csv", ["quarter", "remittances_usd_bn", "egp_per_usd"], eg)
 e = {t: float(v) for t, v, _ in eg}
 put("egy_2022q2", f"{e['2022-Q2']:.2f}")
@@ -791,7 +791,7 @@ put("lead_pre_in_n", len([r for r in ins if gapw(r, 0, -5, 0, -1) is not None]))
 
 # panel by cap, currency on four-quarter averages
 caprows = []
-for cap, lab in ((0.2, "Fall 18%, rise 22%"), (0.5, "Fall 39%, rise 65%"), (0.7, "Fall 50%, rise 101%"), (99, "None")):
+for cap, lab in ((0.2, "−18% / +22%"), (0.5, "−39% / +65%"), (0.7, "−50% / +101%"), (99, "None")):
     bbx, Vx = ols_fe_cov(panel_avg(others_c, cap=cap))
     rowsx = panel_avg(others_c, cap=cap)
     caprows.append((lab, len(rowsx), f1(p10(bbx[0]), True), f"{s10(bbx[0], math.sqrt(Vx[0][0])):.1f}",
@@ -963,7 +963,7 @@ rx = [r[2] for r in yrows]; gx = [r[3] for r in yrows]
 mx_, mg_ = st.mean(rx), st.mean(gx)
 put("yr_cor_rg", f"{sum((a - mx_) * (b - mg_) for a, b in zip(rx, gx)) / math.sqrt(sum((a - mx_) ** 2 for a in rx) * sum((b - mg_) ** 2 for b in gx)):.2f}")
 write_csv("table_rouble_years.csv", ["year", "former_soviet_gap_log", "rouble_log_change_4q_avg", "russia_real_gdp_growth_pct"],
-          [(y, f"{a:.4f}", f"{b:.4f}", f"{c:.2f}") for y, a, b, c in yrows])
+          [(y, f"{a:.6f}", f"{b:.6f}", f"{c:.2f}") for y, a, b, c in yrows])
 put("ru_g_2023", f"{RG[2023]:.1f}")
 
 put("fr_real_med_abs", V['fr_real_med'].lstrip('−+'))
@@ -1045,6 +1045,131 @@ put("egy_4q_oth", f1(med_others(i23, i26, "EGY")[0] * 100, True))
 rnd6 = random.Random(19)
 put("fwd_pow5", f"{100 * sum(sum(x + 5 > 0 for x in rnd6.choices(oe, k=6)) >= 5 for _ in range(reps)) / reps:.0f}")
 put("out_mean", f1(st.mean(r["ex"] * 100 for r in out), True))
+
+# v7: the forward test counts falls of 20-40%: rate and power on those
+o40c = [r for r in out if -r["fall"] <= 0.40]
+put("out40_rate", f"{len(o40c) / yrs:.1f}")
+oe40 = [r["ex"] * 100 for r in o40c]
+rnd7 = random.Random(23)
+put("fwd40_pow10", f"{100 * sum(sum(x + 10 > 0 for x in rnd7.choices(oe40, k=6)) >= 5 for _ in range(reps)) / reps:.0f}")
+put("fwd40_pow5", f"{100 * sum(sum(x + 5 > 0 for x in rnd7.choices(oe40, k=6)) >= 5 for _ in range(reps)) / reps:.0f}")
+put("fwd40_hist", f"{100 * sum(sum(x > 0 for x in rnd7.choices(oe40, k=6)) >= 5 for _ in range(reps)) / reps:.0f}")
+put("fwd_year", str(int(2026 + 6 / (len(o40c) / yrs) + 1)))
+
+# former Soviet falls by episode
+EPIS = [("2008–09", "2008-Q1", "2010-Q4"), ("2014–16", "2014-Q1", "2016-Q4")]
+for lab, a_, b_ in EPIS:
+    xs = [r["ex"] * 100 for r in ins if a_ <= r["t"] <= b_]
+    put(f"ep_{lab[:4]}_n", len(xs)); put(f"ep_{lab[:4]}_med", f1(st.median(xs)))
+rest = [r for r in ins if not any(a_ <= r["t"] <= b_ for _, a_, b_ in EPIS)]
+put("ep_rest", "; ".join(f"{SHORT[r['c']]} {r['t'].replace('-', ' ')} ({f1(r['ex'] * 100, True)})" for r in sorted(rest, key=lambda r: r["t"])))
+put("out_abs_med", f1(st.median(r["g"] * 100 for r in out), True)); put("out_abs_pos", sum(r["g"] > 0 for r in out))
+
+# falls-only split with fourth-quarter rates
+PQ = panel_q4(others_c)
+PSQ = [[r[0], r[1], r[2], min(r[3], 0.0), max(r[3], 0.0), min(r[4], 0.0), max(r[4], 0.0)] for r in PQ]
+bq2, Vq2 = ols_fe_k(PSQ, 4)
+put("foq_now", f1(p10(bq2[0]), True)); put("foq_now_se", f"{s10(bq2[0], math.sqrt(Vq2[0][0])):.1f}")
+put("foq_lag", f1(p10(bq2[2]), True)); put("foq_lag_se", f"{s10(bq2[2], math.sqrt(Vq2[2][2])):.1f}")
+put("foq_sum", f1(p10(bq2[0] + bq2[2]), True)); put("foq_sum_se", f"{s10(bq2[0] + bq2[2], math.sqrt(Vq2[0][0] + Vq2[2][2] + 2 * Vq2[0][2])):.1f}")
+# upper bound of the same-year falls-only estimate (95%)
+put("fo_now_hi", f1(p10(bs[0]) + 1.96 * s10(bs[0], math.sqrt(Vs[0][0])), True))
+# Egypt four-quarter sums from the quarters as displayed in chart_egypt.csv
+def eg4(endq):
+    i_ = IX[endq]
+    return sum(REM["EGY"][Q[j]] / 1e9 for j in range(i_ - 3, i_ + 1))   # unrounded quarters (chart_egypt.csv has four decimals)
+put("egy_4q_a", f"{eg4('2023-Q4'):.2f}"); put("egy_4q_b", f"{eg4('2026-Q1'):.2f}"); put("egy_4q_x", f"{eg4('2026-Q1') / eg4('2023-Q4'):.2f}")
+# unification cases among the falls outside the former Soviet group (dates from IMF sources cited on the page)
+UNIF = [("EGY", "2016-Q4"), ("EGY", "2022-Q4")]
+put("egy16_gap", f1(next(r["ex"] for r in S1 if r["c"] == "EGY" and r["t"] == "2016-Q4") * 100, True))
+xs_u = [r["ex"] * 100 for r in out if (r["c"], r["t"]) not in UNIF]
+put("out_nou_med", f1(st.median(xs_u))); put("out_nou_pos", sum(x > 0 for x in xs_u)); put("out_nou_n", len(xs_u))
+
+# falls-only same-year estimate by cut-off (four-quarter averages)
+for k, (cap, lab) in enumerate(((0.2, "a"), (0.5, "b"), (0.7, "c"), (99, "d")), 1):
+    rows_ = [[r[0], r[1], r[2], min(r[3], 0.0), max(r[3], 0.0), min(r[4], 0.0), max(r[4], 0.0)] for r in panel_avg(others_c, cap=cap)]
+    bk, Vk_ = ols_fe_k(rows_, 4)
+    put(f"cp{k}_fo", f1(p10(bk[0]), True)); put(f"cp{k}_fo_se", f"{s10(bk[0], math.sqrt(Vk_[0][0])):.1f}")
+# the rouble country by country (yearly gap with other economies on the rouble), and a placebo on other recipients
+def gap_series(c):
+    out_ = []
+    for i in range(IX["2008-Q4"], IX["2025-Q4"] + 1, 4):
+        g = growth(REM[c], i - 4, i)
+        if g is None or g <= -1:
+            continue
+        m = st.median(x for x in (growth(REM[c2], i - 4, i) for c2 in REM if c2 not in FSU and c2 != c) if x is not None)
+        r0, r1_ = avg4("RUS", i), avg4("RUS", i - 4)
+        out_.append((math.log(1 + g) - math.log(1 + m), math.log(r1_ / r0)))
+    return out_
+per = {}
+for c in FSU:
+    gs = gap_series(c)
+    if len(gs) >= 12:
+        b_, se_ = ols([x for x, _ in gs], [[1.0, z] for _, z in gs])
+        per[c] = (-p10(b_[1]), s10(b_[1], se_[1]))
+put("per_c", "; ".join(f"{SHORT[c]} {v:.1f}" for c, (v, _) in sorted(per.items(), key=lambda kv: -kv[1][0])))
+plac = []
+for c in others_c:
+    if (share(c, 2015) or 0) >= 5:
+        gs = gap_series(c)
+        if len(gs) >= 12:
+            b_, se_ = ols([x for x, _ in gs], [[1.0, z] for _, z in gs])
+            plac.append(-p10(b_[1]))
+put("plac_n", len(plac)); put("plac_med", f1(st.median(plac), True))
+put("fsu_med_c", f"{st.median(v for v, _ in per.values()):.1f}")
+
+put("tied_in_panel", len([c for c in TIED if any(r[0] == c for r in PA)]))
+
+# exact order-statistic interval for the median of the outside gaps (distribution-free)
+xs_o = sorted(r["ex"] * 100 for r in out); n_o = len(xs_o)
+def cover(k):   # P(X_(k) <= median <= X_(n-k+1)) for 1-based k
+    return 1 - 2 * sum(math.comb(n_o, j) for j in range(0, k)) / 2 ** n_o
+k95 = max(k for k in range(1, n_o // 2) if cover(k) >= 0.95)
+put("os_lo", f1(xs_o[k95 - 1])); put("os_hi", f1(xs_o[n_o - k95], True)); put("os_cov", f"{100 * cover(k95):.1f}")
+put("ri_up", f1(-float(V["ri_now"].replace("−", "-")), True))
+
+put("per_over10", ", ".join(SHORT[c] for c, (v, _) in sorted(per.items(), key=lambda kv: -kv[1][0]) if v > 10))
+put("per_top3", ", ".join(SHORT[c] for c, (v, _) in sorted(per.items(), key=lambda kv: -kv[1][0])[:3]))
+# falls-only same-year column into the cut-off table file
+rows_caps = [list(r) + [V[f"cp{k}_fo"], V[f"cp{k}_fo_se"]] for k, r in enumerate(caprows, 1)]
+write_csv("table_panel_caps.csv", ["cut_off_fall_rise", "country_years", "same_year_pct_per_10pct_fall", "se",
+                                   "next_year_pct", "se_next", "two_years_pct", "se_two", "falls_only_same_year_pct", "se_falls_only"], rows_caps)
+
+# dating variants for the falls outside the former Soviet group
+def gaps_for(evlist):
+    xs = []
+    for c, t in evlist:
+        if c in HOSTGRP or t < "2006-Q1":
+            continue
+        sh = share(c, int(t[:4]) - 1)
+        if sh is None or sh < MINSH:
+            continue
+        i = IX[t]
+        g = growth(REM[c], i - 1, i + 3)
+        if g is None:
+            continue
+        xs.append((g - med_others(i - 1, i + 3, c)[0]) * 100)
+    return xs
+deep = []
+for c in REM:
+    e_, run, last = QE[c], [], -99
+    for t in Q:
+        i = IX[t]
+        if i < 4 or t not in e_ or Q[i - 4] not in e_:
+            continue
+        f = e_[Q[i - 4]] / e_[t] - 1
+        if f <= -TH:
+            if i - last > GAP and run:
+                deep.append((c, min(run, key=lambda x: x[1])[0])); run = []
+            run.append((t, f)); last = i
+    if run:
+        deep.append((c, min(run, key=lambda x: x[1])[0]))
+xd = gaps_for(deep)
+put("dv_deep_med", f1(st.median(xd), True)); put("dv_deep_pos", sum(x > 0 for x in xd)); put("dv_deep_n", len(xd))
+x12 = gaps_for([(c, t) for c, t, f in events(gap=12)])
+put("dv_12_med", f1(st.median(x12), True)); put("dv_12_pos", sum(x > 0 for x in x12)); put("dv_12_n", len(x12))
+# country estimates: how many are reliably above 10 (95%)
+put("per_rel10", sum(1 for v, se_ in per.values() if v - 1.96 * se_ > 10))
 
 # headline checks
 assert k1 < n / 2, "the claim needs fewer than half rising faster"

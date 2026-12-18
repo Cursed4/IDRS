@@ -5,7 +5,7 @@
    "id": "groups",
    "type": "bar",
    "title": "In the year from a sharp fall, the median remittance gap was {{v:in_med}} points in former Soviet economies and {{v:out_med}} for falls elsewhere",
-   "sub": "Median gap with every other economy’s remittance growth over the same quarters, US dollars, four-quarter sums, percentage points. Falls of 20% or more in a year, {{v:first_event}} to {{v:last_event}}, where remittances were at least 2% of GDP. Year before the slide (12 and {{v:lead_pre2_out_n}} falls with data): the four quarters ending five quarters before the fall; year from the fall: its quarter and the three after; over two years: the four quarters a year later. The two-year gap for falls elsewhere ({{v:out_med2}}) is measured from a base already depressed by the slide; {{v:out_pos2}} of {{v:out_n}} were faster (p = {{v:out_p2}}).",
+   "sub": "Median gap with every other economy’s remittance growth over the same quarters, US dollars, four-quarter sums, percentage points. Falls of 20% or more in a year, {{v:first_event}} to {{v:last_event}}, where remittances were at least 2% of GDP. Year before the slide (12 and {{v:lead_pre2_out_n}} falls with data): the four quarters ending five quarters before the fall; year from the fall: its quarter and the three after; over two years: the four quarters a year later.",
    "source": "IMF, Balance of Payments (BOP: personal transfers and compensation of employees, credit), Exchange Rates (ER) and World Economic Outlook (NGDPD); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of the median gap in remittance growth before and after sharp currency falls, for former Soviet economies and for the others.",
    "file": "chart_lead_groups.csv",
@@ -29,7 +29,7 @@
   {
    "id": "rouble",
    "type": "line",
-   "title": "Remittances to the former Soviet economies fell when the rouble fell, in 2009, 2014–16 and 2023–24",
+   "title": "Remittances to the former Soviet economies fell around each period of rouble weakness: 2009, 2014–16 and 2023–24",
    "sub": "Index, 2013 = 100. Remittances received by nine former Soviet economies (Armenia, Azerbaijan, Belarus, Georgia, Kyrgyzstan, Moldova, Tajikistan, Ukraine, Uzbekistan), US dollars, four-quarter sums (four quarters to 2013 Q4 = 100); the rouble’s value in US dollars, from four-quarter average rates (2013 = 100). Quarterly, 2007 Q4 to {{v:fs_last_q}}. Shaded: quarters in which that rouble value was 15% or more below a year earlier.",
    "source": "IMF, Balance of Payments (BOP) and Exchange Rates (ER); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Line chart of former Soviet economies' remittances and the rouble's dollar value, both indexed to 2013, from 2007 to 2025.",
