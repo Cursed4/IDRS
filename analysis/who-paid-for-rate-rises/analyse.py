@@ -1016,7 +1016,8 @@ SPLITS = [("all", "All years, 2004–2026", lambda r: True, False),
           ("fe", "All years, with country effects", lambda r: True, True),
           ("p1", "2004–2014", lambda r: r["y"] <= 2014, False),
           ("p2", "2015–2021", lambda r: 2015 <= r["y"] <= 2021, False),
-          ("p3", "2022–2026", lambda r: r["y"] >= 2022, False)]
+          ("p3", "2022–2026", lambda r: r["y"] >= 2022, False),
+          ("p3fe", "2022–2026, with country effects", lambda r: r["y"] >= 2022, True)]
 trows = []
 for key, label, f, fe in SPLITS:
     rows_ = [r for r in prow if f(r)]
@@ -1089,6 +1090,31 @@ put("dep_share_max", f"{100 * float(mx[3]) / float(mx[2]):.0f}"); put("dep_share
 ses = [float(r[5]) for r in yrows]
 put("yr_se_min", fmt(min(ses), 2)); put("yr_se_max", fmt(max(ses), 2))
 put("sd_eff_g_abs", fmt(abs(bm_[0] * sg_), 2))
+# Difference between periods in the deposit slope (independent samples)
+z_ = (num(V["sp_p1_dd"]) - num(V["sp_p3_dd"])) / (num(V["sp_p1_dd_se"]) ** 2 + num(V["sp_p3_dd_se"]) ** 2) ** 0.5
+put("z_dd_p1p3", fmt(z_, 1))
+z2 = (num(V["sp_p1_dd"]) - num(V["sp_p2_dd"])) / (num(V["sp_p1_dd_se"]) ** 2 + num(V["sp_p2_dd_se"]) ** 2) ** 0.5
+put("z_dd_p1p2", fmt(z2, 1))
+# Years in which deposit rates rose more with the gap than loan rates did
+catch = [r[0] for r in yrows if float(r[3]) > float(r[2]) and float(r[3]) > 0.2]
+put("catch_years", ", ".join(catch[:-1]) + " and " + catch[-1] if len(catch) > 1 else catch[0])
+# Cuts ending at the last cut (May 2024 to June 2025), fixed-rate group, households
+v_ = [gm(LO, m_, "hh") for m_ in (P1, "2025-06")]
+put("lo_hh_p1_jun25", fmt(round(v_[1][2] - v_[0][2], 2), 2, True))
+# Malta household changes
+put("mt_hh01", fmt(hch["MT"][0], 2, True)); put("mt_hh12", fmt(hch["MT"][1], 2, True))
+put("mt_hh01_abs", fmt(abs(hch["MT"][0]), 2)); put("lu_hh12_abs", fmt(abs(hch["LU"][1]), 2))
+assert hch["MT"][0] < 0 and hch["LU"][1] > 0
+put("lu_hh12", fmt(hch["LU"][1], 2, True))
+# Belgium left out
+_, _, d12be = ph_changes([c for c in LO if c != "BE"], "hh")
+put("r_hh_out_lo12_be", fmt(d12be, 2, True))
+# Household overnight deposit rate, euro area, rises
+put("ea_hh_on_p0", fmt(R[("dep_hh_overnight", "U2")][P0], 2)); put("ea_hh_on_p1", fmt(R[("dep_hh_overnight", "U2")][P1], 2))
+put("ea_hh_on_pt", f"{100 * (round(R[('dep_hh_overnight', 'U2')][P1], 2) - round(R[('dep_hh_overnight', 'U2')][P0], 2)) / rise:.0f}")
+# Firms and all customers, fixed-rate group, rises
+put("lo_all01", V["r_all_main_lo01"]); put("lo_nfc01", V["r_nfc_main_lo01"])
+
 # Deposit leg and loan leg against the ECB's rate, fixed-rate group, households
 for i, mo in enumerate((P0, P1, P2)):
     lr, dr, _ = gm(LO, mo, "hh")

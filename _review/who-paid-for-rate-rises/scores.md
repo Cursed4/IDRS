@@ -86,3 +86,17 @@ v6: claim limited to "since 2015 deposit rates have not followed the repricing o
 Fact-checker: no figure disagreeing with the data. Finance: "in the cuts the mix moved the other way (€15bn)": €15bn is the constant-mix change; the mix effect is €24bn − €15bn = €9bn (a reader redoing the sum gets 9): treated as a mismatch. Main points: the "since 2015" break is not statistically clear (deposit slope 0.11 → 0.03, z about 1.4; within-country 2022–26 deposits +0.08 of +0.19, s.e. 0.09); pre-2015 deposit result rests on crisis years; the 0.05 threshold was missed in four of seven years 2015–21, when the claim says deposits did not follow; yearly deposit slopes swing (0.01, 0.18, −0.08, −0.31, 0.21 in 2022–26); the disproof strip omitted the controls (without them the 2026 slope is −0.03); reserves caveat had the direction wrong (current accounts were charged in June 2022, so leaving them out understates the swing); Bulgaria in U2 from 2026; "mostly well above zero" generous; the "cuts" phase includes 11 months of pause (+0.49 ending June 2025).
 
 v7: pruned. Claim: margins widen where the book still reprices upward because deposits catch up with only part of it; no 2015 break claimed (difference "not statistically clear"); yearly table published with deposit slopes shown as unstable; within-country 2022–26 figures stated; test is a sign test with controls named (positive every year since 2014; single years noisy); phase renamed "cuts and pause" with the June 2025 figure; mix effect €28bn/€9bn; reserves caveat corrected; Bulgaria noted.
+
+## Round 7 (v7, run 43): average 7.60, blocked (figure mislabelled)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 7.4 |
+| Finance professional | 7.8 |
+| Sceptical economist | 7.4 |
+| Fact-checker | 7.8 |
+| Designer | 7.6 |
+
+Mismatches: "Ending that phase at the last cut, in June 2025, the widening is +0.49": +0.49 is the robustness row that also starts in December 2023; May 2024 to June 2025 gives +0.45. "Malta (variable, little change)": on the household chart Malta moved −0.61 in the rises (the description was left over from the all-customer chart). Within-country 2022–26 figures were not in any CSV and the margin estimate (+0.10, s.e. 0.10) was left out. The strip's reply used 2026, a year in which deposits still lagged.
+Main points: the within-country result does not rule out full catch-up; the test is a sign test on one noisy estimate; the start year "since 2014" was chosen after seeing the data (16 of 21 overall); in 2025 the margin widened through deposits, not loans; Belgium should be left out as well as France; deposit-market structure untested; plain wording of "gap"; phase names inconsistent; Eurosystem not named as a payer in the short answer.
+
+v8 (final round under the eight-round rule): +0.45; Malta and Luxembourg described from the household chart, with the firms/all-customer contrast; within-country row added to table_panel.csv and reported with all three standard errors ("full catch-up cannot be ruled out"); z for the period difference computed (1.6); years in which deposits kept up (2006, 2009, 2011) in the reply and the test; record "16 of 21, all 13 since 2014, 12 at 0.05 or more"; 2025 deposit-driven widening stated; Belgium left out (+0.69); household overnight rate 0.00 → 0.39 (9%); Eurosystem in the short answer; phase names "cuts and pause" throughout; limits add deposit-market structure.

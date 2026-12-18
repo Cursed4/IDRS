@@ -63,7 +63,7 @@
     },
     {
      "col": "change_cuts_pp",
-     "name": "During the cuts"
+     "name": "During the cuts and pause"
     }
    ],
    "yfmt": {
@@ -116,8 +116,8 @@
      "figLabel": "net customer interest",
      "figShort": "net",
      "fig": "+€{{v:acct_net_12_abs}}bn",
-     "label": "Cuts",
-     "labelShort": "Cuts"
+     "label": "Cuts and pause",
+     "labelShort": "Cuts and pause"
     }
    ]
   }
