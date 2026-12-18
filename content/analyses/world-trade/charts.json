@@ -4,68 +4,31 @@
   {
    "id": "goods",
    "type": "line",
-   "title": "China’s goods trade fell from {{v:cng_2006}}% of its GDP in 2006 to {{v:cng_2025}}% in 2025; the other economies’ went from {{v:og_2006}}% to {{v:og_2025}}%, with less of it among themselves",
-   "sub": "Goods exports plus imports (customs basis), % of GDP, current US dollars, 2000 to 2025. Other economies: the world less China, over world GDP less China’s; with each other: world goods less twice China’s.",
-   "source": "World Bank, World Development Indicators (TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, NY.GDP.MKTP.CD; world aggregate and China); IDRS calculations. Read 17 and 18 Dec 2026.",
-   "alt": "Line chart, 2000 to 2025, of goods trade as a share of GDP for China, for the other economies with all partners, and for the other economies with each other.",
-   "file": "chart_goods_world.csv",
+   "title": "At 2015 prices, goods trade fell from {{v:cngv_2006}}% to {{v:cngv_25}}% of GDP in China and from {{v:oev_2006}}% to {{v:oev_25}}% among the other economies",
+   "sub": "Goods exports plus imports at 2015 prices, % of GDP at 2015 prices, 2005 to 2025. Other economies: the world less China, over world GDP less China’s; with each other: world goods less twice China’s; with China: China’s own goods trade.",
+   "source": "World Bank, World Development Indicators (UNCTAD volume indices TX.QTY.MRCH.XD.WD and TM.QTY.MRCH.XD.WD, TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, NY.GDP.MKTP.KD; world aggregate and China); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2005 to 2025, of goods trade at 2015 prices as a share of GDP for the world, for China, for the other economies with each other and for the other economies with China.",
+   "file": "chart_goods_volume.csv",
    "x": "year",
    "series": [
     {
-     "col": "others_goods_all_partners",
-     "name": "Others, all partners"
+     "col": "world_goods_2015_prices",
+     "name": "World",
+     "style": 0
     },
     {
-     "col": "china_goods",
-     "name": "China"
+     "col": "china_goods_2015_prices",
+     "name": "China",
+     "style": 1
     },
     {
-     "col": "others_goods_with_each_other",
-     "name": "Others, each other"
-    }
-   ],
-   "yfmt": {
-    "dec": 1,
-    "suffix": "%"
-   },
-   "ymin": 0,
-   "labels": [
-    {
-     "x": "2006",
-     "s": 1
+     "col": "others_with_each_other_2015_prices",
+     "name": "Others, each other",
+     "style": 2
     },
     {
-     "x": "2006",
-     "s": 0
-    }
-   ]
-  },
-  {
-   "id": "norm",
-   "type": "line",
-   "title": "China’s trade was {{v:cn_2006}}% of its GDP in 2006 against a normal level of {{v:n100_2006}}% for its population and income; in 2024 it was {{v:cn_2024}}% against {{v:n100_2024}}%",
-   "sub": "Exports plus imports of goods and services, % of GDP, current US dollars, 2000 to 2024. Normal level: each year’s least-squares line of log trade/GDP on log population and log GDP per head across the other economies with GDP above $100bn, read at China’s population and income. Range: the line ± two standard errors of prediction.",
-   "source": "World Bank, World Development Indicators (NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, NY.GDP.MKTP.CD, SP.POP.TOTL; every economy); IDRS calculations. Read 17 and 18 Dec 2026.",
-   "alt": "Line chart, 2000 to 2024, of China’s trade as a share of its GDP, its normal level, and the top and bottom of the range around the normal level.",
-   "file": "chart_china_norm.csv",
-   "x": "year",
-   "series": [
-    {
-     "col": "china_trade",
-     "name": "China"
-    },
-    {
-     "col": "normal_level",
-     "name": "Normal level"
-    },
-    {
-     "col": "range_top",
-     "name": "Range, top",
-     "style": 3
-    },
-    {
-     "col": "range_bottom",
-     "name": "Range, bottom",
+     "col": "others_with_china_2015_prices",
+     "name": "Others with China",
      "style": 3
     }
    ],
@@ -77,7 +40,7 @@
    "labels": [
     {
      "x": "2006",
-     "s": 0
+     "s": 2
     },
     {
      "x": "2006",
@@ -85,6 +48,37 @@
      "below": true
     }
    ]
+  },
+  {
+   "id": "imports",
+   "type": "line",
+   "title": "Since 2021 China’s import volume fell {{v:im_2125_abs}}% while its real GDP rose {{v:gdp_2125}}% and its investment {{v:inv_2125}}%",
+   "sub": "Index, 2021 = 100, 2015 to 2025. Import volume: UNCTAD index. Real GDP and investment (gross capital formation): constant 2015 US dollars.",
+   "source": "World Bank, World Development Indicators (TM.QTY.MRCH.XD.WD, NY.GDP.MKTP.KD, NE.GDI.TOTL.KD; China); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2015 to 2025, of China’s import volume, real GDP and investment, each indexed to 100 in 2021.",
+   "file": "chart_china_volumes.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "real_gdp_2021_100",
+     "name": "Real GDP",
+     "style": 0
+    },
+    {
+     "col": "import_volume_2021_100",
+     "name": "Import volume",
+     "style": 1
+    },
+    {
+     "col": "investment_2021_100",
+     "name": "Investment",
+     "style": 2
+    }
+   ],
+   "yfmt": {
+    "dec": 1
+   },
+   "ybase": 100
   }
  ],
  "spark": {
@@ -99,34 +93,29 @@
  },
  "datasets": [
   {
-   "file": "chart_goods_world.csv",
-   "label": "Goods trade: China, the other economies, the world",
-   "note": "% of GDP, 2000 to 2025, CSV"
+   "file": "chart_goods_volume.csv",
+   "label": "Goods trade at 2015 prices: the world, China, the other economies",
+   "note": "% of GDP, 2005 to 2025, CSV"
   },
   {
-   "file": "chart_china_norm.csv",
-   "label": "China’s trade, its normal level and the range",
-   "note": "% of GDP, 2000 to 2024, CSV"
+   "file": "chart_china_volumes.csv",
+   "label": "China’s import volume, real GDP and investment",
+   "note": "Index 2021 = 100, 2015 to 2025, CSV"
+  },
+  {
+   "file": "table_bases.csv",
+   "label": "China’s part of the world’s goods fall, six bases",
+   "note": "CSV"
   },
   {
    "file": "table_windows.csv",
-   "label": "Averages for 2006–08 and 2022–24, and 2024",
+   "label": "Goods trade on three windows and 2025",
    "note": "CSV"
   },
   {
-   "file": "chart_others_goods.csv",
-   "label": "Other economies’ goods trade: with China and with each other",
-   "note": "% of their GDP, 2000 to 2025, CSV"
-  },
-  {
-   "file": "table_china_norm.csv",
-   "label": "China’s normal level on four lines, with its rank and range",
-   "note": "2000 to 2024, CSV"
-  },
-  {
-   "file": "panel_economies.csv",
-   "label": "The 126 economies with constant-price trade",
-   "note": "CSV"
+   "file": "chart_goods_world.csv",
+   "label": "Goods trade in dollars: the world, China, the other economies",
+   "note": "% of GDP, 2005 to 2025, CSV"
   },
   {
    "file": "spark_world_goods.csv",

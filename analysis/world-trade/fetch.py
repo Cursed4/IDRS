@@ -43,6 +43,7 @@ COUNTRY_SERIES = [
     "TX.QTY.MRCH.XD.WD",  # merchandise export volume index, 2015 = 100 (UNCTAD)
     "TM.QTY.MRCH.XD.WD",  # merchandise import volume index, 2015 = 100 (UNCTAD)
     "SP.POP.TOTL",        # population, total (added 18 December 2026 for the size line)
+    "NE.GDI.TOTL.KD",     # gross capital formation, constant 2015 US$ (added 18 December 2026, run 22)
 ]
 # Extra series read for the World aggregate only.
 WORLD_ONLY = [
