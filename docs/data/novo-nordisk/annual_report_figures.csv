@@ -88,6 +88,36 @@ period,item,value,unit,document,pdf_page
 2024,obesity_sales_growth_cer_pct,57,%,Annual Report 2024,33
 2025,obesity_sales_growth_cer_pct,31,%,Annual Report 2025,15
 2025,diabetes_value_share_pct,30.1,%,Annual Report 2025,15
+2024,gross_margin_pct,84.7,%,Annual Report 2025,8
+2025,gross_margin_pct,81.0,%,Annual Report 2025,8
+2021,intangible_purchases,1050,DKK million,Annual Report 2025,8
+2022,intangible_purchases,2607,DKK million,Annual Report 2025,8
+2023,intangible_purchases,13090,DKK million,Annual Report 2025,8
+2024,intangible_purchases,4145,DKK million,Annual Report 2025,8
+2025,intangible_purchases,29973,DKK million,Annual Report 2025,8
+2021,patients_total_m,34.9,million,Annual Report 2025,8
+2022,patients_total_m,36.9,million,Annual Report 2025,8
+2023,patients_total_m,41.6,million,Annual Report 2025,8
+2024,patients_total_m,45.2,million,Annual Report 2025,8
+2025,patients_total_m,45.6,million,Annual Report 2025,8
+2022,patients_obesity_m,0.6,million,Annual Report 2024,75
+2023,patients_obesity_m,1.1,million,Annual Report 2024,75
+2024,patients_obesity_m,2.2,million,Annual Report 2024,75
+2022,patients_diabetes_m,36.3,million,Annual Report 2024,75
+2023,patients_diabetes_m,40.5,million,Annual Report 2024,75
+2024,patients_diabetes_m,43.0,million,Annual Report 2024,75
+2025,patients_obesity_growth_pct,64,%,Annual Report 2025,52
+2025,patients_diabetes_growth_pct,-2,%,Annual Report 2025,52
+2025,diabetes_sales_growth_cer_pct,4,%,Annual Report 2025,15
+2024,catalent_purchase_price,82743,DKK million,Annual Report 2025,111
+2024,catalent_cash_consideration,82146,DKK million,Annual Report 2025,111
+2024,catalent_ppe,24839,DKK million,Annual Report 2025,111
+2024,catalent_goodwill,15293,DKK million,Annual Report 2025,111
+2024,catalent_auc,6104,DKK million,Annual Report 2025,96
+2024,auc_transfers_out,6453,DKK million,Annual Report 2025,96
+2025,auc_transfers_out,6613,DKK million,Annual Report 2025,96
+2023,intangibles_incl_goodwill,60406,DKK million,Annual Report 2023,84
+2025,intangibles_incl_goodwill,130053,DKK million,Annual Report 2025,117
 2025,diabetes_value_share_change_pts,-3.6,percentage points,Annual Report 2025,15
 2025,glp1_diabetes_value_share_pct,45.8,%,Annual Report 2025,15
 2026-Q3,us_wegovy_sc_rx_m_approx,4.1,million units,Q3 2026 investor presentation,9
@@ -98,6 +128,11 @@ period,item,value,unit,document,pdf_page
 2026,guidance_adj_sales_growth_cer_high_pct_nov,2,%,Q3 2026 investor presentation,14
 2026,guidance_capex_dkk_bn_feb,55,DKK billion,Full year 2025 investor presentation,18
 2026,guidance_capex_dkk_bn_nov,50,DKK billion,Q3 2026 investor presentation,14
+2026-9M,adj_sales_growth_dkk_pct,0.2,%,Q3 2026 financial workbook (Performance highlights),0
+2026-9M,adj_sales_growth_cer_pct,2.4,%,Q3 2026 financial workbook (Performance highlights),0
+2026-9M,adj_obesity_growth_cer_pct,20,%,Q3 2026 financial workbook (Sales IFRS reconciliation - YTD),0
+2026,guidance_adj_sales_growth_cer_low_pct_aug,-6,%,Q3 2026 investor presentation,14
+2026,guidance_adj_sales_growth_cer_high_pct_aug,0,%,Q3 2026 investor presentation,14
 2026-H1,early_loe_markets_sales_growth_pct,-15,%,Q3 2026 investor presentation,88
 2026-H1,late_loe_markets_sales_growth_pct,32,%,Q3 2026 investor presentation,88
 2026,early_loe_price_decline_low_pct,-50,%,Q3 2026 investor presentation,88

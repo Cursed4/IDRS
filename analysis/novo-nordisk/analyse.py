@@ -26,13 +26,18 @@ def wr(name, header, rows):
         w.writerows(rows)
 
 
+def _r(x, d):
+    from decimal import Decimal, ROUND_HALF_UP
+    return Decimal(repr(x)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)
+
+
 def f1(x):
-    return f"{x:.1f}"
+    return f"{_r(x, 1)}"
 
 
 def bn(x, d=1):
     """DKK million -> DKK billion string (Unicode minus)."""
-    return f"{x / 1000:,.{d}f}".replace("-", "−")
+    return f"{_r(x / 1000, d):,}".replace("-", "−")
 
 
 def put(k, v):
@@ -70,7 +75,6 @@ def main():
         put(f"noa_{y}", bn(noa))
         put(f"auc_{y}", bn(auc))
         put(f"nopat_{y}", bn(A(y, "nopat")))
-    wr("chart_assets.csv", ["year", "operating_assets_excl_construction_dkk_bn", "assets_under_construction_dkk_bn"], assets)
     put("noa_x_23_25", f"{A(2025, 'noa_end') / A(2023, 'noa_end'):.1f}")
     put("nopat_up_23_25_pct", f"{100 * (A(2025, 'nopat') / A(2023, 'nopat') - 1):.0f}")
     d_nopat = A(2025, "nopat") - A(2023, "nopat")
@@ -127,6 +131,8 @@ def main():
     put("loe_price_hi", f"{-allr[('2026', 'early_loe_price_decline_high_pct')]:.0f}")
     put("early_loe_h1", f"{allr[('2026-H1', 'early_loe_markets_sales_growth_pct')]:.0f}".replace("-", "−"))
     put("late_loe_h1", f"+{allr[('2026-H1', 'late_loe_markets_sales_growth_pct')]:.0f}")
+    put("early_loe_h1_abs", f"{-allr[('2026-H1', 'early_loe_markets_sales_growth_pct')]:.0f}")
+    put("late_loe_h1_abs", f"{allr[('2026-H1', 'late_loe_markets_sales_growth_pct')]:.0f}")
     put("io_vol_share", f"{allr[('2026-07', 'io_glp1_volume_share_pct')]:.0f}")
     put("oral_share", f"{allr[('2026-10', 'us_wegovy_pill_oral_nbrx_share_approx_pct')]:.0f}")
     put("nbrx_share", f"{allr[('2026-10', 'us_wegovy_obesity_nbrx_share_min_pct')]:.0f}")
@@ -200,7 +206,7 @@ def main():
     put("us_obesity_26q3", f"{q['2026-Q3']['us_obesity_dkk_m']:,.0f}")
 
     # 2025 product mix (Q4 2025 workbook, full-year columns typed in the quarterly file as quarters)
-    mix_items = [("Ozempic and other GLP-1 for diabetes", "GLP-1 diabetes", "glp1_dkk_m"),
+    mix_items = [("GLP-1 for diabetes (Ozempic, Rybelsus, Victoza)", "GLP-1 diabetes", "glp1_dkk_m"),
                  ("Wegovy and Saxenda (obesity)", "Obesity", "obesity_dkk_m"),
                  ("Insulin", "Insulin", "insulin_dkk_m"),
                  ("Rare disease", "Rare disease", "rare_dkk_m")]
@@ -227,7 +233,8 @@ def main():
              row("Net sales", "net_sales"), row("Operating profit", "ebit"),
              "| Operating margin, % | " + " | ".join(f1(A(y, "op_margin_pct")) for y in years) + " |",
              row("Net profit", "net_profit"), row("Capital spending (plant)", "capex"),
-             row("Acquisitions", "acquisitions"), row("Free cash flow", "fcf"),
+             row("Acquisitions", "acquisitions"), row("Intangible assets bought", "intangible_purchases"),
+             row("Free cash flow", "fcf"),
              "| Net debt (cash if negative) | " + " | ".join(bn(-A(y, "net_debt")) for y in years) + " |",
              row("Net operating assets, year end", "noa_end"),
              row("of which plant under construction", "auc_end"),
@@ -245,15 +252,99 @@ def main():
     put("adj_ebit_9m_2026", bn(sum(q[f"2026-Q{i}"]["adj_ebit_dkk_m"] for i in (1, 2, 3))))
     put("ebit_9m_2025", bn(sum(q[f"2025-Q{i}"]["ebit_dkk_m"] for i in (1, 2, 3))))
 
+
+    # ---------------- v2: obesity sales per patient-year (the test) ----------------
+    ob = {y: sum(q[f"{y}-Q{i}"]["obesity_dkk_m"] for i in range(1, 5)) for y in (2022, 2023, 2024, 2025)}
+    p23, p24 = A(2023, "patients_obesity_m"), A(2024, "patients_obesity_m")
+    g_pat_24 = 100 * (p24 / p23 - 1)
+    g_pat_25 = A(2025, "patients_obesity_growth_pct")
+    g_sal_24 = 57.0  # Annual Report 2024 p33, obesity sales growth at CER
+    assert A(2024, "obesity_sales_growth_cer_pct") == g_sal_24
+    g_sal_25 = A(2025, "obesity_sales_growth_cer_pct")
+    pp24 = 100 * ((1 + g_sal_24 / 100) / (1 + g_pat_24 / 100) - 1)
+    pp25 = 100 * ((1 + g_sal_25 / 100) / (1 + g_pat_25 / 100) - 1)
+    lo24 = 100 * ((1 + g_sal_24 / 100) / ((p24 + 0.05) / (p23 - 0.05)) - 1)
+    hi24 = 100 * ((1 + g_sal_24 / 100) / ((p24 - 0.05) / (p23 + 0.05)) - 1)
+    put("obpat_g24", f"{g_pat_24:.0f}")
+    put("obpat_g25", f"{g_pat_25:.0f}")
+    put("obsal_g24", f"{g_sal_24:.0f}")
+    put("obsal_g25", f"{g_sal_25:.0f}")
+    put("obpp_24", f"{pp24:.0f}".replace("-", "−"))
+    put("obpp_25", f"{pp25:.0f}".replace("-", "−"))
+    put("obpp_24_lo", f"{lo24:.0f}".replace("-", "−"))
+    put("obpp_24_hi", f"{hi24:.0f}".replace("-", "−"))
+    put("obpat_23", f1(p23))
+    put("obpat_24", f1(p24))
+    g_dsal = A(2025, "diabetes_sales_growth_cer_pct")
+    g_dpat = A(2025, "patients_diabetes_growth_pct")
+    put("dpp_25", f"{100 * ((1 + g_dsal / 100) / (1 + g_dpat / 100) - 1):+.0f}".replace("-", "−"))
+    put("dsal_g25", f"{g_dsal:.0f}")
+    put("dpat_g25", f"{-g_dpat:.0f}")
+    wr("chart_obesity_per_patient.csv", ["year", "obesity_patients_reached_growth_pct", "obesity_sales_growth_cer_pct"],
+       [[2024, round(g_pat_24), g_sal_24], [2025, g_pat_25, g_sal_25]])
+    # the test: 2026 sales per patient-year at CER down 10% or more
+    line = 10
+    put("test_line", str(line))
+    g9 = A("2026-9M", "adj_obesity_growth_cer_pct")
+    put("ob9m_26_cer", f"{g9:.0f}")
+    need = 100 * ((1 + g9 / 100) / (1 - line / 100) - 1)
+    put("ob_need_pat", f"{need:.0f}")
+    put("adj9m_dkk", f1(A("2026-9M", "adj_sales_growth_dkk_pct")))
+    put("adj9m_cer", f1(A("2026-9M", "adj_sales_growth_cer_pct")))
+    put("guide_aug", "−6% to 0%")
+    assert A("2026", "guidance_adj_sales_growth_cer_low_pct_aug") == -6 and A("2026", "guidance_adj_sales_growth_cer_high_pct_aug") == 0
+
+    # ---------------- v2: where the extra assets went, and the return without Catalent ----------------
+    auc23, auc25 = A(2023, "auc_end"), A(2025, "auc_end")
+    use23 = A(2023, "ppe_end") - auc23
+    use25 = A(2025, "ppe_end") - auc25
+    int23, int25 = A(2023, "intangibles_incl_goodwill"), A(2025, "intangibles_incl_goodwill")
+    br = [("Plant under construction", "Construction", auc25 - auc23), ("Plant in use", "Plant in use", use25 - use23),
+          ("Intangible assets and goodwill", "Intangibles", int25 - int23)]
+    rest = d_noa - sum(b[2] for b in br)
+    br.append(("Working capital and other, net", "Other", rest))
+    wr("chart_asset_bridge.csv", ["label", "short", "change_2023_to_2025_dkk_bn"], [[a, b, round(c / 1000, 1)] for a, b, c in br])
+    for a, b, c in br:
+        put("br_" + b.split()[0].lower(), bn(c))
+    assert abs(sum(round(c / 1000, 1) for _, _, c in br) - round(d_noa / 1000, 1)) < 0.25
+    cat_ex_auc = A(2024, "catalent_purchase_price") - A(2024, "catalent_auc")
+    put("cat_price", bn(A(2024, "catalent_purchase_price")))
+    put("cat_ppe", bn(A(2024, "catalent_ppe")))
+    put("cat_gw", bn(A(2024, "catalent_goodwill")))
+    put("cat_nonplant", bn(A(2024, "catalent_purchase_price") - A(2024, "catalent_ppe")))
+    put("auc_tr_24", bn(A(2024, "auc_transfers_out")))
+    put("auc_tr_25", bn(A(2025, "auc_transfers_out")))
+    put("intang_25", bn(A(2025, "intangible_purchases")))
+    org = {}
+    for y in (2023, 2024, 2025):
+        def ex(yy):
+            v = A(yy, "noa_end") - A(yy, "auc_end")
+            return v - cat_ex_auc if yy >= 2024 else v
+        org[y] = 100 * A(y, "nopat") / ((ex(y - 1) + ex(y)) / 2)
+        put(f"org_{y}", f1(org[y]))
+    rows = []
+    for y in years:
+        r = [y, A(y, "roic_pct"), (round(float(V[f"prod_{y}"]), 1) if y >= 2022 else ""), (round(org[y], 1) if y >= 2023 else "")]
+        rows.append(r)
+    wr("chart_returns.csv", ["year", "roic_pct_novo", "return_excl_construction_pct", "return_excl_construction_and_catalent_pct"], rows)
+    put("gm_24", f1(A(2024, "gross_margin_pct")))
+    put("gm_25", f1(A(2025, "gross_margin_pct")))
+    pr = {r["product"]: float(r["total_dkk_m"]) for r in rd("products_2025.csv")}
+    put("sema_share", f"{100 * (pr['Ozempic'] + pr['Rybelsus'] + pr['Wegovy']) / pr['Total sales']:.0f}")
+    put("per_sc_lo", f"{round(sc_sales / (sc_rx + 0.05), -1):,.0f}")
+    put("per_sc_hi", f"{round(sc_sales / (sc_rx - 0.05), -1):,.0f}")
+    put("per_pill_lo", f"{round(pill_sales / (pill_rx + 0.05), -1):,.0f}")
+    put("per_pill_hi", f"{round(pill_sales / (pill_rx - 0.05), -1):,.0f}")
+
     # ---------------- company card ----------------
     sp = rd("share_price.csv")
-    p_now, sh_now = float(sp[0]["b_share_avg_repurchase_price_dkk"]), float(sp[0]["total_a_and_b_shares"])
+    p_now = float(sp[0]["b_share_avg_repurchase_price_dkk"])
+    sh_now = float(sp[0]["total_a_and_b_shares"]) - float(sp[0]["treasury_b_shares"])
     p_25, sh_25 = float(sp[1]["b_share_avg_repurchase_price_dkk"]), float(sp[1]["total_a_and_b_shares"])
     mv_now, mv_25 = p_now * sh_now / 1e9, p_25 * sh_25 / 1e9
     put("mv_now", f"{mv_now:,.0f}")
-    put("mv_25", f"{mv_25:,.0f}")
     put("price_now", f"{p_now:.2f}")
-    put("mv_chg_pct", f"{100 * (round(mv_now) / round(mv_25) - 1):.0f}")
+    put("px_chg_pct", f"{100 * (p_now / p_25 - 1):.0f}".replace("-", "−"))
     s24, s25 = A(2024, "net_sales"), A(2025, "net_sales")
     np24, np25 = A(2024, "net_profit"), A(2025, "net_profit")
     company = {
@@ -262,7 +353,7 @@ def main():
             {"label": "Revenue", "value": f"DKK {s25 / 1000:.0f}bn", "note": f"FY25, {100 * (s25 / s24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Net income", "value": f"DKK {np25 / 1000:.0f}bn", "note": f"FY25, {100 * (np25 / np24 - 1):+.1f}% y/y".replace("-", "−")},
             {"label": "Op. margin", "value": f"{A(2025, 'op_margin_pct'):.1f}%", "note": f"FY25, {A(2025, 'op_margin_pct') - A(2024, 'op_margin_pct'):+.1f} pts y/y".replace("-", "−")},
-            {"label": "Market value", "value": f"DKK {mv_now:,.0f}bn", "note": f"at 11 Dec 2026, {100 * (round(mv_now) / round(mv_25) - 1):+.0f}% since end-2025".replace("-", "−")},
+            {"label": "Market value", "value": f"DKK {mv_now:,.0f}bn", "note": f"11 Dec 2026 buy-back price; share price {100 * (p_now / p_25 - 1):+.0f}% since end-2025".replace("-", "−")},
         ],
         "revenue": {"labels": ["FY21", "FY25"], "values": [round(A(y, "net_sales") / 1000, 1) for y in years],
                     "range": f"DKK {A(2021, 'net_sales') / 1000:.0f}bn to DKK {A(2025, 'net_sales') / 1000:.0f}bn"},

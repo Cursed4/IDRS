@@ -154,7 +154,7 @@ def balance_2026q3(path):
             continue
         seen[lab] = seen.get(lab, 0) + 1
         key = lab if seen[lab] == 1 else lab + " (2)"
-        d[key] = num(r[1])
+        d[key] = round(float(r[1]) / 1e6)  # whole kroner -> DKK million
     return d
 
 
@@ -224,6 +224,32 @@ AR = [
     (2024, "obesity_sales_growth_cer_pct", 57, "Annual Report 2024", 33),
     (2025, "obesity_sales_growth_cer_pct", 31, "Annual Report 2025", 15),
     (2025, "diabetes_value_share_pct", 30.1, "Annual Report 2025", 15),
+    (2024, "gross_margin_pct", 84.7, "Annual Report 2025", 8), (2025, "gross_margin_pct", 81.0, "Annual Report 2025", 8),
+    (2021, "intangible_purchases", 1050, "Annual Report 2025", 8), (2022, "intangible_purchases", 2607, "Annual Report 2025", 8),
+    (2023, "intangible_purchases", 13090, "Annual Report 2025", 8), (2024, "intangible_purchases", 4145, "Annual Report 2025", 8),
+    (2025, "intangible_purchases", 29973, "Annual Report 2025", 8),
+    # patients reached (volume divided by the annual dose per patient; Annual Report 2025 p56 accounting policy)
+    (2021, "patients_total_m", 34.9, "Annual Report 2025", 8), (2022, "patients_total_m", 36.9, "Annual Report 2025", 8),
+    (2023, "patients_total_m", 41.6, "Annual Report 2025", 8), (2024, "patients_total_m", 45.2, "Annual Report 2025", 8),
+    (2025, "patients_total_m", 45.6, "Annual Report 2025", 8),
+    (2022, "patients_obesity_m", 0.6, "Annual Report 2024", 75), (2023, "patients_obesity_m", 1.1, "Annual Report 2024", 75),
+    (2024, "patients_obesity_m", 2.2, "Annual Report 2024", 75),
+    (2022, "patients_diabetes_m", 36.3, "Annual Report 2024", 75), (2023, "patients_diabetes_m", 40.5, "Annual Report 2024", 75),
+    (2024, "patients_diabetes_m", 43.0, "Annual Report 2024", 75),
+    (2025, "patients_obesity_growth_pct", 64, "Annual Report 2025", 52),
+    (2025, "patients_diabetes_growth_pct", -2, "Annual Report 2025", 52),
+    (2025, "diabetes_sales_growth_cer_pct", 4, "Annual Report 2025", 15),
+    # Catalent fill-finish sites (note 5.3): final purchase price allocation
+    (2024, "catalent_purchase_price", 82743, "Annual Report 2025", 111),
+    (2024, "catalent_cash_consideration", 82146, "Annual Report 2025", 111),
+    (2024, "catalent_ppe", 24839, "Annual Report 2025", 111),
+    (2024, "catalent_goodwill", 15293, "Annual Report 2025", 111),
+    (2024, "catalent_auc", 6104, "Annual Report 2025", 96),
+    # transfers out of assets under construction into plant in use (note 3.3)
+    (2024, "auc_transfers_out", 6453, "Annual Report 2025", 96), (2025, "auc_transfers_out", 6613, "Annual Report 2025", 96),
+    # ROIC denominator components (intangible assets including goodwill)
+    (2023, "intangibles_incl_goodwill", 60406, "Annual Report 2023", 84),
+    (2025, "intangibles_incl_goodwill", 130053, "Annual Report 2025", 117),
     (2025, "diabetes_value_share_change_pts", -3.6, "Annual Report 2025", 15),
     (2025, "glp1_diabetes_value_share_pct", 45.8, "Annual Report 2025", 15),
 ]
@@ -239,6 +265,11 @@ PRES = [
     ("2026", "guidance_capex_dkk_bn_feb", 55, "Full year 2025 investor presentation", 18),
     ("2026", "guidance_capex_dkk_bn_nov", 50, "Q3 2026 investor presentation", 14),
     # slide 88: weekly injectable GLP-1 diabetes sales, H1 2026 against H1 2025; price decline in early-LoE markets
+    ("2026-9M", "adj_sales_growth_dkk_pct", 0.2, "Q3 2026 financial workbook (Performance highlights)", 0),
+    ("2026-9M", "adj_sales_growth_cer_pct", 2.4, "Q3 2026 financial workbook (Performance highlights)", 0),
+    ("2026-9M", "adj_obesity_growth_cer_pct", 20, "Q3 2026 financial workbook (Sales IFRS reconciliation - YTD)", 0),
+    ("2026", "guidance_adj_sales_growth_cer_low_pct_aug", -6, "Q3 2026 investor presentation", 14),
+    ("2026", "guidance_adj_sales_growth_cer_high_pct_aug", 0, "Q3 2026 investor presentation", 14),
     ("2026-H1", "early_loe_markets_sales_growth_pct", -15, "Q3 2026 investor presentation", 88),
     ("2026-H1", "late_loe_markets_sales_growth_pct", 32, "Q3 2026 investor presentation", 88),
     ("2026", "early_loe_price_decline_low_pct", -50, "Q3 2026 investor presentation", 88),
@@ -262,6 +293,8 @@ def ar_checks(ar):
         assert abs(r - ar[(y, "roic_pct")]) < 0.051, (y, r)
         m = 100 * ar[(y, "ebit")] / ar[(y, "net_sales")]
         assert abs(m - ar[(y, "op_margin_pct")]) < 0.051, (y, m)
+    # all 2024 acquisitions = Catalent cash consideration - cash acquired (664) + another site (681), note 5.3
+    assert ar[(2024, "catalent_cash_consideration")] - 664 + 681 == ar[(2024, "acquisitions")]
     for y in (2023, 2024, 2025):
         assert ar[(y, "gross_sales")] - ar[(y, "us_deductions")] - ar[(y, "nonus_deductions")] == ar[(y, "net_sales")], y
 
@@ -316,6 +349,26 @@ def main():
         for per, it, v, doc, pg in PRES:
             unit = "%" if it.endswith("_pct") or "_pct_" in it else ("DKK billion" if "dkk_bn" in it else "million units")
             w.writerow([per, it, v, unit, doc, pg])
+    # 2025 sales by product (full-year sheet of the Q4 2025 workbook)
+    wbp = openpyxl.load_workbook(paths["q4_2025_wb.xlsx"], data_only=True)
+    prod = {}
+    for r in wbp["Sales - YTD"].iter_rows(values_only=True):
+        lab = norm(r[2] or r[1] or r[0])
+        if lab in ("Ozempic", "Victoza", "Rybelsus", "Wegovy", "Saxenda", "Total sales") and lab not in prod:
+            prod[lab] = (num(r[3]), num(r[4]), num(r[5]))
+    with open(os.path.join(OUT, "products_2025.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["product", "total_dkk_m", "us_operations_dkk_m", "international_operations_dkk_m"])
+        for k, v in prod.items():
+            w.writerow([k, *v])
+    assert prod["Total sales"][0] == ar[(2025, "net_sales")]
+    wb = openpyxl.load_workbook(paths["q3_2026_wb.xlsx"], data_only=True)
+    for r in wb["Performance highlights"].iter_rows(values_only=True):
+        if norm(r[0]) == "Adjusted net sales":
+            assert round(100 * r[5], 1) == 0.2 and round(100 * r[6], 1) == 2.4, r
+    for r in wb["Sales IFRS reconciliation - YTD"].iter_rows(values_only=True):
+        if norm(r[0]) == "Total Obesity":
+            assert round(100 * r[10]) == 20, r
     bb = buyback()
     with open(os.path.join(OUT, "share_price.csv"), "w", newline="") as f:
         w = csv.writer(f)
