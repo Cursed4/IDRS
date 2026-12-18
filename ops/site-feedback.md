@@ -421,3 +421,6 @@ Asked for by more than one reviewer (rounds 13 and 14):
 
 ## Maersk round 2 (run 37)
 - Designer (second time): tables at 320px hide middle years that the text quotes; a right-aligned numeric column next to a left-aligned text column has no gap (fixed on this page by right-aligning both); body measure about 83-93 characters at desktop widths is long for 18px Spectral; two 28px headings stack where a section opens with a chart (a framing sentence between them helps).
+
+## Maersk round 3 (run 37)
+- Designer: a lead chart whose scale is set by a second series can bury the series the forecast is about; pages are "written to be checked more than to be read" (density); tables still hide a middle year at 320px.

@@ -173,6 +173,7 @@ v["q4_hi"] = f"{rep['guid_nov_ebit_hi'] - u9 / 1000:.1f}"
 v["sens_rate"] = f"{rep['sens_rate_bn']:.1f}"
 v["sens_vol"] = f"{rep['sens_vol_bn']:.2f}"
 v["sens_bunker"] = f"{rep['sens_bunker_bn']:.1f}"
+v["sens_rate_nov"], v["sens_vol_nov"], v["sens_bunker_nov"] = f"{rep['sens_rate_nov_bn']:.1f}", f"{rep['sens_vol_nov_bn']:.2f}", f"{rep['sens_bunker_nov_bn']:.1f}"
 v["dep_change"] = n0(rep["dep_change_2026"])
 
 # ------------------------------------------------------------------ segments by year
@@ -358,19 +359,27 @@ v["te_jv_2025"] = n0(yr(ser("Terminals", "Result from joint ventures", "Share of
 v["cap_avg_2025q4_m"] = f"{cap['2025-Q4'] / 1000:.1f}"
 
 # ------------------------------------------------------------------ the test: Ocean profit per loaded container
-PLINE = 450   # $400 on the 2021-25 basis plus about $53 of 2026-27's lower depreciation, rounded up
+PLINE = 450   # the test line, on the 2026-27 depreciation basis (vessel lives of 25 years)
+OLDLINE = 400  # the same line on the earlier basis (20 years): 450 less about $53, rounded
+
+
+def L(q):
+    """The line that applies to a quarter, like for like: $400 before 2026, $450 from 2026."""
+    return OLDLINE if q < "2026-Q1" else PLINE
+
+
 v["pline"] = n0(PLINE)
 v["pline_old"] = "400"
 pruns, cur = [], []
 for q in QS:
-    if EPF[q] >= PLINE:
+    if EPF[q] >= L(q):
         cur.append(q)
     elif cur:
         pruns.append(cur)
         cur = []
 if cur:
     pruns.append(cur)
-assert [r_[0] for r_ in pruns] == ["2021-Q1", "2024-Q3", "2026-Q3"] and pruns[0][-1] == "2023-Q1", pruns
+assert [r_[0] for r_ in pruns] == ["2021-Q1", "2024-Q3", "2026-Q3"] and pruns[0][-1] == "2023-Q2", pruns
 v["prun1"], v["prun2"], v["prun3"] = (f"{r_[0]} to {r_[-1]}" if len(r_) > 1 else r_[0] for r_ in pruns)
 for i, r_ in enumerate(pruns[:2], 1):
     pk = max(r_, key=lambda q: EPF[q])
@@ -379,41 +388,42 @@ for i, r_ in enumerate(pruns[:2], 1):
         q_ = QS[QS.index(pk) + k_]
         v[f"ppk{i}_plus{k_}_q"], v[f"ppk{i}_plus{k_}"] = q_, ("\u2212$" + n0(-EPF[q_])) if EPF[q_] < 0 else "$" + n0(EPF[q_])
 assert v["ppk1_q"] == "2022-Q3" and v["ppk2_q"] == "2024-Q3"
-assert EPF[QS[QS.index("2022-Q3") + 4]] < PLINE and EPF[QS[QS.index("2024-Q3") + 4]] < PLINE
-assert EPF[QS[QS.index("2022-Q3") + 3]] < PLINE and EPF[QS[QS.index("2024-Q3") + 3]] < PLINE  # three quarters on, both below
+assert EPF[QS[QS.index("2022-Q3") + 4]] < OLDLINE and EPF[QS[QS.index("2024-Q3") + 4]] < OLDLINE
+assert EPF[QS[QS.index("2022-Q3") + 3]] >= OLDLINE and EPF[QS[QS.index("2024-Q3") + 2]] < OLDLINE  # Covid: not yet at three
 # base rate: every quarter at or above the line, and profit per container four quarters later
 base = []
 for q in QS:
-    if EPF[q] >= PLINE and QS.index(q) + 4 < len(QS):
+    if EPF[q] >= L(q) and QS.index(q) + 4 < len(QS):
         q4 = QS[QS.index(q) + 4]
         base.append((q, EPF[q], q4, EPF[q4]))
 v["base_n"] = str(len(base))
-v["base_below"] = str(sum(1 for b_ in base if b_[3] < PLINE))
+v["base_below"] = str(sum(1 for b_ in base if b_[3] < L(b_[2])))
 after_peak = [b_ for b_ in base if b_[0] >= "2022-Q3"]
 v["base_after_n"] = str(len(after_peak))
-v["base_after_below"] = str(sum(1 for b_ in after_peak if b_[3] < PLINE))
-assert v["base_after_below"] == v["base_after_n"] == "5"
+v["base_after_below"] = str(sum(1 for b_ in after_peak if b_[3] < L(b_[2])))
+assert v["base_after_below"] == v["base_after_n"] == "6"
 before_peak = [b_ for b_ in base if b_[0] < "2022-Q3"]
 v["base_before_n"] = str(len(before_peak))
-v["base_before_below"] = str(sum(1 for b_ in before_peak if b_[3] < PLINE))
-bt = ["| Quarter at or above $" + n0(PLINE) + " | Profit per container | Four quarters later | Profit then |",
+v["base_before_below"] = str(sum(1 for b_ in before_peak if b_[3] < L(b_[2])))
+bt = ["| Quarter at or above $" + n0(OLDLINE) + " | Profit per container | Four quarters later | Profit then |",
       "|---|---:|---:|---:|"]
 for q, e_, q4, e4 in base:
-    bt.append(f"| {q[5:]} {q[:4]} | ${n0(e_)} | {q4[5:]} {q4[:4]} | {'$' + n0(e4) if e4 >= 0 else chr(8722) + '$' + n0(-e4)} |")
+    pk_mark = " (peak)" if q in ("2022-Q3", "2024-Q3") else ""
+    bt.append(f"| {q[5:]} {q[:4]}{pk_mark} | ${n0(e_)} | {q4[5:]} {q4[:4]} | {'$' + n0(e4) if e4 >= 0 else chr(8722) + '$' + n0(-e4)} |")
 v["table_base"] = "\n".join(bt)
 write_csv("chart_base_rate.csv", ["quarter_at_or_above_line", "ocean_ebit_per_ffe_usd", "four_quarters_later",
                                    "ocean_ebit_per_ffe_four_quarters_later_usd"],
           [[q, f"{e_}", q4, f"{e4}"] for q, e_, q4, e4 in base])
 with open(os.path.join(DATA, "chart_quarterly.csv"), newline="", encoding="utf-8") as f:
     cq = list(csv.reader(f))
-write_csv("chart_quarterly.csv", cq[0] + ["forecast_line_usd_per_ffe"], [r_ + [str(PLINE)] for r_ in cq[1:]])
+write_csv("chart_quarterly.csv", cq[0] + ["forecast_line_usd_per_ffe"], [r_ + [str(L(r_[0]))] for r_ in cq[1:]])
 # from the FIRST quarter of each earlier spell, five quarters on (the test quarter is five after Q3 2026)
 v["first5_1_q"], v["first5_1"] = "2022-Q2", n0(EPF["2022-Q2"])
 v["first5_2_q"], v["first5_2"] = "2025-Q4", ("\u2212$" + n0(-EPF["2025-Q4"])) if EPF["2025-Q4"] < 0 else "$" + n0(EPF["2025-Q4"])
 assert pruns[0][0] == "2021-Q1" and QS[QS.index("2021-Q1") + 5] == "2022-Q2" and QS[QS.index("2024-Q3") + 5] == "2025-Q4"
 # the Red Sea case: closed through 2025, profit per container below the line two quarters after its peak
 v["rs_plus2_q"], v["rs_plus2"] = "2025-Q1", n0(EPF["2025-Q1"])
-assert EPF["2025-Q1"] < PLINE
+assert EPF["2025-Q1"] < OLDLINE
 # fourth quarters below third quarters, 2022-2025
 v["q4_below_q3"] = str(sum(1 for y in ("2022", "2023", "2024", "2025") if EPF[y + "-Q4"] < EPF[y + "-Q3"]))
 assert v["q4_below_q3"] == "4"
@@ -426,14 +436,36 @@ for _ in range(5):
     proj = c0 + c1 * proj
 v["ar1_5q"] = n0(proj)
 # companion reading on the rate: the loaded rate at which the since-2023 fit gives the line
-v["rate_at_line"] = n0((PLINE - a23) / b23)
+v["rate_at_line"] = n0((OLDLINE - a23) / b23)   # the fit is on the earlier basis, so use the $400 line
+# the AR(1) benchmark from other start years
+ar = {}
+for y0 in ("2020", "2021", "2022", "2023", "2024"):
+    Qb = [q for q in QS if q >= y0 + "-Q1"]
+    c0_, c1_ = ols([epf[q] for q in Qb[:-1]], [epf[q] for q in Qb[1:]])
+    pr = epf["2026-Q3"]
+    for _ in range(5):
+        pr = c0_ + c1_ * pr
+    ar[y0] = pr
+v["ar1_min"], v["ar1_max"] = n0(min(ar.values())), n0(max(ar.values()))
+v["ar1_n_fail"] = str(sum(1 for x in ar.values() if x >= PLINE))
+v["ar1_from22"] = ", ".join(f"{y}: ${n0(ar[y])}" for y in ("2022", "2023", "2024"))
+assert all(ar[y] < PLINE for y in ("2022", "2023", "2024"))
 # calm quarters on this measure since Q3 2023 (after the Covid spell ended), Q3 2023 to Q2 2026 outside the Red Sea spell
-calm_p = [q for q in QS if "2023-Q3" <= q <= "2026-Q2" and EPF[q] < PLINE]
+calm_p = [q for q in QS if "2023-Q3" <= q <= "2026-Q2" and EPF[q] < L(q)]
 v["pcalm_n"] = str(len(calm_p))
 v["pcalm_max"], v["pcalm_max_q"] = n0(max(EPF[q] for q in calm_p)), max(calm_p, key=lambda q: EPF[q])
 v["pcalm_mean"] = n0(st.mean([EPF[q] for q in calm_p]))
 v["epf_2025_mean"] = n0(yr(oc_ebit, "2025") / yr(vol, "2025") * 1000)   # annual EBIT over annual loaded volume
-assert all(EPF[q] < PLINE for q in QS if q.startswith("2025"))
+assert all(EPF[q] < OLDLINE for q in QS if q.startswith("2025"))
+v["q4_below_q3_all"] = str(sum(1 for y in ("2020", "2021", "2022", "2023", "2024", "2025") if EPF[y + "-Q4"] < EPF[y + "-Q3"]))
+assert v["q4_below_q3_all"] == "4"
+# Logistics: the return on the capital added since 2021
+d_e = yr(ls_ebit, "2025") - yr(ls_ebit, "2021")
+d_ic = ser("Logistics & Services", "Invested capital")["2025-Q4"] - ser("Logistics & Services", "Invested capital")["2021-Q4"]
+v["ls_d_ebit"], v["ls_d_ic"], v["ls_inc_ret"] = n0(d_e), b1(d_ic), f"{100 * d_e / d_ic:.1f}"
+v["dr_oc"], v["dr_ls"] = f"{rep['disc_rate_ocean_pretax_2025']:.1f}", f"{rep['disc_rate_ls_pretax_2025']:.1f}"
+v["hr_25"], v["hr_24"] = f"{rep['ocean_headroom_2025']:.1f}", f"{rep['ocean_headroom_2024']:.1f}"
+v["te_rev_108"] = n0(rep["te_reversal_q3_2025"])
 # what the line means in dollars: line x the average loaded volume of the last four quarters
 vol4 = st.mean([vol[q] for q in QS[-4:]])
 v["pline_q_bn"] = f"{PLINE * vol4 * 1000 / 1e9:.1f}"
