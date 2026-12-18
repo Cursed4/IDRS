@@ -735,10 +735,6 @@ def write_csv(name, header, rws):
         w.writerows(rws)
 
 
-write_csv("chart_trade_share.csv", ["year", "world_excluding_china", "world", "china"],
-          [[y, f"{T[y]['excn']:.4f}", f"{T[y]['world']:.4f}", f"{T[y]['china']:.4f}"] for y in YEARS])
-write_csv("chart_goods_services.csv", ["year", "goods_excluding_china", "services_excluding_china"],
-          [[y, f"{T[y]['goods_excn']:.4f}", f"{T[y]['serv_excn']:.4f}"] for y in YEARS])
 write_csv("chart_world.csv", ["year", "volume_2015_prices", "value_current_prices"],
           [[y, f"{WV[y]:.4f}", f"{WS[y]:.4f}"] for y in WY])
 write_csv("table_windows.csv", ["series_pct_of_gdp", "average_2006_2008", "average_2022_2024"], WIN_ROWS)

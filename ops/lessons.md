@@ -69,6 +69,9 @@
 - The lead chart on a phone: the plot should start by about 560px at 390 wide. A two-line title, a three-line subtitle and a second row of bar labels pushed it to 628px.
 
 ## Analysis mistakes to avoid
+- **"Without X" must remove trade with X too.** Subtracting a country's own exports and imports from a world total still leaves every partner's trade with it. For "the rest of the world", subtract twice its flows (or use bilateral data). All three analytical reviewers of world-trade round 6 found this; the headline ("the goods fall is all China's") did not survive it.
+- **A trade-to-GDP size line must separate size from income**: log GDP alone mixes population with GDP per head (round-6 economist). Fit log population and log GDP per head, or say why not.
+- **A three-year window that includes a price spike (2008, 2022) can carry a claim the end year does not.** Give the latest single year beside every window figure in a title or headline, and check other windows (one year either side).
 - **Use one comparison window for every series on a page.** If the total is defended with three-year averages because the end year was a price peak, measure goods, services and every part on the same averages. Round 4 of world-trade marked down a page that used averages for the total and the 2008 peak for goods (on averages goods had not fallen at all).
 - **A world aggregate at constant prices can hide opposite moves**: the World Bank's world volume share was flat because measured economies rose and its estimate for China fell. Split any aggregate that includes estimates into its measured and estimated parts before building a claim on it.
 - **A disproof test must be able to fail in its window and in both directions.** Check what the latest preliminary data already say (2025 was in), add an upper line when the claim is "flat", and do not give a recession an escape clause unless the page says why.

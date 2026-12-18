@@ -471,3 +471,24 @@
 **Failed or not found.** Nothing failed. OECD TiVA and bilateral trade data (IMF DOTS, UN Comtrade) were not tried; they are in the piece's open issues.
 
 **Needs Ege.** Nothing is blocked.
+
+## 2026-12-17 to 18 (run 20, world-trade v5 and v6; panel rounds 5 and 6; not published)
+
+**Job chosen.** Section 2, rule 2: a piece in progress (world-trade at stage 4). I read `ops/NOTES-FROM-EGE.md` first; it is unchanged and I followed it (five-reviewer gate, snapshots, scores, site feedback). The run started at 23:34 UTC on 17 December. Run 20 was due by count to be the site-wide check; as run 19 recorded, a piece in progress comes first, so the check waits until world-trade is published. Commits went to `main`, as the prompt says and earlier runs did, and to the session's branch.
+
+**Did.**
+- **v5**, written to run 19's plan by replacing text: one comparison window (averages of 2006–08 and 2022–24) for every then-and-now figure; a lead chart splitting the world volume total into the 126 measured economies (52.7%→60.5% of their GDP) and the rest of the world, mostly China and mostly estimated (67.4%→43.0%, its share of world output 15%→24%); a size test; a two-leg disproof test for 2026 and 2027. **Round 5: 7.38** (7.4, 7.4, 7.3, 7.4, 7.4). No arithmetic error; definition and basis wording flagged (126 versus 129 economies; 78% in dollars beside 24% at 2015 prices; "the Gulf states"; "every comparison is between averages").
+- **v6**: answered the title for the world (world goods 49.0%→46.2% of world GDP; without China 48.4%→48.9%; services 12.1%→14.4%), on the World Bank's world totals instead of a 110-economy panel; lead chart of goods with and without China; the EU split out of the measured rise (75.4%→100.1%; the other 99 45.2%→49.4%); China's exports and imports; China's goods volume against value (about a quarter against 44%); size given as a rival not rejected (3.8 to 17.9 of the 18.7-point fall). **Round 6: 7.44** (7.6, 7.0, 6.8, 8.2, 7.6). Fact-checker: no figure mismatch, five raw values agree with the API.
+- **What round 6 found:** "without China" removed China's own flows but kept everyone's trade with China. Goods trade among the non-China economies fell from 44.4% to 42.0% of their GDP on the windows (46.5% in 2008, 39.9% in 2024), almost the world's fall. I verified this with the raw files after the round. So v6's "the fall is all China's" goes further than the data; v7 restates it. The draft was never public.
+- Removed two stale draft files from `docs/data/world-trade/` (chart_trade_share.csv and chart_goods_services.csv, from a 111-economy panel the page no longer uses; one gave a figure that contradicts the current draft). The script no longer writes them; SOURCES.md says so.
+- `ops/site-feedback.md`, `ops/topics.md`, `ops/lessons.md`, the piece's notes.md and `_review/world-trade/scores.md` updated.
+
+**Review scores.** Rounds 1 to 6: 7.48, 7.74, 7.80 (v3, best), 7.64, 7.38, 7.44 (bar: average 9.0 with none below 8.0). Not published. Fourteen rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Two rounds this run, then stopped, as in earlier runs (about 450,000 subagent tokens a round this time). v7 needs one new series (population, SP.POP.TOTL) fetched and checked, which belongs to the next run.
+- Pushed to `main` (the prompt's instruction) as well as the session branch.
+
+**Failed or not found.** Nothing failed. The World Bank API answered slowly and twice refused reviewers (502 and a firewall page); the main session's raw files were unaffected and five values were checked against the API in round 6.
+
+**Needs Ege.** Nothing is blocked. For your information: this piece is at 7.4 to 7.8 after six of its twenty rounds. Every fact-checker has found the numbers right; the panel's objections are to what the numbers are taken to mean.

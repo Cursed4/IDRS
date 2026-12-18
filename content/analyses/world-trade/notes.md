@@ -19,7 +19,10 @@ World Bank WDI through the API, read 17 December 2026 (series last updated 16 De
 - Round 2 (finance, economist): "outside China" includes trade with China. China's own trade rose from 4.8% to 8.2% of the others' GDP, so trade among the rest, net of China, fell about 4 points. The claim now says the rest trades about as much, but more of it with China.
 - The weight/own-share split of China's part depends on the order of decomposition (round 1, all analytical reviewers); only China's total is quoted, as a range over the two orders.
 
+- Run 20 (rounds 5 and 6): v5 split the world volume total into 126 measured economies and an estimated rest (mostly China); v6 answered the title for the world (goods 49.0→46.2, without China 48.4→48.9). Round 6 showed that "without China" still counts trade with China: goods trade among the non-China economies fell 44.4→42.0 on the windows (46.5 in 2008, 39.9 in 2024), and their goods trade with China rose 3.9→6.9% of their GDP. The goods claim must be restated. The size test with log GDP alone mixes income with size; with population, 2008 may be China's outlier year.
+
 ## Open issues
+0. v7 plan: see ops/current.md.
 1. Test the China hypothesis with OECD TiVA (domestic value added in China's exports; foreign value added in its final demand). Check access first.
 2. Disproof test (v3 lines): trade outside China below 55.8% of GDP in both 2025 and 2026, or at constant prices without Ireland below 57.7% in both. Check when the WDI has 2025 and 2026 for every panel economy (2025 was incomplete on 17 Dec 2026).
 3. Bilateral data (IMF DOTS or UN Comtrade) would replace the mirror approximation of trade with China. Check free access first.

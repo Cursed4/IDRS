@@ -111,3 +111,23 @@ Main points:
 - **Finance:** the China leg (above 42%) would be triggered by an export boom that fits the hypothesis; use imports. China exports 32.1→20.4 (2008→2024), imports 24.6→17.5; 2025 21.1 and 16.9.
 - **Economist:** the disproof line needs a 2.4-point fall; a US-only tariff shock would move the group by under a point; say what a rebase of constant prices does (2008 prices 58.5→68.4; 2023 prices 53.2→61.2: the rise survives).
 - **Designer:** 2008 labels collide with lines; shade the two windows; draw the 58.0% line; h3 headings directly over longer chart titles; table headers break at 320 ("2006–/08"); chart 2's title ("moved with prices around its pre-crisis level") contradicts the averages (+3.7).
+
+## Round 6 (17–18 December 2026, run 20, v6)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.0 |
+| Sceptical academic economist | 6.8 |
+| Fact-checker | 8.2 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.44** |
+
+Not published. v6 answered the title for the world (world goods 49.0→46.2% of world GDP; without China 48.4→48.9), led with a goods chart, split the EU out, showed China's exports and imports and its goods volume, and gave size as an unrejected rival (3.8 to 17.9 of 18.7 points). Fact-checker: about 45 figures recomputed, five raw values checked against the API, **no figure mismatch**; citations exist as described. Wording beyond the data: "two years in a row of the largest fall" (60.4 − 2.4 = 58.0 lands on the line; unrounded 57.96); "more than doubled" is true in dollars (6.3→17.2 on the windows) but only 2.00× at 2015 prices; "a little over a quarter" is the US in volume (25.0% is its value figure); lead title "the same share of output as in 2006–08" holds on the windows only (2024: 46.6 against 48.4; the 2022 spike, 52.6, lifts 2022–24).
+
+Main points:
+- **Tutor, finance, economist (all three, independently):** "without China" removes China's own flows but keeps everyone's trade *with* China. Goods trade among the non-China economies (world less twice China's goods, over world GDP less China's) fell from **44.4% to 42.0%** on the windows (46.5 in 2008, 39.9 in 2024), almost the world's −2.8; the others' goods trade with China rose from 3.9% to 6.9% of their GDP. "The fall is all China's" does not survive; restate as: the others trade fewer goods with each other and more with China, and services grew. The 2024 value (39.9) is already below the 43.0 disproof line if the line were set on that measure.
+- **Economist:** the size test treats income as size. With log population and log GDP per head as separate regressors, moving China gives 46.7–68.5% (size explains nothing on the 2024 fits); on population alone China's predicted ratio is about 27–32% in both years, so 2008 was the outlier and 2024 a return towards normal. Needs SP.POP.TOTL (to fetch). Median economy outside China lost 2.7 points of goods/GDP; 54% fell. About two-thirds of the measured +7.8 is the EU (without Ireland 73.9→95.0).
+- **Finance:** the fragmentation rival (rerouting through connector economies) predicts rising ratios outside China, so rising ratios do not reject it; needs bilateral data. The test resolves only in 2028 and on an aggregate only IDRS computes; report the 2025 early reading and name a series a reader can follow monthly (CPB World Trade Monitor; China customs), both new data. Window choice: 2005–07 gives 46.1, 2011–13 49.7, 2023–24 47.1 for goods without China: say "level within about ±2 points".
+- **Tutor:** the US fell in value (28.3→25.6) while rising in volume; Indonesia 56.7→43.3 in value: "not a price effect" is true for the panel only. The strongest objection (2008 as base) is too easy; use trade with China or the estimates.
+- **Designer:** the lead chart shows no window averages, so its 2024 end label (46.6) reads as a fall against a title that says "the same"; draw the averages; h3 subheads sit directly over longer chart titles; band labels vanish on phones; China chart y-axis starts at 15%; China chart alt text names one window; the rail says "All 11 files" with two stale files from v4 (chart_goods_services.csv says 43.6% where the page says 46.6%) — removed after the round.

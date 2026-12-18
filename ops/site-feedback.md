@@ -225,3 +225,15 @@ Asked for by more than one reviewer (rounds 2 to 4):
 - A chart whose title quotes a start value should label that point (designers in rounds 2, 3 and 4; tutor). Point labels need a placement that clears the lines.
 - Tables of different widths on one page; a five-column table stretched to 884px reads poorly at 1440 (designers in rounds 2 and 4). Consider `narrow` for tables of five or fewer short columns.
 - At phone widths, h3 subheads (22px) outrank chart titles (21px) and sit tight on the chart's rule (designers in rounds 2, 3 and 4).
+
+## 2026-12-17, world-trade panel, round 5 (run 20)
+- Tutor: impressively disciplined about provenance; prose dense with figures, and three panel counts (126, 111, 110) are hard for a strong 17-year-old to keep apart.
+- Finance professional: clearly reproducible, sources disciplined, the four-part strip honest.
+- Economist: serious, transparent, reproducible, well above typical commentary; must resist making every result a tidy causal story.
+- Fact-checker: sourcing discipline strong; numbers unusually clean.
+- Designer: serious and coherent; the top third repeats the same numbers (standfirst, lead title, strip, short answer).
+
+Asked for by more than one reviewer (round 5):
+- Point labels at 2008 collide with lines at every width (designer, tutor, economist, finance). Same request as rounds 1 to 4: a shared placement rule in site.js that clears neighbouring segments. For the site-wide check.
+- Screen-reader text must name only the series drawn (designer, economist, finance, fact-checker; a stale alt text). A build check that the alt text's series match the chart's could catch it.
+- Table headers such as "2006–08" break at 320px (designer); `white-space: nowrap` on numeric column headers in site.css.
