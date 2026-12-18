@@ -214,4 +214,4 @@
 - **Prefix matching on workbook labels bites**: "Underlying EBIT" also matches "Underlying EBITDA". Match exact labels for anything quoted.
 - **A forecast of mean reversion is cheap to pass**: four economists in eight rounds said so whatever the threshold. State the base rate (here "even odds" from two spells) in the strip and score a pass on markers that separate the mechanism from its rivals (volumes for demand, the rate for costs), set before the result.
 - **When reverting a chart, revert its caption, alt text and rail note too**: v6 kept "drawn to Q4 2027" after the axis was cut back to Q3 2026, and three reviewers found it.
-- Eight rounds: 7.62, 7.80, 7.94, 8.04 (blocked: mixed bases), 7.90, 7.90, 7.86, round 8 in `_review/maersk/scores.md`. The scores moved within 0.4 from round 2 on; designer and economist were the low scorers throughout.
+- Eight rounds: 7.62, 7.80, 7.94, 8.04 (blocked: mixed bases), 7.90, 7.90, 7.86, 7.96 (blocked: mixed bases again). v6 published under the eight-round rule. The scores moved within 0.4 from round 2 on; designer and economist were the low scorers throughout.
