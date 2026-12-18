@@ -317,3 +317,12 @@ Asked for by more than one reviewer (rounds 13 and 14):
 ## Round 16 (run 25, world-trade v16)
 - Designer: a context series should be drawn light so it does not outshine the series the claim is about; ratio charts should mark the year a comparison starts; line-end labels can run past the panel at 768–1440 when names exceed about 20 characters; phone bar values vanish at 320px and long category names need horizontal bars below about 480px; every table should carry its own CSV link.
 - All five again praise sourcing and reproducibility; finance: "the weakness is analytical framing, not data handling".
+
+## Round 17 (run 26, world-trade v17)
+- Designer: a subsection heading directly above a chart title that says the same thing inverts the hierarchy (drop it, or give it a different job); phone bar charts lose values at 320 and "%" at 390 and fall back on cryptic short labels: horizontal bars below about 600px (asked again, now in four rounds); lead chart titles should be balanced (`text-wrap: balance`, added to chart titles in run 26).
+- Tutor, finance, fact-checker: unusually disciplined sourcing and testing; finance: "needs to be as strict about deflators as it already is about rounding".
+
+## Round 18 (run 26, world-trade v18)
+- Designer: lead chart title too long (three lines at 1440, five at 390; the plot falls below the first phone screen; the reference's lead title is one line); at 1440 about 170px of empty space above the strip; chart widths differ (lead 806px, others 840px, text 720px); method bullets read "like a referee response"; horizontal phone bars again; end markers overlap when several series end close together.
+- Economist: "over-engineered tests that claim more power than they have"; tutor: "the prose leans on numbers at the expense of explanation". All five again praise sourcing and reproducibility.
+- **Asked for by more than one reviewer (for the site-wide check):** horizontal bar charts on phones (designer r15–r18); a shorter lead title or a size limit for it (designer r15, r18); end-label and marker collisions on phones (designer r17, r18).

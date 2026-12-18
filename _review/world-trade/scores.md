@@ -349,3 +349,50 @@ Main points:
 - **Economist:** the import unit value index (114.3 → 97.6 over 2013–19) and total import volume (+21.3%) are unused, so "imports fell 0.7%" may hide volume growth; ch. 89 includes ships ($63.8bn of 2025 exports); "ores" includes manufactured metals 72–83; the ratio fell faster in 2005–13, so "since about 2013" is framing; placebo: all other imports (excluding computing and ch. 99) held 27.4% → 26.9% of value added.
 - **Fact-checker words:** "kept growing" (food and fuels peaked in 2022); "flat until 2021" (range $87–121bn); the 2021 car count is in no derived CSV; lead subtitle omits computer parts.
 - **Designer:** the dashed computing line is the most eye-catching and the falling line is below the fold on phones (make computing a light context line; band 2013–19); mark 2013 on the ratio chart; end labels run past the panel at 768–1440; rail lists two near-duplicate ratio files and omits the bar chart and test record; phone bar values vanish at 320; table headings too long at 390.
+
+## Round 17 (18 December 2026, run 26, v17)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.2 |
+| Finance professional | 7.3 |
+| Sceptical academic economist | 7.0 |
+| Fact-checker | 8.6 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.78** |
+
+Not published (below the bar). **Figure mismatches (hard rule; v17 is not a fallback candidate):** the placebo's "fell 6.2% at constant prices" came from rounded levels (24.3, 22.8) the page never showed (unrounded 6.0%; tutor, finance, fact-checker); "46.8% … against 49.1%" compared an unrounded figure with one computed from displayed levels (48.9% like for like); the placebo was described as "every other import … less computing hardware and chapter 99" but also left out medicines (28.0% → 28.1% as described). v17 made the headline group producer goods ($735bn → $645bn, −12.3%; medicines out), added constant prices (imports over the World Bank's MUV index, value added over China's price level: imports −17.0%, value added +62.3%; share 22.2% → 11.3%) and one test at constant prices (fail below a 5% two-year fall; 6 of 19 past spans fail, 5 before 2013, 1 of 11 since).
+
+Main points:
+- **Economist: the 2013 break depends on the deflator.** With China's export unit value index (closer to factory prices) deflating value added, the share fell 42.3% in 2005–13 and 52.8% in 2013–25; only 2 of 8 pre-2013 spans fail. Finance: value added over the GDP deflator is not real manufacturing output; give a sensitivity on export prices.
+- **All analysts: the test still passes under an investment slump; 10 of 11 spans since 2013 pass (a momentum test).** Suggested: relative to other imports (tutor), a condition on investment (finance), composition by chapter (economist: four chapters, 87, 90, 29 and 39, carry $96bn of falls; r = −0.22 between import and export changes by chapter).
+- **Finance and economist: relative prices are an unnamed rival** (MUV over China's export unit value +13.1% 2013–25, +17% 2019–25; expenditure switching passes the test).
+- **Finance: chemicals deflated by the MUV are mostly an oil-price story:** polyethylene import tonnes rose 64% (9.7 → 15.9 Mt) while its unit value fell 33%; the turn in tonnes came after 2019.
+- **Tutor and finance: the placebo deflated food, fuel and ores by a manufactures index**; use tonnes (oil +105%, ore +56%, soya +76%).
+- **Economist: chips back in, 8 of 11 spans since 2013 fail;** the investment figure in the weak-demand reply contradicts the housing objection; iron ore against a building slump does not follow.
+- **Wording:** "Producer goods fell; what China consumes grew" (fuels and ores are inputs); the assembly rival stated backwards (it predicts falling exports; machinery exports rose $746bn → $1,303bn); "computers and parts carry the rise since 2023" names no series ($439bn → $482bn is machinery with computers in); "5 of them before 2013" includes spans ending after 2013.
+- **Designer:** subsection headings repeat the chart titles; bar chart on phones loses values at 320 and "%" at 390, with cryptic short labels; bar title should cover every bar ("every other group grew"); lead plot below the first phone screen (balance the title); "drawn light" should be "dashed"; "24.4%" label sits on the line at 390.
+
+## Round 18 (18 December 2026, run 26, v18)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.3 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.6 |
+| Fact-checker | 8.1 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.84** |
+
+Not published (below the bar). Fact-checker: no figure mismatch (about 75 figures; Comtrade, World Bank and Pink Sheet rows against the sources; CSVs byte-identical). **Rounding against the house rule, found by the designer and the finance reviewer, counted here as a mismatch to be safe (as in round 15), so v18 is not a fallback candidate:** "22.2% … 11.3% … 25.1% … 11.9%: a fall of 48.9% or 52.8%" (from the shares shown 49.1% and 52.6%); "imports −5.9%, value added +8.9%, a fall of 13.7%" (13.6% from the figures shown); designer also: "$735bn → $645bn" beside −12.3% (12.2% from the figures shown). v18 tested on two deflators for value added (price level, China's export unit value): fail if the share at constant prices falls by less than 5% on either; 9 of 19 past spans fail, 4 of 11 since 2013. It dropped the dating of the start, named relative prices as a rival, used tonnes and a dollar placebo with medicines named.
+
+Main points:
+- **Economist, finance: the test fails about a third of the time when the hypothesis holds (4 of 11 since 2013) and passes under an export-led slump, so "a fail would count heavily" is wrong.** Economist: test that weak demand fails: if fixed investment at constant prices grows by X% over 2025–27, these imports must grow by less than half as much. Tutor: a test conditioned on an investment recovery, or tied to the net-trade swing.
+- **Economist: "a dearer renminbi … cancels in both" is false for the export-price deflator** (pass-through below one); the fall on that deflator correlates 0.82 with MUV over China's export unit value across spans (0.60 on the price level). From 2021 to 2025 imports at constant prices fall 23.8% on the MUV, 10.8% on China's import unit value.
+- **Finance, economist: rest the claim openly on 2013–19.** The share fell 19.1% (price level) or 24.5% (export prices) in 2013–19, 36.8% or 37.5% in 2019–25; 63–68% of the log fall is after 2019, when the rivals are strongest. In dollars the split is even (27.1%, 26.8%). Economist: in 2013–19 fixed investment rose 43% in dollars while these imports fell 5.1% (share of investment −34%); 2014–16 was itself a slump; 2016–19 still shows a 9.6% fall at constant prices.
+- **Tutor, finance, economist: computers and parts need their own reason** (export controls cover chips and tools); with them in −5.5%. "Mostly yes" should say: outside semiconductors.
+- **Tutor, fact-checker: the placebo includes chapter 71 (gold, $18.3bn → $118.0bn)**; without it other imports 26.8% → 24.5%. "Everything outside this group, medicines, …" reads as a list of things included.
+- **Tutor, fact-checker: chemicals "much of that is price" is supported only for plastics** (polyethylene $1,535 → $1,033 a tonne, 64% more tonnes, value +10%; nothing for chapter 29). Tutor: show machinery plus vehicles separately at constant prices; scope the chemicals claim to net exports.
+- **Fact-checker:** "producer goods" includes cars ($24bn of the $90bn fall; without cars about −9.6%) and consumer electronics; "every other group grew" holds for the groups shown (the left-out chapters less 71 fell 6.6%); Sources omit TX.UVI.MRCH.XD.WD and list NE.GDI.FTOT.CD, unused; the UVI's base is 2014; "exported 1.10 million and then 8.44 million" lacks years; 8486 covers display-making machines too.
+- **Finance: the assembly reply is weak** (phones and displays could move to Vietnam while EVs and batteries grow): mark untested (needs customs regime or headings 8517, 8541).
+- **Designer:** lead title three lines at 1440, five at 390, plot below the first phone screen; subtitle "…, dashed" reads as if the imports line is dashed; table heading "Exports of the same goods" over a half-imports table, row labels wrap to three lines on phones; ratio chart "25.1%" sits on the line at 390, end markers overlap at 2025, 320 axis shows only 2010 and 2020; method bullets dense; bar chart at 320 loses values (horizontal bars under about 500px).

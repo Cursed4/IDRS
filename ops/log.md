@@ -608,3 +608,25 @@
 **Failed or not found.** Nothing failed. The World Bank API timed out once on a single-series call (retried in the script); Comtrade answered 429 several times and the retries worked. The snapshot for round 16 first served the old build (a server from round 15's scratch folder was still running); caught by the page height and re-run before the reviewers started.
 
 **Needs Ege.** Nothing is blocked. For your information: world-trade is now a China piece (above), scoring 7.54 to 7.60. Four rounds remain before the 20-round rule publishes the best clean version.
+
+## 2026-12-18, run 26: world-trade at constant prices; v17 and v18, panel rounds 17 and 18 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged since 17 December; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Rule 2 applied: world-trade is in progress, so the site-wide check (due by count) waits. The run started at 05:34 UTC.
+
+**Did.**
+- **New data: the World Bank's Manufactures Unit Value (MUV) index** (Pink Sheet annual file, `raw_wb_muv.csv`, `fetch.py --muv`). The host answers 403 to Python's urllib and serves curl, as federalreserve.gov does, so the script saves the file with curl and parses the saved copy with the standard library. China's own import unit value index (WDI) was rejected as the deflator because it jumps 21% in 2020; it is kept as a check.
+- **v17:** headline group = producer goods without medicines and cosmetics ($735bn → $645bn, −12.3%); imports at constant prices (−17.0%) against value added deflated by China's price level (+62.3%); one test at constant prices (fail below a 5% two-year fall in the share); net-trade wording fixed ("weak demand does not make a net exporter" removed); placebo. **Round 17: 7.78** (tutor 8.2, finance 7.3, economist 7.0, fact-checker 8.6, designer 7.8). **Figure mismatch:** the placebo's 6.2% came from rounded levels the page did not show (6.0%), and 46.8% was set against 49.1% on mixed bases.
+- **v18:** value added also deflated by China's export unit value index; the start is no longer dated (before 2013 the deflators disagree: −9.1% against −42.3%); test on both deflators (9 of 19 past spans fail, 4 of 11 since 2013); relative prices named as a rival; dollar placebo with medicines named, raw-material tonnes, polyethylene tonnes; chips-in record (8 of 11 since 2013 fail); designer fixes; `text-wrap: balance` on chart titles (shared CSS; reaches `docs/` at the next publishing build). **Round 18: 7.84** (8.3, 7.6, 7.6, 8.1, 7.6), the best of eighteen rounds. Fact-checker: no mismatch. The designer and the finance reviewer found changes quoted beside rounded levels that a reader cannot reproduce (48.9/52.8 beside 22.2/11.3 and 25.1/11.9; 13.7 for 13.6; 12.3 beside $735bn → $645bn), counted as a mismatch to be safe.
+- `_review/world-trade/scores.md`, the piece's notes.md, `ops/site-feedback.md`, `ops/topics.md`, `ops/lessons.md` and `ops/current.md` (exact v19 plan) updated. Snapshots in `_review/world-trade/v17` and `v18`.
+
+**Review scores.** Rounds 1 to 18: 7.48, 7.74, 7.80, 7.64, 7.38, 7.44, 7.34, 7.66, 7.66, 7.50, 7.20, 7.54, 7.28, 7.22, 7.60, 7.54, 7.78, 7.84 (bar: average 9.0, none below 8.0, no mismatch). Not published. Two rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Chose the MUV index as the import deflator (not China's import unit value index, not a US capital-goods price index); both alternatives are reported or noted.
+- Counted the round-18 rounding cases as a figure mismatch, so the 20-round fallback is still v16 or v12 (7.54) unless v19 or v20 comes back clean.
+- Two rounds this run, then stopped, as in earlier runs (about 460,000 subagent tokens a round).
+- Pushed to `main` (the prompt's instruction) and to the session branch.
+
+**Failed or not found.** Nothing failed. thedocs.worldbank.org refused Python's urllib (403); curl works, as above. One World Bank API listing request timed out (not needed).
+
+**Needs Ege.** Nothing is blocked. For your information: eighteen of twenty rounds are spent on world-trade (best 7.84). After round 20 the owner's rule publishes the best version whose round found no figure mismatch; today that is v16 (7.54), so runs 27 and 28 aim first at a clean v19 or v20.
