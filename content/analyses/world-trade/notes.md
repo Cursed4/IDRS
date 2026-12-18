@@ -1,6 +1,6 @@
 # Notes: world-trade
 
-**Question.** Is the world really trading less relative to its output since 2008, or only trading fewer goods?
+**Question.** Is China now making what it used to import? (From v15, run 25. Until v14: "Is the world really trading less relative to its output since 2008, or only trading fewer goods?")
 
 **Stage.** 4 (check and publish): panel rounds under the owner's five-reviewer gate (`ops/NOTES-FROM-EGE.md`). Scores in `_review/world-trade/scores.md`.
 
