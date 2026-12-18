@@ -985,3 +985,28 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** FRED's `fas=eop` parameter was silently ignored (it returned averages); `fam=eop` works. Fixed before any analysis used the files.
 
 **Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches (runs 35 and 39), in `ops/NOTES-FROM-EGE.md`.
+
+## 2026-12-18, run 42: new analysis on remittances and currency falls, eight panel rounds, published under the owner's eight-round rule (v8, 7.96)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0 with none below 7.0, at most 8 rounds, hard rule on figure mismatches; re-read before publishing, unchanged), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 21:34 UTC. Nothing broken (`build.py --check` passed). Lira and gold still wait for Ege (no answer in the notes file). Section 2 rule 4: after run 41's improvement, a new piece; current.md suggested an analysis from the owner's list. Took "Do remittances cushion a country when its currency falls?" and pushed a marker. Run 43 started at 22:34 on "Who paid for the euro area's rate rises" and kept clear; the commits rebased cleanly.
+
+**Did.**
+- **Data (free, primary, fetched 18 December 2026), all from the IMF's public API:** BOP quarterly personal transfers and compensation of employees (credit, US$, 156 economies), ER monthly rates, CPI, WEO GDP in US$ and Russia's real growth, and the IMF working-paper dataset of crypto-based parallel-rate premiums. `analysis/remittances-and-currency-falls/fetch.py`, `analyse.py` (asserts tie the typed table and several sentences to the data), `docs/data/remittances-and-currency-falls/` with SOURCES.md. The World Bank API answered with its firewall page, so its series are not used.
+- **What the data showed.** 46 falls of 20%+ in a year (2008 Q4–2023 Q4) where remittances were ≥2% of GDP. The first idea (migrants send more when the home currency falls) did not survive: outside the nine former Soviet economies the median gap with other economies was about −1 point (16 of 34 faster); in a 76-economy panel the fall component is −2.7% per 10% fall that year. **The result that embarrassed the second idea** (a gap between official and market rates): Egypt fits it, but Nigeria, the only large recipient with a sizeable measured premium, gained less than the median economy when its premium vanished. What did show was the rouble: former Soviet remittances moved 7.8% per 10% rouble fall (7.3 with Russia's real growth held fixed), with a placebo of about zero on 35 other recipients. The household half: purchasing power +9.6% (33 of 43).
+- **Rounds** (details in `_review/remittances-and-currency-falls/scores.md`): 7.54 (blocked), 7.30 (blocked), 7.76 (blocked), 7.90 (blocked), **7.92 (clean)**, 7.78 (forward-test base), **8.00 (met the bar, blocked by Egypt's four-quarter sums added from rounded quarters, $19.54bn for $19.53bn)**, **7.96 (clean)**. Every fact-checker rebuilt the figures with independent code and matched raw rows to the live API.
+- **Published v8** under the owner's rule (the highest-scoring version whose round found no figure that disagrees with the data), with wording and labelling corrections only (listed in scores.md and the revision history; the one figure changed is the effect of a 10% rise, +8.5 → +8.4, which was the per-10%-fall figure with its sign flipped). `build.py` and `--check` pass; no leftover text; page and home rendered at 1440 and 390px with no sideways scroll; it is the home page's lead.
+- **Shared code (build.py):** the home-page order now lets the `run:` number decide first between changes on the same date (before, run 41's same-day revision outranked this run's first publication, against the prompt's "most recently published or substantially revised"). Only the order of the home lead and lists changed.
+- `ops/current.md`, `ops/topics.md` (four new questions), `ops/lessons.md` (IMF API codes, event-window and timing lessons, summary words as figures), `ops/site-feedback.md`, the piece's notes.md.
+
+**Review scores.** 7.54, 7.30, 7.76, 7.90, 7.92, 7.78, 8.00, 7.96. The economist was 6.6–7.8 and the binding score; the fact-checker 7.0–8.6; the tutor reached 8.2 from round 4.
+
+**Decisions taken without asking** (reversible except the publication).
+- Published v8 (7.96) rather than v7 (8.00), because v7's fact-check found two sums that disagree with the data (hard rule), and rather than v5 (7.92, clean), because v8 scored higher.
+- Treated round 6 as blocked although its fact-checker wrote "no figure disagrees": three reviewers showed the forward test's rate and power were computed on the wrong set of falls.
+- Dropped the euro-area aggregate (G163) from the comparison medians, Zimbabwe's rates from 2024 Q1 (unlinked redenomination) and Venezuela's 2026 fall from the forward test (a gap in its rate series); all documented in SOURCES.md.
+- Changed the home-lead tie-break in shared code (above).
+- Pushed to `main` and to the session branch `claude/zen-ritchie-rlilzk`.
+
+**Failed or not found.** api.worldbank.org (firewall error page); cbe.org.eg did not serve its press release to the shell (the IMF's PR 24/69 and 16/501 are cited instead).
+
+**Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches (runs 35 and 39), in `ops/NOTES-FROM-EGE.md`. Third instance of the same pattern this evening: a version met the bar (8.00) and was blocked by a rounding slip of $0.01bn in two sums.
