@@ -1,0 +1,409 @@
+#!/usr/bin/env python3
+"""Maersk company deep dive.
+
+Reads docs/data/maersk/quarterly_figures.csv (Maersk's own quarterly-figures workbooks, written by fetch.py),
+docs/data/maersk/zim_quarterly.csv (ZIM's quarterly press releases, fetch.py --zim) and
+docs/data/maersk/raw_maersk_reports.csv (figures typed from Maersk's annual and interim reports, with pages),
+and writes the chart CSVs next to them, plus values.json and company.json in content/companies/maersk/.
+Python standard library only. Run from the repository root:
+
+    python analysis/maersk/analyse.py
+
+All Maersk figures are IFRS, US dollars, fiscal years ending 31 December. A quarter is taken from the newest
+workbook that contains it, so restated figures replace first reports. FFE = forty-foot equivalent unit
+(one 40-foot container); TEU = twenty-foot equivalent (half an FFE).
+"""
+import csv
+import json
+import math
+import os
+import statistics as st
+
+SLUG = "maersk"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA = os.path.join(ROOT, "docs", "data", SLUG)
+PIECE = os.path.join(ROOT, "content", "companies", SLUG)
+YEARS = ["2021", "2022", "2023", "2024", "2025"]
+EBIT = "Profit before financial items (EBIT)"
+
+v = {}
+
+
+def write_csv(name, header, body):
+    with open(os.path.join(DATA, name), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
+        w.writerows(body)
+
+
+def n0(x):
+    return f"{x:,.0f}"
+
+
+def b1(x_m):  # $ million -> "12.3" (billions, one decimal)
+    return f"{x_m / 1000:.1f}"
+
+
+def corr(a, b):
+    ma, mb = st.mean(a), st.mean(b)
+    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(
+        sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
+
+
+def ols(x, y):
+    mx, my = st.mean(x), st.mean(y)
+    b = sum((a - mx) * (c - my) for a, c in zip(x, y)) / sum((a - mx) ** 2 for a in x)
+    return my - b * mx, b
+
+
+# ------------------------------------------------------------------ load
+with open(os.path.join(DATA, "quarterly_figures.csv"), newline="", encoding="utf-8") as f:
+    raw = list(csv.reader(f))
+QH = raw[0][2:]
+D = {}
+for r in raw[1:]:
+    D.setdefault((r[0], r[1]), {}).update({q: float(x) for q, x in zip(QH, r[2:]) if x})
+
+
+def ser(block, *labels):
+    """Merge every row of a block whose label starts with one of the labels (later workbooks' wording)."""
+    out = {}
+    for (b, l), vals in D.items():
+        if b == block and any(l.startswith(x) for x in labels):
+            for q, x in vals.items():
+                out.setdefault(q, x)
+    return out
+
+
+QS = [q for q in QH if q >= "2020-Q1"]          # 2020-Q1 .. 2026-Q3 (2020 from the Q1 2020 to Q4 2021 workbook)
+QZ = [q for q in QS if q >= "2021-Q1"]          # ZIM comparison from 2021
+LAST = QS[-1]
+assert LAST == "2026-Q3", LAST
+g_rev, g_ebit = ser("Group", "Revenue"), ser("Group", EBIT)
+g_ebitda = ser("Group", "Profit before depreciation")
+g_np = ser("Group", "Profit/loss for the period", "Profit for the period", "Profit/loss for the year")
+oc_rev, oc_ebit = ser("Ocean", "Revenue"), ser("Ocean", EBIT)
+ls_rev, ls_ebit = ser("Logistics & Services", "Revenue"), ser("Logistics & Services", EBIT)
+te_rev, te_ebit = ser("Terminals", "Revenue"), ser("Terminals", EBIT)
+rate = ser("Ocean", "Loaded freight rate")
+vol = ser("Ocean", "Loaded volumes")
+bunker = ser("Ocean", "Bunker costs")
+cap = ser("Ocean", "Average operated fleet capacity")
+for s_ in (g_rev, g_ebit, oc_rev, oc_ebit, ls_rev, ls_ebit, te_rev, te_ebit, rate, vol, bunker):
+    missing = [q for q in QS if q not in s_]
+    assert not missing, missing
+
+# typed figures from the reports (five-year summary, interim Q3 2026, guidance, sensitivities)
+with open(os.path.join(DATA, "raw_maersk_reports.csv"), newline="", encoding="utf-8") as f:
+    rep = {r["item"]: float(r["value"]) for r in csv.DictReader(f)}
+
+
+def yr(s_, y):
+    qs = [q for q in QS if q.startswith(y)]
+    assert len(qs) == 4, (y, qs)
+    return sum(s_[q] for q in qs)
+
+
+def m9(s_, y):
+    return sum(s_[f"{y}-Q{i}"] for i in (1, 2, 3))
+
+
+# the annual sums of the quarters must equal the five-year summary in Annual Report 2025
+for y in YEARS:
+    assert round(yr(g_rev, y)) == rep[f"revenue_{y}"], y
+    assert round(yr(g_ebit, y)) == rep[f"ebit_{y}"], y
+for key, s_ in (("revenue_9m2026", g_rev), ("ebit_9m2026", g_ebit)):
+    assert round(m9(s_, "2026")) == rep[key], key
+
+# ------------------------------------------------------------------ five years of financials
+fin_rows = [
+    ("Revenue", "revenue"), ("EBITDA", "ebitda"), ("Operating profit (EBIT)", "ebit"),
+    ("Profit for the year", "profit"), ("Cash from operations", "cfo"), ("Capital spending (CAPEX)", "capex"),
+    ("Lease repayments", "lease"), ("Free cash flow", "fcf"), ("Net interest-bearing debt, year end", "nibd"),
+]
+# free cash flow is Maersk's own figure (its definition also counts dividends from joint ventures, interest and
+# other items, so it is not CFO less CAPEX less lease repayments)
+tbl = ["| $ billion | " + " | ".join(YEARS) + " |", "|---|" + "---:|" * 5]
+for label, key in fin_rows:
+    tbl.append(f"| {label} | " + " | ".join(b1(rep[f'{key}_{y}']) for y in YEARS) + " |")
+tbl.append("| EBIT margin | " + " | ".join(f"{100 * rep[f'ebit_{y}'] / rep[f'revenue_{y}']:.1f}%" for y in YEARS) + " |")
+v["table_financials"] = "\n".join(tbl)
+for y in YEARS:
+    v[f"rev_{y}"] = b1(rep[f"revenue_{y}"])
+    v[f"ebit_{y}"] = b1(rep[f"ebit_{y}"])
+    v[f"ebitm_{y}"] = f"{100 * rep[f'ebit_{y}'] / rep[f'revenue_{y}']:.1f}"
+    v[f"profit_{y}"] = b1(rep[f"profit_{y}"])
+    v[f"fcf_{y}"] = b1(rep[f"fcf_{y}"])
+v["rev_2025_m"] = n0(rep["revenue_2025"])
+v["rev_2024_m"] = n0(rep["revenue_2024"])
+v["rev_chg_25"] = f"{100 * (rep['revenue_2025'] / rep['revenue_2024'] - 1):.1f}"
+v["profit_chg_25"] = f"{100 * (rep['profit_2025'] / rep['profit_2024'] - 1):.0f}"
+v["ebitm_chg_25"] = f"{100 * rep['ebit_2025'] / rep['revenue_2025'] - 100 * rep['ebit_2024'] / rep['revenue_2024']:.1f}"
+# 9M 2026 against 9M 2025
+nine = ["| $ billion | 9M 2025 | 9M 2026 |", "|---|---:|---:|"]
+for label, key in (("Revenue", "revenue"), ("Operating profit (EBIT)", "ebit"), ("Cash from operations", "cfo"),
+                   ("Free cash flow", "fcf")):
+    nine.append(f"| {label} | {b1(rep[key + '_9m2025'])} | {b1(rep[key + '_9m2026'])} |")
+nine.append(f"| Net interest-bearing debt, 30 September | {b1(rep['nibd_9m2025'])} | {b1(rep['nibd_9m2026'])} |")
+v["table_nine"] = "\n".join(nine)
+for key in ("revenue", "ebit", "cfo", "fcf", "nibd"):
+    v[f"{key}_9m26"] = b1(rep[key + "_9m2026"])
+    v[f"{key}_9m25"] = b1(rep[key + "_9m2025"])
+v["nibd_9m26_neg"] = b1(-rep["nibd_9m2026"])
+v["mcap_q3_26"] = b1(rep["mcap_2026q3"])
+v["mcap_q3_25"] = b1(rep["mcap_2025q3"])
+v["mcap_chg"] = f"{100 * (rep['mcap_2026q3'] / rep['mcap_2025q3'] - 1):.0f}"
+v["buyback_done"] = n0(rep["buyback_done_q3_2026"])
+# guidance
+v["g_feb_lo"], v["g_feb_hi"] = f"{rep['guid_feb_ebit_lo']:.1f}", f"{rep['guid_feb_ebit_hi']:.1f}"
+v["g_feb_lo_pos"] = f"{-rep['guid_feb_ebit_lo']:.1f}"
+v["g_nov_lo"], v["g_nov_hi"] = f"{rep['guid_nov_ebit_lo']:.1f}", f"{rep['guid_nov_ebit_hi']:.1f}"
+u9 = rep["underlying_ebit_9m2026"]
+v["u9"] = b1(u9)
+v["q4_lo"] = f"{rep['guid_nov_ebit_lo'] - u9 / 1000:.1f}"
+v["q4_hi"] = f"{rep['guid_nov_ebit_hi'] - u9 / 1000:.1f}"
+v["sens_rate"] = f"{rep['sens_rate_bn']:.1f}"
+v["sens_vol"] = f"{rep['sens_vol_bn']:.2f}"
+v["sens_bunker"] = f"{rep['sens_bunker_bn']:.1f}"
+v["dep_change"] = n0(rep["dep_change_2026"])
+
+# ------------------------------------------------------------------ segments by year
+seg = {"Ocean": (oc_rev, oc_ebit), "Logistics & Services": (ls_rev, ls_ebit), "Terminals": (te_rev, te_ebit)}
+segtbl = ["| EBIT, $ billion | " + " | ".join(YEARS) + " |", "|---|" + "---:|" * 5]
+for name, (r_, e_) in seg.items():
+    segtbl.append(f"| {name} | " + " | ".join(b1(yr(e_, y)) for y in YEARS) + " |")
+segtbl.append("| Group, after other items | " + " | ".join(b1(yr(g_ebit, y)) for y in YEARS) + " |")
+v["table_segments"] = "\n".join(segtbl)
+for y in YEARS:
+    v[f"oc_{y}"] = b1(yr(oc_ebit, y))
+    v[f"ls_{y}"] = b1(yr(ls_ebit, y))
+    v[f"te_{y}"] = b1(yr(te_ebit, y))
+    v[f"nonoc_{y}"] = b1(yr(ls_ebit, y) + yr(te_ebit, y))
+nonoc = {y: yr(ls_ebit, y) + yr(te_ebit, y) for y in YEARS}
+v["nonoc_min"] = b1(min(nonoc.values()))
+v["nonoc_max"] = b1(max(nonoc.values()))
+assert min(nonoc, key=nonoc.get) == "2023" and max(nonoc, key=nonoc.get) == "2025"
+ocy = {y: yr(oc_ebit, y) for y in YEARS}
+v["oc_min"], v["oc_max"] = b1(min(ocy.values())), b1(max(ocy.values()))
+assert min(ocy, key=ocy.get) == "2025" and max(ocy, key=ocy.get) == "2022"
+for y in ("2026",):
+    v["oc_9m26"], v["ls_9m26"], v["te_9m26"] = b1(m9(oc_ebit, y)), b1(m9(ls_ebit, y)), b1(m9(te_ebit, y))
+    v["oc_9m25"], v["ls_9m25"], v["te_9m25"] = b1(m9(oc_ebit, "2025")), b1(m9(ls_ebit, "2025")), b1(m9(te_ebit, "2025"))
+# Logistics fell with the ocean cycle (2022 -> 2023); terminals did not
+v["ls_fall_22_23"] = f"{100 * (1 - yr(ls_ebit, '2023') / yr(ls_ebit, '2022')):.0f}"
+v["te_rise_21_25"] = f"{100 * (yr(te_ebit, '2025') / yr(te_ebit, '2021') - 1):.0f}"
+v["ls_rise_21_25"] = f"{100 * (yr(ls_ebit, '2025') / yr(ls_ebit, '2021') - 1):.0f}"
+v["ls_rev_rise_21_25"] = f"{100 * (yr(ls_rev, '2025') / yr(ls_rev, '2021') - 1):.0f}"
+# FY2025 mix: share of segment revenue and of segment EBIT (three segments, before other items)
+tot_r = sum(yr(r_, "2025") for r_, e_ in seg.values())
+tot_e = sum(yr(e_, "2025") for r_, e_ in seg.values())
+mix_rows = []
+mix = []
+short = {"Ocean": "Ocean", "Logistics & Services": "Logistics", "Terminals": "Terminals"}
+for name, (r_, e_) in seg.items():
+    rs, es = 100 * yr(r_, "2025") / tot_r, 100 * yr(e_, "2025") / tot_e
+    mix_rows.append([name, short[name], f"{rs:.0f}", f"{es:.0f}"])
+    mix.append({"name": name.replace("Logistics & Services", "logistics").lower() if name != "Ocean" else "ocean",
+                "pct": round(rs)})
+    key = short[name].lower()
+    v[f"rs_{key}"], v[f"es_{key}"] = f"{rs:.0f}", f"{es:.0f}"
+assert sum(m["pct"] for m in mix) == 100, mix
+write_csv("chart_mix_2025.csv", ["label", "short", "share_of_segment_revenue_pct", "share_of_segment_ebit_pct"], mix_rows)
+v["seg_rev_2025"] = b1(tot_r)
+v["seg_ebit_2025"] = b1(tot_e)
+v["ls_margin_25"] = f"{100 * yr(ls_ebit, '2025') / yr(ls_rev, '2025'):.1f}"
+v["te_margin_25"] = f"{100 * yr(te_ebit, '2025') / yr(te_rev, '2025'):.1f}"
+v["oc_margin_25"] = f"{100 * yr(oc_ebit, '2025') / yr(oc_rev, '2025'):.1f}"
+
+# ------------------------------------------------------------------ quarterly: rate, fuel, profit per container
+qrows = []
+net = {}
+epf = {}
+for q in QS:
+    fuel = bunker[q] / vol[q] * 1000             # bunker cost per loaded FFE, $
+    net[q] = rate[q] - fuel
+    epf[q] = oc_ebit[q] / vol[q] * 1000          # Ocean EBIT per loaded FFE, $
+    qrows.append([q, f"{rate[q]:.0f}", f"{fuel:.0f}", f"{net[q]:.0f}", f"{epf[q]:.0f}", f"{vol[q]:.0f}",
+                  f"{oc_ebit[q]:.0f}", f"{ls_ebit[q]:.0f}", f"{te_ebit[q]:.0f}", f"{ls_ebit[q] + te_ebit[q]:.0f}",
+                  f"{g_ebit[q]:.0f}"])
+write_csv("chart_quarterly.csv", ["quarter", "loaded_freight_rate_usd_per_ffe", "bunker_cost_per_loaded_ffe_usd",
+                                  "rate_net_of_fuel_usd_per_ffe", "ocean_ebit_per_loaded_ffe_usd",
+                                  "loaded_volume_k_ffe", "ocean_ebit_usd_m", "logistics_ebit_usd_m",
+                                  "terminals_ebit_usd_m", "logistics_plus_terminals_ebit_usd_m", "group_ebit_usd_m"],
+          qrows)
+# displayed (rounded) values are what the text quotes
+NET = {q: round(net[q]) for q in QS}
+EPF = {q: round(epf[q]) for q in QS}
+RATE = {q: round(rate[q]) for q in QS}
+for q in QS:
+    k = q.replace("-", "").lower()
+    v[f"net_{k}"], v[f"epf_{k}"], v[f"rate_{k}"] = n0(NET[q]), n0(EPF[q]), n0(RATE[q])
+    v[f"oce_{k}"] = n0(oc_ebit[q])
+    v[f"nonoc_{k}"] = n0(ls_ebit[q] + te_ebit[q])
+    v[f"vol_{k}"] = n0(vol[q])
+    v[f"fuel_{k}"] = n0(round(bunker[q] / vol[q] * 1000))
+
+# correlations over the 23 quarters
+cr = corr([oc_ebit[q] for q in QS], [rate[q] for q in QS])
+cv = corr([oc_ebit[q] for q in QS], [vol[q] for q in QS])
+v["corr_rate"], v["corr_vol"] = f"{cr:.2f}", f"{cv:.2f}"
+v["n_q"] = str(len(QS))
+v["vol_min"], v["vol_max"] = n0(min(vol[q] for q in QS)), n0(max(vol[q] for q in QS))
+v["rate_min"], v["rate_max"] = n0(min(RATE.values())), n0(max(RATE.values()))
+v["vol_swing"] = f"{100 * (max(vol[q] for q in QS) / min(vol[q] for q in QS) - 1):.0f}"
+v["rate_swing"] = f"{max(RATE.values()) / min(RATE.values()):.1f}"
+# quarterly swings: standard deviation
+v["sd_oc"] = b1(st.pstdev([oc_ebit[q] for q in QS]))
+v["sd_nonoc"] = n0(st.pstdev([ls_ebit[q] + te_ebit[q] for q in QS]))
+qnon = {q: ls_ebit[q] + te_ebit[q] for q in QS}
+v["qnon_min"], v["qnon_max"] = n0(min(qnon.values())), n0(max(qnon.values()))
+v["qnon_min_q"], v["qnon_max_q"] = min(qnon, key=qnon.get), max(qnon, key=qnon.get)
+v["qoc_min"], v["qoc_max"] = n0(min(oc_ebit[q] for q in QS)), n0(max(oc_ebit[q] for q in QS))
+v["qoc_min_q"] = min(QS, key=lambda q: oc_ebit[q])
+v["qoc_min_pos"] = n0(-min(oc_ebit[q] for q in QS))
+v["qoc_max_q"] = max(QS, key=lambda q: oc_ebit[q])
+# quarters in which Ocean lost money, and the group's EBIT in them
+loss_q = [q for q in QS if oc_ebit[q] < 0]
+v["n_loss"] = str(len(loss_q))
+v["loss_quarters"] = ", ".join(loss_q)
+v["n_loss_group_pos"] = str(sum(1 for q in loss_q if g_ebit[q] > 0))
+assert v["n_loss"] == "5" and v["n_loss_group_pos"] == "4", (loss_q, [g_ebit[q] for q in loss_q])
+
+# break-even: Ocean EBIT per FFE against the loaded rate, two windows
+for tag, lo in (("all", "2020-Q1"), ("since23", "2023-Q1")):
+    Q = [q for q in QS if q >= lo]
+    a, b = ols([rate[q] for q in Q], [epf[q] for q in Q])
+    v[f"be_{tag}"] = n0(-a / b)
+    v[f"slope_{tag}"] = f"{b:.2f}"
+    v[f"nq_{tag}"] = str(len(Q))
+    if tag == "since23":
+        annual_ffe = st.mean([vol[q] for q in Q]) * 4 * 1000
+        v["slope_bn_per_100"] = f"{b * 100 * annual_ffe / 1e9:.1f}"
+        v["annual_ffe_m"] = f"{annual_ffe / 1e6:.1f}"
+        resid = [epf[q] - (a + b * rate[q]) for q in Q]
+        v["be_resid_sd"] = n0(st.pstdev(resid))
+# the 2026 fall in depreciation (useful life 20 -> 25 years) flatters 2026 EBIT per FFE
+v["dep_per_ffe_26"] = n0(rep["dep_change_2026"] * 1e6 / (st.mean([vol[q] for q in QS if q >= "2026-Q1"]) * 4 * 1000))
+
+# fuel's part of the 2026 rise in the loaded rate (Q1 -> Q3 2026, displayed rounded values)
+fuel_q = {q: round(bunker[q] / vol[q] * 1000) for q in QS}
+d_rate = RATE["2026-Q3"] - RATE["2026-Q1"]
+d_fuel = fuel_q["2026-Q3"] - fuel_q["2026-Q1"]
+assert NET["2026-Q3"] - NET["2026-Q1"] in (d_rate - d_fuel - 1, d_rate - d_fuel, d_rate - d_fuel + 1)
+v["d_rate_26"], v["d_fuel_26"] = n0(d_rate), n0(d_fuel)
+v["fuel_share_26"] = f"{100 * d_fuel / d_rate:.0f}"
+
+# ------------------------------------------------------------------ the episodes and the test
+LINE = 2000
+v["line"] = n0(LINE)
+above = [q for q in QS if NET[q] >= LINE]
+v["n_above"] = str(len(above))
+# episodes: runs of consecutive quarters at or above the line
+runs, cur = [], []
+for q in QS:
+    if NET[q] >= LINE:
+        cur.append(q)
+    elif cur:
+        runs.append(cur)
+        cur = []
+if cur:
+    runs.append(cur)
+assert [r_[0] for r_ in runs] == ["2021-Q1", "2024-Q3", "2026-Q2"], runs
+v["run1"], v["run2"], v["run3"] = (f"{r_[0]} to {r_[-1]}" for r_ in runs)
+v["run1_n"], v["run2_n"], v["run3_n"] = (str(len(r_)) for r_ in runs)
+for i, r_ in enumerate(runs[:2], 1):
+    pk = max(r_, key=lambda q: NET[q])
+    after = QS[QS.index(r_[-1]) + 1]
+    v[f"run{i}_peak_q"], v[f"run{i}_peak"] = pk, n0(NET[pk])
+    v[f"run{i}_after_q"], v[f"run{i}_after"] = after, n0(NET[after])
+    v[f"run{i}_peak_to_below"] = str(QS.index(after) - QS.index(pk))
+assert v["run1_peak_q"] == "2022-Q2" and v["run2_peak_q"] == "2024-Q3"
+v["n2020_max"] = n0(max(NET[q] for q in QS if q.startswith("2020")))
+v["n2020_min"] = n0(min(NET[q] for q in QS if q.startswith("2020")))
+# quarters below the line since 2023: the highest of them, so a reader sees the gap
+calm = [q for q in QS if q >= "2023-Q1" and NET[q] < LINE]
+v["calm_max"] = n0(max(NET[q] for q in calm))
+v["calm_max_q"] = max(calm, key=lambda q: NET[q])
+v["calm_n"] = str(len(calm))
+v["net_2025_mean"] = n0(st.mean([NET[q] for q in QS if q.startswith("2025")]))
+v["rate_2025_mean"] = n0(st.mean([RATE[q] for q in QS if q.startswith("2025")]))
+v["calm_mean"] = n0(st.mean([NET[q] for q in calm]))
+dis = [q for q in QS if q >= "2023-Q1" and NET[q] >= LINE]
+v["dis_min"], v["dis_min_q"] = n0(min(NET[q] for q in dis)), min(dis, key=lambda q: NET[q])
+# what Ocean earned per FFE at the line on the since-2023 fit
+a23, b23 = ols([rate[q] for q in QS if q >= "2023-Q1"], [epf[q] for q in QS if q >= "2023-Q1"])
+# quarterly Ocean EBIT in calm quarters since 2023
+v["calm_oc_mean"] = n0(st.mean([oc_ebit[q] for q in calm]))
+v["calm_nonoc_mean"] = n0(st.mean([ls_ebit[q] + te_ebit[q] for q in calm]))
+
+for y in YEARS:
+    v[f"voly_{y}"] = f"{yr(vol, y) / 1000:.1f}"
+v["te_jv_2025"] = n0(yr(ser("Terminals", "Result from joint ventures", "Share of profit"), "2025")) if ser("Terminals", "Result from joint ventures", "Share of profit") else ""
+v["cap_avg_2025q4_m"] = f"{cap['2025-Q4'] / 1000:.1f}"
+# ------------------------------------------------------------------ fleet
+v["cap_2023q4"], v["cap_2025q4"], v["cap_2026q3"] = n0(cap["2023-Q4"]), n0(cap["2025-Q4"]), n0(cap["2026-Q3"])
+v["cap_rise_23_25"] = f"{100 * (cap['2025-Q4'] / cap['2023-Q4'] - 1):.0f}"
+v["vol_rise_23_25"] = f"{100 * (yr(vol, '2025') / yr(vol, '2023') - 1):.0f}"
+v["fleet_growth_2025"] = f"{rep['industry_fleet_growth_2025']:.1f}"
+v["fleet_growth_q3_26"] = f"{rep['industry_fleet_growth_q3_2026']:.1f}"
+v["deliveries_2025"] = f"{rep['industry_deliveries_2025_m_teu']:.1f}"
+
+# ------------------------------------------------------------------ ZIM
+with open(os.path.join(DATA, "zim_quarterly.csv"), newline="", encoding="utf-8") as f:
+    zim = {r["quarter"]: r for r in csv.DictReader(f)}
+zr = {q: float(zim[q]["avg_freight_rate_usd_per_teu"]) for q in QZ}
+zrows = []
+for q in QZ:
+    zrows.append([q, f"{100 * rate[q] / rate['2021-Q1']:.0f}", f"{100 * zr[q] / zr['2021-Q1']:.0f}"])
+write_csv("chart_zim.csv", ["quarter", "maersk_loaded_rate_index_2021q1_100", "zim_avg_rate_index_2021q1_100"], zrows)
+YY = [q for q in QZ if q >= "2022-Q1"]
+prev = lambda q: f"{int(q[:4]) - 1}{q[4:]}"
+v["corr_zim_yoy"] = f"{corr([rate[q] / rate[prev(q)] - 1 for q in YY], [zr[q] / zr[prev(q)] - 1 for q in YY]):.2f}"
+v["n_yoy"] = str(len(YY))
+zi = {q: round(100 * zr[q] / zr["2021-Q1"]) for q in QZ}
+mi = {q: round(100 * rate[q] / rate["2021-Q1"]) for q in QZ}
+v["zi_peak"], v["mi_peak"] = str(max(zi.values())), str(max(mi.values()))
+v["zi_peak_q"], v["mi_peak_q"] = max(zi, key=zi.get), max(mi, key=mi.get)
+v["zi_low"], v["mi_low"] = str(min(zi.values())), str(min(mi.values()))
+v["zi_low_q"], v["mi_low_q"] = min(zi, key=zi.get), min(mi, key=mi.get)
+v["zi_26q3"], v["mi_26q3"] = str(zi["2026-Q3"]), str(mi["2026-Q3"])
+v["zim_yoy_26q3"] = f"{100 * (zr['2026-Q3'] / zr['2025-Q3'] - 1):.0f}"
+v["mae_yoy_26q3"] = f"{100 * (rate['2026-Q3'] / rate['2025-Q3'] - 1):.0f}"
+v["zim_rate_26q3"], v["zim_rate_25q3"] = n0(zr["2026-Q3"]), n0(zr["2025-Q3"])
+
+# ------------------------------------------------------------------ assertions on words used in the text
+assert all(NET[q] < LINE for q in QS if q.startswith("2025"))       # "under the line in every quarter of 2025"
+assert int(v["run1_peak_to_below"]) <= 4 and int(v["run2_peak_to_below"]) <= 4   # "a year or less"
+assert all(oc_ebit[q] < 0 for q in ["2025-Q4"])
+assert cr > 0.95 and abs(cv) < 0.2
+assert float(v["fuel_share_26"]) < 20
+assert all(NET[q] < LINE for q in calm) and len(calm) >= 8
+
+# quarter labels for the text: "2023-Q4" -> "Q4 2023"; spells "2021-Q1 to 2023-Q1" -> "Q1 2021 to Q1 2023"
+def ql(q):
+    return f"{q[5:]} {q[:4]}"
+
+
+for k in list(v):
+    if k.endswith("_q") or k in ("run1", "run2", "run3", "loss_quarters"):
+        v[k] = ", ".join(" to ".join(ql(x) for x in part.split(" to ")) for part in v[k].split(", "))
+
+# ------------------------------------------------------------------ outputs
+os.makedirs(PIECE, exist_ok=True)
+with open(os.path.join(PIECE, "values.json"), "w", encoding="utf-8") as f:
+    json.dump(v, f, indent=1, ensure_ascii=False)
+company = {
+    "sector": "Container shipping and logistics, Denmark",
+    "stats": [
+        {"label": "Revenue", "value": f"${v['rev_2025']}bn", "note": f"{v['rev_chg_25']}% y/y, FY2025".replace("-", "−")},
+        {"label": "Net income", "value": f"${v['profit_2025']}bn", "note": f"{v['profit_chg_25']}% y/y, FY2025".replace("-", "−")},
+        {"label": "Op. margin", "value": f"{v['ebitm_2025']}%", "note": f"{v['ebitm_chg_25']} pts y/y, FY2025".replace("-", "−")},
+        {"label": "Market value", "value": f"${v['mcap_q3_26']}bn", "note": f"at 30 Sep 2026, +{v['mcap_chg']}% y/y"},
+    ],
+    "revenue": {"labels": ["FY21", "FY25"], "values": [float(v[f"rev_{y}"]) for y in YEARS],
+                "range": f"${v['rev_2021']}bn to ${v['rev_2025']}bn"},
+    "mix": mix,
+}
+with open(os.path.join(PIECE, "company.json"), "w", encoding="utf-8") as f:
+    json.dump(company, f, indent=1, ensure_ascii=False)
+print(len(v), "values")

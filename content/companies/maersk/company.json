@@ -1,0 +1,53 @@
+{
+ "sector": "Container shipping and logistics, Denmark",
+ "stats": [
+  {
+   "label": "Revenue",
+   "value": "$54.0bn",
+   "note": "−2.7% y/y, FY2025"
+  },
+  {
+   "label": "Net income",
+   "value": "$2.9bn",
+   "note": "−53% y/y, FY2025"
+  },
+  {
+   "label": "Op. margin",
+   "value": "6.5%",
+   "note": "−5.2 pts y/y, FY2025"
+  },
+  {
+   "label": "Market value",
+   "value": "$50.4bn",
+   "note": "at 30 Sep 2026, +72% y/y"
+  }
+ ],
+ "revenue": {
+  "labels": [
+   "FY21",
+   "FY25"
+  ],
+  "values": [
+   61.8,
+   81.5,
+   51.1,
+   55.5,
+   54.0
+  ],
+  "range": "$61.8bn to $54.0bn"
+ },
+ "mix": [
+  {
+   "name": "ocean",
+   "pct": 63
+  },
+  {
+   "name": "logistics",
+   "pct": 27
+  },
+  {
+   "name": "terminals",
+   "pct": 10
+  }
+ ]
+}
