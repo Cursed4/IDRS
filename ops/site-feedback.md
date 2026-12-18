@@ -418,3 +418,6 @@ Asked for by more than one reviewer (rounds 13 and 14):
 ## Maersk round 1 (run 37, 18 December 2026)
 - Designer: line-chart band labels are dropped below 560px, leaving unexplained grey bands (fixed in the preview script with an optional `labelShort`); tables at 360px or less hide middle-year columns even when the text quotes them (`.tbl.more` scroll instead); year columns of uneven width; negative numbers in tables use a hyphen, not U+2212; a minus can wrap away from its number on phones.
 - Tutor, fact-checker, economist, finance: the site's sourcing and arithmetic are careful; "its arguments need the same scrutiny as its arithmetic" (tutor).
+
+## Maersk round 2 (run 37)
+- Designer (second time): tables at 320px hide middle years that the text quotes; a right-aligned numeric column next to a left-aligned text column has no gap (fixed on this page by right-aligning both); body measure about 83-93 characters at desktop widths is long for 18px Spectral; two 28px headings stack where a section opens with a chart (a framing sentence between them helps).

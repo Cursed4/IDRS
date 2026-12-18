@@ -6,9 +6,9 @@ standfirst: Maersk calls itself an integrated logistics company, but its profit 
 summary: A Danish container line building a logistics business around its ships. Its ocean profit moves with the freight rate, not with volumes; in 2021–25 logistics and terminals added a steadier ${{v:nonoc_min}}bn to ${{v:nonoc_max}}bn a year, most of it from the ports.
 description: A.P. Moller - Maersk from its own reports: what it sells, five years of figures, the balance sheet, how its ocean profit follows the freight rate, a comparison with ZIM, and a dated forecast that the 2026 surge fades by the end of 2027.
 claim: The 2026 surge is a capacity squeeze at or near its peak, and it will fade as the last two did: in the fourth quarter of 2027 Maersk's ocean profit per container will be under **${{v:pline}}**.
-evidence: In both earlier spells, profit per container was below ${{v:pline}} four quarters after its peak (**{{v:ppk1_plus4}}** and **{{v:ppk2_plus4}}**). Maersk's guidance implies a fourth quarter of 2026 about level with the third (**${{v:uq3}}bn** underlying).
-objection: Maersk's contract rates lag spot rates (spot up **{{v:scfi_yoy}}%** on the year in Q3 2026, Maersk's rate **{{v:mae_yoy_26q3}}%**), so its peak may be ahead.
-reply: Then the forecast fails, as it should: in the record, no quarter before a peak was below ${{v:pline}} four quarters on ({{v:base_before_below}} of {{v:base_before_n}}).
+evidence: Both earlier spells fell below the line within four quarters of their peak; after the Red Sea peak it took two, with the Red Sea still closed (**${{v:rs_plus2}}**). Maersk's guidance puts Q4 2026 profit at **${{v:q4_lo}}–{{v:q4_hi}}bn**, against **${{v:uq3}}bn** in Q3.
+objection: Contract rates lag spot (spot up **{{v:scfi_yoy}}%** on the year in Q3 2026, Maersk's rate **{{v:mae_yoy_26q3}}%**), so the peak could slip into 2027.
+reply: The fleet is growing faster than demand ({{v:fleet_growth_q3_26}}% against about 4%) and Maersk is returning to Suez. If the peak slips anyway, the forecast fails.
 disproof: Maersk's fourth-quarter 2027 figures (early February 2028) showing Ocean's operating profit per loaded container at **${{v:pline}} or more** (Q3 2026: ${{v:epf_2026q3}}).
 disproof_short: Maersk's fourth-quarter 2027 figures showing its ocean operating profit per loaded container at ${{v:pline}} or more.
 questions: What drives Maersk's profit? | How much do logistics and terminals earn for Maersk?
@@ -28,11 +28,17 @@ Vincent Clerc is chief executive, according to the 2025 annual report.
 
 ## How it makes money
 
+Ocean brings most of the revenue; the ports bring a large part of the profit.
+
 {{chart:mix}}
 
 Ocean brought {{v:rs_ocean}}% of the three businesses' 2025 revenue (before eliminations) and {{v:es_ocean}}% of their operating profit (EBIT, earnings before interest and tax). It earns the freight rate, what customers pay to move a container, against the cost of ships, fuel and port handling. Its EBIT margin in 2025 was {{v:oc_margin_25}}%.
 
-Logistics is the centre of Maersk's strategy, and its revenue rose {{v:ls_rev_rise_21_25}}% from 2021 to 2025. Its operating profit rose {{v:ls_rise_21_25}}%, its margin in 2025 was {{v:ls_margin_25}}%, and it fell {{v:ls_fall_22_23}}% from 2022 to 2023, when freight rates collapsed. Terminals is steadier than Ocean, though not steady: a margin of {{v:te_margin_25}}% in 2025 and operating profit up {{v:te_rise_21_25}}% since 2021, but a loss in the first quarter of 2022, when Maersk took the charges for leaving Russia, including its Russian port holdings. Its profit includes Maersk's share of ports it owns jointly (${{v:te_jv_2025}}m in 2025) and, in 2025, the reversal of an earlier write-down of a port concession, which Maersk sets aside when it compares 2026 with 2025.
+Logistics is the centre of Maersk's strategy. Its revenue rose {{v:ls_rev_rise_21_25}}% from 2021 to 2025 and its operating profit {{v:ls_rise_21_25}}%, while the capital invested in it grew from ${{v:ls_ic_2021}}bn to ${{v:ls_ic_2025}}bn (end 2021 to end 2025), much of it through the acquisitions the annual report lists. Its margin in 2025 was {{v:ls_margin_25}}%, and its profit fell {{v:ls_fall_22_23}}% from 2022 to 2023, when freight rates collapsed.
+
+Terminals is steadier than Ocean, though not steady: a margin of {{v:te_margin_25}}% in 2025 and operating profit up {{v:te_rise_21_25}}% since 2021, but a loss in the first quarter of 2022, when Maersk took the charges for leaving Russia, including its Russian port holdings. Its profit includes Maersk's share of ports it owns jointly (${{v:te_jv_2025}}m in 2025) and, in 2025, the reversal of an earlier write-down of a port concession, which Maersk sets aside when it compares 2026 with 2025. About {{v:te_own_share}}% of its 2025 container moves were for Maersk's own ships.
+
+On the capital each business uses, 2025 operating profit was about {{v:roic_te}}% of average invested capital in Terminals, {{v:roic_ls}}% in Logistics and {{v:roic_oc}}% in Ocean (before tax; average of the end-2024 and end-2025 figures).
 
 ## Five years of financials
 
@@ -46,7 +52,7 @@ The Covid years made the record: operating profit of ${{v:ebit_2021}}bn in 2021 
 
 ^ First nine months of each year, from Maersk's interim report for the third quarter of 2026.
 
-2026 shows how fast the result turns, and how poorly even the company saw it coming. Its guidance for underlying operating profit was −${{v:g_feb_lo_pos}}bn to ${{v:g_feb_hi}}bn in February (assuming the Red Sea would reopen gradually), ${{v:g_jun_lo}}bn to ${{v:g_jun_hi}}bn on 29 June, ${{v:g_aug_lo}}bn to ${{v:g_aug_hi}}bn on 13 August and ${{v:g_nov_lo}}bn to ${{v:g_nov_hi}}bn on 5 November, after the Strait of Hormuz closed and typhoons and congestion slowed ports in East Asia. The last range leaves ${{v:q4_lo}}bn to ${{v:q4_hi}}bn for the fourth quarter, against ${{v:uq3}}bn in the third. About ${{v:dep_change}}m of 2026's profit comes from an accounting change: ships are now written off over 25 years, not 20.
+2026 shows how fast the result turns, and how poorly even the company saw it coming. Its guidance for underlying operating profit was −⁠${{v:g_feb_lo_pos}}bn to ${{v:g_feb_hi}}bn in February (assuming the Red Sea would reopen gradually), ${{v:g_jun_lo}}bn to ${{v:g_jun_hi}}bn on 29 June, ${{v:g_aug_lo}}bn to ${{v:g_aug_hi}}bn on 13 August and ${{v:g_nov_lo}}bn to ${{v:g_nov_hi}}bn on 5 November, after the Strait of Hormuz closed and typhoons and congestion slowed ports in East Asia. The last range leaves ${{v:q4_lo}}bn to ${{v:q4_hi}}bn for the fourth quarter, against ${{v:uq3}}bn in the third. About ${{v:dep_change}}m of 2026's profit comes from an accounting change: ships are now written off over 25 years, not 20.
 
 The balance sheet is strong. At 30 September 2026 Maersk had ${{v:nibd_9m26_neg}}bn more cash than debt, or ${{v:netcash_ex_leases}}bn before ${{v:leases}}bn of lease liabilities, and investment-grade ratings (Baa1 from Moody's, BBB+ from S&P). It paid a ${{v:div_paid}}bn dividend in March and had bought back ${{v:buyback_done}}m of a planned $1bn of shares. It guides to free cash flow above ${{v:fcf_guid}}bn for 2026 and capital spending of ${{v:capex_lo}}bn to ${{v:capex_hi}}bn over 2026–27, and has ordered {{v:nb_ships}} ships of {{v:nb_teu}} TEU each for delivery in 2029–30.
 
@@ -58,7 +64,7 @@ Container lines sell a near-identical service, and the freight rate is set acros
 
 ZIM's swings were wider: from the first quarter of 2021 its index rose to {{v:zi_peak}} and fell to {{v:zi_low}}, against {{v:mi_peak}} and {{v:mi_low}} for Maersk, and it peaked two quarters earlier ({{v:zi_peak_q}} against {{v:mi_peak_q}}). A larger share of cargo on contracts that follow spot with a delay would produce that lag. The two measures differ (ZIM's is per TEU and covers different routes), so compare direction and timing, not levels. Hapag-Lloyd, Maersk's Gemini partner, refused this site's automated requests, so its figures are not used; nor are other forwarders' or port operators' margins, which would be the fair comparison for Maersk's other two businesses.
 
-Maersk argues that customers of an integrated service pay for reliability: it says Gemini's schedule reliability averaged above 90% in 2025 once fully phased in, and that congestion hurt reliability across the industry in the third quarter of 2026.
+Maersk argues that reliability creates significant value for customers and that Gemini achieved it at lower cost: it says Gemini's schedule reliability averaged above 90% in 2025 once fully phased in, and that congestion hurt reliability across the industry in the third quarter of 2026.
 
 ## What could break it
 
@@ -69,36 +75,41 @@ Maersk argues that customers of an integrated service pay for reliability: it sa
 
 ## The view
 
+Ocean decides the year; logistics and terminals decide how bad a bad year is.
+
 {{chart:segments}}
 
-The integrator strategy has changed Maersk's revenue more than its profit. Ocean's quarterly operating profit ranged from a loss of ${{v:qoc_min_pos}}m ({{v:qoc_min_q}}) to ${{v:qoc_max}}m ({{v:qoc_max_q}}). In the {{v:n_loss}} quarters when Ocean lost money, the group still made an operating profit in {{v:n_loss_group_pos}}; that floor is mostly the ports.
+The integrator strategy has changed Maersk's revenue more than its profit. Ocean's quarterly operating profit ranged from a loss of ${{v:qoc_min_pos}}m ({{v:qoc_min_q}}) to ${{v:qoc_max}}m ({{v:qoc_max_q}}). In the {{v:n_loss}} quarters when Ocean lost money, the group still made an operating profit in {{v:n_loss_group_pos}}. That floor comes mostly from the ports, though over a third of their work is for Maersk's own ships.
 
-The rate sets Ocean's profit, partly by arithmetic: profit is the rate less costs, and costs move less. Since 2023 each extra dollar of loaded freight rate has come with about {{v:slope_since23}} dollars more profit per container, and Ocean has broken even at a loaded rate near ${{v:be_since23}} (a straight-line fit over {{v:nq_since23}} quarters; quarters typically sit within ${{v:be_resid_sd}} of the line, at most ${{v:be_resid_max}}). Maersk's own sensitivities make the same point about volume: ${{v:sens_rate}}bn for $100 on the rate against ${{v:sens_vol}}bn for 100,000 more containers.
+The rate sets Ocean's profit, partly by arithmetic: profit is the rate less costs, and costs move less. Since 2023 each extra dollar of loaded freight rate has come with about {{v:slope_since23}} dollars more profit per container, and Ocean has broken even at a loaded rate near ${{v:be_since23}} (a straight-line fit over {{v:nq_since23}} quarters; quarters typically sit within ${{v:be_resid_sd}} of the line, at most ${{v:be_resid_max}}). Maersk's own sensitivities, set at the rates it planned on for 2026, point the same way: 1% on the rate (about $100 per container is {{v:sens_rate_pct}}%) is worth about ${{v:sens_rate_1pct}}bn a year, 1% more volume about ${{v:sens_vol_1pct}}bn.
 
-> Hypothesis: high profits come from disruptions that take ships out of use (congested ports in 2021–22, the Red Sea detour in 2024, the Strait of Hormuz and congestion in 2026), and fade once new ships and changed routes absorb the shock. In both earlier spells that took no more than four quarters from the peak in profit per container.
+> Hypothesis: high profits come from disruptions that take ships out of use (congested ports in 2021–22, the Red Sea detour in 2024, the Strait of Hormuz and congestion in 2026), and fade once new ships and changed routes absorb the shock. Maersk reported its ships {{v:util}}% full in the third quarter of 2026 and blamed industry-wide supply constraints for the higher rates.
 
-**The test.** Maersk's figures for the fourth quarter of 2027, due in early February 2028, must show Ocean's operating profit per loaded container under ${{v:pline}}; a reading of ${{v:pline}} or more disproves the forecast. The state of Hormuz and the Red Sea in that quarter decides what a pass is worth: a pass with both still closed supports the hypothesis over the rival that the disruption itself holds rates up; a pass after they reopen fits both. The quarters before it (reported in February, May, August and November 2027) are early readings.
+### The test
 
-Why that quarter and that line. Maersk's guidance makes the fourth quarter of 2026 about level with the third, so if the hypothesis is right the peak falls in late 2026 and the fourth quarter of 2027 is four quarters after it. In both earlier spells profit per container was below ${{v:pline}} four quarters after its peak ({{v:ppk1_plus4}} in {{v:ppk1_plus4_q}}, {{v:ppk2_plus4}} in {{v:ppk2_plus4_q}}).
+Maersk's figures for the fourth quarter of 2027, due in early February 2028, must show Ocean's operating profit per loaded container under ${{v:pline}}; a reading of ${{v:pline}} or more disproves the forecast. On the fit above, ${{v:pline}} goes with a loaded rate of about ${{v:rate_at_line}}, a second reading on price alone. The state of Hormuz and the Red Sea in that quarter decides what a pass is worth: a pass with both still closed supports the hypothesis over the rival that the disruption itself holds rates up; a pass after they reopen fits both. The quarters reported in February, May, August and November 2027 are early readings.
 
-The line sits above every quarter from Q3 2023 outside the Red Sea spell (at most ${{v:pcalm_max}}) and below both earlier peaks. At about ${{v:pline_q_bn}}bn of Ocean profit a quarter on recent volumes, it marks a return to normal, not a collapse. Being a profit measure, it moves with costs: Ocean's other costs per loaded container rose from about ${{v:nfc_2020}} in 2020 to ${{v:nfc_2026q3}} in Q3 2026.
+**Why that quarter.** Maersk's guidance puts the fourth quarter of 2026 at ${{v:q4_lo}}bn to ${{v:q4_hi}}bn of underlying operating profit (midpoint ${{v:q4_mid}}bn), a little below the third's ${{v:uq3}}bn. If the peak falls in late 2026, the fourth quarter of 2027 is four or five quarters after it. In both earlier spells profit per container was under the line three quarters after its peak ({{v:ppk1_plus3}} in {{v:ppk1_plus3_q}}, {{v:ppk2_plus3}} in {{v:ppk2_plus3_q}}) and four quarters after ({{v:ppk1_plus4}}, {{v:ppk2_plus4}}). Fourth quarters were weaker than third quarters in each year from 2022 to 2025, which helps the forecast.
+
+**Why that line.** Ships are now written off over 25 years instead of 20, which cut depreciation by ${{v:dep_9m}}m in the first nine months of 2026, about ${{v:dep_per_ffe_26}} per loaded container, and will go on doing so in 2027. The line is ${{v:pline_old}} on the earlier basis plus that amount, rounded. The line sits above every quarter from Q3 2023 to Q2 2026 outside the Red Sea spell (at most ${{v:pcalm_max}}) and below both earlier peaks. On recent volumes it is about ${{v:pline_q_bn}}bn of Ocean profit a quarter: a return to normal, not a collapse.
 
 The whole record, every quarter at or above the line and four quarters later:
 
 {{v:table_base}}
 
-^ Ocean operating profit (EBIT) per loaded FFE, US dollars, from Maersk's quarterly workbooks. Q3 2026, also at or above the line, is left out: its fourth quarter on has not been reported.
+^ Ocean operating profit (EBIT) per loaded FFE, US dollars, from Maersk's quarterly workbooks. Q3 2026, also at or above the line, is left out: its fourth quarter on has not been reported. The rows overlap and come from two spells only.
 
-Before a peak, the record goes against the forecast: none of the {{v:base_before_n}} quarters had fallen below the line four quarters later. From the peak on, all {{v:base_after_n}} had. So the forecast rests on the peak being near, and the strongest objection is that it is not.
+From each peak on, all {{v:base_after_n}} quarters were below the line four quarters later. Before a peak, {{v:base_before_below}} of {{v:base_before_n}}, all of them in the Covid spell. Counting instead from the first quarter of each spell, five quarters on (as Q4 2027 is from Q3 2026), the Covid spell was still at ${{v:first5_1}} and the Red Sea spell at {{v:first5_2}}: one of two. So the forecast rests on the peak being near. A purely statistical rule, fitted to profit per container since 2023, also projects a fall (to about ${{v:ar1_5q}} five quarters on), so a pass on its own proves little; what can separate the hypothesis from its rivals is a pass with Hormuz still shut.
 
 Rival explanations, against the same data:
 
-- **Contract lag.** Maersk sells on contracts as well as at spot rates, and its average rate trails spot: in Q3 2026 spot rates were up {{v:scfi_yoy}}% on the year and Maersk's average rate {{v:mae_yoy_26q3}}%. Contracts signed in early 2027 at squeezed prices would keep profit per container high through 2027; that is the most likely way the test fails.
-- **Demand.** Maersk's own volume is an outcome, not a measure of demand. Its market review put world container demand growth at 2% to 4% in Q3 2026, when its rate rose {{v:mae_yoy_26q3}}%: demand growth that size does not explain a rise in the rate that size.
+- **Contract lag.** Maersk sells on contracts as well as at spot rates, and its average rate trails spot: in Q3 2026 spot rates were up {{v:scfi_yoy}}% on the year and Maersk's average rate {{v:mae_yoy_26q3}}%; ZIM's rate peaked two quarters before Maersk's in 2022. Contracts signed in early 2027 at squeezed prices would keep profit per container high through 2027. This is the most likely way the test fails.
+- **Demand.** Maersk itself says its higher rates were driven by demand as well as tighter capacity. But its own volume is an outcome, not a measure of demand, and its market review put world container demand growth at 2% to 4% in Q3 2026, when its rate rose {{v:mae_yoy_26q3}}%: demand growth that size does not on its own explain a rise in the rate that size.
 - **Fuel.** Fuel is passed on through surcharges. From Q1 to Q3 2026 the loaded rate rose ${{v:d_rate_26}} per container and fuel cost per loaded container ${{v:d_fuel_26}}, about {{v:fuel_share_26}}% of the rise. A profit measure nets fuel out.
-- **A lasting premium for reliability.** Gemini ran through 2025, when profit per container averaged ${{v:epf_2025_mean}}, below the line in every quarter.
+- **A lasting premium for reliability.** Gemini ran through 2025, when profit per container was ${{v:epf_2025_mean}} (Ocean's 2025 operating profit over its loaded containers), below the line in every quarter.
+- **Rising costs instead of falling rates.** The test reads profit, so ships chartered at 2026 prices could push it under the line with rates still high; the rate reading above catches that. Maersk's own unit cost at fixed fuel prices was ${{v:uc_2026q3}} a container in Q3 2026, {{v:uc_yoy}}% more than a year earlier (about ${{v:uc_2020}} in 2020, on the earlier basis).
 
-What this does not show: two earlier spells are a small record, and each ended for its own reasons. The share of Maersk's cargo on contracts is not in its quarterly figures. 2026 profit per container is flattered by about ${{v:dep_per_ffe_26}} by the change in depreciation (all of the ${{v:dep_change}}m put on Ocean, over 2026's loaded volumes). Each quarter is taken from Maersk's newest workbook that contains it, so restated figures replace first reports; 2020 comes from a workbook on the segment layout of that time.
+What this does not show: two earlier spells are a small record, and each ended for its own reasons. The share of Maersk's cargo on contracts is not in its quarterly figures. Each quarter is taken from Maersk's newest workbook that contains it, so restated figures replace first reports; 2020 comes from a workbook on the segment layout of that time.
 
 ## Sources
 

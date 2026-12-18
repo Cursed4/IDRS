@@ -4,10 +4,10 @@
   {
    "id": "rate",
    "type": "line",
-   "title": "Maersk's ocean profit per container rose and fell with the freight rate after fuel",
-   "sub": "Ocean segment, US dollars per loaded forty-foot container (FFE), each quarter from Q1 2020 to Q3 2026. Rate after fuel: average loaded freight rate less Ocean's fuel (bunker) cost per loaded container. Profit: Ocean's operating profit (EBIT) per loaded container. Shaded: the two earlier spells in which profit per container was ${{v:pline}} or more, with their peaks.",
+   "title": "Maersk's ocean profit per container rose and fell with the freight rate after fuel; the forecast is that it falls back under ${{v:pline}}",
+   "sub": "Ocean segment, US dollars per loaded forty-foot container (FFE), each quarter from Q1 2020 to Q3 2026. Rate after fuel: average loaded freight rate less Ocean's fuel (bunker) cost per loaded container. Profit: Ocean's operating profit (EBIT) per loaded container; the two move together partly by construction, since profit is the rate less costs. Dashed: the forecast's line, ${{v:pline}}. Shaded: the two earlier spells at or above it, with their peaks.",
    "source": "A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026 (Ocean: loaded freight rate, loaded volumes, bunker costs, EBIT); rate after fuel and profit per container computed here. Fetched 18 Dec 2026.",
-   "alt": "Line chart of Maersk's ocean freight rate after fuel and its ocean operating profit per loaded container, quarterly from 2020 to the third quarter of 2026. The two lines move together. Profit per container was ${{v:pline}} or more from Q1 2021 to Q2 2023, peaking at ${{v:ppk1}} in Q3 2022, and in Q3 and Q4 2024, peaking at ${{v:ppk2}}; it was ${{v:epf_2026q3}} in Q3 2026, when the rate after fuel was ${{v:net_2026q3}}.",
+   "alt": "Line chart of Maersk's ocean freight rate after fuel and its ocean operating profit per loaded container, quarterly from 2020 to the third quarter of 2026, with a dashed line at {{v:pline}} dollars. Profit per container was ${{v:pline}} or more from Q1 2021 to Q1 2023, peaking at ${{v:ppk1}} in Q3 2022, and in Q3 and Q4 2024, peaking at ${{v:ppk2}}; it was ${{v:epf_2026q3}} in Q3 2026, when the rate after fuel was ${{v:net_2026q3}}.",
    "file": "chart_quarterly.csv",
    "x": "quarter",
    "series": [
@@ -18,6 +18,10 @@
     {
      "col": "ocean_ebit_per_loaded_ffe_usd",
      "name": "Profit per container"
+    },
+    {
+     "col": "forecast_line_usd_per_ffe",
+     "name": "Forecast line"
     }
    ],
    "yfmt": {
@@ -29,7 +33,7 @@
    "bands": [
     {
      "from": "2021-Q1",
-     "to": "2023-Q2",
+     "to": "2023-Q1",
      "label": "Covid congestion",
      "labelShort": "Covid",
      "figLabel": "peak",
@@ -38,7 +42,7 @@
     {
      "from": "2024-Q3",
      "to": "2024-Q4",
-     "label": "Red Sea",
+     "label": "Red Sea peak",
      "labelShort": "Red Sea",
      "figLabel": "peak",
      "fig": "${{v:ppk2}}"
