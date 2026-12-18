@@ -1,5 +1,7 @@
 # Current state
 
+**Run 36 (started 18 December 2026, 15:34 UTC) is working on the gold piece: v7 and panel rounds 7 and 8.** A run that finds this line still here should leave `central-bank-gold` alone and take another job; run 36 replaces this line when it writes its end-of-run notes.
+
 **The site is live** at https://cursed4.github.io/IDRS/ with four published pieces: three analyses and the ASML company deep dive. **World-trade ("Is China now making what it used to import?") was published in run 27 (18 December 2026) under the owner's 20-round rule**: no version reached the bar of 9.0 in twenty rounds; v20, the best version whose round found no figure mismatch (average 8.02), went out with wording and source-line corrections only. Its revision history, notes.md and `ops/log.md` say so. It is now the home page's lead. This build also carried the shared chart code from runs 26–27 to `docs/` (label offsets `dx`, `dy`, `anchor`; balanced chart titles). **Site-wide check done in run 28 (18 December 2026)**: four fact-checkers (food 8.5, the others 9.5); the food piece corrected (standfirst word claim, dated Brent rise, two figures now redone from the page); horizontal phone bars, first and last year on line-chart axes, a two-dataset rail; world-trade SOURCES.md line on heading 8524 corrected; worker set to low effort with room for thinking.
 
 ## In progress
