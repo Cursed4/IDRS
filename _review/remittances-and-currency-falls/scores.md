@@ -57,3 +57,12 @@ Tutor 7.6, finance 7.6, economist 7.8, fact-checker 8.2, designer 7.7.
 - Finance (7.6): forward-test arithmetic; claim literally false in absolute terms; catch-up firmer than the evidence; Egypt 2016 (+32.0) the mirror of Egypt 2022; BoP framing should lead.
 - Tutor (7.6): catch-up stated as a finding; claim should be relative; former Soviet result by episode; dollar-GDP caveat into the short answer.
 - Designer (7.7): headline vs body on the catch-up; long dek; forward-test rate; "one-for-one".
+
+## Round 7 (run 42, 18 December 2026): v7, average 8.00 (meets the score bar; none below 7.0) — BLOCKED by a figure mismatch
+Tutor 8.2, finance 8.1, economist 7.7, fact-checker 8.4, designer 7.6.
+- v7: claim relative to other economies; falls-only column by cut-off; rouble by country (Azerbaijan 15.3 … Ukraine 0.6) with a placebo on 35 other recipients (median −0.3); Egypt 2016 as the mirror of 2022; forward test on 20–40% falls (1.8 a year, power 71%/25%, 8% by chance).
+- Fact-checker: about 70 figures rebuilt independently, live API rows and both IMF press releases confirmed. **Blocking mismatch:** Egypt's four-quarter sums printed $19.54bn and $44.93bn (added from rounded quarters); the raw data give $19.53bn and $44.92bn. Wording: "specific to … strongest in Central Asia" (Azerbaijan highest; two small placebo economies as large, imprecise); "Azerbaijan, Tajikistan and Uzbekistan" omits Belarus (10.3); "rules out more than about 7 points" depends on the bootstrap seed; falls-only column not in any CSV; "biggest premium" (Argentina larger, but small remittances).
+- Economist (7.7): the outside median's sign depends on dating (deepest quarter +2.6, 20 of 35; twelve-quarter separation +2.3); Egypt's 2024 unification is folded into its 2022 event; country estimates' intervals all include 10; euro test available on file (Kosovo, Montenegro, Bosnia, Morocco, Albania positive); "fell by a median 1.7%" when 4 of 8 rose.
+- Finance (8.1): exact interval for the median (−5.3 to +12.8 at 97.6%); interpret the appreciation result (+8.5 per 10% rise); forward test wording (2% filter, independence, the rouble reading quarter).
+- Tutor (8.2): label every panel figure by model; "none of it arrives" untested; oil as a rival for the rouble episodes; "often described as stable" needs a source.
+- Designer (7.6): two fourth-quarter next-year figures from two models; +2.9 two-year total is compounded (0.973 × 1.058), not summed; strip vs limits chance odds; table sentence.
