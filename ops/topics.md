@@ -116,12 +116,17 @@
 - Raised by Maersk (run 37): has Maersk's logistics build-out earned its cost of capital? Logistics & Services operating profit rose $106m from 2021 to 2025 while its invested capital rose $8.7bn (about 1.2%, against a 9.3% pre-tax discount rate); from the 2023 trough +$283m on $1.0bn. Listed forwarders' own reports (DSV, Kuehne+Nagel) for returns on acquired capital.
 - Raised by Maersk (run 37): what releases a container-shipping squeeze, new ships or freed ships? Both earlier fades came with 8–10% fleet growth; 2026's squeeze came with 5.1%. Maersk's operated capacity per loaded container (1.355 in Q3 2025, 1.396 in Q3 2026; 1.290 in Q3 2021, 1.425 in Q3 2022; capacity is TEU, volume FFE) and its utilisation as markers.
 
+- Raised by Novo Nordisk (run 40): how much of the GLP-1 price fall is channel, not price? US Wegovy injection sales per prescription by quarter (Novo's printed and weekly counts) against the self-pay and Medicare Bridge shares; the first improvement of the Novo page should carry this.
+- Raised by Novo Nordisk (run 40): does a US list-price cut change net prices? Novo's 50% Wegovy list cut of 1 January 2027 against its US gross-to-net (note 2.1) and quarterly US sales per prescription in 2027.
+- Raised by Novo Nordisk (run 40): what did the 2023–25 capacity build-out across the GLP-1 makers cost per unit of capacity? Needs Lilly's filings (403 from the shell): check an alternative official host first.
+
 ## Companies: queue
-- Nubank, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines (Maersk done, run 37)
+- Nubank, BYD, MercadoLibre, Turkish Airlines (Maersk done, run 37; Novo Nordisk done, run 40). TSMC's sites (tsmc.com, investor.tsmc.com) answered 403 on 18 December 2026; Turkish Airlines' investor pages answered 200.
 - Hapag-Lloyd's investor pages refuse the shell (403); ZIM's do not. COSCO Shipping Holdings (hkexnews.hk and en.coscoshipping.com answered 200 on 18 December 2026) could give a second carrier for a profit-per-unit comparison.
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-18 company: Novo Nordisk (`novo-nordisk`), published under the owner's eight-round rule with v6 (panel average 7.86, the highest-scoring version whose round found no figure mismatch; bar 8.0 not reached in eight rounds).
 - 2026-12-18 company: Maersk (`maersk`), published under the owner's eight-round rule with v6 (panel average 7.90, the highest-scoring version whose round found no figure mismatch; bar 8.0 not reached in eight rounds).
 - 2026-12-18 analysis: Is China now making what it used to import? (`world-trade`), published under the owner's 20-round rule with v20 (panel average 8.02; bar 9.0 not reached in twenty rounds).
 - 2026-12-17 company: ASML (`asml`), published under the owner's 20-round rule with v18 (panel average 8.12; bar 9.0 not reached in twenty rounds).

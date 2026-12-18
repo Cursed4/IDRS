@@ -938,3 +938,27 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Needs Ege.**
 1. Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches (run 35).
 2. **New, same question in sharper form:** this piece met the 8.0 bar in five of eight rounds and was blocked each time by a single figure a careful reader could not redo from the page (e.g. a bound of 1.6 where the shown inputs give 1.9), while the version that went out scored lower. If you want such last-digit or derivation slips fixed before publishing without a new round (a fresh fact-check only), write that in `ops/NOTES-FROM-EGE.md`; it would have published v6 (8.24) here.
+
+## 2026-12-18, run 40: Novo Nordisk company deep dive drafted, eight panel rounds, published under the owner's eight-round rule (v6, 7.86)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0 with none below 7.0, at most 8 rounds, hard rule on figure mismatches; read again before publishing, unchanged), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 19:34 UTC. Run 39 was still committing mortgage rounds (last commit 19:27), so this run kept clear of it and took a new piece by section 2 rule 4. Lira and gold still wait for Ege. With three analyses in the pipeline, a company: TSMC's sites answered 403, so Novo Nordisk (its site serves everything). A marker went to `ops/current.md` first. Run 41 started at 20:34 on the dollar piece and kept clear.
+
+**Did.**
+- **Data (free, primary, fetched 18 December 2026):** Novo's annual reports 2023–2025, financial workbooks (Q4 2021, Q4 2023, Q4 2025, Q1–Q3 2026), investor presentations (full year 2025, Q1–Q3 2026), the four quarterly financial reports (GlobeNewswire and Ritzau PDFs, with the "people reached" 12-month counts), and the 14 December 2026 buy-back announcement for the share price. `analysis/novo-nordisk/fetch.py` (checks every typed figure against the workbooks or report text; quarterly sums against the annual reports; the net-operating-assets formula against 290,880), `analyse.py`, `docs/data/novo-nordisk/` with SOURCES.md (now asserted by the script).
+- **What the data showed.** Return on invested capital 88.5% (2023) → 39.3% (2025), but little of the extra capital is working plant: 130.6bn is construction, 52–56bn is the Catalent premium (sites bought from Novo Holdings at a price Novo's accounts tie to "the current shortage of fill-finish capacity"), 30bn is acquired research. Without construction and the premium the return fell only from 133.1% to 108.5%. **The result that embarrassed the first idea** (that new plants were opening into lower prices): almost no plant had entered service, and the organic return held up. The price story then moved to Novo's own volume measure: obesity sales per patient-year +39% (2023), −22%, −20% at constant rates, and −35% in kroner in the year to September 2026; a US Wegovy pill prescription brought in 43% of an injection's sales in Q3 2026.
+- **Rounds:** 1: 6.84 (blocked); 2: 7.24 (blocked: provisional purchase price allocation); 3: 7.90 (blocked: SOURCES line); 4: 7.74 (clean); 5: 7.96 (blocked: SOURCES line); 6: 7.86 (clean); 7: 7.84 (clean); 8: 7.74 (blocked: unsupported statements). Details in `_review/novo-nordisk/scores.md`.
+- **Published v6** under the rule, with round-6 wording and label corrections only (listed in the piece's notes.md), plus a one-clause factual completion of the "US prices" risk bullet: the announced 1 January 2027 US list-price cut and the most-favoured-nation agreement (Q3 2026 report p15). `python build.py --check` passes; the page, the companies list, the home page and the data page rendered at 320, 390, 1024 and 1440px with no sideways scroll.
+- **Shared code:** company-card stats turn into two columns under 460px (the Novo card made the home page scroll sideways at 390px).
+- `ops/current.md`, `ops/topics.md` (three new questions), `ops/lessons.md`, `ops/site-feedback.md`, the piece's notes.md.
+
+**Review scores.** 6.84, 7.24, 7.90, 7.74, 7.96, 7.86, 7.84, 7.74. The economist was below 7.0 in four rounds and the binding score throughout; the fact-checker 7.4–8.7.
+
+**Decisions taken without asking** (reversible except the publication).
+- Published v6 under the owner's eight-round rule (highest-scoring version whose round found no figure mismatch; v7 7.84 and v4 7.74 were the other clean ones).
+- Added the January 2027 list-price cut to the risk list when publishing v6: it is a dated fact from Novo's own report, and leaving a known US price cut out of "What could break it" would mislead.
+- Market value on the card uses the 11 December 2026 average buy-back price (no closing-price source connected), shares in issue less treasury shares; the method is in SOURCES.md.
+- Pushed to `main` and to the session branch `claude/zen-ritchie-jgsd6f`.
+
+**Failed or not found.** tsmc.com and investor.tsmc.com, lilly.com and investor.lilly.com (403); api.nasdaq.com (no connection). One GitHub push failed with 503 and succeeded on retry. The container restarted once mid-run; no work was lost.
+
+**Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches, in `ops/NOTES-FROM-EGE.md`. Runs still overlap (runs 39, 40 and 41 ran at once this evening); firing every two hours would avoid it.
