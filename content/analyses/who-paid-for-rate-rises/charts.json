@@ -4,7 +4,7 @@
   {
    "id": "lead",
    "type": "line",
-   "title": "Banks’ margin on households widened {{v:rob_hh_hi01_abs}} points during the rises where mortgages float; where they are fixed it narrowed {{v:rob_hh_lo01_abs}}, then widened {{v:rob_hh_lo12_abs}} during the cuts",
+   "title": "Where mortgages are fixed, banks’ margin on households widened {{v:rob_hh_lo12_abs}} points during the cuts; where they float, it widened {{v:rob_hh_hi01_abs}} during the rises",
    "sub": "Average rate on banks’ outstanding loans to households less the average rate on household deposits, percentage points, simple average of each group’s countries, monthly, January 2019 to {{v:last_month}}. Shaded: the rises (June 2022 to May 2024) and the cuts (May 2024 to May 2026).",
    "source": "ECB, MFI interest rate statistics (MIR), balance sheet items (BSI) and risk assessment indicators (RAI: SVLHPHH); IDRS calculations. Read 18 Dec 2026. Variable-rate countries: {{v:hi_names}}; fixed-rate: {{v:lo_names}}.",
    "alt": "Line chart of banks’ margin on household business in fixed-rate and variable-rate euro countries, January 2019 to {{v:last_month}}.",
@@ -49,11 +49,11 @@
   {
    "id": "countries",
    "type": "bar",
-   "title": "The overall margin widened during the rises in all {{v:hi_n}} variable-rate countries and narrowed in the cuts; it widened during the cuts in all {{v:lo_n}} fixed-rate ones",
-   "sub": "Change in banks’ margin on all customer business (loan rate less deposit rate, each rounded to two decimals), percentage points: during the rises (June 2022 to May 2024) and the cuts (May 2024 to May 2026). Countries ordered by the share of variable-rate loans in new mortgages, series start to 2021, in brackets: the first six (Finland to Estonia) form the variable-rate group, the last five (the Netherlands to France) the fixed-rate group.",
+   "title": "The household margin widened during the rises in all {{v:hi_n}} variable-rate countries and narrowed in the cuts; it widened during the cuts in all {{v:lo_n}} fixed-rate ones",
+   "sub": "Change in banks’ margin on household business (household loan rate less household deposit rate, each rounded to two decimals), percentage points: during the rises (June 2022 to May 2024) and the cuts (May 2024 to May 2026). Countries ordered by the share of variable-rate loans in new mortgages, series start to 2021, in brackets. Variable-rate group: Finland to Estonia; fixed-rate group: the Netherlands to France; seven countries lie between.",
    "source": "ECB, MIR, BSI and RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Bar chart of the change in banks’ customer margin in 18 euro countries during the rises and the cuts.",
-   "file": "chart_countries.csv",
+   "alt": "Bar chart of the change in banks’ margin on household business in 18 euro countries during the rises and the cuts.",
+   "file": "chart_countries_households.csv",
    "x": "country",
    "xm": "short",
    "series": [
@@ -88,7 +88,7 @@
     },
     {
      "col": "net_eur_bn",
-     "name": "Net"
+     "name": "Kept by banks (net)"
     },
     {
      "col": "deposit_interest_eur_bn",
@@ -149,6 +149,11 @@
    "note": "monthly, 2019 to 2026, CSV"
   },
   {
+   "file": "chart_countries_households.csv",
+   "label": "Change in the household margin by country, rises and cuts",
+   "note": "18 countries, CSV"
+  },
+  {
    "file": "table_account.csv",
    "label": "Euro account: interest charged, paid, kept and paid by the Eurosystem",
    "note": "four dates, CSV"
@@ -162,11 +167,6 @@
    "file": "table_robustness.csv",
    "label": "The group changes under other measures, weights and dates",
    "note": "CSV"
-  },
-  {
-   "file": "chart_countries.csv",
-   "label": "Change in the margin by country, rises and cuts",
-   "note": "18 countries, CSV"
   },
   {
    "file": "chart_flows.csv",

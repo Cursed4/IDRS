@@ -916,11 +916,87 @@ write_csv("table_test_2027.csv", ["country", "code", "mortgage_gap_" + LAST.repl
                                   "household_margin_" + LAST.replace("-", "_")],
           [[NAMES[c], c, f"{gnow_c[c]:.2f}", f"{hhm(c, LAST):.2f}"] for c in order])
 
+# Household margin by country, both phases (chart)
+hrows = []
+hch = {}
+for c in sorted(COUNTRIES, key=lambda c: -VAR[c]):
+    v3 = [hhm(c, mo) for mo in (P0, P1, P2)]
+    hch[c] = (round(v3[1] - v3[0], 2), round(v3[2] - v3[1], 2))
+    hrows.append([f"{NAMES[c]} ({VAR[c]:.0f}%)", c, f"{hch[c][0]:.2f}", f"{hch[c][1]:.2f}"])
+write_csv("chart_countries_households.csv", ["country", "short", "change_rises_pp", "change_cuts_pp"], hrows)
+assert all(hch[c][0] > 0 > hch[c][1] for c in HI) and all(hch[c][1] > 0 for c in LO)
+put("lo_hh_narrow01_n", NUM[sum(hch[c][0] < 0 for c in LO)])
+put("hh_sk01", fmt(hch["SK"][0], 2, True))
+assert [c for c in LO if hch[c][0] >= 0] == ["SK"]
+
+# Panel with a control for mortgage type x the ECB's move (during the year and in the six months before),
+# for the margin and for its two legs
+prow = []
+for y in range(2004, 2027):
+    a, e = f"{y - 1}-10", f"{y}-10"
+    dd_ = DFR[e] - DFR[a]
+    dp_ = DFR[a] - DFR[mshift(a, -6)]
+    for c in COUNTRIES:
+        try:
+            la, da = rates(c, a, "hh"); le, de = rates(c, e, "hh")
+        except (KeyError, AssertionError, ZeroDivisionError):
+            continue
+        try:
+            g = mgap(c, a)
+        except KeyError:
+            continue
+        mg0 = round(la, 2) - round(da, 2)
+        prow.append(dict(y=y, c=c, dm=(round(le, 2) - round(de, 2)) - mg0, dl=round(le, 2) - round(la, 2),
+                         dd=round(de, 2) - round(da, 2), g=g, mg=mg0, v=VAR[c] / 100, x=VAR[c] / 100 * dd_,
+                         xp=VAR[c] / 100 * dp_))
+
+
+def dm_(key):
+    by = defaultdict(list)
+    for r in prow:
+        by[r["y"]].append(r[key])
+    mu = {y: mean(v) for y, v in by.items()}
+    return [r[key] - mu[r["y"]] for r in prow]
+
+
+clp = [r["c"] for r in prow]
+put("pc_n", str(len(prow)))
+put("pc_cmin", str(min(len([r for r in prow if r["y"] == y]) for y in set(r["y"] for r in prow))))
+for dep in ("dm", "dl", "dd"):
+    b_, s_ = ols_cluster(dm_(dep), [dm_("g"), dm_("mg"), dm_("x"), dm_("xp")], clp)
+    put(f"pc_{dep}_g", fmt(b_[0], 2, True)); put(f"pc_{dep}_g_se", fmt(s_[0], 2))
+    put(f"pc_{dep}_m", fmt(b_[1], 2, True)); put(f"pc_{dep}_m_se", fmt(s_[1], 2))
+    print("PC", dep, [round(x, 3) for x in b_], [round(x, 3) for x in s_])
+# Year by year: slope of the margin's change on the gap, with the starting margin and the variable share
+pos, n_, near, neg, big, recent = 0, 0, [], [], 0, []
+byp = defaultdict(list)
+for r in prow:
+    byp[r["y"]].append(r)
+for y, rs in sorted(byp.items()):
+    if len(rs) < 10:
+        continue
+    b_, _, _, _ = ols([r["dm"] for r in rs], [[r["g"] for r in rs], [r["mg"] for r in rs], [r["v"] for r in rs]])
+    n_ += 1
+    if b_[1] > 0:
+        pos += 1
+    else:
+        neg.append(str(y))
+    if 0 < b_[1] < 0.05:
+        near.append(str(y))
+    if y >= 2022:
+        recent.append(b_[1])
+put("pcy_n", str(n_)); put("pcy_pos", str(pos)); put("pcy_neg", ", ".join(neg)); put("pcy_near_n", str(len(near)))
+put("pcy_recent_min", fmt(min(recent), 2, True))
+put("pcy_first", str(min(y for y, rs in byp.items() if len(rs) >= 10)))
+print("PCY", pos, n_, neg, near, [round(x, 2) for x in recent])
+
 # Deposit leg and loan leg against the ECB's rate, fixed-rate group, households
 for i, mo in enumerate((P0, P1, P2)):
     lr, dr, _ = gm(LO, mo, "hh")
     d = round(DFR[mo], 2)
     put(f"lo_hh_depleg_p{i}", fmt(d - dr, 2)); put(f"lo_hh_loanleg_p{i}", fmt(lr - d, 2))
+    put(f"lo_hh_depleg_p{i}_abs", fmt(abs(d - dr), 2)); put(f"lo_hh_loanleg_p{i}_abs", fmt(abs(lr - d), 2))
+assert num(V["lo_hh_depleg_p0"]) < 0 < num(V["lo_hh_depleg_p1"]) and num(V["lo_hh_loanleg_p1"]) < 0 < num(V["lo_hh_loanleg_p0"])
 
 # Euro area at June 2022 stocks of each category (mix held too)
 def ea_cat(mo, base):

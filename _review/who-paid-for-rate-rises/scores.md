@@ -44,3 +44,18 @@ Mismatches: "2023 −0.36" in the model's record (chart CSV gives 1.78 → 1.41,
 Main point (three reviewers): the forward test passed under the boring outcome and under the squeeze rival alike. The economist proposed a cross-country test (gap order against margin-level order). Finance: split the margin into deposit and loan legs against the ECB rate; name the payer of reserve interest.
 
 v4: claim and test rebuilt on a cross-country panel (18 countries, 2004–2026, 351 country-years, year effects, errors clustered by country): each point of gap +0.24 (s.e. 0.05) to the next year's household-margin change, starting margin −0.02 (0.02); year-by-year slope positive in 18 of 21 years. Test: the slope for the year to October 2027 is zero or below. Group time-series model dropped. Deposit and loan legs against the ECB rate; taxpayers named; €183bn sum written out; constant-mix figures; Rival 3 on the household margin (+0.60 without France); lead-chart cuts label in ink; flows chart band figures; heading renamed; ECB now 2.50% stated.
+
+## Round 4 (v4, run 43): average 7.70, no figure mismatch (none below 7.0)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 7.4 |
+| Finance professional | 7.3 |
+| Sceptical economist | 7.4 |
+| Fact-checker | 8.6 |
+| Designer | 7.8 |
+
+First round with no figure mismatch: v4 is the fallback under the owner's eight-round rule.
+Main points: "the ECB's moves are common to all and taken out by the year constants" is wrong (rises widen margins where mortgages float; slope for the year to October 2026 was +0.02); the gap result is close to accounting (loan leg +0.29, deposit leg +0.05 per point): the real content is that deposits do not offset the book roll; the reply on the squeeze rival overstated (starting margin −0.05 to −0.09 under other specifications); the €183bn > €140bn comparison leaves out TLTRO, current-account charges and bond funding; "18 countries" (9 to 18); "one year in seven by chance"; France "fell most" only within the fixed group; sign wording on the legs against the ECB rate; country chart used the overall margin.
+Checks that held: country effects (gap 0.24, s.e. 0.07), other window months (0.18 to 0.31), without crisis years, dropping any country (0.21 to 0.28), new and existing rates entered separately (+0.24, −0.24).
+
+v5: claim restated on the deposit side ("banks do not pass mortgage repricing back to savers"); panel with controls for the starting margin and variable share × the ECB's move (during the year and the six months before): per point of gap, loan rates +0.19 (0.03), deposit rates +0.04 (0.02), margin +0.15 (0.03); starting margin −0.05 (0.01), conceded as partial recovery; yearly slope with controls positive in 16 of 21 years, at least +0.16 each year since 2022; a slope under 0.05 counts as no support; €183bn comparison dropped; country chart now the household margin; firms described with their full range; wording fixes.
