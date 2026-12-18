@@ -1,0 +1,326 @@
+Analysis  Reserves
+
+Have central banks really been buying more gold since 2022?
+
+On their own reports, central banks bought about as much gold a year in 2022–25 as in 2010–21; the surge is in estimates of buying nobody reports. The hypothesis here: China, the largest reported buyer, reports less buying while gold stands well above its past-year average.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026.
+
+Within its buying runs, China reported 16.5 t a month when gold was near its past-year average, 2.9 t when well above it
+
+China’s reported net purchases, tonnes a month on average, in its three runs (Jul 2015–Oct 2016, Dec 2018–Sep 2019, Nov 2022–Oct 2026), by gold’s price the month before, % above its average over the twelve months to then.
+
+0 t
+5 t
+10 t
+15 t
+20 t
+16.5 t
+5% above or less
+32 months
+8.2 t
+5–15% above
+24 months
+2.9 t
+Over 15% above
+18 months
+Source: IMF, International Liquidity (China’s gold reserves by volume, RGV_REVS) and Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+Within its runs of monthly buying, China, the largest reported buyer since 2021, reports less the further gold stands above its past-year average. A hypothesis.
+
+Evidence
+
+In three runs since 2015, China added 16.5 t a month with gold at most 5% above that average and 2.9 t when over 15% above (correlation −0.69; by run −0.75, −0.60, −0.75).
+
+Strongest objection
+
+Two slow-moving series can line up by chance: next month’s premium fits as well as last month’s, and 17 of 18 dear months are one episode.
+
+Reply: Granted, timing is not shown; premiums from other years never fit as well. Only the second test separates the claim from persistence, and it needs a rally.
+
+What would disprove it
+
+If gold stays within 5% of its past-year average from December 2026 to May 2027 and China keeps buying, it reports under 12 t a month on average. Or, in its next three months with gold over 10% above that average, it reports 10 t a month or more.
+
+The short answer
+
+Not in what they report; whether they bought more and did not report it turns on an estimate these data cannot check. Central banks’ reported net purchases averaged 357 tonnes a year in 2022–25, against 392 in 2010–21 (342 without China’s one-off disclosure of 604 tonnes in 2015). In dollars they did rise, from $17.7bn to $26.9bn a year (each year’s tonnes at its average price), because gold got dearer. The figures of around a thousand tonnes a year often quoted are an industry estimate that adds buying no central bank has reported: 1.2 times the reported amount in 2010–21, 2.5 to 3.6 times since.
+
+Reported buying did pick up in 2026, as gold fell from its peak: 373 tonnes in January to September, 377 of them in the second and third quarters, led by Poland (123) and China (103).
+
+What changed is who buys. Russia, 35% of reported buying in 2010–21, has added almost nothing, net, since March 2020; without Russia, reported buying rose 37% (71% without China’s 2015 lump as well), a rise already under way in 2019–21. So “about as much” rests on Russia’s earlier buying. China and Poland made 54% of the net purchases from the end of 2021, Poland to targets it raised as gold rose.
+
+Why the unreported buying happens, these data cannot say. The hypothesis here is narrower: China buys in runs, and within a run it reports less the dearer gold is against its past year.
+
+Background
+
+Central banks hold reserves to defend their currencies and pay for imports in a crisis; most of it is foreign bonds and deposits held abroad. On 28 February 2022 the US Treasury barred US persons from dealing with Russia’s central bank, which in effect immobilised its assets held in the United States or by US persons; allies had committed to similar steps two days earlier. Gold in a central bank’s own vault is the one large reserve asset outside that reach.
+
+Gold’s average price nearly doubled from $1,800 an ounce in 2021 to $3,440 in 2025. It peaked at $5,015 in February 2026 and was $3,822 in November 2026, 23.8% lower. Central bank buying is often given as a reason for the rise.
+
+Data and method
+
+Holdings are the gold reserves each central bank reports to the IMF, in fine troy ounces each month, converted to tonnes (32,150.7466 ounces a tonne). The IMF and the BIS are left out, since they are not central banks. A quarter’s purchases are the change in holdings between quarter-ends, summed over the central banks that reported both months; a year’s are the sum of its quarters. Purchases are net of sales. Reporting thins at the end: 115 central banks for 2026 Q2, 98 for Q3.
+
+For China, each month’s purchases are set against gold’s premium: the IMF’s average price in the month before, compared with its average over the twelve months to then. China has reported its holdings monthly since July 2015. A run runs from a first purchase to the last one before a gap of more than six months: July 2015 to October 2016, December 2018 to September 2019, and November 2022 to October 2026. The three runs total 74 months, seven of them with no change. The 62 months between runs show no change at all.
+
+Findings
+
+Reported buying has not risen; the estimate has. Reported purchases were 380 tonnes in 2022, 409 in 2023, 306 in 2024 and 331 in 2025. The World Gold Council, an industry body, publishes totals that add its consultants’ estimate of purchases nobody reports. The gap between the two was 81 tonnes a year in 2010–21 and 662 in 2022–25.
+
+The industry estimate of central-bank buying was 1.2 times the reported amount in 2010–21 and 2.5 to 3.6 times in 2022–25
+
+Net gold purchases, tonnes a year: reported to the IMF, and the World Gold Council’s estimate, which adds buying no central bank has reported (2024 and 2025: central banks and other institutions). 2010–21: average a year. Under each year: the estimate as a multiple of the reported amount.
+
+Reported to the IMF
+Industry estimate
+
+0 t
+500 t
+1,000 t
+1,500 t
+392 t
+473 t
+2010–21, a year
+×1.2
+380 t
+1,082 t
+2022
+×2.8
+409 t
+1,037 t
+2023
+×2.5
+306 t
+1,092 t
+2024
+×3.6
+331 t
+863 t
+2025
+×2.6
+Source: IMF, International Liquidity (RGV_REVS), all reporters but the IMF and the BIS; World Gold Council, Gold Demand Trends (full years 2023 and 2025); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+The buyers changed. Russia bought 138 tonnes a year in 2010–21 and has reported almost no net change since March 2020 (2,299 tonnes then, 2,327 in November 2025, its latest report). Without Russia, reported buying rose from 254 tonnes a year in 2010–21 (204 without China’s 2015 lump) to 349 in 2022–25, but it had already reached 326 a year in 2019–21, before the freeze. From December 2021, 35 central banks added a tonne or more and 9 cut a tonne or more; the ten largest buyers made 87% of the net purchases.
+
+China and Poland made 54% of central banks’ net gold purchases from the end of 2021: 956 t of 1,768 t
+
+Change in reported gold holdings, tonnes, from December 2021 to each central bank’s latest month (September to November 2026 for most; Kyrgyzstan June, Uzbekistan July, Iraq August 2026). The twelve largest buyers. All reporters together, net: 1,768 t; China and Poland: 956 t.
+
+0 t
+200 t
+400 t
+600 t
+487 t
+China
+469 t
+Poland
+126 t
+India
+81 t
+Czechia
+79 t
+Iraq
+73 t
+Turkey
+69 t
+Uzbekistan
+59 t
+Qatar
+50 t
+Singapore
+49 t
+Egypt
+43 t
+Brazil
+38 t
+Kyrgyzstan
+Source: IMF, International Liquidity (gold reserves by volume, RGV_REVS); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+Poland buys to targets, and raised them as gold rose. The World Gold Council reports that Poland’s central bank raised its target for gold from 20% to 30% of reserves in October 2025; the World Gold Council places the governor’s intention to raise holdings to 700 tonnes, with no date set, in January 2026 (its footnote cites a report dated January 2025), and the bank’s own announcement is titled as a decision to do so. They went from 231 tonnes at the end of 2021 to 550.2 at the end of 2025 and 700.3 in November 2026.
+
+China buys in runs, and within runs its pace falls as gold gets dear. Purchases and the premium have a correlation of −0.69 within runs, and the averages fall in each run as the premium rises:
+
+Run	Premium 5% or less	5–15%	Over 15%
+Run 1	15.4 (9)	6.4 (7)	none
+Run 2	12.0 (7)	7.9 (2)	5.9 (1)
+Run 3	19.1 (16)	9.0 (15)	2.7 (17)
+
+Tonnes a month on average, months in brackets. Premium: gold’s price the month before against its average over the twelve months to then.
+
+China buys in runs: three since 2015, with 25 and 37 months of no change between them
+
+China’s reported net gold purchases, tonnes a month, July 2015 to October 2026. Shaded: months with no change between runs, and the six-month pause of May to October 2024.
+
+25 months
+37 months
+6 mo
+0 t
+10 t
+20 t
+30 t
+40 t
+2016
+2017
+2018
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+2026
+China
+25.8 t
+Source: IMF, International Liquidity (China, RGV_REVS); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+What the premium does not explain is when runs start and stop. Over China’s whole monthly record it reported a purchase in 76% of months with the premium above 15%, and in only 40% of months with it below zero. Each began with the premium below zero (−3.4%, −3.9% and −7.8%), but in 44 months between runs it was 5% or less and China reported nothing. The first run slowed as the premium rose to 12.9% and ended as it fell back (8.7%, then 3.1% in the first month without purchases); the second ended at 15.0%. Over all months since July 2015 the correlation is −0.23.
+
+Each run began with gold below its past-year average; for December 2026’s purchases it is 13.8% below
+
+Gold’s average price in the month before each month shown, % above or below its average over the twelve months to then: July 2015 to December 2026. Shaded as above. Run starts: Jul 2015 −3.4%, Dec 2018 −3.9%, Nov 2022 −7.8%.
+
+25 months
+37 months
+6 mo
+−20%
+−10%
+0%
+10%
+20%
+30%
+40%
+2016
+2017
+2018
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+2026
+Premium
+−13.8%
+Source: IMF, Primary Commodity Prices (PGOLD); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+In the current run China reported nothing from May to October 2024, with the premium at 12.0% to 15.9%. It resumed in November 2024 at 17.9%, and bought 2.1 tonnes a month from January 2025 to February 2026, with the premium above 10% throughout. With the premium between −5.4% and 0.5%, it bought 22.2 tonnes a month from July to October 2026.
+
+The other buyers show no stable link to the price. Outside China, Turkey and Russia, buying averaged 238 tonnes a year in 2019–21 and 222 in 2022–25; its quarterly links to the price come and go with Poland, Kazakhstan and Uzbekistan (details in the fold-out below).
+
+Gold’s weight in reserves doubled, mostly by price. Gold rose from 13.1% of world official reserves in December 2021 to 26.5% in September 2026, while the world’s official holdings in tonnes (the IMF’s total, which includes its own gold) rose 4.3%; central banks’ own holdings rose 5.6%. Of the rise in their value, 93% came from the price (valuing the extra tonnes at the end price).
+
+The argument
+
+The hypothesis here is that, once China is in a run of buying, it reports less the dearer gold is against its recent past. What starts and stops its runs is not explained by the price.
+
+Five readings compete with it.
+
+A steady plan: China’s average in the current run is 10.1 tonnes a month, but its months range from none to 32. A fixed dollar budget, which buys fewer tonnes when gold is dear: in dollars the gradient is shallower but still there ($1.06bn, $0.53bn and $0.35bn a month across the three bands; correlation −0.41).
+
+Persistence: purchases and the premium both move slowly, so they can line up by chance. Against the same month’s premium the correlation in the current run is −0.82, and against the next month’s −0.78, as strong as against the month before (−0.75); pooled over the three runs, −0.77 and −0.72 against −0.69: the signature of two smooth series, so the data do not show China reacting to a price it already knew.
+
+But chance alignment is unlikely. Taking the premium from 6 to 114 months earlier instead (109 shifts), none comes within reach of −0.69; most lie between −0.33 and 0.46. The link works at a span of a year or more, so the record holds a handful of independent episodes, not 74 months. A run that slows as it ages: in runs 1 and 2 the premium rose as the run went on (correlation with months since the start 0.87 and 0.90), so age alone fits run 1 as well as the premium (−0.79). Only run 3 separates the two: there months since the start give −0.37, the premium −0.75.
+
+A disclosure rule: China may buy steadily but choose when to report; see the first objection below.
+
+The record is short. In run 2, short windows (three or six months) with a three-month lag reverse the sign (up to +0.38).
+
+And 17 of the 18 months with the premium over 15% fall in one episode, 2024–26, which includes the pause and the one-tonne months; leaving out May 2024 to February 2026, the pooled correlation is −0.50, with only 4 months over 15%.
+
+Before the pause, in the first 18 months of the current run, the correlation was only −0.43. Month-to-month changes are barely related (−0.16 in the current run). And “dear” here means dear against the past year: against the price level itself the within-run correlation is only −0.25. With averages over 3 to 36 months and the premium one to three months before, the current run gives −0.38 to −0.75; at cut-offs of 3% and 12% the three-run averages are 17.2, 11.4 and 2.8 tonnes a month.
+
+Objections and replies
+
+China’s reports may not show when it buys. It reported no change from January 2005 (the start of this file) to March 2009 and then 1,054 tonnes against 600; no change from April 2009 to May 2015 and then 1,658 tonnes against 1,054. Its reports move in steps of 10,000 ounces, and from September 2025 to February 2026 it reported 30,000 or 40,000 ounces (about one tonne) every month, the smallest steps its reports show, which looks like a routine. And since 2022 the industry estimate has run 2.5 to 3.6 times reported buying.
+
+So the claim is about what China reports, and so is the test. Reported purchases are what markets see each month, and a pattern in them is worth knowing even if the buying behind it is timed differently.
+
+The pattern may not be China’s alone. Poland’s buying follows targets it raised in a rally, and the other buyers together show no stable quarterly link; smaller buyers have not been tested month by month here. China leads Poland by only 18 tonnes since 2021, and Poland bought more in 2024 and 2025 (90 and 102 tonnes against 44 and 27). The claim is about China, not central banks in general.
+
+What would disprove it
+
+The claim fails on either of two observations. First, from December 2026 to May 2027, if gold stays at most 5% above its past-year average every month and China is still buying, it reports under 12 tonnes a month on average. In the 8 past six-month spans inside runs with the premium that low every month (overlapping, from three episodes), China bought 11.8 to 17.3 tonnes a month; 1 was under 12, so the line sits just above the weakest past span.
+
+A steady 10.1 tonnes would fail this leg; persistence from today’s pace would pass it. For December’s purchases the premium is −13.8%. If China stops reporting purchases altogether, the leg is void: the claim does not cover when runs end.
+
+Second, in the next three months of a run with the premium above 10% each month, China reports 10 tonnes a month or more. In the 23 past such spans (overlapping, all from 2024–26) it bought 0.0 to 7.7. Persistence from the recent pace (22.2 tonnes a month, July to October 2026) would fail this leg; the claim says it passes. This leg has no deadline and needs a rally first: for January 2027’s purchases to carry a premium of 10%, gold would have to average about $4,934 in December, 29% above November. The People’s Bank of China publishes its holdings monthly; the IMF follows.
+
+Every quarter since 2022, and the other buyers
+Quarter	Price q/q	China	Poland	Turkey	Kaz.+Uzb.	Others
+2022 Q1	+4.4%	0	−2	23	−59	38
+2022 Q2	0.0%	0	0	25	42	62
+2022 Q3	−7.8%	0	0	30	24	66
+2022 Q4	+0.1%	62	0	50	−24	11
+2023 Q1	+9.1%	58	0	33	−34	95
+2023 Q2	+4.8%	45	48	−150	−23	47
+2023 Q3	−2.5%	78	57	5	2	50
+2023 Q4	+2.6%	44	25	51	−28	5
+2024 Q1	+4.8%	27	0	40	3	14
+2024 Q2	+12.7%	2	19	10	−4	24
+2024 Q3	+6.0%	0	42	−32	−4	41
+2024 Q4	+7.4%	15	29	28	7	46
+2025 Q1	+7.6%	13	49	−2	−8	12
+2025 Q2	+14.8%	6	19	20	13	16
+2025 Q3	+5.2%	5	0	10	15	56
+2025 Q4	+20.0%	3	35	13	46	17
+2026 Q1	+17.2%	7	31	−118	38	39
+2026 Q2	−7.2%	33	51	36	31	34
+2026 Q3	−5.4%	63	40	65	14	9
+
+Tonnes, reported net purchases between quarter-ends. Price q/q: the quarter’s average gold price over the previous quarter’s. Kaz.+Uzb.: Kazakhstan and Uzbekistan. Others: every reporter except China, Turkey, Russia, Poland, Kazakhstan and Uzbekistan. 17 central banks that reported June 2026 had not reported September, among them Iraq, Kyrgyzstan and Uzbekistan. Rows are rounded separately.
+
+Outside China, Turkey and Russia, quarterly buying since 2022 has a correlation of −0.04 with the quarter’s price change and 0.59 with the previous quarter’s. The second comes from Poland, Kazakhstan and Uzbekistan: without them it is 0.21, and the correlation with the price level turns from 0.46 to −0.28.
+
+Limits
+Reported holdings only. Some central banks report late (Russia’s last report is November 2025), and some may not report all their gold.
+Three runs and 74 months are a short record for China, and the cut-offs were chosen on it.
+The industry figures for 2022 and 2023 come from an earlier release than those for 2024 and 2025 (which cover “central banks and other institutions”), and may since have been revised.
+Gold held by governments outside the central bank, such as sovereign funds, is not in these data. Motives are not shown: central banks rarely explain their timing, and this page quotes none of them on it.
+Sources
+IMF, International Liquidity: gold reserves by volume (RGV_REVS), gold at market value (RGOLDMV_REVS), total reserves (TRGMV_REVS). Primary Commodity Prices: gold (PGOLD). Read through the IMF data API, 18 December 2026.
+World Gold Council, Gold Demand Trends Full Year 2025 (executive summary and central banks chapter) and Full Year 2023 press release: industry estimates including unreported buying, and Poland’s targets.
+US Treasury, Treasury Prohibits Transactions with Central Bank of Russia and Imposes Sanctions on Key Sources of Russia’s Wealth, 28 February 2022.
+Narodowy Bank Polski, announcement of the decision to raise gold reserves to 700 tonnes, January 2026.
+Every file, with its series codes and the date it was read, is listed in SOURCES.md.
+Revision history
+18 December 2026: first draft.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Who has been buying gold since 2022?
+When does China buy gold?
+Recently revised
+Is China now making what it used to import?
+18 December, first published
+Does a weaker lira lift Turkish exports?
+18 December, first published
+When the dollar strengthens, why do emerging-market currencies fall together?
+17 December, Australian dollar test added; hypothesis changed
+Data for this analysis
+China’s monthly gold purchases and gold’s premium over its past year
+2015 to 2026, CSV
+Gold’s premium over its past-year average, monthly
+2015 to 2026, CSV
+All 14 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of China’s average monthly gold purchases in its three buying runs since 2015, by how far gold’s price stood above its average of the past twelve months: 16.5 tonnes a month when it was 5% above or less (32 months), 8.2 tonnes when 5 to 15% above (24 months), 2.9 tonnes when more than 15% above (18 months). China, t a month: 5% above or less, 32 months 16.5 t; 5–15% above, 24 months 8.2 t; Over 15% above, 18 months 2.9 t.
+Bar chart of reported and estimated central-bank gold purchases. 2010 to 2021, a year: reported 392 tonnes, estimate 473. 2022: 380 and 1,082. 2023: 409 and 1,037. 2024: 306 and 1,092. 2025: 331 and 863. Reported to the IMF: 2010–21, a year, ×1.2 392 t; 2022, ×2.8 380 t; 2023, ×2.5 409 t; 2024, ×3.6 306 t; 2025, ×2.6 331 t. Industry estimate: 2010–21, a year, ×1.2 473 t; 2022, ×2.8 1,082 t; 2023, ×2.5 1,037 t; 2024, ×3.6 1,092 t; 2025, ×2.6 863 t.
+Bar chart of the twelve largest increases in central banks’ gold holdings from December 2021: China 487 tonnes, Poland 469, India 126, Czechia 81, Iraq 79, Turkey 73, Uzbekistan 69, Qatar 59, Singapore 50, Egypt 49, Brazil 43, Kyrgyzstan 38. Net purchases by all reporters were 1,768 tonnes. Change: China 487 t; Poland 469 t; India 126 t; Czechia 81 t; Iraq 79 t; Turkey 73 t; Uzbekistan 69 t; Qatar 59 t; Singapore 50 t; Egypt 49 t; Brazil 43 t; Kyrgyzstan 38 t.
+Line chart of China’s monthly gold purchases from July 2015 to October 2026. Purchases from July 2015 to October 2016, none from November 2016 to November 2018, purchases from December 2018 to September 2019, none from October 2019 to October 2022, purchases from November 2022 to October 2026 with none from May to October 2024. From January 2025 to February 2026 it bought 2.1 tonnes a month on average, and from July to October 2026 22.2. China: 19.0 t in 2015-07, 25.8 t in 2026-10; lowest 0.0 t in 2016-05, highest 32.0 t in 2022-11.
+Line chart of gold’s premium over its past-year average, for the month before each month from July 2015 to December 2026. China’s runs began at premiums of −3.4%, −3.9% and −7.8%. The first run’s premium peaked at 12.9% and was 8.7% in its last month; the second ended at 15.0%. For December 2026 it is −13.8%. Premium: −3.4% in 2015-07, −13.8% in 2026-12; lowest −13.8% in 2026-12, highest 32.5% in 2026-03.

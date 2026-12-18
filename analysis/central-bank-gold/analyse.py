@@ -585,3 +585,47 @@ assert {f[0] for f in flips} == {2} and all(f[2] == 3 for f in flips), flips
 put("n_flips", len(flips)); put("flip_max", max(f[3] for f in flips), 2)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v6 ----------
+# downloads whose columns add up: quarterly and yearly files with every group separate
+def grp(r):
+    return dict(china=r["chn"], turkey=r["tur"], russia=r["rus"], poland=r["pol"], kaz_uzb=r["mine"],
+                others=r["rest"] - r["pol"] - r["mine"])
+write_csv("table_quarters.csv", ["quarter", "avg_price_usd", "price_change_pct", "china_t", "turkey_t", "russia_t", "poland_t",
+                                 "kazakhstan_uzbekistan_t", "others_t", "all_t", "reporters"],
+          [[r["q"], f"{r['price']:.1f}", f"{r['chg']:.3f}"] + [f"{v:.3f}" for v in grp(r).values()] + [f"{r['all']:.3f}", r["n"]] for r in QROWS])
+for r in QROWS:
+    assert abs(sum(grp(r).values()) - r["all"]) < 1e-6
+write_csv("chart_reported_by_year.csv", ["year", "all_reporters_t", "china_t", "turkey_t", "russia_t", "poland_t", "kazakhstan_uzbekistan_t", "others_t"],
+          [[str(y), f"{ysum(y, 'all'):.3f}"] + [f"{sum(grp(r)[k] for r in QROWS if r['y'] == y):.3f}" for k in ("china", "turkey", "russia", "poland", "kaz_uzb", "others")] for y in YR])
+# central banks' own holdings, December 2021 to latest (the 1,768 t on their December 2021 holdings)
+base21 = sum(G[(c, "2021-M12")] for d, c, l in BUY)
+put("cb_rise_pct", 100 * round(net) / round(base21), 1); put("cb_base21", float(round(base21)), 0)
+# 2026 so far, and the average since 2022 with 2026's nine months
+put("all_2026_h2q", float(round(sum(r["all"] for r in q26[1:]))), 0)
+put("pol_2026_9m", float(round(sum(r["pol"] for r in q26))), 0); put("chn_2026_9m", float(round(sum(r["chn"] for r in q26))), 0)
+# whole record: share of months with a reported purchase, by premium
+def share_buy(f):
+    rs = [r for r in ALLM if f(r["prem"])]
+    return 100 * len([r for r in rs if r["buy"] > 0.01]) / len(rs), len(rs)
+s_hi, n_hi = share_buy(lambda p: p > 15); s_neg, n_neg = share_buy(lambda p: p < 0)
+put("sb_hi", s_hi, 0); put("sb_neg", s_neg, 0)
+# pooled lead and lag within runs
+def pooled(k):
+    return corr([premium(PM[pidx[r["m"]] - 1 + k]) for r in RR if pidx[r["m"]] - 1 + k < len(PM)],
+                [r["buy"] for r in RR if pidx[r["m"]] - 1 + k < len(PM)])
+put("pl_same", pooled(1), 2); put("pl_next", pooled(2), 2)
+# without the 2024-26 dear episode (May 2024 to February 2026)
+noep = [r for r in RR if not ("2024-M05" <= r["m"] <= "2026-M02")]
+put("r_noep", corr([r["prem"] for r in noep], [r["buy"] for r in noep]), 2)
+put("noep_hi_n", len([r for r in noep if r["prem"] > 15]))
+# run age: months since the run began, against purchases and premium
+age = []
+for a, b in RUNS:
+    rs = [r for r in RR if a <= r["m"] <= b]
+    age.append((a, rs, list(range(len(rs)))))
+put("age_prem_r1", corr(age[0][2], [r["prem"] for r in age[0][1]]), 2); put("age_prem_r2", corr(age[1][2], [r["prem"] for r in age[1][1]]), 2)
+put("age_buy_r1", corr(age[0][2], [r["buy"] for r in age[0][1]]), 2); put("age_buy_r3", corr(age[2][2], [r["buy"] for r in age[2][1]]), 2)
+put("age_prem_r3", corr(age[2][2], [r["prem"] for r in age[2][1]]), 2)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)

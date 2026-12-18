@@ -399,3 +399,11 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - Home card's sparkline note gives the series' first year (2005) where the card's text speaks of 2022: allow a sparkline start year in charts.json (designer, round 12).
 - Body lines 80–90 characters at 1440 and 768 (designer, both rounds): fixed by the approved design; noted.
 - Opinions: "unusually careful; the weakness is conceptual, not arithmetical" (tutor); "sourcing discipline better than most sell-side work" (finance, both rounds); "a Turkey-specific loss beyond price is a robust fact; the interpretation runs ahead of the data" (economist); "numbers unusually clean" (fact-checker, both rounds); "one consistent publication; the clutter is in prose density" (designer).
+
+## From central-bank-gold rounds 1 to 4 (run 35, 18 December 2026)
+- Chart titles that quote numbers the chart does not draw (ratios, totals, a share, a gap length) were marked down in every round by the designer; the fix used here was `|` sub-labels under bars and band labels with the number. A shared way to annotate a point or a bracket on line and bar charts would help (designer, rounds 1–4).
+- Line-chart `labels` have no point marker and collide at 320px; band labels are dropped on phones (designer, rounds 3 and 4).
+- Fold-out tables: the "Scroll sideways" hint sits below long tables, and the first column wraps at 320px; a literal `&nbsp;` escaped into a table (fixed with U+00A0) (designer, rounds 2 and 3).
+- Two-series bars on phones: labels of the 2010–21 pair touch at 320 and 390; reported bars drawn thicker than estimate bars (designer, round 3).
+- Narrow tables (three numeric columns) span 884px against a 720px prose column (designer, round 4).
+- Opinions: "sourcing discipline and reproducibility well above most sell-side notes" (finance, every round); "every figure traced to the raw files reproduces" (fact-checker, every round); "honest framing; dense prose, one number per sentence would read faster" (designer, tutor).

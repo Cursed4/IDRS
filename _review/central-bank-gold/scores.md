@@ -85,3 +85,24 @@ Main points:
 - **Finance:** "dear" is relative (level −0.25 to −0.38 within runs, +0.06 over all); needed rally for leg 2 about 29% ($4,934 in December); wants yuan-priced gold (FRED DEXCHUS), real yields (DFII10), customs data, a scatter chart.
 - **Tutor:** headline verbs say "bought" while the claim says "reports"; "no" is firmer than the data allow; leg 1 should apply within a run.
 - **Designer (8.0):** premium labels unmarked and colliding at 320px; band labels should carry 25 and 37 months; lead title 39 words.
+
+## Round 5 (18 December 2026, run 35, v5)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.5 |
+| Finance professional | 7.8 |
+| Sceptical academic economist | 7.6 |
+| Fact-checker | 8.7 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.84** |
+
+Not published (below 8.0; mismatches). **Mismatches:** `table_quarters.csv` `others_t` includes Poland, Kazakhstan and Uzbekistan while the fold-out's "Others" excludes them (2026 Q3: 62.9 against 9); `chart_reported_by_year.csv` columns do not add to `all_reporters_t` (others include Poland; no Turkey column); "official holdings rose 4.3%" is the IMF world total including the IMF's own gold (central banks only: +5.6%, 1,768 t on 31,782 t), basis unstated; the 700-tonne date rests on the WGC text (its footnote is dated 15 Jan 2025; NBP refused access). Page arithmetic: more than 60 figures and all 41,931 RGV_REVS rows reproduced; "357" allowed (356.5 from the printed years).
+
+Main points:
+- **Tutor, designer (and tutor round 3): the lead chart and strip argue about China while the title asks about all central banks.** Lead with the reported-versus-estimate chart and put that finding in the strip, or retitle around China.
+- **Tutor: 2026 is missing from "since 2022".** Reported buying was 185 t in 2026 Q2 and 191 t in Q3 (373 t in January–September, 98 reporters for Q3), the largest half-year outside the 2015 lump; with 2026 the average since 2022 is about 379 t a year.
+- **Economist:** core result survives every gap rule (1–12 months: −0.68 to −0.69), all 108 cut-off pairs, non-overlapping blocks (−0.73, −0.74, −0.65), random-walk gold (p about 0.001). New rival: **a run slows as it ages** (premium and months-into-run correlate 0.87 and 0.90 in runs 1 and 2; time alone gives −0.79 in run 1); only run 3 separates them. Without May 2024–Feb 2026 the pooled correlation is −0.50 (bands 16.5, 10.9, 7.2 t, the last on 4 months). Test rates by simulation: leg 1 passed by persistence about 92%, by a noisy steady plan 37%; leg 2 triggered about 17% within 12 months, 48% within 24; claim false-fails leg 2 20–38% at premiums of 11–15%. Suggests a slope test over the next 12 months of a run. Run Poland monthly (+0.36 quarterly lagged).
+- **Finance:** over China's whole record the Spearman correlation is +0.04, and China reported a purchase in 76% of months with the premium over 15% against 40% below zero: the link holds only inside runs. Pooled lead/lag: same month and next month −0.77, month before −0.69 (show pooled). Wants the renminbi premium, China's own gold share, TIC, customs data.
+- **Wording (tutor, finance, economist, fact-checker):** "cheap" in the lead title (the band runs to 5% above); "after" in the standfirst (timing not shown).
+- **Designer:** band labels dropped on phones; run-start dots; per-run markers on the lead bars; fold-out columns cut off at 320–390px; strip sentences as plain sentences.
