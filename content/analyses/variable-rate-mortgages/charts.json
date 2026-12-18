@@ -5,7 +5,7 @@
    "id": "lead",
    "type": "line",
    "title": "By December 2023 the rate on existing mortgages had risen {{v:hi_rise}} points in the six variable-rate countries and {{v:lo_rise}} in the five fixed-rate ones",
-   "sub": "Average interest rate on outstanding bank loans to households for house purchase, per cent a year, simple average of each group's countries, and the ECB's deposit facility rate at the end of each month. Monthly, January 2021 to October 2026. Variable-rate countries: {{v:hi_names}} (at least {{v:hi_expo_min}}% of new mortgages at variable rates, 2003–21); fixed-rate: {{v:lo_names}} (at most {{v:lo_expo_max}}%).",
+   "sub": "Average interest rate on outstanding bank loans to households for house purchase, per cent a year, simple average of each group’s countries, and the ECB’s deposit facility rate at the end of each month. Monthly, January 2021 to October 2026. Variable-rate countries: {{v:hi_names}} ({{v:hi_expo_min}}% or more of new mortgages at variable rates, from each series’ start to 2021); fixed-rate: {{v:lo_names}} ({{v:lo_expo_max}}% or less).",
    "source": "ECB, MFI interest rate statistics (MIR: A22, outstanding amounts), risk assessment indicators (RAI: SVLHPHH) and key interest rates (FM: DFR); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Line chart of the average rate on existing mortgages in variable-rate and fixed-rate euro countries and the ECB deposit rate, January 2021 to October 2026.",
    "file": "chart_lead_rates.csv",
@@ -42,8 +42,8 @@
   {
    "id": "rates",
    "type": "bar",
-   "title": "Rates on new mortgages rose {{v:new_rise_min}} to {{v:new_rise_max}} points everywhere but Malta; rates on existing ones rose as much only where loans are variable",
-   "sub": "Change in the average interest rate on bank mortgages to households, December 2021 to December 2023, percentage points: on all outstanding loans, and on new loans. Countries ordered by the share of variable-rate loans in new mortgages, 2003–21 (in brackets).",
+   "title": "Rates on new mortgages rose {{v:new_rise_min}} to {{v:new_rise_max}} points everywhere but Malta; rates on existing ones rose nearly as much only where loans are variable",
+   "sub": "Change in the average interest rate on bank mortgages to households, December 2021 to December 2023, percentage points: on all outstanding loans, and on new loans. Countries ordered by the share of variable-rate loans in new mortgages, from each series’ start (2003 for most) to 2021, in brackets.",
    "source": "ECB, MFI interest rate statistics (MIR: A22 outstanding, A2C new business) and risk assessment indicators (RAI: SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of the rise in rates on existing and on new mortgages in 18 euro countries, December 2021 to December 2023.",
    "file": "chart_rates_by_country.csv",
@@ -68,7 +68,7 @@
    "id": "prices",
    "type": "bar",
    "title": "Real house prices fell {{v:hp_lo_abs}}% on average in the fixed-rate countries and rose {{v:hp_hi}}% in the variable-rate ones",
-   "sub": "Change in house prices deflated by consumer prices, 2022 Q2 to 2024 Q4, per cent. Countries ordered by the share of variable-rate loans in new mortgages, 2003–21 (in brackets); the six variable-rate countries are dark.",
+   "sub": "Change in house prices deflated by consumer prices, 2022 Q2 to 2024 Q4, per cent. Countries ordered by the share of variable-rate loans in new mortgages, from each series’ start (2003 for most) to 2021, in brackets; dark: the six variable-rate countries (top) and the five fixed-rate ones (bottom); grey: the seven between.",
    "source": "Eurostat, house price index (prc_hpi_q, all dwellings) and harmonised consumer prices (prc_hicp_minr, all items); ECB, RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of the change in real house prices in 18 euro countries from the second quarter of 2022 to the fourth quarter of 2024.",
    "file": "chart_house_prices_by_country.csv",
@@ -86,7 +86,12 @@
     2,
     3,
     4,
-    5
+    5,
+    13,
+    14,
+    15,
+    16,
+    17
    ],
    "yfmt": {
     "dec": 1,
@@ -97,8 +102,8 @@
   {
    "id": "dsr",
    "type": "line",
-   "title": "Finland's households spent {{v:dsr0_FI}}% of income on debt service at the end of 2021 and {{v:dsrpk_FI}}% at the peak; Germany's never rose above {{v:dsrpk_DE}}%",
-   "sub": "Debt service ratio of households and non-profit institutions serving households: interest and principal repayments as a share of disposable income, per cent. Quarterly, 2019 Q1 to {{v:dsr_last_q}}.",
+   "title": "Finland’s households spent {{v:dsr0_FI}}% of income on debt service at the end of 2021 and {{v:dsrpk_FI}}% at the 2023–24 peak; Germany’s has not risen above its end-2021 {{v:dsr0_DE}}% since",
+   "sub": "Debt service ratio of households and non-profit institutions serving households: interest and principal repayments as a share of disposable income, per cent, as estimated by the BIS from total household debt, income and average interest rates. Quarterly, 2019 Q1 to {{v:dsr_last_q}}.",
    "source": "BIS, debt service ratios (WS_DSR, households and NPISHs); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Line chart of the household debt service ratio in Finland, Portugal and Germany since 2019.",
    "file": "chart_debt_service.csv",

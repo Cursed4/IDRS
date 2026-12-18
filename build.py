@@ -209,7 +209,7 @@ def describe(piece, c, spec):
             continue
         lo, hi = min(pts, key=lambda p: p[1]), max(pts, key=lambda p: p[1])
         if spec["type"] == "bar":
-            parts.append(f"{s['name']}: " + "; ".join(f"{x.replace('|', ', ')} {fmt_num(v, f)}" for x, v in pts[:12]) + ".")
+            parts.append(f"{s['name']}: " + "; ".join(f"{x.replace('|', ', ')} {fmt_num(v, f)}" for x, v in pts[:24]) + ".")
         else:
             parts.append(f"{s['name']}: {fmt_num(pts[0][1], f)} in {pts[0][0]}, {fmt_num(pts[-1][1], f)} in {pts[-1][0]}; "
                          f"lowest {fmt_num(lo[1], f)} in {lo[0]}, highest {fmt_num(hi[1], f)} in {hi[0]}.")
