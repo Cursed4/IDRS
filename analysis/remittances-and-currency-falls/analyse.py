@@ -1126,7 +1126,7 @@ def cover(k):   # P(X_(k) <= median <= X_(n-k+1)) for 1-based k
     return 1 - 2 * sum(math.comb(n_o, j) for j in range(0, k)) / 2 ** n_o
 k95 = max(k for k in range(1, n_o // 2) if cover(k) >= 0.95)
 put("os_lo", f1(xs_o[k95 - 1])); put("os_hi", f1(xs_o[n_o - k95], True)); put("os_cov", f"{100 * cover(k95):.1f}")
-put("ri_up", f1(-float(V["ri_now"].replace("−", "-")), True))
+put("ri_up", f1((math.exp(bs[1] * math.log(1.1)) - 1) * 100, True))   # an exact 10% rise
 
 put("per_over10", ", ".join(SHORT[c] for c, (v, _) in sorted(per.items(), key=lambda kv: -kv[1][0]) if v > 10))
 put("per_top3", ", ".join(SHORT[c] for c, (v, _) in sorted(per.items(), key=lambda kv: -kv[1][0])[:3]))
@@ -1170,6 +1170,15 @@ x12 = gaps_for([(c, t) for c, t, f in events(gap=12)])
 put("dv_12_med", f1(st.median(x12), True)); put("dv_12_pos", sum(x > 0 for x in x12)); put("dv_12_n", len(x12))
 # country estimates: how many are reliably above 10 (95%)
 put("per_rel10", sum(1 for v, se_ in per.values() if v - 1.96 * se_ > 10))
+
+put("ri_up_q4", f1((math.exp(bq2[1] * math.log(1.1)) - 1) * 100, True))
+put("tied_panel_list", ", ".join(SHORT.get(c, NAMES.get(c, c)) for c in TIED if any(r[0] == c for r in PA)))
+put("per_top3_and", " and ".join([", ".join(V["per_top3"].split(", ")[:-1]), V["per_top3"].split(", ")[-1]]))
+_o = V["per_over10"].split(", "); put("per_over10_and", ", ".join(_o[:-1]) + " and " + _o[-1])
+put("out_gdp_abs", V["out_gdp_disp"].lstrip("−"))
+put("fo_now_abs", V["fo_now"].lstrip("−")); put("foq_now_abs", V["foq_now"].lstrip("−"))
+
+put("ven_fall", f"{-next(f for c, t, f in events() if c == 'VEN' and t == '2026-Q2') * 100:.1f}")
 
 # headline checks
 assert k1 < n / 2, "the claim needs fewer than half rising faster"

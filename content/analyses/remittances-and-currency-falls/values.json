@@ -403,7 +403,7 @@
  "os_lo": "−5.3",
  "os_hi": "+12.8",
  "os_cov": "97.6",
- "ri_up": "+8.5",
+ "ri_up": "+8.4",
  "per_over10": "Azerbaijan, Tajikistan, Uzbekistan, Belarus",
  "per_top3": "Azerbaijan, Tajikistan, Uzbekistan",
  "dv_deep_med": "+2.6",
@@ -412,5 +412,13 @@
  "dv_12_med": "+2.3",
  "dv_12_pos": 15,
  "dv_12_n": 27,
- "per_rel10": 0
+ "per_rel10": 0,
+ "ri_up_q4": "+1.0",
+ "tied_panel_list": "Bulgaria, Bosnia and Herzegovina, Kosovo, Lesotho, North Macedonia, Montenegro, Eswatini",
+ "per_top3_and": "Azerbaijan, Tajikistan and Uzbekistan",
+ "per_over10_and": "Azerbaijan, Tajikistan, Uzbekistan and Belarus",
+ "out_gdp_abs": "0.03",
+ "fo_now_abs": "2.7",
+ "foq_now_abs": "3.5",
+ "ven_fall": "82.7"
 }

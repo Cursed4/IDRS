@@ -4,7 +4,6 @@
 (none)
 
 ## In progress
-- Do remittances cushion a country when its currency falls? (`remittances-and-currency-falls`), started run 42 (18 December 2026); panel rounds in `_review/remittances-and-currency-falls/scores.md`. See `ops/current.md`.
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
 
@@ -42,9 +41,10 @@
 - Raised by the lira piece (run 33): do Turkish exporters price to market? Since 2022 Turkey's EU share fell 8.6% by weight and rose 7.3% by value: euro prices up, kilos down, while the real lira rose 24.5% and Turkish clothing's euro price rose only 8.5%. A pass-through piece (euro unit values by chapter against the real lira, 2005–2026, Comext) would measure how much of a real appreciation exporters absorb.
 - Raised by the lira piece (run 32): does a country's export response to its real exchange rate depend on what it sells? Pooled slopes for seven peers are a third of Turkey's, and four of seven single-country slopes are near zero; product mix (labour-intensive share) as the explanation, OECD and Comtrade data.
 - Who pays when central banks raise rates at the same time?
-- (In progress, run 42: do remittances cushion a country when its currency falls? `remittances-and-currency-falls`.)
+- (Done, run 42: do remittances cushion a country when its currency falls? Published 18 December 2026 under the owner's eight-round rule, 7.96.)
 - Raised by the remittances piece (run 42): does the rouble's link to former Soviet remittances come from valuation or from Russia's economy? The Bank of Russia's cross-border transfers by country, in roubles and dollars, would separate them (check that it is still published and free).
 - Raised by the remittances piece (run 42): do euro-earned remittances move with the euro? A second earning currency for the piece's hypothesis; needs a sending-country split (bilateral estimates) or recipients whose senders are known from a primary source.
+- Raised by the remittances piece (run 42): do remittances rise when an official exchange rate is unified with a parallel one? Egypt's recorded remittances were 2.30 times as large in the year to 2026 Q1 as in 2023 after its March 2024 unification, while Nigeria's rose less than the median economy's after its premium vanished. Episodes of unification (dates from IMF documents) against recorded remittances and the IMF's parallel-premium dataset.
 - Raised by the remittances piece (run 42): how large is the remittance shortfall against the pressure on the currency? Remittance gaps against the current-account balance and reserves (IMF BOP and IL, same API) in the year of each fall.
 - (Done in the 17 Dec revision of the dollar piece: the dollar's share since 2020, by yardstick and by region.)
 - (Done in the 18 Dec revision of the dollar piece, run 41: month-end rates, the lira, rupiah and renminbi, order of entry, a commodity bloc.)
