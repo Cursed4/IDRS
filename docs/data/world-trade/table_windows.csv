@@ -1,9 +1,11 @@
-series_pct_of_gdp,average_2006_2008,average_2022_2024
-volume: World,54.97,56.28
-volume: 126 measured economies,52.75,60.52
-volume: Rest of world,67.43,42.96
-value: World,58.70,58.42
-"value: World, goods",49.04,46.21
-"value: World excl. China, goods",48.39,48.93
-"value: World, services",12.07,14.42
-value: China,60.52,37.40
+series_pct_of_gdp,average_2006_2008,average_2022_2024,year_2024
+"World: Trade, value",58.700,58.421,57.247
+"World: Trade, volume",54.968,56.276,56.020
+World: Goods,49.044,46.211,44.267
+World: Services,12.073,14.416,15.168
+China: Trade,60.516,37.403,37.956
+China: Share of world GDP,6.260,17.174,16.733
+"Other economies, goods: All partners",48.391,48.927,46.554
+"Other economies, goods: With China",3.945,6.882,6.608
+"Other economies, goods: With each other",44.446,42.044,39.946
+"126 measured economies: Trade, volume",52.747,60.519,60.376
