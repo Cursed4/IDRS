@@ -1,0 +1,179 @@
+Analysis  Currencies
+
+Do remittances cushion a country when its currency falls?
+
+Households, yes; the currency, no. When a currency falls, each dollar sent home buys more, but migrants do not send more dollars in the year of the fall; if anything, fewer arrive. In the former Soviet economies, remittance dollars have moved with the rouble.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026.
+
+In the year after a sharp fall, remittance dollars in the former Soviet economies fell 15.3 points behind other economies’; elsewhere the median gap was −1.0
+
+Median gap: the change in a country’s remittances in US dollars (four-quarter sums) less the median change of every other economy over the same quarters, percentage points. Year before: the four quarters before the fall against the four before those (32 and 12 falls with data); year after: the fall’s quarter and the three after against the four before it; over two years: the four quarters a year later against the same base. 34 falls of 20% or more in a year outside the former Soviet economies and 12 inside them, 2008 Q4 to 2023 Q4, where remittances were at least 2% of GDP.
+
+34 other falls
+12 former Soviet falls
+
+−20
+−10
+0
+10
+20
+−4.9
+−3.5
+Year before the fall
+−1.0
+−15.3
+Year after
++11.6
+−4.3
+Over two years
+Source: IMF, Balance of Payments (BOP: personal transfers and compensation of employees, credit), Exchange Rates (ER) and World Economic Outlook (NGDPD); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+Migrants do not send more dollars in the year their home currency falls; if anything, remittance dollars fall with it.
+
+Evidence
+
+Panel of 76 economies, 2006–⁠25: a 10% fall came with −⁠4.0% remittance dollars that year (s.e. 1.5; −⁠5.5 to −⁠0.2 as extreme years are left out or kept). After 34 sharp falls outside the former Soviet economies, median gap with other economies −⁠1.0 points (−⁠5.2 to +6.8); after 12 inside them, −⁠15.3.
+
+Strongest objection
+
+In a crisis money moves to informal channels the statistics miss, so migrants may send more without the figures showing it.
+
+Reply: Possible. But recorded dollars are the ones banks and the central bank can use; informal ones feed the parallel market instead.
+
+What would disprove it
+
+Five or more of the first six sharp falls from 2026 outside the former Soviet economies are followed by faster remittance growth than elsewhere in the year after (11% likely at even odds); or, the next time the rouble’s four-quarter average dollar value is 20% below a year earlier, former Soviet remittances grow faster than other economies’.
+
+The short answer
+
+For households, yes; for the currency, no. When a currency loses value, each dollar a migrant sends buys more at home: in the 43 cases with price data among 46 sharp falls, the purchasing power of remittances rose a median +9.6% in the following year. But migrants do not send more dollars. In a panel of 76 economies from 2006 to 2025, a 10% fall in the home currency came with −⁠4.0% remittance dollars in the same year (standard error 1.5). The next year they recovered (+3.7%, s.e. 1.2), leaving no reliable net change over two years (−⁠0.5%, s.e. 2.1).
+
+The deepest shortfalls came in the former Soviet economies, where remittance dollars have moved with the rouble. After their 12 sharp falls, remittances grew a median 15.3 points more slowly than other economies’ in the following year; elsewhere the median gap was −⁠1.0.
+
+Background
+
+Remittances, the money migrants send home, are a large source of foreign currency for many economies: in the year before the falls studied here they were 36.6% of GDP in Tajikistan (2014), 27.7% in Lebanon (2022) and 11.1% in Georgia (2014), and a median 5.2% across the cases. They are often described as stable, or even as rising when the home economy is in trouble, because migrants send more to help or because a weak currency makes the home country cheap. If so, they would cushion a currency crisis twice: by supporting households and by supplying the dollars a falling currency lacks. This piece tests the second and measures the first.
+
+Data and method
+Remittances: personal transfers plus compensation of employees received, in US dollars, quarterly, from the IMF’s balance-of-payments statistics (data to 2026 Q3 for the latest reporters). Every comparison uses four-quarter sums, so seasons cancel.
+Exchange rates: the IMF’s monthly average rate against the dollar, averaged over each quarter.
+The panel: every year from 2006 to 2025 (the four quarters to each fourth quarter) in economies where remittances were at least 2% of GDP the year before, other than the former Soviet group: the change in remittance dollars on the change in the home currency’s dollar value in the same year and the year before, both as four-quarter averages, with country and year effects; standard errors allow for correlation within each country. Years in which the currency moved by more than 39% either way are left out (14 country-years: Egypt 2017, Egypt 2018, Lebanon 2023, Lebanon 2024, Lebanon 2025, Nigeria 2024, Nigeria 2025, Sudan 2022, Suriname 2021, Suriname 2022, Zimbabwe 2022, Zimbabwe 2023, Zimbabwe 2024, Zimbabwe 2025); the table below shows other cut-offs.
+A sharp fall: the first quarter in which a currency is worth at least 20% fewer dollars than four quarters earlier; a second fall in the same country counts only after eight quarters without one. 46 falls from 2008 Q4 to 2023 Q4 in 32 economies where remittances were at least 2% of GDP (IMF World Economic Outlook) in the year before. The median fall is 23.3%.
+The gap: a country’s change in remittances from the four quarters before the fall to the fall’s quarter and the three after, less the median change of every other economy over the same quarters. That takes out what all remittances share at a time, such as a world recession.
+The former Soviet group: Armenia, Azerbaijan, Belarus, Georgia, Kyrgyzstan, Moldova, Tajikistan, Ukraine and Uzbekistan (the Baltic states, Kazakhstan and Russia are not in it). The grouping was chosen after a first look at the falls, so the forward test below is its only out-of-sample check.
+Findings
+Remittances to the former Soviet economies fell when the rouble fell, in 2009, 2014–16 and 2023–24
+
+Index, 2013 = 100. Remittances received by nine former Soviet economies (Armenia, Azerbaijan, Belarus, Georgia, Kyrgyzstan, Moldova, Tajikistan, Ukraine, Uzbekistan), US dollars, four-quarter sums (four quarters to 2013 Q4 = 100); the rouble’s value in US dollars, from four-quarter average rates (2013 = 100). Quarterly, 2007 Q4 to 2025 Q4. Shaded: quarters in which that rouble value was 15% or more below a year earlier.
+
+rouble down
+rouble down 15%+
+rouble down 15%+
+0
+50
+100
+150
+200
+2008
+2010
+2012
+2014
+2016
+2018
+2020
+2022
+2025
+Remittances
+182.8
+Rouble in dollars
+38.1
+Source: IMF, Balance of Payments (BOP) and Exchange Rates (ER); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+The former Soviet economies’ remittances have tracked the rouble. In a panel of the nine, a 10% fall in the rouble’s dollar value came with 6.0% fewer remittance dollars in the same year (s.e. 1.3), with the home currency’s own move held fixed. In 12 of the 14 quarters in which the rouble’s four-quarter average dollar value was 15% or more below a year earlier (three episodes: 2009, 2014–⁠16, 2023–⁠24), their remittances grew more slowly than other economies’ (median gap −⁠13.9 points); the two exceptions were in 2009 and 2016. At the first quarter of each episode in which the rouble was 20% down, the gaps were 2009 Q3 (−⁠3.4); 2015 Q1 (−⁠14.1); 2024 Q1 (−⁠22.0) points.
+
+Elsewhere, the year after a sharp fall looked much like any other. Of the 34 falls outside the former Soviet group, 16 were followed by faster remittance growth than in other economies; the median gap was −⁠1.0 points (95% interval −⁠5.2 to +6.8). Over two years it was +11.6 points with 22 faster (sign test p = 0.12), but those economies had also grown more slowly than others in the year before the fall (median gap −⁠4.9), so part of that is a return to normal.
+
+Window (after the fall)	All 46	Faster	Outside, 34	Faster
+Year after	−⁠3.0	18 of 46	−⁠1.0	16 of 34
+Moved 1 quarter	−⁠2.7	21 of 46	+0.9	18 of 34
+Moved 2 quarters	+1.3	24 of 46	+6.8	20 of 34
+Next 4 quarters	+2.0	25 of 46	+2.5	20 of 34
+Two years	+6.5	26 of 46	+11.6	22 of 34
+
+Median gap in percentage points, and the number of falls followed by faster growth than elsewhere. Year after: the fall’s quarter and the three after, against the four quarters before the fall. Moved 1 and 2 quarters: the after-window starts one or two quarters later; the base stays the same. Next 4 quarters: the four quarters after the fall’s quarter against the four ending with it. Two years: the four quarters a year after the fall against the four before it.
+
+The panel uses every year, not only the falls. It finds remittance dollars lower in the year of a fall under every cut-off for extreme years, and higher the next year under every one:
+
+Years left out if the currency moved more than	Country-years	Same year	Next year	Two years
+18%	927	−⁠5.5 (0.9)	+2.5 (1.2)	−⁠3.2 (1.4)
+39%	976	−⁠4.0 (1.5)	+3.7 (1.2)	−⁠0.5 (2.1)
+50%	980	−⁠3.2 (1.4)	+3.1 (1.1)	−⁠0.2 (1.8)
+none	990	−⁠0.2 (0.3)	+1.1 (0.7)	+0.9 (0.5)
+
+Per cent change in remittance dollars for a 10% fall in the home currency’s dollar value (standard errors in brackets), 76 economies at the 39% cut-off. With every year kept, a few extreme years (Lebanon, Zimbabwe) dominate and pull the estimates towards zero.
+
+What did rise is what the money buys. In local currency, remittances rose a median +24.6% in the year after a sharp fall; after local inflation, +9.6% (33 of 43 cases with price data), or +8.4% leaving out falls over 40%, where the official rate is least likely to be the one households received.
+
+The argument
+
+The question has two answers. Remittances protect the families that receive them, because the currency’s fall raises their value at home. They do not protect the currency with extra dollars when it needs them: in the year of the fall the dollar flow is flat or lower, and any recovery comes a year later.
+
+The hypothesis here is that remittance dollars follow the economy and currency in which migrants earn more than the one they send to. When the rouble halves, a migrant paid in roubles sends fewer dollars, whatever happens at home.
+
+The former Soviet record fits, but it rests on three episodes, and it cannot separate the rouble’s value from Russia’s economy, because the two fell together. With nine economies the home currency’s own effect (5.9% fewer dollars per 10% fall, s.e. 2.5) cannot be told apart from the rouble’s. The rise of 2021–⁠23 and the fall of 2023–⁠24 also overlap, so part of the 2024 shortfall may be a surge unwinding. The hypothesis has not been tested on any other earning currency here.
+
+Two rival explanations remain. First, reverse causation: remittances were already weak in the year before the falls (median gap −⁠4.9 points outside the former Soviet group, 11 of 32 faster), and weak inflows can help cause a currency crisis. The data cannot rule that out.
+
+Second, recording: where an official rate is held below a market rate, money moves to informal dealers. Egypt’s recorded remittances fell from $8.29bn a quarter in 2022 Q2 to $5.46bn in 2023 Q1 as the pound was devalued in steps (from 18.47 to 29.98 per dollar), fell further to $4.63, 4.52, 4.93bn in the next three quarters while the rate was held at 30.84 (April 2023 to February 2024), and reached $12.78bn in 2026 Q1, 2.59 times the 2023 Q4 figure, after the central bank let market forces set the rate on 6 March 2024.
+
+Nigeria, the large recipient with the biggest parallel-rate premium in the IMF’s dataset (measured from local crypto-currency prices), does not show the same. Its remittances averaged $4.95bn a quarter in the 11 quarters from 2021 Q1 to 2023 Q4 when the premium was 30% or more (2023 Q3, at 16.5%, is left out) and $5.59bn in the 6 quarters from 2024 Q2 to 2025 Q3 when it was under 5%: 12.9% more, against +18.2% for the median economy. Recording can move the figures a great deal in one country; it does not explain the pattern across them.
+
+Objections and replies
+Informal transfers are missed. True, and it is the strongest objection: migrants may send more than the data show. But recorded dollars are the ones the banking system and the central bank can use, so for the currency they are the right measure.
+The comparison is with every other economy. Restricting it to economies where remittances are at least 2% of GDP, or measuring against each country’s own normal gap, gives −⁠3.5 and −⁠1.9 points for all 46 falls, against −⁠3.0.
+The cushion comes later. Partly: the panel finds a recovery in the next year, and the outside falls show a positive two-year gap. But the panel’s two-year total runs from −⁠3.2 to +0.9 per 10% fall across cut-offs, so there is no reliable net gain, and none arrives while the currency is falling.
+Size. For a balance-of-payments reader, the median first-year gap is −⁠0.1% of GDP (the gap times remittances’ share of GDP); for Tajikistan in 2015 it was −⁠9.4%.
+Limits
+46 falls, many clustered in 2008–⁠09 and 2014–⁠16; the cases are not independent and nothing here is an experiment.
+Remittances are not split by sending country in these data; the former Soviet group is a geographic one whose link to the rouble is shown by the data, not by flows from Russia.
+Personal transfers are measured differently across countries, and some series break when methods change.
+Purchasing power uses the official rate; where households convert at another rate, it misstates what they received.
+Since 2022 the former Soviet economies’ remittances have risen far more than the rouble; these data cannot show why.
+Sources
+International Monetary Fund, Balance of Payments (BOP: D752 personal transfers and D1 compensation of employees, credit, US$, quarterly), Exchange Rates (ER: domestic currency per US dollar, monthly average), Consumer Price Index (CPI: all items, quarterly), World Economic Outlook (NGDPD) and the working-paper dataset of crypto-based parallel exchange rates (WPCPER), read through the IMF’s public data API, api.imf.org.
+Central Bank of Egypt, special Monetary Policy Committee press release, 6 March 2024 (a copy of the bank’s release hosted by a news site; the bank’s own site did not serve it to this project’s tools).
+Every data file, with its address and the date it was read, is listed in SOURCES.md; the threshold variants are in table_robustness.csv and every fall in table_events.csv.
+Revision history
+18 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Do migrants send more money home when their currency falls?
+Why did remittances to Central Asia fall in 2015?
+Recently revised
+When the dollar strengthens, why do emerging-market currencies fall together?
+18 December, Month-end rates and a ten-currency basket added
+Do countries with variable-rate mortgages feel rate rises faster?
+18 December, first published
+Is China now making what it used to import?
+18 December, first published
+Data for this analysis
+Median gaps: former Soviet economies and the others
+3 windows, CSV
+Every sharp fall in the sample, with remittance growth and the comparison
+46 cases, CSV
+All 17 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of the median gap in remittance growth before and after sharp currency falls, for former Soviet economies and for the others. 34 other falls: Year before the fall −4.9; Year after −1.0; Over two years +11.6. 12 former Soviet falls: Year before the fall −3.5; Year after −15.3; Over two years −4.3.
+Line chart of former Soviet economies' remittances and the rouble's dollar value, both indexed to 2013, from 2007 to 2025. Remittances: 47.2 in 2007-Q4, 182.8 in 2025-Q4; lowest 47.2 in 2007-Q4, highest 182.8 in 2025-Q4. Rouble in dollars: 124.5 in 2007-Q4, 38.1 in 2025-Q4; lowest 34.2 in 2025-Q1, highest 131.6 in 2008-Q3.
