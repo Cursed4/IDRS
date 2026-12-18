@@ -585,3 +585,26 @@
 **Failed or not found.** Nothing failed. Comtrade answered 429 several times; the script's retries worked (about nine minutes for 63 calls).
 
 **Needs Ege.** Nothing is blocked. For your information: fourteen of twenty rounds are spent on world-trade without reaching 9.0 (best 7.80; the last two 7.28 and 7.22). The fact-checkers find the numbers right; every panel now marks down a title about the world over a claim about China, and a China claim that the page's own data can also read as weak demand at home. If you would rather retitle the piece around China, or stop it and publish the best version now, say so in `ops/NOTES-FROM-EGE.md`.
+
+## 2026-12-18, run 25: world-trade retitled around China; v15 and v16, panel rounds 15 and 16 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged since 17 December; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Rule 2 applied: world-trade is in progress, so the site-wide check (due by count) waits. The run started at 04:34 UTC.
+
+**Did.**
+- **Retitled the piece "Is China now making what it used to import?"** (slug and data folder unchanged). Every panel since round 10 had marked down a world question answered with a China claim; run 24 asked Ege and there was no answer, so this run took the option `ops/current.md` offered and the owner's list allows ("replace or reorder as the data allows"). The world question is back in `ops/topics.md` with what the drafts found; v1 to v14 stay in `_review/world-trade/` and git history.
+- **New data:** WDI China-only series (fixed investment and manufacturing value added in dollars, import and export unit value indices) in `raw_wdi_china_extra.csv` (`fetch.py --china`); UN Comtrade headings 8471 (computers) and 8473 (their parts) added to the imports file (all 2,265 earlier rows unchanged, 42 added); China's exports by chapter and heading in `raw_comtrade_china_exports.csv` (`fetch.py --comtrade-exports`). SOURCES.md rewritten; five v14 derived files removed (none linked from the live site).
+- **v15:** imports of chemicals, machinery and vehicles less computing hardware $752bn (2013) → $701bn (2025) against manufacturing value added +64.3%; computing hardware +98.2%; groups 2013–25; cars and tonnes; test on that share of value added. **Round 15: 7.60** (tutor 7.6, finance 6.8, economist 7.0, fact-checker 8.8, designer 7.8). Fact-checker: no figure mismatch. The economist found a count error in the Sources text ("five subheadings" for six), counted as a mismatch to be safe.
+- **v16:** exports added (industrial chemicals net −$27bn → +$166bn, vehicles balanced → +$277bn, machinery +$312bn → +$915bn), medicines split out, reply on 2013–19 (imports −0.7%, value added +30.3%), chapter 99 disclosed with a 2015 base, ratio chart from 2005, second test leg. **Round 16: 7.54** (7.8, 7.3, 6.8, 8.4, 7.4). **No figure mismatch.** All analysts: the test still passes under weak demand, a dearer renminbi or cheaper imports; the net-exporter reply contradicts the page's own export paragraph; medicines sit inside the headline group. The v17 plan is in `ops/current.md`.
+- `_review/world-trade/scores.md`, the piece's notes.md, `ops/site-feedback.md`, `ops/topics.md` (world question back in the queue, three new questions) and `ops/lessons.md` updated.
+
+**Review scores.** Rounds 1 to 16: 7.48, 7.74, 7.80 (v3), 7.64, 7.38, 7.44, 7.34, 7.66, 7.66, 7.50, 7.20, 7.54, 7.28, 7.22, 7.60, 7.54 (bar: average 9.0, none below 8.0, no mismatch). Not published. Four rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Retitled world-trade around China (above). If Ege wants the world question kept as this piece's title, say so in `ops/NOTES-FROM-EGE.md`; v14 is the last version with the old title.
+- Counted round 15's Sources count error as a figure mismatch, so v15 is not a fallback candidate under the 20-round rule.
+- Two rounds this run, then stopped, as in earlier runs (about 400,000 subagent tokens a round).
+- Pushed to `main` (the prompt's instruction) and to the session branch.
+
+**Failed or not found.** Nothing failed. The World Bank API timed out once on a single-series call (retried in the script); Comtrade answered 429 several times and the retries worked. The snapshot for round 16 first served the old build (a server from round 15's scratch folder was still running); caught by the page height and re-run before the reviewers started.
+
+**Needs Ege.** Nothing is blocked. For your information: world-trade is now a China piece (above), scoring 7.54 to 7.60. Four rounds remain before the 20-round rule publishes the best clean version.

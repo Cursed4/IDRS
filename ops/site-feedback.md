@@ -313,3 +313,7 @@ Asked for by more than one reviewer (rounds 13 and 14):
 ## Round 15 (run 25, world-trade v15)
 - Designer: a page's test should be drawn, not only written; bar charts should be able to carry reference rules (a yardstick such as GDP growth); line-chart axes should label the base year; phone bar labels lose "%" and become cryptic when abbreviated (consider horizontal bars under about 600px); the reference bolds key numbers in the Evidence cell.
 - Tutor, finance, fact-checker: the standard of sourcing and reproducibility is high; finance: analytical ambition "a notch below good central-bank work".
+
+## Round 16 (run 25, world-trade v16)
+- Designer: a context series should be drawn light so it does not outshine the series the claim is about; ratio charts should mark the year a comparison starts; line-end labels can run past the panel at 768–1440 when names exceed about 20 characters; phone bar values vanish at 320px and long category names need horizontal bars below about 480px; every table should carry its own CSV link.
+- All five again praise sourcing and reproducibility; finance: "the weakness is analytical framing, not data handling".

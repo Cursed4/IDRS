@@ -327,3 +327,25 @@ Main points:
 - **Economist:** chapter 99 holds $104.7bn in 2013 (5.4% of imports; $7.1bn in 2015), an anomaly in the base year; from 2015, imports +1.1% against value added +50.6%. "Manufacturing output" is value added. "Raw-material tonnes, so prices do not explain" does not follow (only cars do that work). Leaving 8471/8473 in, CMV −0.5%.
 - **Fact-checker:** the WDI's own world ratio (NE.TRD.GNFS.ZS) averages 59.2% in both windows against the page's 58.7/58.4; "barely grew" for +14.8%; "the result is the same" for start years 2011–16 (imports fell from 2011–14 starts, rose 1.1% and 6.6% from 2015 and 2016).
 - **Designer:** lead title three lines (cut to one or two), subtitle four lines; the test is never drawn; reference rules for GDP and value added on the bar chart; phone bar labels cryptic and lose "%"; lead axis has no 2013 tick and runs to 50 on phones.
+
+## Round 16 (18 December 2026, run 25, v16)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.8 |
+| Finance professional | 7.3 |
+| Sceptical academic economist | 6.8 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 7.4 |
+| **Average** | **7.54** |
+
+Not published (below the bar). **No figure mismatch** (fact-checker: every number on the page; 20 World Bank cells and 302 Comtrade rows against the APIs; CSVs byte-identical; chart coordinates mapped back to the CSVs; the Sources counts now right). v16 added China's exports by chapter (industrial chemicals net −$27bn → +$166bn; vehicles balanced → +$277bn), split medicines and cosmetics out in the bar chart, moved the reply to 2013–19, disclosed chapter 99 with a 2015 base, added the ratio chart from 2005 and a second test leg (share of fixed investment must fall).
+
+Main points:
+- **All analysts again: the test passes under the rival.** A 1-point fall needs only a 6.9–7.4% rise of value added over imports: about 7% renminbi appreciation, 7% cheaper imports, or export-led value-added growth with flat imports all pass. Economist: state the test in real terms (imports deflated by the import unit value index, value added by the price level; both in raw_wdi_china_extra.csv) or add a quantity leg (cars, polyethylene). Tutor: say a pass is weak support; a rival-failing test would be falling imports with rising exports in the same four-digit headings (more Comtrade pulls). Finance: net balance or imports ÷ (imports + exports) by group.
+- **All analysts and the fact-checker: "Weak demand does not turn China into a net exporter" contradicts "weak demand at home and spare capacity fit that surge".** And machinery was already a $312bn net export in 2013 (the three groups +$284bn): only chemicals and vehicles turned; machinery's surplus nearly trebled.
+- **Tutor, finance, economist, fact-checker, designer: medicines and cosmetics (30, 33; $17bn → $57bn) sit inside the headline group but are called consumer goods and coloured dark at +225%.** Without them −12.3% ($735bn → $645bn); the table does not reconcile with the strip total.
+- **Tutor, finance, designer: the computing exclusion helps the claim.** With all computing hardware in, the group rose 22.2% ($1,040bn → $1,271bn); "Left in" must say computers and parts only. Argue the exclusion openly.
+- **Economist:** the import unit value index (114.3 → 97.6 over 2013–19) and total import volume (+21.3%) are unused, so "imports fell 0.7%" may hide volume growth; ch. 89 includes ships ($63.8bn of 2025 exports); "ores" includes manufactured metals 72–83; the ratio fell faster in 2005–13, so "since about 2013" is framing; placebo: all other imports (excluding computing and ch. 99) held 27.4% → 26.9% of value added.
+- **Fact-checker words:** "kept growing" (food and fuels peaked in 2022); "flat until 2021" (range $87–121bn); the 2021 car count is in no derived CSV; lead subtitle omits computer parts.
+- **Designer:** the dashed computing line is the most eye-catching and the falling line is below the fold on phones (make computing a light context line; band 2013–19); mark 2013 on the ratio chart; end labels run past the panel at 768–1440; rail lists two near-duplicate ratio files and omits the bar chart and test record; phone bar values vanish at 320; table headings too long at 390.
