@@ -1055,6 +1055,40 @@ put("sd_eff_m_abs", fmt(abs(bm_[1] * sm_), 2))
 put("hi_n_w", NUM[len(HI)]); put("lo_n_w", NUM[len(LO)]); put("gap_neg_n_w", NUM[sum(gnow_c[c] < 0 for c in COUNTRIES)])
 put("pcy_near_n_w", NUM[int(V["pcy_near_n"])])
 
+
+# Year-by-year slopes (with the starting margin and variable share as controls), loan, deposit and margin
+yrows = []
+for y, rs in sorted(byp.items()):
+    if len(rs) < 10:
+        continue
+    X_ = [[r["g"] for r in rs], [r["mg"] for r in rs], [r["v"] for r in rs]]
+    bl_, sl_, _, _ = ols([r["dl"] for r in rs], X_)
+    bd_, sd_, _, _ = ols([r["dd"] for r in rs], X_)
+    bm2, sm2, _, _ = ols([r["dm"] for r in rs], X_)
+    yrows.append([str(y), str(len(rs)), f"{bl_[1]:.2f}", f"{bd_[1]:.2f}", f"{bm2[1]:.2f}", f"{sm2[1]:.2f}"])
+    if y >= 2022:
+        put(f"yr{y}_dl", fmt(bl_[1], 2, True)); put(f"yr{y}_dd", fmt(bd_[1], 2, True)); put(f"yr{y}_dm", fmt(bm2[1], 2, True))
+write_csv("table_yearly.csv", ["year_to_october", "countries", "loan_rate_slope", "deposit_rate_slope", "margin_slope",
+                               "margin_slope_se"], yrows)
+
+pos_since = [y for y, rs in sorted(byp.items()) if len(rs) >= 10]
+first_run = None
+for row in reversed(yrows):
+    if float(row[4]) > 0:
+        first_run = row[0]
+    else:
+        break
+put("pcy_pos_since", first_run)
+put("pcy_run_n", str(sum(1 for r in yrows if int(r[0]) >= int(first_run))))
+# Country effects within 2022-2026
+res_ = fit([r for r in prow if r["y"] >= 2022], True)
+for dep in ("dl", "dd", "dm"):
+    put(f"sp_p3fe_{dep}", fmt(res_[dep][0][0], 2, True)); put(f"sp_p3fe_{dep}_se", fmt(res_[dep][1][0], 2))
+mx = max(yrows[-10:], key=lambda r: float(r[3]) / float(r[2]) if float(r[2]) > 0.1 else -9)
+put("dep_share_max", f"{100 * float(mx[3]) / float(mx[2]):.0f}"); put("dep_share_max_year", mx[0])
+ses = [float(r[5]) for r in yrows]
+put("yr_se_min", fmt(min(ses), 2)); put("yr_se_max", fmt(max(ses), 2))
+put("sd_eff_g_abs", fmt(abs(bm_[0] * sg_), 2))
 # Deposit leg and loan leg against the ECB's rate, fixed-rate group, households
 for i, mo in enumerate((P0, P1, P2)):
     lr, dr, _ = gm(LO, mo, "hh")
@@ -1072,6 +1106,8 @@ def ea_cat(mo, base):
 cm = [ea_cat(mo, P0) for mo in (P0, P1, P2)]
 put("acct_netm_01", str(cm[1] - cm[0])); put("acct_netm_12", str(cm[2] - cm[1]))
 put("acct_mix01", str((cm[1] - cm[0]) - int(V["acct_netc_01"])))
+put("acct_mix12", str(int(V["acct_netc_12"]) - (cm[2] - cm[1])))
+put("ca_p1", fmt(mean([v for w, v in ILMW["current_accounts"].items() if week_month(w) == P1]) / 1e6, 2))
 assert (cm[2] - cm[1]) < int(V["acct_netc_12"])
 put("acct_bank_total01", str((acct[1][2] - acct[0][2]) + (acct[1][3] - acct[0][3])))
 put("ca_p0", fmt(mean([v for w, v in ILMW["current_accounts"].items() if week_month(w) == P0]) / 1e6, 2))

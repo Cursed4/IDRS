@@ -73,3 +73,16 @@ No figure on the page disagreed with the data (fact-checker). Tutor and designer
 Main points: "the deposit half is a choice" not earned — before 2015 deposit rates followed most of the repricing (deposit +0.11 of loan +0.16; margin +0.05, s.e. 0.08), so the pooled result comes from 2015–26 and could reflect the zero floor; no model says deposit rates should follow the loan book; the margin test mostly measures the loan leg; "16 of 21" against the page's own 0.05 bar is 12 of 21; "as it will" states a forecast as fact; "a third as much" compares raw coefficients (per s.d.: 0.08 against 0.04); Eurosystem missing from the short answer; "Kept by banks" reads like profit; "because most loans are fixed" not shown by the files; mix effect reverses in the cuts.
 
 v6: claim limited to "since 2015 deposit rates have not followed the repricing of mortgage books"; panel by period in a table (2004–14 / 2015–21 / 2022–26 / country effects), with 2022–26 (deposit rates off the floor) as the informative period: loan +0.28, deposit +0.03; test threshold 0.05 (12 of 21 past years, every year since 2022); rival 1 per standard deviation; Eurosystem in the short answer; "net customer interest"; mix effect by phase; wording fixes.
+
+## Round 6 (v6, run 43): average 7.36, blocked (economist below 7.0; mix figure misdescribed)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 7.6 |
+| Finance professional | 7.2 |
+| Sceptical economist | 6.6 |
+| Fact-checker | 7.8 |
+| Designer | 7.6 |
+
+Fact-checker: no figure disagreeing with the data. Finance: "in the cuts the mix moved the other way (€15bn)": €15bn is the constant-mix change; the mix effect is €24bn − €15bn = €9bn (a reader redoing the sum gets 9): treated as a mismatch. Main points: the "since 2015" break is not statistically clear (deposit slope 0.11 → 0.03, z about 1.4; within-country 2022–26 deposits +0.08 of +0.19, s.e. 0.09); pre-2015 deposit result rests on crisis years; the 0.05 threshold was missed in four of seven years 2015–21, when the claim says deposits did not follow; yearly deposit slopes swing (0.01, 0.18, −0.08, −0.31, 0.21 in 2022–26); the disproof strip omitted the controls (without them the 2026 slope is −0.03); reserves caveat had the direction wrong (current accounts were charged in June 2022, so leaving them out understates the swing); Bulgaria in U2 from 2026; "mostly well above zero" generous; the "cuts" phase includes 11 months of pause (+0.49 ending June 2025).
+
+v7: pruned. Claim: margins widen where the book still reprices upward because deposits catch up with only part of it; no 2015 break claimed (difference "not statistically clear"); yearly table published with deposit slopes shown as unstable; within-country 2022–26 figures stated; test is a sign test with controls named (positive every year since 2014; single years noisy); phase renamed "cuts and pause" with the June 2025 figure; mix effect €28bn/€9bn; reserves caveat corrected; Bulgaria noted.
