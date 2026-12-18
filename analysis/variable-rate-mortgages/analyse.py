@@ -356,7 +356,8 @@ for c in EA18:
     d["hp_nom"] = r1(100 * (hpi[c][P1] / hpi[c][P0] - 1))
     d["hp_from21"] = r1(100 * (real_hp(c, P1) / real_hp(c, "2021-Q4") - 1))
     d["hp_latest"] = r1(100 * (real_hp(c, "2026-Q2") / base - 1))
-    d["cons"] = r1(100 * (cons[c][P1] / cons[c][P0] - 1))
+    d["cons_raw"] = 100 * (cons[c][P1] / cons[c][P0] - 1)
+    d["cons"] = r1(d["cons_raw"])
     d["pre"] = 100 * ((cons[c]["2019-Q4"] / cons[c]["2015-Q1"]) ** (4 / 19) - 1)   # 19 quarters, a yearly rate
     d["run"] = r1(100 * (real_hp(c, P0) / real_hp(c, "2015-Q1") - 1))
     g = loans["growth_yoy_pct"][c]
@@ -370,48 +371,79 @@ for c in ORDER:
 write_csv("chart_house_prices_by_country.csv", ["country", "short", "real_house_prices_pct"], rows)
 
 hp = [cdat[c]["hp_raw"] for c in EA18]     # correlations and fits use unrounded changes
+RNG = max(X) - min(X)                       # the sample's range of variable shares (about 85 points)
+V["expo_range"] = fmt(RNG, 0)
 b, se = ols(hp, [X])
-V["hp_slope85"] = fmt(b[1] * 85, 1)          # difference implied by 85 points of variable share
-V["hp_slope85_lo"] = fmt((b[1] - T_STAT_975_16 * se[1]) * 85, 1)
-V["hp_slope85_hi"] = fmt((b[1] + T_STAT_975_16 * se[1]) * 85, 1)
+V["hp_slope85"] = fmt(b[1] * RNG, 1)          # difference implied by 85 points of variable share
+V["hp_slope85_lo"] = fmt((b[1] - T_STAT_975_16 * se[1]) * RNG, 1)
+V["hp_slope85_hi"] = fmt((b[1] + T_STAT_975_16 * se[1]) * RNG, 1)
 V["hp_corr"] = fmt(corr(X, hp), 2)
 V["hp_spearman"] = fmt(corr(ranks(X), ranks(hp)), 2)
 pre = [cdat[c]["pre"] for c in EA18]
 b2, se2 = ols(hp, [X, pre])
-V["hp_slope85_ctrl"] = fmt(b2[1] * 85, 1)
-V["hp_slope85_ctrl_lo"] = fmt((b2[1] - T_STAT_975_15 * se2[1]) * 85, 1)
-V["hp_slope85_ctrl_hi"] = fmt((b2[1] + T_STAT_975_15 * se2[1]) * 85, 1)
+V["hp_slope85_ctrl"] = fmt(b2[1] * RNG, 1)
+V["hp_slope85_ctrl_lo"] = fmt((b2[1] - T_STAT_975_15 * se2[1]) * RNG, 1)
+V["hp_slope85_ctrl_hi"] = fmt((b2[1] + T_STAT_975_15 * se2[1]) * RNG, 1)
 V["hp_pre_coef"] = fmt(b2[2], 1)
 b3, se3 = ols(hp, [X, pre], hc3=True)
-V["hp_slope85_ctrl_hc3_lo"] = fmt((b3[1] - T_STAT_975_15 * se3[1]) * 85, 1)
-V["hp_slope85_ctrl_hc3_hi"] = fmt((b3[1] + T_STAT_975_15 * se3[1]) * 85, 1)
+V["hp_slope85_ctrl_hc3_lo"] = fmt((b3[1] - T_STAT_975_15 * se3[1]) * RNG, 1)
+V["hp_slope85_ctrl_hc3_hi"] = fmt((b3[1] + T_STAT_975_15 * se3[1]) * RNG, 1)
 # adding the rise in rates on new loans as a second control
 bn, sen = ols(hp, [X, pre, [cdat[c]["new_rise"] for c in EA18]])
-V["hp_slope85_ctrl_new"] = fmt(bn[1] * 85, 1)
-V["hp_slope85_ctrl_new_lo"] = fmt((bn[1] - 2.145 * sen[1]) * 85, 1)      # t(14), 97.5%
-V["hp_slope85_ctrl_new_hi"] = fmt((bn[1] + 2.145 * sen[1]) * 85, 1)
+V["hp_slope85_ctrl_new"] = fmt(bn[1] * RNG, 1)
+V["hp_slope85_ctrl_new_lo"] = fmt((bn[1] - 2.145 * sen[1]) * RNG, 1)      # t(14), 97.5%
+V["hp_slope85_ctrl_new_hi"] = fmt((bn[1] + 2.145 * sen[1]) * RNG, 1)
 # exposure measured over later windows of new lending
 for tag, a in (("1521", "2015-01"), ("1821", "2018-01")):
     ex = [mean([v for k, v in vshare[c].items() if a <= k <= EXPO_END]) for c in EA18]
     be, see = ols(hp, [ex, pre])
-    V[f"hp_slope85_ctrl_{tag}"] = fmt(be[1] * 85, 1)
-    V[f"hp_slope85_ctrl_{tag}_lo"] = fmt((be[1] - T_STAT_975_15 * see[1]) * 85, 1)
-    V[f"hp_slope85_ctrl_{tag}_hi"] = fmt((be[1] + T_STAT_975_15 * see[1]) * 85, 1)
+    rg = max(ex) - min(ex)                  # each measure scaled by its own range
+    V[f"hp_slope85_ctrl_{tag}"] = fmt(be[1] * rg, 1)
+    V[f"hp_slope85_ctrl_{tag}_lo"] = fmt((be[1] - T_STAT_975_15 * see[1]) * rg, 1)
+    V[f"hp_slope85_ctrl_{tag}_hi"] = fmt((be[1] + T_STAT_975_15 * see[1]) * rg, 1)
+    V[f"expo_range_{tag}"] = fmt(rg, 0)
 # without the fast-converging economies (the Baltic states, Cyprus and Malta): 13 countries
 CONV = ["EE", "LV", "LT", "CY", "MT"]
 rest = [c for c in EA18 if c not in CONV]
 V["rest_n"] = str(len(rest))
 br, ser = ols([cdat[c]["hp_raw"] for c in rest], [[expo[c] for c in rest], [cdat[c]["pre"] for c in rest]])
-V["hp_slope85_rest"] = fmt(br[1] * 85, 1)
-V["hp_slope85_rest_lo"] = fmt((br[1] - 2.228 * ser[1]) * 85, 1)          # t(10), 97.5%
-V["hp_slope85_rest_hi"] = fmt((br[1] + 2.228 * ser[1]) * 85, 1)
+V["hp_slope85_rest"] = fmt(br[1] * RNG, 1)
+V["hp_slope85_rest_lo"] = fmt((br[1] - 2.228 * ser[1]) * RNG, 1)          # t(10), 97.5%
+V["hp_slope85_rest_hi"] = fmt((br[1] + 2.228 * ser[1]) * RNG, 1)
 # leave one country out: the smallest controlled slope
 loo = []
 for c0 in EA18:
     cs0 = [c for c in EA18 if c != c0]
     bl, _ = ols([cdat[c]["hp_raw"] for c in cs0], [[expo[c] for c in cs0], [cdat[c]["pre"] for c in cs0]])
-    loo.append((bl[1] * 85, c0))
+    loo.append((bl[1] * RNG, c0))
 V["hp_loo_min"], V["hp_loo_min_c"] = fmt(min(loo)[0], 1), NAMES[min(loo)[1]]
+# leave two out: the pair whose removal moves the estimate most
+import itertools
+lt = []
+for pair in itertools.combinations(EA18, 2):
+    cs0 = [c for c in EA18 if c not in pair]
+    bl, _ = ols([cdat[c]["hp_raw"] for c in cs0], [[expo[c] for c in cs0], [cdat[c]["pre"] for c in cs0]])
+    lt.append((bl[1] * RNG, pair))
+lt.sort()
+V["hp_lto_min"] = fmt(lt[0][0], 1)
+V["hp_lto_min_c"] = " and ".join(NAMES[c] for c in lt[0][1])
+V["hp_lto_neg_n"] = str(sum(1 for v, _ in lt if v < 0))
+V["hp_lto_n"] = str(len(lt))
+lth = []
+for tri in itertools.combinations(EA18, 3):
+    cs0 = [c for c in EA18 if c not in tri]
+    bl, _ = ols([cdat[c]["hp_raw"] for c in cs0], [[expo[c] for c in cs0], [cdat[c]["pre"] for c in cs0]])
+    lth.append((bl[1] * RNG, tri))
+lth.sort()
+V["hp_l3o_min"] = fmt(lth[0][0], 1)
+V["hp_l3o_min_c"] = ", ".join(NAMES[c] for c in lth[0][1][:-1]) + " and " + NAMES[lth[0][1][-1]]
+# the realised rise in rates on existing loans as the measure of exposure
+sr = [cdat[c]["stock_rise"] for c in EA18]
+bs, ses = ols(hp, [sr, pre])
+V["hp_per_pt_stock"] = fmt(bs[1], 1)
+V["hp_per_pt_stock_lo"] = fmt(bs[1] - T_STAT_975_15 * ses[1], 1)
+V["hp_per_pt_stock_hi"] = fmt(bs[1] + T_STAT_975_15 * ses[1], 1)
+V["hp_corr_new_xmt"] = fmt(corr([cdat[c]["new_rise"] for c in EA18 if c != "MT"], [cdat[c]["hp_raw"] for c in EA18 if c != "MT"]), 2)
 V["hp_corr_pre"] = fmt(corr(pre, hp), 2)
 V["hp_corr_new"] = fmt(corr([cdat[c]["new_rise"] for c in EA18], hp), 2)
 V["hp_corr_stock"] = fmt(corr([cdat[c]["stock_rise"] for c in EA18], hp), 2)
@@ -495,8 +527,8 @@ def median(xs):
     xs = sorted(xs)
     n = len(xs)
     return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
-V["cons_hi_med"] = fmt(median([cdat[c]["cons"] for c in HI]))
-V["cons_lo_med"] = fmt(median([cdat[c]["cons"] for c in LO]))
+V["cons_hi_med"] = fmt(median([cdat[c]["cons_raw"] for c in HI]))
+V["cons_lo_med"] = fmt(median([cdat[c]["cons_raw"] for c in LO]))
 V["cons_hi_fell_n"] = WORDS.get(sum(1 for c in HI if cdat[c]["cons"] < 0), "none")
 V["cons_lo_fell_n"] = WORDS.get(sum(1 for c in LO if cdat[c]["cons"] < 0), "none")
 gap_stock = r2(mean([cdat[c]["stock_rise"] for c in HI])) - r2(mean([cdat[c]["stock_rise"] for c in LO]))
@@ -545,6 +577,7 @@ for c in DSR_C:
     V[f"dsr_last_{c}"] = fmt(dsr[c][max(dsr[c])], 1)
 V["dsr_last_q"] = max(dsr["FI"]).replace("-", " ")
 V["dsr_fi_pk_quarters"] = " and ".join(q.replace("-", " ") for q in sorted(dsr["FI"]) if "2022-Q1" <= q <= "2024-Q4" and dsr["FI"][q] == max(v for k, v in dsr["FI"].items() if "2022-Q1" <= k <= "2024-Q4"))
+V["dsr_pt_pk_quarters"] = " and ".join(q.replace("-", " ") for q in sorted(dsr["PT"]) if "2022-Q1" <= q <= "2024-Q4" and dsr["PT"][q] == max(v for k, v in dsr["PT"].items() if "2022-Q1" <= k <= "2024-Q4"))
 V["dsr_de_max_after21"] = fmt(max(v for k, v in dsr["DE"].items() if k >= "2022-Q1"), 1)
 assert max(v for k, v in dsr["DE"].items() if k >= "2022-Q1") <= dsr["DE"]["2021-Q4"]
 V["dsr_corr"] = fmt(corr([expo[c] for c in DSR_C], [dsr[c][max((q for q in dsr[c] if "2022-Q1" <= q <= "2024-Q4"), key=lambda q: (dsr[c][q], q))] - dsr[c]["2021-Q4"] for c in DSR_C]), 2)
@@ -591,9 +624,37 @@ V["test_robust_since2012"] = str(sum(1 for a in robust if a >= "2012-Q1"))
 V["test_robust_first"], V["test_robust_last"] = robust[0].replace("-", " "), robust[-1].replace("-", " ")
 sd = [d for a, b_, d in diffs if a >= "2012-Q1"]
 m_ = mean(sd)
+V["test_sd_all"] = fmt(math.sqrt(sum((d - mean([x[2] for x in diffs])) ** 2 for _, _, d in diffs) / (len(diffs) - 1)), 1)
+yr = [(a, d) for a, b_, d in diffs if a.endswith("Q2")]
+V["test_years_n"] = str(len(yr))
+V["test_years_fail"] = str(sum(1 for a, d in yr if d <= -3))
+V["test_years_fail_list"] = " and ".join(a[:4] for a, d in yr if d <= -3)
 V["test_sd_since2012"] = fmt(math.sqrt(sum((x - m_) ** 2 for x in sd) / (len(sd) - 1)), 1)
 first_hp_q = {c: min(hpi[c]) for c in HI + LO}
 V["test_hp_start_latest"] = max(first_hp_q.values()).replace("-", " ")
+
+# ---------------------------------------------------------------- the previous rise: December 2005 to July 2008
+# Real house prices from 2006 Q1 (the first quarter after the first rise, December 2005) to 2008 Q4 and to 2009 Q4, for the countries with data.
+prev = {}
+for end in ("2008-Q4", "2009-Q4"):
+    cs_ = [c for c in EA18 if "2006-Q1" in hpi[c] and end in hpi[c]]
+    ch_ = {c: 100 * (real_hp(c, end) / real_hp(c, "2006-Q1") - 1) for c in cs_}
+    h_ = [c for c in HI if c in ch_]
+    l_ = [c for c in LO if c in ch_]
+    tag = end[:4]
+    V[f"prev_{tag}_n"] = str(len(cs_))
+    V[f"prev_{tag}_hi"] = fmt(mean([ch_[c] for c in h_]))
+    V[f"prev_{tag}_lo"] = fmt(mean([ch_[c] for c in l_]))
+    V[f"prev_{tag}_hi_n"], V[f"prev_{tag}_lo_n"] = WORDS.get(len(h_), str(len(h_))), WORDS.get(len(l_), str(len(l_)))
+    V[f"prev_{tag}_corr"] = fmt(corr([expo[c] for c in cs_], [ch_[c] for c in cs_]), 2)
+    nb = [c for c in h_ if c not in ("EE", "LV", "LT")]
+    V[f"prev_{tag}_hi_xbaltic"] = fmt(mean([ch_[c] for c in nb]))
+    V[f"prev_{tag}_hi_xbaltic_names"] = " and ".join(NAMES[c] for c in nb)
+    V[f"prev_{tag}_hi_names"] = ", ".join(NAMES[c] for c in h_)
+    prev[tag] = cs_
+V["prev_missing"] = ", ".join(NAMES[c] for c in EA18 if c not in prev["2009"])
+V["dfr_2005"] = fmt(dfr_month_end("2005-11"), 2)
+V["dfr_2008"] = fmt(dfr_month_end("2008-07"), 2)
 
 # ---------------------------------------------------------------- spark and checks
 assert abs(float(V["hi_rise"]) - (hi1 - hi0)) < 0.006
