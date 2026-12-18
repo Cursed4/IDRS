@@ -460,3 +460,12 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - **Lead line charts label only the last value**; reviewers ask for the first value when the title quotes it, and quarter ticks on short quarterly axes (designer, round 5).
 - **Bar charts cannot show ranges** (whiskers) for estimates built on rounded inputs (designer, round 4).
 - Opinions: "every figure traces to a page number"; "dense with caveats placed inline; the price section is the core" (designer, tutor, finance).
+
+## Dollar piece revision rounds 1 and 2 (run 41, 18 December 2026)
+- **The same series in different colours across charts (designer, round 2):** "dollar and AUD" is grey in one bar chart and oxblood in the line chart; navy means different series in two charts. A per-piece series colour map in charts.json would fix it.
+- **Line-chart x-axis on monthly series at 1440px (designer and fact-checker, both rounds):** ticks 2011, 2013 … 2023, 2026; the last step is uneven (also raised for mortgages). Ticks every five years, or end on a multiple of the step.
+- **Screen-reader text reports non-consecutive tied periods as a run (fact-checker, both rounds):** "lowest 5% in 3 periods from 2016-09 to 2016-12" for September, October and December. List the months when they are not consecutive (shared code in build.py).
+- **Section subheads (22px) directly above 28px chart titles read upside down (designer, both rounds);** put a lead sentence between them or drop the subhead when the chart title makes the point.
+- **Tables on phones:** six-column tables clip at 390px; keep to three or four numeric columns with short row labels.
+- **Prose minus signs:** values printed from values.json use hyphen-minus ("-0.34"); charts use the true minus (designer, round 1). A filter in build.py could convert a leading hyphen before a digit.
+- Opinions: "unusually honest; the month-end check changes the claim rather than decorating it" (fact-checker); "a rigorous, if dense, quant note" (finance); "reads like an analysis log that has been tidied" (designer, round 1).

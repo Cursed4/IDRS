@@ -236,3 +236,12 @@
 - **Look for the company's announced future price actions before round 1** (Novo's Q3 report had the January 2027 list-price cut on p15); a test whose window contains an announced change is marked down hard.
 - **A rival's mechanism stated as fact is blocking** ("a list cut designed to be offset by smaller rebates" had no source). Attribute it to the rival.
 - **Rebates are paid in arrears**: a company's warning about cash flow after a list-price cut says nothing about net price.
+
+## Dollar piece revision (run 41)
+- **FRED's fredgraph aggregation parameter is `fam`, not `fas`.** `&fq=Monthly&fas=eop` is silently ignored and returns monthly averages; `&fam=eop` gives the last observation of each month. Check one month against the daily file before using a converted series.
+- **Never build into `docs/` while a revision is unreviewed.** analyse.py writes `docs/data/<slug>/` and `build.py` writes the live pages; a push by any overlapping run would publish them. Revert `docs/` (keep `docs/data/<slug>/` locally for the preview), use `tools/snapshot.sh`, and commit only `_review/` until the panel passes. When another run publishes meanwhile, resolve `docs/` conflicts by rebuilding from the merged `content/`.
+- **A cut can reattach a number to the wrong subject** (again): shortening "and 0.49 if the yen is left out of the rate" to "(0.49 without the yen)" after the dollar's figure blocked round 1. Re-read every shortened sentence that carries two numbers.
+- **Order of entry is a figure.** "The dollar removes X, the second factor adds Y" depends on which goes first; panels ask for each alone and the average of both orders, computed from the displayed shares (42.5, not 42 from unrounded values).
+- **A forward test that a single noisy factor would also pass is marked down hard**; economists want a test of the number of factors (here: the seven covariance ratios equal) and what a pass is worth under the rival (about even odds under one factor).
+- Two rounds were enough for a revision of a piece that had already been checked: 7.64 then 8.02.
+- The session branch is only ever fast-forwarded; never force-push it (auto mode refuses).

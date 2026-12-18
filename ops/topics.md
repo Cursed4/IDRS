@@ -43,6 +43,10 @@
 - Who pays when central banks raise rates at the same time?
 - Do remittances cushion a country when its currency falls?
 - (Done in the 17 Dec revision of the dollar piece: the dollar's share since 2020, by yardstick and by region.)
+- (Done in the 18 Dec revision of the dollar piece, run 41: month-end rates, the lira, rupiah and renminbi, order of entry, a commodity bloc.)
+- Raised by the dollar piece's 18 Dec revision: why do monthly averages and month-end rates split the dollar's share so differently (32% against 48% of the shared movement)? Daily H.10 series are free; a test of within-month timing (lead and lag of the emerging-market moves against the dollar's) would answer it. Extend the piece.
+- Raised by the dollar piece's 18 Dec revision: is the second factor carry? A carry-sorted factor needs short-term interest rates for the advanced and emerging currencies (OECD or IMF short rates, BIS policy rates); with them, the piece could test the dollar-plus-carry split of the literature directly.
+- Raised by the dollar piece's 18 Dec revision: why does the rupee load on the second factor as much as the rand (covariance ratio 2.03 each)? A short check by currency before any new piece.
 - Raised by the dollar piece's revision: why have Asian currencies moved with the yen since 2020? (Correlation of the five-currency Asian average with the dollar-yen move: 0.07 in 2006 to 2019, 0.69 since.) Needs policy or short rates by country to build real rate gaps; the simple yield test was inconclusive.
 - Raised by the dollar piece's revision: what is the second currency factor? Risk appetite, commodities or China? (The Australian dollar against the euro, yen and pound explains 32% of an emerging-market basket's variance with no US dollar in it.) Extend the piece rather than start a new one unless a China series makes it a distinct question.
 - Raised by the dollar piece's revision: the real and the rand have become less explicable (unexplained share of their variance 41% before 2020, 62% since). What moves them now?

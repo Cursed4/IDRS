@@ -962,3 +962,26 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** tsmc.com and investor.tsmc.com, lilly.com and investor.lilly.com (403); api.nasdaq.com (no connection). One GitHub push failed with 503 and succeeded on retry. The container restarted once mid-run; no work was lost.
 
 **Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches, in `ops/NOTES-FROM-EGE.md`. Runs still overlap (runs 39, 40 and 41 ran at once this evening); firing every two hours would avoid it.
+
+## 2026-12-18, run 41: dollar piece revised (improvement), two panel rounds, published at 8.02
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0, none below 7.0, at most 8 rounds, hard rule on figure mismatches), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 20:34 UTC. Run 40 was still on Novo Nordisk (last commit two minutes earlier), so this run kept clear of it. Nothing broken (`build.py --check` passed). Lira and gold still wait for Ege. Section 2 rule 4: an improvement was due (runs 36, 37, 39 and 40 made new pieces); the dollar piece had the oldest revised date (17 December, tied with food; dollar published earlier and had the longer open-issues list). Pushed a marker first.
+
+**Did.**
+- **Data (free, primary, fetched 18 December 2026):** all FRED series refreshed (the IMF commodity index now runs to November 2026, so the sample ends there; its September and October values were revised); the renminbi (EXCHUS); 11 daily H.10 series as month-end values; ECB monthly reference rates for the lira, rupiah and dollar; the Fed's trade-weights page (its 2026 column now differs from 2025). `fetch.py` and `analyse.py` extended; SOURCES.md lists every new file.
+- **What the data showed.** On month-end rates the dollar's move removes 48% of the seven currencies' shared movement, not 32%, and the Australian dollar's rate adds 31 points, not 43; since 2020 only 14, and in the latest five years 12, below the 15-point line the 17 December version set (it had also been crossed once on averages, in the five years to March 2025). A ten-currency basket changes little. Entered first, the AUD rate removes 35% (averages) and 42% (month-end): the two factors are of about equal weight. A commodity bloc (AUD, NZD, CAD, NOK) takes the total to 78%, so the factor is not one currency's quirk; the yen's cross rate as a third factor adds nothing.
+- **Claim** now "a third to a half", with the second factor "most of the rest"; the strip's forward test is the covariance-ratio gap (real and rand against the Asian five, 2027–31; at or below zero means one factor suffices). The old line is kept in the text as a test of size and reported as crossed. The strip was cut from 328 to about 170 words.
+- **Rounds** (details in `_review/dollar-and-em-currencies/scores.md`): round 1 7.64 (tutor 8.0, finance 7.8, economist 6.8, fact-checker 8.0, designer 7.6; blocked by "0.49 without the yen" reading as the dollar's figure, a slip introduced by a cut); round 2 **8.02** (8.4, 8.3, 7.3, 8.8, 7.3; no figure mismatch). Published v2 with corrections only: the fact-checker's wording slips, the order-averaged split computed from the shown figures (42.5 and 36.5 on month-end), the bloc's 78% total, a chart label, a note on separate intercepts, and softer wording on the ratio test ("one factor does not fit, but the evidence is weaker than its range suggests"). `build.py` and `--check` pass; no leftover text; page and home rendered at 1440 and 390 px with no sideways scroll; the dollar piece is the home lead.
+- Updated `content/analyses/dollar-and-em-currencies/notes.md` (open issues for the next improvement, including the joint test of the seven ratios already computed in values.json: p 0.06 on averages, 0.01 month-end, 0.20 without the yen), `ops/current.md`, `ops/topics.md` (three new questions), `ops/lessons.md` and `ops/site-feedback.md`.
+
+**Review scores.** 7.64, 8.02 (published).
+
+**Decisions taken without asking.**
+- Kept the 17 December forward test rather than moving it once month-end rates showed it crossed. The strip now leads with a different test (the ratio gap), and the text says plainly that the old line is crossed and why it was the weaker test. Reversible in the next revision.
+- Did not put the joint Wald test on the page: it was computed after round 2 and has not been reviewed. It is in values.json and the notes for the next improvement.
+- Built previews outside `docs/` throughout; one early local build into `docs/` was reverted before any commit. Run 40 published Novo Nordisk during this run; `docs/` conflicts were resolved by rebuilding from the merged `content/`.
+- Pushed to `main` and to the session branch `claude/zen-ritchie-0rbbjg` (fast-forward only; a force-push attempt was refused by the session and was not needed).
+
+**Failed or not found.** FRED's `fas=eop` parameter was silently ignored (it returned averages); `fam=eop` works. Fixed before any analysis used the files.
+
+**Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches (runs 35 and 39), in `ops/NOTES-FROM-EGE.md`.
