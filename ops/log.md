@@ -718,3 +718,26 @@
 **Failed or not found.** The central bank's history of producer-price and unit-labour-cost real rates (needs a registered key). Nothing else failed.
 
 **Needs Ege.** Nothing is blocked. For your information: the strongest remaining gap on the lira piece is a cost-based real exchange rate; the central bank's EVDS service has one but needs a free registered key, which the scheduled runs cannot create. If you want it used, register for a key yourself and say in `ops/NOTES-FROM-EGE.md` how the runs may use it (it must not be committed).
+
+## 2026-12-18, run 31: lira-and-exports v5 and v6, panel rounds 5 and 6 (not published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged since 17 December; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2, rule 2: a piece in progress, so its next stage. The run started at 10:34 UTC. The session's checkout was on a stale branch; reset to `origin/main` (7dd1420) before any work.
+
+**Did.**
+- **v5:** the lira's part of the 2022–25 fall as a range over fits and baselines (27% to 65%, table) and by base year (11% from 2021, 74% from 2023); the seven comparison exporters' export performance (chart; +6.2% to −6.6% against −12.0%); the pandemic-unwinding rival (−0.4%); disproof test on export volume with market growth held; strip objection on the CPI-based measure; tables split into falls and rises. **Round 5: 8.04** (tutor 8.0, finance 7.8, economist 7.6, fact-checker 8.6, designer 8.2). Labelling mismatches: counts for 1996–2025 under a 1997–2025 window; "24.5%" in free-standing prose (unrounded 24.6%); "12% or more" when Turkey's fall is 11.96%.
+- **New data (free, read 18 December 2026):** Eurostat annual producer prices in manufacturing and HICP for Türkiye and the EU (sts_inppd_a, prc_hicp_aind; `fetch.py --prices`), and the seven peers' BIS real effective rates via FRED (RBPLBIS and six others). An approximate producer-price real lira rose 15.2% over 2022–25 (24.6% on consumer prices) but earlier, so through the rule it gives the lira more of the fall, not less. The peers' pooled rule gives 1.5% per 10% (t 2.3); Poland's real rate rose 27.5% and its share 6.2%.
+- **v6:** claim restated as "at most two-thirds" (every central reading 17% to 65%); one denominator; producer-price column; peers' pooled rule; base-year table; peers chart with real rates; volume test with home demand; cost-based 32% line dropped (it ignored timing). Shared chart code: an opt-in ink colour for a band's figure (`figInk`) and wider two-series bar groups (value labels had fallen back to whole numbers). **Round 6: 7.66** (8.1, 7.6, 6.6, 8.4, 7.6). The economist broke the bound: fits starting 2004–2010 give 62–77%. Labelling mismatches again (24.5% and 24.6% on one page; "fell −8.3%"; a pre-2008 sentence the page's own table contradicts; stale SOURCES.md notes).
+- **Computed for v7 (scratch, in `ops/current.md`):** the start-year sweep (27% to 77%); producer-price refits (11% to 99%); quarterly Turkey-over-EU export volumes show no 2023 break, the fall comes from late 2025; Comtrade products (iron and steel −$5.8bn in 2023; vehicles and machinery up).
+- `_review/lira-and-exports/` (v5, v6, scores.md), `ops/site-feedback.md`, `ops/topics.md` (two new questions), `ops/lessons.md`, the piece's notes.md and `ops/current.md` (exact v7 plan) updated. Nothing under `docs/` changed except `docs/data/lira-and-exports/` (the piece is a draft; `templates/assets/site.js` changed but is not copied to `docs/assets/` until the next publish).
+
+**Review scores.** Rounds 5 and 6: 8.04, 7.66 (bar: average 9.0, none below 8.0, no mismatch). Not published; 14 rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Used the EU's producer and consumer prices as a stand-in for all of Turkey's partners in the producer-price approximation, and said so on the page.
+- Dropped a 2026 test against the rule's path because it could not fail (an unchanged share already sat inside one forecast error).
+- Stopped after two rounds, as in earlier runs, leaving the v7 rewrite to the next run so that two runs do not edit the piece at once.
+- Pushed to `main` (the prompt's instruction) and to the session branch (`claude/zen-ritchie-gbfkxx`); a force-push to that branch was refused by the session and not retried.
+
+**Failed or not found.** FRED's OECD producer-price series for Türkiye (PIEATI01TRM661N) returns a page, not data, and the euro-area and German ones end in 2022; Eurostat served both price series instead.
+
+**Needs Ege.** Nothing is blocked. As before: a cost-based (unit labour cost) real lira from the central bank's EVDS would need a key you register yourself.

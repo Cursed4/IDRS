@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 4 done (7.56, 7.56, 7.96, 7.90). See `ops/current.md`.
+- Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 6 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66). See `ops/current.md`.
 
 ## Analyses: queue
 - Back in the queue (run 25): is the world really trading less, or only trading fewer goods? From the owner's starting list; drafted as world-trade v1 to v14 and moved aside when that piece became a China question. What the drafts found: world exports plus imports of goods and services were 58.7% of world GDP in 2006–08 and 58.4% in 2022–24 (55.0 and 56.3 at constant prices); goods fell in dollars (49.0 to 46.2) and services rose; at constant prices the goods answer turns on Europe's UNCTAD unit-value indices, which its national accounts contradict. A short piece once Eurostat's goods volume indices settle the European question (see below). Code and findings in `_review/world-trade/v14` and git history.
@@ -89,6 +89,8 @@
 - Raised by lira-and-exports (run 30): was Turkey's 2023 share loss its own? From 2022 to 2025 seven comparison exporters' OECD export performance moved from +6.2% (Poland) to −6.6% (Italy), Mexico −5.7%, against Turkey's −12.0%; most of Turkey's miss is in 2023. A short note on 2023 by destination and product (UN Comtrade, partner side) would say whether it was the earthquake provinces, re-exports to Russia unwinding, or textiles.
 - Raised by lira-and-exports (run 30): is the real lira a policy choice? Since 2023 the real appreciation has gone with tight money; a page on how far the real exchange rate has been the disinflation anchor would need policy rates and credit growth (central bank data; EVDS needs a key, FRED's OECD series may serve).
 - Raised by lira-and-exports (run 29): do other high-inflation economies show the same real-not-nominal pattern? A panel of OECD export performance (XPERF) against BIS real and nominal effective rates for Argentina, Brazil, South Africa, Mexico, Indonesia would judge Turkey's 2–7% against peers (all free: OECD API, FRED BIS series).
+- Raised by lira-and-exports (run 31): does real appreciation hurt catch-up economies less? Poland's real rate rose 27.5% over 2022–25 and its export share rose 6.2%; fitted one country at a time, the seven peers' slopes split (Korea and Italy clear, Poland, Czechia and Mexico near zero, Hungary the wrong sign). A Balassa-Samuelson reading (productivity catch-up lifts the real rate without hurting exporters) could be tested with OECD unit labour costs or productivity for the EU members (free).
+- Raised by lira-and-exports (run 31): did Turkey's steel exports fall because of the lira or because of trade defence? Iron and steel (HS 72) fell from $14.7bn in 2022 to $8.9bn in 2023 while vehicles and machinery rose (UN Comtrade). Partner-side data (EU safeguard quotas, US tariffs) and quantities would separate price from policy.
 - Raised by lira-and-exports (run 29): does Turkey's tourism respond to the real lira more than its goods? Goods and services split (TurkStat or the balance of payments in the IMF's free data) against the BIS real rate.
 
 ## Companies: queue

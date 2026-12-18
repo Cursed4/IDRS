@@ -357,3 +357,12 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - Bars show point estimates only; reviewers want 95% interval whiskers where the page's message is uncertainty (finance and economist, round 4).
 - Footer: "author's" has a straight apostrophe (designer, rounds 3 and 4). Template text.
 - Density: "reads like a regression log"; one number per sentence where possible; explain t, log points and forecast error once (tutor, finance, designer, fact-checker, round 4).
+
+## From lira-and-exports round 5 (run 31, 18 December 2026)
+- Lead-chart band figure in the wrong series' colour: done in run 31 as an opt-in (`"figInk": true` on a band sets its figure in ink); the dropped second label on phones and the 320px edge remain (designer, rounds 3 to 5). Shared chart code.
+- Two-series bar charts fell back to whole-number labels at 1440 with eight categories, so titles stated figures the bars did not show: groups widened from 72% to 84% of the slot on desktop in run 31 (found by the run, not a reviewer). Check other two-series bar charts at the next site-wide check.
+- Lead-chart x ticks uneven at 1440 (1995, 2000, 2004…): still open (designer, rounds 1, 2 and 5).
+- Tables of four short columns stretch to 884px at 1440 and year ranges break at the dash on phones (designer, rounds 1, 2 and 5): cap simple tables near 600–720px and keep year ranges unbroken. Shared CSS.
+- Interval whiskers on estimate bars (designer round 5; finance and economist round 4).
+- The footer's "every figure links to its source" overstates a page whose sources are listed at the end (designer, round 5). Template text.
+- Opinions on the site: "rigorous and well sourced, close to an example" (fact-checker); "serious and checkable; some sentences too dense for a bright 18-year-old" (tutor); "the deck promises more than the body defends" is the recurring risk (economist).

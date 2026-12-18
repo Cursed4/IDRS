@@ -110,3 +110,24 @@ Main points:
 - **Designer:** lead band label "export share −12.0%" in oxblood (the lira's colour) and the lira's +24.5% lost on phones; uneven x ticks at 1440 (1995, 2000, 2004…); no uncertainty on the effect bars; tables too wide at 1440 and wrapping on phones; third chart title three lines; bold run includes "to"; 18 phone screens at 390.
 
 What v6 does: the claim becomes "at most two-thirds; at least a third is something else" (every central reading 17% to 65%); one denominator (share of the fall); table by rule with a producer-price column (Eurostat approximation) and the peers' pooled rule; base-year table; peers chart with each country's real rate; volume disproof test with home demand; the cost-based 32% line dropped (it ignored timing); windows named; heading and wording fixes; band label colour opt-in (`figInk`) and wider two-series bar groups in site.js.
+
+## Round 6 (18 December 2026, run 31, v6)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.1 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 6.6 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.66** |
+
+Not published. No wrong number (about 70 figures confirmed by the fact-checker; every regression rebuilt by the economist). **Labelling mismatches (blocking):** the 2022–25 real lira rise is "24.5%" (lead, strip, peers chart, from 55.0 and 68.5) and "24.6%" (producer-price paragraph, unrounded) on one page (all five); "fell −8.3%" (double negative); "Before 2008 the share grew whatever the price" (the share fell over 1998–99 and 2005–08 while the lira rose; the page's own rises table shows it); the bar caption says 1998–2025 but the levels bar uses 1995–2025; SOURCES.md still describes a White t and RPXGS per-standard-deviation figures that v6 removed from the page.
+
+Main points:
+- **Economist (the claim breaks):** "at most two-thirds" depends on the start year: fits from 2004–2010 give 62–77% (2006–22: 77%; 2009–25: 73%; 2007–25: 75%). The producer-price column uses consumer-price slopes; refitting on the producer-price proxy gives 87% (2007–22) and 99% (2007–25); holding partners' producer-to-consumer ratio flat instead of the EU's, the proxy rises 4.6%, not 15.2%. Peers' slopes split (Korea and Italy carry the pool; Hungary wrong sign); central European real appreciation is partly productivity catch-up. Sample from 1996: 3.3% (t 1.7); from 1997: 4.0% (t 2.3). The two-year error from overlapping in-sample sums understates; √2 scaling gives about 8.1% (fail odds 33% and 11%). The labour-cost leg cannot separate the claim from minimum-wage rises. Proposes the 2026 out-of-sample reading as a pre-registered test.
+- **Tutor:** "accounts for" is causal; the trend's role in the attribution is unexplained (against the rule with trend almost all of the fall is unexplained); reconcile the peers' 1.5% with Turkey's 4.2% rather than using it only to shrink the lira's part.
+- **Finance:** the 2023 shock is "not tested" although the data are held: Eurostat quarters can date the break; Comtrade chapters show iron and steel (ch. 72) $14.7bn → $8.9bn in 2022–23 and clothing down while vehicles and machinery rose. Home-demand coefficient sign (+0.28, t 1.0) should be reported as a weak test. Russia from 2022 ($9.3bn): 1.0% of exports, about a twelfth. Name gold for 2012.
+- **Designer:** the two moves tables cost 2.5 phone screens (replace with a sentence and the CSV); h3s echo the chart titles below them; peers chart: Turkey not distinguished, no % on desktop labels, three-line title; lead band label runs into the margin on phones and drops "real lira +24.5%"; attribution table wraps badly at 320 (year ranges break, long row labels). 19 phone screens at 390.
+
+Lesson: two rounds in a row the attribution claim was the weak point; each tighter wording ("a quarter to two-thirds", "at most two-thirds") was broken by a new sweep. v7 should lead with the effect and present the 2022–25 attribution as an openly wide range, with new evidence on 2023 (quarters, products) rather than a bound.

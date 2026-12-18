@@ -11,7 +11,7 @@ Does a weaker lira lift Turkish exports? (From the owner's starting list.)
 - CBRT EVDS needs a registered key (not used); TurkStat's data portal redirects (not tried further).
 
 ## Stage reached
-Stage 4 (panel). Round 1 (v1) 7.56, round 2 (v2) 7.56, round 3 (v3) 7.96, round 4 (v4) 7.90. Not published; 16 rounds remain under the 20-round rule. v4 states the effect (4.2% per 10% real fall, 95% range 0.6–8.0%; export volume with market growth held 4.7%, t 2.6) and the lira's part of the 2022–25 fall with its range (−4.6%, 95% range +1.4% to −10.2%). The plan for v5 is in `ops/current.md`.
+Stage 4 (panel). Round 1 (v1) 7.56, round 2 (v2) 7.56, round 3 (v3) 7.96, round 4 (v4) 7.90, round 5 (v5) 8.04, round 6 (v6) 7.66. Not published; 14 rounds remain under the 20-round rule. v5 and v6 both carry labelling mismatches. The v7 plan, with the evidence computed in run 31 (start-year sweep, producer-price refits, quarterly EU-relative volumes, Comtrade products), is in `ops/current.md`. v4 states the effect (4.2% per 10% real fall, 95% range 0.6–8.0%; export volume with market growth held 4.7%, t 2.6) and the lira's part of the 2022–25 fall with its range (−4.6%, 95% range +1.4% to −10.2%). The plan for v5 is in `ops/current.md`.
 
 Earlier: v2 changed the claim: the real lira has come with a modestly higher share (1.8–7.0% across nine methods, main 4.2%) and explains only part (4.6 points) of the 12.0% fall since 2022. The plan for v3 is in `ops/current.md`.
 
@@ -23,7 +23,9 @@ Earlier: v2 changed the claim: the real lira has come with a modestly higher sha
 - Russia: $10.9bn (2023) to $6.7bn (2025), 1.6% of 2022 exports.
 
 ## Open issues
-- Comparison exporters' XPERF fetched in run 30 (`raw_oecd_eo_peers_xperf.csv`), not yet on the page: 2022–25 from +6.2% (Poland) to −6.6% (Italy); Turkey −12.0%.
+- Run 31: the 2022–25 attribution is not identified (27% to 77% by start year; 11% to 99% on producer-price refits). Quarterly Eurostat data show no 2023 break against EU demand; the fall against the EU comes from late 2025. Lead v7 with the effect and this finding.
+- Run 31: the producer-price approximation uses the EU's prices for all partners (with partners' ratio held flat it rises 4.6%, not 15.2%).
+- Comparison exporters' XPERF and real rates are on the page since v5 and v6; their slopes split country by country (Korea and Italy carry the pooled 1.5%).
 - The CBRT's PPI- and ULC-based real rates need an EVDS key (not usable by the scheduled runs).
 - The disproof test's 2027 leg is partly anticipated by the H1 2026 fall (disclosed in Limits).
 - No cost-based (ULC or PPI) real exchange rate on file; the OECD has none for Türkiye in EO 120. A free source would strengthen the 2023–25 argument.
