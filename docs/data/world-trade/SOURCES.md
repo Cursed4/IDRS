@@ -22,9 +22,9 @@ Notes:
 |---|---|
 | chart_goods_volume.csv | The lead chart. Goods at 2015 prices as % of GDP at 2015 prices, 2005 to 2025: the world, China, the other economies with each other, and the other economies with China. |
 | chart_goods_world.csv | The same four series in current US$ (goods over GDP, NY.GDP.MKTP.CD), 2005 to 2025. |
-| chart_china_volumes.csv | China's import volume (TM.QTY.MRCH.XD.WD), investment (gross capital formation at 2015 US$, NE.GDI.TOTL.KD), real GDP (NY.GDP.MKTP.KD) and export volume (TX.QTY.MRCH.XD.WD), each as an index with 2021 = 100, 2015 to 2025. |
+| chart_china_volumes.csv | China's import volume (TM.QTY.MRCH.XD.WD), investment (gross capital formation at 2015 US$, NE.GDI.TOTL.KD), real GDP (NY.GDP.MKTP.KD) and export volume (TX.QTY.MRCH.XD.WD), each as an index with 2019 = 100, 2015 to 2025. |
 | table_windows.csv | Averages of 2006–08, 2011–13 and 2022–24, and the 2025 value, for each row of the page's first table. |
-| table_bases.csv | World goods trade (% of world GDP) at the start and end of each pair of periods in the page's second table, and China's part of the change (its own ratio plus its weight, both orders of calculation) in current US$ and at 2015 prices, in %. At 2015 prices the weights are shares of world GDP at 2015 prices. |
+| table_bases.csv | For each pair of periods in the page's second table: world goods trade at 2015 prices (% of world GDP) at the start and end; China's part of the change by country (its own ratio plus its weight; both orders of calculation), and separately its own ratio and its weight, in % of the change; the change in goods trade among the other economies, grouped by flow (world goods less twice China's, over world GDP), in % of the change; and the same start, end and China's part in current US$. |
 | spark_world_goods.csv | World goods trade as % of world GDP, current US$, 2006 to 2025, for the line on the home page. |
 
 The other figures quoted in the text (growth over two-year spans, the world's goods and services in total, the size benchmark, the share of China's fall that is prices) are computed by the script from the raw files and written to `content/analyses/world-trade/values.json`.

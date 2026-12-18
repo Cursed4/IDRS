@@ -4,8 +4,8 @@
   {
    "id": "goods",
    "type": "line",
-   "title": "At 2015 prices, goods trade fell from {{v:cngv_2006}}% to {{v:cngv_25}}% of GDP in China and from {{v:oev_2006}}% to {{v:oev_25}}% among the other economies",
-   "sub": "Goods exports plus imports at 2015 prices, % of GDP at 2015 prices, 2005 to 2025. Other economies: the world less China, over world GDP less China’s; with each other: world goods less twice China’s; with China: China’s own goods trade.",
+   "title": "Goods trade at 2015 prices has fallen relative to output in China and among the other economies, and risen between them and China",
+   "sub": "Goods exports plus imports at 2015 prices, % of GDP at 2015 prices, 2005 to 2025. Other economies: the world less China, over their GDP; with each other: world goods less twice China’s; with China: China’s own goods trade.",
    "source": "World Bank, World Development Indicators (UNCTAD volume indices TX.QTY.MRCH.XD.WD and TM.QTY.MRCH.XD.WD, TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, NY.GDP.MKTP.KD; world aggregate and China); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Line chart, 2005 to 2025, of goods trade at 2015 prices as a share of GDP for the world, for China, for the other economies with each other and for the other economies with China.",
    "file": "chart_goods_volume.csv",
@@ -36,43 +36,37 @@
     "dec": 1,
     "suffix": "%"
    },
-   "ymin": 0,
-   "labels": [
-    {
-     "x": "2006",
-     "s": 2
-    },
-    {
-     "x": "2006",
-     "s": 1,
-     "below": true
-    }
-   ]
+   "ymin": 0
   },
   {
    "id": "imports",
    "type": "line",
-   "title": "Since 2021 China’s import volume fell {{v:im_2125_abs}}% while its real GDP rose {{v:gdp_2125}}% and its investment {{v:inv_2125}}%",
-   "sub": "Index, 2021 = 100, 2015 to 2025. Import volume: UNCTAD index. Real GDP and investment (gross capital formation): constant 2015 US dollars.",
-   "source": "World Bank, World Development Indicators (TM.QTY.MRCH.XD.WD, NY.GDP.MKTP.KD, NE.GDI.TOTL.KD; China); IDRS calculations. Read 18 Dec 2026.",
-   "alt": "Line chart, 2015 to 2025, of China’s import volume, real GDP and investment, each indexed to 100 in 2021.",
+   "title": "From 2019 to 2025 China’s import volume rose {{v:im_1925}}%; its real GDP rose {{v:gdp_1925}}%, its investment {{v:inv_1925}}% and its export volume {{v:ex_1925}}%",
+   "sub": "Index, 2019 = 100, 2015 to 2025. Import and export volume: UNCTAD indices. Real GDP and investment (gross capital formation): constant 2015 US dollars.",
+   "source": "World Bank, World Development Indicators (TM.QTY.MRCH.XD.WD, TX.QTY.MRCH.XD.WD, NY.GDP.MKTP.KD, NE.GDI.TOTL.KD; China); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2015 to 2025, of China’s export volume, real GDP, investment and import volume, each indexed to 100 in 2019.",
    "file": "chart_china_volumes.csv",
    "x": "year",
    "series": [
     {
-     "col": "real_gdp_2021_100",
+     "col": "export_volume_2019_100",
+     "name": "Export volume",
+     "style": 3
+    },
+    {
+     "col": "real_gdp_2019_100",
      "name": "Real GDP",
      "style": 0
     },
     {
-     "col": "import_volume_2021_100",
-     "name": "Import volume",
-     "style": 1
-    },
-    {
-     "col": "investment_2021_100",
+     "col": "investment_2019_100",
      "name": "Investment",
      "style": 2
+    },
+    {
+     "col": "import_volume_2019_100",
+     "name": "Import volume",
+     "style": 1
     }
    ],
    "yfmt": {
@@ -99,12 +93,12 @@
   },
   {
    "file": "chart_china_volumes.csv",
-   "label": "China’s import volume, real GDP and investment",
-   "note": "Index 2021 = 100, 2015 to 2025, CSV"
+   "label": "China’s import and export volume, real GDP and investment",
+   "note": "Index 2019 = 100, 2015 to 2025, CSV"
   },
   {
    "file": "table_bases.csv",
-   "label": "China’s part of the world’s goods fall, six bases",
+   "label": "The world’s goods fall split by country, six bases",
    "note": "CSV"
   },
   {

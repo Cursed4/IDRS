@@ -174,3 +174,24 @@ Main points:
 - **All five:** goods (63.1) and goods-and-services (63.6) figures for China side by side without labels; refit the line on goods (economist: 3rd of 53 in 2006, 19th of 70 in 2024).
 - **Wording:** "only because" → "mostly"; "added a little" (they offset 15–18%); "about half" needs its basis (logs 52%, points 63%); "a range covering about 95% of economies of China's population and income" → "the line's 95% prediction interval"; home teaser ties 44.4% to China; "The world is not trading less" true on these windows and in volume (value 2024 57.2, 2015–25 56.1).
 - **Designer:** China red on chart 1, navy on chart 2; range lines cut the 63.6% label; draw the range as one band; lead title of 33 words pushes the plot below the fold on phones and at 1100px; add the world goods line; "moved sideways since 2015" five times.
+
+## Round 9 (18 December 2026, run 22, v9)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.3 |
+| Fact-checker | 8.2 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.66** |
+
+Not published. No figure mismatch: the fact-checker rebuilt about 60 figures by an independent method and checked 168 raw values against the API (two calls timed out). **One wording error:** the strip's "two of nine past two-year spans did, both before 2021", where one span is 2019–21 (should read "both ending by 2021"). v9 measured goods throughout in dollars and at 2015 prices (UNCTAD volume indices), gave China's part of the world's goods fall on six bases (34–55% at 2015 prices; 42–118% in dollars), the others' trade with each other against their trade with China in volume (−6.0 and +2.9 points of their GDP), and a new hypothesis: import replacement in China since 2021, with a test of import volume against real GDP and investment (NE.GDI.TOTL.KD, new). The yearly normal-level line was dropped.
+
+Main points:
+- **All five:** the test passes on base rates. Import volume lagged both GDP and investment in 3 of 5 two-year spans ending by 2021 and in 14 of 19 since 2005–07 (finance); a slow structural lag would pass too (economist: import/GDP growth ratio about 0.84 in 2015–21). Tighten: e.g. import growth under half of GDP growth, against the record.
+- **Tutor, economist:** the strip states the hypothesis as fact ("Since 2021 it has been replacing imports"); 2021 is the import peak (from 2019: imports +10.1%, GDP +33.1%, investment +20.8%); the fall since 2021 is all 2022 (−7.2%), imports rose in 2023–25 (fact-checker).
+- **Economist:** China's part depends on the grouping. By flow at 2015 prices, trade with China at one end rose 7.6→11.6% of world GDP and trade among the others fell 38.3→29.5, more than the whole fall. Part of China's by-country share is size (its weight 9–31% of the fall). Report China's part net of size, or lead with the robust finding. Re-exports through Hong Kong inflate "others with each other".
+- **Tutor, finance, economist:** goods (49.0) plus services (12.1) do not add to the 58.7 total (different bases), and the two volume sources disagree (goods and services at 2015 prices rose 55.0→56.3 while goods fell 46.0→41.1, implying services +6 points in volume): say so.
+- **Finance:** add export volume (+24.8% 2021–25); the two halves of the claim cover different years (China's ratio at 2015 prices was 31.8% in both 2019 and 2025).
+- **Designer and all four others:** the lead-chart title gives 2006 values without years (table: window averages); the 42.0% label is struck through by the World line; the bases table is cut off at 320px and its "434–482%" cell contradicts its note; the flow sentence gives dollar figures in a 2015-prices paragraph; tables need titles; the phone axis on chart 2 hides 2021; the rivals paragraph would read better as a list.

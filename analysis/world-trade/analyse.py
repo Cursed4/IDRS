@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is the world really trading less, or only trading fewer goods?  (draft v9, 18 December 2026)
+"""Is the world really trading less, or only trading fewer goods?  (draft v10, 18 December 2026)
 
 Reads docs/data/world-trade/raw_wdi_countries.csv and raw_wdi_world.csv (written by fetch.py) and
 writes the derived CSVs next to them, plus content/analyses/world-trade/values.json.
@@ -37,7 +37,7 @@ SERV = ["BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD"]
 KDT = ["NE.EXP.GNFS.KD", "NE.IMP.GNFS.KD"]
 KGDP = "NY.GDP.MKTP.KD"
 QTY = ["TX.QTY.MRCH.XD.WD", "TM.QTY.MRCH.XD.WD"]
-GFCF = "NE.GDI.TOTL.KD"   # gross capital formation, constant 2015 US$
+GCF = "NE.GDI.TOTL.KD"    # gross capital formation (fixed investment and inventories), constant 2015 US$
 
 V = {}
 
@@ -116,7 +116,8 @@ def others_with_cn_v(y): return 100 * gv15(y, "CHN") / others_kgdp(y)
 def others_each_v(y):    return 100 * (gv15(y, "WLD") - 2 * gv15(y, "CHN")) / others_kgdp(y)
 
 
-for y in range(2005, LATEST + 1):
+PY_ALL = range(2005, LATEST + 1)
+for y in PY_ALL:
     assert abs(others_goods(y) - others_with_cn(y) - others_each(y)) < 1e-9
     assert abs(others_goods_v(y) - others_with_cn_v(y) - others_each_v(y)) < 1e-9
     s = cn(y, KGDP) / w(y, KGDP)
@@ -180,6 +181,9 @@ put("wg_2014", world_goods(2014))
 # ---------- accounting split of the fall in world goods/GDP, on several bases, value and volume ----------
 # world goods / world GDP = (1 - s) * others' ratio + s * China's ratio, s = China's share of world GDP
 def split(A, B, vol=False):
+    """By-country accounting of the change in world goods/GDP: China's own ratio, China's weight, the others' own
+    ratio, in both orders of calculation. Returns China's part (own + weight) in %, sorted, and each component's
+    range in % of the change."""
     sh = (lambda y: cn(y, KGDP) / w(y, KGDP)) if vol else (lambda y: cn(y, GDP) / w(y, GDP))
     o, c = (others_goods_v, china_goods_v) if vol else (others_goods, china_goods)
     (s0, o0, c0), (s1, o1, c1) = [(mean(sh, ys), mean(o, ys), mean(c, ys)) for ys in (A, B)]
@@ -188,7 +192,8 @@ def split(A, B, vol=False):
     two = [s1 * (c1 - c0), (s1 - s0) * (c0 - o0), (1 - s1) * (o1 - o0)]
     assert abs(sum(one) - tot) < 1e-9 and abs(sum(two) - tot) < 1e-9
     pc = sorted(100 * (p[0] + p[1]) / tot for p in (one, two))
-    return pc
+    comp = [sorted((100 * one[i] / tot, 100 * two[i] / tot)) for i in range(3)]
+    return pc, comp
 
 
 BASES = [  # tag, label, start, end
@@ -199,35 +204,47 @@ BASES = [  # tag, label, start, end
     ("0824", "2008 to 2024", (2008,), (END,)),
     ("0825", "2008 to 2025", (2008,), (LATEST,)),
 ]
-bt = ["| Start to end | World goods, start | End | Fall, points | China’s part, value | China’s part, 2015 prices |",
+# grouped by flow instead: goods trade with China at one end (counted at both ends) and among the others,
+# % of world GDP, at 2015 prices
+invc_v = lambda y: 100 * 2 * gv15(y, "CHN") / w(y, KGDP)
+amg_v = lambda y: 100 * (gv15(y, "WLD") - 2 * gv15(y, "CHN")) / w(y, KGDP)
+for y in PY_ALL:
+    assert abs(invc_v(y) + amg_v(y) - world_goods_v(y)) < 1e-9
+bt = ["| 2015 prices | World goods, start | End | Fall, points | China’s part | Others’ part |",
       "|---|---:|---:|---:|---:|---:|"]
-BROWS = []
+BROWS, FLOW, OWN, WT, OTH = [], [], [], [], []
 for tag, lab, A, B in BASES:
-    a, b = r1(mean(world_goods, A)), r1(mean(world_goods, B))
-    pv, pq = split(A, B), split(A, B, vol=True)
+    a, b = r1(mean(world_goods_v, A)), r1(mean(world_goods_v, B))
+    (pv, _), (pq, cq) = split(A, B), split(A, B, vol=True)
     fall = r1(a - b)
     put(f"bs_{tag}_fall", fall)
     for nm, pc in (("v", pv), ("q", pq)):
         put(f"bs_{tag}_{nm}_lo", r1(pc[0], 0), 0); put(f"bs_{tag}_{nm}_hi", r1(pc[1], 0), 0)
-    cell = lambda nm: f"{V[f'bs_{tag}_{nm}_lo']}–{V[f'bs_{tag}_{nm}_hi']}%"
-    bt.append(f"| {lab} | {a:.1f} | {b:.1f} | {fall:.1f} | {cell('v')} | {cell('q')} |")
-    BROWS.append([lab, f"{mean(world_goods, A):.3f}", f"{mean(world_goods, B):.3f}", f"{pv[0]:.1f}", f"{pv[1]:.1f}", f"{pq[0]:.1f}", f"{pq[1]:.1f}"])
+    # the others' part is 100 less China's, order by order
+    put(f"bs_{tag}_o_lo", r1(100 - pq[1], 0), 0); put(f"bs_{tag}_o_hi", r1(100 - pq[0], 0), 0)
+    assert abs(cq[2][0] - (100 - pq[1])) < 1e-9
+    OWN += cq[0]; WT += cq[1]; OTH += cq[2]
+    fl = 100 * (mean(amg_v, B) - mean(amg_v, A)) / (mean(world_goods_v, B) - mean(world_goods_v, A))
+    FLOW.append(fl)
+    bt.append(f"| {lab} | {a:.1f} | {b:.1f} | {fall:.1f} | {V[f'bs_{tag}_q_lo']}–{V[f'bs_{tag}_q_hi']}% | {V[f'bs_{tag}_o_lo']}–{V[f'bs_{tag}_o_hi']}% |")
+    BROWS.append([lab, f"{mean(world_goods_v, A):.3f}", f"{mean(world_goods_v, B):.3f}", f"{pq[0]:.1f}", f"{pq[1]:.1f}",
+                  f"{cq[0][0]:.1f}", f"{cq[0][1]:.1f}", f"{cq[1][0]:.1f}", f"{cq[1][1]:.1f}", f"{fl:.1f}",
+                  f"{mean(world_goods, A):.3f}", f"{mean(world_goods, B):.3f}", f"{pv[0]:.1f}", f"{pv[1]:.1f}"])
 V["table_bases"] = "\n".join(bt)
-# the 2005-07 base: a fall too small to divide
-assert r1(mean(world_goods, (2005, 2006, 2007)) - mean(world_goods, WB)) < 1.0
-# at 2015 prices China's part runs from about a third to just over a half on every base (the 2005-07 base included:
-# in volume its fall, unlike the dollar fall, is not small)
-qs_lo = [float(V[f"bs_{t}_q_lo"]) for t, _, _, _ in BASES]; qs_hi = [float(V[f"bs_{t}_q_hi"]) for t, _, _, _ in BASES]
-put("bsq_lo", min(qs_lo), 0); put("bsq_hi", max(qs_hi), 0)
-assert 33 <= min(qs_lo) and max(qs_hi) <= 56
-put("wgv_0507", mean(world_goods_v, (2005, 2006, 2007)))
+put("bsq_lo", min(float(V[f"bs_{t}_q_lo"]) for t, _, _, _ in BASES), 0)
+put("bsq_hi", max(float(V[f"bs_{t}_q_hi"]) for t, _, _, _ in BASES), 0)
+put("bso_lo", min(float(V[f"bs_{t}_o_lo"]) for t, _, _, _ in BASES), 0)
+put("bso_hi", max(float(V[f"bs_{t}_o_hi"]) for t, _, _, _ in BASES), 0)
+assert float(V["bso_lo"]) >= 45
+put("own_lo", min(OWN), 0); put("own_hi", max(OWN), 0); put("wt_lo", min(WT), 0); put("wt_hi", max(WT), 0)
+put("flow_lo", min(FLOW), 0); put("flow_hi", max(FLOW), 0)
+assert min(FLOW) > 100        # by flow, trade among the others fell by more than the whole fall, on every base
+put("invcv_a", mean(invc_v, WA)); put("invcv_b", mean(invc_v, WB)); put("amgv_a", mean(amg_v, WA)); put("amgv_b", mean(amg_v, WB))
+# dollars, for the text: China's part on the five bases from 2006 (from 2005-07 the dollar fall is too small to divide)
 vs = [float(V[f"bs_{t}_v_{e}"]) for t, _, _, _ in BASES[1:] for e in ("lo", "hi")]
 put("bsv_lo", min(vs), 0); put("bsv_hi", max(vs), 0)
-
-# grouped by flow instead: goods trade with China at one end (counted at both ends) and among the others, % of world GDP
-invc = lambda y: 100 * 2 * sum(cn(y, s) for s in GOODS) / w(y, GDP)
-amg = lambda y: 100 * (sum(w(y, s) for s in GOODS) - 2 * sum(cn(y, s) for s in GOODS)) / w(y, GDP)
-put("invc_a", mean(invc, WA)); put("invc_b", mean(invc, WB)); put("amg_a", mean(amg, WA)); put("amg_b", mean(amg, WB))
+put("wg_0507", mean(world_goods, (2005, 2006, 2007)))
+assert r1(mean(world_goods, (2005, 2006, 2007)) - mean(world_goods, WB)) < 1.0
 
 # ---------- size: a gravity benchmark ----------
 # if every economy trades with every other in proportion to its share of world output, an economy's trade/GDP
@@ -245,18 +262,6 @@ put("price_share", r1(100 * (1 - lv / lval), 0), 0)
 exq, imq, rg = (lambda y: X[("CHN", y, QTY[0])]), (lambda y: X[("CHN", y, QTY[1])]), (lambda y: X[("CHN", y, KGDP)])
 gr = lambda f, y0, y1: 100 * (f(y1) / f(y0) - 1)
 put("ex_1525", gr(exq, 2015, LATEST)); put("im_1525", gr(imq, 2015, LATEST)); put("gdp_1525", gr(rg, 2015, LATEST))
-put("ex_0815", gr(exq, 2008, 2015)); put("im_0815", gr(imq, 2008, 2015)); put("gdp_0815", gr(rg, 2008, 2015))
-put("ex_2025", exq(LATEST)); put("im_2025", imq(LATEST)); put("gdpi_2025", 100 * rg(LATEST) / rg(2015))
-# two-year spans since 2015: in which did import volume grow at least as fast as real GDP?
-spans = list(range(2015, LATEST - 1))                    # 2015-17 ... 2023-25
-assert len(spans) == 9                                   # the text says "nine"
-im_fast = [y for y in spans if gr(imq, y, y + 2) >= gr(rg, y, y + 2)]
-assert im_fast == [2016, 2019], im_fast
-put("n_spans", len(spans), 0)
-put("imfast_1", f"{im_fast[0]}–{str(im_fast[0] + 2)[2:]}"); put("imfast_2", f"{im_fast[1]}–{str(im_fast[1] + 2)[2:]}")
-put("im_1618", gr(imq, 2016, 2018)); put("gdp_1618", gr(rg, 2016, 2018))
-put("im_1921", gr(imq, 2019, 2021)); put("gdp_1921", gr(rg, 2019, 2021))
-put("im_2325", gr(imq, 2023, LATEST)); put("gdp_2325", gr(rg, 2023, LATEST))
 
 # ---------- background: growth of world trade and output in volume (goods and services) ----------
 def cagr(v0, v1, n):
@@ -268,26 +273,34 @@ put("wtv_g_pre", cagr(tv(1990), tv(2008), 18)); put("wgv_g_pre", cagr(w(1990, KG
 put("wtv_g_post", cagr(tv(2008), tv(END), END - 2008)); put("wgv_g_post", cagr(w(2008, KGDP), w(END, KGDP), END - 2008))
 assert V["wtv_g_post"] == V["wgv_g_post"]                # the text says "both grew"
 
-# ---------- the test: China's import volume against its real GDP and its investment ----------
-# Fails if, from 2025 to 2027, import volume grows at least as fast as real GDP or as investment (gross capital
-# formation at 2015 prices), whichever grew less. Past record: every two-year span since 2015.
-inv = lambda y: X[("CHN", y, GFCF)]
-bench = lambda y0, y1: min(gr(rg, y0, y1), gr(inv, y0, y1))
-fail_spans = [y for y in spans if gr(imq, y, y + 2) >= bench(y, y + 2)]
-assert fail_spans == [2016, 2019], fail_spans
-put("n_fail", len(fail_spans), 0)
-for y0, y1 in ((2015, 2021), (2021, LATEST), (2015, LATEST), (2008, 2015)):
+# ---------- the test: China's import volume against half its real GDP growth, and against its investment ----------
+# Fails if, from 2025 to 2027, import volume grows by at least half as much as real GDP (in %) or at least as much as
+# investment (gross capital formation at 2015 prices). Past record: every two-year span from 2005-07 to 2023-25.
+inv = lambda y: X[("CHN", y, GCF)]
+passes = lambda y: gr(imq, y, y + 2) < min(0.5 * gr(rg, y, y + 2), gr(inv, y, y + 2))
+before = list(range(2005, 2020))        # spans 2005-07 ... 2019-21 (ending by 2021)
+after = list(range(2020, LATEST - 1))   # spans 2020-22 ... 2023-25
+assert len(before) == 15 and len(after) == 4
+p_before = [y for y in before if passes(y)]
+assert p_before == [2007, 2013, 2014, 2017], p_before
+assert all(passes(y) for y in after)
+put("n_before", len(before), 0); put("n_pass_before", len(p_before), 0); put("n_fail_before", len(before) - len(p_before), 0)
+put("el_1719", gr(imq, 2017, 2019) / gr(rg, 2017, 2019), 2)
+put("im_1719", gr(imq, 2017, 2019)); put("gdp_1719", gr(rg, 2017, 2019))
+put("el_1521", gr(imq, 2015, 2021) / gr(rg, 2015, 2021), 2)
+for y0, y1 in ((2015, 2021), (2021, LATEST), (2019, LATEST), (2015, LATEST), (2023, LATEST), (2022, LATEST), (2021, 2022)):
     t = f"{str(y0)[2:]}{str(y1)[2:]}"
     put(f"im_{t}", gr(imq, y0, y1)); put(f"inv_{t}", gr(inv, y0, y1)); put(f"gdp_{t}", gr(rg, y0, y1)); put(f"ex_{t}", gr(exq, y0, y1))
-put("inv_1618", gr(inv, 2016, 2018)); put("inv_1921", gr(inv, 2019, 2021)); put("inv_2325", gr(inv, 2023, LATEST))
-# since 2021 import volume has grown more slowly than both in every two-year span
-assert all(gr(imq, y, y + 2) < bench(y, y + 2) for y in range(2020, LATEST - 1))
-# the 2021-25 changes as printed must match the chart's end labels (index, 2021 = 100)
-for k, f in (("im", imq), ("inv", inv), ("gdp", rg)):
-    put(f"{k}_i25", 100 * f(LATEST) / f(2021)); put(f"{k}_i15", 100 * f(2015) / f(2021))
-    assert abs(float(V[f"{k}_i25"]) - 100 - float(V[f"{k}_2125"])) < 0.051
-put("im_2125_abs", -float(V["im_2125"]))
-assert float(V["im_2125"]) < 0
+put("half_gdp_2325", 0.5 * gr(rg, 2023, LATEST))
+put("im_2122_abs", -gr(imq, 2021, 2022)); assert gr(imq, 2021, 2022) < 0
+# "about twice": investment's rise over 2019-25 against imports', from the figures shown
+assert 1.9 <= float(V["inv_1925"]) / float(V["im_1925"]) <= 2.1
+# "since 2021 they have lagged both"
+assert gr(imq, 2021, LATEST) < min(gr(rg, 2021, LATEST), gr(inv, 2021, LATEST))
+# the 2019-25 changes as printed must match the chart's end labels (index, 2019 = 100)
+for k, f in (("im", imq), ("inv", inv), ("gdp", rg), ("ex", exq)):
+    put(f"{k}_i25", 100 * f(LATEST) / f(2019))
+    assert abs(float(V[f"{k}_i25"]) - 100 - float(V[f"{k}_1925"])) < 0.051
 # gravity at 2015 prices: China's share of world GDP at 2015 prices on the windows
 sv_a = r1(100 * mean(lambda y: cn(y, KGDP) / w(y, KGDP), WA)); sv_b = r1(100 * mean(lambda y: cn(y, KGDP) / w(y, KGDP), WB))
 put("cn_shv_a", sv_a); put("cn_shv_b", sv_b)
@@ -313,12 +326,13 @@ write_csv("chart_goods_world.csv", ["year", "world_goods", "china_goods", "other
           [[y, fmt(world_goods(y)), fmt(china_goods(y)), fmt(others_each(y)), fmt(others_with_cn(y))] for y in YR])
 write_csv("chart_goods_volume.csv", ["year", "world_goods_2015_prices", "china_goods_2015_prices", "others_with_each_other_2015_prices", "others_with_china_2015_prices"],
           [[y, fmt(world_goods_v(y)), fmt(china_goods_v(y)), fmt(others_each_v(y)), fmt(others_with_cn_v(y))] for y in YR])
-write_csv("chart_china_volumes.csv", ["year", "import_volume_2021_100", "investment_2021_100", "real_gdp_2021_100", "export_volume_2021_100"],
-          [[y, fmt(100 * imq(y) / imq(2021)), fmt(100 * inv(y) / inv(2021)), fmt(100 * rg(y) / rg(2021)), fmt(100 * exq(y) / exq(2021))] for y in range(2015, LATEST + 1)])
+write_csv("chart_china_volumes.csv", ["year", "import_volume_2019_100", "investment_2019_100", "real_gdp_2019_100", "export_volume_2019_100"],
+          [[y, fmt(100 * imq(y) / imq(2019)), fmt(100 * inv(y) / inv(2019)), fmt(100 * rg(y) / rg(2019)), fmt(100 * exq(y) / exq(2019))] for y in range(2015, LATEST + 1)])
 write_csv("spark_world_goods.csv", ["year", "world_goods"], [[y, fmt(world_goods(y))] for y in range(2006, LATEST + 1)])
 write_csv("table_windows.csv", ["series_pct_of_gdp", "average_2006_2008", "average_2011_2013", "average_2022_2024", "year_2025"], TROWS)
-write_csv("table_bases.csv", ["start_to_end", "world_goods_start", "world_goods_end", "china_part_value_lo", "china_part_value_hi",
-                              "china_part_2015_prices_lo", "china_part_2015_prices_hi"], BROWS)
+write_csv("table_bases.csv", ["start_to_end", "world_goods_2015_prices_start", "world_goods_2015_prices_end", "china_part_lo", "china_part_hi",
+                              "china_own_ratio_lo", "china_own_ratio_hi", "china_weight_lo", "china_weight_hi", "among_others_by_flow",
+                              "world_goods_dollars_start", "world_goods_dollars_end", "china_part_dollars_lo", "china_part_dollars_hi"], BROWS)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
 for k in sorted(V):
