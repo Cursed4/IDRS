@@ -410,10 +410,11 @@ def spec(years, cols, k):
     return per10(ssum), abs(ssum / sse)
 specs = []
 specs.append(("Main: real lira, this year and last, 1998–2025", "Main", *spec(EST, real_cols, 2)))
-specs.append(("Real lira, this year only", "This year only", *spec(EST, lambda y: (dl(R, y),), 1)))
+y0_spec = spec(EST, lambda y: (dl(R, y),), 1)          # this year only: quoted in the text, not charted
+V["sp_y0"], V["sp_y0_t"] = fmt(y0_spec[0]), fmt(y0_spec[1], 1)
 specs.append(("Real lira, three years", "Three years", *spec(EST, lambda y: (dl(R, y), dl(R, y - 1), dl(R, y - 2)), 3)))
-specs.append(("1998–2008 only", "1998–2008", *spec(list(range(1998, 2009)), real_cols, 2)))
-specs.append(("2009–2025 only", "2009–2025", *spec(list(range(2009, LAST + 1)), real_cols, 2)))
+specs.append(("1998–2008 only", "1998–08", *spec(list(range(1998, 2009)), real_cols, 2)))
+specs.append(("2009–2025 only", "2009–25", *spec(list(range(2009, LAST + 1)), real_cols, 2)))
 specs.append(("Home demand held constant", "Home demand", *spec(EST, dd_cols, 2)))
 rpx_spec = spec(EST, lambda y: (dl(X, y), dl(X, y - 1)), 2)
 V["sp_rpx"], V["sp_rpx_t"] = fmt(rpx_spec[0]), fmt(rpx_spec[1], 1)
@@ -477,7 +478,7 @@ V["spec_hi"] = fmt(max(x[2] for x in real_specs))
 V["n_specs_sig"] = str(sum(1 for x in real_specs if x[3] >= 2.0))
 assert all(x[2] > 0 for x in real_specs)
 for a, b_, e_, t_ in specs:
-    key = {"Main": "main", "This year only": "y0", "Three years": "y3", "1998–2008": "p1", "2009–2025": "p2",
+    key = {"Main": "main", "Three years": "y3", "1998–08": "p1", "2009–25": "p2",
            "Home demand": "dd", "Export volume": "xv", "Levels": "lev", "Quarterly, EU": "q", "Nominal": "nom"}[b_]
     V[f"sp_{key}"] = fmt(e_)
     V[f"sp_{key}_t"] = fmt(t_, 1)
@@ -719,8 +720,135 @@ V["f_gap"] = fmt(1 - float(V["gap_liraonly"]) / 100, 3)
 assert fmt(float(V["share_2022"]) * float(V["f_lira"])) == V["liraonly_2025"]
 assert fmt(float(V["liraonly_2025"]) * float(V["f_gap"])) == V["share_2025"]
 
-WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
-for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half"):
+# ------------------------------------------------------------------ v5 additions
+# (1) the lira's part of the 2022-25 fall, in log terms, by fit and baseline. "Of the fall": the lira-only
+#     prediction over the actual change. "Of the shortfall from the trend path": the lira-only prediction over
+#     the actual change less the fit's own three-year trend (the share the rule would have reached without
+#     the lira, against the outcome).
+act = math.log(P[2025] / P[2022])
+def lira_log(bb_, y0, y1, S=None):
+    S = S or R
+    return sum(bb_[1] * dl(S, y) + bb_[2] * dl(S, y - 1) for y in range(y0 + 1, y1 + 1))
+ATTR = []
+for lab, yrs in (("1998–2022", range(1998, 2023)), ("2003–2022", range(2003, 2023)),
+                 ("2009–2022", range(2009, 2023)), ("1998–2025 (all years)", range(1998, LAST + 1))):
+    bb_, _, _ = fit(list(yrs), real_cols)
+    l_ = lira_log(bb_, 2022, 2025)
+    ATTR.append(("Real lira", lab, l_ / act, l_ / (act - 3 * bb_[0])))
+bx_, _, _ = fit(list(range(1998, 2023)), lambda y: (dl(X, y), dl(X, y - 1)))
+lx_ = lira_log(bx_, 2022, 2025, X)
+assert fmt(-(math.exp(lx_) - 1) * 100) == V["rpx_oos_lira"]
+ATTR.append(("Relative export prices", "1998–2022", lx_ / act, lx_ / (act - 3 * bx_[0])))
+cells = [c for a in ATTR for c in a[2:]]
+assert all(0 < c < 1 for c in cells)
+V["attr_lo"] = fmt(min(cells) * 100, 0)
+V["attr_hi"] = fmt(max(cells) * 100, 0)
+V["n_attr_cells"] = str(len(cells))
+V["n_attr_under_half"] = str(sum(1 for c in cells if c < 0.5))
+V["attr_main"] = fmt(ATTR[0][2] * 100, 0)
+V["attr_main_trend"] = fmt(ATTR[0][3] * 100, 0)
+V["attr_rpx"] = fmt(ATTR[-1][2] * 100, 0)
+assert 22 <= min(cells) * 100 <= 30 and 62 <= max(cells) * 100 <= 70    # "about a quarter" and "about two-thirds"
+tb = ["| Measure | Fitted to | Share of the 2022–25 fall | Share of the shortfall from the trend path |", "|---|---|---:|---:|"]
+for m_, lab, f1, f2 in ATTR:
+    tb.append(f"| {m_} | {lab} | {fmt(f1 * 100, 0)}% | {fmt(f2 * 100, 0)}% |")
+V["table_attr"] = "\n".join(tb)
+write_csv("table_lira_part_2022_2025.csv", ["measure", "fitted_to", "share_of_fall_pct", "share_of_shortfall_from_trend_pct"],
+          [[m_, lab, fmt(f1 * 100, 1), fmt(f2 * 100, 1)] for m_, lab, f1, f2 in ATTR])
+# base year: the same 1998-2022 rule, share of the fall from 2021 and from 2023 to 2025
+for by in (2021, 2023):
+    V[f"attr_b{by}"] = fmt(lira_log(b22, by, 2025) / math.log(P[2025] / P[by]) * 100, 0)
+# 2023's part of the three-year miss (log terms) and the real lira's rise that year
+V["miss2023_pct"] = fmt(oos_res[2023] / sum(oos_res.values()) * 100, 0)
+V["real_g2023"] = fmt(pct(R[2022], R[2023]))
+assert 55 <= oos_res[2023] / sum(oos_res.values()) * 100 <= 65
+
+# (2) comparison exporters: OECD export performance, 2022-25
+pe = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_oecd_eo_peers_xperf.csv"))):
+    pe[int(r["year"])] = {k: float(v) for k, v in r.items() if k != "year" and v}
+NAMES = {"POL": "Poland", "CZE": "Czechia", "HUN": "Hungary", "MEX": "Mexico", "KOR": "Korea", "ITA": "Italy", "ESP": "Spain"}
+pg = {c: pct(pe[2022][c], pe[2025][c]) for c in NAMES}
+tur_g = pct(P[2022], P[2025])
+order = sorted(pg, key=pg.get, reverse=True)
+rows_pe = [[NAMES[c], fmt(pg[c])] for c in order] + [["Turkey", fmt(tur_g)]]
+write_csv("chart_peers_2022_2025.csv", ["country", "change_in_export_performance_pct"], rows_pe)
+assert fmt(tur_g) == V["oos_act"] and fmt(-tur_g) == V["share_g2225_abs"]
+V["peer_hi"], V["peer_hi_name"] = fmt(pg[order[0]]), NAMES[order[0]]
+V["peer_lo"], V["peer_lo_name"] = fmt(pg[order[-1]]), NAMES[order[-1]]
+V["peer_lo_abs"] = fmt(-pg[order[-1]])
+srt = sorted(pg.values())
+V["peer_median"] = fmt(srt[3])
+V["n_peers_fell"] = str(sum(1 for v in pg.values() if v < 0))
+assert 1.75 <= float(V["share_g2225_abs"]) / float(V["peer_lo_abs"]) < 2.0     # "nearly twice"
+# three-year falls of 12% or more: how often among the seven since 1998, and Turkey's largest
+sp3 = [(c, y, pct(pe[y - 3][c], pe[y][c])) for c in NAMES for y in range(1998, LAST + 1)]
+V["n_peer_spans"] = str(len(sp3))
+V["n_peer_spans_12"] = str(sum(1 for x in sp3 if x[2] <= -12.0))
+V["n_peer_spans_12_ita"] = str(sum(1 for x in sp3 if x[2] <= -12.0 and x[0] == "ITA"))
+t3 = {y: pct(P[y - 3], P[y]) for y in range(1998, LAST + 1)}
+assert min(t3, key=t3.get) == 2025                  # 2022-25 is Turkey's largest three-year fall since 1995-98
+V["tur3_next"] = fmt(-sorted(t3.values())[1])
+V["tur3_next_span"] = f"{sorted(t3, key=t3.get)[1] - 3}–{sorted(t3, key=t3.get)[1]}"
+
+# (3) rival: pandemic gains unwinding. Add last year's share change to the 1998-2022 rule and run it
+#     forward dynamically (2023 uses the actual 2022 change; later years the predicted one).
+bdy, Vdy, _ = ols([(dl(R, y), dl(R, y - 1), dl(P, y - 1)) for y in range(1998, 2023)], [dl(P, y) for y in range(1998, 2023)])
+V["dyn_coef"] = fmt(bdy[3], 2)
+V["dyn_t"] = fmt(abs(bdy[3] / math.sqrt(Vdy[3][3])), 1)
+lag_, tot_ = dl(P, 2022), 0.0
+for y in (2023, 2024, 2025):
+    g_ = bdy[0] + bdy[1] * dl(R, y) + bdy[2] * dl(R, y - 1) + bdy[3] * lag_
+    tot_ += g_
+    lag_ = g_
+V["dyn_pred"] = fmt((math.exp(tot_) - 1) * 100)
+V["share_g2021"] = fmt(pct(P[2019], P[2021]))
+assert bdy[3] < 0 and tot_ < 0
+
+# (4) the strip's objection: Turkish consumer prices relative to partners' (real over nominal BIS index)
+V["relp_x"] = fmt(Q_[2025] / Q_[2022], 1)
+assert V["relp_x"] == "3.0"                        # "threefold"
+
+# (5) disproof test 1 on export volume with market growth held: dl(XGSV) on the real lira (this year and last)
+#     and dl(XMKT). After an 8% real fall the excess over constant + elasticity x market growth, summed over the
+#     fall year and the next, should be positive; it fails at zero or below.
+bvv, Vvv, evv = ols([(dl(R, y), dl(R, y - 1), dl(XM, y)) for y in EST], [dl(XG, y) for y in EST])
+assert fmt(per10(bvv[1] + bvv[2])) == V["sp_xv"]
+s2v = [evv[i] + evv[i + 1] for i in range(len(evv) - 1)]
+sd2v = math.sqrt(sum(x * x for x in s2v) / len(s2v))
+ex8v = (bvv[1] + bvv[2]) * math.log(0.92)
+V["v_exp8"] = fmt((math.exp(ex8v) - 1) * 100)
+V["v_sd2"] = fmt(sd2v * 100)
+pfv = Phi(-ex8v / sd2v)
+V["v_pfail"] = fmt(pfv * 100, 0)
+V["v_pfail2"] = fmt(pfv ** 2 * 100, 0)
+vrec = []
+for y, g, nxt, sh, ok in moves:
+    if g < 0:
+        exc = sum(dl(XG, t) - bvv[0] - bvv[3] * dl(XM, t) for t in range(y, min(y + 1, LAST) + 1))
+        vrec.append((y, exc))
+V["n_v_pass"] = str(sum(1 for y, x in vrec if x > 0))
+V["v_fail_years"] = ", ".join(str(y) for y, x in vrec if x <= 0)
+assert V["v_fail_years"] == "2022" and len(vrec) == len(falls)
+assert 0.115 <= float(V["ru_drop_share23"]) / float(V["share_g2225_abs"]) <= 0.135   # "about an eighth"
+
+# (6) counts in words; inflation offset more than half
+V["n_nomfall_morehalf"] = str(len(nf) - int(V["n_nomfall_half"]))
+assert int(V["n_nomfall_morehalf"]) == sum(1 for y in nf if dl(R, y) >= 0.5 * dl(N, y))
+
+# (7) the moves table, split into falls and rises
+def mtab(ms):
+    t_ = ["| Year | Real lira | Export share, year before to year after | Fits the rule |", "|---|---:|---:|---:|"]
+    for y, g, nxt, sh, ok in ms:
+        t_.append(f"| {y} | {'+' if g > 0 else '−'}{fmt(abs(g))}% | {'+' if sh > 0 else '−'}{fmt(abs(sh))}% | {'yes' if ok else 'no'} |")
+    return "\n".join(t_)
+V["table_falls"] = mtab(falls)
+V["table_rises"] = mtab(rises)
+V["n_specs"] = str(len(real_specs))
+assert V["n_specs"] == "8" and V["n_specs_sig"] == str(sum(1 for x in real_specs if x[3] >= 2.0))
+
+WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+for k in ("n_moves", "n_moves_ok", "n_falls", "n_falls_ok", "n_rises", "n_rises_ok", "n_rises_loss", "n_specs", "n_specs_sig", "n_res_neg", "n_fall_episodes", "n_nomfall_full", "n_nomfall_half", "n_peers_fell", "n_v_pass", "n_attr_under_half", "n_attr_cells", "n_peer_spans_12", "n_peer_spans_12_ita"):
     V[k + "_w"] = WORDS.get(int(V[k]), V[k])
 
 # ------------------------------------------------------------------ write
@@ -730,5 +858,5 @@ for k, v in list(V.items()):
         V[k] = "−" + v[1:]
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
-print(json.dumps({k: v for k, v in V.items() if k != "table_moves"}, indent=0, ensure_ascii=False))
+print(json.dumps({k: v for k, v in V.items() if not k.startswith("table_")}, indent=0, ensure_ascii=False))
 print(V["table_moves"])

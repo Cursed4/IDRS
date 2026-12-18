@@ -4,7 +4,7 @@
     {
       "id": "main",
       "type": "line",
-      "title": "Since 2008 Turkey’s export share and the real lira have moved in opposite directions; since 2022 the real lira has risen {{v:real_g2225}}% and the share fallen {{v:share_g2225_abs}}%",
+      "title": "Since 2022 the real lira has risen {{v:real_g2225}}% and Turkey’s export share has fallen {{v:share_g2225_abs}}%",
       "sub": "Turkey’s export performance (its export volume relative to its markets’ import volume) and the BIS real effective lira (higher = dearer). Indices, 2015 = 100, yearly, 1995 to 2025.",
       "source": "OECD Economic Outlook No 120 (XPERF); BIS broad real effective exchange rate via FRED (RBTRBIS); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Line chart of Turkey’s export share and the real lira, 1995 to 2025, both indexed to 2015 = 100. The share rose from {{v:share_1995}} to {{v:share_2022}} in 2022 and fell to {{v:share_2025}} in 2025; the real lira fell from {{v:real_2008}} in 2008 to {{v:real_2022}} in 2022 and rose to {{v:real_2025}} in 2025.",
@@ -49,7 +49,7 @@
     {
       "id": "effect",
       "type": "bar",
-      "title": "Every method gives a 10% real fall in the lira a higher export share, from {{v:spec_lo}}% to {{v:spec_hi}}%; the nominal lira alone, none",
+      "title": "Every method gives a 10% real fall in the lira a higher export share or volume, from {{v:spec_lo}}% to {{v:spec_hi}}%; the nominal lira alone, none",
       "sub": "Change in Turkey’s export performance, in per cent, after a 10% fall in the lira, by method, with each estimate’s t-statistic; the main estimate is dark. Two years after the fall unless the label says otherwise (three years; levels: lasting). Yearly data, 1998 to 2025; the quarterly estimate uses Eurostat volumes, 1997 to mid-2026; the export-volume estimate holds market growth separately.",
       "source": "OECD Economic Outlook No 120 (XPERF, XGSV, XMKT, TDDV); BIS effective exchange rates via FRED (RBTRBIS, NBTRBIS); Eurostat (namq_10_gdp); IDRS calculations. Read 18 Dec 2026.",
       "alt": "Bar chart of {{v:n_specs}} real-lira estimates of the change in Turkey’s export share after a 10% fall, from {{v:spec_lo}}% to {{v:spec_hi}}% (main estimate {{v:sp_main}}%), and the nominal lira, {{v:sp_nom}}%.",
@@ -104,6 +104,29 @@
           "anchor": "end"
         }
       ]
+    },
+    {
+      "id": "peers",
+      "type": "bar",
+      "title": "From 2022 to 2025 Turkey’s export share fell {{v:share_g2225_abs}}%; seven other exporters ranged from +{{v:peer_hi}}% to {{v:peer_lo}}%",
+      "sub": "Change in export performance (export volume relative to the import volume of each country’s own markets), in per cent, 2022 to 2025. Yearly outturn from the same OECD release.",
+      "source": "OECD Economic Outlook No 120 (XPERF); IDRS calculations. Read 18 Dec 2026.",
+      "alt": "Bar chart of the change in export performance from 2022 to 2025: Poland +{{v:peer_hi}}%, Czechia, Korea and Spain also up, Hungary, Mexico and Italy down, Italy {{v:peer_lo}}%, and Turkey −{{v:share_g2225_abs}}%, the largest fall.",
+      "file": "chart_peers_2022_2025.csv",
+      "x": "country",
+      "series": [
+        {
+          "col": "change_in_export_performance_pct",
+          "name": "Change in export performance"
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "suffix": "%"
+      },
+      "highlight": [
+        7
+      ]
     }
   ],
   "spark": {
@@ -127,8 +150,18 @@
       "note": "CSV"
     },
     {
+      "file": "chart_peers_2022_2025.csv",
+      "label": "Turkey and seven other exporters, 2022–25",
+      "note": "CSV"
+    },
+    {
       "file": "chart_effect_per_10pct_fall.csv",
       "label": "The effect of a 10% fall, by method",
+      "note": "CSV"
+    },
+    {
+      "file": "table_lira_part_2022_2025.csv",
+      "label": "The lira’s part of the 2022–25 fall",
       "note": "CSV"
     },
     {
@@ -145,6 +178,11 @@
       "file": "raw_bis_lira_monthly.csv",
       "label": "BIS effective lira, monthly",
       "note": "CSV"
+    },
+    {
+      "file": "raw_oecd_eo_peers_xperf.csv",
+      "label": "OECD export performance, seven exporters",
+      "note": "1995 to 2028, CSV"
     },
     {
       "file": "raw_eurostat_quarterly.csv",
