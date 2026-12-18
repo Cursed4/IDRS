@@ -13,6 +13,7 @@ Python standard library only. Run from the repository root:
     python analysis/world-trade/fetch.py --refresh   # downloads everything again (slow: one to three minutes a series)
 
     python analysis/world-trade/fetch.py --comtrade  # China's imports by product from UN Comtrade (added run 23)
+    python analysis/world-trade/fetch.py --china     # extra China-only series (added run 25): raw_wdi_china_extra.csv
 
 Then record the fetch date in docs/data/world-trade/SOURCES.md and re-run analyse.py.
 """
@@ -121,8 +122,9 @@ COMTRADE = ("https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=15
             "&partnerCode=0&cmdCode={c}&flowCode=M")
 CT_HS6 = "260111,260300,270900,270112,271111,120190"   # iron ore, copper ore, crude oil, coal, LNG, soya beans
 # Added run 24: headings moved or watched across the HS 2022 edition (display modules 9013 -> 8524), chip-making
-# tools (8486), integrated circuits (8542), cars (8703, with units), polyethylene (3901).
-CT_HS4 = "3901,8486,8524,8542,8703,9013"
+# tools (8486), integrated circuits (8542), cars (8703, with units), polyethylene (3901). Added run 25: computers (8471)
+# and their parts (8473), which carry the 2023-25 rise in machinery imports.
+CT_HS4 = "3901,8471,8473,8486,8524,8542,8703,9013"
 CT_YEARS = range(2005, 2026)
 
 
@@ -161,6 +163,32 @@ def comtrade():
     print("wrote raw_comtrade_china_imports.csv,", len(out), "rows")
 
 
+# Added run 25 (v15): China-only series, one small call each, written to raw_wdi_china_extra.csv.
+CHINA_EXTRA = [
+    "NE.GDI.FTOT.CD",     # gross fixed capital formation, current US$
+    "NV.IND.MANF.CD",     # manufacturing, value added, current US$
+    "TM.UVI.MRCH.XD.WD",  # import unit value index, 2015 = 100 (UNCTAD)
+    "TX.UVI.MRCH.XD.WD",  # export unit value index, 2015 = 100 (UNCTAD)
+]
+
+
+def china_extra():
+    vals, upd = {}, {}
+    for s in CHINA_EXTRA:
+        print("china", s)
+        d = get(f"country/CHN/indicator/{s}", 100, f"&date={YEARS[0]}:{YEARS[1]}", "chn_" + s)
+        upd[s] = d[0].get("lastupdated")
+        for r in d[1]:
+            if r["value"] is not None:
+                vals[(int(r["date"]), s)] = r["value"]
+    with open(os.path.join(DATA, "raw_wdi_china_extra.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["year"] + CHINA_EXTRA)
+        for y in range(YEARS[0], YEARS[1] + 1):
+            w.writerow([y] + [repr_value(vals.get((y, s))) for s in CHINA_EXTRA])
+    print("wrote raw_wdi_china_extra.csv; last updated:", upd)
+
+
 def repr_value(v):
     return "" if v is None else repr(v)
 
@@ -168,5 +196,7 @@ def repr_value(v):
 if __name__ == "__main__":
     if "--comtrade" in sys.argv:
         comtrade()
+    elif "--china" in sys.argv:
+        china_extra()
     else:
         main()

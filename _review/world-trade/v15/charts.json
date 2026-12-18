@@ -1,0 +1,123 @@
+{
+ "lead": "index",
+ "charts": [
+  {
+   "id": "index",
+   "type": "line",
+   "title": "From 2013 to 2025 China’s imports of chemicals, machinery and vehicles fell {{v:cmv_fall1325}}% while its manufacturing output rose {{v:mva_g1325}}%",
+   "sub": "Index, 2013 = 100, current US dollars, 2013 to 2025. Imports of chemicals, machinery and vehicles exclude computing hardware (chips, chip-making tools, computers and their parts), shown on its own.",
+   "source": "UN Comtrade, China’s reported imports by HS chapter and heading; World Bank, WDI (NV.IND.MANF.CD, China); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2013 to 2025, of three series for China, each indexed to 100 in 2013 in current dollars: imports of computing hardware ended at {{v:i_comp_25}}, manufacturing value added at {{v:i_mva_25}}, and imports of chemicals, machinery and vehicles at {{v:i_cmv_25}}.",
+   "file": "chart_china_index.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "computing_hardware_2013_100",
+     "name": "Computing imports",
+     "style": 2
+    },
+    {
+     "col": "manufacturing_va_2013_100",
+     "name": "Manufacturing",
+     "style": 1
+    },
+    {
+     "col": "chem_mach_vehicles_2013_100",
+     "name": "Chem., mach., veh.",
+     "style": 0
+    }
+   ],
+   "yfmt": {
+    "dec": 0
+   },
+   "ybase": 100
+  },
+  {
+   "id": "groups",
+   "type": "bar",
+   "title": "China’s imports of chemicals, machinery and vehicles grew least of seven groups from 2013 to 2025",
+   "sub": "Change in current US dollars, 2013 to 2025, %. For comparison, China’s GDP in dollars grew {{v:gdp_g1325}}% and its manufacturing value added {{v:mva_g1325}}%. Dark bars: chemicals, machinery and vehicles. HS chapters and headings in brackets.",
+   "source": "UN Comtrade, China’s reported imports by HS chapter and heading, 2013 and 2025; IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Bar chart of the change in China’s imports from 2013 to 2025 in dollars, by group: computing hardware {{v:g_comp_chg}}%, food {{v:g_food_chg}}%, ores and base metals {{v:g_ores_chg}}%, fuels {{v:g_fuel_chg}}%, chemicals and plastics {{v:g_chem_chg}}%, other machinery and instruments {{v:g_mach_chg}}%, vehicles {{v:g_veh_chg}}%.",
+   "file": "chart_china_import_groups.csv",
+   "x": "group",
+   "xm": "short",
+   "series": [
+    {
+     "col": "change_2013_2025_pct",
+     "name": "Change"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   },
+   "highlight": [
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "spark": {
+  "file": "chart_china_index.csv",
+  "x": "year",
+  "col": "chem_mach_vehicles_2013_100",
+  "name": "China’s imports of chemicals, machinery and vehicles, 2013 = 100",
+  "fmt": {
+   "dec": 0
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_china_index.csv",
+   "label": "The lead chart: imports and manufacturing output",
+   "note": "Index 2013 = 100, 2013 to 2025, CSV"
+  },
+  {
+   "file": "table_china_cmv_ratio.csv",
+   "label": "The imports as a share of manufacturing and investment",
+   "note": "2005 to 2025, CSV"
+  },
+  {
+   "file": "table_china_test_record.csv",
+   "label": "The test over every past two-year span",
+   "note": "Percentage points, 2005 to 2025, CSV"
+  },
+  {
+   "file": "chart_china_import_groups.csv",
+   "label": "Change in China’s imports by group (the bar chart)",
+   "note": "%, 2013 to 2025, CSV"
+  },
+  {
+   "file": "table_china_import_groups.csv",
+   "label": "China’s imports in seven groups, 2013, 2019 and 2025",
+   "note": "US$ billion, CSV"
+  },
+  {
+   "file": "table_quantities.csv",
+   "label": "Cars in number; polyethylene and raw materials in tonnes",
+   "note": "2013, 2019, 2025, CSV"
+  },
+  {
+   "file": "raw_comtrade_china_imports.csv",
+   "label": "UN Comtrade: China’s imports by HS chapter, headings and subheadings",
+   "note": "2005 to 2025, CSV"
+  },
+  {
+   "file": "raw_wdi_china_extra.csv",
+   "label": "World Bank: China’s fixed investment, manufacturing value added and trade unit values",
+   "note": "1990 to 2025, CSV"
+  },
+  {
+   "file": "raw_wdi_countries.csv",
+   "label": "All World Bank series by economy",
+   "note": "1990 to 2025, CSV"
+  },
+  {
+   "file": "raw_wdi_world.csv",
+   "label": "World Bank world aggregates",
+   "note": "CSV"
+  }
+ ]
+}

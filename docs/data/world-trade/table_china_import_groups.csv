@@ -1,9 +1,8 @@
-key,group,usd_bn_2019,usd_bn_2025,change_pct,shortfall_usd_bn
-mach,"Machinery and instruments, less chips (84–85, 90–92)",458.342,482.272,5.2210,131.5103
-chem,Chemicals and plastics (28–40),241.880,251.938,4.1581,71.9724
-veh,Vehicles (86–89),97.391,61.235,-37.1248,69.1852
-chips,"Chips and chip-making tools (8542, 8486)",332.830,475.736,42.9365,-30.0311
-other,"Wood, paper and all other chapters (incl. 99)",130.488,113.662,-12.8948,61.0794
-food,Food and farm goods (1–24),140.250,199.231,42.0543,-11.4174
-fuel,Fuels (27),348.125,442.947,27.2379,23.2395
-ores,"Ores, metals and precious stones (25–26, 71–83)",329.979,552.234,67.3543,-110.3472
+key,group,short,usd_bn_2013,usd_bn_2019,usd_bn_2025,change_2013_2025_pct
+comp,"Computing hardware (8471, 8473, 8486, 8542)",Comp,287.410,382.922,569.750,98.2360
+food,Food and farm goods (1–24),Food,100.793,140.250,199.231,97.6643
+fuel,Fuels (27),Fuel,315.232,348.125,442.947,40.5145
+ores,"Ores and base metals (25–26, 72–83)",Ores,258.426,269.515,434.217,68.0236
+chem,Chemicals and plastics (28–40),Chem,217.749,241.880,251.938,15.7007
+mach,"Other machinery and instruments (84–85, 90–92)",Mach,434.362,408.250,388.257,-10.6143
+veh,Vehicles (86–89),Veh,100.363,97.391,61.235,-38.9866
