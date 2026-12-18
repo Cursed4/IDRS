@@ -217,7 +217,7 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
   .co+.co::before{display:none}
 }
 @media (max-width:400px){.bar nav{gap:2px}.bar-in{gap:10px}}
-@media (max-width:340px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media (max-width:360px){.bar-in{padding:0 12px;gap:6px}.bar nav{gap:0}.bar nav a{padding:11px 5px}}
 @media (max-width:700px){

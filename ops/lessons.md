@@ -232,4 +232,7 @@
 - **A return "without X" must say what X is**: removing the whole Catalent price (incl. working plant) said "held up"; removing only the premium at carrying value says "fell far less". Reviewers recompute both.
 - **A volume measure in an ESG table can carry a price test** ("patients reached" = volume ÷ annual dose), but it is a 12-month total: say that consecutive falls are not independent, and give tests on the company's constant-currency basis, not in kroner.
 - **The rival must be sized before the line is set**: rounds 2–5 were held down by lines (10%, then 15%, then 20%) that the rival also passed or the hypothesis only just reached. Size each reading's prediction, then put the line between them.
-- Scores: 6.84, 7.24, 7.90 (SOURCES line), 7.74 (clean), 7.96 (SOURCES line), round 6 in progress.
+- Scores: 6.84, 7.24, 7.90 (SOURCES line), 7.74 (clean), 7.96 (SOURCES line), 7.86 (clean), 7.84 (clean), 7.74 (unsupported statements). v6 published under the eight-round rule. The economist was below or near 7.0 in five rounds, each time on test design, never on figures.
+- **Look for the company's announced future price actions before round 1** (Novo's Q3 report had the January 2027 list-price cut on p15); a test whose window contains an announced change is marked down hard.
+- **A rival's mechanism stated as fact is blocking** ("a list cut designed to be offset by smaller rebates" had no source). Attribute it to the rival.
+- **Rebates are paid in arrears**: a company's warning about cash flow after a list-price cut says nothing about net price.
