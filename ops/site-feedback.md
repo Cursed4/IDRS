@@ -342,3 +342,11 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - **Empty space between the lead chart and the strip at 1440: done.** The rail now lists two datasets and the link to all files, as the reference does (it listed three). The gap is now 33 to 52px on the four pieces (it was 100 to 157px).
 - **Lighter argument strip:** not changed on published pieces (the check does not rewrite published strips); the 150-word budget, which `build.py --check` reports, applies to new pieces and to each piece at its next revision. The dollar (328 words) and food (299) strips are the ones over it.
 - **Chart widths (lead column narrower than findings charts):** left as is. The lead chart sits beside the rail and the findings charts in the full text column, as in the approved design.
+
+## From lira-and-exports rounds 1 and 2 (run 29, 18 December 2026)
+- Lead-chart band annotation on phones keeps only the first figure ("share −12.0%"), drops the second label and runs to the screen edge at 320 (designer both rounds; tutor, finance, economist in round 2). Shared chart code.
+- Bar charts at desktop: category labels of adjacent bars can run together ("2009–2025Home demand") when there are ten bars; consider horizontal bars at all widths when more than six categories (designer, tutor, finance, fact-checker, economist, round 2).
+- Bar charts cannot show uncertainty (whiskers) or a lighter tint for weak estimates; a negative bar is drawn darker than positive ones, which emphasises the wrong bar (designer, rounds 1 and 2).
+- A point label placed on a line point collides with the line ("122.0"); `below` did not clear it at 320–390 (all five, round 2).
+- Tables of four short columns stretch to 884px at 1440; cap at the text column (designer, rounds 1 and 2).
+- Lead chart x-axis ticks irregular at 1440 (1995, 2000, 2004, 2008…) (designer, rounds 1 and 2).

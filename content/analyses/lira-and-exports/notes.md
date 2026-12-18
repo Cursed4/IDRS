@@ -11,7 +11,7 @@ Does a weaker lira lift Turkish exports? (From the owner's starting list.)
 - CBRT EVDS needs a registered key (not used); TurkStat's data portal redirects (not tried further).
 
 ## Stage reached
-Stage 3 done (v1 written, charts, built in _preview). Stage 4: panel round 1 started 18 December 2026 (run 29).
+Stage 4 (panel). Round 1 (v1) 7.56, round 2 (v2) 7.56. Not published. v2 changed the claim: the real lira has come with a modestly higher share (1.8–7.0% across nine methods, main 4.2%) and explains only part (4.6 points) of the 12.0% fall since 2022. The plan for v3 is in `ops/current.md`.
 
 ## Findings at v1
 - Two-year effect of a 10% real fall: +4.2% share (t 2.4, 1998–2025); nominal −0.2% (t 0.3); with home demand +4.6%; leave-one-out 3.3–5.1%; excluding 2012, 2020–21: 3.5%; from 2003: 4.7%; 95% range 0.8–7.8%.

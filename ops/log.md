@@ -673,3 +673,25 @@
 **Failed or not found.** A command that would have removed an old preview folder was blocked by the session's safety check; a new folder and port were used instead (lesson recorded). Nothing else failed.
 
 **Needs Ege.** Nothing is blocked. For your information: the chat relay in `worker/` changed (effort and token limit); if you have already deployed it, paste the new `worker.js` into Cloudflare to pick up the change.
+
+## 2026-12-18, run 29: new analysis "Does a weaker lira lift Turkish exports?" drafted; panel rounds 1 and 2
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (unchanged since 17 December; followed: five-reviewer gate, snapshots, scores, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2, rule 4: no piece in progress and nothing broken; published pieces 4 of 12, so a new piece; `ops/current.md` suggested the lira question. The run started at 08:34 UTC.
+
+**Did.**
+- **Data (all free, read 18 December 2026):** OECD Economic Outlook No 120 through the OECD data API (new source for the site; export performance XPERF, export markets XMKT, relative export prices RPXGS, domestic demand TDDV and others for Türkiye; outturn to 2025, projections not used); BIS real and nominal effective lira via FRED (to November 2026); Eurostat quarterly volumes for Türkiye and EU imports (to 2026-Q2); UN Comtrade Türkiye exports by chapter and to Russia. `analysis/lira-and-exports/fetch.py` and `analyse.py` (standard library), `docs/data/lira-and-exports/` with SOURCES.md.
+- **v1:** a 10% real fall comes with a 4.2% higher export share within two years (t 2.4); nominal −0.2%; since 2022 real lira +24.5%, share −12.0%. **Round 1: 7.56** (tutor 7.5, finance 7.4, economist 7.3, fact-checker 8.0, designer 7.6). Rounding mismatches (changes beside dollar and index figures the page did not show).
+- **v2:** claim narrowed and changed: nine methods (1.8% to 7.0%, four with t ≥ 2), nominal and relative-price parts carry equal weight but move against each other (correlation −0.88), relative export prices, the real lira accounts for 4.6 points of the 12.0% fall since 2022 (rule fitted to 1998–2022 predicted −0.2%), 2019 base, Russia sized, event and residual disproof tests. **Round 2: 7.56** (7.6, 7.6, 7.6, 7.6, 7.4). No regression or count mismatch; two rounding mismatches against values not shown on the page.
+- `_review/lira-and-exports/` (v1, v2, scores.md), the piece's notes.md, `ops/site-feedback.md`, `ops/topics.md` (piece in progress; three new questions), `ops/lessons.md` and `ops/current.md` (exact v3 plan) updated. Nothing under `docs/` changed except the new data folder `docs/data/lira-and-exports/` (the piece is a draft, so the site build is unchanged).
+
+**Review scores.** Rounds 1 and 2: 7.56, 7.56 (bar: average 9.0, none below 8.0, no mismatch). Not published; 18 rounds remain.
+
+**Decisions taken without asking** (all reversible).
+- Chose the OECD's export performance (exports over partners' import volumes) as the export measure and the BIS CPI-based real effective rate as the main competitiveness measure; the CBRT's producer-price and unit-labour-cost rates need a registered key and were not used; TurkStat's data portal was not tried further.
+- Mentioned the 2023 earthquakes in the south-east as an untested candidate (a dated historical event, no figure).
+- Stopped after two rounds, as in earlier runs (about 470,000 subagent tokens a round).
+- Pushed to `main` (the prompt's instruction) and to the session branch.
+
+**Failed or not found.** A World Bank API request timed out (not needed). The OECD's CPIDR and ULCDR return nothing for Türkiye; Eurostat's P61/P62 return nothing for Türkiye; Comtrade chapter weights are empty for Türkiye. The first round-2 snapshot was served by the old preview server (stopped and redone; lesson recorded).
+
+**Needs Ege.** Nothing is blocked.
