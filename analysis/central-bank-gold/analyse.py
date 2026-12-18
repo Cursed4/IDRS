@@ -771,3 +771,105 @@ put("wgc_rep_q3", float(round(W["2026-Q3"])), 0)
 put("d24_mean", r1(sum(d24) / len(d24)), 1)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v8: the same since 2024 on the Council's first and second estimates ----------
+VINT = {}
+for r in sorted(WQ, key=lambda r: int(r["release_order"])):
+    VINT.setdefault(r["period"], []).append((r["release"], float(r["central_banks_and_other_institutions_t"])))
+def nth_est(q, n):
+    """The n-th published estimate for quarter q (0: first), counting from the release that first covered it."""
+    v = VINT[q]
+    i0 = [i for i, (rel, _) in enumerate(v) if OWN[rel] == q]
+    if not i0 or i0[0] + n >= len(v):
+        return None
+    return v[i0[0] + n][1]
+VROWS = []
+for n, lab in ((0, "first"), (1, "second")):
+    rs = [(r, nth_est(r["q"], n)) for r in S24 if nth_est(r["q"], n) is not None]
+    p_ = [r["price"] for r, e in rs]; t_ = [e - r["all"] for r, e in rs]; d_ = [t * r["price"] * OZ / 1e9 for (r, e), t in zip(rs, t_)]
+    put(f"v{lab}_n", len(rs)); put(f"v{lab}_rt", corr(p_, t_), 2); put(f"v{lab}_rd", corr(p_, d_), 2)
+    put(f"v{lab}_dmean", sum(d_) / len(d_), 1)
+    put(f"v{lab}_dmin", min(d_), 1); put(f"v{lab}_dmax", max(d_), 1)
+    put(f"v{lab}_over", len([t for t in t_ if t >= LINE_U]))
+    for (r, e), t, d in zip(rs, t_, d_):
+        VROWS.append([r["q"], lab, f"{e:.1f}", f"{r['all']:.3f}", f"{t:.3f}", f"{d:.3f}"])
+q1f = [t for (r, e), t in zip([(r, nth_est(r["q"], 0)) for r in S24], [nth_est(r["q"], 0) - r["all"] if nth_est(r["q"], 0) is not None else None for r in S24]) if r["q"] == "2026-Q1"][0]
+put("q1_first_unrep", q1f, 0)
+write_csv("table_unreported_by_vintage.csv", ["quarter", "estimate", "industry_estimate_t", "reported_t", "not_reported_t", "not_reported_usd_bn"], VROWS)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v8 ----------
+# reported buying in dollars, each quarter at its own average price (as Data and method says), US$ bn a year
+usd_q = lambda y: sum(r["all"] * r["price"] * OZ / 1e9 for r in QROWS if r["y"] == y)
+put("usd_pre", sum(usd_q(y) for y in range(2010, 2022)) / 12, 1); put("usd_post", sum(usd_q(y) for y in range(2022, 2026)) / 4, 1)
+# lead CSV ratio to three decimals
+write_csv("table_reported_vs_estimate.csv", ["period", "reported_t", "industry_estimate_t", "estimate_over_reported"],
+          [[a, c, d, f"{d / c:.3f}"] for a, b, c, d, e in rows_w])
+# lead chart: tonnes a quarter on average, reported and not reported, by year
+LROWS = [["2010–21|a year ÷ 4", f"{sum(pre) / len(pre) / 4:.3f}", f"{(W['2010-2021'] - sum(pre) / len(pre)) / 4:.3f}"]]
+for y in range(2022, 2027):
+    rs = [r for r in EQ if r["y"] == y]
+    LROWS.append([(str(y) if y < 2026 else "2026, Q1–Q3") + f"|${r1(yq(y, 'unrep_usd')):.1f}bn at ${round(yq(y, 'price')):,}",
+                  f"{sum(r['all'] for r in rs) / len(rs):.3f}", f"{yq(y, 'unrep'):.3f}"])
+write_csv("chart_lead_by_year.csv", ["label", "reported_t_a_quarter", "not_reported_t_a_quarter"], LROWS)
+for y in range(2022, 2027):
+    put(f"rq_{y}", sum(r["all"] for r in EQ if r["y"] == y) / len([r for r in EQ if r["y"] == y]), 0)
+put("rq_pre", sum(pre) / len(pre) / 4, 0); put("uq_pre", (W["2010-2021"] - sum(pre) / len(pre)) / 4, 0)
+put("rq_post", sum(sum(r["all"] for r in EQ if r["y"] == y) for y in range(2022, 2026)) / 16, 0)
+# Russia since March 2020
+put("rus_since_2020_03", G[("RUS", "2025-M11")] - G[("RUS", "2020-M03")], 0)
+# uncertainty of the elasticity since 2024 (OLS standard error), and price against time
+lp = [math.log(r["price"]) for r in S24]; lt = [math.log(r["unrep"]) for r in S24]
+n_ = len(lp); se = abs(b24 / a24)      # ols() returns the slope and its t
+put("el24_lo", abs(b24) - 2.262 * se, 1); put("el24_hi", abs(b24) + 2.262 * se, 1)   # t(9), 95%
+put("r24_time", corr(list(range(n_)), [r["price"] for r in S24]), 2)
+# 2026 so far: price fell after Q1 while the tonnes rose
+put("u26_q1", [r for r in EQ if r["q"] == "2026-Q1"][0]["unrep"], 0)
+put("u26_q2", [r for r in EQ if r["q"] == "2026-Q2"][0]["unrep"], 0); put("u26_q3", q3["unrep"], 0)
+put("p26_q1", [r for r in EQ if r["q"] == "2026-Q1"][0]["price"], 0); put("p26_q3", q3["price"], 0)
+put("d26_q1", [r for r in EQ if r["q"] == "2026-Q1"][0]["unrep_usd"], 1); put("d26_q3", q3["unrep_usd"], 1)
+# the test, v8: second estimate for 2026 Q4; band LO_U to LINE_U tonnes
+LO_U = 80
+put("lo_u", LO_U)
+P4 = (PRICE["2026-M10"] + PRICE["2026-M11"]) / 2
+sec = [(r, nth_est(r["q"], 1)) for r in S24 if nth_est(r["q"], 1) is not None]
+dsec = [(e - r["all"]) * r["price"] * OZ / 1e9 for r, e in sec]
+md = sum(dsec) / len(dsec); sdd = math.sqrt(sum((d - md) ** 2 for d in dsec) / (len(dsec) - 1))
+tq_ = lambda d: d * 1e9 / (P4 * OZ)
+Phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
+def pass_rate(mean_t, sd_t):
+    return Phi((LINE_U - mean_t) / sd_t) - Phi((LO_U - mean_t) / sd_t)
+put("b_mean_t", tq_(md), 0); put("b_sd_t", tq_(sdd), 0)
+put("b_pass", 100 * pass_rate(tq_(md), tq_(sdd)), 0)
+# rival 1: a steady decline over time, fitted on the second estimates since 2024 and run on to 2026 Q4
+ts = [e - r["all"] for r, e in sec]; ix = list(range(len(ts)))
+bt, _t = ols(ix, ts); at = sum(ts) / len(ts) - bt * sum(ix) / len(ix)
+sdt = math.sqrt(sum((t - (at + bt * i)) ** 2 for i, t in zip(ix, ts)) / (len(ts) - 2))
+q4i = len(S24)   # 2026 Q4, counted from 2024 Q1 = 0 (the second-estimate list runs 2024 Q1 to 2026 Q2)
+assert sec[0][0]["q"] == "2024-Q1" and sec[-1][0]["q"] == "2026-Q2"
+put("trend_q4", at + bt * q4i, 0); put("trend_sd", sdt, 0); put("trend_pass", 100 * pass_rate(at + bt * q4i, sdt), 0)
+# rival 2: a steady quantity at the level of the last six quarters with a second estimate (2025 Q1 to 2026 Q2)
+last6 = ts[-6:]; m6 = sum(last6) / 6; s6 = math.sqrt(sum((t - m6) ** 2 for t in last6) / 5)
+put("steady_q4", m6, 0); put("steady_pass", 100 * pass_rate(m6, s6), 0)
+# rival 3: a steady quantity at the 2022-25 average
+r3 = [r["unrep"] for r in rec22]; m3 = sum(r3) / len(r3); s3 = math.sqrt(sum((t - m3) ** 2 for t in r3) / (len(r3) - 1))
+put("old_q4", m3, 0); put("old_pass", 100 * pass_rate(m3, s3), 0)
+put("line_usd_q4", LINE_U * P4 * OZ / 1e9, 1); put("lo_usd_q4", LO_U * P4 * OZ / 1e9, 1)
+put("vsec_mean", md, 1)
+# the fold-out table without the price column (four numbers fit a phone)
+lines = ["| Quarter | Estimate, t | Reported, t | Not reported, t | Not reported, $bn |", "|---|---:|---:|---:|---:|"]
+for r in EQ:
+    lines.append((f"| {r['q'][:4]}\u00a0Q{r['q'][-1]} | {r1(r['est']):,.1f} | {r1(r['all']):,.1f} | "
+                  f"{r1(r1(r['est']) - r1(r['all'])):,.1f} | {r1(r['unrep_usd']):,.1f} |").replace("-", "−"))
+V["table_unrep"] = "\n".join(lines)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+put("r24_dtime", corr(list(range(len(S24))), d24), 2)
+put("q1_rev_q2", FIRST["2026-Q1"] - VINT["2026-Q1"][1][1], 0); put("q1_second", VINT["2026-Q1"][1][1], 1)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+d22 = [r["unrep_usd"] for r in EQ if r["y"] in (2022, 2023)]
+put("d22_min", min(d22), 1); put("d22_max", max(d22), 1)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)

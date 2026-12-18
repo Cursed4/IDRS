@@ -125,3 +125,23 @@ Main points:
 - **Economist:** test rates by simulation: leg 1 passed by persistence 93%, by a noisy steady plan 42%; the 12 t line equals the claim's own forecast at a 5% premium (12.4 t); leg 2 false-fails 24–42% at premiums of 10–15%, no deadline. Effective samples about 6, 3, 6 by run (t about 2.3, 0.8, 2.1); run 1 is run age (premium after age −0.21). The correlation peaks at the same month and falls away both sides. The 2024–26 one-tonne months fit a disclosure routine as well as a price response.
 - **Finance (8.0):** whole record bands 7.0 / 5.0 / 2.5 t still fall; block-bootstrap p about 0.001 (run 3 0.004), Newey-West t about −5.2, effective sample about 9; momentum yardsticks (six-month change −0.68, distance below the 12-month high −0.66) fit as well; premium in yuan (FRED EXCHUS) −0.68 with bands 16.6 / 9.9 / 2.6; wants China's own gold share, real yields, Turkey's swings explained, a scatter.
 - **Designer:** run-chart band labels dropped on phones; title numbers not on charts (54%, run starts, "17 of 18"); argument section hierarchy; non-breaking spaces between numbers and units; fold-out at 320px.
+
+## Round 7 (18 December 2026, run 36, v7)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.8 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 6.6 |
+| Fact-checker | 8.1 |
+| Editorial and visual designer | 7.7 |
+| **Average** | **7.56** |
+
+v7 restructured the page: the lead chart is reported buying against the World Gold Council's estimate (each quarter as last published, from all fifteen releases since Q1 2023, with 2026 January–September), the claim moved to the unreported part (estimate less IMF-reported) holding near $14–15bn a quarter since 2024, and China's pacing became one finding. Not published (below 8.0; one score below 7.0; mismatches). **Mismatches (wording or basis; no number on the page disagrees with the data):** "$17.7bn to $26.9bn a year" uses yearly tonnes × yearly price while Data and method says each quarter at its own price ($17.6bn and $27.2bn); "in its second-quarter release the Council cut … to 57.7" (that release gave 56.5; 57.7 is the Q3 release) and "partly" (the Council moved the whole difference to OTC); Poland did not buy more in Q3 2026 (40.5 after 50.8); Russia "almost no net change" since March 2020 is +27 t; lead CSV ratio 2.85 against ×2.8 on the page. All 19 quarterly rows, all 15 cached Council pages and 179 IMF rows against the live API reproduced.
+
+Main points:
+- **Economist (6.6), finance, tutor: the fixed-dollar hypothesis is not identified.** Since 2024 price and time correlate 0.95; with a trend the price coefficient is −3.3, not −1; elasticity −1.12 has a 95% range of about −0.5 to −1.7; from 2022 it is −0.33 and dollars correlate +0.27 with price, so the 2024 start is chosen on the data. On the Council's first estimates (the test's basis) tonnes against price are −0.11 and dollars +0.61; on second estimates −0.80. Without Turkey single-quarter dollars run −$8.9bn to $26.8bn (2026 Q1 −57 t). In 2026 the estimate was flat and reported buying rose, so the 2026 fall in tonnes is reported buying replacing unreported inside a level total.
+- **All analytical reviewers: the test fails one way only** and cannot separate the budget (114 t) from a steady recent level (about 117 t) or a falling trend (about 100 t); add a lower bound (about 80 t) and state error rates (about 8–12% false fail under the hypothesis). Finance: Turkey can decide the verdict (2026 Q3 ex-Turkey residual 195 t); first estimates are revised up by about 19 t on average.
+- **Tutor:** "reported buyers did the opposite" is a logical slip: buying more tonnes as the price falls is what a budget predicts; what differs is that their dollar spending rose.
+- **Designer:** chart 2's title is about dollars but it draws tonnes; the lead chart does not show the strip's evidence; the fold-out table cuts the two columns the argument rests on at 390 and 320px; buyers chart title's 54% is not drawn; repetition of 195/130/101 and $9.9bn.
+- **Site:** all five call the sourcing and reproducibility unusually strong; the gap is test design and words around the figures.
