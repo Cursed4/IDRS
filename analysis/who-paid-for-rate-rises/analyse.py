@@ -990,6 +990,71 @@ put("pcy_recent_min", fmt(min(recent), 2, True))
 put("pcy_first", str(min(y for y, rs in byp.items() if len(rs) >= 10)))
 print("PCY", pos, n_, neg, near, [round(x, 2) for x in recent])
 
+# Panel by period and with country effects (loan leg, deposit leg, margin)
+def fit(rows, country_fe=False):
+    def dmn(key):
+        out = [r[key] for r in rows]
+        for _ in range(30 if country_fe else 1):
+            byy_ = defaultdict(list)
+            for r, o in zip(rows, out):
+                byy_[r["y"]].append(o)
+            my_ = {y: mean(v) for y, v in byy_.items()}
+            out = [o - my_[r["y"]] for r, o in zip(rows, out)]
+            if country_fe:
+                byc_ = defaultdict(list)
+                for r, o in zip(rows, out):
+                    byc_[r["c"]].append(o)
+                mc_ = {c: mean(v) for c, v in byc_.items()}
+                out = [o - mc_[r["c"]] for r, o in zip(rows, out)]
+        return out
+    X = [dmn("g"), dmn("mg"), dmn("x"), dmn("xp")]
+    cl = [r["c"] for r in rows]
+    return {dep: ols_cluster(dmn(dep), X, cl) for dep in ("dl", "dd", "dm")}
+
+
+SPLITS = [("all", "All years, 2004–2026", lambda r: True, False),
+          ("fe", "All years, with country effects", lambda r: True, True),
+          ("p1", "2004–2014", lambda r: r["y"] <= 2014, False),
+          ("p2", "2015–2021", lambda r: 2015 <= r["y"] <= 2021, False),
+          ("p3", "2022–2026", lambda r: r["y"] >= 2022, False)]
+trows = []
+for key, label, f, fe in SPLITS:
+    rows_ = [r for r in prow if f(r)]
+    res = fit(rows_, fe)
+    line = [label, str(len(rows_))]
+    for dep in ("dl", "dd", "dm"):
+        b_, s_ = res[dep]
+        put(f"sp_{key}_{dep}", fmt(b_[0], 2, True)); put(f"sp_{key}_{dep}_se", fmt(s_[0], 2))
+        line += [f"{b_[0]:.2f}", f"{s_[0]:.2f}"]
+    put(f"sp_{key}_n", str(len(rows_)))
+    trows.append(line)
+    print("SPLIT", line)
+write_csv("table_panel.csv", ["sample", "country_years", "loan_rate_per_point_of_gap", "se", "deposit_rate_per_point_of_gap",
+                              "se", "margin_per_point_of_gap", "se"], trows)
+for key in ("p2", "p3", "all"):
+    put(f"sp_{key}_share", f"{100 * num(V[f'sp_{key}_dd']) / num(V[f'sp_{key}_dl']):.0f}")
+# Year-by-year: count of slopes at least 0.05
+cnt05 = 0
+for y, rs in sorted(byp.items()):
+    if len(rs) < 10:
+        continue
+    b_, _, _, _ = ols([r["dm"] for r in rs], [[r["g"] for r in rs], [r["mg"] for r in rs], [r["v"] for r in rs]])
+    cnt05 += b_[1] >= 0.05
+    if y >= 2022:
+        assert b_[1] >= 0.05
+put("pcy_05", str(cnt05))
+# Per standard deviation (within years): gap against starting margin
+def sd_within(key):
+    xs = dm_(key)
+    return (sum(x * x for x in xs) / (len(xs) - 1)) ** 0.5
+sg_, sm_ = sd_within("g"), sd_within("mg")
+bm_, _ = ols_cluster(dm_("dm"), [dm_("g"), dm_("mg"), dm_("x"), dm_("xp")], clp)
+put("sd_g", fmt(sg_, 2)); put("sd_m", fmt(sm_, 2))
+put("sd_eff_g", fmt(bm_[0] * sg_, 2, True)); put("sd_eff_m", fmt(bm_[1] * sm_, 2, True))
+put("sd_eff_m_abs", fmt(abs(bm_[1] * sm_), 2))
+put("hi_n_w", NUM[len(HI)]); put("lo_n_w", NUM[len(LO)]); put("gap_neg_n_w", NUM[sum(gnow_c[c] < 0 for c in COUNTRIES)])
+put("pcy_near_n_w", NUM[int(V["pcy_near_n"])])
+
 # Deposit leg and loan leg against the ECB's rate, fixed-rate group, households
 for i, mo in enumerate((P0, P1, P2)):
     lr, dr, _ = gm(LO, mo, "hh")
@@ -1006,10 +1071,14 @@ def ea_cat(mo, base):
     return round(li) - round(di)
 cm = [ea_cat(mo, P0) for mo in (P0, P1, P2)]
 put("acct_netm_01", str(cm[1] - cm[0])); put("acct_netm_12", str(cm[2] - cm[1]))
+put("acct_mix01", str((cm[1] - cm[0]) - int(V["acct_netc_01"])))
+assert (cm[2] - cm[1]) < int(V["acct_netc_12"])
 put("acct_bank_total01", str((acct[1][2] - acct[0][2]) + (acct[1][3] - acct[0][3])))
 put("ca_p0", fmt(mean([v for w, v in ILMW["current_accounts"].items() if week_month(w) == P0]) / 1e6, 2))
 print("constant mix", cm)
 
+for k in [k for k in V if k.startswith(("pan_", "hhm_"))]:
+    del V[k]
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 print(len(V), "values")

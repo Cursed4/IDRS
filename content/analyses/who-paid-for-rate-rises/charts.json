@@ -49,8 +49,8 @@
   {
    "id": "countries",
    "type": "bar",
-   "title": "The household margin widened during the rises in all {{v:hi_n}} variable-rate countries and narrowed in the cuts; it widened during the cuts in all {{v:lo_n}} fixed-rate ones",
-   "sub": "Change in banks’ margin on household business (household loan rate less household deposit rate, each rounded to two decimals), percentage points: during the rises (June 2022 to May 2024) and the cuts (May 2024 to May 2026). Countries ordered by the share of variable-rate loans in new mortgages, series start to 2021, in brackets. Variable-rate group: Finland to Estonia; fixed-rate group: the Netherlands to France; seven countries lie between.",
+   "title": "The household margin widened during the rises in all {{v:hi_n_w}} variable-rate countries and narrowed in the cuts; it widened during the cuts in all {{v:lo_n_w}} fixed-rate ones",
+   "sub": "Change in banks’ margin on household business (household loan rate less household deposit rate, each rounded to two decimals), percentage points: during the rises (June 2022 to May 2024) and the cuts (May 2024 to May 2026). Countries ordered by the share of variable-rate loans in new mortgages, series start to 2021, in brackets. Variable-rate group: Finland to Estonia; fixed-rate group: the Netherlands to France; seven countries lie between. Group figures elsewhere are changes in the group’s average rates and can differ by 0.01 from the average of these bars.",
    "source": "ECB, MIR, BSI and RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of the change in banks’ margin on household business in 18 euro countries during the rises and the cuts.",
    "file": "chart_countries_households.csv",
@@ -75,7 +75,7 @@
   {
    "id": "flows",
    "type": "line",
-   "title": "Euro-area banks kept €{{v:acct_net_01_abs}}bn a year more from customers by May 2024 and a further €{{v:acct_net_12_abs}}bn by May 2026",
+   "title": "Euro-area banks’ net customer interest rose €{{v:acct_net_01_abs}}bn a year by May 2024 and a further €{{v:acct_net_12_abs}}bn by May 2026",
    "sub": "Interest on outstanding customer loans and deposits at each month’s rates and stocks, € billion a year, euro area, monthly, January 2019 to {{v:last_month}}; net is the difference of the two rounded figures.",
    "source": "ECB, MIR and BSI (euro-area aggregates); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Line chart of euro-area banks’ annualised interest charged on customer loans, paid on customer deposits, and the difference, January 2019 to {{v:last_month}}.",
@@ -88,7 +88,7 @@
     },
     {
      "col": "net_eur_bn",
-     "name": "Kept by banks (net)"
+     "name": "Net customer interest"
     },
     {
      "col": "deposit_interest_eur_bn",
@@ -104,7 +104,7 @@
     {
      "from": "2022-06",
      "to": "2024-05",
-     "figLabel": "kept from customers",
+     "figLabel": "net customer interest",
      "figShort": "net",
      "fig": "+€{{v:acct_net_01_abs}}bn",
      "label": "Rises",
@@ -113,7 +113,7 @@
     {
      "from": "2024-05",
      "to": "2026-05",
-     "figLabel": "kept from customers",
+     "figLabel": "net customer interest",
      "figShort": "net",
      "fig": "+€{{v:acct_net_12_abs}}bn",
      "label": "Cuts",
@@ -142,6 +142,11 @@
    "file": "table_test_2027.csv",
    "label": "The 2027 test: mortgage gap and household margin by country, October 2026",
    "note": "18 countries, CSV"
+  },
+  {
+   "file": "table_panel.csv",
+   "label": "Panel: loan rate, deposit rate and margin per point of mortgage gap, by period",
+   "note": "up to 18 countries, 2004 to 2026, CSV"
   },
   {
    "file": "chart_lead_spread.csv",

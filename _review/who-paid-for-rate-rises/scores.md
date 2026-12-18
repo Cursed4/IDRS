@@ -59,3 +59,17 @@ Main points: "the ECB's moves are common to all and taken out by the year consta
 Checks that held: country effects (gap 0.24, s.e. 0.07), other window months (0.18 to 0.31), without crisis years, dropping any country (0.21 to 0.28), new and existing rates entered separately (+0.24, −0.24).
 
 v5: claim restated on the deposit side ("banks do not pass mortgage repricing back to savers"); panel with controls for the starting margin and variable share × the ECB's move (during the year and the six months before): per point of gap, loan rates +0.19 (0.03), deposit rates +0.04 (0.02), margin +0.15 (0.03); starting margin −0.05 (0.01), conceded as partial recovery; yearly slope with controls positive in 16 of 21 years, at least +0.16 each year since 2022; a slope under 0.05 counts as no support; €183bn comparison dropped; country chart now the household margin; firms described with their full range; wording fixes.
+
+## Round 5 (v5, run 43): average 7.54, blocked (economist below 7.0)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 7.6 |
+| Finance professional | 7.6 |
+| Sceptical economist | 6.3 |
+| Fact-checker | 8.6 |
+| Designer | 7.6 |
+
+No figure on the page disagreed with the data (fact-checker). Tutor and designer noted that group changes (from group-average rates) differ by 0.01 from the average of the country bars (−0.38/−0.39, +0.68/+0.69, −0.96/−0.95, +0.60/+0.61): a method note was added.
+Main points: "the deposit half is a choice" not earned — before 2015 deposit rates followed most of the repricing (deposit +0.11 of loan +0.16; margin +0.05, s.e. 0.08), so the pooled result comes from 2015–26 and could reflect the zero floor; no model says deposit rates should follow the loan book; the margin test mostly measures the loan leg; "16 of 21" against the page's own 0.05 bar is 12 of 21; "as it will" states a forecast as fact; "a third as much" compares raw coefficients (per s.d.: 0.08 against 0.04); Eurosystem missing from the short answer; "Kept by banks" reads like profit; "because most loans are fixed" not shown by the files; mix effect reverses in the cuts.
+
+v6: claim limited to "since 2015 deposit rates have not followed the repricing of mortgage books"; panel by period in a table (2004–14 / 2015–21 / 2022–26 / country effects), with 2022–26 (deposit rates off the floor) as the informative period: loan +0.28, deposit +0.03; test threshold 0.05 (12 of 21 past years, every year since 2022); rival 1 per standard deviation; Eurosystem in the short answer; "net customer interest"; mix effect by phase; wording fixes.
