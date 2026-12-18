@@ -14,6 +14,7 @@ Started run 37 (18 December 2026). Status: draft. Panel rounds under the owner's
 - The result that embarrassed the first idea: Ocean lost money in Q4 2025 and Q1 2026 with the Red Sea still closed and Gemini running; Maersk's own market review says the Red Sea detour no longer held back effective supply in 2025 (fleet +7.2%). So "disruption = profit" is too simple: only a disruption the fleet has not yet grown into lifts rates.
 
 ## Open issues
+- From round 8's fact-check, also true of the published page: the mix chart's source line names only the latest workbook though its caption gives 2021–24 shares from older ones; the dashed line is drawn as a ramp between Q4 2025 and Q1 2026 where the caption describes a step. Fix at the first revision.
 - The test's two earlier spells are a record of two.
 - 2026 EBIT includes about $700m lower depreciation (ship lives 20 → 25 years).
 - Terminals' 2025 EBIT includes a concession impairment reversal (amount not found in the Q3 2026 report).
@@ -25,5 +26,6 @@ Started run 37 (18 December 2026). Status: draft. Panel rounds under the owner's
 - v7 and v8 (in `_review/maersk/`) are stronger on the argument (even odds stated in the strip, contract lag with the East–West rate, a pass scored on volumes and the rate) but each round found a mismatch; use v8 as the start of the first improvement (its analysis script is saved as `_review/maersk/v8/analyse.py`).
 
 ## Open issues
+- From round 8's fact-check, also true of the published page: the mix chart's source line names only the latest workbook though its caption gives 2021–24 shares from older ones; the dashed line is drawn as a ramp between Q4 2025 and Q1 2026 where the caption describes a step. Fix at the first revision.
 - Round 8's points: score the test on the mechanism (capacity per loaded FFE, idle fleet), exclude gains on sale from the test reading, ZIM EBIT per TEU beside Maersk's Ocean EBIT per FFE, Q3 2027 as a second reading, the 2027 contract round (Asia–Europe in January, Transpacific in May).
 - Readers' most common complaint: "The view" is long and dense after one chart; designers asked for the test quarter on the lead chart and a rate-against-profit chart.
