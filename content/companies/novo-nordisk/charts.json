@@ -1,0 +1,91 @@
+{
+ "lead": "returns",
+ "charts": [
+  {
+   "id": "returns",
+   "type": "line",
+   "title": "Novo's return on capital fell from {{v:roic_2023}}% in 2023 to {{v:roic_2025}}%; on assets outside construction, from {{v:prod_2023}}% to {{v:prod_2025}}%",
+   "sub": "Operating profit after tax as a share of average net operating assets, per cent, fiscal years 2021 to 2025. Dashed: the same with plant under construction taken out of the assets (from 2022). The test line is {{v:prod_line}}% in 2027.",
+   "source": "Novo Nordisk, Annual Reports 2023 to 2025 (return on invested capital; net operating assets; note on property, plant and equipment); dashed line computed here. Fetched 18 Dec 2026.",
+   "alt": "Line chart of Novo Nordisk's return on invested capital and its return on assets outside construction, 2021 to 2025. Return on invested capital: 2021 {{v:roic_2021}}%, 2022 {{v:roic_2022}}%, 2023 {{v:roic_2023}}%, 2024 {{v:roic_2024}}%, 2025 {{v:roic_2025}}%. Outside construction: 2022 {{v:prod_2022}}%, 2023 {{v:prod_2023}}%, 2024 {{v:prod_2024}}%, 2025 {{v:prod_2025}}%.",
+   "file": "chart_returns.csv",
+   "x": "year",
+   "series": [
+    {"col": "roic_pct_novo", "name": "Return on invested capital"},
+    {"col": "return_excl_construction_pct", "name": "Excluding plant under construction", "style": 3}
+   ],
+   "yfmt": {"dec": 1, "suffix": "%"},
+   "ybase": 0
+  },
+  {
+   "id": "assets",
+   "type": "bar",
+   "title": "Net operating assets grew from DKK {{v:noa_2023}}bn to {{v:noa_2025}}bn in two years; {{v:auc_2025}}bn of it is plant not yet finished",
+   "sub": "Net operating assets at year end, DKK billion, split into plant under construction and everything else (plant in use, intangible assets, working capital less payables and provisions), fiscal years 2021 to 2025.",
+   "source": "Novo Nordisk, Annual Reports 2023 and 2025 (net operating assets; assets under construction in the note on property, plant and equipment). Fetched 18 Dec 2026.",
+   "alt": "Bar chart of Novo Nordisk's net operating assets at each year end, split into plant under construction and the rest. Totals: 2021 {{v:noa_2021}}, 2022 {{v:noa_2022}}, 2023 {{v:noa_2023}}, 2024 {{v:noa_2024}}, 2025 {{v:noa_2025}} billion kroner; under construction 2021 {{v:auc_2021}}, 2023 {{v:auc_2023}}, 2025 {{v:auc_2025}} billion.",
+   "file": "chart_assets.csv",
+   "x": "year",
+   "series": [
+    {"col": "operating_assets_excl_construction_dkk_bn", "name": "Everything else"},
+    {"col": "assets_under_construction_dkk_bn", "name": "Plant under construction"}
+   ],
+   "yfmt": {"dec": 1}
+  },
+  {
+   "id": "regions",
+   "type": "line",
+   "title": "US sales peaked at DKK {{v:us_peak}}bn in {{v:us_peak_q}}; sales elsewhere rose from {{v:io_23q1}}bn to {{v:io_26q3}}bn",
+   "sub": "Net sales by region, DKK billion a quarter, Q1 2023 to Q3 2026, on Novo's 2025 regional structure (International Operations includes Canada). 2026 quarters exclude the one-off reversal of a US discount provision in Q1 2026.",
+   "source": "Novo Nordisk, financial workbooks Q4 2025 (quarters of 2023 to 2025, restated) and Q1 to Q3 2026 (adjusted sales by area). Fetched 18 Dec 2026.",
+   "alt": "Line chart of Novo Nordisk's quarterly sales in US Operations and International Operations from 2023 to the third quarter of 2026. US sales rose from {{v:us_23q1}} billion kroner in Q1 2023 to a peak of {{v:us_peak}} billion in {{v:us_peak_q}} and were {{v:us_26q3}} billion in Q3 2026; International Operations rose from {{v:io_23q1}} billion to {{v:io_26q3}} billion.",
+   "file": "chart_regions.csv",
+   "x": "quarter",
+   "series": [
+    {"col": "us_operations_dkk_bn", "name": "US Operations"},
+    {"col": "international_operations_dkk_bn", "name": "International Operations"}
+   ],
+   "yfmt": {"dec": 1},
+   "ybase": 0
+  },
+  {
+   "id": "wegovy",
+   "type": "bar",
+   "title": "In the US, a Wegovy pill prescription brought in about DKK {{v:per_pill}} in Q3 2026, {{v:pill_vs_sc_pct}}% of an injection's {{v:per_sc}}",
+   "sub": "US sales of each form in Q3 2026 divided by US prescriptions (sold units) in the quarter, DKK per prescription, rounded to the nearest 10. Novo prints the prescription counts rounded (about {{v:sc_rx}} million injections, {{v:pill_rx}} million pills), so each figure is approximate.",
+   "source": "Novo Nordisk, financial workbook Q3 2026 (US sales of Wegovy injectable and pill) and Q3 2026 investor presentation, slide 9 (prescriptions, IQVIA and Novo estimates); per-prescription figures computed here. Fetched 18 Dec 2026.",
+   "alt": "Bar chart of Novo Nordisk's US sales per Wegovy prescription in the third quarter of 2026: injection about {{v:per_sc}} kroner, pill about {{v:per_pill}} kroner.",
+   "file": "chart_wegovy_us.csv",
+   "x": "label",
+   "xm": "short",
+   "series": [{"col": "dkk_per_prescription", "name": "DKK per prescription"}],
+   "yfmt": {"dec": 0, "thousands": true}
+  },
+  {
+   "id": "mix",
+   "type": "bar",
+   "title": "GLP-1 drugs made {{v:glp1_obes_share}}% of Novo's DKK {{v:sales_2025}}bn of sales in 2025",
+   "sub": "Share of net sales by product group, fiscal year 2025, per cent. GLP-1 for diabetes: Ozempic, Rybelsus and Victoza. Obesity: Wegovy and Saxenda.",
+   "source": "Novo Nordisk, financial workbook Q4 2025 (sales by business segment, sum of the four quarters of 2025). Fetched 18 Dec 2026.",
+   "alt": "Bar chart of Novo Nordisk's 2025 sales by product group: GLP-1 for diabetes {{v:mix_glp1}}%, obesity {{v:mix_obesity}}%, insulin {{v:mix_insulin}}%, rare disease {{v:mix_rare}}%, other diabetes care {{v:mix_other}}%.",
+   "file": "chart_mix_2025.csv",
+   "x": "label",
+   "xm": "short",
+   "series": [{"col": "share_of_sales_pct", "name": "Share of 2025 sales"}],
+   "yfmt": {"dec": 0, "suffix": "%"}
+  }
+ ],
+ "spark": {"file": "chart_returns.csv", "x": "year", "col": "roic_pct_novo", "name": "Return on invested capital, %", "fmt": {"dec": 1, "suffix": "%"}},
+ "datasets": [
+  {"file": "quarterly_figures.csv", "label": "Novo Nordisk quarterly figures: sales by product and region, profit, capital spending", "note": "Q1 2021 to Q3 2026, CSV"},
+  {"file": "annual_report_figures.csv", "label": "Figures typed from the annual reports and presentations, with page numbers", "note": "2021 to 2026, CSV"},
+  {"file": "chart_returns.csv", "label": "Return on invested capital and return outside construction", "note": "2021 to 2025, CSV"},
+  {"file": "chart_assets.csv", "label": "Net operating assets and plant under construction", "note": "2021 to 2025, CSV"},
+  {"file": "chart_regions.csv", "label": "Sales by region", "note": "quarterly, 2023 to 2026, CSV"},
+  {"file": "chart_wegovy_us.csv", "label": "US sales per Wegovy prescription", "note": "Q3 2026, CSV"},
+  {"file": "us_gross_to_net.csv", "label": "US sales at list price and after discounts", "note": "2023 to 2025, CSV"},
+  {"file": "balance_2026q3.csv", "label": "Balance sheet at 30 September 2026 and net operating assets", "note": "CSV"},
+  {"file": "share_price.csv", "label": "Share price and shares in issue", "note": "2025 and 2026, CSV"},
+  {"file": "chart_mix_2025.csv", "label": "Sales by product group", "note": "2025, CSV"}
+ ]
+}

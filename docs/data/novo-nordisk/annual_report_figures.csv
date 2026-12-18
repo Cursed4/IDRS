@@ -1,0 +1,109 @@
+period,item,value,unit,document,pdf_page
+2021,noa_end,78959,DKK million,Annual Report 2023,84
+2022,noa_end,84529,DKK million,Annual Report 2023,84
+2023,noa_end,100602,DKK million,Annual Report 2023,84
+2024,noa_end,218493,DKK million,Annual Report 2025,117
+2025,noa_end,290880,DKK million,Annual Report 2025,117
+2021,noa_avg,68634,DKK million,Annual Report 2023,84
+2022,noa_avg,81744,DKK million,Annual Report 2023,84
+2023,noa_avg,92566,DKK million,Annual Report 2023,84
+2024,noa_avg,159548,DKK million,Annual Report 2024,136
+2025,noa_avg,254687,DKK million,Annual Report 2025,117
+2021,nopat,47384,DKK million,Annual Report 2023,84
+2022,nopat,60146,DKK million,Annual Report 2023,84
+2023,nopat,81957,DKK million,Annual Report 2023,84
+2024,nopat,101901,DKK million,Annual Report 2024,136
+2025,nopat,100212,DKK million,Annual Report 2025,117
+2021,roic_pct,69.0,%,Annual Report 2025,8
+2022,roic_pct,73.6,%,Annual Report 2025,8
+2023,roic_pct,88.5,%,Annual Report 2025,8
+2024,roic_pct,63.9,%,Annual Report 2025,8
+2025,roic_pct,39.3,%,Annual Report 2025,8
+2021,auc_end,11091,DKK million,Annual Report 2023,63
+2022,auc_end,22361,DKK million,Annual Report 2023,63
+2023,auc_end,39663,DKK million,Annual Report 2023,63
+2024,auc_end,85497,DKK million,Annual Report 2025,96
+2025,auc_end,130622,DKK million,Annual Report 2025,96
+2025,ppe_end,208378,DKK million,Annual Report 2025,96
+2024,ppe_end,161680,DKK million,Annual Report 2025,96
+2023,ppe_end,90961,DKK million,Annual Report 2023,63
+2025,auc_impairment,3575,DKK million,Annual Report 2025,96
+2024,auc_impairment,524,DKK million,Annual Report 2025,96
+2021,net_sales,140800,DKK million,Annual Report 2025,8
+2022,net_sales,176954,DKK million,Annual Report 2025,8
+2023,net_sales,232261,DKK million,Annual Report 2025,8
+2024,net_sales,290403,DKK million,Annual Report 2025,8
+2025,net_sales,309064,DKK million,Annual Report 2025,8
+2021,ebit,58644,DKK million,Annual Report 2025,8
+2022,ebit,74809,DKK million,Annual Report 2025,8
+2023,ebit,102574,DKK million,Annual Report 2025,8
+2024,ebit,128339,DKK million,Annual Report 2025,8
+2025,ebit,127658,DKK million,Annual Report 2025,8
+2021,net_profit,47757,DKK million,Annual Report 2025,8
+2022,net_profit,55525,DKK million,Annual Report 2025,8
+2023,net_profit,83683,DKK million,Annual Report 2025,8
+2024,net_profit,100988,DKK million,Annual Report 2025,8
+2025,net_profit,102434,DKK million,Annual Report 2025,8
+2021,capex,6335,DKK million,Annual Report 2025,8
+2022,capex,12146,DKK million,Annual Report 2025,8
+2023,capex,25806,DKK million,Annual Report 2025,8
+2024,capex,47164,DKK million,Annual Report 2025,8
+2025,capex,60140,DKK million,Annual Report 2025,8
+2021,acquisitions,18283,DKK million,Annual Report 2025,8
+2022,acquisitions,7075,DKK million,Annual Report 2025,8
+2023,acquisitions,0,DKK million,Annual Report 2025,8
+2024,acquisitions,82163,DKK million,Annual Report 2025,8
+2025,acquisitions,0,DKK million,Annual Report 2025,8
+2021,fcf,29319,DKK million,Annual Report 2025,8
+2022,fcf,57362,DKK million,Annual Report 2025,8
+2023,fcf,68326,DKK million,Annual Report 2025,8
+2024,fcf,-14707,DKK million,Annual Report 2025,8
+2025,fcf,28295,DKK million,Annual Report 2025,8
+2021,net_debt,-5031,DKK million,Annual Report 2025,8
+2022,net_debt,2319,DKK million,Annual Report 2025,8
+2023,net_debt,8950,DKK million,Annual Report 2025,8
+2024,net_debt,-69713,DKK million,Annual Report 2025,8
+2025,net_debt,-95424,DKK million,Annual Report 2025,8
+2021,op_margin_pct,41.7,%,Annual Report 2025,8
+2022,op_margin_pct,42.3,%,Annual Report 2025,8
+2023,op_margin_pct,44.2,%,Annual Report 2025,8
+2024,op_margin_pct,44.2,%,Annual Report 2025,8
+2025,op_margin_pct,41.3,%,Annual Report 2025,8
+2025,closing_share_price_dkk,325,DKK,Annual Report 2025,8
+2025,shares_total_m,4465,million,Annual Report 2025,8
+2025,restructuring_cost_approx,8000,DKK million,Annual Report 2025,16
+2023,gross_sales,608645,DKK million,Annual Report 2025,88
+2024,gross_sales,680563,DKK million,Annual Report 2025,88
+2025,gross_sales,729423,DKK million,Annual Report 2025,88
+2023,us_deductions,357928,DKK million,Annual Report 2025,88
+2024,us_deductions,367039,DKK million,Annual Report 2025,88
+2025,us_deductions,394631,DKK million,Annual Report 2025,88
+2023,nonus_deductions,18456,DKK million,Annual Report 2025,88
+2024,nonus_deductions,23121,DKK million,Annual Report 2025,88
+2025,nonus_deductions,25728,DKK million,Annual Report 2025,88
+2024,obesity_market_volume_growth_pct,119,%,Annual Report 2024,33
+2024,obesity_volume_share_pct,70.4,%,Annual Report 2024,33
+2025,obesity_market_volume_growth_pct,104,%,Annual Report 2025,15
+2025,obesity_volume_share_pct,59.6,%,Annual Report 2025,15
+2024,obesity_sales_growth_cer_pct,57,%,Annual Report 2024,33
+2025,obesity_sales_growth_cer_pct,31,%,Annual Report 2025,15
+2025,diabetes_value_share_pct,30.1,%,Annual Report 2025,15
+2025,diabetes_value_share_change_pts,-3.6,percentage points,Annual Report 2025,15
+2025,glp1_diabetes_value_share_pct,45.8,%,Annual Report 2025,15
+2026-Q3,us_wegovy_sc_rx_m_approx,4.1,million units,Q3 2026 investor presentation,9
+2026-Q3,us_wegovy_pill_rx_m_approx,3.6,million units,Q3 2026 investor presentation,9
+2026,guidance_adj_sales_growth_cer_low_pct_feb,-13,%,Full year 2025 investor presentation,18
+2026,guidance_adj_sales_growth_cer_high_pct_feb,-5,%,Full year 2025 investor presentation,18
+2026,guidance_adj_sales_growth_cer_low_pct_nov,-2,%,Q3 2026 investor presentation,14
+2026,guidance_adj_sales_growth_cer_high_pct_nov,2,%,Q3 2026 investor presentation,14
+2026,guidance_capex_dkk_bn_feb,55,DKK billion,Full year 2025 investor presentation,18
+2026,guidance_capex_dkk_bn_nov,50,DKK billion,Q3 2026 investor presentation,14
+2026-H1,early_loe_markets_sales_growth_pct,-15,%,Q3 2026 investor presentation,88
+2026-H1,late_loe_markets_sales_growth_pct,32,%,Q3 2026 investor presentation,88
+2026,early_loe_price_decline_low_pct,-50,%,Q3 2026 investor presentation,88
+2026,early_loe_price_decline_high_pct,-70,%,Q3 2026 investor presentation,88
+2026-07,io_glp1_volume_share_pct,54,%,Q3 2026 investor presentation,7
+2026-10,us_wegovy_obesity_nbrx_share_min_pct,50,%,Q3 2026 investor presentation,9
+2026-10,us_wegovy_pill_oral_nbrx_share_approx_pct,80,%,Q3 2026 investor presentation,9
+2026-9M,major_impairments_dkk_bn,15.0,DKK billion,"Q3 2026 financial workbook (BS, note 2)",0
+2026-9M,impairment_manufacturing_rightsizing_dkk_bn,4.1,DKK billion,"Q3 2026 financial workbook (BS, note 2)",0
