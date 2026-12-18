@@ -1,0 +1,125 @@
+{
+ "lead": "imports",
+ "charts": [
+  {
+   "id": "imports",
+   "type": "line",
+   "title": "By 2025 China’s import volume stood at {{v:im_i25}} (2019 = 100), its real GDP at {{v:gdp_i25}}",
+   "sub": "Index, 2019 = 100, 2015 to 2025. Import and export volume: UNCTAD indices. Real GDP and investment (gross capital formation): constant 2015 US dollars.",
+   "source": "World Bank, World Development Indicators (TM.QTY.MRCH.XD.WD, TX.QTY.MRCH.XD.WD, NY.GDP.MKTP.KD, NE.GDI.TOTL.KD; China); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart, 2015 to 2025, of China’s export volume, real GDP, investment and import volume, each indexed to 100 in 2019.",
+   "file": "chart_china_volumes.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "export_volume_2019_100",
+     "name": "Export volume",
+     "style": 3
+    },
+    {
+     "col": "real_gdp_2019_100",
+     "name": "Real GDP",
+     "style": 0
+    },
+    {
+     "col": "investment_2019_100",
+     "name": "Investment",
+     "style": 2
+    },
+    {
+     "col": "import_volume_2019_100",
+     "name": "Import volume",
+     "style": 1
+    }
+   ],
+   "yfmt": {
+    "dec": 1
+   },
+   "ybase": 100
+  },
+  {
+   "id": "shortfall",
+   "type": "bar",
+   "title": "From 2019 to 2025 China’s imports fell short of its GDP growth in manufactures; raw materials, metals and food grew faster",
+   "sub": "Shortfall by group of HS chapters: value in 2019 times the growth of China’s GDP in dollars (+{{v:ngdp_g1925}}%), less value in 2025, US$ billion. Below zero: grew faster than GDP.",
+   "source": "UN Comtrade, China’s reported imports by HS chapter, 2019 and 2025; World Bank, WDI (NY.GDP.MKTP.CD, China). Bars are rounded separately: they add to ${{v:sf_sum_bars}}bn against a total of ${{v:sf_tot}}bn. Read 18 Dec 2026.",
+   "alt": "Bar chart of the shortfall of China’s imports against its GDP growth from 2019 to 2025, by group of products, in billions of dollars: chemicals and plastics, vehicles, instruments, and machinery and electrical goods above zero, food, ores and fuels, and base metals and gold below zero.",
+   "file": "chart_china_import_groups.csv",
+   "x": "group",
+   "xm": "short",
+   "series": [
+    {
+     "col": "shortfall_usd_bn",
+     "name": "Shortfall"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "prefix": "$",
+    "suffix": "bn"
+   },
+   "highlight": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "spark": {
+  "file": "chart_china_volumes.csv",
+  "x": "year",
+  "col": "import_volume_2019_100",
+  "name": "China’s import volume, 2019 = 100",
+  "fmt": {
+   "dec": 1
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_china_volumes.csv",
+   "label": "China’s import and export volume, real GDP and investment",
+   "note": "Index 2019 = 100, 2015 to 2025, CSV"
+  },
+  {
+   "file": "chart_china_import_groups.csv",
+   "label": "China’s import shortfall against GDP, eight groups (the bar chart)",
+   "note": "US$ billion, 2019 to 2025, CSV"
+  },
+  {
+   "file": "table_china_import_groups.csv",
+   "label": "China’s imports in ten groups of products, 2019 and 2025",
+   "note": "US$ billion and % change, CSV"
+  },
+  {
+   "file": "table_raw_materials.csv",
+   "label": "China’s imports of six raw materials, in tonnes",
+   "note": "2019, 2021, 2025, CSV"
+  },
+  {
+   "file": "table_groups.csv",
+   "label": "Goods trade of the world, China, the EU and the rest, in dollars and at 2015 prices",
+   "note": "% of GDP, CSV"
+  },
+  {
+   "file": "chart_goods_groups.csv",
+   "label": "The same groups, every year",
+   "note": "% of GDP, 2005 to 2025, CSV"
+  },
+  {
+   "file": "raw_comtrade_china_imports.csv",
+   "label": "UN Comtrade: China’s imports by HS chapter and six subheadings",
+   "note": "2005 to 2025, CSV"
+  },
+  {
+   "file": "raw_wdi_countries.csv",
+   "label": "All World Bank series by economy",
+   "note": "1990 to 2025, CSV"
+  },
+  {
+   "file": "raw_wdi_world.csv",
+   "label": "World Bank world aggregates",
+   "note": "CSV"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is the world really trading less, or only trading fewer goods?  (draft v11, 18 December 2026)
+"""Is the world really trading less, or only trading fewer goods?  (draft v12, 18 December 2026)
 
 Reads docs/data/world-trade/raw_wdi_countries.csv and raw_wdi_world.csv (written by fetch.py) and
 writes the derived CSVs next to them, plus content/analyses/world-trade/values.json.
@@ -17,10 +17,10 @@ Definitions
 - Windows: averages of 2006-08, 2011-13 and 2022-24, and 2025.
 - China's imports against its output and investment: UNCTAD import volume index, GDP and gross capital formation
   at 2015 prices (NE.GDI.TOTL.KD), growth over two-year spans.
-- Size benchmark: every pair of economies trades in proportion to the product of their real GDPs (2015 prices), scaled
-  to the 2006-08 level of each flow (the other economies with each other; with China).
-- Other price bases: each volume index and real GDP rebased to 2008, 2010 or 2024 dollar values.
-- China's imports by product: UN Comtrade (raw_comtrade_china_imports.csv, written by fetch.py --comtrade).
+- Groups: the world (WDI aggregate WLD), China, the European Union's 27 members (summed) and the rest of the world
+  (the world less China less the EU).
+- China's imports by product: UN Comtrade (raw_comtrade_china_imports.csv, written by fetch.py --comtrade): every HS
+  chapter in dollars, grouped, against China's GDP in dollars; six raw materials in tonnes.
 """
 import csv
 import json
@@ -135,188 +135,86 @@ for k, f in (("w_val", world_trade), ("w_vol", world_vol), ("ws", world_serv)):
 # the national-accounts trade data for 2025 are incomplete (no United States, no Japan), so they stop in 2024
 assert ("USA", LATEST, "NE.EXP.GNFS.CD") not in X
 
-# ---------- size: what the other economies' trade would be if every pair traded in proportion to both GDPs ----------
-# Flow i->j = k * Y_i * Y_j / Y_world. Then, over the others' GDP: their trade with each other (exports plus imports)
-# is 2k * ((1 - s)^2 - H) / (1 - s), with s China's share of world real GDP and H the sum of squared shares of the
-# other economies; their trade with China is 2k * s. Each is scaled to its own 2006-08 level.
-def shares(y):
-    W_ = w(y, KGDP)
-    return {e: X[(e, y, KGDP)] / W_ for e in ECON if (e, y, KGDP) in X}
-
-
-def g_each(y):
-    s = shares(y); sc = s["CHN"]
-    return ((1 - sc) ** 2 - sum(v * v for e, v in s.items() if e != "CHN")) / (1 - sc)
-
-
-def g_cn(y):
-    return cn(y, KGDP) / w(y, KGDP)
-
-
-k_each = mean(others_each_v, WA) / mean(g_each, WA)
-k_cn = mean(others_with_cn_v, WA) / mean(g_cn, WA)
-size_each = lambda y: k_each * g_each(y)
-size_cn = lambda y: k_cn * g_cn(y)
-size_all = lambda y: size_each(y) + size_cn(y)
-# economies with no real GDP in a year are left out of H; their output is in the world total (about 9% of it in 2006)
-cover = mean(lambda y: sum(v for e, v in shares(y).items() if e != "CHN") / (1 - g_cn(y)), WA)
-assert 0.97 < cover <= 1.0, cover
-
-# ---------- the windows table (2015 prices unless stated) ----------
-W3 = (2023, 2024, 2025)
+# ---------- the world in four parts: China, the European Union, the rest; in dollars and at 2015 prices ----------
+EU = ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA",
+      "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"]
+assert len(EU) == 27
+for e in EU:     # every member has every series in every year used
+    for y in PY_ALL:
+        for s_ in GOODS + QTY + [GDP, KGDP]:
+            assert (e, y, s_) in X, (e, y, s_)
+eu_sum = lambda y, s_: sum(X[(e, y, s_)] for e in EU)
+gv_eu = lambda y: sum(gv15(y, e) for e in EU)
+GRP = {   # (goods in dollars, GDP in dollars, goods at 2015 prices, GDP at 2015 prices)
+    "w": (lambda y: sum(w(y, s_) for s_ in GOODS), lambda y: w(y, GDP), lambda y: gv15(y, "WLD"), lambda y: w(y, KGDP)),
+    "cn": (lambda y: sum(cn(y, s_) for s_ in GOODS), lambda y: cn(y, GDP), lambda y: gv15(y, "CHN"), lambda y: cn(y, KGDP)),
+    "eu": (lambda y: sum(eu_sum(y, s_) for s_ in GOODS), lambda y: eu_sum(y, GDP), gv_eu, lambda y: eu_sum(y, KGDP)),
+}
+GRP["rw"] = tuple((lambda i: lambda y: GRP["w"][i](y) - GRP["cn"][i](y) - GRP["eu"][i](y))(i) for i in range(4))
+val = lambda g: lambda y: 100 * GRP[g][0](y) / GRP[g][1](y)
+vol = lambda g: lambda y: 100 * GRP[g][2](y) / GRP[g][3](y)
+for y in PY_ALL:
+    assert abs(val("w")(y) - world_goods(y)) < 1e-9 and abs(vol("w")(y) - world_goods_v(y)) < 1e-9
+NAMES = [("w", "World"), ("cn", "China"), ("eu", "European Union (27)"), ("rw", "Rest of the world")]
 COLS = [("a", WA), ("b", WB), ("25", (LATEST,))]
-china_share_v = lambda y: 100 * cn(y, KGDP) / w(y, KGDP)
-ROWS = [
-    (None, "World", None, None),
-    ("wg", "Goods, in dollars", world_goods, None),
-    ("wgv", "Goods", world_goods_v, None),
-    (None, "China", None, None),
-    ("cngv", "Goods", china_goods_v, None),
-    ("cn_shv", "Share of world GDP", china_share_v, None),
-    (None, "Other economies", None, None),
-    ("ogv", "Goods, all partners", others_goods_v, size_all),
-    ("oev", "with each other", others_each_v, size_each),
-    ("ocv", "with China", others_with_cn_v, size_cn),
-]
-table = ["| % of GDP, 2015 prices | 2006–08 | 2022–24 | 2025 | Size predicts, 2022–24 |", "|---|---:|---:|---:|---:|"]
+table = ["| % of GDP | 2006–08 | 2022–24 | 2025 |", "|---|---:|---:|---:|"]
 TROWS = []
-for k, lab, f, sz in ROWS:
-    if k is None:
-        table.append(f"| **{lab}** | | | | |"); group = lab; continue
-    for t, ys in COLS:
-        put(f"{k}_{t}", mean(f, ys))
-    cells = [V[f"{k}_{t}"] for t, _ in COLS]
-    if sz:
-        put(f"{k}_sz", mean(sz, WB)); cells.append(V[f"{k}_sz"])
-    else:
-        cells.append("")
-    table.append(f"| {lab} | " + " | ".join(cells) + " |")
-    TROWS.append([f"{group}: {lab}"] + [f"{mean(f, ys):.3f}" for _, ys in COLS] + [f"{mean(sz, WB):.3f}" if sz else ""])
-V["table_windows"] = "\n".join(table)
-# the others' rows in dollars, for the text
-for k, f in (("og", others_goods), ("oe", others_each), ("oc", others_with_cn), ("cng", china_goods)):
-    put(f"{k}_a", mean(f, WA)); put(f"{k}_b", mean(f, WB))
-assert mean(others_goods, WB) > mean(others_goods, WA)      # "in dollars their ratio rose"
+for mk, mlab, mf in (("d", "In dollars", val), ("v", "At 2015 prices", vol)):
+    table.append(f"| **{mlab}** | | | |")
+    for g, lab in NAMES:
+        f = mf(g)
+        cells = [put(f"{g}{mk}_{t}", mean(f, ys)) for t, ys in COLS]
+        table.append(f"| {lab} | " + " | ".join(V[f"{g}{mk}_{t}"] for t, _ in COLS) + " |")
+        TROWS.append([mlab, lab] + [f"{mean(f, ys):.3f}" for _, ys in COLS])
+V["table_groups"] = "\n".join(table)
+# words: "in dollars the rest rose and the EU rose"; "at 2015 prices the EU fell, the rest rose"
+assert mean(val("eu"), WB) > mean(val("eu"), WA) and abs(mean(val("rw"), WB) - mean(val("rw"), WA)) < 1   # "in dollars the EU rose, the rest about flat"
+assert mean(vol("eu"), WB) < mean(vol("eu"), WA) and mean(vol("rw"), WB) > mean(vol("rw"), WA)
 d = lambda k, t0, t1: r1(float(V[f"{k}_{t1}"]) - float(V[f"{k}_{t0}"]))
-put("wgv_fall", -d("wgv", "a", "b")); put("wg_fall", -d("wg", "a", "b"))
-put("ogv_fall", -d("ogv", "a", "b")); put("oev_fall", -d("oev", "a", "b")); put("ocv_rise", d("ocv", "a", "b"))
-put("cngv_fall", -d("cngv", "a", "b"))
-# shortfall against size in 2022-24, from the figures shown, and how it splits between the two flows
-put("ogv_gap", r1(float(V["ogv_sz"]) - float(V["ogv_b"]))); put("oev_gap", r1(float(V["oev_sz"]) - float(V["oev_b"])))
-put("ocv_gap", r1(float(V["ocv_sz"]) - float(V["ocv_b"])))
-put("oev_szfall", r1(float(V["oev_a"]) - float(V["oev_sz"]))); put("ocv_szrise", r1(float(V["ocv_sz"]) - float(V["ocv_a"])))
-put("ocv_x", float(V["ocv_b"]) / float(V["ocv_a"]), 2); put("ocv_szx", float(V["ocv_sz"]) / float(V["ocv_a"]), 2)
-put("ogv_szx", float(V["ogv_sz"]) / float(V["ogv_a"]), 3)
-assert abs(float(V["ogv_sz"]) - float(V["ogv_a"])) < 0.25        # "size predicts it about flat"
-assert float(V["oev_gap"]) > 0 and float(V["ocv_gap"]) > 0          # below size on both flows
-# the gap to size in 2025 and the record since 2015 (the headline's disproof line is the 2006-08 level)
-put("ogv_2025_sz", size_all(LATEST))
-put("ogv_max15", max(others_goods_v(y) for y in range(2015, LATEST + 1)))
-put("ogv_max15_year", max(range(2015, LATEST + 1), key=others_goods_v), 0)
-assert all(others_goods_v(y) < mean(others_goods_v, WA) for y in range(2015, LATEST + 1))
-# China's flows with the others, split into China's exports and imports (2015 prices), against size (x2.0)
-for nm, q, sv in (("cx", QTY[0], GOODS[0]), ("cm", QTY[1], GOODS[1])):
-    f = (lambda q, sv: lambda y: 100 * X[("CHN", y, q)] / 100 * X[("CHN", 2015, sv)] / others_kgdp(y))(q, sv)
-    put(f"{nm}_a", mean(f, WA)); put(f"{nm}_b", mean(f, WB)); put(f"{nm}_x", mean(f, WB) / mean(f, WA), 2)
+put("wd_fall", -d("wd", "a", "b")); put("wv_fall", -d("wv", "a", "b")); put("euv_fall", -d("euv", "a", "b"))
+put("cnv_fall", -d("cnv", "a", "b")); put("cnd_fall", -d("cnd", "a", "b"))
+# the world's fall at 2015 prices split exactly (midpoint weights): each group's own ratio, and the shift of output
+sh = lambda g: lambda y: GRP[g][3](y) / GRP["w"][3](y)
+parts, wshift = {}, 0.0
+for g in ("cn", "eu", "rw"):
+    s0, s1 = mean(sh(g), WA), mean(sh(g), WB)
+    r0, r1_ = mean(lambda y: GRP[g][2](y) / GRP[g][3](y), WA), mean(lambda y: GRP[g][2](y) / GRP[g][3](y), WB)
+    parts[g] = 100 * (s0 + s1) / 2 * (r1_ - r0); wshift += 100 * (s1 - s0) * (r0 + r1_) / 2
+tot = 100 * (sum(mean(sh(g), WB) * mean(lambda y: GRP[g][2](y) / GRP[g][3](y), WB) for g in ("cn", "eu", "rw"))
+             - sum(mean(sh(g), WA) * mean(lambda y: GRP[g][2](y) / GRP[g][3](y), WA) for g in ("cn", "eu", "rw")))
+assert abs(sum(parts.values()) + wshift - tot) < 1e-9
+assert abs(tot - (mean(world_goods_v, WB) - mean(world_goods_v, WA))) < 0.05   # shares of the sum of the three; WLD's own weights differ slightly
+for g in parts:
+    put(f"pt_{g}", parts[g], 1)
+put("pt_shift", wshift, 1); put("pt_tot", tot, 1)
+assert parts["eu"] < 0 and parts["cn"] < 0 and wshift < 0 and parts["rw"] > 0     # signs as the text words them
+for k in ("eu", "cn", "shift"):
+    put(f"pt_{k}_abs", abs(float(V[f"pt_{k}"])), 1)
+assert r1(sum(float(V[f"pt_{g}"]) for g in parts) + float(V["pt_shift"])) == float(V["pt_tot"])
+# the EU in its own national accounts: goods and services at constant 2015 prices, % of GDP at 2015 prices
+for e in EU:
+    for y in WA + WB:
+        assert all((e, y, s_) in X for s_ in KDT)
+eu_na = lambda y: 100 * sum(eu_sum(y, s_) for s_ in KDT) / eu_sum(y, KGDP)
+put("euna_a", mean(eu_na, WA)); put("euna_b", mean(eu_na, WB))
+# without Ireland, whose trade figures are swollen by multinational firms
+EUX = [e for e in EU if e != "IRL"]
+eux = lambda f: lambda y: 100 * sum(f(e, y)[0] for e in EUX) / sum(f(e, y)[1] for e in EUX)
+eux_v = eux(lambda e, y: (gv15(y, e), X[(e, y, KGDP)]))
+eux_na = eux(lambda e, y: (sum(X[(e, y, s_)] for s_ in KDT), X[(e, y, KGDP)]))
+put("euxv_a", mean(eux_v, WA)); put("euxv_b", mean(eux_v, WB)); put("euxna_a", mean(eux_na, WA)); put("euxna_b", mean(eux_na, WB))
+assert mean(eux_na, WB) > mean(eux_na, WA) and mean(eux_v, WB) < mean(eux_v, WA)
+# France and Germany, the two largest: UNCTAD volume against dollars
+for e in ("FRA", "DEU"):
+    put(f"{e.lower()}v_a", mean(lambda y: 100 * gv15(y, e) / X[(e, y, KGDP)], WA)); put(f"{e.lower()}v_b", mean(lambda y: 100 * gv15(y, e) / X[(e, y, KGDP)], WB))
+    put(f"{e.lower()}d_a", mean(lambda y: 100 * sum(X[(e, y, s_)] for s_ in GOODS) / X[(e, y, GDP)], WA))
+    put(f"{e.lower()}d_b", mean(lambda y: 100 * sum(X[(e, y, s_)] for s_ in GOODS) / X[(e, y, GDP)], WB))
 
-# ---------- accounting split of the fall in world goods/GDP, on several bases, value and volume ----------
-# world goods / world GDP = (1 - s) * others' ratio + s * China's ratio, s = China's share of world GDP
-def split(A, B, vol=False):
-    """By-country accounting of the change in world goods/GDP: China's own ratio, China's weight, the others' own
-    ratio, in both orders of calculation. Returns China's part (own + weight) in %, sorted, and each component's
-    range in % of the change."""
-    sh = (lambda y: cn(y, KGDP) / w(y, KGDP)) if vol else (lambda y: cn(y, GDP) / w(y, GDP))
-    o, c = (others_goods_v, china_goods_v) if vol else (others_goods, china_goods)
-    (s0, o0, c0), (s1, o1, c1) = [(mean(sh, ys), mean(o, ys), mean(c, ys)) for ys in (A, B)]
-    tot = ((1 - s1) * o1 + s1 * c1) - ((1 - s0) * o0 + s0 * c0)
-    one = [s0 * (c1 - c0), (s1 - s0) * (c1 - o1), (1 - s0) * (o1 - o0)]
-    two = [s1 * (c1 - c0), (s1 - s0) * (c0 - o0), (1 - s1) * (o1 - o0)]
-    assert abs(sum(one) - tot) < 1e-9 and abs(sum(two) - tot) < 1e-9
-    pc = sorted(100 * (p[0] + p[1]) / tot for p in (one, two))
-    comp = [sorted((100 * one[i] / tot, 100 * two[i] / tot)) for i in range(3)]
-    return pc, comp
-
-
-BASES = [  # tag, label, start, end
-    ("0507", "2005–07 to 2022–24", (2005, 2006, 2007), WB),
-    ("ab", "2006–08 to 2022–24", WA, WB),
-    ("a3", "2006–08 to 2023–25", WA, W3),
-    ("m3", "2011–13 to 2023–25", WM, W3),
-    ("0824", "2008 to 2024", (2008,), (END,)),
-    ("0825", "2008 to 2025", (2008,), (LATEST,)),
-]
-NB, WJ = "\u00a0", "\u2060"   # period labels must not break inside a table cell (no-break space; word joiner after a dash)
-bt = ["| Years compared | Fall, points | Others’ part, % | China’s part, % |", "|---|---:|---:|---:|"]
-BROWS, OTH_UNR = [], []
-for tag, lab, A, B in BASES:
-    (pv, _), (pq, cq) = split(A, B), split(A, B, vol=True)
-    fall = mean(world_goods_v, A) - mean(world_goods_v, B)
-    put(f"bs_{tag}_fall", fall)
-    put(f"bs_{tag}_q_lo", r1(pq[0], 0), 0); put(f"bs_{tag}_q_hi", r1(pq[1], 0), 0)
-    put(f"bs_{tag}_o_lo", r1(100 - pq[1], 0), 0); put(f"bs_{tag}_o_hi", r1(100 - pq[0], 0), 0)
-    put(f"bs_{tag}_v_lo", r1(pv[0], 0), 0); put(f"bs_{tag}_v_hi", r1(pv[1], 0), 0)
-    assert abs(cq[2][0] - (100 - pq[1])) < 1e-9
-    OTH_UNR.append(100 - pq[1])
-    bt.append(f"| {lab.replace(' ', NB).replace('–', '–' + WJ)} | {V[f'bs_{tag}_fall']} | {V[f'bs_{tag}_o_lo']}–{V[f'bs_{tag}_o_hi']} | {V[f'bs_{tag}_q_lo']}–{V[f'bs_{tag}_q_hi']} |")
-    BROWS.append([lab, f"{mean(world_goods_v, A):.3f}", f"{mean(world_goods_v, B):.3f}", f"{fall:.3f}", f"{100 - pq[1]:.2f}", f"{100 - pq[0]:.2f}",
-                  f"{pq[0]:.2f}", f"{pq[1]:.2f}", f"{mean(world_goods, A):.3f}", f"{mean(world_goods, B):.3f}", f"{pv[0]:.2f}", f"{pv[1]:.2f}"])
-V["table_bases"] = "\n".join(bt)
-put("bso_lo", min(float(V[f"bs_{t}_o_lo"]) for t, _, _, _ in BASES), 0)
-put("bso_hi", max(float(V[f"bs_{t}_o_hi"]) for t, _, _, _ in BASES), 0)
-put("bsq_lo", min(float(V[f"bs_{t}_q_lo"]) for t, _, _, _ in BASES), 0)
-put("bsq_hi", max(float(V[f"bs_{t}_q_hi"]) for t, _, _, _ in BASES), 0)
-# words: "at least 44%" must hold unrounded on every row; "more than half on five of six" likewise
-put("oth_min_unr", min(OTH_UNR), 1)
-assert min(OTH_UNR) >= 44.0 and min(OTH_UNR) < 45.0
-put("n_half", sum(1 for v in OTH_UNR if v > 50), 0)
-assert sum(1 for v in OTH_UNR if v > 50) == 5
-# dollars, for the text
-vs = [float(V[f"bs_{t}_v_{e}"]) for t, _, _, _ in BASES[1:] for e in ("lo", "hi")]
-put("bsv_lo", min(vs), 0); put("bsv_hi", max(vs), 0)
-
-
-# ---------- other price bases: volume indices and real GDP rebased to the dollar values of 2008, 2010 or 2024 ----------
-def gvP(y, who, P):
-    g = (lambda yy, s: w(yy, s)) if who == "WLD" else (lambda yy, s: X[(who, yy, s)])
-    return sum(g(y, q) / g(P, q) * g(P, s) for q, s in zip(QTY, GOODS))
-
-
-def gdpP(y, who, P):
-    g = (lambda yy, s: w(yy, s)) if who == "WLD" else (lambda yy, s: X[(who, yy, s)])
-    return g(y, KGDP) / g(P, KGDP) * g(P, GDP)
-
-
-def others_part_P(A, B, P):
-    sh = lambda y: gdpP(y, "CHN", P) / gdpP(y, "WLD", P)
-    o = lambda y: 100 * (gvP(y, "WLD", P) - gvP(y, "CHN", P)) / (gdpP(y, "WLD", P) - gdpP(y, "CHN", P))
-    c = lambda y: 100 * gvP(y, "CHN", P) / gdpP(y, "CHN", P)
-    (s0, o0, c0), (s1, o1, c1) = [(mean(sh, ys), mean(o, ys), mean(c, ys)) for ys in (A, B)]
-    tot = ((1 - s1) * o1 + s1 * c1) - ((1 - s0) * o0 + s0 * c0)
-    return [100 * (1 - s0) * (o1 - o0) / tot, 100 * (1 - s1) * (o1 - o0) / tot], (o0, o1)
-
-
-# at 2015 prices this must reproduce the main calculation
-assert abs(others_part_P(WA, WB, 2015)[1][0] - mean(others_goods_v, WA)) < 1e-9
-PROWS = []
-for P in (2008, 2010, 2015, 2024):
-    parts = [v for _, _, A, B in BASES for v in others_part_P(A, B, P)[0]]
-    o0, o1 = others_part_P(WA, WB, P)[1]
-    put(f"pb{P}_lo", r1(min(parts), 0), 0); put(f"pb{P}_hi", r1(max(parts), 0), 0)
-    put(f"pb{P}_a", o0); put(f"pb{P}_b", o1)
-    assert o1 < o0 and min(parts) >= 44.0
-    PROWS.append([P, f"{o0:.3f}", f"{o1:.3f}", f"{min(parts):.2f}", f"{max(parts):.2f}"])
-assert r1(min(float(V[f"pb{P}_lo"]) for P in (2008, 2010, 2015, 2024)), 0) == 45
-# on the three other price bases: the lowest and highest of the others' part
-put("pbx_lo", min(float(V[f"pb{P}_lo"]) for P in (2008, 2010, 2024)), 0); put("pbx_hi", max(float(V[f"pb{P}_hi"]) for P in (2008, 2010, 2024)), 0)
-
-# ---------- China: prices against volume ----------
-lv = math.log(float(V["cngv_b"]) / float(V["cngv_a"]))
-lval = math.log(float(V["cng_b"]) / float(V["cng_a"]))
-put("price_share", r1(100 * (1 - lv / lval), 0), 0)
 exq, imq, rg = (lambda y: X[("CHN", y, QTY[0])]), (lambda y: X[("CHN", y, QTY[1])]), (lambda y: X[("CHN", y, KGDP)])
 gr = lambda f, y0, y1: 100 * (f(y1) / f(y0) - 1)
 
-# ---------- background: growth of world trade and output in volume (goods and services) ----------
+
+# ---------- background: growth of world trade and output in volume (goods and services, national accounts) ----------
 def cagr(v0, v1, n):
     return 100 * ((v1 / v0) ** (1 / n) - 1)
 
@@ -325,11 +223,8 @@ tv = lambda y: sum(w(y, s) for s in KDT)
 put("wtv_g_pre", cagr(tv(1990), tv(2008), 18)); put("wgv_g_pre", cagr(w(1990, KGDP), w(2008, KGDP), 18))
 put("wtv_g_post", cagr(tv(2008), tv(END), END - 2008)); put("wgv_g_post", cagr(w(2008, KGDP), w(END, KGDP), END - 2008))
 assert V["wtv_g_post"] == V["wgv_g_post"]                # the text says "both grew"
-# the WDI's own world trade share (NE.TRD.GNFS.ZS) on the same windows, beside the page's ratio of world totals
+put("wgq_g_post", cagr(gv15(2008, "WLD"), gv15(END, "WLD"), END - 2008))    # goods volume (UNCTAD), the same years
 put("wdi_trd_a", mean(lambda y: w(y, "NE.TRD.GNFS.ZS"), WA)); put("wdi_trd_b", mean(lambda y: w(y, "NE.TRD.GNFS.ZS"), WB))
-# Hong Kong's goods trade, % of world GDP (current dollars), on the windows
-hk = lambda y: 100 * sum(X[("HKG", y, s)] for s in GOODS) / w(y, GDP)
-put("hk_a", mean(hk, WA)); put("hk_b", mean(hk, WB))
 
 # ---------- the test: China's import volume against half its real GDP growth, and against its investment ----------
 # Fails if, from 2025 to 2027, import volume grows by at least half as much as real GDP (in %) or at least as much as
@@ -356,6 +251,7 @@ for y0, y1 in ((2015, 2021), (2021, LATEST), (2019, LATEST), (2023, LATEST), (20
     put(f"im_{t}", gr(imq, y0, y1)); put(f"inv_{t}", gr(inv, y0, y1)); put(f"gdp_{t}", gr(rg, y0, y1)); put(f"ex_{t}", gr(exq, y0, y1))
 put("half_gdp_2325", 0.5 * gr(rg, 2023, LATEST))
 put("im_2122_abs", -gr(imq, 2021, 2022)); assert gr(imq, 2021, 2022) < 0
+put("im_2125_abs", -gr(imq, 2021, LATEST)); assert gr(imq, 2021, LATEST) < 0
 assert gr(imq, 2021, LATEST) < min(gr(rg, 2021, LATEST), gr(inv, 2021, LATEST))
 # the chart's end labels (index, 2019 = 100) and the 2019-25 changes printed beside them
 for k, f in (("im", imq), ("inv", inv), ("gdp", rg), ("ex", exq)):
@@ -366,10 +262,62 @@ for k, f in (("im", imq), ("inv", inv), ("gdp", rg), ("ex", exq)):
 CT = {}
 for r in csv.DictReader(open(os.path.join(DATA, "raw_comtrade_china_imports.csv"))):
     CT[(int(r["year"]), r["hs_code"])] = r
+ch_val = lambda y, c: float(CT[(y, f"{c:02d}")]["value_usd"]) if (y, f"{c:02d}") in CT else 0.0
 # chapters add to the WDI's merchandise imports within 0.5% in the years used
-for y in (2019, 2021, 2025):
-    tot = sum(float(r["value_usd"]) for (yy, c), r in CT.items() if yy == y and len(c) == 2)
-    assert abs(tot / cn(y, GOODS[1]) - 1) < 0.005, (y, tot)
+for y in (2019, 2021, LATEST):
+    assert abs(sum(ch_val(y, c) for c in range(1, 100)) / cn(y, GOODS[1]) - 1) < 0.005, y
+# imports by group of HS chapters, in dollars: change 2019-25 and the shortfall against keeping their 2019 share of
+# China's GDP in dollars (value in 2019 times GDP growth, less value in 2025), US$ billion
+GROUPS = [   # label, short label for phones, chapters
+    ("Chemicals and plastics (28–40)", "Chem.", range(28, 41)),
+    ("Vehicles (86–89)", "Veh.", range(86, 90)),
+    ("Instruments (90–92)", "Instr.", range(90, 93)),
+    ("Machinery and electrical (84–85)", "Mach.", (84, 85)),
+    ("Wood and paper (44–49)", "Wood", range(44, 50)),
+    ("All other chapters", "Other", None),
+    ("Food and farm goods (1–24)", "Food", range(1, 25)),
+    ("Ores and fuels (25–27)", "Ores", range(25, 28)),
+    ("Base metals (72–83)", "Metals", range(72, 84)),
+    ("Precious metals (71)", "Gold", (71,)),
+]
+named = set(c for _, _, cs in GROUPS if cs for c in cs)
+GROUPS = [(a, b, cs if cs else [c for c in range(1, 100) if c not in named]) for a, b, cs in GROUPS]
+assert sorted(c for _, _, cs in GROUPS for c in cs) == list(range(1, 100))
+ng = cn(LATEST, GDP) / cn(2019, GDP)
+put("ngdp_g1925", 100 * (ng - 1))
+tot19, tot25 = sum(ch_val(2019, c) for c in range(1, 100)), sum(ch_val(LATEST, c) for c in range(1, 100))
+put("imd_g1925", 100 * (tot25 / tot19 - 1)); put("sf_tot", (tot19 * ng - tot25) / 1e9, 0)
+GROWS, SF = [], {}
+for lab, short, cs in GROUPS:
+    a, b = sum(ch_val(2019, c) for c in cs), sum(ch_val(LATEST, c) for c in cs)
+    SF[short] = (a * ng - b) / 1e9
+    GROWS.append([lab, short, f"{a / 1e9:.2f}", f"{b / 1e9:.2f}", f"{100 * (b / a - 1):.4f}", f"{SF[short]:.4f}"])
+    put(f"g_{short.rstrip('.').lower()}_chg", 100 * (b / a - 1)); put(f"g_{short.rstrip('.').lower()}_sf", SF[short], 0)
+# the chart: eight bars (food with ores and fuels, base metals with gold), short labels that fit a phone
+CHART = [("Chemicals and plastics (28–40)", "Chem", ("Chem.",)), ("Vehicles (86–89)", "Veh", ("Veh.",)),
+         ("Instruments (90–92)", "Instr", ("Instr.",)), ("Machinery and electrical (84–85)", "Mach", ("Mach.",)),
+         ("Wood and paper (44–49)", "Wood", ("Wood",)), ("All other chapters", "Other", ("Other",)),
+         ("Food, ores and fuels (1–27)", "Raw", ("Food", "Ores")), ("Base metals and gold (71–83)", "Metal", ("Metals", "Gold"))]
+assert sorted(k for _, _, ks in CHART for k in ks) == sorted(SF)
+CROWS = [[lab, short, f"{sum(SF[k] for k in ks):.4f}"] for lab, short, ks in CHART]
+put("sf_sum_bars", sum(r1(sum(SF[k] for k in ks), 0) for _, _, ks in CHART), 0)
+MANU = ("Chem.", "Veh.", "Instr.", "Mach.")
+put("sf_manu", sum(r1(SF[k], 0) for k in MANU), 0)          # from the rounded bars shown
+assert sum(r1(SF[k], 0) for k in MANU) > r1((tot19 * ng - tot25) / 1e9, 0)      # "more than the whole shortfall"
+assert all(SF[k] < 0 for k in ("Food", "Ores", "Metals", "Gold"))                # these grew faster than GDP
+assert all(SF[k] > 0 for k in MANU + ("Wood", "Other"))
+put("sf_build", r1(SF["Wood"], 0), 0)
+for k in ("veh", "instr"):
+    assert float(V[f"g_{k}_chg"]) < 0
+    put(f"g_{k}_chg_abs", -float(V[f"g_{k}_chg"]))
+assert float(V["g_mach_chg"]) > 0 and float(V["g_chem_chg"]) > 0
+# the bars as shown must add to the total within the rounding of ten bars
+assert abs(float(V["sf_sum_bars"]) - r1((tot19 * ng - tot25) / 1e9, 0)) <= 2
+# manufactures (HS 28-40 and 84-92) as % of China's GDP in dollars, the long fall
+MANCH = list(range(28, 41)) + list(range(84, 93))
+mshare = lambda y: 100 * sum(ch_val(y, c) for c in MANCH) / cn(y, GDP)
+for y in (2005, 2019, LATEST):
+    put(f"msh_{y}", mshare(y))
 
 
 def tonnes(y, c):
@@ -393,22 +341,6 @@ for c, lab in RAW:
 V["table_raw"] = "\n".join(rt)
 put("raw_lo", min(RCH)); put("raw_hi", max(RCH))
 assert min(RCH) > gr(imq, 2019, LATEST)          # every one grew faster in tonnes than total import volume
-raw_val = lambda y: sum(float(CT[(y, c)]["value_usd"]) for c, _ in RAW)
-# what the rest of China's imports must have done: the six, weighted by their 2019 values, against the total volume
-w19 = {c: float(CT[(2019, c)]["value_usd"]) for c, _ in RAW}
-raw_g = sum(w19[c] * 100 * (tonnes(LATEST, c) / tonnes(2019, c) - 1) for c, _ in RAW) / sum(w19.values())
-sh19 = raw_val(2019) / cn(2019, GOODS[1])
-rest_g = (gr(imq, 2019, LATEST) - sh19 * raw_g) / (1 - sh19)
-put("raw_g", raw_g); put("rest_g", rest_g, 0); put("rest_sh19", 100 * (1 - sh19), 0)
-assert rest_g < gr(imq, 2019, LATEST)
-put("raw_sh19", 100 * raw_val(2019) / cn(2019, GOODS[1])); put("raw_sh25", 100 * raw_val(LATEST) / cn(LATEST, GOODS[1]))
-# machinery, electrical equipment, vehicles and instruments (HS 84, 85, 87, 90), dollars, against GDP in dollars
-MAN = ("84", "85", "87", "90")
-man = lambda y: sum(float(CT[(y, c)]["value_usd"]) for c in MAN)
-for y in (2005, 2015, 2019, 2021, 2023, LATEST):
-    put(f"man_{y}", 100 * man(y) / cn(y, GDP))
-put("man_g1925", gr(man, 2019, LATEST)); put("ngdp_g1925", gr(lambda y: cn(y, GDP), 2019, LATEST))
-assert man(LATEST) / cn(LATEST, GDP) > man(2023) / cn(2023, GDP)     # the ratio rose in 2023-25: said in the text
 
 # ---------- files ----------
 def write_csv(name, header, rws):
@@ -423,30 +355,17 @@ def fmt(v, d=4):
 
 
 YR = range(2005, LATEST + 1)
-write_csv("chart_goods_world.csv", ["year", "world_goods", "china_goods", "others_goods_with_each_other", "others_goods_with_china"],
-          [[y, fmt(world_goods(y)), fmt(china_goods(y)), fmt(others_each(y)), fmt(others_with_cn(y))] for y in YR])
-write_csv("chart_goods_volume.csv", ["year", "world_goods_2015_prices", "china_goods_2015_prices", "others_all_partners_2015_prices",
-                                     "others_with_each_other_2015_prices", "others_with_china_2015_prices",
-                                     "size_others_all_partners", "size_others_with_each_other", "size_others_with_china"],
-          [[y, fmt(world_goods_v(y)), fmt(china_goods_v(y)), fmt(others_goods_v(y)), fmt(others_each_v(y)), fmt(others_with_cn_v(y)),
-            fmt(size_all(y)), fmt(size_each(y)), fmt(size_cn(y))] for y in YR])
-for y in (2006, LATEST):
-    put(f"ogv_{y}", others_goods_v(y)); put(f"ogv_sz_{y}", size_all(y))
+write_csv("chart_goods_groups.csv", ["year"] + [f"{g}_goods_{m}" for m in ("dollars", "2015_prices") for g in ("world", "china", "eu27", "rest")],
+          [[y] + [fmt(f(g)(y)) for f in (val, vol) for g in ("w", "cn", "eu", "rw")] for y in YR])
 write_csv("chart_china_volumes.csv", ["year", "import_volume_2019_100", "investment_2019_100", "real_gdp_2019_100", "export_volume_2019_100"],
           [[y, fmt(100 * imq(y) / imq(2019)), fmt(100 * inv(y) / inv(2019)), fmt(100 * rg(y) / rg(2019)), fmt(100 * exq(y) / exq(2019))] for y in range(2015, LATEST + 1)])
-write_csv("spark_world_goods_volume.csv", ["year", "world_goods_2015_prices"], [[y, fmt(world_goods_v(y))] for y in range(2006, LATEST + 1)])
-put("spk_2006", world_goods_v(2006)); put("spk_2025", world_goods_v(LATEST))
-write_csv("table_windows.csv", ["series_pct_of_gdp_2015_prices_unless_stated", "average_2006_2008", "average_2022_2024", "year_2025",
-                                "size_predicts_2022_2024"], TROWS)
-write_csv("table_bases.csv", ["years_compared", "world_goods_2015_prices_start", "world_goods_2015_prices_end", "fall_points",
-                              "others_part_lo", "others_part_hi", "china_part_lo", "china_part_hi",
-                              "world_goods_dollars_start", "world_goods_dollars_end", "china_part_dollars_lo", "china_part_dollars_hi"], BROWS)
-write_csv("table_price_bases.csv", ["prices_of", "others_goods_all_partners_2006_2008", "others_goods_all_partners_2022_2024",
-                                    "others_part_lo_six_bases", "others_part_hi_six_bases"], PROWS)
+write_csv("chart_china_import_groups.csv", ["group", "short", "shortfall_usd_bn"], CROWS)
+write_csv("table_china_import_groups.csv", ["group", "short", "usd_bn_2019", "usd_bn_2025", "change_pct", "shortfall_usd_bn"], GROWS)
+write_csv("table_groups.csv", ["measure", "economies", "average_2006_2008", "average_2022_2024", "year_2025"], TROWS)
 write_csv("table_raw_materials.csv", ["hs_code", "product", "mt_2019", "mt_2021", "mt_2025", "change_2019_2025_pct"], RROWS)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
 for k in sorted(V):
     if not k.startswith("table"):
         print(f"{k:22s} {V[k]}")
-print(V["table_windows"]); print(V["table_bases"]); print(V["table_raw"])
+print(V["table_groups"]); print(V["table_raw"])

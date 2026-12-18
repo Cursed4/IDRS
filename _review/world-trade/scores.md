@@ -217,3 +217,24 @@ Main points:
 - **Finance:** the headline (others ≥45%) has no disproof of its own and rests wholly on the volume indices (in dollars the others' all-partner ratio rose, 48.4→48.9): put that in the strip. Size Hong Kong (goods trade about 1.2% of world GDP in both windows) instead of "not used". Literature stops at 2022; nothing on 2025 tariff front-loading or China's falling GDP deflator.
 - **Fact-checker, finance:** the page's world totals (58.7/58.4) differ from the WDI's own NE.TRD.GNFS.ZS (59.2 both) and services 12.1 against BG.GSR.NFSV.GD.ZS 11.9: say the page divides world totals itself. SOURCES.md said every series was last updated 16 December; China's real GDP is stamped 11 November (corrected after the round).
 - **Designer:** lead-chart end labels pushed off their lines (35.9 reads as China's); bases table wraps its period labels to four lines and cuts the last column at 320px; lead title states no figure; chart 2's 2019 = 100 rule is navy like Real GDP and the title's % changes are not on the chart (labels are index levels); tables wider than the lead chart; the 9–31/16–42/136–214 paragraph is the hardest on the page; home sparkline is in dollars beside a 2015-prices sentence.
+
+## Round 11 (18 December 2026, run 23, v11)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.3 |
+| Sceptical academic economist | 5.4 |
+| Fact-checker | 8.1 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.20** |
+
+Not published. **Figure mismatch (hard rule; tutor, economist, fact-checker):** "about half of China's own fall in dollars (52%)" was computed from rounded dollar ratios (59.5, 33.2) the page did not show; unrounded it is 52.8%, so 53%. v11 led with the other economies' goods ratio at 2015 prices against a size benchmark (46.5→43.4% where size predicts 46.5), their part of the world's goods fall (45–66% on six bases, 49–83% at 2008, 2010 and 2024 prices), China's raw-material tonnages from UN Comtrade (new data), and test margins.
+
+Main points:
+- **Economist (5.4): the others' fall is the EU's, and a deflator story.** A shift-share over 182 economies puts the within-country fall at −3.38 points, −3.37 of it in the EU27; the non-EU others' ratio rose (36.8→37.7 at 2015 prices). For the EU, UNCTAD goods volume over GDP falls 75.3→62.8 while its national-accounts trade at constant prices rises 75.4→100.1 (France 53.9→34.7 against 56.0→67.7). Confirmed in run 23 (also without Ireland: 75.0→62.8 against 73.9→95.0).
+- **Economist, fact-checker: "at least 44% … on every base" holds only on the six bases shown** (17 of 35 three-year pairs and 17 of 63 single-year pairs fall below 44%; 2005 to 2025 gives 23%).
+- **All three analysts and the fact-checker:** the size benchmark is flat by construction, so "size predicts 46.5%" is the 2006–08 level (the pre-crisis peak). The claim's "this" pointed at the shortfall while the 44% is the change in the own ratio. The strip printed the same 44.51% as 44 and 45.
+- **Tutor, finance:** the strongest objection to the headline is the price measure (in dollars the others' ratio rose; national accounts rise), not the building slump; it belonged in the strip.
+- **Finance, tutor, economist:** rising raw-material tonnes do not rule out a building slump (steel exports, stockbuilding, coal policy); test chapters tied to construction and manufactures directly (economist: wood −27%, iron and steel articles −14%, vehicles −45%, plastics −21%, organic chemicals −14%, instruments −23% in dollars 2019–25). Finance: name foreign export controls as a rival.
+- **Designer, economist, tutor:** "since 2021 … 16.1% … 8.4%" were 2022–25 figures; Background's 2.7% a year is national accounts (goods and services), which Limits said the page did not use; date ranges break on phones; the second chart's title ran to three lines.
