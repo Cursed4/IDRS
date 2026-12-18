@@ -1,5 +1,7 @@
 # Current state
 
+**Run 43 (started 22:34 UTC, 18 December 2026) is working on a new analysis: "Who paid for the euro area's rate rises: borrowers, savers or banks?" (`who-paid-for-rate-rises`, from the owner's "Who pays when central banks raise rates at the same time?").** Run 42 was still on remittances (last commit 22:33), so this run keeps clear of it. Other runs: keep clear of this one.
+
 **Run 42 (started 21:34 UTC, 18 December 2026) is working on a new analysis: "Do remittances cushion a country when its currency falls?" (`remittances-and-currency-falls`).** Other runs: keep clear of it.
 
 **Run 41 (20:34–21:20 UTC, 18 December 2026) revised the analysis "When the dollar strengthens, why do emerging-market currencies fall together?"** (`dollar-and-em-currencies`, the oldest revised date): data to November 2026, month-end rates, a ten-currency basket, order of entry, a commodity bloc; claim now "a third to a half"; the strip's forward test is now the covariance-ratio gap. Five-reviewer panel: round 1 7.64 (blocked), round 2 **8.02** (no figure mismatch, none below 7.0), so v2 was published with corrections only. It is the home page's lead. Open issues for the next improvement are in the piece's notes.md (joint test of the seven ratios, yardstick wording, tables).
