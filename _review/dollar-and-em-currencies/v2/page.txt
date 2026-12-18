@@ -1,0 +1,320 @@
+Analysis  Currencies
+
+When the dollar strengthens, why do emerging-market currencies fall together?
+
+Over twenty years the dollar's own move is a third to a half of the answer, depending on how rates are sampled; a second factor, shared with the Australian dollar, is most of the rest. Since 2020 the dollar's part is larger and the second factor smaller.
+
+IDRS research, directed by Ege Ozat. Published 16 Dec 2026, revised 18 Dec.
+
+Removing the dollar's move leaves 68% of what seven emerging-market currencies share; adding the Australian dollar's rate leaves 25%
+
+Average covariance between pairs of the seven currencies' monthly changes (monthly averages of daily rates) left after removing each set of explanations (nothing removed = 100%). Both dollars measured against the euro, yen and pound. Feb 2006 to Nov 2026.
+
+0%
+25%
+50%
+75%
+100%
+100%
+Nothing
+68%
+Dollar v euro, yen, pound
+44%
+Dollar, stress,
+commodities, yields
+25%
+Dollar and Australian
+dollar
+Source: Federal Reserve Board G.5 and H.15, Kansas City Fed and IMF series via FRED; IDRS calculations. Fetched 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+From 2006 to 2026 the dollar's own move accounts for a third to a half of what emerging-market currencies share, and a second factor, shared with the Australian dollar, for most of the rest. Since 2020 the dollar's part has grown and the second factor shrunk.
+
+Evidence
+
+Against the euro, yen and pound, the dollar removes 32% of seven currencies' shared movement on monthly averages, 48% on month-end rates. The Australian dollar's rate against the same three, with no US dollar in it, adds 43 and 31 points.
+
+Strongest objection
+
+The Australian dollar is just the dollar, reaching some currencies harder than others.
+
+Reply: Then each currency's covariance with the Australian dollar's rate, divided by that with the dollar's move, would be equal. It is 2.30 for the real and rand, 1.07 for the Asian five (gap 1.23; 0.70 on month-end rates).
+
+What would disprove it
+
+The real and rand's ratio falling to the Asian five's or below over 2027 to 2031 (monthly averages): one factor would then do. No five-year window has yet; the lowest gap was 0.02.
+
+The short answer
+
+When the dollar rises sharply, emerging-market currencies do fall together. In the 29 months since 2006 in which the dollar gained more than 2% against the euro, yen and pound, it also gained against a basket of seven emerging-market currencies by 1.9% on average, and 86% of the individual currency moves in those months were falls.
+
+The usual explanation is that this is the dollar's doing. The data only half agree. Measured against the euro, yen and pound, the dollar's move accounts for 32% of what the seven have in common on monthly averages of daily rates and 48% on month-end rates. A second factor accounts for most of the rest, and it is not an emerging-market affair: it shows up in the Australian dollar's rate against the euro, yen and pound, which has no US dollar in it. With that rate added, 75% (averages) or 79% (month-end) of the shared movement is accounted for.
+
+Since 2020 the dollar's part has grown, to 58% to 67%, and the second factor has shrunk, to 14 to 22 points.
+
+Background
+
+If the rand, the won and the real are all quoted against the dollar, anything that lifts the dollar against everything pushes all three down at once, with no need for the economies to have anything in common. Call this the denominator explanation: once the dollar's general move is removed, the three should be close to unrelated. In the rival explanations they share something besides the dollar (appetite for riskier currencies, commodity prices or US interest rates) and keep moving together after it is removed.
+
+Data and method
+
+The series run monthly from January 2006 (the emerging-market volatility index from 2011), downloaded on 18 December 2026 from FRED, the Federal Reserve Bank of St. Louis's database, which republishes them from their original sources, and from the European Central Bank; the annual trade weights come from the Federal Reserve Board's own site.
+
+Seven emerging-market currencies against the dollar, monthly averages of daily rates from the Federal Reserve Board's G.5 release: the Brazilian real, South African rand, South Korean won, Indian rupee, Malaysian ringgit, Thai baht and Taiwan dollar. The Mexican peso is used as a check.
+The dollar against the majors: the equal-weighted average of the dollar's change against the euro, the yen and the pound.
+Other yardsticks: six more advanced-economy currencies and the Federal Reserve's index of the dollar against seven advanced economies.
+The Australian dollar against the majors: the dollar's change against the Australian dollar minus its average change against the euro, yen and pound. The US dollar cancels.
+Checks: month-end rates (the last business day's noon rate in New York, H.10 daily series) for the seven currencies, the majors and the Australian dollar; and a ten-currency basket that adds the Chinese renminbi (G.5) and the Turkish lira and Indonesian rupiah, whose dollar rates are built from the ECB's monthly average reference rates against the euro.
+Rival explanations: monthly changes in the Kansas City Fed Financial Stress Index, the IMF's all-commodities price index and the two-year US Treasury yield; as further checks, the VIX and the ten-year yield.
+
+Changes are log changes times 100, close to percentage changes; positive means the dollar rose. The basket is the simple average of the seven. The sample is February 2006 to November 2026, 250 months; the commodity index ends there. Figures are on monthly averages unless they say month-end.
+
+"Explains" means the share of variance accounted for in an ordinary least squares regression (R squared): association, not cause. For co-movement, each currency's change is regressed on the explanation in question and the covariance of the leftovers is averaged across the 21 pairs; as a share of the raw figure, that is the "shared movement" left. Correlations overstate what is left, because the leftovers also have smaller swings. The dollar's move is removed first; entering the second factor first changes the split (see below). A t statistic above about 2 marks a result unlikely to be chance (those quoted are somewhat overstated; see Limits). Ranges in brackets are 95% ranges from a bootstrap that redraws six-month blocks of months 1,000 times.
+
+Findings
+A dollar rise of more than 2% against the majors comes with a 1.9% rise against the emerging-market basket
+
+Average monthly change of the dollar against seven emerging-market currencies (equal weights, log per cent), by size of its move against the euro, yen and pound. 250 months, February 2006 to November 2026.
+
+−1%
+0%
+1%
+2%
+−0.9%
+Falls over 2%
+−0.8%
+Falls 0.5% to 2%
++0.1%
+Within 0.5%
++0.8%
+Rises 0.5% to 2%
++1.9%
+Rises over 2%
+Source: Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 18 Dec 2026.
+Download the data (CSV)
+
+Sorted by the dollar's move against the majors, the months form a staircase. In the 18 months when the dollar fell more than 2%, it fell 0.9% against the basket; in the 70 when it moved less than 0.5% either way, the basket barely moved (0.1%). Across all months, a 1% rise in the dollar against the majors goes with a 0.56% rise against the basket. Rises pass through more than falls (0.50 against 0.31 per 1%), though the difference could be chance (t statistic 1.0).
+
+But the dollar explains a minority of the movement
+
+The dollar's move explains 28% of the basket's variance; financial stress 21%, commodity prices 24%, the two-year Treasury yield 0% and all four together 49%. The average correlation between pairs of the seven currencies is 0.50. If the denominator explanation were the whole story, removing the dollar's move would take the shared movement towards zero. On monthly averages it removes 32% of the average covariance (95% range 20% to 46%), leaving 68%, and the correlation goes to 0.39. With stress, commodity prices and yields removed as well, 44% is left.
+
+A second factor, shared with the Australian dollar
+The answer depends on the yardstick: 32% of the shared movement against the euro, yen and pound, 74% against the Australian dollar alone
+
+Share of the emerging-market basket's monthly variance explained, and share of the seven currencies' shared movement (average pairwise covariance) removed, when the dollar is measured against different advanced-economy currencies. February 2006 to November 2026.
+
+Variance explained
+Shared movement removed
+
+0%
+20%
+40%
+60%
+80%
+28%
+32%
+Euro, yen, pound:
+average
+36%
+41%
+Euro, yen, pound:
+separately
+42%
+48%
+Plus franc and
+krona
+48%
+56%
+Federal Reserve
+index of seven
+68%
+76%
+All seven
+separately
+64%
+74%
+Australian dollar
+alone
+Source: Federal Reserve Board G.5 exchange rates and advanced foreign economies dollar index via FRED; IDRS calculations. Fetched 18 Dec 2026.
+Download the data (CSV)
+
+The euro, yen and pound are a narrow yardstick, and the yen is the reason: used alone it removes 2% of the shared movement, while the euro and pound averaged remove 41%. Five advanced-economy currencies (euro, yen, pound, franc, krona), each allowed its own weight in the regression, remove 48%. So 32% is the lowest of the reasonable figures on monthly averages.
+
+Beyond that, the gain comes from two currencies: the Federal Reserve's index of seven, in which the Canadian dollar has 26% of the weight (2026 trade weights), removes 56%, and the Australian dollar alone 74%. Added to the five, it takes 48% to 75%.
+
+Is the Australian dollar simply a cleaner gauge of the dollar? A test takes the US dollar out. The Australian dollar's rate against the euro, yen and pound has no US dollar in it, so on that account it would be unrelated to the basket. Its correlation with the basket is 0.57, against 0.53 for the dollar's own move. Without the yen in either measure the two are 0.49 for the Australian dollar and 0.59 for the dollar. The New Zealand dollar, Norwegian krone and Canadian dollar give 0.48, 0.51 and 0.22; an average of all four against the majors adds 46 points of shared movement where the Australian dollar alone adds 43, so the second factor is not one currency's quirk.
+
+The dollar's move and the Australian dollar's rate together explain 66% of the basket's variance and remove 75% of the shared movement (the lead chart; 95% range 66% to 84%), against 56% for the dollar with stress, commodities and yields.
+
+Not every currency is equally exposed
+Currency	Move per 1% dollar move	Variance explained by the dollar	With the Australian dollar added
+South African rand	0.77	13%	44%
+South Korean won	0.71	25%	52%
+Brazilian real	0.67	9%	43%
+Malaysian ringgit	0.55	28%	44%
+Thai baht	0.49	23%	30%
+Taiwan dollar	0.41	30%	41%
+Indian rupee	0.28	8%	27%
+
+The second factor matters most for the rand and the real, but also for the won and the rupee, whose economies buy commodities; allowing for commodity prices leaves their link to the Australian dollar where it was (0.54 and 0.33 per 1%, against 0.52 and 0.31).
+
+Month-end rates, a wider basket and the order of entry
+2006 to 2026	Dollar	Dollar and AUD	AUD adds (points)
+7 currencies, averages	32%	75%	43
+7, month-end	48%	79%	31
+10 currencies	31%	73%	42
+Since 2020	Dollar	AUD adds (points)
+7 currencies, averages	58%	22
+7, month-end	67%	14
+10 currencies	54%	23
+
+Share of the shared movement (average covariance between pairs of currencies' monthly changes) removed by the dollar's move and by it with the Australian dollar's (AUD) rate, both against the euro, yen and pound; February 2006 to November 2026, and January 2020 to November 2026. The ten add the renminbi, lira and rupiah. Points added are differences of the rounded percentages shown. Download the table, which also has nine currencies without the lira.
+
+Monthly averages smooth the data. The basket's monthly change has a correlation of 0.37 with the previous month's on averages and 0.04 on month-end rates. On month-end rates the dollar's move removes 48% of the shared movement (95% range 36% to 59%) and the Australian dollar's rate adds 31 points (23 to 41). So the dollar's share is a third to a half, depending on how rates are sampled, and the second factor is most of what the dollar leaves on either basis (63% and 60%). Why the two bases differ is not tested here. Weighting each currency equally, by standardising its swings first, gives much the same split: 37% and 75%.
+
+The order matters too. Entered alone, the Australian dollar's rate removes 35% on averages and 42% on month-end rates, close to the dollar's 32% and 48%. Averaging the two orders gives the dollar 36% and the second factor 39% on averages, 42% and 37% on month-end rates: two factors of about equal weight, whichever basis is used.
+
+Since 2020 the month-end figures are less kind to the second factor: it adds 14 points, and 12 in the latest five years. On month-end rates it has added fewer than 15 points in 25 of the 191 five-year windows (differences of rounded shares), including every window ending from November 2024 on, and never fewer than 8 (the five years to March 2025). On monthly averages it has done so in 1 window, the five years to March 2025 (12 points).
+
+The wider basket changes little. The dollar's general move explains less of the lira's, rupiah's and renminbi's monthly variance (6%, 10% and 19%) than of most of the seven's. Over the whole period the ten-currency figures are within two points of the seven's; since 2020 the dollar's share is 54% rather than 58%.
+
+What changed after 2020
+The dollar alone accounts for 72% of the shared movement in the latest five years, against 32% in the five years to January 2011; the Australian dollar adds 22 points
+
+Monthly averages. Share of the seven currencies' shared movement (average pairwise covariance) removed by the dollar's move alone, and by it together with the Australian dollar's (AUD) rate, both against the euro, yen and pound. Five-year windows, plotted at the last month of each, January 2011 to November 2026.
+
+0%
+20%
+40%
+60%
+80%
+100%
+2011
+2013
+2015
+2017
+2019
+2021
+2023
+2026
+Dollar and AUD
+94%
+Dollar alone
+72%
+Source: Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 18 Dec 2026.
+Download the data (CSV)
+
+On monthly averages the dollar's move removed 24% of the shared movement in 2006 to 2019 and 72% in the latest five years (December 2021 to November 2026); the Australian dollar's rate added 51 and then 22 points. The dividing line at 2020 was set before these tests were run, and the rise shows on the five-currency yardstick too (46% to 62%).
+
+A simple correlation would miss the second factor: it has fallen from 0.79 to 0.15 between the first and latest windows, because the Australian dollar's rate now moves against the dollar's (-0.34). With the dollar's move held fixed it is 0.71 (t statistic 7.6).
+
+Since 2020 the dollar explains 66% of the Asian currencies' swings, up from 25%; for the real and the rand it is only 15%
+
+Share of the variance of each group's average monthly change against the dollar explained by the dollar's move alone, and together with the Australian dollar's rate, both against the euro, yen and pound. February 2006 to December 2019 and January 2020 to November 2026.
+
+Dollar alone
+Dollar and Australian dollar
+
+0%
+20%
+40%
+60%
+80%
+13%
+59%
+Real and rand, 2006 to 2019
+15%
+39%
+Real and rand, 2020 to 2026
+25%
+60%
+Five Asian currencies, 2006
+to 2019
+66%
+75%
+Five Asian currencies, 2020
+to 2026
+Source: Federal Reserve Board G.5 exchange rates via FRED; IDRS calculations. Fetched 18 Dec 2026.
+Download the data (CSV)
+
+The dollar's rise is concentrated in Asia, where the link to the yen changed: the Asian average's correlation with the dollar's move against the yen went from 0.07 to 0.69. The Australian dollar's rate added 46 and then 24 points to the variance explained for the real and the rand, 35 and then 9 for the Asian average. In Asia the dollar took its place; for the real and the rand nothing did (unexplained: 41% then 61%).
+
+The argument
+
+What follows is inference from the findings.
+
+Hypothesis. Besides the dollar, currencies sort along a second line: those that investors buy when confident and sell when cautious, and the rest. The Australian dollar, the real, the rand and, to a lesser degree, the Asian currencies sit on the same side of it.
+
+The Australian dollar's rate against the majors does move with gauges of caution (correlation 0.57 with the change in the VIX, 0.53 with financial stress, -0.47 with commodity prices), but they account for only 42% of its variance. The rest is not identified, so the hypothesis is not proven.
+
+This two-factor picture is close to one already in the academic literature, which describes a dollar factor and a second factor tied to global risk (Lustig, Roussanov and Verdelhan, 2011; Verdelhan, 2018). This piece does not test those models.
+
+Why Asia now moves with the yen is not settled. Since 2020 a one-point rise in the two-year Treasury yield has gone with a 1.70% rise of the dollar against the Asian average (t statistic 3.0), but against all three majors the sign turns (-0.91%, t -2.3), because the yen itself moves with US yields. A regional Asia-and-yen factor is a rival to the hypothesis above, but the yen's move against the euro and pound, added as a third factor, removes no further shared movement (0 points; -1 since 2020).
+
+Objections and replies
+
+The Australian dollar is the dollar by another name. This is the strongest objection. Its simple form, that the Australian dollar is a cleaner gauge, fails the check above. The subtler form is that the dollar's moves reach some currencies harder than others.
+
+If one factor with uneven reach drove everything, each currency's covariance with the Australian dollar's rate would stand in the same ratio to its covariance with the dollar's move. The ratio runs from 0.61 for the baht to 2.61 for the real. It is 2.30 for the real and rand together and 1.07 for the Asian five, a difference of 1.23 (95% range 0.55 to 2.19). With the yen left out of both measures the difference is 0.46 (0.15 to 0.93); on month-end rates it is 0.70 (0.33 to 1.23). Smaller each time, never zero.
+
+The real-and-rand grouping was set in the 17 December version of this piece; of the 21 ways of splitting the seven into two and five it gives the largest gap, and 11 of the 21 gaps are positive, so the test is weaker than its range suggests. The gap has stayed above zero in every five-year window (lowest 0.02, to May 2016), at 0.99 since 2020. One factor is not enough, and this gap is now the forward test.
+
+The second factor is fading away. Its size is: the 17 December version's line, the Australian dollar adding fewer than 15 points over 2027 to 2031 on averages, has been crossed once already in the past and is crossed now on month-end rates. But that line tests size, not the number of factors: a single factor measured with noise could still clear it. The ratio gap tests the number.
+
+Two crises drive everything. Without September 2008 to June 2009 and February to June 2020 (15 months), the dollar explains 26% instead of 28%, and the dollar with the Australian dollar's rate removes 68% of the shared movement instead of 75%.
+
+Seven currencies are not the emerging world. True; the ten-currency check above and the Mexican peso (eight currencies: 29% and 73%) give much the same split.
+
+Limits
+Averages and month-end rates give different splits, and neither is the true one: averages describe moves sustained over a month, month-end rates changes from one day to another a month later. The charts use averages; their t statistics are overstated, because successive months are related. Month-end rates are New York noon quotes, taken after the won, Taiwan dollar and rupee markets have closed at home.
+Five of the seven currencies are Asian, so the shift since 2020 is largely a statement about those five. In the ten-currency check the lira's and rupiah's dollar rates are the ECB's monthly average rates against the euro divided by its dollar rate, close to but not the same as the average of daily cross rates, and the renminbi was closely managed for much of the period.
+"Explains", "removes" and "accounts for" describe association throughout, not cause.
+The Australian dollar test shows a factor that is not the dollar's general move. It does not say what the factor is, and it is not special to Australia. Appetite for risk, commodity prices and China's business cycle all fit, and they are not separated here.
+Five-year windows overlap, so the date of the shift is approximate; the stress index and the VIX are built from US markets.
+Sources
+Board of Governors of the Federal Reserve System, G.5 Foreign Exchange Rates, monthly, via FRED: EXBZUS, EXSFUS, EXKOUS, EXINUS, EXMAUS, EXTHUS, EXTAUS, EXMXUS, EXUSEU, EXJPUS, EXUSUK, EXSZUS, EXSDUS, EXCAUS, EXUSAL, EXUSNZ, EXNOUS, EXCHUS; the daily series DEXBZUS, DEXSFUS, DEXKOUS, DEXINUS, DEXMAUS, DEXTHUS, DEXTAUS, DEXUSEU, DEXJPUS, DEXUSUK and DEXUSAL (H.10 release), taken at the last business day of each month; and the nominal dollar indices against advanced foreign economies, TWEXAFEGSMTH, and emerging-market economies, TWEXEMEGSMTH.
+Board of Governors of the Federal Reserve System, trade weights of the dollar indices.
+Board of Governors of the Federal Reserve System, H.15 Selected Interest Rates, via FRED: GS2, GS10.
+Federal Reserve Bank of Kansas City, Financial Stress Index, via FRED: KCFSI.
+Hanno Lustig, Nikolai Roussanov and Adrien Verdelhan, "Common Risk Factors in Currency Markets", Review of Financial Studies 24(11), 2011, doi:10.1093/rfs/hhr068; Adrien Verdelhan, "The Share of Systematic Variation in Bilateral Exchange Rates", Journal of Finance 73(1), 2018, doi:10.1111/jofi.12587. Cited for context; no figure here comes from them.
+International Monetary Fund, Global Price Index of All Commodities, via FRED: PALLFNFINDEXM.
+Chicago Board Options Exchange, Volatility Index and Emerging Markets ETF Volatility Index, monthly averages of daily closes, via FRED: VIXCLS, VXEEMCLS.
+European Central Bank, euro reference exchange rates, monthly averages: EXR.M.TRY.EUR.SP00.A, EXR.M.IDR.EUR.SP00.A, EXR.M.USD.EUR.SP00.A.
+Every file, with its link and the date it was fetched, is listed in SOURCES.md.
+Revision history
+18 December 2026: revised. Data to November 2026; checks on month-end rates, a ten-currency basket, the order of entry and a commodity bloc. On month-end rates the dollar's share is 48%, not 32%, so the claim says a third to a half. The forward test is now the ratio gap; the earlier line (15 points) tests size and is reported as crossed once on averages and now on month-end rates. Figures carried over moved by at most two points.
+17 December 2026: substantially revised. All data are now downloaded directly from the source; the 14 series transcribed for the first version were checked and every value matched the source as it stood when read. New tests: the Federal Reserve's advanced-economy dollar index and six more advanced-economy currencies as yardsticks, the Australian dollar's rate against the euro, yen and pound, the Mexican peso, the ten-year yield, the VIX and an emerging-market volatility index, five-year rolling windows, and bootstrap ranges. What changed in the argument: the dollar's share is now given as a third to just under half instead of a third to two-fifths, because a five-currency yardstick gives 48%; the hypothesis that the currencies share an emerging-market factor of their own did not survive, because the Australian dollar shares it; and the claim is now dated to 2006 to 2026, because the latest five years already meet the first version's disproof test for the dollar being the smaller part. The forward test is now on the second factor. The figures carried over from the first version are unchanged. The charts of variance explained, of sensitivity by currency and of correlations by period were replaced; their data files remain on the data page.
+16 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+How much of the fall in emerging-market currencies does the dollar explain?
+What does the Australian dollar have to do with emerging-market currencies?
+Recently revised
+Do countries with variable-rate mortgages feel rate rises faster?
+18 December, first published
+Is China now making what it used to import?
+18 December, first published
+Novo Nordisk: more patient-years, less money for each
+18 December, first published
+Data for this analysis
+Monthly changes, all series
+Feb 2006 to Nov 2026, CSV
+Month-end rates and the ten-currency basket
+CSV
+All 53 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of how much of the shared movement among seven emerging-market currencies is left after removing different explanations: the dollar's move, the dollar with stress, commodities and yields, and the dollar with the Australian dollar's rate. Shared movement left: Nothing 100%; Dollar v euro, yen, pound 68%; Dollar, stress, commodities, yields 44%; Dollar and Australian dollar 25%.
+Bar chart of the dollar's average monthly change against seven emerging-market currencies in five groups of months, sorted by the dollar's move against the euro, yen and pound. Dollar against the emerging-market basket: Falls over 2% −0.9%; Falls 0.5% to 2% −0.8%; Within 0.5% +0.1%; Rises 0.5% to 2% +0.8%; Rises over 2% +1.9%.
+Bar chart comparing six ways of measuring the dollar by how much of the emerging-market basket's variance each explains and how much shared movement each removes. Variance explained: Euro, yen, pound: average 28%; Euro, yen, pound: separately 36%; Plus franc and krona 42%; Federal Reserve index of seven 48%; All seven separately 68%; Australian dollar alone 64%. Shared movement removed: Euro, yen, pound: average 32%; Euro, yen, pound: separately 41%; Plus franc and krona 48%; Federal Reserve index of seven 56%; All seven separately 76%; Australian dollar alone 74%.
+Line chart of the share of shared movement among seven emerging-market currencies removed in rolling five-year windows by the dollar's move alone and by the dollar's move together with the Australian dollar's rate. Dollar alone: 32% in 2011-01, 72% in 2026-11; lowest 5% in 3 periods from 2016-09 to 2016-12, highest 72% in 4 periods from 2026-08 to 2026-11. Dollar and AUD: 87% in 2011-01, 94% in 2026-11; lowest 57% in 2015-12, highest 94% in 2026-11.
+Bar chart of the variance explained for two groups of currencies, the real and rand and five Asian currencies, in two periods, by the dollar's move alone and with the Australian dollar's rate added. Dollar alone: Real and rand, 2006 to 2019 13%; Real and rand, 2020 to 2026 15%; Five Asian currencies, 2006 to 2019 25%; Five Asian currencies, 2020 to 2026 66%. Dollar and Australian dollar: Real and rand, 2006 to 2019 59%; Real and rand, 2020 to 2026 39%; Five Asian currencies, 2006 to 2019 60%; Five Asian currencies, 2020 to 2026 75%.
