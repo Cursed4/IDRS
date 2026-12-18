@@ -1,4 +1,4 @@
-# Sources: Why have central banks been buying so much gold since 2022?
+# Sources: Have central banks really been buying more gold since 2022?
 
 Every raw file except `ext_wgc_estimates.csv` comes from the IMF's public data API (SDMX 2.1, `https://api.imf.org/external/sdmx/2.1`, no key), read on 18 December 2026 by `analysis/central-bank-gold/fetch.py`. `analysis/central-bank-gold/analyse.py` turns them into the derived files below.
 

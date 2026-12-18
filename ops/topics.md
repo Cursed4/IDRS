@@ -4,9 +4,13 @@
 (none)
 
 ## In progress
+- Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); see `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
 
 ## Analyses: queue
+- Raised by the gold piece (run 35): how much central-bank gold buying goes unreported, and whose? The industry estimate exceeded IMF-reported purchases by about 660 t a year in 2022–25 (81 t in 2010–21). Swiss and UK customs exports to China and China's customs gold imports (free: Swiss FOCBS/Comtrade) against PBoC-reported changes.
+- Raised by the gold piece (run 35): does Poland's gold buying follow its targets or the price? NBP raised its share target from 20% to 30% (October 2025) and set 700 t (January 2026) during a rally; it reached 700.3 t in November 2026. What it does next is a test.
+- Raised by the gold piece (run 35): did real interest rates stop explaining gold after 2022? US 10-year real yield (FRED DFII10) against the gold price, 2006–2026, with central-bank and ETF flows.
 - Back in the queue (run 25): is the world really trading less, or only trading fewer goods? From the owner's starting list; drafted as world-trade v1 to v14 and moved aside when that piece became a China question. What the drafts found: world exports plus imports of goods and services were 58.7% of world GDP in 2006–08 and 58.4% in 2022–24 (55.0 and 56.3 at constant prices); goods fell in dollars (49.0 to 46.2) and services rose; at constant prices the goods answer turns on Europe's UNCTAD unit-value indices, which its national accounts contradict. A short piece once Eurostat's goods volume indices settle the European question (see below). Code and findings in `_review/world-trade/v14` and git history.
 - Raised by world-trade (run 26): has China's factory-price deflation made foreign manufactures dear? The MUV index over China's export unit value rose 17.2% from 2019 to 2025 after falling 3.4% in 2013–19; expenditure switching against capability. MUV, WDI unit values, partners' export price indices.
 - Raised by world-trade (run 26): does China's import intensity fall when investment recovers? A test conditioned on fixed investment at constant prices (2016–18 is the last recovery on file); could become world-trade's forward test.
@@ -30,7 +34,6 @@
 - Raised by the lira piece (run 32): does a country's export response to its real exchange rate depend on what it sells? Pooled slopes for seven peers are a third of Turkey's, and four of seven single-country slopes are near zero; product mix (labour-intensive share) as the explanation, OECD and Comtrade data.
 - Who pays when central banks raise rates at the same time?
 - Do countries with variable-rate mortgages feel rate rises faster?
-- Why have central banks been buying so much gold since 2022?
 - Do remittances cushion a country when its currency falls?
 - (Done in the 17 Dec revision of the dollar piece: the dollar's share since 2020, by yardstick and by region.)
 - Raised by the dollar piece's revision: why have Asian currencies moved with the yen since 2020? (Correlation of the five-currency Asian average with the dollar-yen move: 0.07 in 2006 to 2019, 0.69 since.) Needs policy or short rates by country to build real rate gaps; the simple yield test was inconclusive.

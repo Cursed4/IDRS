@@ -66,3 +66,22 @@ Main points:
 - **Finance:** a fixed-dollar-budget rival explains about a third of the gradient (bands $1.06bn, $0.53bn, $0.35bn a month; correlation in dollars −0.41 pooled, −0.63 current run); in dollars reported buying rose ($17.6bn a year in 2010–21, $27.2bn in 2022–25).
 - **Tutor:** the title asks "why" and the page answers "did they?" and "how does China pace?"; retitle or add a section; runs are defined by the outcome.
 - **Designer:** two line-chart titles claim things the charts do not show (add labelled points); fold-out cuts numbers at 320px; premium chart should run to December's −13.8%; lead title too long on phones; band label "None" → "No change reported".
+
+## Round 4 (18 December 2026, run 35, v4)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.3 |
+| Fact-checker | 8.5 |
+| Editorial and visual designer | 8.0 |
+| **Average** | **7.80** |
+
+Not published (below 8.0, and wording mismatches). **Mismatches:** "November 2022 to October 2026 (74 months, seven … no change)" (74 and 7 are the three runs' totals); "exactly 30,000 ounces … in 4 months" (reports move in 10,000-ounce steps; 40,000 in September 2025 and January 2026); "the bank announced a decision" (WGC: the governor "indicated his intention", no time frame); dollar figures without their method; SOURCES.md title stale. About 120 figures and 765 IMF rows reproduced.
+
+Main points:
+- **Economist:** leg 2 may never trigger (43–75% within 36 months in simulations) and has no deadline; under the claim's own fitted line (15.5 − 0.62 × premium) China buys about 8 t at a 10–15% premium, so the 10 t line false-fails about 24%; a mean-reverting persistence rival fails leg 2 only 58% of the time; leg 1 tests only the steady plan. A placebo with premiums from other years gives none of 107 shifts reaching −0.69 (p about 0.002): the page undersells this. Pooled lead and lag peak at the same month: two smooth series. Ex-Russia and ex-lump, buying rose 71% (204 → 349). Turkey, Singapore, Qatar lean the same way monthly: "China's alone" is asserted.
+- **Finance:** "dear" is relative (level −0.25 to −0.38 within runs, +0.06 over all); needed rally for leg 2 about 29% ($4,934 in December); wants yuan-priced gold (FRED DEXCHUS), real yields (DFII10), customs data, a scatter chart.
+- **Tutor:** headline verbs say "bought" while the claim says "reports"; "no" is firmer than the data allow; leg 1 should apply within a run.
+- **Designer (8.0):** premium labels unmarked and colliding at 320px; band labels should carry 25 and 37 months; lead title 39 words.

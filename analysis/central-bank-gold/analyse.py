@@ -329,7 +329,7 @@ def fmt(v):
 def pc(v):
     v = r1(v)
     return "0.0%" if v == 0 else f"{'+' if v > 0 else '−'}{abs(v):.1f}%"
-tq = ["| Quarter | Price q/q | China | Poland | Turkey | Kazakh. and Uzbek. | All others |", "|---|---:|---:|---:|---:|---:|---:|"]
+tq = ["| Quarter | Price q/q | China | Poland | Turkey | Kaz.+Uzb. | Others |", "|---|---:|---:|---:|---:|---:|---:|"]
 for r in POST:
     tq.append(f"| {r['q'].replace('-', '\u00a0')} | {pc(r['chg'])} | {fmt(r['chn'])} | {fmt(r['pol'])} | {fmt(r['tur'])} | {fmt(r['mine'])} | {fmt(r['rest'] - r['pol'] - r['mine'])} |")
 V["table_quarters"] = "\n".join(tq)
@@ -535,5 +535,53 @@ put("chn_avg_run3", (G[("CHN", "2026-M10")] - G[("CHN", "2022-M10")]) / 48, 1)
 # reported buying in dollars (tonnes x yearly average price), 2010-21 and 2022-25 averages, US$ bn a year
 usd_y = lambda y: ysum(y, "all") * OZ * yavg(y) / 1e9
 put("usd_pre", sum(usd_y(y) for y in range(2010, 2022)) / 12, 1); put("usd_post", sum(usd_y(y) for y in range(2022, 2026)) / 4, 1)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v5: what leg 2 needs; the dear months by episode ----------
+S11 = sum(PRICE[mon(2026, m)] for m in range(1, 12))
+need = 1.10 * S11 / 10.9                     # December 2026 price that puts its premium at 10%
+put("need_dec", float(round(need)), 0); put("need_rally", 100 * (round(need) / round(PRICE["2026-M11"]) - 1), 0)
+dear = [r for r in RR if r["prem"] > 15]
+put("n_dear", len(dear)); put("n_dear_run3", len([r for r in dear if r["m"] >= "2022-M11"]))
+put("r_prepause", corr([r["prem"] for r in CROWS if r["m"] <= "2024-M04"], [r["buy"] for r in CROWS if r["m"] <= "2024-M04"]), 2)
+put("n_prepause", len([r for r in CROWS if r["m"] <= "2024-M04"]))
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+put("r_level_runs", corr([math.log(PRICE[PM[pidx[r["m"]] - 1]]) for r in RR], [r["buy"] for r in RR]), 2)
+put("r_level_all", corr([math.log(PRICE[PM[pidx[r["m"]] - 1]]) for r in ALLM], [r["buy"] for r in ALLM]), 2)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+
+# ---------- v5: placebo shifts, ex-Russia ex-2015-lump, 10,000-ounce steps, China against Poland ----------
+pl = []
+for k in range(6, 200):
+    if any(pidx[r["m"]] - 1 - k - 11 < 0 for r in RR):
+        break
+    pl.append(corr([premium(PM[pidx[r["m"]] - 1 - k]) for r in RR], [r["buy"] for r in RR]))
+pls = sorted(pl)
+put("pl_n", len(pl)); put("pl_kmax", 5 + len(pl)); put("pl_hit", len([c for c in pl if c <= corr([r["prem"] for r in RR], [r["buy"] for r in RR])]))
+put("pl_p05", pls[int(0.05 * len(pls))], 2); put("pl_p95", pls[int(0.95 * len(pls))], 2)
+exr_x = lambda ys: sum(ysum(y, "all") - ysum(y, "rus") for y in ys) / len(ys)
+put("exrus_pre_xlump", float(round((exr_x(range(2010, 2022)) * 12 - lump) / 12)), 0)
+put("exrus_rise_xlump", 100 * (round(exr_x(range(2022, 2026))) / round((exr_x(range(2010, 2022)) * 12 - lump) / 12) - 1), 0)
+steps = [(r["m"], round(r["buy"] * OZ)) for r in ALLM if "2025-M09" <= r["m"] <= "2026-M02"]
+assert [s for m, s in steps] == [40000, 30000, 30000, 30000, 40000, 30000], steps
+assert all(abs(G[("CHN", m)] * OZ / 10000 - round(G[("CHN", m)] * OZ / 10000)) < 0.01 for m in PM if "2022-M11" <= m <= "2026-M10")
+put("chn_lead_pol", float(round(BUY[0][0] - BUY[1][0])), 0)
+put("pol_y2024", float(round(ysum(2024, "pol"))), 0); put("pol_y2025", float(round(ysum(2025, "pol"))), 0)
+with open(OUT, "w") as f:
+    json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
+# sign reversals in runs 1 and 2 on short windows (3 or 6 months, lags 0-3)
+flips = []
+for i, (a, b) in enumerate(RUNS[:2], 1):
+    rs = [r for r in RR if a <= r["m"] <= b]
+    for w in (3, 6):
+        for lag in (0, 1, 2, 3):
+            c = corr([prem_w(r["m"], w, lag) for r in rs], [r["buy"] for r in rs])
+            if c > 0:
+                flips.append((i, w, lag, round(c, 2)))
+assert {f[0] for f in flips} == {2} and all(f[2] == 3 for f in flips), flips
+put("n_flips", len(flips)); put("flip_max", max(f[3] for f in flips), 2)
 with open(OUT, "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
