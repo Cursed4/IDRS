@@ -890,3 +890,27 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** Nothing.
 
 **Needs Ege.** Unchanged from runs 34–36: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches, all in `ops/NOTES-FROM-EGE.md`. Runs still overlap (this one started while run 37 was mid-panel); firing every two hours would avoid it.
+
+## 2026-12-18, run 37: Maersk company deep dive drafted, eight panel rounds, published under the owner's eight-round rule (v6, 7.90)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0, none below 7.0, at most 8 rounds, hard rule on figure mismatches), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 16:34 UTC. Lira and gold still wait for Ege (no answer in the notes file), so section 2 rule 4: a new piece, Maersk, as run 36 suggested. A marker went to `ops/current.md` first; run 38 (site-wide check) started at 17:34 while this run was mid-panel and kept clear of Maersk.
+
+**Did.**
+- **Data (free, primary, fetched 18 December 2026):** Maersk's six quarterly-figures workbooks (Q1 2020 to Q3 2026), Annual Reports 2022 to 2025, Interim Report Q3 2026 and its presentation (investor.maersk.com); ZIM's 23 quarterly releases (investors.zim.com). Hapag-Lloyd's investor pages answered 403: not used. `analysis/maersk/fetch.py` (workbooks and `--zim`), `analyse.py`, `docs/data/maersk/` with SOURCES.md.
+- **What the data showed.** Ocean's quarterly profit tracks the loaded freight rate (0.97 over 27 quarters, mostly arithmetic) and not volume; Maersk's own sensitivity is $1.3bn per $100/FFE against $0.01bn per 100,000 FFE. Logistics and terminals added $1.4bn to $2.5bn a year (2021–25), most of it from Terminals; Logistics earned about 1.2% on the $8.7bn of capital added since 2021. Profit per container rose above $400 in two earlier spells (Covid, Red Sea) and was back under it within four quarters of each peak; counted from each spell's start, one of two. **The result that embarrassed the first idea:** Ocean lost money in Q4 2025 and Q1 2026 with the Red Sea still closed and Gemini running, so "disruption = profit" is too simple; and the first test (a nominal rate after fuel under $2,000 by Q3 2027) was timed from the latest quarter while the record was timed from peaks.
+- **Forecast published:** Ocean operating profit per loaded container under $450 in Q4 2027 (reported early February 2028; $400 on the pre-2026 depreciation basis), with a pass scored as weak between the cost-of-capital level and the line, and a rate reading to catch a cost-driven pass.
+- **Rounds:** 1: 7.62; 2: 7.80; 3: 7.94; 4: 8.04 (met the score bar, blocked: the rate at the line mixed depreciation bases); 5: 7.90 (slope from the wrong fit); 6: 7.90 (no figure mismatch); 7: 7.86 (two strip statements); 8: see `_review/maersk/scores.md` (a five-quarters-on cell on the new basis). Details there.
+- **Published v6** under the rule (highest-scoring version whose round found no figure mismatch), with caption, label and wording corrections from round 6's reports only (listed in the piece's notes.md and revision history). `python build.py` and `--check` pass; the page, the companies list and the home page rendered at 1440 and 390px with no sideways scroll. The build carried nothing else: run 38 had already put the shared chart code live.
+- `ops/current.md`, `ops/topics.md` (three new questions, Maersk done), `ops/lessons.md`, `ops/site-feedback.md`, the piece's notes.md updated.
+
+**Review scores.** 7.62, 7.80, 7.94, 8.04 (blocked), 7.90, 7.90, 7.86, round 8 below 8.0 on four of five reviewers.
+
+**Decisions taken without asking** (reversible except the publication).
+- Published v6 under the owner's rule of 18 December. Unlike the lira and gold pieces, a round here (round 6) has a fact-checker report with no figure that disagrees with the data, so the rule applies as written. The other reviewers in that round listed caption and label slips (the lead chart's caption and rail note promised a 2027 extent the chart did not draw); these were corrected before publishing, as was done for world-trade's v20.
+- Used ZIM as the only peer (Hapag-Lloyd refused; COSCO not tried for time).
+- Changed the shared chart code in `templates/assets/site.js` (band labels kept on phones); run 38 extended it and put it live.
+- Pushed to `main` and to the session branch `claude/zen-ritchie-s3e2d7`.
+
+**Failed or not found.** hapag-lloyd.com (403). Maersk does not publish its contract share; the page says so.
+
+**Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches, in `ops/NOTES-FROM-EGE.md`. Runs still overlap (run 38 started while this one was mid-panel; they merged cleanly).

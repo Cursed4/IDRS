@@ -394,7 +394,7 @@ v["prun1"], v["prun2"], v["prun3"] = (f"{r_[0]} to {r_[-1]}" if len(r_) > 1 else
 for i, r_ in enumerate(pruns[:2], 1):
     pk = max(r_, key=lambda q: EPF[q])
     v[f"ppk{i}_q"], v[f"ppk{i}"] = pk, n0(EPF[pk])
-    for k_ in (2, 3, 4):
+    for k_ in (3, 4):
         q_ = QS[QS.index(pk) + k_]
         v[f"ppk{i}_plus{k_}_q"], v[f"ppk{i}_plus{k_}"] = q_, ("\u2212$" + n0(-EPF[q_])) if EPF[q_] < 0 else "$" + n0(EPF[q_])
 assert v["ppk1_q"] == "2022-Q3" and v["ppk2_q"] == "2024-Q3"
@@ -402,17 +402,12 @@ assert EPF[QS[QS.index("2022-Q3") + 4]] < OLDLINE and EPF[QS[QS.index("2024-Q3")
 assert EPF[QS[QS.index("2022-Q3") + 3]] >= OLDLINE and EPF[QS[QS.index("2024-Q3") + 2]] < OLDLINE  # Covid: not yet at three
 # base rate: every quarter at or above the line, and profit per container four quarters later
 base = []
-base5 = {}
 for q in QS:
     if EPF[q] >= L(q) and QS.index(q) + 4 < len(QS):
         q4 = QS[QS.index(q) + 4]
         base.append((q, EPF[q], q4, EPF[q4]))
-        if QS.index(q) + 5 < len(QS):
-            base5[q] = EPF[QS[QS.index(q) + 5]]
 v["base_n"] = str(len(base))
 v["base_below"] = str(sum(1 for b_ in base if b_[3] < L(b_[2])))
-v["base5_below"] = str(sum(1 for q, x in base5.items() if x < OLDLINE))
-v["base5_n"] = str(len(base5))
 after_peak = [b_ for b_ in base if b_[0] >= "2022-Q3"]
 v["base_after_n"] = str(len(after_peak))
 v["base_after_below"] = str(sum(1 for b_ in after_peak if b_[3] < L(b_[2])))
@@ -420,15 +415,11 @@ assert v["base_after_below"] == v["base_after_n"] == "6"
 before_peak = [b_ for b_ in base if b_[0] < "2022-Q3"]
 v["base_before_n"] = str(len(before_peak))
 v["base_before_below"] = str(sum(1 for b_ in before_peak if b_[3] < L(b_[2])))
-def usd(x):
-    return ("\u2212$" + n0(-x)) if x < 0 else "$" + n0(x)
-
-
-bt = ["| At or above $" + n0(OLDLINE) + " | $ per container | Four quarters on | Five quarters on |",
+bt = ["| Quarter at or above $" + n0(OLDLINE) + " | Profit per container | Four quarters later | Profit then |",
       "|---|---:|---:|---:|"]
 for q, e_, q4, e4 in base:
     pk_mark = " (peak)" if q in ("2022-Q3", "2024-Q3") else ""
-    bt.append(f"| {q[5:]} {q[:4]}{pk_mark} | ${n0(e_)} | {usd(e4)} | {usd(base5[q]) if q in base5 else chr(8211)} |")
+    bt.append(f"| {q[5:]} {q[:4]}{pk_mark} | ${n0(e_)} | {q4[5:]} {q4[:4]} | {'$' + n0(e4) if e4 >= 0 else chr(8722) + '$' + n0(-e4)} |")
 v["table_base"] = "\n".join(bt)
 write_csv("chart_base_rate.csv", ["quarter_at_or_above_line", "ocean_ebit_per_ffe_usd", "four_quarters_later",
                                    "ocean_ebit_per_ffe_four_quarters_later_usd"],
@@ -465,12 +456,6 @@ v["slope_old"] = f"{bo:.2f}"
 res_o = [epf_old[q] - (ao + bo * rate[q]) for q in Qf]
 v["be_old_sd"], v["be_old_max"] = n0(st.pstdev(res_o)), n0(max(abs(x) for x in res_o))
 v["rate_at_line"] = n0((OLDLINE - ao) / bo)   # $400 on the earlier basis = $450 on the 2026 basis
-ral = []
-for y0 in ("2020", "2021", "2022", "2023", "2024"):
-    Qy = [q for q in QS if q >= y0 + "-Q1"]
-    a_, b_ = ols([rate[q] for q in Qy], [epf_old[q] for q in Qy])
-    ral.append((OLDLINE - a_) / b_)
-v["ral_min"], v["ral_max"] = n0(round(min(ral), -1)), n0(round(max(ral), -1))
 # Maersk's own after-tax ROIC
 v["roic_mae_2025"] = f"{100 * ser('Group', 'Return on invested capital after tax')['2025-Q4']:.1f}"
 v["roic_mae_ltm"] = f"{100 * ser('Group', 'Return on invested capital after tax')['2026-Q3']:.1f}"
@@ -499,7 +484,7 @@ def _qq(y):
     return f"{100 * (b_ / a_ - 1):+.0f}% in {y}".replace("-", "\u2212")
 
 
-v["q3q4_hist"] = ", ".join(_qq(y) for y in ("2020", "2021", "2022", "2023", "2024", "2025"))
+v["q3q4_hist"] = ", ".join(_qq(y) for y in ("2021", "2022", "2023", "2024", "2025"))
 v["q4_lo_m"] = n0(rep["guid_nov_ebit_lo"] * 1000 - u9)
 v["q4_hi_m"] = n0(rep["guid_nov_ebit_hi"] * 1000 - u9)
 v["q4_mid_m"] = n0((rep["guid_nov_ebit_lo"] + rep["guid_nov_ebit_hi"]) * 500 - u9)
@@ -519,19 +504,6 @@ coc = rep["disc_rate_ocean_pretax_2025"] / 100 * ser("Ocean", "Invested capital"
 v["coc_ffe"] = n0(coc)
 v["coc_ffe_new"] = n0(round(coc + dep_ffe, -1))
 v["oc_ic_26q3"] = b1(ser("Ocean", "Invested capital")["2026-Q3"])
-# the same on average 2025 invested capital (end-2024 and end-2025), the year whose volumes are used
-oic = ser("Ocean", "Invested capital")
-coc25 = rep["disc_rate_ocean_pretax_2025"] / 100 * (oic["2024-Q4"] + oic["2025-Q4"]) / 2 * 1e6 / (yr(vol, "2025") * 1000)
-v["coc_ffe"] = n0(coc25)
-v["coc_ffe_new"] = n0(round(coc25 + dep_ffe, -1))
-v["oc_ic_25avg"] = b1((oic["2024-Q4"] + oic["2025-Q4"]) / 2)
-# Terminals' rise since 2021 without the 2025 reversal
-v["te_rise_ex"] = f"{100 * ((yr(te_ebit, '2025') - rep['te_reversal_q3_2025']) / yr(te_ebit, '2021') - 1):.0f}"
-# Logistics: amortisation in 2024 (EBITA less EBIT), the last year the workbooks give EBITA
-ebita = ser("Logistics & Services", "Profit after depreciation and impairment losses, before amortisations")
-v["ls_ebita_2024"] = n0(yr(ebita, "2024"))
-v["ls_amort_2024"] = n0(yr(ebita, "2024") - yr(ls_ebit, "2024"))
-v["lease_int_2025"] = n0(rep["lease_interest_paid_2025"])
 # operated fleet capacity (TEU) per loaded FFE in the quarter: higher when ships are tied up
 cpf = {q: cap[q] / vol[q] for q in QS if q in cap}
 v["cpf_26q3"], v["cpf_25q3"] = f"{cpf['2026-Q3']:.3f}", f"{cpf['2025-Q3']:.3f}"
@@ -609,9 +581,6 @@ v["sens_vol_1pct"] = f"{rep['sens_vol_bn'] / (100000 / (yr(vol, '2025') * 1000) 
 v["sens_rate_pct"] = f"{100 * 100 / rate25:.1f}"
 v["sens_vol_pct"] = f"{100 * 100000 / (yr(vol, '2025') * 1000):.1f}"
 v["util"] = n0(rep["utilisation_q3_2026"])
-v["dem_lo"], v["dem_hi"], v["dem_26"] = n0(rep["demand_growth_q3_2026_lo"]), n0(rep["demand_growth_q3_2026_hi"]), n0(rep["demand_growth_2026_guid"])
-v["gem_rel"] = n0(rep["gemini_reliability_2025"])
-v["ew_yoy"] = f"{100 * (rep["ew_rate_q3_2026"] / rep["ew_rate_q3_2025"] - 1):.0f}"; v["ew_26"], v["ew_25"] = n0(rep["ew_rate_q3_2026"]), n0(rep["ew_rate_q3_2025"])
 v["rating_moodys"], v["rating_sp"] = rep["rating_moodys"].split(" (")[0], rep["rating_sp"].split(" (")[0]
 v["q4_mid"] = f"{(rep['guid_nov_ebit_lo'] + rep['guid_nov_ebit_hi']) / 2 - u9 / 1000:.1f}"
 # guidance path and balance sheet
@@ -642,11 +611,6 @@ v["deliveries_2025"] = f"{rep['industry_deliveries_2025_m_teu']:.1f}"
 with open(os.path.join(DATA, "zim_quarterly.csv"), newline="", encoding="utf-8") as f:
     zim = {r["quarter"]: r for r in csv.DictReader(f)}
 zr = {q: float(zim[q]["avg_freight_rate_usd_per_teu"]) for q in QZ}
-zr_all = zr
-# ZIM and Maersk in Q3 2026 against their Red Sea peaks (Q3 2024)
-v["zim_rs_peak"], v["mae_rs_peak"] = n0(zr_all["2024-Q3"]), n0(rate["2024-Q3"])
-v["rate_26q3"] = n0(rate["2026-Q3"])
-
 zrows = []
 for q in QZ:
     zrows.append([q, f"{100 * rate[q] / rate['2021-Q1']:.0f}", f"{100 * zr[q] / zr['2021-Q1']:.0f}"])

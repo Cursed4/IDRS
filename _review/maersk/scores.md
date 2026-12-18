@@ -62,3 +62,13 @@ Tutor 8.2, finance 8.1, economist 7.0, fact-checker 8.4, designer 7.6.
 - Tutor: strip reply weaker than the page's evidence; state even odds plainly.
 - Designer: lead chart does not show the test quarter; "The view" five screens after one chart; caption carries data.
 - v8 (last round): strip rewritten (even odds stated; Red Sea case as the lean; contract lag with SCFI against Maersk's average; route mix via East-West +65%; early warning a first-half 2027 rate above $3,287); scoring on volumes and the rate (range by fit start), with Hormuz/Red Sea/congestion recorded; floor on the test's basis ($290); 2020 and 2021 Q4s; analogy caveat; five-quarter column in the record table; typed figures moved into the data file.
+
+## Round 8 (run 37): v8, the last round
+Tutor 7.8, finance 8.1, economist 7.6, designer 7.6, fact-checker: see below.
+- Tutor and finance: figure mismatch in the record table: the "five quarters on" cell for Q4 2024 (−$60) is Q1 2026 on the new depreciation basis, while the table says the old basis (about −$113). So v8 cannot be published whatever the fact-checker finds, and no average from these four scores and any fact-checker score can exceed v6's 7.90 cleanly.
+- Economist: the scoring rule still cannot separate release from fleet absorption (the Red Sea fade was absorption, with 10% and 7.2% fleet growth); score on mechanism markers (capacity per loaded FFE, idle fleet); P(pass) under AR(1) simulation 30% to 71% by fit start; the slope since 2023 (0.77) is low against fits from 2021 or 2022 (about 1.0).
+- Finance: ZIM's EBIT per TEU is in the cached releases (profit, not only rates); exclude gains on sale from the test; tie the capex step-up to free cash flow and payouts.
+- Designer: the lead chart still lacks the test quarter; "The view" about 1,800 words; tables as prose.
+
+## Outcome
+All eight rounds used. Published **v6** (round 6, 7.90), the highest-scoring version whose round found no figure that disagrees with the data, with caption, label and wording corrections from round 6's reports only (see the piece's notes.md).

@@ -109,11 +109,17 @@
 - Raised by the lira piece (run 34): has Turkish clothing supply shrunk? A common loss of about 28% across six-digit lines whatever the price did. Turkish industrial production for NACE 14 (Eurostat sts_inpr_a, geo=TR) and employment would test it directly, free.
 - Raised by the lira piece (run 34): how large are trade elasticities when measured line by line? Turkey's EU clothing record gives 0.16–1.37 a year; line-level slopes corrected for unit-value noise could be a method note for the site.
 
+- Raised by Maersk (run 37): do container contract rates lag spot rates, and by how much? Maersk's average loaded rate rose 46% on the year in Q3 2026 while the SCFI spot index rose 130% (its East–West rate 65%); ZIM's rate peaked two quarters before Maersk's in 2022 but not in 2024. Carriers' own rates by lane (Maersk, ZIM, COSCO) against the SCFI where a free primary copy exists.
+- Raised by Maersk (run 37): has Maersk's logistics build-out earned its cost of capital? Logistics & Services operating profit rose $106m from 2021 to 2025 while its invested capital rose $8.7bn (about 1.2%, against a 9.3% pre-tax discount rate); from the 2023 trough +$283m on $1.0bn. Listed forwarders' own reports (DSV, Kuehne+Nagel) for returns on acquired capital.
+- Raised by Maersk (run 37): what releases a container-shipping squeeze, new ships or freed ships? Both earlier fades came with 8–10% fleet growth; 2026's squeeze came with 5.1%. Maersk's operated capacity per loaded container (1.355 in Q3 2025, 1.396 in Q3 2026; 1.290 in Q3 2021, 1.425 in Q3 2022; capacity is TEU, volume FFE) and its utilisation as markers.
+
 ## Companies: queue
-- Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines
+- Nubank, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines (Maersk done, run 37)
+- Hapag-Lloyd's investor pages refuse the shell (403); ZIM's do not. COSCO Shipping Holdings (hkexnews.hk and en.coscoshipping.com answered 200 on 18 December 2026) could give a second carrier for a profit-per-unit comparison.
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-18 company: Maersk (`maersk`), published under the owner's eight-round rule with v6 (panel average 7.90, the highest-scoring version whose round found no figure mismatch; bar 8.0 not reached in eight rounds).
 - 2026-12-18 analysis: Is China now making what it used to import? (`world-trade`), published under the owner's 20-round rule with v20 (panel average 8.02; bar 9.0 not reached in twenty rounds).
 - 2026-12-17 company: ASML (`asml`), published under the owner's 20-round rule with v18 (panel average 8.12; bar 9.0 not reached in twenty rounds).
 - 2026-12-16 analysis: When the dollar strengthens, why do emerging-market currencies fall together? (`dollar-and-em-currencies`) Substantially revised 2026-12-17.

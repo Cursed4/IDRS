@@ -18,3 +18,12 @@ Started run 37 (18 December 2026). Status: draft. Panel rounds under the owner's
 - 2026 EBIT includes about $700m lower depreciation (ship lives 20 → 25 years).
 - Terminals' 2025 EBIT includes a concession impairment reversal (amount not found in the Q3 2026 report).
 - Dated follow-ups: Maersk FY2026 annual report (early February 2027: Q4 2026 rate and bunker, 2027 guidance); Q1 2027 (May 2027); the test reads the Q3 2027 interim report (early November 2027).
+
+## Publication (run 37, 18 December 2026)
+- Eight panel rounds (owner's rule: bar 8.0, none below 7.0, at most 8 rounds; hard rule on figure mismatches): 7.62, 7.80, 7.94, 8.04, 7.90, 7.90, 7.86 and round 8 (see `_review/maersk/scores.md`). Round 4 met the score bar but its fact-checker found a figure that mixed depreciation bases (blocked). No other round met the bar.
+- **Published under the eight-round rule: v6** (round 6, average 7.90; its fact-checker found no figure that disagrees with the data). Corrections made before publishing, from round 6's own reports, wording and labels only: the lead chart's caption and the rail note no longer say the line runs to Q4 2027 (the chart ends at Q3 2026); "−216%" replaced by the amounts; the November fuel sensitivity is per tonne of fuel-oil equivalent; the $46m Terminals impairment named beside the $108m reversal; the date of Ocean's invested capital in the cost-of-capital sentence; "up to about $53" now "about $53 on average"; the mix chart's caption labels its 2021–25 series; SOURCES.md documents the $320 step. No new material.
+- v7 and v8 (in `_review/maersk/`) are stronger on the argument (even odds stated in the strip, contract lag with the East–West rate, a pass scored on volumes and the rate) but each round found a mismatch; use v8 as the start of the first improvement (its analysis script is saved as `_review/maersk/v8/analyse.py`).
+
+## Open issues
+- Round 8's points: score the test on the mechanism (capacity per loaded FFE, idle fleet), exclude gains on sale from the test reading, ZIM EBIT per TEU beside Maersk's Ocean EBIT per FFE, Q3 2027 as a second reading, the 2027 contract round (Asia–Europe in January, Transpacific in May).
+- Readers' most common complaint: "The view" is long and dense after one chart; designers asked for the test quarter on the lead chart and a rate-against-profit chart.

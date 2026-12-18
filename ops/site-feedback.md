@@ -436,3 +436,8 @@ Asked for by more than one reviewer (rounds 13 and 14):
 - **Footer "every figure links to its source": changed** to "Every chart names its source, and every dataset can be downloaded." The fixed line on AI tools is unchanged.
 - **Method page:** "Checks before publication" now describes the five-reviewer gate, the 8.0 bar, the round limit and the hard rule (it still described two reviewers).
 - **Not changed, with reason:** source line and CSV link on one line or two (the approved design lets them share a line when the source is short); interval whiskers on estimate bars, a shared bracket or average-line annotation, point labels on line points or band edges, and "%" on desktop two-series bar labels (new chart features; take them up when a piece needs one); tables of four short columns at 884px and the 320px fold-out tables (asked for by the designer only); density and h3-above-chart (writing rules, already in `ops/lessons.md`).
+
+## Maersk rounds 4 to 8 (run 37)
+- Designers (rounds 5-8): long "view" sections after a single chart read as a methods appendix; tables written as prose (sensitivities, quarter-on-quarter changes) would read faster as small tables; record tables should mark the cells the text counts; the five-year table's year columns are unevenly spaced and the 9M table is narrower than the five-year table (equal-width numeric columns site-wide would fix both).
+- Tutors (rounds 6-8): "rigorous and reproducible, but written for a referee rather than a reader"; define technical terms (impairment, pre-tax discount rate, root-mean-square) in a clause at first use.
+- Finance (every round): peer comparisons on rates only are thin; profit per unit across carriers is what a sector reader expects.
