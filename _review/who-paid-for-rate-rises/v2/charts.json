@@ -1,0 +1,221 @@
+{
+ "lead": "lead",
+ "charts": [
+  {
+   "id": "lead",
+   "type": "line",
+   "title": "In the fixed-rate countries banks’ margin on firms widened {{v:rob_nfc_lo01_abs}} points during the rises; on households it narrowed {{v:rob_hh_lo01_abs}}, then widened {{v:rob_hh_lo12_abs}} during the cuts",
+   "sub": "Banks’ margin on customer business: average rate on outstanding loans less average rate on deposits, percentage points, monthly, January 2019 to {{v:last_month}}. Fixed-rate countries ({{v:lo_names}}): household and firm business separately; variable-rate countries ({{v:hi_names}}): all customers. Simple averages of countries.",
+   "source": "ECB, MFI interest rate statistics (MIR), balance sheet items (BSI), risk assessment indicators (RAI: SVLHPHH) and key interest rates (FM: DFR); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart of banks’ margin on customer business: variable-rate countries (all customers) and fixed-rate countries (households and firms separately), January 2019 to {{v:last_month}}.",
+   "file": "chart_lead_sectors.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "fixed_rate_countries_households",
+     "name": "Fixed-rate countries, households"
+    },
+    {
+     "col": "fixed_rate_countries_firms",
+     "name": "Fixed-rate countries, firms"
+    },
+    {
+     "col": "variable_rate_countries_all",
+     "name": "Variable-rate countries, all"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": ""
+   },
+   "bands": [
+    {
+     "from": "2022-06",
+     "to": "2024-05",
+     "figLabel": "fixed-rate firms",
+     "figShort": "rises",
+     "fig": "{{v:rob_nfc_lo01}} pts",
+     "label": "Rises (June 2022 to May 2024)",
+     "labelShort": "Rises"
+    },
+    {
+     "from": "2024-05",
+     "to": "2026-05",
+     "figLabel": "fixed-rate households",
+     "figShort": "cuts",
+     "fig": "{{v:rob_hh_lo12}} pts",
+     "label": "Cuts (May 2024 to May 2026)",
+     "labelShort": "Cuts"
+    }
+   ]
+  },
+  {
+   "id": "groups",
+   "type": "line",
+   "title": "Where loans float, the margin widened {{v:hi_spread_d01_abs}} points during the rises and narrowed {{v:hi_spread_d12_abs}} in the cuts; where mortgages are fixed, it widened {{v:lo_spread_d12_abs}} in the cuts",
+   "sub": "Average rate on banks’ outstanding loans to households and firms less the average rate on their deposits, each rounded to two decimals, percentage points, monthly, January 2019 to {{v:last_month}}. Group lines: simple average of countries; euro area: the ECB’s aggregate.",
+   "source": "ECB, MFI interest rate statistics (MIR), balance sheet items (BSI), risk assessment indicators (RAI: SVLHPHH) and key interest rates (FM: DFR); IDRS calculations. Read 18 Dec 2026. Variable-rate countries: {{v:hi_names}}; fixed-rate: {{v:lo_names}}.",
+   "alt": "Line chart of banks’ margin on customer business (loan rate less deposit rate) in variable-rate and fixed-rate euro countries and the euro area, January 2019 to {{v:last_month}}.",
+   "file": "chart_lead_spread.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "variable_rate_countries",
+     "name": "Variable-rate countries"
+    },
+    {
+     "col": "fixed_rate_countries",
+     "name": "Fixed-rate countries"
+    },
+    {
+     "col": "euro_area",
+     "name": "Euro area"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": ""
+   },
+   "bands": [
+    {
+     "from": "2022-06",
+     "to": "2024-05",
+     "label": "Rises (June 2022 to May 2024)",
+     "labelShort": "Rises"
+    },
+    {
+     "from": "2024-05",
+     "to": "2026-05",
+     "label": "Cuts (May 2024 to May 2026)",
+     "labelShort": "Cuts"
+    }
+   ]
+  },
+  {
+   "id": "countries",
+   "type": "bar",
+   "title": "The margin widened during the rises in all {{v:hi_n}} variable-rate countries and narrowed in the cuts; it widened during the cuts in all {{v:lo_n}} fixed-rate ones",
+   "sub": "Change in banks’ margin on customer business (loan rate less deposit rate), percentage points: during the rises (June 2022 to May 2024) and the cuts (May 2024 to May 2026). Countries ordered by the share of variable-rate loans in new mortgages, series start to 2021, in brackets; Finland to Estonia form the variable-rate group, the Netherlands to France the fixed-rate group. Group figures elsewhere on the page are computed from group-average rates, so they can differ by 0.01 from the average of these bars.",
+   "source": "ECB, MIR, BSI and RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Bar chart of the change in banks’ customer margin in 18 euro countries during the rises and the cuts.",
+   "file": "chart_countries.csv",
+   "x": "country",
+   "xm": "short",
+   "series": [
+    {
+     "col": "change_rises_pp",
+     "name": "During the rises"
+    },
+    {
+     "col": "change_cuts_pp",
+     "name": "During the cuts"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   }
+  },
+  {
+   "id": "flows",
+   "type": "line",
+   "title": "Euro-area banks’ net interest from customers rose by €{{v:ea_net_d01}}bn a year (annual rate) during the rises and by a further €{{v:ea_net_d12}}bn during the cuts",
+   "sub": "Interest on outstanding customer loans and deposits at each month’s rates and stocks, € billion a year, euro area, monthly, January 2019 to {{v:last_month}}; net is the difference of the two rounded figures.",
+   "source": "ECB, MIR and BSI (euro-area aggregates); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart of euro-area banks’ annualised interest charged on customer loans, paid on customer deposits, and the difference, January 2019 to {{v:last_month}}.",
+   "file": "chart_flows.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "loan_interest_eur_bn",
+     "name": "Charged on loans"
+    },
+    {
+     "col": "net_eur_bn",
+     "name": "Net"
+    },
+    {
+     "col": "deposit_interest_eur_bn",
+     "name": "Paid on deposits"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "prefix": "€",
+    "suffix": "bn"
+   },
+   "bands": [
+    {
+     "from": "2022-06",
+     "to": "2024-05",
+     "label": "Rises",
+     "labelShort": "Rises"
+    },
+    {
+     "from": "2024-05",
+     "to": "2026-05",
+     "label": "Cuts",
+     "labelShort": "Cuts"
+    }
+   ]
+  }
+ ],
+ "spark": {
+  "file": "chart_lead_sectors.csv",
+  "x": "month",
+  "col": "fixed_rate_countries_households",
+  "name": "Banks’ margin on households, fixed-rate countries, pts",
+  "fmt": {
+   "dec": 2,
+   "suffix": ""
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_lead_sectors.csv",
+   "label": "Banks’ margin on households and firms, fixed-rate countries; all customers, variable-rate countries",
+   "note": "monthly, 2019 to 2026, CSV"
+  },
+  {
+   "file": "chart_lead_spread.csv",
+   "label": "Banks’ customer margin by group and for the euro area",
+   "note": "monthly, 2019 to 2026, CSV"
+  },
+  {
+   "file": "table_account.csv",
+   "label": "Euro account: interest charged, paid, kept and paid by the Eurosystem",
+   "note": "four dates, CSV"
+  },
+  {
+   "file": "table_countries.csv",
+   "label": "Every country: variable share, margin at four dates, changes, deposits over loans",
+   "note": "18 countries, CSV"
+  },
+  {
+   "file": "table_robustness.csv",
+   "label": "The group changes under other measures, weights and dates",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_countries.csv",
+   "label": "Change in the margin by country, rises and cuts",
+   "note": "18 countries, CSV"
+  },
+  {
+   "file": "chart_flows.csv",
+   "label": "Euro-area interest on customer loans and deposits, € billion a year",
+   "note": "monthly, 2019 to 2026, CSV"
+  },
+  {
+   "file": "raw_ecb_mir_rates.csv",
+   "label": "Raw: ECB interest rates by country (MIR)",
+   "note": "monthly, 2003 to 2026, CSV"
+  },
+  {
+   "file": "raw_ecb_bsi_stocks.csv",
+   "label": "Raw: ECB loan and deposit stocks by country (BSI)",
+   "note": "monthly, 2003 to 2026, CSV"
+  }
+ ]
+}

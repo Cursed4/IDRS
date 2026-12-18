@@ -12,6 +12,9 @@ Writes, in docs/data/who-paid-for-rate-rises/ (long format: series, country, per
                           purchase (A2C), for consumption and other purposes (A2N) and for corporations (A2I).
   raw_ecb_bsi_stocks.csv  ECB balance sheet items (BSI): stocks held by MFIs excluding the Eurosystem with euro-area
                           residents, all currencies, EUR millions, end of month: the same loan and deposit categories.
+  raw_ecb_mir_volumes.csv euro-area volumes of new loans (MIR, EUR millions a month): to non-financial corporations
+                          other than revolving loans and overdrafts (A2A) and to households for house purchase (A2C),
+                          in total and at a floating rate or fixed for up to one year (F).
   raw_ecb_variable_share.csv  ECB risk assessment indicators (RAI, SVLHPHH): share of variable-rate loans (floating or
                           fixed for up to one year) in new loans for house purchase, per cent, monthly.
   raw_ecb_dfr.csv         ECB deposit facility rate, the dates on which it changed (dataset FM, daily series).
@@ -63,6 +66,9 @@ BSI = [
     ("dep_nfc_overnight", "M.{cc}.N.A.L21.A.1.U2.2240.Z01.E"),
     ("dep_nfc_agreed", "M.{cc}.N.A.L22.A.1.U2.2240.Z01.E"),
 ]
+# Euro-area volumes of new loans, total and floating or fixed for up to a year (published for the euro area only)
+VOL = [("vol_nfc_total", "M.U2.B.A2A.A.B.A.2240.EUR.N"), ("vol_nfc_float", "M.U2.B.A2A.F.B.A.2240.EUR.N"),
+       ("vol_house_total", "M.U2.B.A2C.A.B.A.2250.EUR.N"), ("vol_house_float", "M.U2.B.A2C.F.B.A.2250.EUR.N")]
 RAI = [("variable_share_new", "M.{cc}.SVLHPHH.EUR.MIR.Z")]
 DFR = "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=1999-01-01"
 ILM = [("deposit_facility", "W.U2.C.L020200.U2.EUR"), ("current_accounts", "W.U2.C.L020100.U2.EUR")]
@@ -106,6 +112,8 @@ def main(only):
         write("raw_ecb_mir_rates.csv", pull("MIR", MIR, "2003-01"))
     if not only or "--bsi" in only:
         write("raw_ecb_bsi_stocks.csv", pull("BSI", BSI, "2003-01"))
+    if not only or "--vol" in only:
+        write("raw_ecb_mir_volumes.csv", pull("MIR", VOL, "2003-01", cc=""))
     if not only or "--rai" in only:
         write("raw_ecb_variable_share.csv", pull("RAI", RAI, "2003-01"))
     if not only or "--dfr" in only:

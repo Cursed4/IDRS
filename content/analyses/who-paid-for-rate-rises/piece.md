@@ -1,15 +1,15 @@
 ---
 title: Who paid for the euro area’s rate rises: borrowers, savers or banks?
 topic: Banking
-standfirst: Savers everywhere got about a quarter of the ECB’s rise. Where loans float, borrowers paid at once and banks’ margin widened in 2022–24; where loans are fixed, the margin widened only once the ECB was cutting, as cheap old loans were replaced.
-summary: Banks’ margin on their customer business (loan rate less deposit rate) widened {{v:hi_spread_d01_abs}} points during the ECB’s rises in six variable-rate euro countries and {{v:lo_spread_d01_abs}} in five fixed-rate ones; during the cuts it narrowed {{v:hi_spread_d12_abs}} in the first group and widened {{v:lo_spread_d12_abs}} in the second.
-description: ECB interest-rate and balance-sheet data for 18 euro countries show that banks’ margin over their customers widened when loans repriced, not when the ECB moved: at once where loans are variable, and only during the 2024–25 cuts where they are fixed.
-claim: Banks’ margin over their customers widens when their loans reprice, not when the ECB moves. In the fixed-rate countries it widened during the cuts, and it will keep widening into 2027 while old loans still cost less than new ones.
-evidence: Loan rate less deposit rate, June 2022 to May 2024 (the rises): **{{v:hi_spread_d01}} points** in six variable-rate countries, **{{v:lo_spread_d01}}** in five fixed-rate ones. May 2024 to May 2026 (the cuts): **{{v:hi_spread_d12}}** and **{{v:lo_spread_d12}}**.
-objection: This is just the end of the negative-rate squeeze: margins were bound to recover once rates rose.
-reply: Then the margin would follow the ECB’s rate. At the same 2.00%, the fixed-rate group’s was {{v:lo_same_diff_abs}} points wider in 2025–26 than in January 2023; the variable-rate group’s {{v:hi_same_diff_abs}} narrower.
-disproof: The fixed-rate group’s margin in October 2027 (published December 2027) is **no higher than its {{v:lo_spread_p3}}%** of October 2026. A model of the past {{v:lo_model_n}} years forecasts **{{v:lo_forecast}}**.
-disproof_short: The fixed-rate countries’ margin on customer business in October 2027 no higher than its {{v:lo_spread_p3}}% of October 2026.
+standfirst: Borrowers paid €{{v:acct_li_01_abs}}bn a year more by 2024 and savers received €{{v:acct_di_01_abs}}bn of it; banks kept the rest, and the ECB paid them more again on their reserves. Banks’ margin moved when each loan book repriced, and on fixed-rate mortgages that is still happening.
+summary: Banks’ margin on household business in the five fixed-rate euro countries narrowed {{v:rob_hh_lo01_abs}} points during the ECB’s rises and widened {{v:rob_hh_lo12_abs}} during the cuts, while their margin on firms, whose loans mostly float, widened {{v:rob_nfc_lo01_abs}} during the rises.
+description: ECB data for 18 euro countries: of the extra interest borrowers paid after the 2022–23 rises, savers received about three-quarters and banks kept the rest; banks’ margin over customers moved when each loan book repriced, and on fixed-rate mortgages it is still widening.
+claim: Banks’ margin over customers follows the repricing of each loan book. In the fixed-rate countries, mortgages fixed at low rates are still being replaced while deposit rates track the ECB, so the margin on household business will keep widening into 2027.
+evidence: Fixed-rate countries, households: **{{v:rob_hh_lo01}} points** in the rises, **{{v:rob_hh_lo12}}** in the cuts. Firms (loans mostly floating): **{{v:rob_nfc_lo01}}** and **{{v:rob_nfc_lo12}}**. Variable-rate countries, all customers: **{{v:hi_spread_d01}}** and **{{v:hi_spread_d12}}**.
+objection: In the cuts the fixed-rate group’s loan rate did not move; deposit rates fell. Savers paid, not borrowers.
+reply: Its loan rate held only because mortgage rates kept rising ({{v:lo_house_rate_d12}}) while firms’ floating rates fell ({{v:lo_nfc_rate_d12}}). Without that repricing, borrowers would have paid less.
+disproof: The fixed-rate group’s household margin in October 2027 (published December 2027) is **no higher than its {{v:lo_hh_p3}}%** of October 2026, with the ECB’s rate within half a point of 2.50%. Forecast: **{{v:hhm_fc}}**.
+disproof_short: The fixed-rate countries’ margin on household business in October 2027 no higher than its {{v:lo_hh_p3}}% of October 2026, with the ECB’s rate within half a point of 2.50%.
 questions: Did banks pass the ECB’s rate rises on to savers? | Why did bank margins widen while the ECB was cutting?
 status: draft
 published: 2026-12-18
@@ -18,101 +18,83 @@ run: 43
 
 ## The short answer
 
-Mostly borrowers, and when they paid depended on their loans. The European Central Bank raised its deposit rate from {{v:p0_dfr}}% to {{v:p1_dfr}}% in {{v:n_rises}} steps between July 2022 and September 2023, then cut it to {{v:p2_dfr}}% in {{v:n_cuts}} steps by June 2025. From June 2022 to May 2024 the average rate banks paid on households’ and firms’ deposits rose {{v:ea_dep_d01_abs}} points in the euro area, about a quarter of the ECB’s {{v:dfr_rise}} points, and the rate they charged on all outstanding loans rose {{v:ea_loan_d01_abs}}.
+All four parties paid or gained, in that order of size: borrowers, savers, the central bank, banks. The European Central Bank raised its deposit rate from {{v:p0_dfr}}% to {{v:p1_dfr}}% in {{v:n_rises}} steps between July 2022 and September 2023, then cut it to {{v:p2_dfr}}% in {{v:n_cuts}} steps by June 2025. Between June 2022 and May 2024, interest charged on euro-area customer loans rose €{{v:acct_li_01_abs}}bn a year and interest paid on customer deposits €{{v:acct_di_01_abs}}bn ({{v:acct_save_share01}}% as much). Banks kept €{{v:acct_net_01_abs}}bn more a year from customers, and received €{{v:acct_dfi_01_abs}}bn a year more from the Eurosystem on reserves.
 
-The split between countries is the interesting part. Where most mortgages carry variable rates, loan rates rose {{v:hi_loan_d01_abs}} points against {{v:hi_dep_d01_abs}} for deposits, and banks’ margin over their customers widened {{v:hi_spread_d01_abs}} points. Where most are fixed, loan rates rose {{v:lo_loan_d01_abs}} and deposit rates {{v:lo_dep_d01_abs}}: the margin hardly moved ({{v:lo_spread_d01}}). Then, during the cuts, it went the other way. The variable-rate group’s margin narrowed {{v:hi_spread_d12_abs}} points; the fixed-rate group’s widened {{v:lo_spread_d12_abs}}, because its loan rates did not fall at all while its deposit rates fell {{v:lo_dep_d12_abs}}.
-
-So savers received little of the rise anywhere. Borrowers with variable loans paid at once. Borrowers with fixed loans are paying now, as loans fixed when rates were near zero are replaced at today’s rates. The reading here is that banks’ customer margin follows the repricing of their loan book, not the ECB’s rate, and that the fixed-rate countries’ margin has further to widen.
+What banks kept depended on how fast their loans repriced. Where mortgages float, the margin over customers (loan rate less deposit rate) widened {{v:hi_spread_d01_abs}} points during the rises and narrowed {{v:hi_spread_d12_abs}} during the cuts. Where mortgages are fixed, banks’ margin on firms, whose loans mostly float, widened {{v:rob_nfc_lo01_abs}} during the rises; their margin on households narrowed {{v:rob_hh_lo01_abs}}, then widened {{v:rob_hh_lo12_abs}} during the cuts as cheap fixed mortgages were replaced and deposit rates fell. The {{v:hhm_gap}}-point gap between new and existing mortgage rates in those countries suggests that has further to run.
 
 ## Background
 
-When a central bank raises its rate, interest moves between three groups: borrowers pay more, savers receive more, and banks keep the difference between what they charge and what they pay. How the extra interest is split depends on how fast each side of a bank’s balance sheet reprices. Overnight deposits can be repriced by a bank at any time but rarely are; variable-rate loans reprice within months; fixed-rate loans only when they are paid off or their fixed period ends.
+When a central bank raises its rate, interest moves between borrowers, savers and banks, and, through the interest it pays banks on their reserves, the central bank itself. How the extra interest is split depends on how fast each side of a bank’s balance sheet reprices. Banks can change the rate on overnight deposits at any time but seldom do; variable-rate loans reprice within months; fixed-rate loans only when they are repaid or their fixed period ends.
 
-The euro area makes this visible: one policy rate, very different loan books. In Finland {{v:var_FI}}% of new mortgages from 2003 to 2021 were at variable rates; in France {{v:var_FR}}%. The site’s [mortgages piece](../variable-rate-mortgages/) looked at what this did to borrowers and house prices. This piece looks at the whole of banks’ business with households and firms, deposits as well as loans, and asks who carried the cost.
+The euro area makes this visible: one policy rate, very different loan books. In Finland {{v:var_FI}}% of new mortgages from 2003 to 2021 were at variable rates; in France {{v:var_FR}}%. Loans to firms are different: across the euro area {{v:ea_float_nfc}}% of new loans to firms (other than overdrafts) were at floating rates or fixed for up to a year, against {{v:ea_float_house}}% of new mortgages. The site’s [mortgages piece](../variable-rate-mortgages/) looked at borrowers and house prices; this one looks at banks’ whole business with households and firms.
 
 ## Data and method
 
-- **Rates.** The ECB’s average interest rates on banks’ euro business with residents, monthly to {{v:last_month}}. Loans: all outstanding loans to households for house purchase, to households for consumption and other purposes, and to non-financial firms. Deposits: overnight, at notice of up to three months, and with an agreed maturity (outstanding), for households and firms.
-- **Weights.** Each category is weighted by its stock that month, from the ECB’s balance-sheet statistics. Where a deposit rate is not published and the category is under 2% of deposits (notice deposits in Spain and Portugal), it is left out.
-- **Margin.** The weighted loan rate less the weighted deposit rate: what banks earn on their customer business per euro, before funding from bonds, reserves at the central bank, hedging and costs.
-- **Groups.** As in the mortgages piece: countries where {{v:hi_cut}}% or more of new mortgages were variable, on average from each series’ start to 2021 ({{v:hi_names}}), and those at {{v:lo_cut}}% or less ({{v:lo_names}}). Group figures are simple averages of countries; seven countries lie between. Greece is left out (no rate on outstanding mortgages since April 2021), as is Croatia (euro from 2023).
-- **Phases.** The rises run from June 2022, the last month before the first rise, to May 2024, the last month before the first cut; the cuts from May 2024 to May 2026, the last month before the ECB raised again in June 2026.
+- **Rates and stocks.** The ECB’s average rates on banks’ euro business with residents, monthly to {{v:last_month}}: outstanding loans for house purchase, for consumption and other purposes, and to firms; overnight, notice and fixed-term deposits of households and firms. Each is weighted by its stock that month from the ECB’s balance-sheet statistics. A deposit category with no published rate is left out if it is under 2% of deposits (notice deposits in Spain and Portugal, and in Malta from August 2024).
+- **Margin.** Weighted loan rate less weighted deposit rate, each rounded to two decimals, so changes add up from the figures shown. It measures customer business, before bonds, reserves, hedging and costs. Household and firm margins use each sector’s own loans and deposits.
+- **Groups.** As in the mortgages piece: {{v:hi_cut}}% or more of new mortgages variable from each series’ start to 2021 ({{v:hi_names}}) and {{v:lo_cut}}% or less ({{v:lo_names}}); simple averages of countries. Greece (no rate on existing mortgages since April 2021) and Croatia (euro from 2023) are left out.
+- **Phases.** Rises: June 2022, the month before the first rise, to May 2024, the month before the first cut. Cuts: May 2024 to May 2026, the month before the ECB raised again.
+- **Euros.** Euro-area stocks times rates, € billion a year. The Eurosystem’s payment is its deposit facility holdings times the ECB’s rate.
 
-Two months with a missing deposit rate (Slovakia, January 2020; Luxembourg, January 2023) are filled with the average of the months either side. Every series was downloaded on 18 December 2026; files and script are on the [data page](../../data/).
+Two single months with a missing deposit rate (Slovakia, January 2020; Luxembourg, January 2023) are filled with the average of the months either side. Every series was downloaded on 18 December 2026; files and script are on the [data page](../../data/).
 
 ## Findings
 
-### Savers got about a quarter of the rise everywhere
+### The euro account
 
-{{chart:phases}}
+| € billion a year, euro area | Rises (Jun 2022–May 2024) | Cuts (May 2024–May 2026) |
+|---|---:|---:|
+| Charged to borrowers | {{v:acct_li_01}} | {{v:acct_li_12}} |
+| Paid to savers | {{v:acct_di_01}} | {{v:acct_di_12}} |
+| Kept by banks from customers | {{v:acct_net_01}} | {{v:acct_net_12}} |
+| Paid to banks by the Eurosystem | {{v:acct_dfi_01}} | {{v:acct_dfi_12}} |
 
-Deposit rates rose {{v:hi_dep_d01_abs}} points in the variable-rate group and {{v:lo_dep_d01_abs}} in the fixed-rate group during the rises, {{v:hi_dep_pt}}% and {{v:lo_dep_pt}}% of the ECB’s {{v:dfr_rise}} points. The difference between the groups is on the loan side: {{v:hi_loan_d01_abs}} points against {{v:lo_loan_d01_abs}}. Across the {{v:n_countries}} countries, the rise in deposit rates was unrelated to mortgage type (correlation {{v:corr_var_dep}}) and lower where banks had more deposits for each euro of loans ({{v:corr_dl_dep}}), which fits banks flush with deposits having less need to compete for them.
-
-### The margin moved when loans repriced
-
-{{chart:countries}}
-
-All {{v:hi_n}} variable-rate countries saw their margin widen during the rises and all {{v:hi_n}} saw it narrow during the cuts. In the fixed-rate group it narrowed during the rises in the Netherlands, Germany and France, and widened during the cuts in all {{v:lo_n}}. Slovakia is the exception: its margin widened {{v:sk_d01_abs}} points during the rises, and the data used here do not show why.
-
-Across all {{v:n_countries}} countries, the share of variable-rate mortgages is correlated {{v:corr_var_rises}} with the change in the margin during the rises and {{v:corr_var_cuts}} during the cuts. The ratio of deposits to loans, the usual measure of how little banks need to compete for funds, is correlated {{v:corr_dl_rises}} and {{v:corr_dl_cuts}}. With both in one regression for the rises, each 10 points of variable share adds {{v:ols_var_coef}} points to the widening (standard error {{v:ols_var_se}}); the deposit ratio’s coefficient is {{v:ols_dl_coef}} (standard error {{v:ols_dl_se}}).
-
-The fixed-rate group’s margin was at its lowest, {{v:lo_spread_min}}%, in {{v:lo_spread_min_month}}, and at its highest, {{v:lo_spread_max}}%, in {{v:lo_spread_max_month}}. The variable-rate group’s peaked at {{v:hi_spread_max}}% in {{v:hi_spread_max_month}}.
-
-### Same policy rate, different margin
-
-The ECB’s rate averaged exactly 2.00% in {{v:same_up_month}}, on the way up, and in every month from {{v:same_dn_from}} to {{v:same_dn_to}}, on the way down.
-
-| Margin, per cent | Jan 2023 | Jul 2025–May 2026 | Change |
-|---|---:|---:|---:|
-| Variable-rate countries | {{v:hi_same_up}} | {{v:hi_same_dn}} | {{v:hi_same_diff}} |
-| Fixed-rate countries | {{v:lo_same_up}} | {{v:lo_same_dn}} | {{v:lo_same_diff}} |
-| Euro area | {{v:ea_same_up}} | {{v:ea_same_dn}} | {{v:ea_same_diff}} |
-
-The second column is the average of {{v:same_dn_n}} months. At the same policy rate, the fixed-rate group’s margin was wider on the way down; the variable-rate group’s narrower.
-
-### What it came to in euros
+During the rises savers received {{v:acct_save_share01}}% of the extra interest borrowers paid; during the cuts their income fell €{{v:acct_di_12_abs}}bn while borrowers’ payments fell €{{v:acct_li_12_abs}}bn. Measured as rates, deposits rose {{v:ea_dep_d01_abs}} points for the ECB’s {{v:dfr_rise}} ({{v:ea_dep_pt}}%; {{v:ea_dep_pt0}}% of the rise from zero, since deposit rates never went below it), with a range by country from {{v:dpt_min}}% in {{v:dpt_min_c}} to {{v:dpt_max}}% in {{v:dpt_max_c}}. The two measures differ because banks hold more deposits than loans, and the extra funds reserves on which the ECB pays its own rate: the Eurosystem paid banks €{{v:acct_dfi_p1}}bn a year in May 2024, against €{{v:acct_dfi_p0}}bn in June 2022.
 
 {{chart:flows}}
 
-For the euro area as a whole, interest charged on customer loans rose from €{{v:ea_li_p0}}bn a year in June 2022 to €{{v:ea_li_p3}}bn in {{v:last_month}}, and interest paid on customer deposits from €{{v:ea_di_p0}}bn to €{{v:ea_di_p3}}bn. The difference, banks’ net interest from customers, went from €{{v:ea_net_p0}}bn to €{{v:ea_net_p1}}bn by May 2024 and €{{v:ea_net_p2}}bn by May 2026: €{{v:ea_net_d01}}bn of the rise came during the rises and €{{v:ea_net_d12}}bn during the cuts. 
+### The margin moved when each loan book repriced
 
-Part of the rise is growth in lending and deposits; holding the stocks at their June 2022 size, the figures are €{{v:ea_netc_p0}}bn, €{{v:ea_netc_p1}}bn and €{{v:ea_netc_p2}}bn. During the cuts, interest charged on loans fell €{{v:ea_li_d12_abs}}bn a year and interest paid on deposits €{{v:ea_di_d12_abs}}bn: savers’ income fell while borrowers’ payments hardly did.
+{{chart:groups}}
+
+In all {{v:hi_n}} variable-rate countries the margin widened during the rises and narrowed during the cuts. The fixed-rate group’s overall margin barely moved in the rises ({{v:lo_spread_d01}}) and widened {{v:lo_spread_d12_abs}} in the cuts, but that hides two opposite movements, shown in the lead chart. Its firm loans repriced like variable ones: their rate rose {{v:lo_nfc_rate_d01_abs}} points in the rises and fell {{v:lo_nfc_rate_d12_abs}} in the cuts. Its mortgages repriced slowly: {{v:lo_house_rate_d01}} and {{v:lo_house_rate_d12}}. So in the cuts the group’s loan rate held while deposit rates fell {{v:lo_dep_d12_abs}}.
+
+{{chart:countries}}
+
+Across all {{v:n_countries}} countries, the variable share is correlated {{v:corr_var_rises}} with the change in the margin during the rises and {{v:corr_var_cuts}} during the cuts. Belgium’s margin widened slightly in the rises and Slovakia’s by {{v:sk_d01_abs}}: Slovakia’s existing-mortgage rate rose {{v:mrt01_SK}} points, against {{v:mrt01_oth_min}} to {{v:mrt01_oth_max}} in the other four, which fits mortgages fixed for a few years rather than a decade. The ECB does not publish country volumes by fixation period to check this. Two countries between the groups do not fit a simple reading by mortgage type: Malta’s margin hardly moved in either phase, and Luxembourg’s widened {{v:lu_d12_abs}} in the cuts.
+
+The result survives other choices (all in `table_robustness.csv`): weighting countries by their loans (fixed-rate group {{v:rob_w_lo01}} and {{v:rob_w_lo12}}), leaving out any one country (cuts {{v:rob_out_lo12_min}} to {{v:rob_out_lo12_max}}; France, with its regulated savings rates, is the largest), and ending the phases in December 2023 and June 2025.
 
 ## The argument
 
-The data show three things: deposit rates rose by about a quarter of the ECB’s rise in both groups; the margin widened where loan rates rose fast; and in the fixed-rate countries it widened during the cuts, when loan rates held and deposit rates fell.
+> Hypothesis: banks’ margin over customers follows the gap between the rate on new loans and the rate on the loans they hold. Where that gap is positive, old loans are replaced at higher rates while deposit rates follow the ECB, and the margin widens.
 
-> Hypothesis: banks’ margin over their customers follows the gap between the rate on new loans and the rate on the loans they hold. Where that gap is positive, old loans are replaced at higher rates and the margin widens, whatever the ECB is doing.
+In the fixed-rate group the gap on mortgages is {{v:hhm_gap}} points in {{v:last_month}}; on firm loans {{v:lo_nfc_gap}}. A regression of the yearly change in the group’s household margin (years to October, {{v:hhm_n}} of them from 2009) on the gap at the start of the year and the change in the ECB’s rate gives {{v:hhm_c}} + {{v:hhm_g}} × gap − {{v:hhm_d}} × change in ECB rate (standard errors {{v:hhm_g_se}} and {{v:hhm_d_se}}; R² {{v:hhm_r2}}; typical miss {{v:hhm_sd}}).
 
-In the fixed-rate group the gap was {{v:lo_gap_p1}} points in May 2024 and is {{v:lo_gap_now}} in {{v:last_month}}; in the variable-rate group {{v:hi_gap_p1}} and {{v:hi_gap_now}}. For the fixed-rate group, a regression of the margin’s change over each year to October on the gap at the start of the year and the change in the ECB’s rate ({{v:lo_model_n}} years, {{v:lo_model_first}} to 2026) gives {{v:lo_m_c}} + {{v:lo_m_g}} × gap − {{v:lo_m_d}} × change in the ECB rate (gap’s standard error {{v:lo_model_gap_se}}; R² {{v:lo_model_r2}}). With the gap at {{v:lo_gap_now}} and the ECB on hold, that is {{v:lo_forecast}} points by October 2027.
+With the ECB on hold that forecasts {{v:hhm_fc}} points by October 2027; with a half-point rise, {{v:hhm_fc_hike}}. The record is short: in the {{v:hhm_big_n}} years that began with a gap of 0.5 or more, the changes were {{v:hhm_big_list}} (years to October); the fall came while the ECB was raising fastest. If the model is right, the margin still has about a one-in-seven chance of not widening.
 
-The record is thin: in the {{v:lo_big_n}} years that began with a gap of 0.5 points or more, the margin widened in {{v:lo_big_up_n}} (the years to October {{v:lo_big_up_years}}) and narrowed in the year to October {{v:lo_big_down_years}}, when the ECB’s rate rose {{v:lo_big_down_dfr}} points.
+**Rival 1: the end of the negative-rate squeeze.** From 2014 to 2021 deposit rates could not fall much below zero while loan rates kept falling: the euro-area margin averaged {{v:ea_lvl_1013}}% in 2010–13 and {{v:ea_lvl_1921}}% in 2019–21. For fixed-rate books a recovery from the squeeze and slow repricing are largely the same process, and these data cannot separate them. What the squeeze alone does not explain is the split inside the fixed-rate countries: firms’ margin recovered in the rises, households’ only in the cuts. At the same 2.00% ECB rate, the fixed-rate group’s overall margin was {{v:lo_same_up}}% in {{v:same_up_month}} and {{v:lo_same_dn}}% on average from {{v:same_dn_from}} to {{v:same_dn_to}}; the variable-rate group’s {{v:hi_same_up}}% and {{v:hi_same_dn}}%.
 
-**Rival 1: the end of the negative-rate squeeze.** From 2014 to 2021 deposit rates could not fall much below zero while loan rates kept falling, so margins shrank: the euro area’s averaged {{v:ea_lvl_1013}}% in 2010–13 and {{v:ea_lvl_1921}}% in 2019–21. On this reading the margin depends on the level of the ECB’s rate. That fits the variable-rate group but not the fixed-rate one: its margin widened as the rate was cut, and at the same 2.00% it was {{v:lo_same_diff}} points wider in 2025–26 than in January 2023. Both can be true at once; the timing says repricing.
+**Rival 2: banks with deposits to spare.** Deposit rates rose less where banks had more deposits per euro of loans (correlation {{v:corr_dl_dep}}), but the ratio is a weak proxy for competition; with the variable share in the same regression its coefficient on the margin’s widening is {{v:ols_dl_coef}} (standard error {{v:ols_dl_se}}). The test cannot tell.
 
-**Rival 2: banks with deposits to spare.** Banks with more deposits than loans raised deposit rates less, as above. But in the regression the deposit ratio adds nothing to the margin’s change once mortgage type is included.
-
-**Rival 3: mix.** When rates rose, savers moved money from overnight accounts into fixed-term deposits, which raised banks’ average deposit rate without any account’s rate changing. Holding each country’s mix at June 2022, the fixed-rate group’s margin widens {{v:lo_cw_d01_abs}} points in the rises and {{v:lo_cw_d12_abs}} in the cuts; the variable-rate group’s widens {{v:hi_cw_d01_abs}} and then narrows {{v:hi_cw_d12_abs}}. Mix hid part of the fixed-rate group’s widening during the rises, but half of it still came during the cuts, and the contrast between the groups stands.
+**Rival 3: deposit mix.** Savers moved money into fixed-term deposits as rates rose. With each country’s loan and deposit mix held at June 2022, the fixed-rate group’s margin widens {{v:lo_cw_d01_abs}} in the rises and {{v:lo_cw_d12_abs}} in the cuts, so mix hid part of its widening in the rises. The contrast with the variable-rate group ({{v:hi_cw_d01}} and {{v:hi_cw_d12}}) stands.
 
 ## Objections and replies
 
-**The margin is not banks’ profit.** True. Banks also earn the ECB’s rate on reserves (the Eurosystem’s deposit facility held €{{v:df_hold_p1}} trillion in May 2024, which at {{v:p1_dfr}}% is about €{{v:df_int_p1}}bn a year), fund themselves with bonds, and hedge fixed-rate loans with swaps. Those move the gain between banks, markets and the central bank; they do not change what customers paid and received, which is the question here.
+**The margin is not bank profit.** Banks hedge fixed-rate loans with swaps and model deposits as long-dated funding, which spreads gains and losses over years; reported net interest income therefore lags the customer margin. That moves money between banks and markets. It does not change what customers paid and received.
 
-**Simple averages give Latvia the weight of Germany.** They do, on purpose, because the test is about mortgage type, not size. The euro-area line in the lead chart is the ECB’s own weighted aggregate: its margin widened {{v:ea_spread_d01_abs}} points in the rises and {{v:ea_spread_d12_abs}} in the cuts.
-
-**The forecast is small against its error.** It is: {{v:lo_forecast}} points against a typical miss of {{v:lo_model_sd}}. A margin that stops widening in 2027 would not prove the mechanism wrong on its own, but it would be the result the hypothesis least expects, and an October 2027 margin below {{v:lo_spread_p3}}% while the gap stays above half a point would count against it.
+**The forecast may fail for the wrong reason.** If deposit rates catch up with the ECB’s 2026 rises faster than the model allows, the household margin could stall even while mortgages reprice. The firm margin, whose gap is only {{v:lo_nfc_gap}}, is the control: a household margin that stalls while the firm margin narrows by as much would point to deposits, not loans.
 
 ## Limits
 
-- The margin uses average rates on stocks and leaves out fees, bonds, reserves and hedging; it is a measure of customer business, not of bank profit.
-- Groups are small (six and five countries) and the cross-country regression has {{v:n_countries}} observations.
-- The model of the fixed-rate group rests on {{v:lo_model_n}} yearly changes, most of them at low and falling rates.
-- The data do not separate households from firms in the headline margin; both are included.
-- Whether the ECB’s June and September 2026 rises reach deposits faster than in 2022 is not yet clear from five months of data.
+- The margin uses average rates on stocks and leaves out fees, bonds, hedging and costs.
+- Groups are small (six and five countries) and the cross-country correlation has {{v:n_countries}} observations.
+- The model rests on {{v:hhm_n}} yearly changes, most at low and falling rates.
+- The Eurosystem line is holdings times the rate; it ignores the Eurosystem’s own income and the minimum reserves it pays nothing on since September 2023.
 
 ## Sources
 
-- European Central Bank, MFI interest rate statistics (MIR): A22, A25, A20 (outstanding loans); L21, L23, L22 (deposits); A2C, A2N, A2I (cost of borrowing on new loans). [data-api.ecb.europa.eu](https://data-api.ecb.europa.eu/)
+- European Central Bank, MFI interest rate statistics (MIR): A22, A25, A20 (outstanding loans); L21, L23, L22 (deposits); A2C, A2N, A2I (cost of borrowing on new loans); A2A and A2C volumes by fixation (euro area). [data-api.ecb.europa.eu](https://data-api.ecb.europa.eu/)
 - European Central Bank, balance sheet items (BSI): stocks of loans and deposits by sector and instrument.
 - European Central Bank, risk assessment indicators (RAI: SVLHPHH): variable-rate share of new mortgages.
 - European Central Bank, key interest rates (FM: deposit facility rate) and the Eurosystem’s weekly financial statement (ILM: deposit facility).

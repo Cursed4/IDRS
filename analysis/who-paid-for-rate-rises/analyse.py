@@ -177,6 +177,10 @@ LAST = MONTHS[-1]
 DFR = {m: dfr_avg(m) for m in MONTHS}
 
 
+def dspread(x):
+    return round(x["loan"], 2) - round(x["dep"], 2)
+
+
 def calc(c, m):
     """Loan, deposit and new-loan rates, loan and deposit stocks (EUR m) for country c in month m."""
     try:
@@ -224,6 +228,12 @@ assert len(HI) == 6 and len(LO) == 5, (HI, LO)
 
 
 def gavg(group, m, key):
+    if key == "spread":
+        # The displayed margin is the displayed loan rate less the displayed deposit rate, so that every
+        # change on the page adds up from the figures shown.
+        return round(gavg(group, m, "loan"), 2) - round(gavg(group, m, "dep"), 2)
+    if key == "spread_raw":
+        return gavg(group, m, "loan") - gavg(group, m, "dep")
     xs = [C[c][m][key] for c in group if C[c][m] and C[c][m][key] is not None]
     assert len(xs) == len(group), (group, m, key)
     return sum(xs) / len(xs)
@@ -275,7 +285,7 @@ for gname, grp in (("hi", HI), ("lo", LO)):
             G[(gname, m, key)] = round(gavg(grp, m, key), 2)
 for m in (P0, P1, P2, P3):
     for key in ("spread", "loan", "dep", "new"):
-        G[("ea", m, key)] = round(C["U2"][m][key], 2)
+        G[("ea", m, key)] = round(dspread(C["U2"][m]) if key == "spread" else C["U2"][m][key], 2)
 
 for g in ("hi", "lo", "ea"):
     for key in ("spread", "loan", "dep", "new"):
@@ -300,7 +310,7 @@ for m in MONTHS:
         continue
     hi = gavg(HI, m, "spread")
     lo = gavg(LO, m, "spread")
-    ea = C["U2"][m]["spread"]
+    ea = dspread(C["U2"][m])
     rows.append([m, f"{hi:.2f}", f"{lo:.2f}", f"{ea:.2f}"])
 write_csv("chart_lead_spread.csv", ["month", "variable_rate_countries", "fixed_rate_countries", "euro_area"], rows)
 
@@ -321,14 +331,14 @@ for g, label in (("hi", "Variable-rate countries"), ("lo", "Fixed-rate countries
     for (a, b, ph) in ((P0, P1, "rises"), (P1, P2, "cuts")):
         rows.append([f"{label}, {ph}", f"{'Variable' if g == 'hi' else 'Fixed'}, {ph}",
                      f"{G[(g, b, 'loan')] - G[(g, a, 'loan')]:.2f}", f"{G[(g, b, 'dep')] - G[(g, a, 'dep')]:.2f}"])
-write_csv("chart_phases.csv", ["group_phase", "short", "loan_rate_pp", "deposit_rate_pp"], rows)
+# phases chart dropped in v2: write_csv("chart_phases.csv", ["group_phase", "short", "loan_rate_pp", "deposit_rate_pp"], rows)
 
 # ---------------------------------------------------------------- country table: spread changes in each phase
 rows = []
 crow = {}
 for c in sorted(COUNTRIES, key=lambda c: -VAR[c]):
     a, b, d, e = C[c][P0], C[c][P1], C[c][P2], C[c][P3]
-    vals = [round(x["spread"], 2) for x in (a, b, d, e)]
+    vals = [round(dspread(x), 2) for x in (a, b, d, e)]
     dl = round(b["loan"], 2) - round(a["loan"], 2)
     dd = round(b["dep"], 2) - round(a["dep"], 2)
     crow[c] = {"sp": vals, "dl01": dl, "dd01": dd,
@@ -390,7 +400,7 @@ for m in MONTHS:
     if m < "2019-01":
         continue
     li, di = flows(m)
-    rows.append([m, f"{li:.0f}", f"{di:.0f}", f"{li - di:.0f}"])
+    rows.append([m, f"{li:.0f}", f"{di:.0f}", f"{round(li) - round(di):.0f}"])
 write_csv("chart_flows.csv", ["month", "loan_interest_eur_bn", "deposit_interest_eur_bn", "net_eur_bn"], rows)
 for i, m in enumerate((P0, P1, P2, P3)):
     li, di = flows(m)
@@ -407,7 +417,7 @@ for g, grp in (("hi", HI), ("lo", LO)):
     for y in range(2004, 2026 + 1):
         a, e = f"{y - 1}-10", f"{y}-10"
         try:
-            sa, se_ = gavg(grp, a, "spread"), gavg(grp, e, "spread")
+            sa, se_ = gavg(grp, a, "spread_raw"), gavg(grp, e, "spread_raw")
             ga = gavg(grp, a, "new") - gavg(grp, a, "loan")
         except (AssertionError, KeyError, TypeError):
             continue
@@ -449,7 +459,7 @@ for g, grp in (("hi", HI), ("lo", LO)):
 
 # ---------------------------------------------------------------- same policy rate (2.00%), different spread
 for g, grp in (("hi", HI), ("lo", LO), ("ea", None)):
-    f = (lambda m: C["U2"][m]["spread"]) if grp is None else (lambda m, grp=grp: gavg(grp, m, "spread"))
+    f = (lambda m: dspread(C["U2"][m])) if grp is None else (lambda m, grp=grp: gavg(grp, m, "spread"))
     up = mean([f(m) for m in same_up])
     dn = mean([f(m) for m in same_dn])
     put(f"{g}_same_up", fmt(round(up, 2)))
@@ -524,6 +534,8 @@ for i, m in enumerate((P0, P1, P2, P3)):
     print("deposit facility", m, round(hold / 1e6, 2), "tn; interest EUR bn a year", round(hold * DFR[m] / 1e5))
 
 put("sk_d01", fmt(crow["SK"]["ds01"], 2, True))
+put("lu_d12_abs", fmt(abs(crow["LU"]["ds12"]), 2))
+assert abs(crow["MT"]["ds01"]) < 0.1 and abs(crow["MT"]["ds12"]) < 0.1
 put("sk_d01_abs", fmt(abs(crow["SK"]["ds01"]), 2))
 narrow = [c for c in LO if crow[c]["ds01"] < 0]
 assert narrow == ["NL", "DE", "FR"], narrow
@@ -535,7 +547,7 @@ assert 0.45 <= cw12 / (cw01 + cw12) <= 0.55     # "half of it still came during 
 x0 = C["U2"][P0]
 for i, m in enumerate((P0, P1, P2, P3)):
     x = C["U2"][m]
-    put(f"ea_netc_p{i}", f"{(x0['L'] * x['loan'] - x0['D'] * x['dep']) / 1e5:.0f}")
+    put(f"ea_netc_p{i}", f"{round(x0['L'] * x['loan'] / 1e5) - round(x0['D'] * x['dep'] / 1e5):.0f}")
 put("ea_L_p0", fmt(x0["L"] / 1e6, 1))
 put("ea_D_p0", fmt(x0["D"] / 1e6, 1))
 put("ea_L_p3", fmt(C["U2"][P3]["L"] / 1e6, 1))
@@ -574,6 +586,169 @@ put("ols_dl_coef", fmt(bx[2], 2))
 put("ols_dl_se", fmt(sex[2], 2))
 put("ols_r2", fmt(r2x, 2))
 put("n_countries", str(len(COUNTRIES)))
+
+# ---------------------------------------------------------------- robustness: sectors, weights, dates, one country out
+def sector(c, m, which):
+    """Margin on household business or on firms' business alone."""
+    if which == "hh":
+        hh, hs = S[("loan_hh_total", c)][m], S[("loan_hh_house", c)][m]
+        L = [(hs, R[("loan_hh_house", c)][m]), (hh - hs, R[("loan_hh_other", c)][m])]
+        ks = ["dep_hh_overnight", "dep_hh_notice", "dep_hh_agreed"]
+    else:
+        L = [(S[("loan_nfc", c)][m], R[("loan_nfc", c)][m])]
+        ks = ["dep_nfc_overnight", "dep_nfc_agreed"]
+    D = [(S[(k, c)][m], R[(k, c)][m]) for k in ks if R[(k, c)].get(m) is not None]
+    return sum(a * b for a, b in L) / sum(a for a, _ in L) - sum(a * b for a, b in D) / sum(a for a, _ in D)
+
+
+def grp_change(grp, a, b, f):
+    return round(mean([f(c, b) for c in grp]), 2) - round(mean([f(c, a) for c in grp]), 2)
+
+
+def wgrp(grp, m):
+    w = {c: C[c][P0]["L"] for c in grp}
+    return sum(w[c] * C[c][m]["spread"] for c in grp) / sum(w.values())
+
+
+rob = []
+def rob_row(label, key, f, a0=P0, a1=P1, a2=P2, grp_hi=HI, grp_lo=LO):
+    hi01 = grp_change(grp_hi, a0, a1, f)
+    hi12 = grp_change(grp_hi, a1, a2, f)
+    lo01 = grp_change(grp_lo, a0, a1, f)
+    lo12 = grp_change(grp_lo, a1, a2, f)
+    rob.append([label, f"{hi01:.2f}", f"{hi12:.2f}", f"{lo01:.2f}", f"{lo12:.2f}"])
+    for k, v in (("hi01", hi01), ("hi12", hi12), ("lo01", lo01), ("lo12", lo12)):
+        put(f"rob_{key}_{k}", fmt(v, 2, True))
+        put(f"rob_{key}_{k}_abs", fmt(abs(v), 2))
+    return hi01, hi12, lo01, lo12
+
+
+sp = lambda c, m: dspread(C[c][m])
+rob_row("Main measure (June 2022, May 2024, May 2026)", "main", sp)
+rob_row("Households only", "hh", lambda c, m: sector(c, m, "hh"))
+rob_row("Firms only", "nfc", lambda c, m: sector(c, m, "nfc"))
+rob_row("Rises end December 2023; cuts end June 2025", "dates1", sp, P0, "2023-12", "2025-06")
+rob_row("Cuts run to October 2026", "dates2", sp, P0, P1, LAST)
+# Weighted by loans in June 2022
+whi = [round(wgrp(HI, m), 2) for m in (P0, P1, P2)]
+wlo = [round(wgrp(LO, m), 2) for m in (P0, P1, P2)]
+rob.append(["Weighted by each country's loans, June 2022", f"{whi[1] - whi[0]:.2f}", f"{whi[2] - whi[1]:.2f}",
+            f"{wlo[1] - wlo[0]:.2f}", f"{wlo[2] - wlo[1]:.2f}"])
+put("rob_w_hi01", fmt(whi[1] - whi[0], 2, True)); put("rob_w_hi12", fmt(whi[2] - whi[1], 2, True))
+put("rob_w_lo01", fmt(wlo[1] - wlo[0], 2, True)); put("rob_w_lo12", fmt(wlo[2] - wlo[1], 2, True))
+# One country out: the range of each group change
+ranges = {}
+for g, grp in (("hi", HI), ("lo", LO)):
+    for ph, (a, b_) in (("01", (P0, P1)), ("12", (P1, P2))):
+        vals = [grp_change([c for c in grp if c != out], a, b_, sp) for out in grp]
+        ranges[g + ph] = (min(vals), max(vals))
+rob.append(["Leaving out one country (range)",
+            f"{ranges['hi01'][0]:.2f} to {ranges['hi01'][1]:.2f}", f"{ranges['hi12'][0]:.2f} to {ranges['hi12'][1]:.2f}",
+            f"{ranges['lo01'][0]:.2f} to {ranges['lo01'][1]:.2f}", f"{ranges['lo12'][0]:.2f} to {ranges['lo12'][1]:.2f}"])
+for k, (lo_, hi_) in ranges.items():
+    put(f"rob_out_{k}_min", fmt(lo_, 2, True)); put(f"rob_out_{k}_max", fmt(hi_, 2, True))
+write_csv("table_robustness.csv", ["measure", "variable_rises", "variable_cuts", "fixed_rises", "fixed_cuts"], rob)
+for r in rob:
+    print("ROB", r)
+
+# Euro-area share of new loans at floating rates or fixed for up to a year, 2003-2021 (volumes)
+VOLS = load("raw_ecb_mir_volumes.csv")
+def vshare(f, t):
+    a = sum(v for p, v in VOLS[(f, "U2")].items() if p <= "2021-12")
+    b = sum(v for p, v in VOLS[(t, "U2")].items() if p <= "2021-12")
+    return 100 * a / b
+put("ea_float_nfc", f"{vshare('vol_nfc_float', 'vol_nfc_total'):.0f}")
+put("ea_float_house", f"{vshare('vol_house_float', 'vol_house_total'):.0f}")
+print("float shares", V["ea_float_nfc"], V["ea_float_house"])
+# Loan rates by sector in the fixed-rate group
+for key, ser in (("house", "loan_hh_house"), ("nfc", "loan_nfc")):
+    for g, grp in (("hi", HI), ("lo", LO)):
+        vals = [round(mean([R[(ser, c)][m] for c in grp]), 2) for m in (P0, P1, P2)]
+        put(f"{g}_{key}_rate_d01", fmt(vals[1] - vals[0], 2, True))
+        put(f"{g}_{key}_rate_d12", fmt(vals[2] - vals[1], 2, True))
+        put(f"{g}_{key}_rate_d01_abs", fmt(abs(vals[1] - vals[0]), 2))
+        put(f"{g}_{key}_rate_d12_abs", fmt(abs(vals[2] - vals[1]), 2))
+        print("sector loan rate", g, key, vals)
+
+# ---------------------------------------------------------------- four-party account, euro area, EUR bn a year
+# Borrowers: interest charged on customer loans; savers: interest paid on customer deposits; banks' customer
+# net; Eurosystem: interest paid to banks on the deposit facility (holdings x rate). Changes over each phase.
+acct = []
+for i, m in enumerate((P0, P1, P2, P3)):
+    li, di = flows(m)
+    dfi = mean(DFM[m]) * DFR[m] / 1e5
+    acct.append((round(li), round(di), round(li) - round(di), round(dfi)))
+for (a, b_), tag in (((0, 1), "01"), ((1, 2), "12"), ((0, 3), "03")):
+    for j, nm in enumerate(("li", "di", "net", "dfi")):
+        put(f"acct_{nm}_{tag}", fmt(acct[b_][j] - acct[a][j], 0, True))
+        put(f"acct_{nm}_{tag}_abs", str(abs(acct[b_][j] - acct[a][j])))
+put("acct_dfi_p0", fmt(acct[0][3], 0)); put("acct_dfi_p1", str(acct[1][3])); put("acct_dfi_p2", str(acct[2][3]))
+put("acct_save_share01", f"{100 * (acct[1][1] - acct[0][1]) / (acct[1][0] - acct[0][0]):.0f}")
+write_csv("table_account.csv", ["month", "loan_interest_eur_bn", "deposit_interest_eur_bn", "customer_net_eur_bn",
+                                "eurosystem_deposit_facility_interest_eur_bn"],
+          [[m] + list(x) for m, x in zip((P0, P1, P2, P3), acct)])
+print("ACCT", acct)
+
+# Deposit pass-through by country during the rises, as a share of the ECB's 4.5 points
+dpt = {c: 100 * crow[c]["dd01"] / rise for c in COUNTRIES}
+lo_c = min(dpt, key=dpt.get); hi_c = max(dpt, key=dpt.get)
+put("dpt_min", f"{dpt[lo_c]:.0f}"); put("dpt_min_c", NAMES[lo_c])
+put("dpt_max", f"{dpt[hi_c]:.0f}"); put("dpt_max_c", NAMES[hi_c])
+put("ea_dep_pt0", f"{100 * (G[('ea', P1, 'dep')] - G[('ea', P0, 'dep')]) / round(DFR[P1], 2):.0f}")
+print("dpt", {c: round(v) for c, v in sorted(dpt.items(), key=lambda x: x[1])})
+
+# Mortgage stock rate change in the fixed-rate countries during the rises (Slovakia against the rest)
+mrt = {c: round(R[("loan_hh_house", c)][P1], 2) - round(R[("loan_hh_house", c)][P0], 2) for c in LO}
+for c in LO:
+    put(f"mrt01_{c}", fmt(mrt[c], 2, True))
+others = [mrt[c] for c in LO if c != "SK"]
+put("mrt01_oth_min", fmt(min(others), 2, True)); put("mrt01_oth_max", fmt(max(others), 2, True))
+print("mortgage stock rate change, rises", mrt)
+
+# Model for the fixed-rate group's household margin
+ys, gaps, ddfr, ends_h = [], [], [], []
+def hh_gap(grp, m):
+    return mean([R[("new_hh_house", c)][m] for c in grp]) - mean([R[("loan_hh_house", c)][m] for c in grp])
+for y in range(2004, 2027):
+    a, e = f"{y - 1}-10", f"{y}-10"
+    try:
+        sa = mean([sector(c, a, "hh") for c in LO]); se_ = mean([sector(c, e, "hh") for c in LO])
+        ga = hh_gap(LO, a)
+    except KeyError:
+        continue
+    ys.append(se_ - sa); gaps.append(ga); ddfr.append(DFR[e] - DFR[a]); ends_h.append(e)
+bh, seh, r2h, resh = ols(ys, [gaps, ddfr])
+sdh = (sum(e * e for e in resh) / (len(resh) - 3)) ** 0.5
+gnow = hh_gap(LO, LAST)
+rows = []
+for m in MONTHS:
+    if m < "2019-01":
+        continue
+    rows.append([m, f"{gavg(HI, m, 'spread'):.2f}", f"{mean([sector(c, m, 'hh') for c in LO]):.2f}",
+                 f"{mean([sector(c, m, 'nfc') for c in LO]):.2f}"])
+write_csv("chart_lead_sectors.csv", ["month", "variable_rate_countries_all", "fixed_rate_countries_households",
+                                     "fixed_rate_countries_firms"], rows)
+put("hhm_n", str(len(ys))); put("hhm_c", fmt(bh[0], 3)); put("hhm_g", fmt(bh[1], 3)); put("hhm_d", fmt(abs(bh[2]), 3))
+put("hhm_g_se", fmt(seh[1], 2)); put("hhm_d_se", fmt(seh[2], 2)); put("hhm_r2", fmt(r2h, 2)); put("hhm_sd", fmt(sdh, 2))
+put("hhm_gap", fmt(round(gnow, 2))); put("hhm_fc", fmt(round(bh[0] + bh[1] * gnow, 2), 2, True))
+assert round(round(bh[0], 3) + round(bh[1], 3) * round(gnow, 2), 2) == round(bh[0] + bh[1] * gnow, 2)
+put("hhm_fc_hike", fmt(round(bh[0] + bh[1] * gnow + bh[2] * 0.5, 2), 2, True))
+hh_now = round(mean([sector(c, LAST, "hh") for c in LO]), 2)
+put("lo_hh_p3", fmt(hh_now))
+# How often did the model's sign come out right in years starting with a household gap of 0.5 or more?
+big = [(y, g) for y, g in zip(ys, gaps) if g >= 0.5]
+put("hhm_big_list", ", ".join(f"{e[:4]} {fmt(y, 2, True)}" for y, g, e in zip(ys, gaps, ends_h) if g >= 0.5))
+put("hhm_big_n", str(len(big))); put("hhm_big_up", str(sum(y > 0 for y, _ in big)))
+print("HH big", [(round(y, 2), round(g, 2)) for y, g in big])
+# Firms' repricing gap in the fixed-rate group now
+nfc_gap = mean([R[("new_nfc", c)][LAST] for c in LO]) - mean([R[("loan_nfc", c)][LAST] for c in LO])
+put("lo_nfc_gap", fmt(round(nfc_gap, 2)))
+for g, grp in (("hi", HI), ("lo", LO)):
+    for sec in ("hh", "nfc"):
+        put(f"{g}_{sec}_p3", fmt(round(mean([sector(c, LAST, sec) for c in grp]), 2)))
+print("nfc gap lo", round(nfc_gap, 2), "hh now", hh_now)
+print("HH model", len(ys), [round(x, 3) for x in bh], [round(x, 3) for x in seh], round(r2h, 2), "sd", round(sdh, 3),
+      "gap now", round(gnow, 2), "forecast", round(bh[0] + bh[1] * gnow, 2))
 
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
