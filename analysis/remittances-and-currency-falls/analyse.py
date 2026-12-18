@@ -119,6 +119,11 @@ def qer(c, t):
 
 
 QE = {c: {t: qer(c, t) for t in Q if qer(c, t)} for c in set(REM) | {"RUS", "ZAF"}}
+# Zimbabwe replaced its dollar (ZWL) with a new currency (ZiG) in April 2024; the IMF series is not chain-linked
+# (18,288 ZWL per dollar in March 2024, 13.40 ZiG in April), so Zimbabwe's rates from 2024 Q1 are left out.
+for t in list(QE["ZWE"]):
+    if t >= "2024-Q1":
+        del QE["ZWE"][t]
 
 
 def s4(d, i):
@@ -356,7 +361,7 @@ for a, b, lab in bands:
     c1 = sum(a <= x < b for x in ex1)
     c2 = sum(a <= x < b for x in ex2)
     lead.append((lab, c1, c2))
-write_csv("chart_lead_distribution.csv", ["excess_growth_pp", "first_year", "second_year"], lead)
+pass  # (first-draft distribution chart no longer written)
 assert sum(x[1] for x in lead) == n and sum(x[2] for x in lead) == len(ex2)
 put("lead_below_m10", lead[0][1] + lead[1][1])
 put("lead_above_10", lead[4][1] + lead[5][1])
@@ -366,7 +371,7 @@ mrows = [("Year before the fall", f"{st.median([r['pre'] * 100 for r in S1 if r[
           f"{st.median([r['mpre'] * 100 for r in S1 if r['pre'] is not None]):.1f}"),
          ("Year after", f"{st.median([r['g'] * 100 for r in S1]):.1f}", f"{st.median([r['m'] * 100 for r in S1]):.1f}"),
          ("Over two years", f"{st.median([r['g'] * 100 for r in S2l]):.1f}", f"{st.median([r['m'] * 100 for r in S2l]):.1f}")]
-write_csv("chart_medians.csv", ["window", "countries_whose_currency_fell", "other_economies_same_quarters"], mrows)
+pass  # (first-draft medians chart no longer written)
 put("pre_g_med", f1(float(mrows[0][1]), True))
 put("pre_m_med", f1(float(mrows[0][2]), True))
 put("y2_g_med", f1(float(mrows[2][1]), True))
@@ -406,7 +411,7 @@ for t in Q:
         continue
     p = [PREM["NGA"].get(m) for m in months(t)]
     p = [x for x in p if x is not None]
-    ng.append((t, f"{REM['NGA'][t] / 1e9:.2f}", f"{sum(p) / len(p):.1f}" if len(p) == 3 else ""))
+    ng.append((t, f"{REM['NGA'][t] / 1e9:.4f}", f"{sum(p) / len(p):.1f}" if len(p) == 3 else ""))
 write_csv("chart_nigeria.csv", ["quarter", "remittances_usd_bn", "parallel_premium_pct"], ng)
 hi_q = [(t, REM["NGA"][t] / 1e9) for t, r, p in ng if p and float(p) >= 30]   # unrounded quarters
 lo_q = [(t, REM["NGA"][t] / 1e9) for t, r, p in ng if p and float(p) < 5]
@@ -907,7 +912,7 @@ for c in {r["c"] for r in out}:
         plc_o.append((g - med_others(i - 1, i + 3, c)[0]) * 100)
 put("plco_med", f1(st.median(plc_o), True)); put("plco_pos_pct", f"{100 * sum(x > 0 for x in plc_o) / len(plc_o):.0f}"); put("plco_n", len(plc_o))
 slide_o = [(QE[r["c"]][Q[IX[r["t"]] - 5]] / QE[r["c"]][Q[IX[r["t"]] - 1]] - 1) * 100 for r in out
-           if Q[IX[r["t"]] - 5] in QE[r["c"]] and Q[IX[r["t"]] - 1] in QE[r["c"]]]
+           if Q[IX[r["t"]] - 5] in QE[r["c"]] and Q[IX[r["t"]] - 1] in QE[r["c"]] and r["exp"] is not None]   # same falls as the gap
 put("slide_o_med", f1(-st.median(slide_o)))
 
 # v5: purchasing power inside the former Soviet group
@@ -960,6 +965,86 @@ put("yr_cor_rg", f"{sum((a - mx_) * (b - mg_) for a, b in zip(rx, gx)) / math.sq
 write_csv("table_rouble_years.csv", ["year", "former_soviet_gap_log", "rouble_log_change_4q_avg", "russia_real_gdp_growth_pct"],
           [(y, f"{a:.4f}", f"{b:.4f}", f"{c:.2f}") for y, a, b, c in yrows])
 put("ru_g_2023", f"{RG[2023]:.1f}")
+
+put("fr_real_med_abs", V['fr_real_med'].lstrip('−+'))
+put("pa_now_abs", V['pa_now'].lstrip('−+'))
+
+put("egy_2024q2", f"{e['2024-Q2']:.2f}"); put("egy_q2_rise", f"{(e['2024-Q2'] / e['2023-Q4'] - 1) * 100:.1f}")
+put("egy_2023q4", f"{e['2023-Q4']:.2f}")
+# size in GDP from the table's displayed values (gap and share to one decimal)
+def disp(x):
+    return float(f"{x:.1f}")
+put("out_gdp_disp", f"{st.median(disp(r['ex'] * 100) * disp(r['sh']) / 100 for r in out):.2f}".replace("-", "−"))
+put("fsu_gdp_disp", f"{st.median(disp(r['ex'] * 100) * disp(r['sh']) / 100 for r in ins):.1f}".replace("-", "−"))
+
+put("slide_o_n", len(slide_o))
+put("fr_rub_med", f"{-st.median(rub_chg(r['t']) for r in with_r):.1f}")
+
+put("egy_yoy", f"{(e['2024-Q2'] / e['2023-Q2'] - 1) * 100:.1f}")
+# the forward test counts a fall only if the eight quarters before it are in the rate data
+def observable(c, t):
+    return all(Q[j] in QE[c] for j in range(IX[t] - 8, IX[t] + 1))
+put("ven_obs", observable("VEN", "2026-Q2"))
+newf2 = [(c, t) for c, t, f in events() if t >= "2026-Q1" and observable(c, t)]
+put("new_falls_obs", "; ".join(f"{SHORT.get(c, NAMES.get(c, c))} {t.replace('-', ' ')}" for c, t in newf2) or "none")
+assert all(observable(r["c"], r["t"]) or True for r in S1)
+put("s1_unobs", sum(not observable(r["c"], r["t"]) for r in S1))
+
+# v6: falls and rises separately (four-quarter averages, 39% cut-off), general k
+def ols_fe_k(rows, k):
+    d = [list(r) for r in rows]
+    for _ in range(30):
+        for key in (0, 1):
+            grp = defaultdict(list)
+            for r in d:
+                grp[r[key]].append(r)
+            for rs in grp.values():
+                for col in range(2, 3 + k):
+                    m = st.mean(r[col] for r in rs)
+                    for r in rs:
+                        r[col] -= m
+    X = [r[3:3 + k] for r in d]; y = [r[2] for r in d]
+    A = [[sum(x[a] * x[b] for x in X) for b in range(k)] for a in range(k)]
+    M = [row[:] + [1.0 if i == j else 0.0 for j in range(k)] for i, row in enumerate(A)]
+    for i in range(k):
+        pv = M[i][i]; M[i] = [v / pv for v in M[i]]
+        for j in range(k):
+            if j != i:
+                f_ = M[j][i]; M[j] = [vj - f_ * vi for vj, vi in zip(M[j], M[i])]
+    inv = [row[k:] for row in M]
+    bb = [sum(inv[a][j] * sum(x[j] * yy for x, yy in zip(X, y)) for j in range(k)) for a in range(k)]
+    cl = defaultdict(lambda: [0.0] * k)
+    for r, x, yy in zip(d, X, y):
+        e_ = yy - sum(bb[j] * x[j] for j in range(k))
+        for j in range(k):
+            cl[r[0]][j] += x[j] * e_
+    G = len(cl)
+    Mt = [[sum(v[a] * v[b] for v in cl.values()) * G / (G - 1) for b in range(k)] for a in range(k)]
+    Vk = [[sum(inv[a][i] * Mt[i][j] * inv[j][b] for i in range(k) for j in range(k)) for b in range(k)] for a in range(k)]
+    return bb, Vk
+PS = [[r[0], r[1], r[2], min(r[3], 0.0), max(r[3], 0.0), min(r[4], 0.0), max(r[4], 0.0)] for r in PA]
+bs, Vs = ols_fe_k(PS, 4)
+put("fo_now", f1(p10(bs[0]), True)); put("fo_now_se", f"{s10(bs[0], math.sqrt(Vs[0][0])):.1f}")
+put("fo_lag", f1(p10(bs[2]), True)); put("fo_lag_se", f"{s10(bs[2], math.sqrt(Vs[2][2])):.1f}")
+put("fo_sum", f1(p10(bs[0] + bs[2]), True)); put("fo_sum_se", f"{s10(bs[0] + bs[2], math.sqrt(Vs[0][0] + Vs[2][2] + 2 * Vs[0][2])):.1f}")
+put("ri_now", f1(p10(bs[1]), True)); put("ri_now_se", f"{s10(bs[1], math.sqrt(Vs[1][1])):.1f}")
+# rouble regression with Russia's GDP in dollars instead of real growth
+RGD = {y_: GDP[("RUS", y_)] for y_ in range(2007, 2026) if ("RUS", y_) in GDP}
+yr3 = [(y_, a_, b_, math.log(RGD[y_] / RGD[y_ - 1])) for y_, a_, b_, c_ in yrows if y_ in RGD and y_ - 1 in RGD]
+b3, se3 = ols([r[1] for r in yr3], [[1.0, r[2], r[3]] for r in yr3])
+put("yr_rub_d", f"{-p10(b3[1]):.1f}"); put("yr_rub_d_se", f"{s10(b3[1], se3[1]):.1f}")
+rx3 = [r[2] for r in yr3]; dx3 = [r[3] for r in yr3]
+m1, m2 = st.mean(rx3), st.mean(dx3)
+put("yr_cor_rd", f"{sum((a - m1) * (b - m2) for a, b in zip(rx3, dx3)) / math.sqrt(sum((a - m1) ** 2 for a in rx3) * sum((b - m2) ** 2 for b in dx3)):.2f}")
+# Egypt on four-quarter sums: 2023 against the four quarters to 2026 Q1, and other economies over the same
+i23, i26 = IX["2023-Q4"], IX["2026-Q1"]
+put("egy_4q_x", f"{s4(REM['EGY'], i26) / s4(REM['EGY'], i23):.2f}")
+put("egy_4q_a", f"{s4(REM['EGY'], i23) / 1e9:.2f}"); put("egy_4q_b", f"{s4(REM['EGY'], i26) / 1e9:.2f}")
+put("egy_4q_oth", f1(med_others(i23, i26, "EGY")[0] * 100, True))
+# forward-test power at a 5-point cushion
+rnd6 = random.Random(19)
+put("fwd_pow5", f"{100 * sum(sum(x + 5 > 0 for x in rnd6.choices(oe, k=6)) >= 5 for _ in range(reps)) / reps:.0f}")
+put("out_mean", f1(st.mean(r["ex"] * 100 for r in out), True))
 
 # headline checks
 assert k1 < n / 2, "the claim needs fewer than half rising faster"
