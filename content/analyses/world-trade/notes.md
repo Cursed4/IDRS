@@ -2,7 +2,7 @@
 
 **Question.** Is China now making what it used to import? (From v15, run 25. Until v14: "Is the world really trading less relative to its output since 2008, or only trading fewer goods?")
 
-**Stage.** 4 (check and publish): panel rounds under the owner's five-reviewer gate (`ops/NOTES-FROM-EGE.md`). Scores in `_review/world-trade/scores.md`.
+**Stage.** Published 18 December 2026 (run 27) **under the owner's 20-round rule**: no version reached the bar (average 9.0, none below 8.0) in twenty panel rounds. v20, the best version whose round found no figure mismatch (average 8.02: tutor 8.0, finance 8.0, economist 7.8, fact-checker 8.7, designer 7.6), went out with wording and source-line corrections only. Scores for all rounds in `_review/world-trade/scores.md`; snapshots `_review/world-trade/v1` to `v20`.
 
 ## Data
 World Bank WDI through the API, read 17 December 2026 (series last updated 16 December 2026). `analysis/world-trade/fetch.py` (uses `_cache/` unless `--refresh`), `analysis/world-trade/analyse.py`. The API is slow: one to three minutes for an all-country request; run fetches in the background.
@@ -55,3 +55,13 @@ World Bank WDI through the API, read 17 December 2026 (series last updated 16 De
 9. Rest the claim on 2013–19 (share −19.1% / −24.5%) and show 2019–25 separately against the relative-price rise.
 10. Chapter 71 out of the placebo; cars and consumer electronics inside "producer goods" (relabel or show without cars, about −9.6%); computers and parts need their own reason.
 11. Plastics only for "much of that is price" (polyethylene $1,535 → $1,033 a tonne); organic chemicals (29) have no tonnage on file.
+
+- Run 27, v19 (round 19, 7.98, best average but a figure mismatch: chips-in count 4 of 11 for 5 of 11; "weak since 2021" contradicted by investment +6.4% in 2021-23 and 2022-24): test rebuilt on investment at constant prices (NE.GDI.FTOT.CD over the price level): if it grows 5% or more over 2025-27, these imports must grow less than half as much; record 5 of 8 spans fail before 2013, 1 of 10 since (2016-18); 3 of 8 and 1 on gross capital formation at 2015 prices. Share rule kept for slower investment.
+- Run 27, v20 (round 20, 8.02, no mismatch; published): lead chart at constant prices (imports 83.0, value added 162.3, investment 169.7 in 2025, 2013 = 100); since 2013 imports ≈ −15.3 + 1.27 × investment over two-year spans, so the rule fails only above about 20% investment growth; imports at constant prices +8.9% 2013-21, −23.8% 2021-25; −7.6% in dollars 2019-25; on China's import unit value index the rule fails 4 of 10 since 2013 (the index jumps 21% in 2020 while crude oil's unit value fell 31%).
+
+## Open issues for the first revision (from rounds 19 and 20)
+12. **The forward test can hardly fail** on the post-2013 line. Replace or add: judge 2027 against the residual from the 2013-25 import-investment line (past residuals about −11.7 to +8.2), or a share level (price-level share below about 10.5% in 2027), or the share rule applied as well when investment grows. Announce any change openly as a revision; keep the published rule's record.
+13. **Where the fall sits** (round-20 economist): chapter 85 less chips and 8524 (207 → 163) and display modules (9013 + 8524, 55 → 41) are about $59bn of the $90bn, cars $24bn; chapter 84 machines barely fell (115 → 107). Show the breakdown; these are assembly inputs, so test the assembly rival with processing-trade data (China customs; check free access) or headings 8517, 8541.
+14. **Deflator bound:** imports deflated by China's export unit value fall 6.1% (2013-25) and 7.2% (2019-25); show as a bound beside the MUV figures. Give the current-dollar share (25.0 → 13.4) as the deflator-free measure. Say the constant-price shares are at 2015 prices (lines meet in 2015).
+15. **Yardstick:** manufacturing fixed-asset investment (NBS) instead of total fixed investment; check free access.
+16. **Design:** bar chart on phones (horizontal bars with full names; values vanish at 320; shorten the axis to about −50%); lighter strip; one name for the machinery group; split the test paragraph's robustness checks into a small table; x-axis labels for 2013 and 2025.

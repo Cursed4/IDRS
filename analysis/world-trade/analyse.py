@@ -460,7 +460,7 @@ xs_, ys_ = [ginv(y) for y in post], [gimp(y) for y in post]
 mx_, my_ = sum(xs_) / len(xs_), sum(ys_) / len(ys_)
 b_ = sum((x - mx_) * (z - my_) for x, z in zip(xs_, ys_)) / sum((x - mx_) ** 2 for x in xs_)
 a_ = my_ - b_ * mx_
-put("fit_a", a_); put("fit_b", b_, 2); put("fit_break", a_ / (0.5 - b_), 0)
+put("fit_a", a_); put("fit_a_abs", -a_); put("fit_b", b_, 2); assert a_ < 0; put("fit_break", a_ / (0.5 - b_), 0)
 assert 1.1 < b_ < 1.4 and 18 < a_ / (0.5 - b_) < 22
 # v20: the level of these imports at constant prices: up to 2021, down since; investment since 2021
 put("rimp_g1321", gr(rimp, 2013, 2021)); put("rimp_g2125_abs", -gr(rimp, 2021, LATEST)); put("rinv_g2125", gr(rinv, 2021, LATEST))

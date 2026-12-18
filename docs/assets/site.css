@@ -38,7 +38,7 @@ h1 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 
 figure{margin:0}
 .chart{background:var(--sheet);border-top:2px solid var(--ink);padding:16px 22px 8px}
-.chart h2,.chart h3.ct{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2;margin:0 0 4px}
+.chart h2,.chart h3.ct{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
 .key{display:none;font-family:var(--sans);font-size:13px;margin:0 0 8px;gap:4px 14px;flex-wrap:wrap}
 .key.on{display:flex}
 .key span::before{content:"";display:inline-block;width:18px;height:0;margin-right:6px;vertical-align:middle;border-top:3px solid currentColor}

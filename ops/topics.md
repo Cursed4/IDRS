@@ -4,7 +4,7 @@
 (none)
 
 ## In progress
-- Is China now making what it used to import? (`world-trade`, analysis, stage 4; retitled in run 25 from "Is the world really trading less, or only trading fewer goods?" after fourteen panel rounds marked down a world question answered with a China claim; see ops/current.md)
+(none)
 
 ## Analyses: queue
 - Back in the queue (run 25): is the world really trading less, or only trading fewer goods? From the owner's starting list; drafted as world-trade v1 to v14 and moved aside when that piece became a China question. What the drafts found: world exports plus imports of goods and services were 58.7% of world GDP in 2006–08 and 58.4% in 2022–24 (55.0 and 56.3 at constant prices); goods fell in dollars (49.0 to 46.2) and services rose; at constant prices the goods answer turns on Europe's UNCTAD unit-value indices, which its national accounts contradict. A short piece once Eurostat's goods volume indices settle the European question (see below). Code and findings in `_review/world-trade/v14` and git history.
@@ -79,11 +79,16 @@
 - Raised by the world-trade piece (run 21): how much of the 2015–16 fall in goods trade among the non-China economies was prices? The others' goods trade with each other fell from 42.6% of their GDP in 2014 to 38.1% in 2016. The IMF commodity price index (FRED) and goods volume indices would split it.
 - Raised by the world-trade piece (run 21): is a trade-to-GDP 'normal level' stable over time? Yearly cross-country lines change their income slope from −0.09 (2006) to +0.15 (2024); a pooled line with year effects may be the better yardstick for any country comparison.
 
+- Raised by world-trade (run 27): is China's import fall an assembly story? About $59bn of the $90bn fall in chemicals, machinery and vehicles (2013–25) is electrical parts and display modules, typical inputs to assembly for re-export; chapter 84 machines barely fell. Needs processing-trade imports (China customs; check free access) or Comtrade headings 8517, 8541 and partner data. Could become world-trade's first revision.
+- Raised by world-trade (run 27): does China's machinery import cycle follow manufacturing investment rather than total investment? Since 2013 imports at constant prices move about 1.3 for 1 with total fixed investment around a falling trend; NBS manufacturing fixed-asset investment (check free access) is the better yardstick.
+- Raised by world-trade (run 27): how much do deflators decide "real" trade stories? China's imports of these goods fell 17.0% at constant prices on the World Bank's MUV index, 6.1% on China's own export unit values, and the import unit value index jumps 21% in 2020. A methods note, joins the run-22 question on price bases.
+
 ## Companies: queue
 - Nubank, Maersk, TSMC, Novo Nordisk, BYD, MercadoLibre, Turkish Airlines
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-18 analysis: Is China now making what it used to import? (`world-trade`), published under the owner's 20-round rule with v20 (panel average 8.02; bar 9.0 not reached in twenty rounds).
 - 2026-12-17 company: ASML (`asml`), published under the owner's 20-round rule with v18 (panel average 8.12; bar 9.0 not reached in twenty rounds).
 - 2026-12-16 analysis: When the dollar strengthens, why do emerging-market currencies fall together? (`dollar-and-em-currencies`) Substantially revised 2026-12-17.
 - 2026-12-17 analysis: Why did food prices stay high after energy prices fell? (`food-prices-after-energy`) Two figures corrected in the last digit on 17 December (site-wide check, run 10).

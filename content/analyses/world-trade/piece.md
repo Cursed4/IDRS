@@ -5,13 +5,13 @@ standfirst: China spent less on imported industrial chemicals, machinery and veh
 summary: From 2013 to 2025 China’s imports of industrial chemicals, machinery and vehicles fell {{v:rimp_g1325_abs}}% at constant prices while its manufacturing value added rose {{v:rva_g1325}}% and its fixed investment {{v:rinv_g1325}}%.
 description: UN Comtrade and World Bank data show China’s imports of industrial chemicals, machinery and vehicles fell from 2013 to 2025, in dollars and at constant prices, while its manufacturing value added grew by almost two-thirds and its exports of the same goods soared. The hypothesis is that China now makes much of what it used to buy; weak demand at home explains part of the fall since 2021.
 claim: China now makes much of the chemicals, machinery and vehicles it used to import, so at constant prices these imports will keep falling relative to factory output and grow less than half as fast as investment when it recovers. This is a hypothesis.
-evidence: At constant prices, 2013–19, before the property slump: these imports **+{{v:rimp_g1319}}%**, fixed investment **+{{v:rinv_g1319}}%**, factory value added **+{{v:rva_g1319}}% to +{{v:rvx_g1319}}%**. 2019–25: imports **−{{v:rimp_g1925_abs}}%** (−{{v:cmv_g1925_abs}}% in dollars), while foreign manufactures got {{v:relp_g1925}}% dearer than China’s.
+evidence: At constant prices, 2013–19, before the property slump: these imports **+{{v:rimp_g1319}}%**, fixed investment **+{{v:rinv_g1319}}%**, factory value added **+{{v:rva_g1319}}% to +{{v:rvx_g1319}}%**. 2019–25: imports **−{{v:rimp_g1925_abs}}%** (−{{v:cmv_g1925_abs}}% in dollars), while world manufactures got {{v:relp_g1925}}% dearer than China’s exports.
 objection: Weak demand at home: these imports follow investment, which slowed after the 2021 property slump (+{{v:rinv_g2325}}% at constant prices in 2023–25).
 reply: When investment at constant prices grew {{v:inv_t}}% or more over two years, these imports grew more than half as fast in {{v:n_vfail_post}} of {{v:n_inv_post}} spans since 2013, against {{v:n_vfail_pre_gcf}} to {{v:n_vfail_pre}} of {{v:n_pre}} before.
-disproof: The claim fails if investment at constant prices grows {{v:inv_t}}% or more over 2025–27 and these imports grow more than half as much. If investment grows less, it fails if they fall by less than {{v:line}}% relative to factory value added on either deflator, a weaker check.
+disproof: The claim fails if investment at constant prices grows {{v:inv_t}}% or more over 2025–27 and these imports grow more than half as much. If investment grows less, they must fall at least {{v:line}}% relative to factory value added on both deflators, a check that a slump can pass.
 disproof_short: From 2025 to 2027, China’s imports of chemicals, machinery and vehicles growing more than half as fast as its fixed investment, if investment grows 5% or more; otherwise, falling less than 5% relative to factory value added.
 questions: Is China importing fewer machines? | Why have China’s car imports fallen?
-status: draft
+status: published
 published: 2026-12-18
 ---
 
@@ -44,7 +44,7 @@ Trade by product is China’s own reporting to UN Comtrade, in current US dollar
 
 {{chart:groups}}
 
-Imports of other machinery fell {{v:g_mach_chg_abs}}% and vehicles, ships and aircraft {{v:g_veh_chg_abs}}%; vehicles were about the same in 2021 as in 2013 (${{v:g_veh_13}}bn, ${{v:g_veh_21}}bn) and fell after it. Industrial chemicals and plastics were almost flat (${{v:g_ichem_13}}bn to ${{v:g_ichem_25}}bn), and for plastics that is partly price: polyethylene imports rose from {{v:q_pe_13}} million tonnes in 2013 to {{v:q_pe_19}} million in 2019 and {{v:q_pe_25}} million in 2025, while its unit value fell from ${{v:pe_uv_2013}} to ${{v:pe_uv_2025}} a tonne. Organic chemicals (chapter 29) fell {{v:ch29_chg_abs}}% in dollars; there are no tonnes for them on file.
+Imports of other machinery fell {{v:g_mach_chg_abs}}% and vehicles, ships and aircraft {{v:g_veh_chg_abs}}%; vehicles were about the same in 2021 as in 2013 (${{v:g_veh_13}}bn, ${{v:g_veh_21}}bn) and fell after it. Industrial chemicals and plastics were almost flat (${{v:g_ichem_13}}bn to ${{v:g_ichem_25}}bn), and for plastics that is partly price: polyethylene imports rose from {{v:q_pe_13}} million tonnes in 2013 to {{v:q_pe_19}} million in 2019 and {{v:q_pe_25}} million in 2025, while its unit value fell from ${{v:pe_uv_2013}} a tonne in 2013 to ${{v:pe_uv_2025}} in 2025. Organic chemicals (chapter 29) fell {{v:ch29_chg_abs}}% in dollars; there are no tonnes for them on file.
 
 ### Imports and exports of the same goods
 
@@ -69,16 +69,16 @@ Other imports did not follow. In dollars, everything outside this group other th
 **The rivals.**
 
 - *Weak demand at home* would cut these imports, mostly after 2021. It fits cars and the fall in level since 2021. It does not fit 2013–19, when investment boomed and all goods imports grew {{v:imq_1319}}% in volume.
-- *Relative prices.* Foreign manufactures became {{v:relp_g1925}}% dearer against China’s export prices (the MUV over China’s export unit value) from 2019 to 2025, which by itself shifts buyers to Chinese goods; in 2013–19 they got {{v:relp_g1319_abs}}% cheaper, and imports still lagged. The data here cannot separate this rival from substitution after 2019.
+- *Relative prices.* World manufactures, as the MUV measures them, became {{v:relp_g1925}}% dearer against China’s export prices from 2019 to 2025, which by itself shifts buyers to Chinese goods; in 2013–19 they got {{v:relp_g1319_abs}}% cheaper, and imports still lagged. The data here cannot separate this rival from substitution after 2019.
 - *Foreign export controls* hit chips and chip-making machines, which are left out.
 - *Assembly moving abroad* would cut imported parts and exports of finished goods, yet machinery exports rose from ${{v:xm_13}}bn to ${{v:xm_25}}bn. Not tested here: that needs trade processed for re-export, or phones and displays, shown separately.
 - *Policy*, such as the Made in China 2025 plan of 2015, is a reason for substitution, not a rival to it.
 
-**The test.** It covers 2025 to 2027 and is built so that weak demand fails it. If China’s fixed investment at constant prices grows {{v:inv_t}}% or more, the hypothesis fails if these imports at constant prices grow more than half as much. Weak demand predicts that imports recover with investment; substitution predicts that they lag.
+**The test.** It covers 2025 to 2027 and is built so that imports recovering in step with investment fail it. If China’s fixed investment at constant prices grows {{v:inv_t}}% or more, the hypothesis fails if these imports at constant prices grow more than half as much. Weak demand predicts that imports recover with investment; substitution predicts that they lag.
 
-Over past two-year spans with investment growth of {{v:inv_t}}% or more, the rule fails {{v:n_vfail_pre}} of the {{v:n_pre}} starting before 2013 and {{v:n_vfail_post}} of the {{v:n_inv_post}} since ({{v:vfail_post_list}}: investment +{{v:rinv_g1618}}%, imports +{{v:rimp_g1618}}%). The spans overlap, so these are about half as many independent readings. On gross capital formation at 2015 prices instead, {{v:n_vfail_pre_gcf}} of the {{v:n_pre}} before 2013 fail and {{v:n_vfail_post_gcf}} since; with chips and chip-making machines in the group, {{v:n_fail_chips_inv_post}} of the {{v:n_inv_post}} since. Imports have still moved with investment since 2013, around a falling trend (imports ≈ {{v:fit_a}} + {{v:fit_b}} × investment, in per cent over two years); on that line the rule fails only if investment grows about {{v:fit_break}}%.
+Over past two-year spans with investment growth of {{v:inv_t}}% or more, the rule fails {{v:n_vfail_pre}} of the {{v:n_pre}} starting before 2013 and {{v:n_vfail_post}} of the {{v:n_inv_post}} since ({{v:vfail_post_list}}: investment +{{v:rinv_g1618}}%, imports +{{v:rimp_g1618}}%). The spans overlap, so these are about half as many independent readings. On gross capital formation at 2015 prices instead, {{v:n_vfail_pre_gcf}} of the {{v:n_pre}} before 2013 fail and {{v:n_vfail_post_gcf}} since; with chips and chip-making machines in the group, {{v:n_fail_chips_inv_post}} of the {{v:n_inv_post}} since. Imports have still moved with investment since 2013, around a falling trend (imports ≈ −{{v:fit_a_abs}} + {{v:fit_b}} × investment, in per cent over two years); on that line the rule fails only if investment grows about {{v:fit_break}}%.
 
-If investment grows less than {{v:inv_t}}%, as in 2023–25 (+{{v:rinv_g2325}}%), the hypothesis fails if these imports fall by less than {{v:line}}% relative to manufacturing value added at constant prices, on either deflator. That check is weaker: it failed {{v:n_fail_post}} of the {{v:n_post}} spans since 2013, and a slump with output held up by exports passes it, as in 2023–25 (imports −{{v:rimp_g2325_abs}}%, value added +{{v:rva_g2325}}% to +{{v:rvx_g2325}}%). Neither rule separates substitution from cheaper Chinese goods. A first reading comes with the 2026 figures in 2027, the verdict with 2027’s in 2028.
+If investment grows less than {{v:inv_t}}%, as in 2023–25 (+{{v:rinv_g2325}}%), the hypothesis fails unless these imports fall at least {{v:line}}% relative to manufacturing value added at constant prices on both deflators. That check is harder to pass but cannot see the rival: it failed {{v:n_fail_post}} of the {{v:n_post}} spans since 2013, and a slump with output held up by exports passes it, as in 2023–25 (imports −{{v:rimp_g2325_abs}}%, value added +{{v:rva_g2325}}% to +{{v:rvx_g2325}}%). Neither rule separates substitution from cheaper Chinese goods. A first reading comes with the 2026 figures in 2027, the verdict with 2027’s in 2028.
 
 ## Objections and replies
 
@@ -104,4 +104,4 @@ If investment grows less than {{v:inv_t}}%, as in 2023–25 (+{{v:rinv_g2325}}%)
 
 ## Revision history
 
-- 18 December 2026: first draft.
+- 18 December 2026: first published, under the owner’s rule that a piece goes out after twenty review rounds with its best-scoring version that has no figure error (panel average 8.02 against a bar of 9.0). Wording and source lines corrected from the twentieth round.

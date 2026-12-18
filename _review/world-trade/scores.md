@@ -417,3 +417,23 @@ Main points:
 - **Tutor:** disproof and reply read as fragments; overlapping spans (about five independent readings); flag the import unit value's 2020 jump as a probable break; print the price level to three decimals (62.3% is not reproducible from 0.99 and 1.00).
 - **Fact-checker:** lead chart 87.7 against "12.2% less"; bar −3% against text 2.5%; 2021 car imports and 2025 car exports are Comtrade estimates; SOURCES.md opens "All raw data come from the World Bank" and says cars use 2013, 2019 and 2025 only.
 - **Designer:** the lead chart is in dollars while the strip is at constant prices (put the constant-price story on the lead chart and drop the dashed computing line); bar chart loses values at 320; 24.4% label near the lines at 320–390; method section before any finding (fold it); split "The test"; band label "before the property slump" ends 2019 while the objection dates the slump 2021.
+
+## Round 20 (18 December 2026, run 27, v20)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.0 |
+| Finance professional | 8.0 |
+| Sceptical academic economist | 7.8 |
+| Fact-checker | 8.7 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **8.02** |
+
+Below the bar (9.0), but **no figure mismatch** (fact-checker: every figure on the page recomputed independently, live checks of WDI and Comtrade rows exact; all five reviewers found none). The best clean version of twenty rounds, so **v20 is published under the owner's 20-round rule**, with wording and attribution corrections only: "foreign manufactures" → "world manufactures" (the MUV includes China; economist); the share rule says "on both deflators" (finance); the test no longer says it is "built so that weak demand fails it" (tutor, finance, economist: on the post-2013 line it fails only above about 20% investment growth); "a weaker check" reworded; true minus sign in the fitted line; polyethylene years named; chart source lines list TX.UVI (lead) and the WDI series (bars) and "Read 17–18 Dec 2026"; SOURCES.md says which WDI files feed nothing printed; two chart labels nudged off lines. v20 put the lead chart at constant prices (imports, value added, fixed investment), fixed the chips count, dropped the built-in relative-price correlation, added the post-2013 fit and its break-even, the import unit value check with its 2020 break, and folded the method.
+
+Main points (open issues for the first revision):
+- **Tutor, finance, economist: the forward test can hardly fail** (on imports ≈ −15.3 + 1.27 × investment it fails only above about 20% investment growth; the largest since 2013 was 17.7%). Finance: judge 2027 against the residual from the 2013–25 line (past residuals −11.7 to +8.2), or a share level (price-level share below 10.5% in 2027). Tutor: apply the share rule as well when investment grows. Economist: say "it fails if the post-2013 downward drift stops".
+- **Economist: most of the $90bn fall is electronic parts** (chapter 85 less chips and 8524, 207 → 163; display modules 9013 + 8524, 55 → 41; together about $59bn) and cars ($24bn); chapter 84 machines barely fell (115 → 107), instruments other than 9013 rose $22bn. Those are inputs to assembly for re-export, so the assembly rival is the open question (needs processing-trade data). Deflating imports by China's export unit value instead gives −6.1% (2013–25) and −7.2% (2019–25): a bound. Before 2013 the import–investment slope is about zero; in current dollars the rule fails 2 of 8 before and 3 of 6 since.
+- **Finance:** most of the 2019–25 constant-price fall is the MUV; give the current-dollar share (25.0 → 13.4) as the deflator-free measure; constant-price shares are rebased to 2015 (the lines meet in 2015), so only changes carry meaning; manufacturing investment (NBS) is the right yardstick.
+- **Designer:** bar chart on phones (horizontal bars with full names; values gone at 320); strip much heavier than the reference; "104.8" struck by the 100 baseline, "142.4" on the dashed line; label 2013 and 2025 on the x-axis; three names for the machinery group; the test paragraph carries about twelve figures; chart widths differ (828 against 884).
+- **Fact-checker:** source lines incomplete (lead lacks TX.UVI; bars lack the WDI); SOURCES.md says the world aggregate is used; "Read 18 Dec" where the text says 17 and 18.
