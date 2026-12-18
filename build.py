@@ -211,8 +211,12 @@ def describe(piece, c, spec):
         if spec["type"] == "bar":
             parts.append(f"{s['name']}: " + "; ".join(f"{x.replace('|', ', ')} {fmt_num(v, f)}" for x, v in pts[:24]) + ".")
         else:
+            def when(v):
+                # every period that shows the same rounded value: a tie at the shown precision is not one period
+                ts = [x for x, w in pts if fmt_num(w, f) == fmt_num(v, f)]
+                return f"in {ts[0]}" if len(ts) == 1 else f"in {len(ts)} periods from {ts[0]} to {ts[-1]}"
             parts.append(f"{s['name']}: {fmt_num(pts[0][1], f)} in {pts[0][0]}, {fmt_num(pts[-1][1], f)} in {pts[-1][0]}; "
-                         f"lowest {fmt_num(lo[1], f)} in {lo[0]}, highest {fmt_num(hi[1], f)} in {hi[0]}.")
+                         f"lowest {fmt_num(lo[1], f)} {when(lo[1])}, highest {fmt_num(hi[1], f)} {when(hi[1])}.")
     return " ".join(parts)
 
 

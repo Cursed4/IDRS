@@ -927,12 +927,23 @@ V["px_share"], V["px_share_se"] = fmt(bx, 1), fmt(sx, 1)
 V["hp_nom_hi"] = fmt(mean([cdat[c]["hp_nom"] for c in HI]))
 V["hp_nom_lo"] = fmt(mean([cdat[c]["hp_nom"] for c in LO]))
 V["extra_year_100k"] = f"{round(float(V['hi_rise']) / 100 * 100000, -1):,.0f}"
+# the 13 countries where at least half of new mortgages floated (the fixed-rate group left out)
+b_, s_, n_, g_, bd = spec(PANEL_Q0, PANEL_Q1, [c for c in EA18 if expo[c] >= 50], True)
+V["ps_float"], V["ps_float_drag"], V["ps_float_g"] = fmt(b_, 1), fmt(bd, 1), str(g_)
+bounds["float"] = bd
+b_, s_, n_, g_, bd = spec("2021-Q3", PANEL_Q1, [c for c in EA18 if expo[c] >= 50], True)
+V["ps_float21"] = fmt(b_, 1)
+# mortgage lending growth (ECB BSI, annual growth rate), group averages
+for m in ("2024-12", "2025-12"):
+    V[f"loan_g_hi_{m[:4]}"] = fmt(mean([loans["growth_yoy_pct"][c][m] for c in HI]))
+    V[f"loan_g_lo_{m[:4]}"] = fmt(mean([loans["growth_yoy_pct"][c][m] for c in LO]))
 V["ps_drag_min"], V["ps_drag_max"] = fmt(min(bounds.values()), 1), fmt(max(bounds.values()), 1)
 V["gap_grp"] = fmt(GAP, 2)
 # an earlier, separate stretch: 2006 Q1 to 2015 Q4 (rates moved then too)
 b_, s_, n_, g_, bd = spec("2006-Q1", "2015-Q4", EA18, True, 1)
 V["pe_drag"] = fmt(bd, 1)
-V["pe_old"], V["pe_old_se"], V["pe_n"], V["pe_g"] = fmt(b_, 1), fmt(s_, 1), str(n_), str(g_)
+V["pe_old"], V["pe_old_se"], V["pe_n"], V["pe_g"] = fmt(b_, 2), fmt(s_, 2), str(n_), str(g_)
+assert abs(bd - (-(round(b_, 2) - 2.131 * round(s_, 2)) * GAP)) < 1e-9     # the bound as redone from the shown figures
 b_, s_, _, _, _ = spec("2006-Q1", "2015-Q4", EA18, True, 0)
 V["pe_new"], V["pe_new_se"] = fmt(b_, 1), fmt(s_, 1)
 prow_e = build_rows("2006-Q1", "2015-Q4", EA18)
