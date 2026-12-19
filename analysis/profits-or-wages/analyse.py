@@ -726,11 +726,11 @@ with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 
 # ---------------------------------------------------------------- 13. v3: measures, benchmark, subsidies, composition
-def mg(geo, s, y, pre=False, adj=False):
-    """Margin on sales: profits after (default) or before other taxes less subsidies on production, with or
-    without an imputed wage for the self-employed."""
+def mg(geo, s, y, pre=False, adj=False, net=False):
+    """Margin on sales: profits after (default) or before other taxes less subsidies on production, or net of
+    depreciation (B2A3N), with or without an imputed wage for the self-employed."""
     a = acc(geo, s, y)
-    pi = a["PI"] + (a["TX"] if pre else 0.0)
+    pi = AN[(geo, s, "B2A3N")][str(y)] if net else a["PI"] + (a["TX"] if pre else 0.0)
     if adj:
         pi -= imputed_self(geo, s, y)
     return pi / a["P1"] * 100
@@ -746,13 +746,16 @@ def wchange(y0, y1, drop=(), wy=None, **k):
 MEAS = [("after", False, False, "After production subsidies and taxes (headline)"),
         ("after_imputed", False, True, "After subsidies, self-employed pay imputed"),
         ("before", True, False, "Before production subsidies and taxes"),
-        ("before_imputed", True, True, "Before subsidies, self-employed pay imputed")]
+        ("before_imputed", True, True, "Before subsidies, self-employed pay imputed"),
+        ("net", "net", False, "Net of depreciation, after subsidies"),
+        ("net_imputed", "net", True, "Net of depreciation, self-employed pay imputed")]
 SCOPES = [("all", (), "All industries"), ("no_energy", ("D",), "Without energy"),
           ("market_no_energy", ("D", "L", "O", "P", "Q", "T"), "Market industries without energy")]
 rows, allv = [], {2022: [], 2023: [], 2025: []}
 for mk, pre, adj, mname in MEAS:
     for sk, drop, sname in SCOPES:
-        vals = {y: rnd(wchange(B0, y, drop, pre=pre, adj=adj), 2) for y in (2022, 2023, 2025)}
+        kw = {"net": True} if pre == "net" else {"pre": pre}
+        vals = {y: rnd(wchange(B0, y, drop, adj=adj, **kw), 2) for y in (2022, 2023, 2025)}
         for y in vals:
             allv[y].append(vals[y])
         rows.append([mname, sname] + [f"{vals[y]:.2f}" for y in (2022, 2023, 2025)])
@@ -767,7 +770,7 @@ for y in allv:
     V[f"mx_max_{y}"] = fmt(max(allv[y]), 2, plus=True)
     V[f"mx_pos_{y}"] = str(sum(1 for v in allv[y] if v > 0))
 srt = sorted(allv[2022])
-V["mx_median_2022"] = fmt((srt[5] + srt[6]) / 2, 2, plus=True)
+V["mx_median_2022"] = fmt((srt[len(srt) // 2 - 1] + srt[len(srt) // 2]) / 2, 2, plus=True)
 # constant-margin benchmark: profits' share of value added if every section kept its 2019 margin on sales
 rows = []
 BM = {}
@@ -842,7 +845,7 @@ with open(OUT, "w") as f:
 V["pre_D_EA20_2023"] = fmt(mg("EA20", "D", 2023, pre=True), 2)
 V["pre_all_19_21"] = fmt(rnd(wchange(B0, 2021, pre=True), 2), 2, plus=True)
 V["after_all_19_21"] = fmt(rnd(wchange(B0, 2021), 2), 2, plus=True)
-V["mx_rise_impute_n"] = str(sum(1 for mk, pre, adj, _ in MEAS for sk, drop, _ in SCOPES if adj and rnd(wchange(B0, 2022, drop, pre=pre, adj=adj), 2) > 0))
+V["mx_rise_impute_n"] = str(sum(1 for r in csv.reader(open(os.path.join(DATA, "table_measures.csv"))) if "imputed" in r[0] and r[2] != "change_2019_to_2022_pp" and float(r[2]) > 0))
 V["labour_2019_v"] = V["labour_2019"]
 rob = [r for r in csv.reader(open(os.path.join(DATA, "table_robustness.csv")))][1:]
 for meas in ("gross", "gross_self_employed_imputed", "net"):
@@ -857,4 +860,31 @@ V["hist_2015"] = fmt(rnd(dict((y, ch) for y, ch, _ in hist)[2015], 2), 2, plus=T
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 # every value on the page, for readers of the data page
+write("table_values.csv", ["key", "value"], [[k, v] for k, v in sorted(V.items())])
+
+# ---------------------------------------------------------------- 16. v5: margins against import-price direction
+rise2 = [(y, ch) for y, ch, imp in hist if imp is not None and imp >= 2.0]
+fall = [(y, ch) for y, ch, imp in hist if imp is not None and imp < 0]
+fall_x09 = [(y, ch) for y, ch in fall if y != 2009]
+V["rise2_mean"] = fmt(rnd(sum(c for _, c in rise2) / len(rise2), 2), 2, plus=True)
+V["fall_n"] = str(len(fall))
+V["fall_years"] = ", ".join(str(y) for y, _ in fall)
+V["fallx_n"] = str(len(fall_x09))
+V["fallx_mean"] = fmt(rnd(sum(c for _, c in fall_x09) / len(fall_x09), 2), 2, plus=True)
+V["fallx_pos_n"] = str(sum(1 for _, c in fall_x09 if c > 0))
+V["fall_2009"] = fmt(rnd(dict(fall)[2009], 2), 2, plus=True)
+V["fallx_mean_ex23"] = fmt(rnd(sum(c for y, c in fall_x09 if y != 2023) / (len(fall_x09) - 1), 2), 2, plus=True)
+V["imp_2015"] = fmt(rnd(ANN[2015]["imports"], 2), 2)
+V["rise2_below0_n"] = str(sum(1 for _, c in rise2 if c < 0))
+# probability of crossing the test line if the regression is right (normal approximation)
+_pred = b[0] + b[1] * imp26 + b[2] * ANN[2025]["imports"]
+_s = math.sqrt(sum((c - (b[0] + b[1] * i + b[2] * l)) ** 2 for c, i, l in xs) / (n - 3))
+V["p_false_alarm_pct"] = fmt(100 * 0.5 * math.erfc((0.15 - _pred) / _s / math.sqrt(2)), 0)
+V["net_2023"] = fmt(rnd(sum(AN[("EA20", s_, "B2A3N")]["2023"] for s_ in SECTIONS) / sum(acc("EA20", s_, 2023)["P1"] for s_ in SECTIONS) * 100, 2), 2)
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+write("table_values.csv", ["key", "value"], [[k, v] for k, v in sorted(V.items())])
+V["imp_2015_abs"] = V["imp_2015"].lstrip("\u2212")
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 write("table_values.csv", ["key", "value"], [[k, v] for k, v in sorted(V.items())])

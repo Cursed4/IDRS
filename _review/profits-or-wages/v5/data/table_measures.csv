@@ -1,0 +1,19 @@
+measure,industries,change_2019_to_2022_pp,change_2019_to_2023_pp,change_2019_to_2025_pp
+After production subsidies and taxes (headline),All industries,-0.28,0.33,-0.14
+After production subsidies and taxes (headline),Without energy,-0.02,0.31,-0.15
+After production subsidies and taxes (headline),Market industries without energy,0.13,0.22,-0.18
+"After subsidies, self-employed pay imputed",All industries,0.03,0.61,0.05
+"After subsidies, self-employed pay imputed",Without energy,0.30,0.60,0.05
+"After subsidies, self-employed pay imputed",Market industries without energy,0.54,0.61,0.10
+Before production subsidies and taxes,All industries,-0.38,0.34,-0.18
+Before production subsidies and taxes,Without energy,-0.31,0.17,-0.29
+Before production subsidies and taxes,Market industries without energy,-0.16,0.09,-0.30
+"Before subsidies, self-employed pay imputed",All industries,-0.06,0.62,0.00
+"Before subsidies, self-employed pay imputed",Without energy,0.02,0.46,-0.10
+"Before subsidies, self-employed pay imputed",Market industries without energy,0.26,0.47,-0.02
+"Net of depreciation, after subsidies",All industries,-0.36,0.06,-0.39
+"Net of depreciation, after subsidies",Without energy,-0.20,-0.05,-0.44
+"Net of depreciation, after subsidies",Market industries without energy,0.37,0.30,-0.08
+"Net of depreciation, self-employed pay imputed",All industries,-0.05,0.34,-0.20
+"Net of depreciation, self-employed pay imputed",Without energy,0.12,0.23,-0.24
+"Net of depreciation, self-employed pay imputed",Market industries without energy,0.78,0.68,0.20

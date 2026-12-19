@@ -51,16 +51,16 @@
    "x": "quarter",
    "series": [
     {
-     "col": "gdp_deflator_pct",
-     "name": "GDP deflator"
+     "col": "labour_costs_pp",
+     "name": "Labour costs"
     },
     {
      "col": "profits_pp",
      "name": "Profits"
     },
     {
-     "col": "labour_costs_pp",
-     "name": "Labour costs"
+     "col": "gdp_deflator_pct",
+     "name": "GDP deflator"
     }
    ],
    "yfmt": {
@@ -72,7 +72,7 @@
   {
    "id": "benchmark",
    "type": "line",
-   "title": "Had every industry kept its 2019 margin on sales, profits’ share of value added would have risen more in 2022 than it did",
+   "title": "Constant 2019 margins on dearer inputs would have raised profits’ share of value added by more than it rose in 2022; in 2021 and 2023 it rose by more",
    "sub": "Profits’ share of the euro area’s gross value added, change since 2019, percentage points: actual, and with each of the 20 industries’ margin on sales held at its 2019 value while its output and value added take their actual values. Annual, 2015 to 2025.",
    "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries; IDRS calculations. Read 19 Dec 2026.",
    "alt": "Line chart of the change since 2019 in profits’ share of euro-area value added, actual and at constant 2019 margins, 2015 to 2025.",
@@ -124,8 +124,8 @@
   {
    "id": "years",
    "type": "bar",
-   "title": "Over {{v:test_n_hist}} years the margin on sales within industries rose by {{v:t4}} points or more only {{v:t4_n_above}} times, never in a year of rising import prices",
-   "sub": "Yearly change in the euro area’s margin on sales within industries (each industry’s share of output held at the previous year’s value; profits after production subsidies and taxes), percentage points, 2000 to 2025. In ink, the years at or above +{{v:t4}}, the 2026 test’s threshold: {{v:t4_years}} (2015 {{v:hist_2015}}, 2023 {{v:hist_2023}}). The 2022 change ({{v:hist_2022}}) is measured from 2021, when production subsidies were high.",
+   "title": "In the {{v:imp2_n}} years since 2000 when import prices rose 2% or more (in ink), margins on sales never rose 0.15 points; they widened most in years when import prices fell",
+   "sub": "Yearly change in the euro area’s margin on sales within industries (each industry’s share of output held at the previous year’s value; profits after production subsidies and taxes), percentage points, 2000 to 2025. In ink: the years when the import deflator rose 2% or more ({{v:tx_imp2_years}}). 2015 ({{v:hist_2015}}) and 2023 ({{v:hist_2023}}) were years of falling import prices. The 2022 change ({{v:hist_2022}}) is measured from 2021, when production subsidies were high.",
    "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries, NACE sections A to T; IDRS calculations. Read 19 Dec 2026.",
    "alt": "Bar chart of the yearly change in the euro-area margin on sales within industries, 2000 to 2025.",
    "file": "chart_years.csv",
@@ -142,10 +142,17 @@
     "plus": true
    },
    "highlight": [
-    1,
-    4,
-    15,
-    23
+    0,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    17,
+    18,
+    21,
+    22
    ]
   }
  ],
@@ -187,7 +194,7 @@
   },
   {
    "file": "table_measures.csv",
-   "label": "Margin changes under 12 measures (subsidies, self-employed pay, industries)",
+   "label": "Margin changes under 18 measures (subsidies, depreciation, self-employed pay, industries)",
    "note": "2019 to 2022, 2023, 2025, CSV"
   },
   {
