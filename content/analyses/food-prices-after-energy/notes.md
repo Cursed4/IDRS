@@ -2,7 +2,7 @@
 
 **Question.** Why did shop prices for food stay high after energy and farm commodity prices fell from their 2022 peaks?
 
-**Stage.** 4, published 2026-12-17, corrected in two last digits the same day (run 10). First substantive revision drafted in run 44 (18 December 2026): see the section at the end and `_review/food-prices-after-energy/scores.md`.
+**Stage.** 4, published 2026-12-17; first substantive revision published 2026-12-19 (run 45, panel round 6 at 8.16). See the sections at the end and `_review/food-prices-after-energy/scores.md`.
 
 ## What changed my mind on the way
 - First idea: it is a lag. Wrong: pass-through from the FAO index to US grocery prices is about 85% complete within a year.
@@ -34,10 +34,17 @@
 10. **Site-wide check, 18 December 2026 (run 28).** A second independent fact-checker (score 8.5) recomputed about 70 figures and compared four raw files with live FRED downloads (identical). Corrected the same day, without a panel round, for the same reason as item 8: the standfirst's "oil and farm commodities ... never fell back to where they started" was false for oil (Brent in December 2025 was 5.4% below December 2019) and now names farm commodities only; the three present-tense "Brent has risen 75% since December 2025" sentences now say December 2025 to October 2026 (the sample's last month; live FRED had November 2026 at 94.96, about +54% on December 2025, when checked); the FAO log fall is printed to one decimal (25.2) and the wage pace to two (2.63 log points a year over 82 months), so 3.7, 6.8 and 13.8 redo from the page (assertions in analyse.py; none changed); the ratio chart's title says "a post-2020 high" (the series' peak, 118, was October 2008). `revised` in the front matter was left at 17 December so that these corrections do not displace the newer world-trade piece as the home page's lead; the revision history carries the 18 December entry.
 11. For the next revision: refresh all series (Brent now has November 2026; the factory-gate series was revised, item 9) and re-date every "to October 2026"; the oil leg of the disproof test should then say what oil did after October.
 
-## Revision of 18–19 December 2026 (run 44): in progress, not published
-- Four panel rounds (7.64, 8.00 blocked, 7.84 clean, 7.80 blocked); full record in `_review/food-prices-after-energy/scores.md`; every version with its data and scripts in `_review/food-prices-after-energy/v1`–`v4`. The live page is still the 17 December version.
-- Issue 1 done in the drafts: `fetch.py` (committed) downloads every series (FAO with curl; IMF SDMX for Brent and gas; ALFRED for BLS series; Eurostat for the EU). Data to November 2026; PPI revisions taken in.
-- Issue 2 done and demoted: the five-part model's meat result is fragile (not significant in either half; worse out of sample).
-- New in the drafts: US farm prices, core CPI, all-employee pay; a 36-model grid of the commodity share; the window breakdown (commodity contribution 0.0 over April 2022 to December 2025); pull-back tests.
-- Next (v5, round 5): the cost-index explanation of the remainder, trend yardsticks, and the round-4 fixes, as listed in `ops/current.md`.
-- Issue 3 (food-industry wages) not done: those series are not on FRED/ALFRED.
+## Revision of 18–19 December 2026 (runs 44–45): PUBLISHED 19 December 2026 (run 45)
+- Six panel rounds: 7.64 (blocked), 8.00 (blocked), 7.84, 7.80 (blocked), 7.98 (clean), **8.16 (met the bar: v6)**. Published v6 with round-6 corrections only; full record in `_review/food-prices-after-energy/scores.md`; every version with its data and scripts in `_review/food-prices-after-energy/v1`–`v6`.
+- Claim now: commodities explain about a sixth to just over a third of the rise since 2019 (16–36% on 12 models fitted before 2020; 13–31% on a common 2010–19 sample); the rest has not reversed; since December 2019 pay has risen more than grocery prices. Against trend lines the pay result holds only for lines starting before 2008; against core prices it turns on the line (−0.4% from 2005, +15.1% from 2012).
+- The pass-through figures had been described since first publication as the effect of a "10% rise"; they are per 10 log points (a true 10% rise gives about 5% less). Relabelled; numbers unchanged; stated in the revision history.
+
+## Open issues for the next improvement
+1. **Supermarket margins (prepared, not reviewed):** BLS PPI PCU445110445110 (margins of supermarkets and other grocery stores) via ALFRED; fetch.py, analyse.py section (x) and the raw file are in `_review/food-prices-after-energy/next-improvement/`. Result: +44.6% Dec 2019–Nov 2026 against +33.7% for grocery prices, but margins grew 1.5 log points a year faster than shelf prices over 2005–19; against that line the margin was +7.2% in March 2020 (stockpiling) and 0.0% in November 2026; by December 2022 it had risen 24.5% against 23.8%. A direct test of the margins rival.
+2. Pre-2005 history (AHETPI, CUSR0000SAF11, CPILFESL go back decades; FAO to 1990) so that "the longest trend line" is not set by the download start.
+3. Lead chart: pay and groceries sit 3 points apart on a 0–200 axis; consider a second lead panel or a narrower axis (designer, round 6).
+4. A factory-gate chart (PPI food manufacturing against grocery prices, Dec 2019 = 100).
+5. Report the one-month anchor tests (wrong sign) and the 2012 placebo (7.5 predicted against 4.0) as the scale for the unexplained part (economist, round 6).
+6. A sharper disproof test (the published one has a 2-in-239 base rate and margins or delay would also pass it): candidates in scores.md, rounds 5 and 6.
+7. USDA ERS food-dollar series (farm share ~14–15%) as an outside check on the 0.145 elasticity (finance, round 6).
+8. Issue 3 of the old list (food-industry wages) still open.

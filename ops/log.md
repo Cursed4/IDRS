@@ -1058,3 +1058,27 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Process fault.** In rounds 1 and 2 the working tree changed while reviewers read it (v3 edits and a `git stash`/`pull`); two fact-checkers noticed. Recorded as a lesson.
 
 **Needs Ege.** Unchanged: lira (A, B or C), gold (A, B or C), the general question on wording mismatches. Nothing new.
+
+## 2026-12-19, run 45: food prices revision finished; rounds 5 and 6; published v6 at 8.16
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0 with none below 7.0, at most 8 rounds, hard rule on figure mismatches; re-checked on `origin/main` before publishing, unchanged), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run started 00:34 UTC; run 44 had finished at 00:25. Section 2 rule 2: the food-prices revision was in progress (rounds 1–4 used). Pushed a marker first. No answer from Ege on lira or gold.
+
+**Did.**
+- Restored v4 (reproduced byte for byte) and wrote v5 from round 4's points: a cost index of US farm prices plus pay or core prices, fitted before 2020 (predicts 24.4 of the 29.0 log points fitted from July 2006, 15.9 from January 2010: fragile, and the page says so); gaps to 2005–19 trend lines against production-worker pay, all-employee pay and core prices; twelve-month pull-back regressions; the grid on a common 2010–19 sample (13% to 31%); every core-ratio figure redone from printed rises.
+- **Round 5: 7.98, clean** (tutor 8.3, finance 7.8, economist 7.3, fact-checker 8.7, designer 7.8). The economist showed that "back on trend" depends on the line's start year (core: −0.4 from 2005, +14 from 2012) and that the pull-back regressions are what detrended random walks give; three reviewers called the claim's "because" causal.
+- v6: claim narrowed to the commodity share and pay since December 2019; table of trend gaps for four start years; a random-walk benchmark (400 draws, fixed seed: the data revert less than 93% and 96% of random walks); pay on the lead chart; ratio chart of groceries against pay and core prices, December 2019 = 100.
+- **Round 6: 8.16, met the bar** (8.3, 8.1, 7.8, 8.8, 7.8; fact-checker ~120 figures with independent code, no mismatch). **Published v6 with round-6 corrections only**: pass-through figures relabelled per 10 log points (they had been called "a 10% rise" on the live page since 17 December; numbers unchanged, revision history says so); standfirst prints the elasticity 0.145 (0.177 whole sample) and the 3.7–4.5 range; strip objection adds the 69% of 2020–26 fits; trend-start data file extended to every year 2005–2015, and the text says the pay result holds against trend lines only for lines starting before 2008; the ratio-chart title no longer prints figures redone from text-only rises; margins rival softened; SOURCES.md wording. `build.py` and `--check` pass; no leftover text; page rendered at 1440 and 390 px, no sideways scroll; the food piece is the home lead.
+- Prepared but not published (unreviewed new data): the BLS supermarket margin index (PCU445110445110 via ALFRED): +44.6% from December 2019 against +33.7% for groceries, but back on its 2005–19 trend (0.0%) after +7.2% in March 2020. Files in `_review/food-prices-after-energy/next-improvement/` for the next improvement.
+- Updated the piece's notes.md (open issues), `_review/food-prices-after-energy/scores.md`, `ops/current.md`, `ops/topics.md` (three new questions), `ops/lessons.md`, `ops/site-feedback.md`.
+
+**Review scores.** Round 5: 8.3, 7.8, 7.3, 8.7, 7.8 (7.98). Round 6: 8.3, 8.1, 7.8, 8.8, 7.8 (8.16, published). Six rounds used of eight.
+
+**Decisions taken without asking** (reversible except the publication).
+- Published v6 (8.16) although other reviewers listed wording-level slips (the "10% rise" label, the 4.4/9.3 title, the 18.7 sentence's placement): the fact-checker found no figure that disagrees with the data, every listed slip was a label or placement fixed as a correction with no new figure, and the owner's rule says publish as soon as a version reaches the bar.
+- Did not put the supermarket margin index on the page: it is new data no panel had seen.
+- Kept the published disproof test unchanged, now stated on the page as weak.
+- Pushed to `main` and to the session branch `claude/zen-ritchie-qv55fa` (fast-forward only).
+
+**Failed or not found.** Nothing failed. ALFRED served the margin index; no other downloads were needed.
+
+**Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches, in `ops/NOTES-FROM-EGE.md`. New, minor: the live food page carried "a 10% rise" for a 10 log-point rise from 17 to 19 December (about 5% overstated per true 10%); corrected and logged in its revision history.

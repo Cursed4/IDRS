@@ -495,3 +495,12 @@ Asked for by more than one reviewer (shared code, for the next site-wide check):
 - **Last x-axis tick** on long monthly charts (2005, 2010, 2015, 2020, 2026) leaves an uneven last gap (round 3).
 Site opinions: every reviewer called the site unusually reproducible (raw files matched live sources row for row) and the revision history candid; the recurring complaint is density of statistics in prose for the admissions-tutor reader.
 
+
+## Run 45 panel (food-prices-after-energy revision, rounds 5 and 6, 19 December 2026)
+Asked for by more than one reviewer (shared code, for the next site-wide check, run 48):
+- **Phone legends use a square swatch for line series** (designer rounds 5 and 6): use a short line glyph with the series' dash.
+- **Last x-axis tick on long monthly charts** (2005, 2010, 2015, 2020, 2026) leaves an uneven last gap (designer and economist, rounds 5 and 6; also run 44): label the last regular tick, or mark the end month differently.
+- **Section h3 directly above a chart that repeats its title** (designer rounds 5 and 6): the chart title is larger than the h3 above it and the h3 sits flush on the chart frame's rule on phones. Add space, or make the h3 a small sans kicker.
+- **Wide tables wrap headers to 5–7 lines on phones** (designer, finance, tutor): shorter headers and a caption line above the table; keep table widths consistent (720 vs 884px).
+- A `style` key per series already exists (`"style": 0–3`); pages should use it so one concept keeps one encoding.
+Site opinions: all five reviewers in both rounds called the numbers unusually reproducible (one reproduced all 506 values byte for byte; the fact-checker ~120 figures); the recurring complaint is density (log points, model variants and t statistics before the argument) for the admissions-tutor reader.

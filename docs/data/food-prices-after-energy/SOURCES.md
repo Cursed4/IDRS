@@ -1,54 +1,48 @@
 # Sources: Why did food prices stay high after energy prices fell?
 
-All raw series were read on 17 December 2026: seven from FRED (Federal Reserve Bank of St. Louis) "Table Data" pages and one from the data file of the FAO Food Price Index.
-
-## How the raw files were made
-
-Direct download from the source sites was not possible from the build environment on 17 December 2026. Each page was therefore read by an AI page-reading tool, which served a stored copy of the page (its date is in the last column below), and the rows from January 2005 onwards were transcribed to CSV. Every series was transcribed twice by separate, independent passes and the two files were compared by script: all 8 pairs were identical in every row. That showed the transcription was consistent; the check against direct downloads is in the next section. Values are kept exactly as shown on the page. The analysis uses January 2005 to October 2026, the last month present in every series.
-
-## Check against direct downloads, 17 December 2026
-
-Later on 17 December 2026 direct download became possible, and each transcribed file was compared with its source:
-
-- Six files are identical in every value to the direct download: `raw_FAO_food_price_index.csv` (against the FAO data file), `raw_POILBREUSDM.csv`, `raw_PNGASEUUSDM.csv`, `raw_AHETPI.csv`, `raw_CP0110EUCCM086NEST.csv` and `raw_ENRGY0EUCCM086NEST.csv` (against `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<CODE>`).
-- `raw_CUSR0000SAF11.csv` is identical; October 2025 is missing at the source.
-- `raw_PCU311311.csv` is identical to the 1 December 2026 vintage of the series in ALFRED, FRED's archive (`https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCU311311&vintage_date=2026-12-01`), including the repeated value for August and September 2026. The Bureau of Labor Statistics has since revised July to October 2026 (to 273.484, 271.947, 272.234 and 272.373). The file here still holds the vintage the published figures were computed from; it will be replaced when the piece is next revised.
-
-Notes on particular files:
-
-- `raw_CUSR0000SAF11.csv`: the value for October 2025 is shown as "." (missing) on the source page and is kept that way. The analysis script fills it with the geometric mean of September and November 2025.
-- `raw_CP0110EUCCM086NEST.csv` and `raw_ENRGY0EUCCM086NEST.csv`: the series as published on the page begin in January 2020 (index 2025 = 100).
-- `raw_FAO_food_price_index.csv`: the source file has a few unlabelled values to the right of the Sugar column on some rows; they are outside the six named columns and were not transcribed. The Oils column has two decimals up to April 2021 and one from May 2021, as in the source.
-- `raw_PCU311311.csv`: August and September 2026 show the same value (271.923). Both transcriptions and a repeat reading agree that this is what the stored copy of the page shows, and the 1 December 2026 vintage in ALFRED shows the same repeated value (see the check above). The publisher has since revised both months.
-- November 2026 rows (FAO, food at home, hourly earnings) are kept as read but not used.
-
-Anyone can check a file against its page: open the link and compare.
+All raw series were downloaded on 18 December 2026 by `analysis/food-prices-after-energy/fetch.py` (run it from the repository root to download them again). The analysis uses January 2005 to November 2026, the last month present in every series.
 
 ## Raw files
 
-| File | Series code | What it is | Original source | Page read | Date of the copy read |
+| File | Series code | What it is | Original source | Downloaded from | Downloaded |
 |---|---|---|---|---|---|
-| raw_FAO_food_price_index.csv | FAO Food Price Index | Food Price Index and its five sub-indices (meat, dairy, cereals, vegetable oils, sugar), 2014-2016 = 100, monthly, nominal | Food and Agriculture Organization of the United Nations | https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv?sfvrsn=523ebd2a_86&download=true (landing page: https://www.fao.org/worldfoodsituation/foodpricesindex/en/) | 2026-12-15 |
-| raw_POILBREUSDM.csv | POILBREUSDM | Global price of Brent Crude, US dollars per barrel, monthly | International Monetary Fund, Primary Commodity Prices | https://fred.stlouisfed.org/data/POILBREUSDM | 2026-12-16 |
-| raw_PNGASEUUSDM.csv | PNGASEUUSDM | Global price of Natural gas, EU, US dollars per million metric British thermal units, monthly | International Monetary Fund, Primary Commodity Prices | https://fred.stlouisfed.org/data/PNGASEUUSDM | 2026-12-16 |
-| raw_CUSR0000SAF11.csv | CUSR0000SAF11 | Consumer Price Index for All Urban Consumers: Food at Home in U.S. City Average, 1982-84 = 100, seasonally adjusted, monthly | U.S. Bureau of Labor Statistics | https://fred.stlouisfed.org/data/CUSR0000SAF11 | 2026-12-16 |
-| raw_PCU311311.csv | PCU311311 | Producer Price Index by Industry: Food Manufacturing, Dec 1984 = 100, not seasonally adjusted, monthly | U.S. Bureau of Labor Statistics | https://fred.stlouisfed.org/data/PCU311311 | 2026-12-15 |
-| raw_AHETPI.csv | AHETPI | Average Hourly Earnings of Production and Nonsupervisory Employees, Total Private, dollars per hour, seasonally adjusted, monthly | U.S. Bureau of Labor Statistics | https://fred.stlouisfed.org/data/AHETPI | 2026-12-16 |
-| raw_CP0110EUCCM086NEST.csv | CP0110EUCCM086NEST | Harmonized Index of Consumer Prices: Food for European Union, 2025 = 100, not seasonally adjusted, monthly | Eurostat | https://fred.stlouisfed.org/data/CP0110EUCCM086NEST | 2026-11-23 |
-| raw_ENRGY0EUCCM086NEST.csv | ENRGY0EUCCM086NEST | Harmonized Index of Consumer Prices: Energy for European Union, 2025 = 100, not seasonally adjusted, monthly | Eurostat | https://fred.stlouisfed.org/data/ENRGY0EUCCM086NEST | 2026-11-20 |
+| raw_FAO_food_price_index.csv | FAO Food Price Index | Food Price Index and its five sub-indices (meat, dairy, cereals, vegetable oils, sugar), 2014-2016 = 100, monthly, nominal US dollars | Food and Agriculture Organization of the United Nations | https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv?download=true (landing page: https://www.fao.org/worldfoodsituation/foodpricesindex/en/) | 2026-12-18 |
+| raw_POILBREUSDM.csv | PCPS POILBRE | Brent crude, US dollars a barrel, monthly average | International Monetary Fund, Primary Commodity Prices | https://api.imf.org/external/sdmx/2.1/data/IMF.RES,PCPS/G001.POILBRE.USD.M | 2026-12-18 |
+| raw_PNGASEUUSDM.csv | PCPS PNGASEU | Natural gas, EU, US dollars per million British thermal units, monthly average | International Monetary Fund, Primary Commodity Prices | https://api.imf.org/external/sdmx/2.1/data/IMF.RES,PCPS/G001.PNGASEU.USD.M | 2026-12-18 |
+| raw_CUSR0000SAF11.csv | CUSR0000SAF11 | Consumer price index for all urban consumers, food at home, US city average, 1982-84 = 100, seasonally adjusted, monthly (vintage of 15 December 2026) | US Bureau of Labor Statistics | https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CUSR0000SAF11 | 2026-12-18 |
+| raw_PCU311311.csv | PCU311311 | Producer price index by industry, food manufacturing, December 1984 = 100, not seasonally adjusted, monthly (vintage of 17 December 2026) | US Bureau of Labor Statistics | https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCU311311 | 2026-12-18 |
+| raw_AHETPI.csv | AHETPI | Average hourly earnings of production and non-supervisory employees, total private, dollars an hour, seasonally adjusted, monthly (latest vintage when downloaded on 18 December 2026; the downloaded file's column header then read AHETPI_20261218, later AHETPI_20261217, with identical values; fetch.py saves the column as `value`) | US Bureau of Labor Statistics | https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=AHETPI | 2026-12-18 |
+| raw_CES0500000003.csv | CES0500000003 | Average hourly earnings of all employees, total private, dollars an hour, seasonally adjusted, monthly from March 2006 (vintage of 4 December 2026) | US Bureau of Labor Statistics | https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CES0500000003 | 2026-12-18 |
+| raw_WPU01.csv | WPU01 | Producer price index by commodity, farm products, 1982 = 100, not seasonally adjusted, monthly (vintage dated 18 December 2026 in the column header of the downloaded file, which fetch.py saves as `value`) | US Bureau of Labor Statistics | https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=WPU01 | 2026-12-18 |
+| raw_CPILFESL.csv | CPILFESL | Consumer price index for all urban consumers, all items less food and energy, US city average, 1982-84 = 100, seasonally adjusted, monthly (vintage dated 11 December 2026 in the column header of the downloaded file, which fetch.py saves as `value`) | US Bureau of Labor Statistics | https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPILFESL | 2026-12-18 |
+| raw_CP0110EUCCM086NEST.csv | prc_hicp_minr, coicop18 CP011, geo EU, unit I25 | Harmonised index of consumer prices, food, European Union, 2025 = 100, monthly | Eurostat | https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=EU&coicop18=CP011&unit=I25 | 2026-12-18 |
+| raw_ENRGY0EUCCM086NEST.csv | prc_hicp_minr, coicop18 NRG, geo EU, unit I25 | Harmonised index of consumer prices, energy, European Union, 2025 = 100, monthly | Eurostat | https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=EU&coicop18=NRG&unit=I25 | 2026-12-18 |
+
+Notes on particular files:
+
+- The two IMF files and the two Eurostat files keep the names they had when they were read from FRED (the FRED codes of the same series), so that earlier links still work. Up to October 2026 their values are identical to the FRED copies used before 18 December 2026 (checked by script; the Eurostat files drop trailing zeros, such as 74.6 for 74.60).
+- `raw_CUSR0000SAF11.csv` and `raw_CPILFESL.csv`: October 2025 is missing at the source (no survey that month) and is kept as "."; the analysis script fills it with the geometric mean of September and November 2025.
+- `raw_PCU311311.csv`: the 17 December 2026 vintage includes the publisher's revisions of July to October 2026 (273.484, 271.947, 272.234 and 272.373, against 273.491, 271.923, 271.923 and 272.294 in the 1 December vintage used until 18 December 2026).
+- The EU series as published begin in January 2020.
+- On 18 December 2026 fred.stlouisfed.org answered "Access Denied" to the build environment after a few requests and the BLS public API had reached its daily limit; FRED's archive (ALFRED), from the same publisher, served the latest vintage of each BLS series. Anyone can check a file against its source by opening the link.
 
 ## Derived files (written by `analysis/food-prices-after-energy/analyse.py` from the raw files)
 
 | File | What it is |
 |---|---|
-| monthly_data.csv | All series side by side, January 2005 to October 2026, with the monthly log change (times 100) in US food-at-home prices and the change predicted by the lag model fitted to July 2006 to December 2019. October 2025 food at home is the filled value. |
-| chart_levels.csv | Brent crude, the FAO Food Price Index and US food-at-home prices, December 2019 = 100. Two decimals since 17 December 2026 (one before), so that a whole-number label is rounded once. |
-| chart_passthrough.csv | Cumulative response of US food-at-home prices, in per cent, to a 10% rise in the FAO index after 3, 6, 9, 12 and 18 months (regression fitted to July 2006 to December 2019). |
-| chart_outofsample.csv | US food-at-home prices, the path predicted from the regression's constant and the FAO index, and average hourly earnings, December 2019 = 100. |
-| chart_decomposition.csv | The rise in US food-at-home prices from December 2019 to October 2026, in log points, split into the pre-2020 drift, the commodity contribution and the remainder. |
-| chart_ratio.csv | US food-at-home prices divided by average hourly earnings, December 2019 = 100. |
-| chart_eu.csv | EU consumer prices for food and for energy, rebased to January 2020 = 100. Two decimals since 17 December 2026 (one before), so that a whole-number label is rounded once. |
+| monthly_data.csv | The main series side by side (FAO index, Brent, EU gas, US food at home, food-manufacturing producer prices, production-worker hourly earnings, EU food and energy; US farm prices, core prices and all-employee earnings are in their raw files), January 2005 to November 2026, with the monthly log change (times 100) in US food-at-home prices and the change predicted by the lag model fitted to July 2006 to December 2019. October 2025 food at home is the filled value. |
+| chart_levels.csv | Brent crude, the FAO Food Price Index, US food-at-home prices and average hourly earnings of production and non-supervisory employees, December 2019 = 100, two decimals. |
+| chart_passthrough.csv | Cumulative response of US food-at-home prices, in log points, to a rise of 10 log points in the FAO index after 3, 6, 9, 12 and 18 months (regression fitted to July 2006 to December 2019). |
+| subindex_contributions.csv | Columns contribution_logpts_fitted_2006_2019 and contribution_logpts_fitted_2006_2026: contribution of each of the FAO index's five parts to the rise in US food-at-home prices from December 2019 to November 2026, in log points, from a regression in which each part has its own three six-month lag blocks, fitted to July 2006 to December 2019 and to July 2006 to November 2026. |
+| chart_shares.csv | Lowest and highest share of the rise in US food-at-home prices from December 2019 to November 2026 attributed to commodity prices, in per cent, among the 12 models fitted in each of three periods (2006 to 2019, 2006 to 2026, 2020 to 2026). |
+| chart_shares_grid.csv | All 36 models: commodity measure (FAO index, US farm prices, both), lag length (18, 24, 36 or 48 months), fitting period, months fitted, share of the rise in per cent and its upper 95% limit. |
+| chart_outofsample.csv | US food-at-home prices; the path predicted from the regression's constant and the FAO index; average hourly earnings; and the path predicted from US farm prices (same lag blocks) and the previous twelve months' growth in hourly earnings, fitted to July 2006 to December 2019. December 2019 = 100, two decimals. |
+| chart_decomposition.csv | The rise in US food-at-home prices from December 2019 to November 2026, in log points, split into drift at the 2006 to 2019 average rate, the commodity contribution and the remainder (the rows of the page's table). |
+| chart_ratio.csv | US food-at-home prices divided by average hourly earnings of production and non-supervisory employees, and divided by consumer prices for all items less food and energy (CPILFESL), December 2019 = 100, two decimals. |
+| chart_trend_gaps.csv | The two ratios of chart_ratio.csv as gaps to their least-squares log-linear trends fitted to January 2005 to December 2019, in per cent of the trend, three decimals. |
+| trend_start_sensitivity.csv | For trend lines fitted from January of each year 2005 to 2015 (all-employee earnings from March 2006 at the earliest) to December 2019: the gap of each grocery ratio (production-worker pay, all-employee pay, core prices) to its line in November 2026 and the highest gap since June 2020, in per cent. |
+| chart_eu.csv | EU consumer prices for food and for energy, rebased to January 2020 = 100, two decimals (no longer charted on the page from the revision of 19 December 2026). |
 
-## Independent recomputation, 17 December 2026
+## Earlier versions
 
-At the site-wide check of 17 December 2026 a separate reviewer recomputed about 110 of the page's figures from the raw files with its own code and compared all eight raw files with live downloads (the FAO file; ALFRED for the seven FRED series). The raw files were identical except `raw_PCU311311.csv` for July to October 2026, revised by the publisher as noted above. Two published figures differed in the last digit and were corrected the same day (see the page's revision history). On the revised factory-gate data, the rise in factory-gate prices since December 2019 would read 34.2% instead of 34.1%; the page keeps the vintage it was computed from until its next revision.
+The page was first published on 17 December 2026 from copies of the same series read from FRED's "Table Data" pages and the FAO file (copies dated 20 November to 16 December 2026, transcribed twice and compared, then checked against direct downloads the same day). Two independent recomputations, on 17 and 18 December 2026, found two last-digit errors and a wording error, corrected on the page (see its revision history). The files of that version are in the repository's history.

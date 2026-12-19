@@ -1,4 +1,4 @@
-horizon,short,grocery_price_rise_pct
+horizon,short,grocery_price_rise_logpts
 After 3 months,3m,0.06
 After 6 months,6m,0.56
 After 9 months,9m,0.92

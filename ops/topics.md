@@ -142,7 +142,7 @@
 - 2026-12-18 analysis: Is China now making what it used to import? (`world-trade`), published under the owner's 20-round rule with v20 (panel average 8.02; bar 9.0 not reached in twenty rounds).
 - 2026-12-17 company: ASML (`asml`), published under the owner's 20-round rule with v18 (panel average 8.12; bar 9.0 not reached in twenty rounds).
 - 2026-12-16 analysis: When the dollar strengthens, why do emerging-market currencies fall together? (`dollar-and-em-currencies`) Substantially revised 2026-12-17.
-- 2026-12-17 analysis: Why did food prices stay high after energy prices fell? (`food-prices-after-energy`) Two figures corrected in the last digit on 17 December (site-wide check, run 10).
+- 2026-12-17 analysis: Why did food prices stay high after energy prices fell? (`food-prices-after-energy`) Two figures corrected in the last digit on 17 December (site-wide check, run 10). Revised and republished 19 December 2026 (runs 44–45, panel round 6 at 8.16).
 
 ## Dropped (with reason)
 (none)
@@ -150,4 +150,6 @@
 - Raised by the food piece's revision (run 44): how much of US grocery inflation since 2019 does a plain cost index explain (farm prices, wages, energy, packaging), and which cost was largest? The round-4 economist found farm prices plus wages predict 21–27 of the 29.0 log points. BLS producer prices for packaging (paperboard, plastics) and food-manufacturing unit labour costs on ALFRED.
 - Raised by the food piece's revision (run 44): do relative food prices mean-revert after a shock, and how fast? Groceries rose 9.2% against core prices by December 2022 and were 4.3% above at November 2026, but back on their pre-2020 trend. Half-life from an AR(1) on the deviation, 1960 onwards (CPI series long enough on ALFRED).
 - Raised by the food piece's revision (run 44): is meat the channel through which world food prices reach American shelves? FAO meat against the BLS meats CPI (CUSR0000SAF112, on ALFRED) and the double-counting of US export prices in the FAO meat index.
-
+- Raised by the food piece's revision (run 45): did US supermarket margins widen in 2020–23 and stay wide? BLS margin PPI for supermarkets (PCU445110445110, on ALFRED) rose 44.6% Dec 2019–Nov 2026 against 33.7% for grocery prices, but it outgrew shelf prices by 1.5 log points a year before 2020 too; prepared for the food piece's next improvement (files in `_review/food-prices-after-energy/next-improvement/`).
+- Raised by the food piece's revision (run 45): how much does a trend line's start year decide whether a relative price looks "normal"? Groceries against pay go from 3.5% below trend (line from 2005) to 18.1% above (line from 2015). A methods note across pieces that use fitted trends (food, mortgages, remittances).
+- Raised by the food piece's revision (run 45): why was EU food inflation (peak 19.6%) so much higher than American (13.6%)? Eurostat labour cost index and compensation per employee against HICP food; the US method of this piece repeated for the euro area.

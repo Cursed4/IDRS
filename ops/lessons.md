@@ -275,3 +275,8 @@
 - **Fits on the shock period alone, with their own constant, leave nothing unexplained by construction**; never present their commodity share as support or as a bound.
 - **Test both legs of an anchor hypothesis** (prices on the gap and wages on the gap), and at more than one horizon: the one-month test found nothing, the 12-month one the error-correcting sign.
 
+- **Units of a pass-through** (run 45): a coefficient on log changes times 10 is the effect of a 10 *log-point* rise, not a 10% rise (a 10% rise is 9.53 log points). The food page said "10% rise" for nine days before a tutor caught it. Label elasticities per log point or per 10 log points.
+- **Trend lines: show every start year** before round 1 (run 45): a relative price went from 3.5% below trend (line from 2005) to 18.1% above (from 2015). Print the full profile in a data file and state which start years carry the claim.
+- **Mean-reversion regressions need a random-walk benchmark** (run 45): detrended random walks of the same length and volatility "revert" more strongly than the data in 93–96% of draws. Without the benchmark the regression is no evidence of pull-back.
+- **A chart title must be redone from its own data file** (run 45): a ratio title printed 4.4% and 9.3% redone from rises shown only in the text; the chart's CSV gives 4.35 and 9.23. Keep such figures in the text beside their inputs, not in the title.
+- **When a round passes, publish what was reviewed** (run 45): new data prepared during the round (the supermarket margin index) went into `_review/<slug>/next-improvement/`, not onto the page.
