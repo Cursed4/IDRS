@@ -1,0 +1,115 @@
+---
+title: BYD: most of its car profit is now earned abroad, and the shift has lifted its margin
+short_title: BYD
+topic: Cars
+standfirst: BYD's car business abroad books a gross margin about ten points higher than at home. As exports rose and home sales fell, it supplied most of BYD's car gross profit in the first half of 2026, and the combined car margin rose with the shift.
+summary: China's largest maker of electric and plug-in hybrid cars, which also makes batteries and assembles phones. In the first half of 2026 its car business abroad earned {{v:share_o_h12026}}% of its car gross profit, up from {{v:share_o_h12025}}% a year earlier.
+description: BYD from its own Hong Kong filings: what it sells, revenue by segment and place, five years of financials with debt and cash, gross margins on the car business at home and abroad by half-year, a test of real margin against booking, monthly home and export volumes, two rivals, working capital, and a test on the 2026 annual report.
+claim: In 2026 BYD's car business abroad will supply about three-fifths of its car gross profit, and moving sales abroad will lift the combined car margin, which booking alone could not do.
+evidence: First half of 2026: margin **{{v:gm_o_h12026}}%** abroad, **{{v:gm_h_h12026}}%** at home; abroad **{{v:share_o_h12026}}%** of car gross profit. Combined margin {{v:cm_h12025}}% → **{{v:cm_h12026}}%** as abroad's revenue share went {{v:revshare_o_h12025}}% → {{v:revshare_o_h12026}}%. July–November: exports {{v:u_exp_chg_julnov}}%, home sales {{v:u_home_chg_julnov}}%.
+objection: The split is gross profit by where BYD books each sale. Selling costs and exchange losses sit below it, internal prices can move profit, and in 2023 the split showed the reverse.
+reply: Internal prices cannot raise the combined margin; the mix shift did. Below gross profit the page cannot split costs, so it bounds them instead.
+disproof: BYD's 2026 annual report (about March 2027) showing the car business abroad below {{v:share_line}}% of 2026 car gross profit (forecast {{v:fc_share_2026}}%), or the combined car margin at or below {{v:cm_line}}% (forecast {{v:fc_cm_2026}}%; 2025: {{v:cm_fy2025}}%).
+disproof_short: BYD's 2026 annual report showing the car business abroad below {{v:share_line}}% of car gross profit, or the combined car margin at or below {{v:cm_line}}%.
+questions: Where does BYD make its profit now? | Why did BYD's inventories rise so much in 2026?
+status: draft
+published: 2026-12-19
+run: 56
+---
+
+## What it sells and to whom
+
+BYD Company Limited, based in Shenzhen and listed in Shenzhen (A shares) and Hong Kong (H shares), makes battery-electric and plug-in hybrid cars, buses and lorries, the batteries that go in them, and solar products; a listed subsidiary assembles phones and makes their parts. It sold {{v:u_sales_fy2025}} thousand new-energy vehicles in 2025, {{v:pass_share_2025}}% of them passenger cars, through its own brands and dealers in China and through importers and its own dealers abroad.
+
+The company reports two segments. "Automobiles and related products" covers cars, their parts, power and other batteries, solar products and rail transport. "Electronics and other products" (called handset components and assembly until 2026) covers phone parts and assembly for other brands. This page calls the first "the car business"; it is not cars alone.
+
+## How it makes money
+
+In 2025 BYD's revenue was RMB {{v:rev_2025}}bn. The car business in China gave {{v:mix_cars}}%, the car business abroad {{v:mix_cars_abroad}}% and electronics {{v:mix_electronics}}%. Electronics earned a gross margin of {{v:elec_gm_2025}}%; the profit is in the car business.
+
+The filings split each segment's revenue and cost of sales by place of operation: China (with Hong Kong, Macau and Taiwan) or overseas. That gives a gross margin for the car business at home and abroad, and it is the basis of this page. It is gross profit only, and it follows where the selling company operates: a car sold by a Chinese company to a foreign importer may count as home, and prices between BYD's own companies decide how a car's profit is divided.
+
+## Five years of financials
+
+From BYD's annual reports, in renminbi, years to 31 December. Revenue, gross profit and net profit are the restated five-year summary of the 2025 report; the other lines come from the latest report that prints the year. Balance-sheet lines are at 31 December.
+
+{{v:table_financials}}
+
+Revenue rose from RMB {{v:rev_2021}}bn in 2021 to {{v:rev_2024}}bn in 2024 and by {{v:rev_chg_2025_printed}}% in 2025, when net profit to shareholders fell {{v:np_chg_2025_printed}}% to RMB {{v:np_2025}}bn (both rates as BYD reports them). BYD put the fall down to a change in product mix that lowered the gross margin. The operating margin was {{v:opm_2025}}%, after {{v:opm_2024}}%. Government grants in other income were RMB {{v:grants_2025}}bn, {{v:grants_pct_op}}% of 2025 operating profit.
+
+Cash changed more than profit. Operating cash flow fell from RMB {{v:ocf_2024}}bn to {{v:ocf_2025}}bn in 2025, when trade and bills payable together fell RMB {{v:tbp_chg_2025}}bn (trade payables down {{v:tp_fall_2025}}bn, bills up {{v:bp_rise_2025}}bn); BYD said it would "further optimize payment term management". With capital spending at RMB {{v:capex_2025}}bn, free cash flow (operating cash flow less capital spending) was RMB {{v:fcf_2025}}bn. Borrowings, as BYD states them, rose from RMB {{v:borr_2024}}bn at the end of 2024 to {{v:borr_2025}}bn at the end of 2025 and {{v:borr_jun26}}bn in June 2026; its net debt was {{v:gear_2025}}% of equity, against {{v:gear_2024}}% a year earlier. Monetary funds fell from RMB {{v:mf_2025}}bn to {{v:mf_sep26}}bn in the nine months to September 2026.
+
+In those nine months revenue was RMB {{v:rev_9m26}}bn ({{v:rev_9m_chg}} more than a year earlier), net profit to shareholders RMB {{v:np_9m26}}bn ({{v:np_9m_chg}}) and operating cash flow RMB {{v:ocf_9m26}}bn, against {{v:ocf_9m25}}bn. Third-quarter profit alone rose {{v:np_q3_chg}}.
+
+## Where the profit comes from now
+
+Since 2024 the car business abroad has earned {{v:gm_o_min}}% to {{v:gm_o_max}}% in every half-year. At home the margin fell from {{v:gm_h_h12024}}% in the first half of 2024 to {{v:gm_h_h12026}}% in the first half of 2026, and the gap has widened in each half-year since the second half of 2024, from {{v:gap_h22024}} points to {{v:gap_h12026}}. In 2023 it ran the other way: {{v:gm_o_fy2023}}% abroad against {{v:gm_h_fy2023}}% at home, and the business abroad supplied only {{v:share_o_fy2023}}% of car gross profit (combined margin {{v:cm_fy2023}}%). The documents used do not explain the reversal; the figures are in the data file.
+
+| Car business | H1 2024 | H2 2024 | H1 2025 | H2 2025 | H1 2026 |
+|---|---:|---:|---:|---:|---:|
+| Revenue at home, RMB bn | {{v:rev_h_h12024}} | {{v:rev_h_h22024}} | {{v:rev_h_h12025}} | {{v:rev_h_h22025}} | {{v:rev_h_h12026}} |
+| Revenue abroad, RMB bn | {{v:rev_o_h12024}} | {{v:rev_o_h22024}} | {{v:rev_o_h12025}} | {{v:rev_o_h22025}} | {{v:rev_o_h12026}} |
+| Margin at home, % | {{v:gm_h_h12024}} | {{v:gm_h_h22024}} | {{v:gm_h_h12025}} | {{v:gm_h_h22025}} | {{v:gm_h_h12026}} |
+| Margin abroad, % | {{v:gm_o_h12024}} | {{v:gm_o_h22024}} | {{v:gm_o_h12025}} | {{v:gm_o_h22025}} | {{v:gm_o_h12026}} |
+| Combined margin, % | {{v:cm_h12024}} | {{v:cm_h22024}} | {{v:cm_h12025}} | {{v:cm_h22025}} | {{v:cm_h12026}} |
+| Gross profit at home, RMB bn | {{v:gp_h_h12024}} | {{v:gp_h_h22024}} | {{v:gp_h_h12025}} | {{v:gp_h_h22025}} | {{v:gp_h_h12026}} |
+| Gross profit abroad, RMB bn | {{v:gp_o_h12024}} | {{v:gp_o_h22024}} | {{v:gp_o_h12025}} | {{v:gp_o_h22025}} | {{v:gp_o_h12026}} |
+| Abroad, % of gross profit | {{v:share_o_h12024}} | {{v:share_o_h22024}} | {{v:share_o_h12025}} | {{v:share_o_h22025}} | {{v:share_o_h12026}} |
+
+*Second halves are the full year less the first half. Each cell is rounded on its own; shares are computed from the gross profits shown, margins from the unrounded figures.*
+
+{{chart:share}}
+
+What changed in 2026 is volume. BYD's interim report gives its exports in the first half as {{v:exp_h1_2026_byd}}, {{v:exp_h1_chg_byd}}% more than a year earlier. Its monthly announcements give total sales and the number sold abroad; total less that number fell {{v:u_home_chg_h1_abs}}% at home. Gross profit at home fell {{v:gp_h_chg_h1_abs}}% and abroad rose {{v:gp_o_chg_h1_abs}}%. BYD's interim report says its higher gross margin in the half came mainly from the growth of its new-energy vehicle business abroad.
+
+**Booking or real?** If the margin gap were only a matter of where BYD books its profit, moving sales abroad would shift profit between the two lines but leave the combined margin unchanged. It did not: as abroad's share of car revenue went from {{v:revshare_o_h12025}}% to {{v:revshare_o_h12026}}%, the combined car margin rose from {{v:cm_h12025}}% to {{v:cm_h12026}}%, while the margin at home fell. Valuing the first half of 2026 at the margins of a year earlier gives {{v:mixonly_cm_h12026}}%, and abroad {{v:mixonly_share_h12026}}% of gross profit: the change in mix accounts for nearly all of the rise.
+
+> **Hypothesis.** BYD earns more abroad mainly because it can charge more there, competing with dearer petrol cars and fewer Chinese rivals, while a price war at home has cut margins. The rival is model mix: BYD may sell its dearer models abroad. The filings do not split revenue by model, so the page cannot separate these two; both are real differences in what a sale earns, which the combined-margin test supports.
+
+{{chart:units}}
+
+The second half has continued the shift, but more slowly. On the same export basis in both years, from July to November 2026 sales abroad were {{v:u_exp_julnov2026}} thousand, {{v:u_exp_chg_julnov_abs}}% more than a year earlier, and home sales {{v:u_home_julnov2026}} thousand, {{v:u_home_chg_julnov_abs}}% fewer. Exports peaked at {{v:exp_peak}} in {{v:exp_peak_month}}; home sales rose every month after February and in November were {{v:home_nov_fall}}% below a year earlier.
+
+**The 2026 forecast.** Scaling the second half of 2025 by those July–November changes gives gross profit of RMB {{v:fc_gp_o_h2}}bn abroad and {{v:fc_gp_h_h2}}bn at home in the second half of 2026, so abroad ends the year at {{v:fc_share_2026}}% of car gross profit and the combined margin at {{v:fc_cm_2026}}%. A second half like 2025's would give only {{v:fy26_if_h2_repeat}}%. The test lines sit between the two: below {{v:share_line}}% for the share, and at or below {{v:cm_line}}% for the combined margin (midway between 2025's {{v:cm_fy2025}}% and the forecast).
+
+## Position against competitors
+
+BYD's annual report, citing the China Association of Automobile Manufacturers, gives China's 2025 sales of new-energy vehicles as {{v:caam_nev_2025}} million; BYD's {{v:u_sales_fy2025}} thousand were {{v:byd_share_cn_nev_2025}}% of them (both include exports). Its 2026 interim report describes it as first among China's exporters of new-energy vehicles.
+
+Two rivals filing in Hong Kong are moving abroad too. Geely Automobile's exports in the first half of 2026 were {{v:geely_exp_h126}}, up {{v:geely_exp_chg}}%, and its group gross margin rose from {{v:geely_gm_h125}}% to {{v:geely_gm_h126}}%, which it puts down to a larger share of higher-value products. Great Wall Motor booked {{v:gwm_abroad_h126}}% of its revenue abroad, up from {{v:gwm_abroad_h125}}%, yet its gross margin was flat at {{v:gwm_gm_h126}}% (from {{v:gwm_gm_h125}}%). Neither splits margin by place, so they cannot test BYD's gap directly; Great Wall's flat margin is a warning that going abroad does not lift every carmaker's margin.
+
+## What could break it
+
+**Cars in the pipeline.** Inventories rose by RMB {{v:inv_chg_9m26}}bn ({{v:inv_pct_9m26}}%) in nine months, to {{v:inv_sep26}}bn at 30 September 2026. BYD puts the rise down mainly to its business abroad, and says inventory days rose from about 79 to about 109 because of the long shipping cycle. Its impairment losses on assets, which it says rose mainly with inventory provisions, were RMB {{v:invimp_9m26}}bn in the nine months, against {{v:invimp_9m25}}bn a year earlier.
+
+{{chart:wc}}
+
+**Who funds it.** In those nine months trade and bills payable rose RMB {{v:tbp_chg_9m26}}bn and customers' advance payments (contract liabilities) {{v:cl_chg_9m26}}bn, together about the rise in inventories. Within that, trade payables fell to RMB {{v:tp_sep26}}bn and bills payable (notes given to suppliers) rose from {{v:bp_dec25}}bn to {{v:bp_sep26}}bn: suppliers are now paid more in notes. With free cash flow negative in 2025 and monetary funds down by more than half since December, suppliers, customers and lenders are financing the shift.
+
+**Costs below gross profit.** Finance expenses were RMB {{v:fe_9m26}}bn in the first nine months of 2026, against {{v:fe_9m25}}bn a year earlier, a swing of {{v:fe_swing_9m}}bn that BYD puts down mainly to exchange losses. A business booked in foreign currencies carries that risk. Group selling expenses were RMB {{v:sell_2025}}bn in 2025; if every yuan fell on the business abroad, its share of 2025 car gross profit would drop from {{v:share_o_fy2025}}% to {{v:sellbound_share_2025}}%.
+
+**Trade barriers.** BYD's 2025 report names trade barriers as a risk and answers with factories abroad; its Brazil plant made its 100,000th vehicle in July 2026. Cars made abroad avoid tariffs but may earn less than exports.
+
+## The view
+
+BYD has become an exporter faster than its home market has shrunk, and the move has raised its car margin, not just moved it. The gap may be partly an accounting effect, and costs below gross profit, such as exchange losses, eat into it; the page bounds these but cannot split them. The forecast is that abroad ends 2026 at about three-fifths of car gross profit. A share below {{v:share_line}}% would mean home has recovered or the margin abroad has fallen; a combined margin at or below {{v:cm_line}}% would mean the shift abroad no longer lifts profit. Either would change the view.
+
+## Limits
+
+- The car business includes batteries, solar products and rail transport, and the filings do not split those by place.
+- In 2023 the margin abroad was {{v:gm_o_fy2023}}% against {{v:gm_h_fy2023}}% at home. Cost by place is printed only from 2023, so earlier years cannot show whether 2023 or 2024 is the odd one.
+- The monthly figure for sales abroad changed its wording twice: overseas sales of passenger new-energy vehicles to {{v:basis_pass_to}}, overseas sales of all new-energy vehicles from {{v:basis_allnev_from}} to {{v:basis_allnev_to}}, and exports of all new-energy vehicles from {{v:basis_exp_from}}. First-half growth in 2026 is quoted from BYD's report; July–November comparisons use exports in both years. Home sales are total less that figure, so cars made and sold abroad may count as home.
+- The forecast assumes margins in the second half of 2026 like those of a year earlier.
+- The market value on the companies page values all {{v:h_shares_bn}}bn H shares and {{v:a_shares_bn}}bn A shares at the Hong Kong closing price of HK${{v:close_h}} on 18 December 2026; the Shenzhen price of the A shares was not fetched.
+
+## Sources
+
+- BYD Company Limited, annual reports 2022 to 2025, interim reports 2024 to 2026 and the 2026 third quarterly report, as filed with the Hong Kong exchange, [HKEXnews](https://www.hkexnews.hk/) (stock code 01211).
+- BYD Company Limited, voluntary announcements of production and sales volume, monthly, January 2024 to November 2026, and monthly return of equity issuer for November 2026, same site.
+- Geely Automobile Holdings, announcement of interim results for the six months ended 30 June 2026 (stock code 00175), and Great Wall Motor, 2026 interim report (stock code 02333), same site.
+- Hong Kong Exchanges and Clearing, daily quotations, 18 December 2026 (closing price), [hkex.com.hk](https://www.hkex.com.hk/).
+- All files, with addresses and dates: [data/byd](../../data/byd/SOURCES.md).
+
+## Revision history
+
+- 19 December 2026: first draft.

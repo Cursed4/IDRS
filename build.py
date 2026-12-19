@@ -210,8 +210,9 @@ def describe(piece, c, spec):
     """Text description for screen readers, computed from the data."""
     parts = [piece.fill(c["alt"]).rstrip(".") + "."] if c.get("alt") else []
     f = spec.get("yfmt")
+    xs = spec["xl"] if spec.get("xl") and len(spec["xl"]) == len(spec["x"]) else spec["x"]   # name points as the axis does ("H1 2024")
     for s in spec["series"]:
-        pts = [(x, v) for x, v in zip(spec["x"], s["values"]) if v is not None]
+        pts = [(x, v) for x, v in zip(xs, s["values"]) if v is not None]
         if not pts:
             continue
         lo, hi = min(pts, key=lambda p: p[1]), max(pts, key=lambda p: p[1])

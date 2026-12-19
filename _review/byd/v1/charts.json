@@ -1,0 +1,82 @@
+{
+ "lead": "margins",
+ "charts": [
+  {
+   "id": "margins",
+   "type": "line",
+   "title": "BYD's cars sold abroad earned a gross margin of {{v:gm_o_h12026}}% in the first half of 2026, against {{v:gm_h_h12026}}% at home",
+   "sub": "Gross margin on the segment \"automobiles and related products\" (cars, their parts, batteries, solar and rail), by place of operation, per cent of segment revenue, each half-year, H1 2024 to H1 2026. Second halves are the full year less the first half.",
+   "source": "BYD Company Limited, annual reports 2024 and 2025 and interim reports 2024 to 2026, notes on the disaggregation of revenue and cost; margins computed here. Fetched 19 Dec 2026.",
+   "alt": "Line chart of BYD's gross margin on cars and related products sold abroad and at home, by half-year. Abroad: {{v:gm_o_h12024}} per cent in the first half of 2024, {{v:gm_o_h22024}} in the second half, {{v:gm_o_h12025}} and {{v:gm_o_h22025}} in 2025, and {{v:gm_o_h12026}} in the first half of 2026. At home: {{v:gm_h_h12024}}, {{v:gm_h_h22024}}, {{v:gm_h_h12025}}, {{v:gm_h_h22025}} and {{v:gm_h_h12026}} per cent.",
+   "file": "chart_car_margins.csv",
+   "x": "quarter",
+   "xl": "label",
+   "series": [
+    {"col": "overseas_margin_pct", "name": "Abroad"},
+    {"col": "home_margin_pct", "name": "At home"}
+   ],
+   "yfmt": {"dec": 1, "suffix": "%"},
+   "ybase": 0
+  },
+  {
+   "id": "gp",
+   "type": "bar",
+   "title": "In the first half of 2026 cars sold abroad supplied {{v:share_o_h12026}}% of BYD's car gross profit, up from {{v:share_o_h12025}}% a year earlier",
+   "sub": "Gross profit on automobiles and related products by place of operation, RMB billion, each half-year, H1 2024 to H1 2026. Second halves are the full year less the first half.",
+   "source": "BYD Company Limited, annual reports 2024 and 2025 and interim reports 2024 to 2026, notes on the disaggregation of revenue and cost; gross profit computed here. Fetched 19 Dec 2026.",
+   "alt": "Bar chart of BYD's gross profit on cars and related products at home and abroad, by half-year. At home: {{v:gp_h_h12024}}, {{v:gp_h_h22024}}, {{v:gp_h_h12025}}, {{v:gp_h_h22025}} and {{v:gp_h_h12026}} billion renminbi. Abroad: {{v:gp_o_h12024}}, {{v:gp_o_h22024}}, {{v:gp_o_h12025}}, {{v:gp_o_h22025}} and {{v:gp_o_h12026}} billion.",
+   "file": "chart_car_gross_profit.csv",
+   "x": "half",
+   "series": [
+    {"col": "home_gross_profit_rmb_bn", "name": "At home"},
+    {"col": "overseas_gross_profit_rmb_bn", "name": "Abroad"}
+   ],
+   "yfmt": {"dec": 1, "prefix": "RMB ", "suffix": "bn"},
+   "ybase": 0
+  },
+  {
+   "id": "units",
+   "type": "line",
+   "title": "BYD's sales at home fell in 2026 while its sales abroad reached {{v:m_exp_nov26}} in November",
+   "sub": "New-energy vehicles sold each month, units, January 2024 to November 2026. Abroad: the monthly overseas or export figure BYD announces (its wording changed in 2025); at home: total sales less that figure.",
+   "source": "BYD Company Limited, voluntary announcements of production and sales volume, monthly; home sales computed here. Fetched 19 Dec 2026.",
+   "alt": "Line chart of BYD's monthly sales at home and abroad from January 2024 to November 2026. Sales abroad rose from tens of thousands a month in 2024 to {{v:m_exp_nov26}} in November 2026. In the first half of 2026 home sales were {{v:u_home_h12026}} thousand, {{v:u_home_chg_h1}} per cent on a year earlier, and sales abroad {{v:u_exp_h12026}} thousand, {{v:u_exp_chg_h1}} per cent.",
+   "file": "chart_monthly_units.csv",
+   "x": "month",
+   "series": [
+    {"col": "home_units", "name": "At home"},
+    {"col": "overseas_or_export_units", "name": "Abroad"}
+   ],
+   "yfmt": {"dec": 0},
+   "ybase": 0
+  },
+  {
+   "id": "wc",
+   "type": "bar",
+   "title": "BYD's inventories rose by RMB {{v:inv_chg_9m26}}bn in the first nine months of 2026, to {{v:inv_sep26}}bn",
+   "sub": "Inventories, and trade and bills payable, RMB billion, at each date, December 2023 to September 2026.",
+   "source": "BYD Company Limited, annual reports 2024 and 2025, 2026 interim report and 2026 third quarterly report, consolidated balance sheets. Fetched 19 Dec 2026.",
+   "alt": "Bar chart of BYD's inventories and its trade and bills payable. Inventories: {{v:inv_2023}} billion renminbi in December 2023, {{v:inv_2024}} in December 2024, {{v:inv_2025}} in December 2025, {{v:inv_jun26}} in June 2026 and {{v:inv_sep26}} in September 2026. Trade and bills payable: {{v:tbp_dec23}}, {{v:tbp_dec24}}, {{v:tbp_dec25}}, and {{v:tbp_sep26}} in September 2026.",
+   "file": "chart_working_capital.csv",
+   "x": "date",
+   "series": [
+    {"col": "inventories_rmb_bn", "name": "Inventories"},
+    {"col": "trade_and_bills_payable_rmb_bn", "name": "Trade and bills payable"}
+   ],
+   "yfmt": {"dec": 1, "prefix": "RMB ", "suffix": "bn"},
+   "ybase": 0
+  }
+ ],
+ "spark": {"file": "chart_car_margins.csv", "x": "quarter", "col": "overseas_margin_pct", "name": "Gross margin on cars sold abroad, %", "fmt": {"dec": 1, "suffix": "%"}},
+ "datasets": [
+  {"file": "table_car_margins.csv", "label": "Car revenue, cost and margin at home and abroad", "note": "2023 to H1 2026, CSV"},
+  {"file": "raw_monthly_volumes.csv", "label": "Monthly sales and sales abroad", "note": "January 2021 to November 2026, CSV"},
+  {"file": "table_financials.csv", "label": "Five years of financials", "note": "FY2021 to FY2025, RMB thousand, CSV"},
+  {"file": "table_balance_2026.csv", "label": "Working capital in 2026", "note": "December 2025 to September 2026, CSV"},
+  {"file": "raw_segment_by_place.csv", "label": "Segment revenue and cost by place, as printed", "note": "RMB thousand, CSV"},
+  {"file": "table_units.csv", "label": "Sales at home and abroad by period", "note": "2024 to November 2026, CSV"},
+  {"file": "chart_working_capital.csv", "label": "Inventories and payables", "note": "December 2023 to September 2026, CSV"},
+  {"file": "raw_market_value.csv", "label": "Share price and share counts", "note": "18 December 2026, CSV"},
+  {"file": "raw_caam_cited.csv", "label": "Market figures cited in the 2025 annual report", "note": "CSV"}
+ ]
+}
