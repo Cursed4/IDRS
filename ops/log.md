@@ -1160,3 +1160,26 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** FRED could not be reached from this sandbox for the link check. Nothing else failed.
 
 **Needs Ege.** Unchanged from run 47: Turkish Airlines (A, B or C), lira (A, B or C), gold (A, B or C) and the general question on wording and derived-figure mismatches, all in `ops/log.md` runs 34–47.
+
+## Run 49 (04:34–06:10 UTC, 19 December 2026): new analysis "Is the yen still a safe haven?", eight panel rounds, publishing waits for Ege
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December followed: five-reviewer panel, bar 8.0 with none below 7.0, at most eight rounds, hard rule on mismatches), `ops/current.md`, `ops/topics.md`, the last log entries and `ops/lessons.md`. No `ops/PAUSE`. No answer from Ege on lira, gold or Turkish Airlines, so by section 2 the job was a new piece; the balance (6 analyses, 3 companies; runs 46–47 a company) called for an analysis. Chose "is the yen still a safe haven?" from the queue (raised by the dollar piece).
+
+**Did.**
+- **Data** (all fetched 19 December 2026, `analysis/yen-safe-haven/fetch.py`): ALFRED H.10 yen, franc, euro, broad and advanced-economy dollar indices; H.15 2-year Treasury; Nasdaq Composite; Cboe's VIX history file; Japan's Ministry of Finance JGB yield curve, weekly International Transactions in Securities and International Investment Position (End of 2025); the Bank of Japan's 21 September 2016 statement (cited). CFTC history files refused the shell (403); ALFRED's SP500 download is empty. `docs/data/yen-safe-haven/` is not committed (unpublished).
+- **Analysis** (`analysis/yen-safe-haven/analyse.py`): weekly sell-off gains (falls-only slopes scaled to a 5% Nasdaq fall, HC1 errors), the yen against the dollar and both baskets, a split into the part net of the week's US 2-year yield move and the part through it, two-year blocks, a break search, step-and-gap regressions, Japanese flows, a block-bootstrap disproof test, and every test result in `table_tests.csv`.
+- **Panel** (five fresh reviewers each round, briefs from `_review/BRIEF.md`; scores and points in `_review/yen-safe-haven/scores.md`; snapshots v1–v9 in `_review/yen-safe-haven/`): 7.14, 7.38, 7.34, 7.52, 7.84, **8.18**, **8.02**, 7.98. The claim changed four times as the panel broke it: "mostly the dollar" (v1, broken by the base period), "mainly the yen's own" (v2, broken by the advanced-economy basket), "two kinds of sell-off" (v3, fragile at the cut-off), then the own gain net of US yields with a dated drop (v4–v9).
+- **Outcome.** Rounds 6 and 7 met the bar on scores (none below 7.0), but every round found at least one derived-figure, label or wording mismatch. Round 6: a change (−0.44) a reader could not rebuild from the printed figures, and a figure in no data file. Round 7: a gap-interval figure built from rounded inputs the page did not print (−0.17/0.40/67% against −0.18/0.42/70%), and a "Dollar" column defined differently from its label. Round 8 (7.98): "every month from July 2016 to June 2017" where 8 of 12 qualify, and a stale "2015 to 2019" in a screen-reader description. No round found a number that disagrees with the data. Under the owner's rule no version qualifies on a strict reading, so **nothing was published**. v9 (round-8 corrections only, unreviewed) is in `content/` and `_review/yen-safe-haven/v9/`.
+
+**Review scores.** Round 1: 7.3, 6.9, 6.3, 7.6, 7.6. Round 2: 7.4, 7.6, 6.7, 7.9, 7.3. Round 3: 7.4, 7.0, 6.4, 8.3, 7.6. Round 4: 7.6, 7.4, 6.7, 7.8, 8.1. Round 5: 8.2, 8.0, 7.4, 8.0, 7.6. Round 6: 8.4, 8.2, 7.8, 8.3, 8.2. Round 7: 8.3, 7.6, 7.6, 8.4, 8.2. Round 8: 8.0, 7.8, 7.6, 8.4, 8.1 (tutor, finance, economist, fact-checker, designer).
+
+**Decisions taken without asking** (all reversible).
+- Pushed to `main` (as the prompt requires and earlier runs did) and to the session branch `claude/zen-ritchie-lsf25o`; plain fast-forwards only.
+- Regenerated the Turkish Airlines data locally (not committed) and copied its SOURCES.md from `_review/turkish-airlines/v9/data/` so the drafts preview builds; nothing of it is committed under `docs/`.
+- Read "a figure that does not match the data" strictly, as runs 34–47 did: derived figures a reader cannot rebuild from the printed numbers, and labels that misdescribe a column, block publication even when the underlying number is right.
+
+**Failed or not found.** CFTC Commitments of Traders history (403, not worked around). ALFRED SP500 (empty).
+
+**Needs Ege.**
+1. **Yen safe haven** (`yen-safe-haven`): choose (A) one fresh fact-checker on v9, publish if it finds no figure that disagrees with the data and no derived figure a reader cannot rebuild; (B) publish v9 as it stands (rounds 6 and 7 met the bar on scores; their mismatches were derived figures and labels, all corrected in v9); or (C) leave it unpublished and improve it later.
+2. Unchanged from runs 34–47: Turkish Airlines, lira and gold (A, B or C each), and the general question on wording and derived-figure mismatches. **An answer to the general question would unblock all four pieces:** in every one, the last rounds met or nearly met the bar and were blocked only by derived-figure or wording mismatches, never by a number that disagrees with the data.
