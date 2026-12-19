@@ -146,3 +146,8 @@
 
 ## Dropped (with reason)
 (none)
+
+- Raised by the food piece's revision (run 44): how much of US grocery inflation since 2019 does a plain cost index explain (farm prices, wages, energy, packaging), and which cost was largest? The round-4 economist found farm prices plus wages predict 21–27 of the 29.0 log points. BLS producer prices for packaging (paperboard, plastics) and food-manufacturing unit labour costs on ALFRED.
+- Raised by the food piece's revision (run 44): do relative food prices mean-revert after a shock, and how fast? Groceries rose 9.2% against core prices by December 2022 and were 4.3% above at November 2026, but back on their pre-2020 trend. Half-life from an AR(1) on the deviation, 1960 onwards (CPI series long enough on ALFRED).
+- Raised by the food piece's revision (run 44): is meat the channel through which world food prices reach American shelves? FAO meat against the BLS meats CPI (CUSR0000SAF112, on ALFRED) and the double-counting of US export prices in the FAO meat index.
+

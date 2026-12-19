@@ -38,3 +38,18 @@ The page was published on 17 December 2026 under the earlier two-reviewer rule. 
 - Tutor (8.0): standfirst logic ("because ... so"); "adds"/"shifts" are causal; test core CPI; disproof escape clause.
 - Designer (7.4): standfirst grammar; plain short answer; shares chart labels and count; subheads out of step with charts; lead annotation colour.
 - Response in v4: the full 36-model grid (12 per fitting period; before 2020 16% to 36%, upper limit 46%; 2006–2026 20% to 47%; 2020–2026 26% to 69%), charted as lowest and highest per period; core CPI added (groceries +9.2% against core by December 2022, +4.3% now; no pull-back detected); wage-side test (wrong sign); hypothesis changed to a step in the relative price of food that nothing pulls back; plain short answer; causal verbs replaced; units in log points; lead series reordered so the grocery line and its label share a colour.
+
+## Round 4 (v4), 19 December 2026, run 44: average 7.80, BLOCKED by the hard rule
+| Tutor | Finance | Economist | Fact-checker | Designer |
+|---|---|---|---|---|
+| 8.2 | 7.6 | 7.0 | 8.4 | 7.8 |
+
+- Mismatches (hard rule): groceries against core prices "4.3%" and "9.2%" redo from the displayed rises (133.7/128.1, 123.8/113.3) as 4.4% and 9.3% (unrounded 4.35, 9.23): print the index levels to two decimals or compute from displayed. Also: "worth about 3½%" against 22% × 0.145 = 3.2 (print 3.6 log points and the 25.2 log fall).
+- Three reviewers (tutor, finance, economist, designer too): the relative-price conclusions ("against pay it has gone; against other prices half remains") depend on December 2019 as base. Against pre-2020 fitted trends: against production-worker pay +2.0% (5.9% on a 2010–19 trend; all-employee pay +4.8%); against core prices −0.4% (December 2019 sat about 5% below the core trend). Against 2015–19 average the core ratio is +0.1%. Before 2020 the 83-month change in the grocery/core ratio had s.d. 5.9 (range −9.7 to +7.4), so 4.3% does not "contradict" general inflation.
+- Economist (7.0): a 12-month-horizon pull-back regression has the error-correcting sign (gap to pay trend −0.45, t −3.0 whole sample; −0.22, t −1.3 before 2020; core −0.33, t −2.1; overlapping months inflate t), so "nothing pulls it back" is not robust. A mechanical cost index fitted to 2006–19 twelve-month changes (farm prices plus wages, or plus core prices) predicts 21–27 of the 29.0 log points: the "unexplained" half is mostly ordinary cost growth above trend, the page's own fourth explanation, untested. The grid cannot fail "minority" (needs pass-through above about 0.5); lag fits use different start months; on a common 2010–19 sample the range is 13% to 31%.
+- Finance (7.6): base-date dependence; claim wording "has not reversed" against body "half reversed"; test persistence of the relative price itself (AR(1) half-life); retailer-margin PPI, food-manufacturing labour costs, USDA food-dollar farm share (new data); print the 1.7 ± 2.4 forecast as a dated band.
+- Designer (7.8): grocery prices change colour between charts (oxblood in the lead, ink in the predictions chart); ratio chart should carry the core ratio and the pre-2020 trend; shares chart title contradicts its middle bars ("only fits to the shock itself"); "April 2022" beside a March title; curly quotes; a table for the pull-back coefficients.
+- Fact-checker (8.4): 1,564 BLS values, the FAO file, Brent and EU food all match live sources; Sources list omits CPILFESL; monthly_data.csv is not "all series"; "the wrong sign" applies to all three positive coefficients; grid fits with 36/48 lags start in July 2007/2008; "before December 2019" should be "up to".
+
+## State after run 44
+Best clean version: **v3 (7.84)**. Rounds used: 4 of 8. Next: v5 as set out in `ops/current.md`.

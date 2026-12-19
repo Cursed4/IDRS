@@ -1033,3 +1033,28 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** ECB country volumes of new mortgages by fixation period are not served for the countries checked (Germany, France, Netherlands, Belgium, Slovakia, Finland, Portugal); the euro-area series are. No other failures.
 
 **Needs Ege.** Unchanged: the lira choice (A, B or C), the gold choice (A, B or C) and the general question on wording mismatches, in `ops/NOTES-FROM-EGE.md`. New, minor: the eight-round rule's "no figure mismatch" was read strictly here (v8 at 7.86 not published over two rounding-level slips); say if a version whose only mismatches are rounding of derived statistics should count.
+
+
+## 2026-12-18/19, run 44: improvement of "Why did food prices stay high after energy prices fell?" (four panel rounds, not yet published)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: bar 8.0, none below 7.0, at most 8 rounds, hard rule on mismatches), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run 43 was mid-panel when this run started (it committed at 23:32), so this run took the improvement due next (oldest revised date: the food piece) and pushed a marker. No answer from Ege on lira or gold, so those stay waiting.
+
+**Did.**
+- **Data:** wrote `analysis/food-prices-after-energy/fetch.py` (issue 1 of the piece's notes). fred.stlouisfed.org answered "Access Denied" after a few requests and the BLS public API had hit its daily limit, so the BLS series come from ALFRED (latest vintage); Brent and EU gas now come directly from the IMF SDMX API and the EU indices from Eurostat `prc_hicp_minr` (values identical to the old FRED copies to October 2026); www.fao.org refuses Python's urllib, so the script downloads with curl. Added US farm prices (WPU01), core CPI (CPILFESL) and all-employee pay (CES0500000003). Data now end November 2026; the factory-gate series takes in BLS's July–October 2026 revisions.
+- **Analysis (each round's findings changed the page):** five-part FAO model (meat carries the pass-through but is fragile and predicts worse out of sample); US farm prices as a second commodity measure (29% before 2020, 33% whole sample); a 36-model grid (measure × lags 18–48 × fitting period): fitted before 2020, commodities explain 16% to 36% of the 29.0-log-point rise; whole period 20% to 47%; 2020–26 only 26% to 69% (those fits explain everything by construction). The window in the title (April 2022 to December 2025): commodity contribution 0.0. Core CPI: groceries +9.2% against core by December 2022, +4.3% now, but −0.4% against the pre-2020 trend. One-month pull-back tests find nothing; a 12-month horizon (round-4 economist) has the error-correcting sign. A mechanical cost index (round-4 economist) predicts 21–27 of the 29.0 log points: the remainder is mostly ordinary cost growth. That is v5's job.
+- **Rounds** (`_review/food-prices-after-energy/scores.md`): 7.64 (blocked: FAO 30.9/31.0, drift sums, "meat never fell"), **8.00** (met the bar, blocked: a chart's screen-reader text from a CSV stored to one decimal and rounded again), **7.84 (clean)**, 7.80 (blocked: 4.3%/4.4% and 9.2%/9.3% redone from displayed rises). Every version, with its data and scripts, is in `_review/food-prices-after-energy/v1`–`v4`.
+- Nothing of the revision is in `docs/` or `content/` on `main`; the live page is unchanged. Updated `ops/current.md` (exact v5 steps), `ops/topics.md`, `ops/lessons.md`, `ops/site-feedback.md`, the piece's notes.md.
+
+**Review scores.** Round 1: 8.0, 7.7, 6.9, 8.0, 7.6. Round 2: 8.1, 7.4, 7.8, 8.7, 8.0. Round 3: 8.0, 7.6, 7.8, 8.4, 7.4. Round 4: 8.2, 7.6, 7.0, 8.4, 7.8 (tutor, finance, economist, fact-checker, designer).
+
+**Decisions taken without asking** (all reversible).
+- Kept the published disproof test unchanged (wording clarified only in drafts: the FAO index is read in October 2027, as was always tested).
+- Did not publish v2 (8.00): its fact-checker found a chart description that disagrees with the data (hard rule).
+- Stopped after four rounds to hand a substantive rewrite (v5) to the next run with exact steps, rather than patch v4 under time pressure.
+- Pushed to `main` and the session branch `claude/zen-ritchie-946ho2`.
+
+**Failed or not found.** fred.stlouisfed.org (Access Denied after a few requests; ALFRED served the same series); BLS API (daily limit); food-manufacturing and food-store wage series CES3231100008/CES4244500008 (404 on ALFRED: not FRED series).
+
+**Process fault.** In rounds 1 and 2 the working tree changed while reviewers read it (v3 edits and a `git stash`/`pull`); two fact-checkers noticed. Recorded as a lesson.
+
+**Needs Ege.** Unchanged: lira (A, B or C), gold (A, B or C), the general question on wording mismatches. Nothing new.

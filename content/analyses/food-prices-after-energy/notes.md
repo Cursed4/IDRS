@@ -2,7 +2,7 @@
 
 **Question.** Why did shop prices for food stay high after energy and farm commodity prices fell from their 2022 peaks?
 
-**Stage.** 4, published 2026-12-17, corrected in two last digits the same day (run 10).
+**Stage.** 4, published 2026-12-17, corrected in two last digits the same day (run 10). First substantive revision drafted in run 44 (18 December 2026): see the section at the end and `_review/food-prices-after-energy/scores.md`.
 
 ## What changed my mind on the way
 - First idea: it is a lag. Wrong: pass-through from the FAO index to US grocery prices is about 85% complete within a year.
@@ -33,3 +33,11 @@
    - The rule the fix followed: a figure worked out from rounded values is allowed only when those rounded values are printed on the page; otherwise compute it from the unrounded series. Check every `float(v[...])` in analyse.py against that rule at the next revision (the remaining ones, such as the decomposition table's 14.4 and the gaps of 7.3 and 1.3 points, have their inputs on the page).
 10. **Site-wide check, 18 December 2026 (run 28).** A second independent fact-checker (score 8.5) recomputed about 70 figures and compared four raw files with live FRED downloads (identical). Corrected the same day, without a panel round, for the same reason as item 8: the standfirst's "oil and farm commodities ... never fell back to where they started" was false for oil (Brent in December 2025 was 5.4% below December 2019) and now names farm commodities only; the three present-tense "Brent has risen 75% since December 2025" sentences now say December 2025 to October 2026 (the sample's last month; live FRED had November 2026 at 94.96, about +54% on December 2025, when checked); the FAO log fall is printed to one decimal (25.2) and the wage pace to two (2.63 log points a year over 82 months), so 3.7, 6.8 and 13.8 redo from the page (assertions in analyse.py; none changed); the ratio chart's title says "a post-2020 high" (the series' peak, 118, was October 2008). `revised` in the front matter was left at 17 December so that these corrections do not displace the newer world-trade piece as the home page's lead; the revision history carries the 18 December entry.
 11. For the next revision: refresh all series (Brent now has November 2026; the factory-gate series was revised, item 9) and re-date every "to October 2026"; the oil leg of the disproof test should then say what oil did after October.
+
+## Revision of 18–19 December 2026 (run 44): in progress, not published
+- Four panel rounds (7.64, 8.00 blocked, 7.84 clean, 7.80 blocked); full record in `_review/food-prices-after-energy/scores.md`; every version with its data and scripts in `_review/food-prices-after-energy/v1`–`v4`. The live page is still the 17 December version.
+- Issue 1 done in the drafts: `fetch.py` (committed) downloads every series (FAO with curl; IMF SDMX for Brent and gas; ALFRED for BLS series; Eurostat for the EU). Data to November 2026; PPI revisions taken in.
+- Issue 2 done and demoted: the five-part model's meat result is fragile (not significant in either half; worse out of sample).
+- New in the drafts: US farm prices, core CPI, all-employee pay; a 36-model grid of the commodity share; the window breakdown (commodity contribution 0.0 over April 2022 to December 2025); pull-back tests.
+- Next (v5, round 5): the cost-index explanation of the remainder, trend yardsticks, and the round-4 fixes, as listed in `ops/current.md`.
+- Issue 3 (food-industry wages) not done: those series are not on FRED/ALFRED.

@@ -486,3 +486,12 @@ Asked for by more than one reviewer (shared code, for the next site-wide check):
 - **Phone legend order** does not follow the vertical order of the lines, and the first series gets a square swatch while others get lines (rounds 7, 8).
 - Non-breaking space in "€ billion" in subtitles (rounds 5, 8).
 Site opinions: every reviewer called the site unusually reproducible and transparent; the recurring complaint is density of numbers in prose for the admissions-tutor reader, and chart descriptions that say "from … to" for non-consecutive months (fact-checkers in rounds 5, 6, 7, 8).
+
+## Run 44 panel (food-prices-after-energy revision, four rounds, 18–19 December 2026)
+Asked for by more than one reviewer (shared code, for the next site-wide check):
+- **Band annotation colour**: the lead chart's band figure is drawn in oxblood whatever series it describes; when the described series is the ink line, readers match it to the wrong line (designer and fact-checker, rounds 2, 3). Colour the band figure like the series named in `figLabel`.
+- **One series, one colour across a page**: series take colours by position, so grocery prices were oxblood in one chart and ink in the next (round 4). Allow a `color` or `style` key per series.
+- **Curly quotes and apostrophes** in body text (designers, rounds 3, 4): the build could convert straight quotes outside code.
+- **Last x-axis tick** on long monthly charts (2005, 2010, 2015, 2020, 2026) leaves an uneven last gap (round 3).
+Site opinions: every reviewer called the site unusually reproducible (raw files matched live sources row for row) and the revision history candid; the recurring complaint is density of statistics in prose for the admissions-tutor reader.
+
