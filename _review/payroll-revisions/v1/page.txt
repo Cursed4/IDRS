@@ -1,0 +1,228 @@
+Analysis  Labour markets
+
+Are the first US jobs figures too high when hiring slows?
+
+Yes, and since 2019 by more than the slowdown explains. The first two revisions to US payroll growth have long moved in the direction of the change in hiring pace; in each of the last six years they have also cut more than that pattern predicts.
+
+IDRS research, directed by Ege Ozat. Published 19 Dec 2026.
+
+In all 6 years since 2019, the first two revisions cut US job growth by more than the pace of hiring predicts
+
+Two monthly revisions (third estimates less first estimates), summed over each year to March, thousands of jobs, seasonally adjusted, 1985 to 2026. Rule: fitted on the years to March 1985–2018, from the change in the year’s first estimates against the year before. Years to March 2021 and 2022 (pandemic) left out. Shaded: years after the fitted period.
+
+since 2019: 367 a year below the rule
+−1,000
+−500
+0
+500
+1,000
+1985
+1995
+2005
+2015
+2026
+Rule from the change in pace
++17
+Two monthly revisions
+−453
+Source: Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY, vintages December 1964 to November 2026); data from the US Bureau of Labor Statistics; IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+Claim
+
+The first two revisions to US payroll growth follow the change in hiring pace; since 2019 they have also leaned towards cuts, by about 367 thousand jobs a year beyond what the pace explains.
+
+Evidence
+
+Years to March 1985–⁠2026: 13.6 thousand jobs per 100,000 change in first-estimate pace (s.e. 3.1); positive in all 9 samples (6.8 to 17.1). Since 2019 the revisions fell below the 1985–⁠2018 rule in 6 of 6 years, by 367 thousand a year on average.
+
+Strongest objection
+
+Every year since 2023 has slowed, so a stronger pace effect would look exactly like a lean.
+
+Reply: Fair: the years since 2019 cannot tell the two apart. They disagree only when hiring speeds up, which is what the test below waits for.
+
+What would disprove it
+
+First estimates for September 2026 to March 2027 total at least 344 thousand (the same months a year earlier) and their two monthly revisions add jobs. With the lean that happens 25% of the time; without it, 63%.
+
+The short answer
+
+The first estimate of US payroll growth is revised twice in the next two months, as late survey returns arrive. Those two revisions are not random. Over a year, they move in the direction of the change in hiring pace: in the years to March 1985–⁠2026, each 100,000 jobs by which a year’s first estimates fell short of the year before was followed by about 13.6 thousand more jobs taken off by the two revisions, and about as many added when the pace picked up. The link is positive in all 9 samples tried.
+
+Since 2019 the revisions have also leaned down. In each of the 6 years to March since then (leaving out the pandemic years to March 2021 and 2022), they cut more than the 1985–⁠2018 pattern predicts, by 367 thousand jobs a year on average. In the year to March 2026 the pattern predicted +17 thousand; the revisions came to −⁠453 thousand.
+
+So the first figures have been too high when hiring slows, and lately by more than the slowdown explains. Whether that lean is new or the pace effect has simply grown stronger cannot be settled from the past: the two readings only disagree in a year when hiring speeds up.
+
+Background
+
+Each month the Bureau of Labor Statistics estimates the change in nonfarm payroll jobs from a survey of employers. The first estimate uses the returns that have arrived by the publication date; the second and third estimates, a month and two months later, add late returns and update seasonal adjustment. Once a year, an annual benchmark resets the level to a near-complete count from unemployment-insurance tax records, and later estimates change again.
+
+The first estimate is the one markets and policymakers act on. If its errors were pure noise, revisions would not be predictable from anything known when it is published. The question here is whether they are, and which way they run when hiring slows.
+
+Data and method
+
+The Federal Reserve Bank of Philadelphia keeps every published vintage of the payroll series in its Real-Time Data Set for Macroeconomists: 744 monthly vintages from December 1964 to November 2026, each the whole history as it stood at that date. From them the script takes each month’s change in the first, second and third vintage that carries it, and in the latest. It reproduces all 2,214 first, second and third estimates in the bank’s own release table.
+
+Years run from April to March, the month the benchmark is set on. For each year to March:
+
+the two monthly revisions are the sum of its twelve months’ third estimates less their first estimates;
+the change in first-estimate pace is the sum of its first estimates less the sum for the year before. It is known as soon as March has its first estimate, before either revision;
+later revisions are the latest estimates less the third, for years that have been through a benchmark (years to March 2025 and before).
+
+The years to March 2021 and 2022 are left out of the fits: the pandemic swings in pace (first estimates 8.6 million jobs lower than the year before, then 12.9 million higher) would decide every slope on their own. The headline sample starts in 1985; other starts are shown. A noise error would bias the link towards a negative slope, not a positive one: a first estimate that is too low makes the year look slower and is then revised up.
+
+Findings
+
+The lead chart compares each year’s two monthly revisions with a rule fitted on the years to March 1985–⁠2018: about +157 thousand jobs plus 10.9 thousand per 100,000 change in pace (typical miss 241 thousand). Since 2019 every year has fallen below it, by 66 to 673 thousand. It is not unprecedented: the years to March 1985 to 1989 were also below it, by 239 thousand a year on average.
+
+When first estimates slowed by over 500,000 jobs, the next two revisions cut jobs in 8 of 13 years; when they sped up, revisions added jobs in 10 of 11
+
+Two monthly revisions over the year to March, thousands of jobs, mean and median, by the change in the year’s first estimates against the year before. Years to March 1985–2026 except 2021 and 2022 (40 years).
+
+Mean
+Median
+
+−200
+0
+200
+400
+−174
+−75
+Slowed by over 500,000 (cut jobs in
+8 of 13)
++154
++166
+Within 500,000 (added jobs in 13 of
+16)
++283
++249
+Sped up by over 500,000 (added jobs
+in 10 of 11)
+Source: Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY); IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+
+Sorting the years shows the pace link without any fitted line. When a year’s first estimates slowed by more than 500,000 jobs against the year before, the two revisions cut jobs in 8 of 13 years. When they sped up by more than 500,000, the revisions added jobs in 10 of 11. In between, they added jobs in 13 of 16. About 44% of the link arrives with the second estimate, the rest with the third.
+
+The link with the pace is positive in every sample for the two monthly revisions, 6.8 to 17.1 thousand jobs per 100,000 change in pace
+
+Slope of a year’s revisions on the change in its first estimates against the year before: thousands of jobs per 100,000 change in pace. Years to March; the two monthly revisions to 2026, later revisions (latest less third estimates) to 2025. 2021 and 2022 left out except where shown.
+
+Two monthly revisions
+Later revisions
+
+0
+5
+10
+15
+20
+6.8
+10.5
+Years to
+March
+1967–2026
+6.9
+10.2
+1975–2026
+13.6
+12.3
+1985–2026
+17.1
+11.1
+1995–2026
+12.9
+10.2
+1985–2026, no
+recession
+years
+10.0
+7.6
+1985–2026,
+without 2009
+9.8
+0.7
+1985–2026,
+with 2021 and
+2022
+10.7
+12.2
+1985–2026,
+without
+November and
+December
+Source: Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY); NBER recession months via ALFRED (USREC); IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+
+The link holds across samples: 6.8 to 17.1 thousand per 100,000 for the two monthly revisions, with t-statistics of 2.6 to 5.7. It is smaller from 1967 than from 1985. Leaving out November and December, whose third estimate comes out with the annual benchmark, gives a similar result. Later revisions lean the same way in most samples but are noisier: 0.7 to 12.3, and close to zero once the pandemic years are in.
+
+Year to March	First estimates	Third estimates	Latest	Change in first-estimate pace	Two monthly revisions	Less the 1985–⁠2018 rule
+2019	2,329	2,439	2,015	+173	+110	−⁠66
+2020	1,328	702	600	−⁠1,001	−⁠626	−⁠673
+2023	4,107	3,874	3,819	−⁠1,456	−⁠233	−⁠230
+2024	3,007	2,645	2,332	−⁠1,100	−⁠362	−⁠398
+2025	2,180	1,879	911	−⁠827	−⁠301	−⁠367
+2026	902	449	273	−⁠1,278	−⁠453	−⁠470
+
+Thousands of jobs, seasonally adjusted, sums over April to March. Latest: the November 2026 vintage; the year to March 2026 has not yet been benchmarked. Each cell is rounded on its own.
+
+The year to March 2025 shows the two parts together. Its first estimates added 2,180 thousand jobs; the latest figures add 911 thousand. Of the −⁠1,269 thousand change, −⁠301 came from the two monthly revisions and −⁠968 from later revisions, mostly the benchmark.
+
+The argument
+
+What the data show: first estimates understate changes in hiring pace, and the two monthly revisions correct part of the gap. They are not efficient forecasts of the later figures, since their revisions can be predicted from a number published with them.
+
+Hypothesis: the employers who report late are those whose hiring moves most with the cycle, so the first estimate, built from early reporters, leans towards last year’s pace. The data here cannot test this directly: it would need the survey’s returns by reporting date.
+
+The lean since 2019 has two readings. On the first, something in how the first estimate is made now biases it upwards whatever the pace. On the rival reading, there is no lean: the pace effect is stronger than it used to be, about 46.0 thousand per 100,000 if fitted to the years since 2019. Both fit those years, because all but one of them slowed. They disagree when hiring speeds up: the lean still predicts cuts, the rival predicts additions.
+
+The test uses the seven months from September 2026 to March 2027, none of which has a third estimate yet. Fitted the same way on those months of each year, 1985–⁠2018, the rule is +50 thousand plus 15.1 thousand per 100,000 change in pace (typical miss 153). In all six of these windows since 2019 the revisions fell below it, by 155 thousand on average. If the window’s first estimates total at least 344 thousand, the same months’ total a year earlier, the lean predicts revisions of about −⁠105 thousand and the rival +50. From 1985 to 2018, revisions added jobs in 15 of the 18 windows whose pace did not fall.
+
+Objections and replies
+
+It is regression to the mean. A year that looks slow at first is likely to look less slow later. That is what noise in the first estimate would do, and it would make the slope negative. The slope is positive: years that look slow at first look slower still.
+
+It is recessions. The 6 years to March with a recession month carry large revisions. Without them the slope is still 12.9 thousand per 100,000 (t 3.2).
+
+The years overlap in their errors. The fit’s misses are correlated from one year to the next (0.34). Allowing for that roughly, the t-statistic of the 1985–⁠2026 slope falls from 4.4 to about 3.1: weaker, still clear.
+
+It is the benchmark leaking in. November’s and December’s third estimates come out with the annual benchmark. Without those months the link is 10.7 thousand per 100,000 over ten months, and the recent years are still below the rule.
+
+Limits
+One country, one survey. Seasonal re-estimation is part of the two monthly revisions, and the data here are seasonally adjusted only, so its share cannot be separated.
+The lean rests on six years, five of them slowdowns, and has one precedent (1985–⁠89). It is a pattern, not yet a finding about method.
+The test window can only decide between the readings if its pace does not fall. If the first estimates come in lower than a year earlier, both readings predict cuts and the test is undecided. One window shifts the odds; it cannot settle them.
+The mechanism is a hypothesis. Survey response rates, which could explain both the lean and the pace link, are not in these files (bls.gov refused the download).
+Sources
+Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists: nonfarm payroll employment (EMPLOY), monthly vintages and first-, second- and third-release values; data from the US Bureau of Labor Statistics, Current Employment Statistics.
+Federal Reserve Bank of St Louis, ALFRED, USREC: recession months from the NBER’s business-cycle dates, vintage 1 December 2026.
+Every file, series code and calculation: data sources for this piece.
+Revision history
+19 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why are US jobs numbers revised so much?
+Were the 2025 payroll revisions unusual?
+Recently revised
+ASML: South Korea took the growth of early 2026
+19 December, the rivals compared on the same months of 2025 and 2026, from Canon’s and Nikon’s quarterly reports
+Did profits or wages drive euro-area inflation?
+19 December, first published
+Nubank: lending more to its own customers, and a fall in Brazilian arrears that came mostly from write-offs
+19 December, first published
+Data for this analysis
+Two monthly revisions by year to March, and the 1985–2018 rule
+annual, 1985 to 2026, CSV
+First, second, third and latest estimates by year to March, with the change in pace and both kinds of revision
+annual, 1966 to 2026, CSV
+All 11 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of the yearly sum of the first two revisions to US payroll growth against a rule fitted on 1985 to 2018, years to March 1985 to 2026. Two monthly revisions: −43 in 1985, −453 in 2026; lowest −952 in 2009, highest +549 in 1995. Rule from the change in pace: +148 in 1985, +17 in 2026; lowest −317 in 2009, highest +519 in 2011.
+Bar chart of the average two-revision total in years when first estimates slowed, held steady or sped up. Mean: Slowed by over 500,000 (cut jobs in 8 of 13) −174; Within 500,000 (added jobs in 13 of 16) +154; Sped up by over 500,000 (added jobs in 10 of 11) +283. Median: Slowed by over 500,000 (cut jobs in 8 of 13) −75; Within 500,000 (added jobs in 13 of 16) +166; Sped up by over 500,000 (added jobs in 10 of 11) +249.
+Bar chart of the slope of revisions on the change in first-estimate pace under eight samples, for the two monthly revisions and for later revisions. Two monthly revisions: Years to March 1967–2026 6.8; 1975–2026 6.9; 1985–2026 13.6; 1995–2026 17.1; 1985–2026, no recession years 12.9; 1985–2026, without 2009 10.0; 1985–2026, with 2021 and 2022 9.8; 1985–2026, without November and December 10.7. Later revisions: Years to March 1967–2026 10.5; 1975–2026 10.2; 1985–2026 12.3; 1995–2026 11.1; 1985–2026, no recession years 10.2; 1985–2026, without 2009 7.6; 1985–2026, with 2021 and 2022 0.7; 1985–2026, without November and December 12.2.

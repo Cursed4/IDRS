@@ -3,6 +3,7 @@
 
     python build.py                 build published pieces into docs/
     python build.py --drafts --out _preview
+    python build.py --draft <slug> --out _preview   (published pieces plus that one draft)
                                     build everything, drafts included, into _preview/
     python build.py --check         build, then run the automatic checks (links, data, leftover text)
 
@@ -150,7 +151,7 @@ def load_pieces(drafts):
         for slug in sorted(os.listdir(base)):
             if os.path.exists(os.path.join(base, slug, "piece.md")):
                 p = Piece(section, slug)
-                if p.is_published or drafts:
+                if p.is_published or (drafts is True) or (isinstance(drafts, str) and slug == drafts):
                     out.append(p)
     out.sort(key=lambda p: p.order, reverse=True)
     return out
@@ -195,7 +196,7 @@ def chart_spec(piece, c):
         spec["xm"] = [r[c["xm"]] for r in rows]
     if c.get("xl"):  # line charts of a dozen points or fewer: a name for each point on the axis ("H1 2024")
         spec["xl"] = [r[c["xl"]] for r in rows]
-    for k in ("yfmt", "ybase", "ymin", "ymax", "highlight", "labels"):
+    for k in ("yfmt", "ybase", "ymin", "ymax", "highlight", "labels", "marks"):
         if k in c:
             spec[k] = c[k]
     if c.get("labels"):  # a label's own text may quote a computed value
@@ -830,6 +831,8 @@ def check(out, pieces):
 
 def main(argv):
     drafts = "--drafts" in argv
+    if "--draft" in argv:  # one draft only (others' data files may not be on this clone)
+        drafts = argv[argv.index("--draft") + 1]
     out = os.path.join(ROOT, "docs")
     if "--out" in argv:
         out = os.path.join(ROOT, argv[argv.index("--out") + 1])

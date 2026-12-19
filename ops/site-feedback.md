@@ -581,3 +581,9 @@ Opinions: fact-checkers in rounds 6–8 recomputed 120+ figures each from the ra
 - **Revisions add qualifications and rarely remove any** (designers, tutors, all three rounds): density, not accuracy, is the main risk; a revision should replace text, and a section's length should match its weight (the competitor section now covers 6.9% of machine sales in seven paragraphs).
 - **Revision-history lines that mention reviewers** must say they are AI reviewers (tutor round 3); fixed on the ASML page. Other pages may carry similar lines: check at the site-wide check (run 58).
 Opinions: all fifteen reviewers called the data trail unusually strong (fact-checkers redid 60+ figures a round, none wrong); analysts' recurring point is that the site reads its own new evidence in its claim's favour unless pushed (Canon's projection called "more, not less"; a pooled share that rose through mix).
+
+## Run 55 (payroll-revisions, round 1)
+- **Tables on phones hide their key columns behind a sideways scroll** (designer): clipped cells read like real figures ("+11" for +110). Put the columns the text argues from first, and keep tables to four columns where possible.
+- **Chart titles must state what the bars encode** (designer): counts in a title over a bar chart of means was marked down; recurring.
+- **Strip jargon** ("s.e.", "rule", "lean") before it is defined (designer); disproof cells should state an outcome, not a probability.
+Opinions: all five called the data trail unusually strong (2,214 of 2,214 estimates reproduced; 284,578 vintage cells matched); the economist and finance reviewer said the site's discipline is "well above the usual standard" but that the first draft read more into the data than it showed.
