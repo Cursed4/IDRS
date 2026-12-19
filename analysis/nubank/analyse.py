@@ -138,7 +138,7 @@ for a, b in [("2022-Q3", "2023-Q3"), ("2023-Q3", "2024-Q3"), ("2024-Q3", "2025-Q
     gc = math.log(active[b] / active[a]) * 100
     gp = g - gc
     lab = f"Q3 {a[:4]}–Q3 {b[2:4]}"
-    gro.append([lab, f"{a[2:4]}–{b[2:4]}", r1(gc), r1(gp), r1(g), r1(gp / g * 100)])
+    gro.append([lab, f"Q3 {a[2:4]}–{b[2:4]}", r1(gc), r1(gp), r1(g), r1(gp / g * 100)])
 gro = [r[:5] + [r1(r[3] / r[4] * 100)] for r in gro]  # share from the displayed components
 wcsv("chart_growth.csv", ["period", "short", "customers_logpts", "revenue_per_customer_logpts", "revenue_logpts", "per_customer_share_pct"], gro)
 for i, row in enumerate(gro):
@@ -293,6 +293,7 @@ json.dump(V, open(os.path.join(CONTENT, "values.json"), "w"), indent=1, ensure_a
 json.dump(company, open(os.path.join(CONTENT, "company.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps(V, indent=0, ensure_ascii=False)[:6000])
 
+mebt_q = s("Managerial P&L", "US$", "EBT")
 # ---------- quarterly overdue shares, Nubank against all other conglomerates (IF.data, March 2025 to September 2026) ----------
 QM = ["202503", "202506", "202509", "202512", "202603", "202606", "202609"]
 qrows = []
@@ -372,22 +373,43 @@ wcsv("chart_book_gap.csv", ["label", "quarter", "ifrs_group_card_brl_bn", "bcb_b
 G = {r[1]: r for r in gap_rows}
 for q, r in G.items():
     k = q[2:4] + q[5:].lower()
-    V[f"gap_card_{k}"] = fmt1(r[4]); V[f"gap_loan_{k}"] = fmt1(r[7]).replace("-", "−")
+    V[f"gap_card_{k}"] = fmt1(r[4]); V[f"gap_loan_{k}"] = fmt1(r[7]).replace("-", "−"); V[f"gap_loan_{k}_abs"] = fmt1(abs(r[7]))
     V[f"ifrs_card_{k}"] = fmt1(r[2]); V[f"cb_card_{k}"] = fmt1(r[3])
 V["gap_card_jump"] = fmt1(G["2026-Q2"][4] - G["2026-Q1"][4]); V["gap_loan_jump"] = fmt1(G["2026-Q2"][7] - G["2026-Q1"][7])
 V["gap_jump_total"] = fmt1(round(G["2026-Q2"][4] - G["2026-Q1"][4], 1) + round(G["2026-Q2"][7] - G["2026-Q1"][7], 1))
 prior = [round(G[b][4] - G[a][4], 1) for a, b in (("2025-Q1", "2025-Q2"), ("2025-Q2", "2025-Q3"), ("2025-Q3", "2025-Q4"), ("2025-Q4", "2026-Q1"))]
 V["gap_card_prior_max"] = fmt1(max(prior))
+V["gap_card_min_pre"] = fmt1(min(G[q][4] for q in ("2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1")))
+V["gap_card_max_pre"] = fmt1(max(G[q][4] for q in ("2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1")))
 V["gap_jump_ratio"] = fmt1(float(V["gap_card_jump"]) / max(prior))
 V["gap_card_26q3_rise"] = fmt1(G["2026-Q3"][4] - G["2026-Q2"][4])
 V["ifrs_card_g_26q2"] = fmt1((G["2026-Q2"][2] / G["2026-Q1"][2] - 1) * 100); V["cb_card_g_26q2"] = f"{(G['2026-Q2'][3] / G['2026-Q1'][3] - 1) * 100:+.1f}".replace("-", "−")
 V["ifrs_card_g_25q2"] = fmt1((G["2025-Q2"][2] / G["2025-Q1"][2] - 1) * 100); V["cb_card_g_25q2"] = fmt1((G["2025-Q2"][3] / G["2025-Q1"][3] - 1) * 100)
 # portfolio growth in reais (period-end rates, displayed US$bn and rates)
 V["port_g_brl"] = str(round((round(port["2026-Q3"] / 1000, 1) * round(fxe["2026-Q3"], 2)) / (round(port["2025-Q3"] / 1000, 1) * round(fxe["2025-Q3"], 2)) * 100 - 100))
+# outside the two step quarters: sum of the between and after changes (displayed)
+for tag in ("nc", "oc", "np", "op"):
+    V[f"{tag}_nonstep"] = fmt1(float(V[f"{tag}_between"]) + float(V[f"{tag}_after"]))
+# customers added in Mexico and Colombia by quarter (millions, as printed to 0.1)
+for q0, q1 in (("2025-Q3", "2025-Q4"), ("2025-Q4", "2026-Q1"), ("2026-Q1", "2026-Q2"), ("2026-Q2", "2026-Q3")):
+    k = q1[2:4] + q1[5:].lower()
+    V[f"mx_add_{k}"] = fmt1(round(cust_mx[q1], 1) - round(cust_mx[q0], 1)); V[f"co_add_{k}"] = fmt1(round(cust_co[q1], 1) - round(cust_co[q0], 1))
 # size of the step in reais against the rise in group write-offs that quarter
 V["step_brl"] = fmt1((QQ["2026-Q1"][2] - QQ["2026-Q2"][2]) + (QQ["2026-Q1"][8] - QQ["2026-Q2"][8]))
 V["wo_rise_q2_brl"] = fmt1((WQ["2026-Q2"][1] - WQ["2026-Q1"][1]) * round(fx["2026-Q2"], 2) / 1000)
 V["fx_q2_26"] = f"{fx['2026-Q2']:.2f}"
+# managerial cost of credit and pre-tax profit by quarter; conglomerate summary credit (report 1)
+for q in ("2026-Q1", "2026-Q2", "2026-Q3"):
+    V["coc_" + q[2:4] + q[5:].lower()] = fmt0(-coc[q]); V["mebt_" + q[2:4] + q[5:].lower()] = fmt0(mebt_q[q])
+RS = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_ifdata_summary.csv"))):
+    RS[(r["yyyymm"], r["name"], r["item"])] = float(r["reais"])
+a = RS[("202603", "Nubank", "Carteira de Crédito")] / 1e9; b = RS[("202606", "Nubank", "Carteira de Crédito")] / 1e9
+V["r1_credit_26q1"] = fmt1(a); V["r1_credit_26q2"] = fmt1(b); V["r1_credit_g"] = fmt1((round(b, 1) / round(a, 1) - 1) * 100)
+# margins that do not depend on where taxes are booked
+V["netm_9m25"] = fmt1(F["9M2025"]["net_income"] / F["9M2025"]["revenue"] * 100); V["netm_9m26"] = fmt1(F["9M2026"]["net_income"] / F["9M2026"]["revenue"] * 100)
+V["mebtm_9m25"] = fmt1(year(mebt_q, "2025", 3) / year(mrev, "2025", 3) * 100); V["mebtm_9m26"] = fmt1(year(mebt_q, "2026", 3) / year(mrev, "2026", 3) * 100)
+V["tax_9m25"] = fmt1((1 - F["9M2025"]["net_income"] / F["9M2025"]["pretax"]) * 100); V["tax_9m26"] = fmt1((1 - F["9M2026"]["net_income"] / F["9M2026"]["pretax"]) * 100)
 # managerial cost of credit and the allowance
 V["coc_9m25"] = fmt0(F["9M2025"]["cost_of_credit"])
 V["coc_g"] = str(round((round(F["9M2026"]["cost_of_credit"]) / round(F["9M2025"]["cost_of_credit"]) - 1) * 100))
@@ -429,8 +451,9 @@ json.dump(V, open(os.path.join(CONTENT, "values.json"), "w"), indent=1, ensure_a
 print("large card lenders:", big)
 
 # ---------- company statements from the Q3 2026 release; per-customer figures from the workbook ----------
-for r in csv.DictReader(open(os.path.join(DATA, "raw_nu_release_3q26.csv"))):
+for r in csv.DictReader(open(os.path.join(DATA, "raw_nu_documents.csv"))):
     V["rel_" + r["item"]] = r["value"]
+V["rel_fund_quota_usd_m"] = fmt1(float(V["rel_fund_quota_obligations_jun2026_usd_k"].replace(",", "")) / 1000)
 arpac = s("Managerial indicators", "US$", "Average Revenue per Active Customer (ARPAC) - US$")
 cts = s("Managerial indicators", "US$", "Cost to Serve per Active Customer - US$")
 V["arpac_q3_26"] = fmt1(arpac["2026-Q3"]); V["cts_q3_26"] = fmt1(abs(cts["2026-Q3"]))

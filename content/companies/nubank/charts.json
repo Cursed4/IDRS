@@ -5,7 +5,7 @@
    "id": "cards",
    "type": "line",
    "title": "Nubank's overdue share of Brazilian card credit fell {{v:nc_step_pts}} points in one quarter, to below other banks'",
-   "sub": "Household credit-card balances overdue 15 days or more, per cent of card balances, at each quarter end (March, June, September, December), March 2025 to September 2026. Brazil only, prudential conglomerates; other banks are all conglomerates except Nubank.",
+   "sub": "Household credit-card balances overdue 15 days or more, per cent of card balances, at each quarter end, March 2025 to September 2026. Brazil only, prudential conglomerates; other banks are all conglomerates except Nubank.",
    "source": "Banco Central do Brasil, IF.data, report 11 (household credit by type and days overdue), prudential conglomerates; shares computed here. Fetched 19 Dec 2026.",
    "alt": "Line chart of the share of household card balances overdue 15 days or more. Nubank: {{v:nc_pct_25q1}} per cent in March 2025, {{v:nc_pct_26q1}} in March 2026, {{v:nc_pct_26q2}} in June 2026 and {{v:nc_pct_26q3}} in September 2026. Other banks: {{v:oc_pct_25q1}}, {{v:oc_pct_26q1}}, {{v:oc_pct_26q2}} and {{v:oc_pct_26q3}}.",
    "file": "chart_overdue_quarterly.csv",
@@ -38,8 +38,8 @@
   {
    "id": "gap",
    "type": "bar",
-   "title": "In the same quarter, R${{v:gap_jump_total}}bn more of Nubank's own book stopped showing in the central bank's Brazilian figures",
-   "sub": "Nubank's group IFRS card receivables and loans, converted at the quarter-end rate, less the central bank's figures for its Brazilian household card and loan books, R$ billion, each quarter end. The group figures include Mexico, Colombia and small-business loans, so a steady gap is expected; a jump is not.",
+   "title": "In the same quarter the gap between Nubank's own books and the central bank's figures for them widened by R${{v:gap_jump_total}}bn",
+   "sub": "Nubank's group IFRS card receivables and loans, converted at the quarter-end rate, less the central bank's figures for its Brazilian household card and loan books, R$ billion, each quarter end. From March to June 2026: cards +R${{v:gap_card_jump}}bn, loans +R${{v:gap_loan_jump}}bn. The group figures include Mexico, Colombia and small-business loans, so a steady gap is expected; a jump is not.",
    "source": "Nu Holdings, Historical Data workbook 3Q26 (credit operations; period-end BRL/USD); Banco Central do Brasil, IF.data, report 11, prudential conglomerates; differences computed here from balances rounded to R$0.1bn. Fetched 19 Dec 2026.",
    "alt": "Bar chart of the gap between Nubank's group books and the central bank's Brazilian household books. Cards: {{v:gap_card_25q1}} billion reais in March 2025, {{v:gap_card_26q1}} in March 2026, {{v:gap_card_26q2}} in June 2026 and {{v:gap_card_26q3}} in September 2026. Loans: {{v:gap_loan_26q1}} in March 2026 and {{v:gap_loan_26q2}} in June 2026.",
    "file": "chart_book_gap.csv",
@@ -243,7 +243,7 @@
    "note": "December 2025 and 2026, CSV"
   },
   {
-   "file": "raw_nu_release_3q26.csv",
+   "file": "raw_nu_documents.csv",
    "label": "Statements from the Q3 2026 release (raw)",
    "note": "CSV"
   }

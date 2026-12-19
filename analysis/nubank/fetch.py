@@ -191,6 +191,13 @@ RELEASE_FACTS = [  # (key, regular expression on the release text with spaces re
     ("deposit_cost_pct_of_interbank", r"costofdepositsfellto(\d+)%oftheinterbankrate", "Cost of deposits, % of the interbank rate, Q3 2026"),
     ("new_markets_efficiency_bps", r"withinNu'scommitmentofupto(\d+)bpsineachof2026and2027", "Nu US and Nu Global: most they may add to the efficiency ratio, basis points, in each of 2026 and 2027"),
     ("efficiency_ratio_pct", r"Theefficiencyratiowas([\d.]+)%", "Efficiency ratio, Q3 2026, %"),
+    ("nu_us_launch_september_day", r"NuUSlaunchedonSeptember(\d+)", "Day in September 2026 on which Nu US (US accounts) launched"),
+]
+FS2_URL = "https://api.mziq.com/mzfilemanager/v2/d/59a081d2-0d63-4bb5-b786-4c07ae26bc74/b4d27ecb-504c-b153-475c-fdc1609e2aa9?origin=2"
+FS2_FACTS = [  # (key, regular expression on the text with spaces removed, what it is)
+    ("fund_quota_obligations_jun2026_usd_k", r"Obligationsforquotasofinvestmentfunds([\d,]+)[–-]", "Obligations for quotas of investment funds (non-controlling interests in consolidated funds), 30 June 2026, US$ thousand (nil at 31 December 2025)"),
+    ("consolidates_investment_funds", r"(theCompanyconsolidatedinvestmentfundsasofJune30,2026andDecember31,2025)", "Statement that the group consolidates investment funds in which it holds a substantial interest"),
+    ("fidc_senior_quota", r"(Fortheseniorquotaofaspecificcreditrightsinvestmentfund)", "Statement that the group holds the senior quota of a specific credit rights investment fund (FIDC), measured at fair value"),
 ]
 
 
@@ -204,9 +211,16 @@ def release():
         m = re.search(rx, flat)
         assert m, key
         rows.append([key, m.group(1), what, "Nu Holdings, Third Quarter 2026 Financial Results (12 November 2026)"])
-    with open(os.path.join(OUT, "raw_nu_release_3q26.csv"), "w", newline="") as f:
+    pdf2 = get(FS2_URL, "nu_2q26_financial_statements.pdf")
+    txt2 = subprocess.run(["pdftotext", "-layout", pdf2, "-"], capture_output=True, text=True, check=True).stdout
+    flat2 = re.sub(r"\s+", "", txt2)
+    for key, rx, what in FS2_FACTS:
+        m = re.search(rx, flat2)
+        assert m, key
+        rows.append([key, m.group(1), what, "Nu Holdings, unaudited interim condensed consolidated financial statements, 30 June 2026 (IFRS)"])
+    with open(os.path.join(OUT, "raw_nu_documents.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["item", "value", "what", "document"]); w.writerows(rows)
-    print("raw_nu_release_3q26.csv", len(rows))
+    print("raw_nu_documents.csv", len(rows))
 
 
 if __name__ == "__main__":

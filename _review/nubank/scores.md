@@ -25,3 +25,16 @@ Main points:
 - The write-off reply compared a flow with a stock and could not rule out a write-off under Brazilian rules.
 - Growth share flat in the last two years (56.6, 56.5); portfolio growth should be quoted in reais (33%); Selic series is the effective rate.
 - Design: label quarters, shorter personal-loan title, phone tables.
+
+## Round 3 (v3, run 51)
+Tutor 8.1, finance 7.6, economist 7.4, fact-checker 8.2, designer 7.8: **average 7.82**. Blocked (fact-checker): the strip's "5.2 times the largest earlier quarterly change" sat beside the R$11.6bn total (11.6/1.6 = 7.3; 5.2 is the card gap only); "R$7.6bn to R$9.9bn" for a gap whose range was R$6.8bn to R$9.9bn; "a higher Selic raises the return on the float" in a year when the Selic fell.
+
+Main points:
+- Headline and claim stated the hypothesis as fact; hedge them.
+- Outside the two steps Nubank's shares rose less than other banks' (card 0.7 v 1.4, personal 1.1 v 1.7): say so.
+- The decisive documents may already be public (Brazilian-GAAP and IFRS statements for June 2026); the second disproof leg tested future lending, not the 2026 step.
+- Spell out the mechanism (loans written off under IFRS but still carried under Brazilian rules, then sold or written off); cost of credit fell in Q2 2026; report 1 credit rose 3.3%; Mexico and Colombia customer adds were normal.
+- The IFRS pre-tax margin fall reflects a lower tax charge (net margin rose; management pre-tax margin flat).
+- Design: shorter headline, dek and strip; phone tables; gap-chart annotation; "Q3" in the growth labels.
+
+v4: Run 51 read Nubank's IFRS statements for June 2026: the group consolidates investment funds, shows for the first time obligations for outside holders' fund quotas (US$26.4m; nil at end-2025), and holds the senior quota of a credit-rights fund (FIDC). Recorded in `raw_nu_documents.csv`. The Brazilian-GAAP statements of Nu Pagamentos and Nu Financeira were not found this run; the disproof test now names them.

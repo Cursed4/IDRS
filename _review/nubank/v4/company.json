@@ -1,0 +1,57 @@
+{
+ "sector": "Digital bank, Brazil, Mexico and Colombia",
+ "stats": [
+  {
+   "label": "Revenue",
+   "value": "$15.8bn",
+   "note": "US$, FY25, +37.0% y/y"
+  },
+  {
+   "label": "Net income",
+   "value": "$2.87bn",
+   "note": "US$, FY25, +45.6% y/y"
+  },
+  {
+   "label": "Pre-tax margin",
+   "value": "24.5%",
+   "note": "FY25, +0.2 pts y/y"
+  },
+  {
+   "label": "Market value",
+   "value": "$61.7bn",
+   "note": "US$, 18 Dec 2026, −21.6% y/y"
+  }
+ ],
+ "revenue": {
+  "labels": [
+   "FY21",
+   "FY25"
+  ],
+  "values": [
+   1.7,
+   4.79,
+   8.03,
+   11.52,
+   15.77
+  ],
+  "range": "$1.7bn to $15.8bn"
+ },
+ "mix": [
+  {
+   "name": "card interest",
+   "pct": 29
+  },
+  {
+   "name": "loan interest",
+   "pct": 30
+  },
+  {
+   "name": "other interest",
+   "pct": 26
+  },
+  {
+   "name": "fees",
+   "pct": 15
+  }
+ ]
+}
