@@ -4,20 +4,24 @@
     {
       "id": "rolling",
       "type": "line",
-      "title": "In three-year windows ending 2008–19 the yen gained {{v:roll_0819_min_yen_abs}}% to {{v:roll_0819_max_yen_abs}}% on the dollar per 10% weekly fall in US stocks; in those ending since 2023, {{v:roll_post_min_yen}}% to {{v:roll_post_max_yen}}%",
-      "sub": "Average weekly gain of the yen and the Swiss franc against the US dollar in a week in which the Nasdaq Composite falls 10%, per cent, estimated over rolling three-year (156-week) windows and dated by the window's last week. Weekly, {{v:roll_first}} to {{v:end_week_short}}.",
-      "source": "Federal Reserve Board H.10 rates and Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
-      "alt": "Line chart of the yen's and the Swiss franc's average gain against the dollar in a week when US stocks fall 10%, over rolling three-year windows from 1993 to 2026.",
+      "title": "The yen's gain in US sell-offs has shrunk against other currencies, not only against the dollar",
+      "sub": "The yen's change against the US dollar, a broad basket of currencies and the euro in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a week in which it is flat, per cent; estimated over rolling three-year (156-week) windows dated by the window's last week. Weekly, {{v:roll_first}} (basket from {{v:roll_first_broad}}, euro from {{v:roll_first_euro}}) to {{v:end_week_short}}.",
+      "source": "Federal Reserve Board H.10 rates and broad dollar index, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
+      "alt": "Line chart of the yen's gain in a week when US stocks fall 5%, against the dollar, a broad basket and the euro, over rolling three-year windows from 1993 to 2026. All three lines are lower in windows ending since 2023 than in most windows ending 2009 to 2019.",
       "file": "chart_rolling.csv",
       "x": "week",
       "series": [
         {
           "col": "yen_vs_usd_pct",
-          "name": "Yen"
+          "name": "Against the dollar"
         },
         {
-          "col": "franc_vs_usd_pct",
-          "name": "Swiss franc"
+          "col": "yen_vs_broad_basket_pct",
+          "name": "Against a broad basket"
+        },
+        {
+          "col": "yen_vs_euro_pct",
+          "name": "Against the euro"
         }
       ],
       "yfmt": {
@@ -25,34 +29,25 @@
         "suffix": "%",
         "plus": true
       },
-      "ybase": 0,
-      "bands": [
-        {
-          "from": "2011-09-09",
-          "to": "2015-01-16",
-          "label": "Franc held at 1.20 per euro",
-          "labelShort": "Franc floor"
-        }
-      ]
+      "ybase": 0
     },
     {
-      "id": "measures",
+      "id": "split",
       "type": "bar",
-      "title": "Against the dollar the yen, the franc and the euro all do {{v:eur_change_1519_2026_abs}} to {{v:yen_change_1519_2026_abs}} points worse in sell-offs than in 2015–19; against the euro the yen does {{v:yeneur_change_1519_2026_abs}} worse",
-      "sub": "Average weekly gain of each currency in a week in which the Nasdaq Composite falls 10%, per cent. February 2015 to December 2019 ({{v:2015_19_n}} weeks) and January 2020 to {{v:end_week_short}} ({{v:2020_26_n}} weeks).",
-      "source": "Federal Reserve Board H.10 rates and Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
-      "alt": "Bar chart comparing four currency measures' average gain in a week when US stocks fall 10%, in 2015 to 2019 and since 2020.",
-      "file": "chart_measures.csv",
-      "x": "measure",
-      "xm": "short",
+      "title": "Against a broad basket the yen gains {{v:2020_26_yenbroad}}% in a sell-off week since 2020, against {{v:2015_19_yenbroad}}% in 2015–19 and {{v:2008_19_yenbroad}}% in 2008–19; the dollar's own gain was lowest in 2015–19",
+      "sub": "Change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, per cent: the yen's, and the US dollar's own. The yen's change against the dollar is roughly the first less the second. 2015–19 runs from February 2015; 2020–26 to {{v:end_week_short}}.",
+      "source": "Federal Reserve Board H.10 rates and nominal broad dollar index (DTWEXBGS), Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
+      "alt": "Bar chart of the yen's and the dollar's gain against a broad basket of currencies in a week when US stocks fall 5%, in four periods.",
+      "file": "chart_split.csv",
+      "x": "period",
       "series": [
         {
-          "col": "feb2015_dec2019_pct",
-          "name": "2015–19"
+          "col": "yen_vs_broad_basket_pct",
+          "name": "Yen"
         },
         {
-          "col": "jan2020_dec2026_pct",
-          "name": "2020–26"
+          "col": "dollar_vs_broad_basket_pct",
+          "name": "US dollar"
         }
       ],
       "yfmt": {
@@ -64,12 +59,13 @@
     {
       "id": "rates",
       "type": "bar",
-      "title": "Only in 2022–24 did US sell-offs widen the US–Japan rate gap instead of narrowing it",
-      "sub": "Average weekly change in the US 2-year Treasury yield less Japan's 2-year government bond yield in a week in which the Nasdaq Composite falls 10%, basis points.",
+      "title": "Since 2020 a US sell-off narrows the US–Japan rate gap by less, and in 2022–24 it widened it",
+      "sub": "Change in the US 2-year Treasury yield less Japan's 2-year government bond yield in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, basis points.",
       "source": "Federal Reserve Board H.15 (DGS2) and Nasdaq Composite via ALFRED; Japan Ministry of Finance JGB yields; IDRS calculations. Fetched 19 Dec 2026.",
-      "alt": "Bar chart of the change in the US–Japan two-year rate gap in a week when US stocks fall 10%, in five periods: negative in all but 2022 to 2024.",
+      "alt": "Bar chart of the change in the US–Japan two-year rate gap in a week when US stocks fall 5%, in six periods since 2008: negative in all but 2022 to 2024.",
       "file": "chart_rates.csv",
       "x": "period",
+      "xm": "short",
       "series": [
         {
           "col": "gap_change_bp",
@@ -85,20 +81,20 @@
     {
       "id": "flows",
       "type": "bar",
-      "title": "In a week when US stocks fall 10%, Japanese investors buy {{v:flow_2020_26_per_fall_abs}} billion yen less of foreign securities than in an average week, against {{v:flow_2015_19_per_fall_abs}} billion in 2015–19",
-      "sub": "Japanese residents' net purchases of foreign equity and long-term debt securities, billion yen a week: the average week, and the average in a week in which the Nasdaq Composite falls 10% less the average week. February 2015 to December 2019 and January 2020 to {{v:end_week_short}}.",
+      "title": "In sell-off weeks Japanese investors cut their foreign purchases no less since 2020 than in 2015–19",
+      "sub": "Japanese residents' net purchases of foreign equity and long-term debt securities, billion yen a week, estimated for a week in which the Nasdaq Composite is flat and for one in which it falls {{v:fall}}%. February 2015 to December 2019 and January 2020 to {{v:end_week_short}}.",
       "source": "Japan Ministry of Finance, International Transactions in Securities (weekly, designated major investors); Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
-      "alt": "Bar chart of Japanese residents' weekly net purchases of foreign securities, on average and in a week when US stocks fall 10%, in 2015 to 2019 and since 2020.",
+      "alt": "Bar chart of Japanese residents' weekly net purchases of foreign securities in a flat week and in a week when US stocks fall 5%, in 2015 to 2019 and since 2020.",
       "file": "chart_flows.csv",
       "x": "period",
       "series": [
         {
-          "col": "average_week_bn",
-          "name": "Average week"
+          "col": "flat_week_bn",
+          "name": "Flat week"
         },
         {
-          "col": "net_purchases_in_10pct_fall_week_bn",
-          "name": "Change in a 10% fall week"
+          "col": "week_with_fall_bn",
+          "name": "Week with a 5% fall"
         }
       ],
       "yfmt": {
@@ -112,7 +108,7 @@
     "file": "chart_rolling.csv",
     "x": "week",
     "col": "yen_vs_usd_pct",
-    "name": "Yen's gain on the dollar per 10% fall in US stocks, %",
+    "name": "Yen's gain on the dollar when US stocks fall 5% in a week, %",
     "fmt": {
       "dec": 1,
       "suffix": "%",
@@ -122,28 +118,28 @@
   "datasets": [
     {
       "file": "weekly_changes.csv",
-      "label": "Weekly changes: yen, franc, euro, Nasdaq, VIX, rate gap, Japanese flows",
+      "label": "Weekly changes: yen, franc, euro, broad basket, Nasdaq, VIX, rate gap, Japanese flows",
       "note": "{{v:n_weeks}} weeks, 1990 to 2026, CSV"
     },
     {
       "file": "chart_rolling.csv",
-      "label": "Rolling three-year sell-off responses, yen and franc",
+      "label": "Rolling three-year sell-off responses of the yen",
       "note": "weekly, 1993 to 2026, CSV"
     },
     {
       "file": "table_periods.csv",
-      "label": "Sell-off responses by period, with the rate-gap split",
+      "label": "Sell-off responses by period, every currency measure, with standard errors",
       "note": "11 periods, CSV"
     },
     {
-      "file": "chart_measures.csv",
-      "label": "Four currency measures, 2015–19 and 2020–26",
-      "note": "CSV"
+      "file": "chart_split.csv",
+      "label": "The yen and the dollar against the broad basket in sell-offs",
+      "note": "4 periods, CSV"
     },
     {
       "file": "chart_rates.csv",
       "label": "Rate gap in sell-offs by period",
-      "note": "5 periods, CSV"
+      "note": "6 periods, CSV"
     },
     {
       "file": "chart_flows.csv",
@@ -152,8 +148,8 @@
     },
     {
       "file": "table_episodes.csv",
-      "label": "The ten largest weekly Nasdaq falls since 2008",
-      "note": "CSV"
+      "label": "The ten largest weekly Nasdaq falls since 2008, and 2 August 2024",
+      "note": "11 weeks, CSV"
     }
   ]
 }

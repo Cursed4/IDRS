@@ -80,7 +80,7 @@ def weekly(s):
 
 RAW = dict(jpy=load("raw_DEXJPUS.csv"), chf=load("raw_DEXSZUS.csv"), eur=load("raw_DEXUSEU.csv"),
            nas=load("raw_NASDAQCOM.csv"), us2=load("raw_DGS2.csv"), vix=load("raw_VIX.csv"),
-           jgb2=load("raw_JGB.csv", 2))
+           jgb2=load("raw_JGB.csv", 2), broad=load("raw_DTWEXBGS.csv"), afe=load("raw_DTWEXAFEGS.csv"))
 W = {k: weekly(v) for k, v in RAW.items()}
 FLOWS = {}
 with open(os.path.join(DATA, "raw_MOF_weekly_securities.csv")) as fh:
@@ -105,6 +105,12 @@ for b in weeks:
     if a in E and b in E:
         r["eur"] = 100 * (E[b] / E[a] - 1)
         r["yeneur"] = 100 * ((J[a] * E[a]) / (J[b] * E[b]) - 1)
+    for k in ("broad", "afe"):
+        if a in W[k] and b in W[k]:
+            # other currencies' gain against the dollar = minus the dollar index's change
+            r[k] = 100 * (W[k][a] / W[k][b] - 1)
+    if "broad" in r:
+        r["yenbroad"] = 100 * ((1 + r["yen"] / 100) / (1 + r["broad"] / 100) - 1)   # yen against the broad basket
     r["flow"] = FLOWS.get(b)
     rows.append(r)
 
@@ -133,72 +139,103 @@ def ols(y, X):
     return b, [math.sqrt(cov[a][a]) for a in range(k)]
 
 
-def resp(R, col, x="stk"):
-    """average gain in a week when x falls 10 (per cent, or VIX points rising 10 if x is dvix), and its s.e."""
+FALL = 5.0   # the size of the weekly Nasdaq fall the responses are scaled to, per cent
+
+
+def resp(R, col):
+    """Sell-off response: the currency's change, relative to a week in which the Nasdaq is flat, in a week in which
+    it falls FALL per cent; from the slope on the Nasdaq's falls in a regression that lets rises and falls have
+    different slopes. Returns (response, s.e., weeks)."""
+    R = [r for r in R if r.get(col) is not None]
+    b, s = ols([r[col] for r in R], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0)] for r in R])
+    return -FALL * b[1], FALL * s[1], len(R)
+
+
+def resp_sym(R, col, x="stk"):
+    """the same with one slope for rises and falls (x = 'dvix': a rise of 10 VIX points)"""
     R = [r for r in R if r.get(col) is not None]
     b, s = ols([r[col] for r in R], [[1, r[x]] for r in R])
-    sign = 1 if x == "dvix" else -1
-    return sign * 10 * b[1], 10 * s[1], len(R)
+    if x == "dvix":
+        return 10 * b[1], 10 * s[1], len(R)
+    return -FALL * b[1], FALL * s[1], len(R)
+
+
+def flat(R, col):
+    R = [r for r in R if r.get(col) is not None]
+    b, s = ols([r[col] for r in R], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0)] for r in R])
+    return b[0], s[0]
 
 
 def split(R, col="yen"):
-    """direct part and rate-gap part of the response to a 10% fall"""
-    b, s = ols([r[col] for r in R], [[1, r["stk"], r["dgap"]] for r in R])
-    g, gs = ols([r["dgap"] for r in R], [[1, r["stk"]] for r in R])
+    """direct part and rate-gap part of the sell-off response (exact by OLS algebra)"""
+    b, s = ols([r[col] for r in R], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0), r["dgap"]] for r in R])
+    g, gs = ols([r["dgap"] for r in R], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0)] for r in R])
     total = resp(R, col)[0]
-    direct = -10 * b[1]
-    rate = -10 * b[2] * g[1]
+    direct = -FALL * b[1]
+    rate = -FALL * b[3] * g[1]
     assert abs(direct + rate - total) < 1e-9
-    return dict(direct=direct, direct_se=10 * s[1], rate=rate, gap_per_fall=-10 * g[1], gap_per_fall_se=10 * gs[1],
-                yen_per_point=100 * b[2], yen_per_point_se=100 * s[2])
+    return dict(direct=direct, direct_se=FALL * s[1], rate=rate, gap_per_fall=-FALL * g[1],
+                gap_per_fall_se=FALL * gs[1], yen_per_point=100 * b[3], yen_per_point_se=100 * s[3])
 
 
-PERIODS = [("1990-99", "1990–99", lambda w: w.year <= 1999),
-           ("2000-07", "2000–07", lambda w: 2000 <= w.year <= 2007),
-           ("2008-19", "2008–19", lambda w: 2008 <= w.year <= 2019),
-           ("2020-26", "2020–26", lambda w: w.year >= 2020)]
-SUB = [("2008-12", lambda w: 2008 <= w.year <= 2012), ("2013-19", lambda w: 2013 <= w.year <= 2019),
-       ("2015-19", lambda w: w > dt.date(2015, 1, 31) and w.year <= 2019),
-       ("2020-21", lambda w: 2020 <= w.year <= 2021),
-       ("2020-21x", lambda w: 2020 <= w.year <= 2021 and not (w.year == 2020 and 2 <= w.month <= 4)),
-       ("2022-24", lambda w: 2022 <= w.year <= 2024), ("2025-26", lambda w: w.year >= 2025)]
-SEL = {k: [r for r in rows if fn(r["week"])] for k, _, fn in PERIODS}
-SEL.update({k: [r for r in rows if fn(r["week"])] for k, fn in SUB})
+def per(lo, hi):
+    return lambda w: lo <= w <= hi
+
+
+D0 = dt.date
+PERIODS = [("1990-99", per(D0(1990, 1, 1), D0(1999, 12, 31))), ("2000-07", per(D0(2000, 1, 1), D0(2007, 12, 31))),
+           ("2008-19", per(D0(2008, 1, 1), D0(2019, 12, 31))), ("2008-12", per(D0(2008, 1, 1), D0(2012, 12, 31))),
+           ("2013-19", per(D0(2013, 1, 1), D0(2019, 12, 31))), ("2015-19", per(D0(2015, 2, 1), D0(2019, 12, 31))),
+           ("2020-26", per(D0(2020, 1, 1), END)), ("2020-21", per(D0(2020, 1, 1), D0(2021, 12, 31))),
+           ("2022-24", per(D0(2022, 1, 1), D0(2024, 12, 31))), ("2025-26", per(D0(2025, 1, 1), END))]
+SEL = {k: [r for r in rows if fn(r["week"])] for k, fn in PERIODS}
+SEL["2020-21x"] = [r for r in SEL["2020-21"] if not (r["week"].year == 2020 and 2 <= r["week"].month <= 4)]
 
 put("start_week", rows[0]["week"].strftime("%-d %B %Y"))
 put("end_week", END.strftime("%-d %B %Y"))
 put("end_week_short", END.strftime("%-d %b %Y"))
 put("n_weeks", str(len(rows)))
+put("fall", f"{FALL:.0f}")
 
-# ---------------------------------------------------------------- periods table and chart
-period_rows = []
-for k, label, _ in PERIODS + [(k, k.replace("-", "–").replace("x", ""), None) for k, _ in SUB]:
+COLS = ["yen", "chf", "eur", "yeneur", "broad", "afe", "yenbroad"]
+MIN_WEEKS = 150     # a currency column is reported for a period only with this many weeks of data
+table = []
+for k in [p[0] for p in PERIODS] + ["2020-21x"]:
     R = SEL[k]
-    y, ys, n = resp(R, "yen")
-    c, cs, _ = resp(R, "chf")
-    e = resp(R, "eur") if any("eur" in r for r in R) else (None, None, 0)
-    ye = resp(R, "yeneur") if any("yeneur" in r for r in R) else (None, None, 0)
-    vx, vxs, _ = resp(R, "yen", "dvix")
-    sp = split(R)
-    gap = sum(r["gap"] for r in R) / len(R)
     key = k.replace("-", "_")
-    for name, val in [("yen", y), ("yen_se", ys), ("chf", c), ("chf_se", cs), ("yen_vix", vx), ("yen_vix_se", vxs),
-                      ("direct", sp["direct"]), ("direct_se", sp["direct_se"]), ("rate", sp["rate"]),
-                      ("gap_fall", sp["gap_per_fall"]), ("gap_fall_se", sp["gap_per_fall_se"]),
-                      ("yen_per_point", sp["yen_per_point"]), ("gap_avg", gap)]:
-        put(f"{key}_{name}", f(val, 1 if name in ("gap_fall", "gap_fall_se", "yen_per_point") else 2,
-                               plus=name in ("yen", "chf", "yen_vix", "direct", "rate", "gap_fall")))
-    put(f"{key}_n", str(n))
+    row = dict(period=k, weeks=len(R), first=R[0]["week"], last=R[-1]["week"])
+    for col in COLS:
+        if sum(col in r for r in R) < min(MIN_WEEKS, len(R)):
+            continue
+        v, se, n = resp(R, col)
+        row[col], row[col + "_se"], row[col + "_n"] = v, se, n
+        put(f"{key}_{col}", f(v, 2, True))
+        put(f"{key}_{col}_se", f(se, 2))
+        put(f"{key}_{col}_n", str(n))
+        sv, sse, _ = resp_sym(R, col)
+        row[col + "_sym"] = sv
+        put(f"{key}_{col}_sym", f(sv, 2, True))
+    vx, vxs, _ = resp_sym(R, "yen", "dvix")
+    put(f"{key}_yen_vix", f(vx, 2, True))
+    put(f"{key}_yen_vix_se", f(vxs, 2))
+    row["yen_vix"] = vx
+    sp = split(R)
+    for name in ("direct", "rate", "gap_per_fall"):
+        row[name] = sp[name]
+    put(f"{key}_direct", f(sp["direct"], 2, True))
+    put(f"{key}_rate", f(sp["rate"], 2, True))
+    put(f"{key}_gap_fall", f(sp["gap_per_fall"], 1, True))
+    put(f"{key}_gap_fall_se", f(sp["gap_per_fall_se"], 1))
+    put(f"{key}_yen_per_point", f(sp["yen_per_point"], 1, True))
+    put(f"{key}_yen_per_point_se", f(sp["yen_per_point_se"], 1))
+    gap = sum(r["gap"] for r in R) / len(R)
+    row["gap_avg"] = gap
+    put(f"{key}_gap_avg", f(gap, 2))
+    put(f"{key}_n", str(len(R)))
     put(f"{key}_first", R[0]["week"].strftime("%-d %b %Y"))
     put(f"{key}_last", R[-1]["week"].strftime("%-d %b %Y"))
-    if e[0] is not None:
-        put(f"{key}_eur", f(e[0], 2, True))
-        put(f"{key}_eur_se", f(e[1], 2))
-        put(f"{key}_yeneur", f(ye[0], 2, True))
-        put(f"{key}_yeneur_se", f(ye[1], 2))
-    period_rows.append(dict(period=label, key=k, n=n, yen=y, yen_se=ys, chf=c, chf_se=cs,
-                            eur=e[0], yeneur=ye[0], yen_vix=vx, direct=sp["direct"], rate=sp["rate"],
-                            gap_fall=sp["gap_per_fall"], yen_per_point=sp["yen_per_point"], gap_avg=gap))
+    put(f"{key}_n_falls3", str(sum(r["stk"] <= -3 for r in R)))
+    table.append(row)
 
 
 def w4(x):
@@ -207,185 +244,187 @@ def w4(x):
 
 with open(os.path.join(DATA, "table_periods.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
-    w.writerow(["period", "weeks", "yen_vs_usd_per_10pct_fall", "se", "franc_vs_usd", "se", "euro_vs_usd",
-                "yen_vs_euro", "yen_vs_usd_per_10pt_vix_rise", "direct_part", "rate_gap_part",
-                "gap_change_bp_per_10pct_fall", "yen_pct_per_1pt_gap_rise", "average_gap_pct_points"])
-    for p in period_rows:
-        w.writerow([p["key"], p["n"], w4(p["yen"]), w4(p["yen_se"]), w4(p["chf"]), w4(p["chf_se"]), w4(p["eur"]),
-                    w4(p["yeneur"]), w4(p["yen_vix"]), w4(p["direct"]), w4(p["rate"]), w4(p["gap_fall"]),
-                    w4(p["yen_per_point"]), w4(p["gap_avg"])])
+    w.writerow(["period", "first_week", "last_week", "weeks"]
+               + [f"{c}_{t}" for c in COLS for t in ("selloff", "se", "symmetric")]
+               + ["yen_per_10pt_vix_rise", "yen_direct_part", "yen_rate_gap_part", "gap_change_bp_in_selloff",
+                  "average_gap_pct_points"])
+    for r in table:
+        w.writerow([r["period"], r["first"].isoformat(), r["last"].isoformat(), r["weeks"]]
+                   + [w4(r.get(f"{c}{t}")) for c in COLS for t in ("", "_se", "_sym")]
+                   + [w4(r["yen_vix"]), w4(r["direct"]), w4(r["rate"]), w4(r["gap_per_fall"]), w4(r["gap_avg"])])
+T = {r["period"]: r for r in table}
 
-# four measures, 2015-19 against 2020-26
-MEAS = [("yen", "Yen against the dollar", "Yen/$"), ("chf", "Franc against the dollar", "Franc/$"),
-        ("eur", "Euro against the dollar", "Euro/$"), ("yeneur", "Yen against the euro", "Yen/€")]
-P1 = next(q for q in period_rows if q["key"] == "2015-19")
-P2 = next(q for q in period_rows if q["key"] == "2020-26")
-with open(os.path.join(DATA, "chart_measures.csv"), "w", newline="") as fh:
+# ---------------------------------------------------------------- chart: the split by base period
+BASES = [("2008-19", "2008–19"), ("2013-19", "2013–19"), ("2015-19", "2015–19"), ("2020-26", "2020–26")]
+with open(os.path.join(DATA, "chart_split.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
-    w.writerow(["measure", "short", "feb2015_dec2019_pct", "jan2020_dec2026_pct"])
-    for col, name, short in MEAS:
-        w.writerow([name, short, w4(P1[col]), w4(P2[col])])
+    w.writerow(["period", "yen_vs_broad_basket_pct", "dollar_vs_broad_basket_pct"])
+    for k, lab in BASES:
+        # the dollar's own gain against the basket in a sell-off = minus the basket's gain against the dollar
+        w.writerow([lab, w4(T[k]["yenbroad"]), w4(-T[k]["broad"])])
+for k, _ in BASES:
+    put(f"{k.replace('-', '_')}_dollar", f(-T[k]["broad"], 2, True))
+d = lambda k: float(V[k])
+for base in ("2008_19", "2013_19", "2015_19"):
+    for col in ("yen", "yenbroad", "yeneur", "chf", "eur"):
+        put(f"chg_{col}_{base}", f(d(f"2020_26_{col}") - d(f"{base}_{col}"), 2, True))
+    put(f"chg_dollar_{base}", f(d("2020_26_dollar") - d(f"{base}_dollar"), 2, True))
+    # share of the yen's loss against the dollar that is its own (loss against the basket), from displayed figures
+    put(f"own_share_{base}", f(100 * d(f"chg_yenbroad_{base}") / d(f"chg_yen_{base}"), 0))
+    put(f"kept_share_{base}", f(100 * d("2020_26_yenbroad") / d(f"{base}_yenbroad"), 0))
+    a, sa = d(f"{base}_yenbroad"), d(f"{base}_yenbroad_se")
+    b2, sb = d("2020_26_yenbroad"), d("2020_26_yenbroad_se")
+    put(f"z_yenbroad_{base}", f((b2 - a) / math.sqrt(sa ** 2 + sb ** 2), 1))
+    a, sa = d(f"{base}_yen"), d(f"{base}_yen_se")
+    b2, sb = d("2020_26_yen"), d("2020_26_yen_se")
+    put(f"z_yen_{base}", f((b2 - a) / math.sqrt(sa ** 2 + sb ** 2), 1))
 
-# rate-channel chart: gap change per 10% fall, by sub-period
-RATE_P = [("2008-12", "2008–12"), ("2013-19", "2013–19"), ("2020-21", "2020–21"), ("2022-24", "2022–24"),
-          ("2025-26", "2025–26")]
+# ---------------------------------------------------------------- chart: rate gap in sell-offs
+RATE_P = [("2008-12", "2008–12"), ("2013-19", "2013–19"), ("2015-19", "2015–19"), ("2020-21", "2020–21"),
+          ("2022-24", "2022–24"), ("2025-26", "2025–26")]
 with open(os.path.join(DATA, "chart_rates.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
-    w.writerow(["period", "gap_change_bp", "yen_via_gap_pct"])
+    w.writerow(["period", "short", "gap_change_bp", "yen_via_gap_pct"])
     for k, lab in RATE_P:
-        p = next(q for q in period_rows if q["key"] == k)
-        w.writerow([lab, f"{p['gap_fall']:.3f}", w4(p["rate"])])
-
-# ---------------------------------------------------------------- headline differences (from displayed values)
-d = lambda k: float(V[k])
-put("yen_change_0819_2026", f(d("2020_26_yen") - d("2008_19_yen"), 2, True))
-put("chf_change_1519_2026", f(d("2020_26_chf") - d("2015_19_chf"), 2, True))
-put("yen_change_1519_2026", f(d("2020_26_yen") - d("2015_19_yen"), 2, True))
-put("rate_share_0819", f(100 * d("2008_19_rate") / d("2008_19_yen"), 0))
-put("eur_change_1519_2026", f(d("2020_26_eur") - d("2015_19_eur"), 2, True))
-put("yeneur_change_1519_2026", f(d("2020_26_yeneur") - d("2015_19_yeneur"), 2, True))
-for k in ["yen_change_1519_2026", "eur_change_1519_2026", "yeneur_change_1519_2026", "chf_change_1519_2026",
-          "yen_change_0819_2026"]:
-    put(k + "_abs", V[k].lstrip("+-"))
-# difference test, 2008-19 against 2020-26, yen; 2015-19 against 2020-26, franc
-for col, base in [("yen", "2008_19"), ("chf", "2015_19"), ("yen", "2015_19")]:
-    a, sa = d(f"{base}_{col}"), d(f"{base}_{col}_se")
-    b, sb = d(f"2020_26_{col}"), d(f"2020_26_{col}_se")
-    put(f"z_{col}_{base}", f((b - a) / math.sqrt(sa ** 2 + sb ** 2), 1))
+        w.writerow([lab, lab[2:4] + "–" + lab[-2:], f"{T[k]['gap_per_fall']:.3f}", w4(T[k]["rate"])])
 
 # ---------------------------------------------------------------- rolling chart
 roll = []
 WIN = 156
 for i in range(WIN - 1, len(rows)):
     R = rows[i - WIN + 1:i + 1]
-    if (R[-1]["week"] - R[0]["week"]).days > (WIN + 8) * 7:
-        continue
     y = resp(R, "yen")[0]
-    c = resp(R, "chf")[0]
-    roll.append((R[-1]["week"], y, c))
+    ye = resp(R, "yeneur")[0] if sum("yeneur" in r for r in R) == WIN else None
+    yb = resp(R, "yenbroad")[0] if sum("yenbroad" in r for r in R) == WIN else None
+    roll.append((R[-1]["week"], y, ye, yb))
 with open(os.path.join(DATA, "chart_rolling.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
-    w.writerow(["week", "yen_vs_usd_pct", "franc_vs_usd_pct"])
-    for wk, y, c in roll:
-        w.writerow([wk.isoformat(), f"{y:.4f}", f"{c:.4f}"])
-last = roll[-1]
+    w.writerow(["week", "yen_vs_usd_pct", "yen_vs_euro_pct", "yen_vs_broad_basket_pct"])
+    for wk, y, ye, yb in roll:
+        w.writerow([wk.isoformat(), f"{y:.4f}", w4(ye), w4(yb)])
 put("roll_first", roll[0][0].strftime("%B %Y"))
-put("roll_last_yen", f(last[1], 1, True))
-put("roll_last_chf", f(last[2], 1, True))
-pre = [r for r in roll if dt.date(2008, 1, 1) <= r[0] <= dt.date(2019, 12, 31)]
-put("roll_0819_min_yen", f(min(r[1] for r in pre), 1, True))
-put("roll_0819_max_yen", f(max(r[1] for r in pre), 1, True))
-post = [r for r in roll if r[0] >= dt.date(2023, 1, 1)]   # windows wholly after 2019
-put("roll_post_max_yen", f(max(r[1] for r in post), 1, True))
-put("roll_post_max_yen_week", max(post, key=lambda r: r[1])[0].strftime("%B %Y"))
-put("roll_post_min_yen", f(min(r[1] for r in post), 1, True))
-put("roll_0819_min_yen_week", min(pre, key=lambda r: r[1])[0].strftime("%B %Y"))
-# share of windows ending 2011-2019 above +1.0
-put("roll_0819_share_above1", f(100 * sum(r[1] > 1.0 for r in pre) / len(pre), 0))
-put("roll_post_share_above1", f(100 * sum(r[1] > 1.0 for r in post) / len(post), 0))
+put("roll_first_euro", next(r for r in roll if r[2] is not None)[0].strftime("%B %Y"))
+put("roll_first_broad", next(r for r in roll if r[3] is not None)[0].strftime("%B %Y"))
+pre = [r for r in roll if D0(2008, 1, 1) <= r[0] <= D0(2019, 12, 31)]
+post = [r for r in roll if r[0] >= D0(2023, 1, 1)]   # windows wholly after 2019
+for nm, idx in (("yen", 1), ("yeneur", 2), ("yenbroad", 3)):
+    pv = [r[idx] for r in pre if r[idx] is not None]
+    qv = [r[idx] for r in post]
+    put(f"roll_pre_min_{nm}", f(min(pv), 1, True))
+    put(f"roll_pre_max_{nm}", f(max(pv), 1, True))
+    put(f"roll_post_min_{nm}", f(min(qv), 1, True))
+    put(f"roll_post_max_{nm}", f(max(qv), 1, True))
+    put(f"roll_last_{nm}", f(roll[-1][idx], 1, True))
 put("roll_post_n", str(len(post)))
-put("roll_post_max_chf", f(max(r[2] for r in post), 1, True))
-put("roll_1519_min_chf", f(min(r[2] for r in roll if dt.date(2018, 2, 1) <= r[0] <= dt.date(2019, 12, 31)), 1, True))
+put("test_se_104", f(float(V["2020_26_yenbroad_se"]) * math.sqrt(int(V["2020_26_yenbroad_n"]) / 104), 1))
+put("disproof_line", f(float(V["roll_post_max_yenbroad"]) + 0.1, 1))
+pk = max((r for r in roll if r[2] is not None), key=lambda r: r[2])
+put("roll_peak_yeneur", f(pk[2], 1, True))
+put("roll_peak_yeneur_week", pk[0].strftime("%B %Y"))
+put("roll_post_first", post[0][0].strftime("%-d %b %Y"))
 
-# ---------------------------------------------------------------- gap level (carry rival)
-for k, fn in [("all", lambda w: True), ("since2008", lambda w: w.year >= 2008)]:
+# ---------------------------------------------------------------- the rate-gap level (carry rival)
+def carry(R, with_dgap):
+    X = [[1, min(r["stk"], 0.0), max(r["stk"], 0.0), min(r["stk"], 0.0) * r["gaplag"]]
+         + ([r["dgap"]] if with_dgap else []) for r in R]
+    b, s = ols([r["yen"] for r in R], X)
+    return -FALL * b[3], FALL * s[3]
+
+
+for k, fn, wd in [("all", lambda w: True, True), ("since2008", lambda w: w.year >= 2008, False),
+                  ("since2008g", lambda w: w.year >= 2008, True)]:
     R = [r for r in rows if fn(r["week"])]
-    b, s = ols([r["yen"] for r in R], [[1, r["stk"], r["stk"] * r["gaplag"], r["dgap"]] for r in R])
-    put(f"carry_{k}_base", f(-10 * b[1], 2, True))
-    put(f"carry_{k}_base_se", f(10 * s[1], 2))
-    put(f"carry_{k}_per_point", f(-10 * b[2], 2, True))
-    put(f"carry_{k}_per_point_se", f(10 * s[2], 2))
-    put(f"carry_{k}_n", str(len(R)))
-
-# gap rise between the periods times the slope per point, from displayed values
-put("carry_gap_rise", f(d("2020_26_gap_avg") - d("2015_19_gap_avg"), 2))
-put("carry_implied", f(d("carry_all_per_point") * (d("2020_26_gap_avg") - d("2015_19_gap_avg")), 2, True))
-put("carry_implied_share", f(100 * d("carry_all_per_point") * (d("2020_26_gap_avg") - d("2015_19_gap_avg"))
-                             / d("yen_change_1519_2026"), 0))
+    v, se = carry(R, wd)
+    put(f"carry_{k}_per_point", f(v, 2, True))
+    put(f"carry_{k}_per_point_se", f(se, 2))
+for base in ("2008_19", "2015_19"):
+    put(f"carry_gap_rise_{base}", f(d("2020_26_gap_avg") - d(f"{base}_gap_avg"), 2))
+    for k in ("all", "since2008"):
+        imp = d(f"carry_{k}_per_point") * d(f"carry_gap_rise_{base}")
+        put(f"carry_{k}_implied_{base}", f(imp, 2, True))
+        put(f"carry_{k}_share_{base}", f(100 * float(f(imp, 2)) / d(f"chg_yen_{base}"), 0))
 
 # ---------------------------------------------------------------- flows (repatriation rival)
 flow_rows = []
-for k, lab in [("2015-19", "2015–19"), ("2020-26", "2020–26"), ("2008-19", "2008–19"), ("2022-24", "2022–24"),
-               ("2025-26", "2025–26")]:
-    R = [r for r in SEL[k] if r["flow"] is not None]
-    b, s = ols([r["flow"] for r in R], [[1, r["stk"]] for r in R])
-    mean = sum(r["flow"] for r in R) / len(R)
+for k in ("2008-12", "2008-19", "2015-19", "2020-26"):
+    R = [dict(r, fl=r["flow"]) for r in SEL[k] if r["flow"] is not None]
+    v, se, n = resp(R, "fl")
+    c, cs = flat(R, "fl")
     key = k.replace("-", "_")
-    put(f"flow_{key}_per_fall", f(-10 * b[1], 0, True))
-    put(f"flow_{key}_per_fall_se", f(10 * s[1], 0))
-    put(f"flow_{key}_mean", f(mean, 0))
-    put(f"flow_{key}_n", str(len(R)))
-    # does the yen follow the flows? yen change per 1 trillion yen of net purchases
-    by, bs = ols([r["yen"] for r in R], [[1, r["flow"] / 1000.0] for r in R])
-    put(f"flow_{key}_yen_per_trn", f(by[1], 2, True))
-    put(f"flow_{key}_yen_per_trn_se", f(bs[1], 2))
-    put(f"flow_{key}_per_fall_abs", f(10 * b[1], 0) if b[1] > 0 else f(-10 * b[1], 0))
-    flow_rows.append((lab, -10 * b[1], mean))
+    put(f"flow_{key}_selloff", f(v, 0, True))
+    put(f"flow_{key}_selloff_se", f(se, 0))
+    put(f"flow_{key}_flat", f(c, 0, True))
+    put(f"flow_{key}_in_fall", f(float(f(c, 0)) + float(f(v, 0)), 0, True))
+    put(f"flow_{key}_n", str(n))
+    flow_rows.append((k, c, c + v))
+put("flow_diff", f(d("flow_2020_26_selloff") - d("flow_2015_19_selloff"), 0, True))
+put("flow_diff_se", f(math.sqrt(d("flow_2020_26_selloff_se") ** 2 + d("flow_2015_19_selloff_se") ** 2), 0))
 with open(os.path.join(DATA, "chart_flows.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
-    w.writerow(["period", "net_purchases_in_10pct_fall_week_bn", "average_week_bn"])
-    for lab, x, m in flow_rows[:2]:
-        w.writerow([lab, f"{x:.2f}", f"{m:.2f}"])
+    w.writerow(["period", "flat_week_bn", "week_with_fall_bn"])
+    for k, c, x in flow_rows:
+        if k in ("2015-19", "2020-26"):
+            w.writerow([k.replace("-", "–"), f"{c:.2f}", f"{x:.2f}"])
 put("flow_first_week", (min(FLOWS) - dt.timedelta(days=5)).strftime("%-d %B %Y"))
 
-# ---------------------------------------------------------------- episodes since 2008
+# ---------------------------------------------------------------- episodes
 eps = sorted([r for r in rows if r["week"].year >= 2008], key=lambda r: r["stk"])[:10]
-eps.sort(key=lambda r: r["week"])
+aug = next(r for r in rows if r["week"] == D0(2024, 8, 2))
+eps_all = sorted(eps + [aug], key=lambda r: r["week"])
 with open(os.path.join(DATA, "table_episodes.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
-    w.writerow(["week_ending", "nasdaq_pct", "yen_vs_usd_pct", "franc_vs_usd_pct", "yen_vs_euro_pct",
-                "gap_change_bp"])
-    for r in eps:
-        w.writerow([r["week"].isoformat(), f"{r['stk']:.3f}", f"{r['yen']:.3f}", f"{r['chf']:.3f}",
-                    f"{r['yeneur']:.3f}", f"{r['dgap']:.2f}"])
-for i, r in enumerate(eps, 1):
+    w.writerow(["week_ending", "nasdaq_pct", "yen_vs_usd_pct", "yen_vs_broad_basket_pct", "yen_vs_euro_pct",
+                "us2y_change_bp", "jgb2y_change_bp", "gap_change_bp", "in_ten_largest_falls_since_2008"])
+    for r in eps_all:
+        a = r["week"] - dt.timedelta(days=7)
+        w.writerow([r["week"].isoformat(), f"{r['stk']:.3f}", f"{r['yen']:.3f}", f"{r['yenbroad']:.3f}",
+                    f"{r['yeneur']:.3f}", f"{100 * (W['us2'][r['week']] - W['us2'][a]):.1f}",
+                    f"{100 * (W['jgb2'][r['week']] - W['jgb2'][a]):.1f}", f"{r['dgap']:.2f}", r in eps])
+for i, r in enumerate(eps_all, 1):
+    a = r["week"] - dt.timedelta(days=7)
     put(f"ep{i}_week", r["week"].strftime("%-d %b %Y"))
-    put(f"ep{i}_stk", f(r["stk"], 1, True))
-    put(f"ep{i}_yen", f(r["yen"], 1, True))
-    put(f"ep{i}_chf", f(r["chf"], 1, True))
-    put(f"ep{i}_yeneur", f(r["yeneur"], 1, True))
-    put(f"ep{i}_dgap", f(r["dgap"], 0, True))
-n_up_pre = sum(r["yen"] > 0 for r in eps if r["week"].year <= 2019)
-n_pre = sum(r["week"].year <= 2019 for r in eps)
-n_up_post = sum(r["yen"] > 0 for r in eps if r["week"].year >= 2020)
-n_post = sum(r["week"].year >= 2020 for r in eps)
-put("eps_n", str(len(eps)))
-put("eps_pre_n", str(n_pre))
-put("eps_pre_up", str(n_up_pre))
-put("eps_post_n", str(n_post))
-put("eps_post_up", str(n_up_post))
-put("eps_threshold", f(max(r["stk"] for r in eps), 1))
+    for nm, val, dd in (("stk", r["stk"], 1), ("yen", r["yen"], 1), ("yenbroad", r["yenbroad"], 1),
+                        ("yeneur", r["yeneur"], 1), ("dgap", r["dgap"], 0),
+                        ("dus2", 100 * (W["us2"][r["week"]] - W["us2"][a]), 0),
+                        ("djgb2", 100 * (W["jgb2"][r["week"]] - W["jgb2"][a]), 0)):
+        put(f"ep{i}_{nm}", f(val, dd, True))
+put("eps_pre_n", str(sum(r["week"].year <= 2019 for r in eps)))
+put("eps_pre_up", str(sum(r["yen"] > 0 for r in eps if r["week"].year <= 2019)))
+put("eps_pre_up_broad", str(sum(r["yenbroad"] > 0 for r in eps if r["week"].year <= 2019)))
+put("eps_post_n", str(sum(r["week"].year >= 2020 for r in eps)))
+put("eps_post_up", str(sum(r["yen"] > 0 for r in eps if r["week"].year >= 2020)))
+put("eps_post_up_broad", str(sum(r["yenbroad"] > 0 for r in eps if r["week"].year >= 2020)))
+put("eps_smallest", f(max(r["stk"] for r in eps), 1, True))
 
 # ---------------------------------------------------------------- weekly file for readers
 with open(os.path.join(DATA, "weekly_changes.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["week_ending", "yen_vs_usd_pct", "franc_vs_usd_pct", "euro_vs_usd_pct", "yen_vs_euro_pct",
+                "broad_basket_vs_usd_pct", "afe_basket_vs_usd_pct", "yen_vs_broad_basket_pct",
                 "nasdaq_pct", "vix_change_pts", "us2y_pct", "jgb2y_pct", "gap_change_bp",
                 "japan_net_foreign_securities_bn_yen"])
     for r in rows:
-        w.writerow([r["week"].isoformat(), f"{r['yen']:.4f}", f"{r['chf']:.4f}",
-                    "" if "eur" not in r else f"{r['eur']:.4f}", "" if "yeneur" not in r else f"{r['yeneur']:.4f}",
-                    f"{r['stk']:.4f}", f"{r['dvix']:.2f}", f"{r['us2']:.3f}", f"{r['jgb2']:.3f}",
+        g = lambda k: "" if r.get(k) is None else f"{r[k]:.4f}"
+        w.writerow([r["week"].isoformat(), g("yen"), g("chf"), g("eur"), g("yeneur"), g("broad"), g("afe"),
+                    g("yenbroad"), g("stk"), f"{r['dvix']:.2f}", f"{r['us2']:.3f}", f"{r['jgb2']:.3f}",
                     f"{r['dgap']:.1f}", "" if r["flow"] is None else f"{r['flow']:.1f}"])
 
-# levels for context
+# ---------------------------------------------------------------- levels and context
 last_row = rows[-1]
 put("jpy_last", f(last_row["jpy_level"], 2))
 put("gap_last", f(last_row["gap"], 2))
-put("us2_last", f(last_row["us2"], 2))
-put("jgb2_last", f(last_row["jgb2"], 3))
 y21 = [r for r in rows if r["week"].year == 2021][-1]
 put("jpy_end2021", f(y21["jpy_level"], 2))
-put("jpy_fall_since_2021", f(100 * (y21["jpy_level"] / last_row["jpy_level"] - 1), 1))
-
+put("jpy_fall_since_2021", f(100 * (y21["jpy_level"] / last_row["jpy_level"] - 1), 1, True))
+ycc = [r["jgb2"] for r in rows if D0(2016, 10, 1) <= r["week"] <= D0(2022, 12, 31)]
+m = sum(ycc) / len(ycc)
+put("ycc_jgb2_sd", f(math.sqrt(sum((x - m) ** 2 for x in ycc) / (len(ycc) - 1)), 2))
 with open(os.path.join(DATA, "raw_MOF_IIP.csv")) as fh:
     iip = {r["end_of_year"]: r for r in csv.DictReader(fh)}
 put("iip_net_2025_trn", f(float(iip["2025"]["net_position_bn_yen"]) / 1000, 1))
-put("iip_assets_2025_trn", f(float(iip["2025"]["total_assets_bn_yen"]) / 1000, 1))
 
-# unsigned copies of every signed figure, for sentences that carry the sign in words
 for k in list(V):
-    if V[k][:1] in "+-" and k[-4:] != "_abs":
+    if V[k][:1] in "+-" and not k.endswith("_abs"):
         V.setdefault(k + "_abs", V[k][1:])
 
 with open(OUT, "w") as fh:

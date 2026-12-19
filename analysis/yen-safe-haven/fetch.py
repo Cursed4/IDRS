@@ -4,6 +4,8 @@
 Writes docs/data/yen-safe-haven/raw_*.csv exactly as each source serves the values:
   raw_DEXJPUS.csv, raw_DEXSZUS.csv, raw_DEXUSEU.csv  Federal Reserve Board H.10 noon buying rates (via ALFRED)
   raw_NASDAQCOM.csv                                   Nasdaq Composite index, daily close (via ALFRED)
+  raw_DTWEXBGS.csv, raw_DTWEXAFEGS.csv                Federal Reserve Board H.10 nominal broad and advanced-foreign-economies
+                                                      dollar indices, daily, from 2006 (via ALFRED)
   raw_DGS2.csv                                        US Treasury 2-year constant-maturity yield (Board H.15, via ALFRED)
   raw_VIX.csv                                         Cboe VIX index, daily close (Cboe's own history file)
   raw_JGB.csv                                         Japan's Ministry of Finance JGB yield curve, 1Y-10Y
@@ -131,7 +133,7 @@ def iip():
 
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
-    for code in ["DEXJPUS", "DEXSZUS", "DEXUSEU", "NASDAQCOM", "DGS2"]:
+    for code in ["DEXJPUS", "DEXSZUS", "DEXUSEU", "NASDAQCOM", "DGS2", "DTWEXBGS", "DTWEXAFEGS"]:
         alfred(code)
         time.sleep(4)
     vix()
