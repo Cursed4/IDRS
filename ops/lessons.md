@@ -314,3 +314,4 @@
 - **Every figure on the page must sit in a downloadable file** (a crash-free 2008–12 figure quoted only from values.json blocked a round). Put robustness variants in a table file.
 - **Bar labels collapse to whole numbers on phones** when a two-series bar chart has four or more categories at two decimals; use one decimal and keep title figures at the same precision. Numeric-only x labels ("08–09") are not staggered by site.js; use first-year labels.
 - **A disproof window must be long enough** that in-regime windows rarely cross the line: two-year windows crossed in 23% of cases; three years (156 weeks) gives 9–13% false alarms with 79% power by block bootstrap.
+- **Runs overlap: never rewrite the top of `ops/current.md` wholesale.** Insert your own paragraph and leave other runs' markers in place (run 49 removed run 50's marker and had to restore it). Pull before editing ops files and re-read them after a rebase.
