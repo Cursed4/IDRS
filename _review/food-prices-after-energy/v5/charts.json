@@ -1,0 +1,207 @@
+{
+  "lead": "levels",
+  "charts": [
+    {
+      "id": "levels",
+      "type": "line",
+      "title": "From March 2022 to December 2025 oil fell {{v:brent_peak_trough}}% and world food commodities {{v:fao_peak_trough}}%; US grocery prices rose {{v:usf_peak_trough}}%",
+      "sub": "Brent crude oil (US dollars), FAO Food Price Index (US dollars) and US consumer prices for food at home. Indices, December 2019 = 100, monthly to November 2026. Shaded: March 2022 to December 2025. Brent rose {{v:brent_2026_rise}}% from December 2025 to November 2026.",
+      "source": "IMF Primary Commodity Prices; FAO Food Price Index; US Bureau of Labor Statistics via ALFRED; IDRS calculations. Downloaded 18 Dec 2026.",
+      "alt": "Line chart of Brent crude oil, world food commodity prices and US grocery prices since December 2019, each set to 100 in that month.",
+      "file": "chart_levels.csv",
+      "x": "month",
+      "series": [
+        {
+          "col": "world_food_commodities",
+          "name": "Food commodities",
+          "style": 0
+        },
+        {
+          "col": "us_grocery_prices",
+          "name": "US grocery prices",
+          "style": 1
+        },
+        {
+          "col": "brent_crude",
+          "name": "Brent crude oil",
+          "style": 2
+        }
+      ],
+      "yfmt": {
+        "dec": 0
+      },
+      "ybase": 100,
+      "bands": [
+        {
+          "from": "2022-03",
+          "to": "2025-12",
+          "figLabel": "grocery prices",
+          "figShort": "groceries",
+          "fig": "+{{v:usf_peak_trough}}%",
+          "label": "oil −{{v:brent_peak_trough}}%, food commodities −{{v:fao_peak_trough}}%"
+        }
+      ]
+    },
+    {
+      "id": "passthrough",
+      "type": "bar",
+      "title": "A 10% rise in world food commodity prices is followed by a {{v:pt_18m}}% rise in US grocery prices, most of it within a year",
+      "sub": "Cumulative rise in US consumer prices for food at home, in per cent, after a 10% rise in the FAO Food Price Index. Estimated on monthly data, July 2006 to December 2019.",
+      "source": "US Bureau of Labor Statistics via ALFRED; FAO Food Price Index; IDRS calculations. Downloaded 18 Dec 2026.",
+      "alt": "Bar chart of the cumulative response of US grocery prices to a 10% rise in world food commodity prices after 3, 6, 9, 12 and 18 months.",
+      "file": "chart_passthrough.csv",
+      "x": "horizon",
+      "xm": "short",
+      "series": [
+        {
+          "col": "grocery_price_rise_pct",
+          "name": "Rise in grocery prices",
+          "style": 1
+        }
+      ],
+      "yfmt": {
+        "dec": 2,
+        "suffix": "%"
+      }
+    },
+    {
+      "id": "oos",
+      "type": "line",
+      "title": "Fitted before 2020, commodities and drift predict a {{v:oos_pred_rise}}% rise in grocery prices since 2019, US farm prices and pay {{v:cost_farmwage_pre_rise}}%; prices rose {{v:oos_actual_rise}}%",
+      "sub": "US consumer prices for food at home, actual and as predicted by two models fitted to July 2006 to December 2019: world food commodity prices with the old drift, and US farm prices with the growth of pay. December 2019 = 100, monthly to November 2026. Fitted from January 2010 instead, the farm-and-pay model predicts {{v:cost_farmwage_late_pred}} log points, not {{v:cost_farmwage_pre_pred}}.",
+      "source": "US Bureau of Labor Statistics via ALFRED; FAO Food Price Index; IDRS calculations. Downloaded 18 Dec 2026.",
+      "alt": "Line chart comparing actual US grocery prices since December 2019 with the paths predicted from commodity prices and drift, and from US farm prices and pay.",
+      "file": "chart_outofsample.csv",
+      "x": "month",
+      "series": [
+        {
+          "col": "predicted_from_commodities_and_trend",
+          "name": "Commodities and drift",
+          "style": 0
+        },
+        {
+          "col": "actual_grocery_prices",
+          "name": "Grocery prices",
+          "style": 1
+        },
+        {
+          "col": "predicted_from_us_farm_prices_and_pay",
+          "name": "Farm prices and pay",
+          "style": 2
+        }
+      ],
+      "yfmt": {
+        "dec": 0
+      },
+      "ybase": 100
+    },
+    {
+      "id": "shares",
+      "type": "bar",
+      "title": "Fitted before 2020, the {{v:grid_per_n}} models attribute {{v:grid_pre_min}}% to {{v:grid_pre_max}}% of the rise in US grocery prices since 2019 to commodities; only fits that include the shock go higher",
+      "sub": "Lowest and highest share of the rise in US consumer prices for food at home, December 2019 to November 2026, attributed to commodity prices by 12 models in each fitting period (FAO index, US farm prices or both; lags to 18, 24, 36 or 48 months). Per cent of the rise. On a common sample, January 2010 to December 2019, the range is {{v:grid_common_min}}% to {{v:grid_common_max}}%.",
+      "source": "US Bureau of Labor Statistics via ALFRED; FAO Food Price Index; IDRS calculations. Downloaded 18 Dec 2026.",
+      "alt": "Bar chart of the lowest and highest commodity share of the rise in US grocery prices since 2019 across twelve models, for models fitted before 2020, to 2006 to 2026, and to 2020 to 2026 only.",
+      "file": "chart_shares.csv",
+      "x": "fitted_on",
+      "xm": "short",
+      "series": [
+        {
+          "col": "lowest_of_12_models_pct",
+          "name": "Lowest of 12 models"
+        },
+        {
+          "col": "highest_of_12_models_pct",
+          "name": "Highest of 12 models"
+        }
+      ],
+      "yfmt": {
+        "dec": 0,
+        "suffix": "%"
+      }
+    },
+    {
+      "id": "ratio",
+      "type": "line",
+      "title": "Against pay and core prices, groceries rose above their pre-2020 trends in 2022 and are now back at or below them",
+      "sub": "Gap between US grocery prices relative to the hourly pay of production and non-supervisory employees, and relative to core consumer prices (all items less food and energy), and each ratio's January 2005 to December 2019 fitted trend. Per cent, monthly, January 2005 to November 2026. The spring 2020 dip against pay reflects a change in who was employed.",
+      "source": "US Bureau of Labor Statistics via ALFRED (CUSR0000SAF11, AHETPI, CPILFESL); IDRS calculations. Downloaded 18 Dec 2026.",
+      "alt": "Line chart of the gap between US grocery prices relative to pay and to core prices and their 2005 to 2019 trends, since 2005.",
+      "file": "chart_ratio.csv",
+      "x": "month",
+      "series": [
+        {
+          "col": "groceries_vs_hourly_pay_gap_to_2005_2019_trend_pct",
+          "name": "Against pay",
+          "style": 0
+        },
+        {
+          "col": "groceries_vs_core_prices_gap_to_2005_2019_trend_pct",
+          "name": "Against core prices",
+          "style": 1
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "suffix": "%"
+      },
+      "ybase": 0
+    }
+  ],
+  "spark": {
+    "file": "chart_levels.csv",
+    "x": "month",
+    "col": "us_grocery_prices",
+    "name": "US grocery prices, Dec 2019 = 100",
+    "fmt": {
+      "dec": 1
+    }
+  },
+  "datasets": [
+    {
+      "file": "monthly_data.csv",
+      "label": "Main series, monthly",
+      "note": "Jan 2005 to Nov 2026; other series in the raw files, CSV"
+    },
+    {
+      "file": "chart_outofsample.csv",
+      "label": "Actual and predicted grocery prices, wages",
+      "note": "Dec 2019 = 100, CSV"
+    },
+    {
+      "file": "chart_levels.csv",
+      "label": "Oil, food commodities, grocery prices",
+      "note": "Dec 2019 = 100, CSV"
+    },
+    {
+      "file": "chart_passthrough.csv",
+      "label": "Response to a 10% commodity rise",
+      "note": "CSV"
+    },
+    {
+      "file": "chart_decomposition.csv",
+      "label": "What the rise since 2019 is made of",
+      "note": "CSV"
+    },
+    {
+      "file": "chart_shares.csv",
+      "label": "Commodity share of the rise, lowest and highest model",
+      "note": "Per cent, CSV"
+    },
+    {
+      "file": "chart_shares_grid.csv",
+      "label": "Commodity share, all 36 models",
+      "note": "With upper 95% limits, CSV"
+    },
+    {
+      "file": "chart_ratio.csv",
+      "label": "Groceries against pay and core prices, gap to trend",
+      "note": "Per cent, Jan 2005 to Nov 2026, CSV"
+    },
+    {
+      "file": "chart_eu.csv",
+      "label": "EU food and energy consumer prices",
+      "note": "Jan 2020 to Nov 2026, CSV"
+    }
+  ]
+}

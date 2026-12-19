@@ -1,0 +1,37 @@
+commodity_measure,lag_months,fitted_on,period_code,months_fitted,share_of_rise_pct,upper_95_pct
+FAO index,18,fitted 2006-2019,pre,162,16,19
+FAO index,18,fitted 2006-2026,whole,245,20,28
+FAO index,18,fitted 2020-2026,post,83,29,46
+FAO index,24,fitted 2006-2019,pre,156,19,23
+FAO index,24,fitted 2006-2026,whole,239,23,33
+FAO index,24,fitted 2020-2026,post,83,31,50
+FAO index,36,fitted 2006-2019,pre,144,18,26
+FAO index,36,fitted 2006-2026,whole,227,26,41
+FAO index,36,fitted 2020-2026,post,83,44,57
+FAO index,48,fitted 2006-2019,pre,132,18,28
+FAO index,48,fitted 2006-2026,whole,215,34,51
+FAO index,48,fitted 2020-2026,post,83,38,59
+US farm prices,18,fitted 2006-2019,pre,162,29,37
+US farm prices,18,fitted 2006-2026,whole,245,33,45
+US farm prices,18,fitted 2020-2026,post,83,35,57
+US farm prices,24,fitted 2006-2019,pre,156,36,46
+US farm prices,24,fitted 2006-2026,whole,239,38,51
+US farm prices,24,fitted 2020-2026,post,83,35,62
+US farm prices,36,fitted 2006-2019,pre,144,32,46
+US farm prices,36,fitted 2006-2026,whole,227,38,55
+US farm prices,36,fitted 2020-2026,post,83,35,71
+US farm prices,48,fitted 2006-2019,pre,132,30,37
+US farm prices,48,fitted 2006-2026,whole,215,39,57
+US farm prices,48,fitted 2020-2026,post,83,26,61
+FAO index and US farm prices,18,fitted 2006-2019,pre,162,25,31
+FAO index and US farm prices,18,fitted 2006-2026,whole,245,31,44
+FAO index and US farm prices,18,fitted 2020-2026,post,83,34,52
+FAO index and US farm prices,24,fitted 2006-2019,pre,156,30,40
+FAO index and US farm prices,24,fitted 2006-2026,whole,239,36,53
+FAO index and US farm prices,24,fitted 2020-2026,post,83,48,71
+FAO index and US farm prices,36,fitted 2006-2019,pre,144,32,44
+FAO index and US farm prices,36,fitted 2006-2026,whole,227,39,56
+FAO index and US farm prices,36,fitted 2020-2026,post,83,58,89
+FAO index and US farm prices,48,fitted 2006-2019,pre,132,28,40
+FAO index and US farm prices,48,fitted 2006-2026,whole,215,47,70
+FAO index and US farm prices,48,fitted 2020-2026,post,83,69,105
