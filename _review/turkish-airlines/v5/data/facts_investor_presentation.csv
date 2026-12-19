@@ -1,0 +1,16 @@
+item,value,where
+fleet_total_30sep2026,567,"slide 21, 'Fleet as of 30.09.2026', Grand Total"
+passenger_aircraft_30sep2026,539,slide 21: wide body 144 + narrow body 395
+cargo_aircraft_30sep2026,28,slide 21: cargo total
+destinations_active_30sep2026,236,slide 13 footnote 1: actively flying to 236 destinations in 126 countries
+countries_active_30sep2026,126,slide 13 footnote 1
+ajet_active_aircraft_9m2026,103,"AJet slide: number of active aircraft, 9M'26"
+expenses_in_try_pct_9m2026,33.9,"PDF page 25, 'Currency Exposure (9M'26)', Expenses by Currency: TRY"
+expenses_in_usd_pct_9m2026,53.4,"PDF page 25, Expenses by Currency: USD"
+revenue_in_try_pct_9m2026,10.7,"PDF page 25, Revenue by Currency: TRY"
+inflation_currency_difference_9m2026_usd_m,-425,"PDF page 6, profit from main operations bridge 9M'25 to 9M'26: 'Inflation-Currency Difference' (footnote 2: TL and USD currency rates adjusted by inflation)"
+inflation_currency_difference_3q2026_usd_m,-140,"PDF page 6, the same bridge for 3Q'25 to 3Q'26"
+lease_obligations_2025_usd_m,14886,"PDF page 32, balance sheet, Lease Obligations, 2025"
+lease_obligations_30sep2026_usd_m,16319,"PDF page 32, Lease Obligations, 30.09.2026"
+bank_borrowings_2025_usd_m,2918,"PDF page 32, Bank Borrowings, 2025"
+cash_and_st_investments_2025_usd_m,6273,"PDF page 32, Cash and Cash Eqv. & Short-Term Financial Investments, 2025"
