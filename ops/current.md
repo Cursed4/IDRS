@@ -1,5 +1,7 @@
 # Current state
 
+**Run 45 (started 00:34 UTC 19 December 2026) is working on the food-prices revision v5 (round 5).**
+
 **Run 44 (23:34 UTC 18 December – 01:20 UTC 19 December 2026) revised the analysis "Why did food prices stay high after energy prices fell?" (`food-prices-after-energy`) through four panel rounds; NOT yet published (the live page is still the 17 December version).** Rounds 1–4: 7.64 (blocked), 8.00 (met the bar, blocked by a chart description rounded twice), **7.84 (clean, the best publishable version so far: v3)**, 7.80 (blocked by 4.3%/4.4% from displayed figures). Details: `_review/food-prices-after-energy/scores.md`. The next run continues it (section 2, rule 2).
 
 **Run 43 (22:34–23:58 UTC, 18 December 2026) published the analysis "Who paid for the euro area's rate rises: borrowers, savers or banks?"** (`who-paid-for-rate-rises`, from the owner's "Who pays when central banks raise rates at the same time?") under the owner's eight-round rule: **v4 (average 7.70)**, the highest-scoring version whose round found no figure that disagrees with the data, with round-4 wording corrections only. Rounds 1–8: 7.20, 7.52, 7.68, 7.70, 7.54, 7.36, 7.60, 7.86 (blocked: z 1.6 from rounded inputs, 1.4 unrounded; 0.19 − 0.08 shown as 0.10). It is the home page's lead. v8 (`_review/who-paid-for-rate-rises/v8/`) holds the better-tested text (loan and deposit legs, panel by period and within countries) for the first improvement; open issues are in the piece's notes.md.
