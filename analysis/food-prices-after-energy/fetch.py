@@ -12,6 +12,7 @@ Sources (each written as raw_<name>.csv with columns date,value unless noted):
   raw_PCU311311.csv             US PPI food manufacturing   - BLS, via ALFRED, latest vintage
   raw_AHETPI.csv                US average hourly earnings, production and non-supervisory, s.a. - BLS, via ALFRED
   raw_WPU01.csv                 US producer price index, farm products, 1982 = 100, not seasonally adjusted - BLS, via ALFRED
+  raw_CPILFESL.csv              US consumer price index less food and energy ("core"), s.a. - BLS, via ALFRED
   raw_CES0500000003.csv         US average hourly earnings, all employees, total private, s.a. (from March 2006) - BLS, via ALFRED
   raw_CP0110EUCCM086NEST.csv    EU HICP food (ECOICOP 2 code CP011), 2025 = 100 - Eurostat prc_hicp_minr, geo EU
   raw_ENRGY0EUCCM086NEST.csv    EU HICP energy (NRG), 2025 = 100 - Eurostat prc_hicp_minr, geo EU
@@ -103,7 +104,7 @@ def main():
     # keep the earlier file names for the IMF series (the FRED codes of the same series)
     os.replace(os.path.join(DATA, "raw_POILBRE.csv"), os.path.join(DATA, "raw_POILBREUSDM.csv"))
     os.replace(os.path.join(DATA, "raw_PNGASEU.csv"), os.path.join(DATA, "raw_PNGASEUUSDM.csv"))
-    for code in ("CUSR0000SAF11", "PCU311311", "AHETPI", "CES0500000003", "WPU01"):
+    for code in ("CUSR0000SAF11", "PCU311311", "AHETPI", "CES0500000003", "WPU01", "CPILFESL"):
         time.sleep(8)
         alfred(code)
     eurostat("CP011", "CP0110EUCCM086NEST")

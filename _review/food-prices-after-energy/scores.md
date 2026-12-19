@@ -26,3 +26,15 @@ The page was published on 17 December 2026 under the earlier two-reviewer rule. 
 - Tutor (8.1): put the 3.7-point answer in the short answer; farm prices; reply non sequitur; oil causal wording with s.e.; gas.
 - Designer (8.0): shares chart emphasis on the wrong bar and no ranges; ratio title; lead subtitle for the band and Brent's 2026 rise; table headings and bold totals; plainer strip.
 - Response in v3: US farm prices added (29% before 2020, 33% whole sample; 25% and 31% beside the FAO index); 36- and 48-month lags; twelve estimates, 16% to 34%, claim "about a sixth to a third"; main estimate dark and last; window breakdown in the short answer; error-correction test reported and the hypothesis called weak; forecast and gas; five-part table cut to a paragraph; prose cut to about 2,280 words; two-decimal chart files.
+
+## Round 3 (v3), 19 December 2026, run 44: average 7.84, CLEAN (no figure mismatch)
+| Tutor | Finance | Economist | Fact-checker | Designer |
+|---|---|---|---|---|
+| 8.0 | 7.6 | 7.8 | 8.4 | 7.4 |
+
+- Fact-checker: about 75 figures and about 2,000 raw values against live sources, no mismatch; one misleading sentence (−3.5% to +5.9% read as one trend path); 12 charted against 14 quoted estimates; "% a year" for log-point rates; the lead annotation colour.
+- Economist (7.8): combining variants breaks "about a third" (farm prices with 36/48-month lags 38–39% whole sample; 36-month lags since 2020 44%); since-2020 fits leave nothing unexplained by construction; the wage side of the anchor has the wrong sign; "of the 33.7% rise" should be log points.
+- Finance (7.6): test the general-inflation rival with core CPI; "minority" is near arithmetic; margins; factory-gate prices as a leading reading; mark in-sample estimates.
+- Tutor (8.0): standfirst logic ("because ... so"); "adds"/"shifts" are causal; test core CPI; disproof escape clause.
+- Designer (7.4): standfirst grammar; plain short answer; shares chart labels and count; subheads out of step with charts; lead annotation colour.
+- Response in v4: the full 36-model grid (12 per fitting period; before 2020 16% to 36%, upper limit 46%; 2006–2026 20% to 47%; 2020–2026 26% to 69%), charted as lowest and highest per period; core CPI added (groceries +9.2% against core by December 2022, +4.3% now; no pull-back detected); wage-side test (wrong sign); hypothesis changed to a step in the relative price of food that nothing pulls back; plain short answer; causal verbs replaced; units in log points; lead series reordered so the grocery line and its label share a colour.
