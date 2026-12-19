@@ -882,7 +882,7 @@ put("sf1", sum(x - z for x, z in zip(xs_, ys_)) / len(xs_))   # with imports gro
 xv, zv = [gr(rva, y, y + 2) for y in post], [gimp(y) for y in post]
 mxv, mzv = sum(xv) / len(xv), sum(zv) / len(zv)
 bv_ = sum((x - mxv) * (z - mzv) for x, z in zip(xv, zv)) / sum((x - mxv) ** 2 for x in xv)
-put("oth2_i", -gr(other2, 2013, LATEST), 0); put("rm_i", -gr(rm, 2013, LATEST), 0)
+put("oth2_i", -gr(lambda y: other2(y) / mva(y), 2013, LATEST), 0); put("rm_i", -gr(rm, 2013, LATEST), 0)
 put("av_abs", -(mzv - bv_ * mxv)); put("bv", bv_, 2)
 assert mzv - bv_ * mxv < -10
 # refits on spans ending by 2019 and from 2019 (slope free)
