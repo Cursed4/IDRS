@@ -1,0 +1,57 @@
+{
+ "sector": "Airline, Türkiye",
+ "stats": [
+  {
+   "label": "Revenue",
+   "value": "$24.1bn",
+   "note": "+6.3% y/y, FY2025"
+  },
+  {
+   "label": "Net income",
+   "value": "$2.9bn",
+   "note": "−15% y/y, FY2025"
+  },
+  {
+   "label": "Op. margin",
+   "value": "6.4%",
+   "note": "−2.1 pts y/y, FY2025"
+  },
+  {
+   "label": "Market value",
+   "value": "$9.1bn",
+   "note": "at 18 Dec 2026"
+  }
+ ],
+ "revenue": {
+  "labels": [
+   "FY21",
+   "FY25"
+  ],
+  "values": [
+   10.7,
+   18.4,
+   20.9,
+   22.7,
+   24.1
+  ],
+  "range": "$10.7bn to $24.1bn"
+ },
+ "mix": [
+  {
+   "name": "passenger",
+   "pct": 82.0
+  },
+  {
+   "name": "cargo",
+   "pct": 14.0
+  },
+  {
+   "name": "technical",
+   "pct": 3.0
+  },
+  {
+   "name": "other",
+   "pct": 1.0
+  }
+ ]
+}

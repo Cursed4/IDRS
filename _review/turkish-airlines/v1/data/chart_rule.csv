@@ -1,0 +1,14 @@
+year,lira_real_rate_change_logpts,dollar_pay_per_employee_change_logpts,rule_prediction_logpts,miss_logpts,status
+2013,-0.06,2.67,4.94,-2.26,fitted
+2014,-7.07,-7.37,-2.73,-4.64,fitted
+2015,-14.47,-11.73,-10.83,-0.89,fitted
+2016,-4.23,0.93,0.37,0.57,fitted
+2017,-10.43,-9.0,-6.42,-2.58,fitted
+2018,-15.31,-6.64,-11.76,5.12,fitted
+2019,-3.8,2.27,0.84,1.43,fitted
+2020,-10.77,-65.92,-6.79,-59.13,"pandemic years, not fitted"
+2021,-10.03,19.68,-5.98,25.65,"pandemic years, not fitted"
+2022,-15.87,47.39,-12.37,59.76,"pandemic years, not fitted"
+2023,2.97,12.53,8.25,4.28,fitted
+2024,10.81,21.87,16.82,5.04,fitted
+2025,8.87,8.65,14.71,-6.05,fitted
