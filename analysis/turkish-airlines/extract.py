@@ -271,8 +271,43 @@ calls = [
     ("h1_2026_inflation_pct", 18, has("The first half year inflation was about 18%")),
     ("mid_year_adjustment", 1, has("mid-year inflation adjustment")),
     ("expect_2027_parallel", 1, has("we are expecting the inflation and Turkish lira depreciation to be parallel")),
+    ("hedge_ratio_2026_pct", 50, has("Currently our hedge ratio is around 50%")),
+    ("hedge_ratio_2027_low_pct", 15, has("For 2027 hedge ratio is still limited, about like a 15-20% levels")),
+    ("hedge_ratio_2027_high_pct", 20, has("For 2027 hedge ratio is still limited, about like a 15-20% levels")),
+    ("hedging_gain_9m_usd_m", 180, has("bringing the total to $180 million for the first nine")),
+    ("q4_ebitdar_margin_answer_low_pct", 6, has("The EBITDAR margin will be around 6-")),
+    ("budgeted_ask_share_of_exfuel_rise_pct", 40, has("roughly 40% of this increase was led by the budgeted ASK growth")),
 ]
 with open(os.path.join(OUT, "facts_earnings_call.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["item", "value", "phrase_in_transcript"])
     w.writerows(calls)
+
+# ---- operating cash flow (statement of cash flows): each year from the latest statements that report it
+ocf = {}
+for f, years in sorted(REPORTS.items(), key=lambda kv: kv[1][0]):
+    L = text(f)
+    line = next(l for l in L if re.match(r"\s*Net Cash (Generated )?From Operating Activities", l, re.I))
+    nums = [num(g) for g in re.findall(r"\(?[\d][\d.,]*\)?", line)]
+    for k, y in enumerate(years[:len(nums)]):
+        ocf[y] = (nums[k], f)  # later statements overwrite earlier ones (restated comparatives)
+L = text("30_09_2026-usd-ifrs-rapor.pdf")
+line = next(l for l in L if re.match(r"\s*Net Cash From Operating Activities", l, re.I))
+n9 = [num(g) for g in re.findall(r"\(?[\d][\d.,]*\)?", line)]
+with open(os.path.join(OUT, "raw_cash_flow.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["period", "net_cash_from_operating_activities_usd_m", "source"])
+    for y in sorted(ocf):
+        if y >= 2019:
+            w.writerow([y, ocf[y][0], ocf[y][1] + " (latest statements reporting the year)"])
+    w.writerow(["9M 2026", n9[0], "30_09_2026-usd-ifrs-rapor.pdf"])
+    w.writerow(["9M 2025", n9[1], "30_09_2026-usd-ifrs-rapor.pdf (comparative)"])
+
+# ---- operating profit before investment activities, 2021 (comparative in the 2022 statements)
+L = text("31_12_2022_eng_usd.pdf")
+k = next(i for i, l in enumerate(L) if l.startswith("OPERATING PROFIT BEFORE"))
+m = re.search(r"([\d,]+)\s+([\d,]+)\s*$", L[k + 1])
+with open(os.path.join(OUT, "raw_2021_extra.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["item", "fy2022", "fy2021", "source"])
+    w.writerow(["operating profit before investment activities", num(m.group(1)), num(m.group(2)), "31_12_2022_eng_usd.pdf, statement of profit or loss"])

@@ -1,0 +1,219 @@
+{
+ "lead": "lead",
+ "charts": [
+  {
+   "id": "lead",
+   "type": "line",
+   "title": "Turkish Airlines' real pay in lira rose in {{v:n_real_up}} of {{v:n_years}} years whatever the lira did, so its dollar pay followed the currency",
+   "sub": "Index, 2019 = 100, yearly averages, 2012 to 2025. Real lira pay: personnel expenses per average employee in lira, deflated by Turkish consumer prices. Lira, real: the lira's real exchange rate against the dollar (Turkish over US consumer prices, divided by lira per dollar); up means a dearer lira. Dollar pay: personnel expenses per average employee in dollars. Shaded: 2020 to 2022, pandemic pay agreements and catch-up.",
+   "source": "Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 (expenses by nature; average employees); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
+   "alt": "Line chart of three indices, 2019 = 100, from 2012 to 2025. Real lira pay rises from {{v:realix_2012}} in 2012 to 100 in 2019, drops in 2020 and stands at {{v:realix_2022}} in 2022 and {{v:realix_2025}} in 2025. The lira's real rate falls from {{v:rerix_2012}} in 2012 to 100 in 2019 and {{v:rerix_2022}} in 2022, then rises to {{v:rerix_2025}} in 2025. Dollar pay per employee goes from {{v:payidx_2012}} in 2012 to 100 in 2019, {{v:payidx_2022}} in 2022 and {{v:payidx_2025}} in 2025.",
+   "file": "chart_lead.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "real_lira_pay_per_employee_2019_100",
+     "name": "Real lira pay"
+    },
+    {
+     "col": "lira_real_rate_vs_usd_2019_100",
+     "name": "Lira, real"
+    },
+    {
+     "col": "dollar_pay_per_employee_2019_100",
+     "name": "Dollar pay"
+    }
+   ],
+   "yfmt": {
+    "dec": 0
+   },
+   "ybase": 100,
+   "bands": [
+    {
+     "from": "2020",
+     "to": "2022",
+     "label": "Pandemic pay agreements and catch-up"
+    }
+   ]
+  },
+  {
+   "id": "shares",
+   "type": "line",
+   "title": "Pay rose to {{v:pers_2025}}% of revenue in 2025, the most since at least 2012, as fuel fell to {{v:fuel_2025}}%",
+   "sub": "Personnel and fuel expenses as a share of revenue, and the operating margin (revenue less operating expenses, as a share of revenue), per cent, fiscal years 2012 to 2025.",
+   "source": "Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 (2012 and 2013 from the 2014 statements). Fetched 19 Dec 2026.",
+   "alt": "Line chart of pay, fuel and the operating margin as shares of Turkish Airlines' revenue, 2012 to 2025. Pay is between {{v:pers_pre_min}}% and {{v:pers_pre_max}}% in 2012 to 2019, {{v:pers_2022}}% in 2022 and {{v:pers_2025}}% in 2025. Fuel is {{v:fuel_2022}}% in 2022 and {{v:fuel_2025}}% in 2025. The margin is {{v:margin_2022}}% in 2022 and {{v:margin_2025}}% in 2025.",
+   "file": "chart_shares.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "pay_pct_of_revenue",
+     "name": "Pay"
+    },
+    {
+     "col": "fuel_pct_of_revenue",
+     "name": "Fuel"
+    },
+    {
+     "col": "net_operating_margin_pct",
+     "name": "Margin"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "ybase": 0
+  },
+  {
+   "id": "bridge",
+   "type": "bar",
+   "title": "From 2022 to 2025 pay took {{v:br1_personnel}} points of revenue and cheaper fuel gave back {{v:br1_fuel}}; in 2026 fuel took {{v:br2_fuel}}",
+   "sub": "Change in each cost as a share of revenue, and in the net operating margin, percentage points, computed from the rounded shares in the table above: fiscal 2022 to 2025, and the first nine months of 2025 to those of 2026. A cost share that rises lowers the margin.",
+   "source": "Turkish Airlines, consolidated US$ IFRS financial statements for 2022 and 2025 and interim statements to 30 September 2026 (expenses by nature). Fetched 19 Dec 2026.",
+   "alt": "Bar chart of changes in cost shares of revenue. From 2022 to 2025: pay {{v:br1_personnel}} points, fuel {{v:br1_fuel}}, other costs {{v:br1_other}}, operating margin {{v:br1_margin}}. From the first nine months of 2025 to those of 2026: pay {{v:br2_personnel}}, fuel {{v:br2_fuel}}, other costs {{v:br2_other}}, margin {{v:br2_margin}}.",
+   "file": "chart_bridge.csv",
+   "x": "item",
+   "xm": "short",
+   "series": [
+    {
+     "col": "y2022_to_2025_pts",
+     "name": "2022 to 2025"
+    },
+    {
+     "col": "m9_2025_to_2026_pts",
+     "name": "9M 2025 to 9M 2026"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "plus": true
+   }
+  },
+  {
+   "id": "peers",
+   "type": "bar",
+   "title": "On the company's own comparison, its cost per seat-km excluding fuel rose {{v:thy_cask_chg}}% from 2019, within the peers' {{v:peer_chg_min}}% to {{v:peer_chg_max}}%, and is still the lowest",
+   "sub": "Operating cost excluding fuel per available seat-kilometre, US cents: 2019 and the twelve months to September 2026 (IAG and Air France-KLM: to June 2026). Compiled by Turkish Airlines from the airlines' reports; not recomputed here.",
+   "source": "Turkish Airlines, investor presentation 3Q 2026, slide 16. Fetched 19 Dec 2026.",
+   "alt": "Bar chart of ex-fuel cost per seat-kilometre in US cents, 2019 and latest twelve months: Turkish Airlines {{v:thy_cask19}} and {{v:thy_casklt}}; IAG 5.4 and 7.3; United 6.5 and 8.2; Air France-KLM 6.9 and 8.6; Delta 7.2 and 11.0; Lufthansa Group 9.5 and 12.1.",
+   "file": "chart_peers.csv",
+   "x": "airline",
+   "series": [
+    {
+     "col": "exfuel_cask_2019_us_cents",
+     "name": "2019"
+    },
+    {
+     "col": "exfuel_cask_ltm_us_cents",
+     "name": "Latest 12 months"
+    }
+   ],
+   "yfmt": {
+    "dec": 1
+   }
+  }
+ ],
+ "spark": {
+  "file": "chart_spark.csv",
+  "x": "year",
+  "col": "pay_pct_of_revenue",
+  "name": "Pay, % of revenue",
+  "fmt": {
+   "dec": 1,
+   "suffix": "%"
+  }
+ },
+ "datasets": [
+  {
+   "file": "raw_year_end_reports.csv",
+   "label": "Revenue, fuel, pay and staff, 2012 to 2025",
+   "note": "From the company's US$ statements, CSV"
+  },
+  {
+   "file": "chart_yearly_changes.csv",
+   "label": "Yearly changes: real rate, US prices, real lira pay, dollar pay",
+   "note": "2013 to 2025, CSV"
+  },
+  {
+   "file": "chart_lead.csv",
+   "label": "Lead chart: pay and the real lira, indices",
+   "note": "2012 to 2025, CSV"
+  },
+  {
+   "file": "chart_shares.csv",
+   "label": "Pay, fuel and margin, % of revenue",
+   "note": "2012 to 2025, CSV"
+  },
+  {
+   "file": "chart_bridge.csv",
+   "label": "Margin bridge",
+   "note": "2022 to 2025 and 9M 2026, CSV"
+  },
+  {
+   "file": "raw_nine_months.csv",
+   "label": "Nine months to September",
+   "note": "2025 and 2026, CSV"
+  },
+  {
+   "file": "historical_financials.csv",
+   "label": "Company's historical financials workbook",
+   "note": "2022 to 9M 2026, CSV"
+  },
+  {
+   "file": "raw_cash_flow.csv",
+   "label": "Operating cash flow",
+   "note": "2019 to 9M 2026, CSV"
+  },
+  {
+   "file": "macro_monthly.csv",
+   "label": "Lira per dollar and consumer prices",
+   "note": "IMF, monthly, CSV"
+  },
+  {
+   "file": "raw_traffic_ask.csv",
+   "label": "Seat-kilometres by year",
+   "note": "Traffic workbooks, CSV"
+  },
+  {
+   "file": "table_regions_2025.csv",
+   "label": "Revenue by region, 2025",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_mix_2025.csv",
+   "label": "Revenue mix, 2025",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_peers.csv",
+   "label": "Peer unit costs (company's comparison)",
+   "note": "CSV"
+  },
+  {
+   "file": "market_value.csv",
+   "label": "Market value inputs",
+   "note": "18 Dec 2026, CSV"
+  },
+  {
+   "file": "facts_investor_presentation.csv",
+   "label": "Fleet and network facts",
+   "note": "CSV"
+  },
+  {
+   "file": "facts_earnings_call.csv",
+   "label": "Statements from the 3Q 2026 call",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_passengers_2025.csv",
+   "label": "Passengers and transfers, 2025",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_2021_extra.csv",
+   "label": "2021 operating profit",
+   "note": "CSV"
+  }
+ ]
+}

@@ -86,8 +86,13 @@ def mavg(col, y, months=range(1, 13)):
     return sum(vals) / len(vals), len(vals)
 
 
+def common(y, months=range(1, 13)):
+    return [m for m in months if all(M.get(f"{y}-{m:02d}", {}).get(c) for c in ("cpi_turkey", "cpi_us", "try_per_usd_avg"))]
+
+
 def rer(y, months=range(1, 13)):
-    return (mavg("cpi_turkey", y, months)[0] / mavg("cpi_us", y, months)[0]) / mavg("try_per_usd_avg", y, months)[0]
+    ms = common(y, months)
+    return (mavg("cpi_turkey", y, ms)[0] / mavg("cpi_us", y, ms)[0]) / mavg("try_per_usd_avg", y, ms)[0]
 
 
 # months behind each average (US CPI has no October 2025 value in the IMF file)
@@ -98,7 +103,8 @@ assert mavg("try_per_usd_avg", 2026, range(1, 10))[1] == 9 and mavg("cpi_us", 20
 # ------------------------------------------------------------------ yearly series
 pay = {y: Y[y]["personnel"] / Y[y]["avg_employees"] * 1000 for y in YEARS}  # US$ thousand per employee
 R = {y: rer(y) for y in YEARS}
-PUS = {y: mavg("cpi_us", y)[0] for y in YEARS}
+PUS = {y: mavg("cpi_us", y, common(y))[0] for y in YEARS}
+assert len(common(2025)) == 11 and all(len(common(y)) == 12 for y in YEARS if y != 2025)
 real = {y: pay[y] / (R[y] * PUS[y]) for y in YEARS}  # real lira pay per employee (Turkish-CPI deflated), arbitrary units
 share = {y: {k: 100 * Y[y][k] / Y[y]["revenue"] for k in ("personnel", "fuel")} for y in YEARS}
 for y in YEARS:
@@ -111,11 +117,12 @@ for y in (2022, 2023, 2024, 2025):
 B = 2019
 lead = []
 for y in YEARS:
-    lead.append([y, r(100 * pay[y] / pay[B], 4), r(100 * R[y] / R[B], 4)])
-write_csv("chart_lead.csv", ["year", "dollar_pay_per_employee_2019_100", "lira_real_rate_vs_usd_2019_100"], lead)
+    lead.append([y, r(100 * real[y] / real[B], 4), r(100 * R[y] / R[B], 4), r(100 * pay[y] / pay[B], 4)])
+write_csv("chart_lead.csv", ["year", "real_lira_pay_per_employee_2019_100", "lira_real_rate_vs_usd_2019_100", "dollar_pay_per_employee_2019_100"], lead)
 for y in (2012, 2022, 2025):
     put(f"payidx_{y}", 100 * pay[y] / pay[B], 0)
     put(f"rerix_{y}", 100 * R[y] / R[B], 0)
+    put(f"realix_{y}", 100 * real[y] / real[B], 0)
 for y in YEARS:
     put(f"pay_{y}", pay[y], 1)
     put(f"pers_{y}", share[y]["personnel"], 1)
@@ -164,19 +171,49 @@ rows = []
 for y in YEARS[1:]:
     pred = a + b * ch[y][1]
     rows.append([y, r(ch[y][1], 2), r(ch[y][0], 2), r(pred, 2), r(ch[y][0] - pred, 2), "pandemic years, not fitted" if y in PAND else "fitted"])
-write_csv("chart_rule.csv", ["year", "lira_real_rate_change_logpts", "dollar_pay_per_employee_change_logpts", "rule_prediction_logpts",
-                              "miss_logpts", "status"], rows)
+
 for y in YEARS[1:]:
     put(f"dpay_{y}", ch[y][0], 1, True); put(f"drer_{y}", ch[y][1], 1, True)
     put(f"pred_{y}", a + b * ch[y][1], 1, True)
 # table of the rule (markdown), from the rounded values shown
-tl = ["| Year | Lira, real | Pay per employee | Rule | Miss |", "|---|---:|---:|---:|---:|"]
+# ---- the claim: real lira pay per employee against the real rate
+dreal = {y: lg(real[y], real[y - 1]) for y in YEARS[1:]}
+dus = {y: lg(PUS[y], PUS[y - 1]) for y in YEARS[1:]}
 for y in YEARS[1:]:
-    d_r, d_p, pr = r(ch[y][1]), r(ch[y][0]), r(a + b * ch[y][1])
-    miss = r(d_p - pr)
+    assert abs(ch[y][0] - ch[y][1] - dus[y] - dreal[y]) < 1e-9
+ra, rb, rse, rsd, _ = ols([ch[y][1] for y in fit_years], [dreal[y] for y in fit_years])
+put("real_a", ra); put("real_b", rb, 2); put("real_se", rse, 2); put("real_resid_sd", rsd)
+put("real_corr", st.correlation([ch[y][1] for y in fit_years], [dreal[y] for y in fit_years]), 2)
+rmean, rsdv = st.mean([dreal[y] for y in fit_years]), st.stdev([dreal[y] for y in fit_years])
+put("real_mean", rmean, 1, True); put("real_sd", rsdv)
+lag_years = [y for y in fit_years if y - 1 in ch]
+la, lb, lse, _, _ = ols([ch[y - 1][1] for y in lag_years], [dreal[y] for y in lag_years])
+put("lag_b", lb, 2); put("lag_se", lse, 2); v["n_lag"] = str(len(lag_years))
+f23 = [y for y in fit_years if y != 2023]
+_, b23, se23, _, _ = ols([ch[y][1] for y in f23], [dreal[y] for y in f23])
+put("real_b_no2023", b23, 2)
+v["n_real_up"] = str(sum(1 for y in YEARS[1:] if dreal[y] > 0)); v["n_years"] = str(len(YEARS) - 1)
+assert v["n_real_up"] == "9" and v["n_years"] == "13"
+# nominal: dollar pay against the lira per dollar, fitted years
+dE = {y: lg(mavg("try_per_usd_avg", y, common(y))[0], mavg("try_per_usd_avg", y - 1, common(y - 1))[0]) for y in YEARS[1:]}
+put("nominal_corr", st.correlation([-dE[y] for y in fit_years], [ch[y][0] for y in fit_years]), 2)
+# 95% prediction interval for one new year: mean +/- t(9, 0.975) * sd * sqrt(1 + 1/n)
+T9 = 2.262  # Student t, 9 degrees of freedom, two-sided 95%
+n_ = len(fit_years)
+half = T9 * r(rsdv) * math.sqrt(1 + 1 / n_)
+put("pi_half", half, 1)
+put("pi_lo", r(rmean) - r(half), 1, True); put("pi_hi", r(rmean) + r(half), 1, True)
+for y in YEARS[1:]:
+    put(f"dreal_{y}", dreal[y], 1, True); put(f"dus_{y}", dus[y], 1, True)
+rows_r = []
+tl = ["| Year | Lira, real | US prices | Real lira pay | Dollar pay |", "|---|---:|---:|---:|---:|"]
+for y in YEARS[1:]:
     lab = f"{y}*" if y in PAND else str(y)
-    tl.append(f"| {lab} | {s(d_r, 1, True)} | {s(d_p, 1, True)} | {s(pr, 1, True)} | {s(miss, 1, True)} |")
+    tl.append(f"| {lab} | {s(ch[y][1], 1, True)} | {s(dus[y], 1, True)} | {s(dreal[y], 1, True)} | {s(ch[y][0], 1, True)} |")
+    rows_r.append([y, r(ch[y][1], 3), r(dus[y], 3), r(dreal[y], 3), r(ch[y][0], 3), "pandemic years, not fitted" if y in PAND else "fitted"])
 v["table_rule"] = "\n".join(tl)
+write_csv("chart_yearly_changes.csv", ["year", "lira_real_rate_change_logpts", "us_prices_change_logpts", "real_lira_pay_per_employee_change_logpts",
+                                        "dollar_pay_per_employee_change_logpts", "status"], rows_r)
 
 # 9M 2026 against 9M 2025: out of the fitted sample
 p26 = N["9M 2026"]["personnel"] / N["9M 2026"]["avg_employees"] * 1000
@@ -186,9 +223,17 @@ d9p, d9r = lg(p26, p25), lg(r26, r25)
 put("d9_pay", d9p, 1, True); put("d9_rer", d9r, 1, True)
 put("d9_pred", a + b * d9r, 1, True); put("d9_miss", d9p - (a + b * d9r), 1, True)
 put("pay9_26", p26, 1); put("pay9_25", p25, 1)
+u26 = mavg("cpi_us", 2026, common(2026, range(1, 10)))[0]; u25 = mavg("cpi_us", 2025, common(2025, range(1, 10)))[0]
+assert len(common(2026, range(1, 10))) == 9 and len(common(2025, range(1, 10))) == 9
+d9u = lg(u26, u25); d9real = d9p - d9r - d9u
+put("d9_us", d9u, 1, True); put("d9_real", d9real, 1, True)
+put("d9_rival", -(d9r + d9u), 1, True)  # pay fixed in dollars: real lira pay falls by the real rise plus US inflation
+put("d9_pay_pct", 100 * (p26 / p25 - 1), 1, True)
+assert r(mean_real_lo := r(rmean) - r(half)) < d9real < r(rmean) + r(half)
+assert -(d9r + d9u) < r(rmean) - r(half)
 put("cpi_tr_9m", lg(mavg("cpi_turkey", 2026, range(1, 10))[0], mavg("cpi_turkey", 2025, range(1, 10))[0]), 1)
 put("fx_9m", lg(mavg("try_per_usd_avg", 2026, range(1, 10))[0], mavg("try_per_usd_avg", 2025, range(1, 10))[0]), 1)
-assert abs(d9p - (a + b * d9r)) < sd  # inside one typical miss
+assert abs(r(lg(mavg("cpi_turkey", 2026, range(1, 10))[0], mavg("cpi_turkey", 2025, range(1, 10))[0])) - r(d9u) - r(lg(mavg("try_per_usd_avg", 2026, range(1, 10))[0], mavg("try_per_usd_avg", 2025, range(1, 10))[0])) - r(d9r)) < 0.15
 
 # test lines for 2026 and 2027
 put("band", 2 * r(sd), 1)
@@ -236,11 +281,16 @@ for p in ("9M 2025", "9M 2026"):
     s9[p] = {"personnel": 100 * q["personnel"] / q["revenue"], "fuel": 100 * q["fuel"] / q["revenue"],
              "other": 100 * (q["total_operating_expenses"] - q["personnel"] - q["fuel"]) / q["revenue"],
              "margin": 100 * (q["revenue"] - q["total_operating_expenses"]) / q["revenue"]}
-b1 = bridge(share[2022], share[2025]); b2 = bridge(s9["9M 2025"], s9["9M 2026"])
+rs = lambda d: {k: r(x) for k, x in d.items()}
+b1 = bridge(rs(share[2022]), rs(share[2025])); b2 = bridge(rs(s9["9M 2025"]), rs(s9["9M 2026"]))
+st_ = ["| % of revenue | 2022 | 2025 | 9M 2025 | 9M 2026 |", "|---|---:|---:|---:|---:|"]
+for k, nm in (("personnel", "Pay"), ("fuel", "Fuel"), ("other", "Other operating expenses"), ("margin", "Net operating margin")):
+    st_.append(f"| {nm} | " + " | ".join(s(d[k]) for d in (share[2022], share[2025], s9["9M 2025"], s9["9M 2026"])) + " |")
+v["table_shares"] = "\n".join(st_)
 write_csv("chart_bridge.csv", ["item", "short", "y2022_to_2025_pts", "m9_2025_to_2026_pts"],
-          [["Pay", "Pay", r(b1["personnel"], 4), r(b2["personnel"], 4)], ["Fuel", "Fuel", r(b1["fuel"], 4), r(b2["fuel"], 4)],
-           ["Other costs", "Other", r(b1["other"], 4), r(b2["other"], 4)],
-           ["Operating margin", "Margin", r(b1["margin"], 4), r(b2["margin"], 4)]])
+          [["Pay", "Pay", r(b1["personnel"], 2), r(b2["personnel"], 2)], ["Fuel", "Fuel", r(b1["fuel"], 2), r(b2["fuel"], 2)],
+           ["Other costs", "Other", r(b1["other"], 2), r(b2["other"], 2)],
+           ["Net operating margin", "Margin", r(b1["margin"], 2), r(b2["margin"], 2)]])
 for k, val in b1.items():
     put(f"br1_{k}", val, 1, True)
 for k, val in b2.items():
@@ -250,7 +300,7 @@ for p, tag in (("9M 2025", "9m25"), ("9M 2026", "9m26")):
         put(f"{k}_{tag}", val, 1)
 # the bridge's parts add to the margin change (cost shares up = margin down)
 for bb in (b1, b2):
-    assert abs(bb["personnel"] + bb["fuel"] + bb["other"] + bb["margin"]) < 1e-9
+    assert abs(bb["personnel"] + bb["fuel"] + bb["other"] + bb["margin"]) < 0.25
 
 # what a 10% real move in the lira does at 2025 scale (rule slope, pay share of revenue)
 put("lira10_pay_m", Y[2025]["personnel"] * (1.1 ** b - 1), 0)
@@ -272,13 +322,47 @@ assert hf("Sales Revenue", "9M'26") == N["9M 2026"]["revenue"]
 assert N["9M 2026"]["revenue"] - N["9M 2026"]["total_operating_expenses"] == hf("NET OPERATING PROFIT", "9M'26")
 NP2021 = 959  # 31_12_2022_eng_usd.pdf, statement of profit or loss, comparative column
 np_ = [NP2021] + [hf("PROFIT FOR THE PERIOD", str(y)) for y in fy[1:]]
-ft = ["| US$ million | 2021 | 2022 | 2023 | 2024 | 2025 | 9M 2026 |", "|---|---:|---:|---:|---:|---:|---:|"]
-for nm, vals, nine in rows_t:
-    ft.append(f"| {nm} | " + " | ".join(f"{int(x):,}".replace("-", "\u2212") for x in vals) + f" | {int(nine):,} |")
-ft.append("| Operating margin | " + " | ".join(s(share[y]["margin"]) + "%" for y in fy) + f" | {s(s9['9M 2026']['margin'])}% |")
-ft.append("| Profit for the year | " + " | ".join(f"{int(x):,}" for x in np_) + f" | {int(hf('PROFIT FOR THE PERIOD', chr(57) + 'M' + chr(39) + '26')):,} |")
+OCF = {x["period"]: int(x["net_cash_from_operating_activities_usd_m"]) for x in csv.DictReader(open(os.path.join(DATA, "raw_cash_flow.csv")))}
+X21 = next(csv.DictReader(open(os.path.join(DATA, "raw_2021_extra.csv"))))
+assert int(X21["fy2022"]) == hf("OPERATING PROFIT BEFORE INVESTMENT ACTIVITIES", "2022")
+opbi = [int(X21["fy2021"])] + [hf("OPERATING PROFIT BEFORE INVESTMENT ACTIVITIES", str(y)) for y in fy[1:]]
+capex = [None] + [hf("NET CAPEX (Purchase of Property and Equipment and Prepayments for the Purchase of Aircraft)", str(y)) for y in fy[1:]]
 nd = {y: HF[("Income Statements", "NET DEBT", str(y))] for y in fy[1:]}
-ft.append("| Net debt, period end | n/a | " + " | ".join(f"{int(nd[y]):,}" for y in fy[1:]) + f" | {int(HF[('Income Statements', 'NET DEBT', chr(57) + 'M' + chr(39) + '26')]):,} |")
+def c(x):
+    return "n/a" if x is None else f"{int(x):,}".replace("-", "\u2212")
+ft = ["| US$ million | 2021 | 2022 | 2023 | 2024 | 2025 |", "|---|---:|---:|---:|---:|---:|"]
+for nm, vals, _ in rows_t:
+    ft.append(f"| {nm} | " + " | ".join(c(x) for x in vals) + " |")
+ft.append("| Net operating margin | " + " | ".join(s(share[y]["margin"]) + "%" for y in fy) + " |")
+ft.append("| Operating profit before investment activities | " + " | ".join(c(x) for x in opbi) + " |")
+ft.append("| Its margin | " + " | ".join(s(100 * o / Y[y]["revenue"]) + "%" for o, y in zip(opbi, fy)) + " |")
+ft.append("| Profit for the year | " + " | ".join(c(x) for x in np_) + " |")
+ft.append("| Operating cash flow | " + " | ".join(c(OCF[str(y)]) for y in fy) + " |")
+ft.append("| Net capital spending | " + " | ".join(c(x) for x in capex) + " |")
+ft.append("| Net debt, year end | n/a | " + " | ".join(c(nd[y]) for y in fy[1:]) + " |")
+n9 = ["| US$ million | 9M 2025 | 9M 2026 |", "|---|---:|---:|"]
+P9 = ("9M'25", "9M'26")
+n9.append("| Revenue | " + " | ".join(c(N[p]["revenue"]) for p in ("9M 2025", "9M 2026")) + " |")
+n9.append("| Operating expenses | " + " | ".join(c(N[p]["total_operating_expenses"]) for p in ("9M 2025", "9M 2026")) + " |")
+n9.append("| of which fuel | " + " | ".join(c(N[p]["fuel"]) for p in ("9M 2025", "9M 2026")) + " |")
+n9.append("| of which pay | " + " | ".join(c(N[p]["personnel"]) for p in ("9M 2025", "9M 2026")) + " |")
+n9.append("| Net operating profit | " + " | ".join(c(hf("NET OPERATING PROFIT", q)) for q in P9) + " |")
+n9.append("| Net operating margin | " + " | ".join(s(s9[p]["margin"]) + "%" for p in ("9M 2025", "9M 2026")) + " |")
+n9.append("| Operating profit before investment activities | " + " | ".join(c(hf("OPERATING PROFIT BEFORE INVESTMENT ACTIVITIES", q)) for q in P9) + " |")
+n9.append("| Profit for the period | " + " | ".join(c(hf("PROFIT FOR THE PERIOD", q)) for q in P9) + " |")
+n9.append("| Operating cash flow | " + " | ".join(c(OCF[p]) for p in ("9M 2025", "9M 2026")) + " |")
+n9.append("| Net debt, period end | " + " | ".join(c(HF[("Income Statements", "NET DEBT", q)]) for q in P9) + " |")
+v["table_nine"] = "\n".join(n9)
+put("opbi_m_2025", 100 * opbi[-1] / Y[2025]["revenue"], 1)
+put("other_op_inc_2025", hf("Other Operating Income", "2025") / 1000, 2)
+put("mfr_credits_2025", HF[("Note 22", "Manufacturers' credits", "2025")] / 1000, 2)
+put("ocf_2025", OCF["2025"] / 1000, 1); put("capex_net_2025", capex[-1] / 1000, 1)
+put("rask_9m25", 100 * N["9M 2025"]["revenue"] / float(ASK[2025]["ask_bn_jan_sep"]) / 1000, 2)
+put("rask_9m26", 100 * N["9M 2026"]["revenue"] / float(ASK[2026]["ask_bn_jan_sep"]) / 1000, 2)
+put("cask_9m25", 100 * N["9M 2025"]["total_operating_expenses"] / float(ASK[2025]["ask_bn_jan_sep"]) / 1000, 2)
+put("cask_9m26", 100 * N["9M 2026"]["total_operating_expenses"] / float(ASK[2026]["ask_bn_jan_sep"]) / 1000, 2)
+put("rask_chg", 100 * (r(float(v["rask_9m26"]), 2) / r(float(v["rask_9m25"]), 2) - 1), 0)
+put("cask_chg", 100 * (r(float(v["cask_9m26"]), 2) / r(float(v["cask_9m25"]), 2) - 1), 0)
 v["table_financials"] = "\n".join(ft)
 for y in fy:
     put(f"rev_{y}", Y[y]["revenue"] / 1000, 1)
@@ -287,6 +371,7 @@ put("np_2023", hf("PROFIT FOR THE PERIOD", "2023") / 1000, 1)
 put("np_9m26", hf("PROFIT FOR THE PERIOD", "9M'26") / 1000, 2)
 put("np_9m25", hf("PROFIT FOR THE PERIOD", "9M'25") / 1000, 2)
 put("deftax_2023", HF[("Income Statements", "Deferred Tax (Expense)/Income", "2023")] / 1000, 1)
+put("inflation_tax_2023", HF[("Note 25", "- income from inflation differences", "2023")] / 1000, 1)
 put("nd_9m26", HF[("Income Statements", "NET DEBT", "9M'26")] / 1000, 1)
 put("nd_2025", nd[2025] / 1000, 1)
 put("nd_ebitda_9m26", HF[("Income Statements", "NET DEBT/EBITDA LTM", "9M'26")], 1)
@@ -311,7 +396,7 @@ assert sum(mixsrc.values()) == Y[2025]["revenue"]
 mix = []
 for k, val in mixsrc.items():
     put(f"mix_{k.lower()}", 100 * val / Y[2025]["revenue"], 1)
-    mix.append({"name": k.lower(), "pct": r(100 * val / Y[2025]["revenue"], 0)})
+    mix.append({"name": k.lower(), "pct": r(100 * val / Y[2025]["revenue"], 1)})
 put("pax_rev_2025", mixsrc["Passenger"] / 1000, 1); put("cargo_rev_2025", mixsrc["Cargo"] / 1000, 1)
 regions = ["Europe", "Asia and Far East", "America", "Africa", "Middle East"]
 pc_tot = HF[("Note 19", "Total passenger and cargo revenue", "2025")]
@@ -324,6 +409,7 @@ for k, val in sorted(reg.items(), key=lambda kv: -kv[1]):
 rt.append(f"| Total | {int(pc_tot):,} | 100.0% |")
 v["table_regions"] = "\n".join(rt)
 put("intl_share", 100 * (pc_tot - reg["Domestic"]) / pc_tot, 0)
+put("dom_share", 100 * reg["Domestic"] / pc_tot, 1)
 write_csv("chart_mix_2025.csv", ["segment", "revenue_usd_m", "share_pct"],
           [[k, int(val), r(100 * val / Y[2025]["revenue"], 2)] for k, val in mixsrc.items()])
 write_csv("table_regions_2025.csv", ["region", "passenger_and_cargo_revenue_usd_m", "share_pct"],
@@ -362,9 +448,7 @@ put("ask_chg_2223", 100 * (ask_y := float(ASK[2023]["ask_bn_months_available"]))
 # for 2026: the rule with the real rate of the first nine months, as a guide only
 put("guide26_pay", pay[2025] * math.exp((a + b * d9r) / 100), 1)
 # what a no-link rival predicts (mean change of the fitted years) and the real move needed to separate it from the rule
-mean_fit = st.mean([ch[y][0] for y in fit_years])
-put("rival_mean", mean_fit, 1, True)
-put("sep_move", 2 * r(sd) / r(b, 2), 0)
+
 # 2016 was an operating loss year
 assert share[2016]["margin"] < 0
 put("opex_2025", Y[2025]["total_operating_expenses"] / 1000, 1)
