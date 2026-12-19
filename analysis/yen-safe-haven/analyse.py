@@ -333,6 +333,7 @@ for k in KIND_P:
     put(f"{key}_falls", str(len(falls)))
     put(f"{key}_big_raterise", str(sum(r["dus2"] > 0 for r in big)))
     put(f"{key}_big", str(len(big)))
+    put(f"{key}_n_falls5", str(sum(r["stk"] <= -5 for r in R)))
     put(f"{key}_big_ratefall", str(sum(r["dus2"] <= 0 for r in big)))
     kind_rows.append((k, out, 100 * sum(r["dus2"] > 0 for r in falls) / len(falls)))
 with open(os.path.join(DATA, "chart_kinds.csv"), "w", newline="") as fh:
@@ -472,6 +473,7 @@ for k in ["2008-12", "2013-19", "2015-19", "2020-22", "2023-26", "2008-19", "202
         OWN[(k, col)] = o
         put(f"{key}_{col}_own", f(o["own"], 2, True))
         put(f"{key}_{col}_own_se", f(o["own_se"], 2))
+        put(f"{key}_{col}_own1", f(o["own"], 1, True))
         put(f"{key}_{col}_via", f(o["via"], 2, True))
         put(f"{key}_{col}_per100", f(o["per100"], 1, True))
     put(f"{key}_yfall", f(OWN[(k, "yenbroad")]["yfall"], 1, True))
@@ -528,7 +530,7 @@ put("own_change", f(b2 - a, 2, True))
 put("own_change_se", f(math.sqrt(sa ** 2 + sb ** 2), 2))
 put("own_ci_low", f(d("own_change") - 1.96 * d("own_change_se"), 1, True))
 put("own_ci_high", f(d("own_change") + 1.96 * d("own_change_se"), 1, True))
-put("own_change_z", f((b2 - a) / math.sqrt(sa ** 2 + sb ** 2), 1))
+put("own_change_z", f(d("own_change") / d("own_change_se"), 1))
 for k, _ in P4:
     put(f"{k.replace('-', '_')}_gap_avg", f(sum(r["gap"] for r in SEL[k]) / len(SEL[k]), 2))
 
@@ -555,7 +557,17 @@ put("step_gap", f(-FALL * b[4], 2, True))
 put("step_gap_se", f(FALL * s_[4], 2))
 put("step", f(-FALL * b[5], 2, True))
 put("step_se", f(FALL * s_[5], 2))
-put("step_gap_low", f(-FALL * b[4] - 1.96 * FALL * s_[4], 2, True))
+put("step_gap_low", f(d("step_gap") - 1.96 * d("step_gap_se"), 2, True))
+# the same from 2010, after the crash
+R10 = [r for r in R08 if r["week"] >= D0(2010, 1, 1)]
+b, s_ = ols([r["yenbroad"] for r in R10], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"],
+                                             FL(r) * POST(r)] for r in R10])
+put("step10_gap", f(-FALL * b[4], 2, True))
+put("step10_gap_se", f(FALL * s_[4], 2))
+put("step10", f(-FALL * b[5], 2, True))
+put("step10_se", f(FALL * s_[5], 2))
+put("step10_z", f(d("step10") / d("step10_se"), 1, True))
+put("step10_gap_low", f(d("step10_gap") - 1.96 * d("step10_gap_se"), 2, True))
 for k in ("2013-19", "2020-22", "2023-26", "2020-26"):
     R = [r for r in SEL[k] if "yenbroad" in r]
     b, s_ = ols([r["yenbroad"] for r in R], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"]] for r in R])
@@ -574,8 +586,53 @@ a, sa = d("2013_19_yenbroad_own"), d("2013_19_yenbroad_own_se")
 b2, sb = d("2020_26_yenbroad_own"), d("2020_26_yenbroad_own_se")
 put("own_change_2026", f(b2 - a, 2, True))
 put("own_change_2026_se", f(math.sqrt(sa ** 2 + sb ** 2), 2))
-put("own_change_2026_z", f((b2 - a) / math.sqrt(sa ** 2 + sb ** 2), 1))
+put("own_change_2026_z", f(d("own_change_2026") / d("own_change_2026_se"), 1))
 put("own_keep_2020_26", f(100 * b2 / a, 0))
+# the gap's rise from 2013-19 to 2023-26 at the low end of its interval (from 2010), against the fall in the own gain
+put("gap_rise_1319_2326", f(d("2023_26_gap_avg") - d("2013_19_gap_avg"), 2))
+put("own_fall_1319_2326", f(d("2013_19_yenbroad_own") - d("2023_26_yenbroad_own"), 2))
+# break-date search: weeks from 2010, monthly break dates from January 2014 to December 2022; the residual sum of
+# squares of the own-gain regression (yield change held constant) with a step in the slope on falls after the date
+def rss_at(R, br):
+    X = [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * (r["week"] >= br)] for r in R]
+    y = [r["yenbroad"] for r in R]
+    b, _ = ols(y, X)
+    return sum((yy - sum(bi * xi for bi, xi in zip(b, xx))) ** 2 for yy, xx in zip(y, X)), -FALL * b[4]
+
+
+best = None
+for yy in range(2014, 2023):
+    for mm in range(1, 13):
+        br = D0(yy, mm, 1)
+        rss, stp = rss_at(R10, br)
+        if best is None or rss < best[0]:
+            best = (rss, br, stp)
+rss20, stp20 = rss_at(R10, D0(2020, 1, 1))
+put("break_best", best[1].strftime("%B %Y"))
+put("break_best_step", f(best[2], 2, True))
+put("break_best_rss", f(best[0], 0))
+put("break_2020_rss", f(rss20, 0))
+# VIX version net of US yields, against the basket
+for k in ("2013-19", "2020-26"):
+    R = [r for r in SEL[k] if "yenbroad" in r]
+    b, s_ = ols([r["yenbroad"] for r in R], [[1, r["dvix"], r["dus2"]] for r in R])
+    put(f"{k.replace('-', '_')}_yenbroad_vix_own", f(10 * b[1], 2, True))
+
+put("gap_low_part", f(-d("step10_gap_low") * d("gap_rise_1319_2326"), 2))
+put("gap_low_share", f(100 * d("gap_low_part") / d("own_fall_1319_2326"), 0))
+# AFE basket: change and z from displayed figures
+a2, sa2 = d("2013_19_yenafe_own"), d("2013_19_yenafe_own_se")
+b3, sb3 = d("2020_26_yenafe_own"), d("2020_26_yenafe_own_se")
+put("afe_change", f(b3 - a2, 2, True))
+put("afe_change_se", f(math.sqrt(sa2 ** 2 + sb3 ** 2), 2))
+put("afe_change_z", f(d("afe_change") / d("afe_change_se"), 1))
+# three-decimal parts for the table note
+for k in ("2008-12", "2013-19", "2020-22", "2023-26", "2020-26"):
+    o = OWN[(k, "yenbroad")]
+    key = k.replace("-", "_")
+    put(f"{key}_own3", f(o["own"], 3, True))
+    put(f"{key}_via3", f(o["via"], 3, True))
+    put(f"{key}_tot3", f(o["total"], 3, True))
 
 # two-year blocks of the own gain with their average gap (for the carry comparison)
 with open(os.path.join(DATA, "table_two_year.csv"), "w", newline="") as fh:
@@ -589,6 +646,7 @@ with open(os.path.join(DATA, "table_two_year.csv"), "w", newline="") as fh:
         g = sum(r["gap"] for r in R) / len(R)
         lab = f"{y0}–{str(y1)[2:]}"
         two.append((lab, o["own"]))
+        put(f"y{y0}_own1", f(o["own"], 1, True))
         w.writerow([lab, w4(o["own"]), w4(o["own_se"]), w4(g), len(R)])
         put(f"y{y0}_own", f(o["own"], 2, True))
         put(f"y{y0}_own_se", f(o["own_se"], 2))
@@ -597,7 +655,7 @@ with open(os.path.join(DATA, "chart_two_year.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["years", "short", "own_gain_net_of_us_yields_pct"])
     for lab, v in two:
-        w.writerow([lab, lab[2:], w4(v)])
+        w.writerow([lab, lab[2:4], w4(v)])
 # the gap within periods: separate fall slopes for each of the four periods plus one gap interaction
 PER = lambda r: next(i for i, (k, _) in enumerate(P4) if dict(PERIODS)[k](r["week"])) if any(
     dict(PERIODS)[k](r["week"]) for k, _ in P4) else None
@@ -665,6 +723,8 @@ def boot(k, draws=2000, block=8, seed=49):
 bs_now, bs_old = boot("2020-26"), boot("2013-19")
 put("own_false_alarm", f(100 * sum(x >= line for x in bs_now) / len(bs_now), 0))
 put("own_power", f(100 * sum(x >= line for x in bs_old) / len(bs_old), 0))
+bs_now23 = boot("2023-26")
+put("own_false_alarm23", f(100 * sum(x >= line for x in bs_now23) / len(bs_now23), 0))
 m = sum(bs_now) / len(bs_now)
 put("own_test_se", f(math.sqrt(sum((x - m) ** 2 for x in bs_now) / (len(bs_now) - 1)), 2))
 

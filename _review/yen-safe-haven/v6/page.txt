@@ -1,0 +1,266 @@
+Analysis  Currencies
+
+Is the yen still a safe haven?
+
+Yes, but about half the haven it was in the 2010s, and less in 2020–⁠22. Set aside what US yields do in a sell-off: the yen’s own gain when US stocks fall dropped in the late 2010s and has not come back. On these data the wider gap between US and Japanese interest rates is not the main reason.
+
+IDRS research, directed by Ege Ozat. Published 19 Dec 2026.
+
+Net of US yields, the yen’s own gain in a US sell-off week dropped from +1.6% in 2016–17 to +0.7% in 2018–19 and has stayed below 1% since
+
+The yen’s change against the Federal Reserve’s broad basket of currencies in a week in which the Nasdaq Composite falls 5%, relative to a flat week, with that week’s move in the US 2-year Treasury yield held constant, per cent. Two-year blocks; the last runs from January 2024 to 11 Dec 2026. On phones, blocks are labelled by their first year.
+
+0%
+1%
+2%
+3%
++2.6%
+2008–09
++1.2%
+2010–11
++1.7%
+2012–13
++1.6%
+2014–15
++1.6%
+2016–17
++0.7%
+2018–19
++0.2%
+2020–21
++0.5%
+2022–23
++0.5%
+2024–26
+Source: Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yield, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.
+Download the data (CSV)
+Claim
+
+Net of what US yields do, the yen’s own gain in US sell-offs dropped in the late 2010s to about half its 2013–⁠19 size or less, and has not recovered. On these data the wider US–Japan rate gap is not the main reason.
+
+Evidence
+
+Against a broad basket, in a week when the Nasdaq falls 5%: +1.15% in 2013–⁠19, +0.45% since 2020 (2.3 standard errors apart). In one regression from 2010, a post-2019 step is −⁠1.00 points (standard error 0.25) and each point of rate gap −⁠0.01 (0.08).
+
+Strongest objection
+
+Within 2013–⁠19 a wider gap did go with a smaller gain (−⁠0.41 per point, 0.17), and in 2018–⁠19, with the gap at 2.41 points, the gain had already fallen to +0.73%. The step may be the gap in disguise.
+
+Reply: In 2020–⁠21 the gap was narrow (0.47 points) and the gain lower still. With the gap in the regression the step stays at 4.0 standard errors; the gap could explain up to two-thirds of the fall since 2023, centrally none.
+
+What would disprove it
+
+The yen’s own sell-off gain against the broad basket at 0.80% or more over 2027–⁠28, halfway back to its 2013–⁠19 size. In resampled data that happens by chance 12% to 17% of the time if nothing changes, and 72% of the time if the 2013–⁠19 haven returns.
+
+The short answer
+
+Still, but much less than in the 2010s. In a week when the Nasdaq Composite falls 5%, the yen gained 1.59% against the Federal Reserve’s broad basket of currencies in 2013–⁠19, relative to a flat week. Since 2020 it has gained 0.62%.
+
+Part of any yen gain in a sell-off comes through US yields: sell-offs usually bring lower US yields, and the yen rises when US yields fall. Holding that week’s yield move constant leaves the yen’s own gain. It was +1.15% in 2013–⁠19 and +0.45% since 2020, 39% of its earlier size and 2.3 standard errors lower. In two-year blocks it was 1.2% or more in every block from 2008–⁠09 to 2016–⁠17 and below 0.8% in every block since. The timing is less certain: the blocks put the drop after 2016–⁠17, and a search over break dates fits October 2016 best, barely better than January 2020.
+
+The popular explanation is the rate gap: with US rates far above Japan’s, the yen became a currency to borrow in, not to hide in. On these data the gap is not the main reason. When a step after 2019 and the gap enter the same regression on weeks from 2010, the step is −⁠1.00 points (standard error 0.25) and a point of gap −⁠0.01 (0.08).
+
+The gap may still account for part of the fall since 2023 (see the argument below). In 2020–⁠21 the gap was narrower than in any two years since 2014 (0.47 points), and the yen’s own gain was the smallest of all (+0.18%, standard error 0.29), though that block includes the scramble for dollars of March 2020. Why the step happened, the data here cannot say.
+
+Background
+
+A safe-haven currency is one that gains value when riskier assets lose it. The yen’s most dramatic test came in the 2008 crisis: in the week to 24 October 2008 the Nasdaq fell 9.3% and the yen rose 9.5% against the dollar.
+
+Three explanations are usually given. Japan’s residents own far more abroad than foreigners own in Japan (¥561.8 trillion more at the end of 2025, on the Ministry of Finance’s count), so in a crisis they can sell foreign assets and bring the money home. Investors who borrow cheaply in yen to buy higher-yielding assets, the carry trade, buy yen back when they cut risk. And sell-offs that bring expectations of US rate cuts narrow the gap between US and Japanese rates and lift the yen.
+
+The yen has since fallen far, from 115.17 yen per dollar at the end of 2021 to 161.33 in the week to 11 December 2026, a 28.6% fall in its dollar value. A long fall says nothing by itself about a haven, which is about what happens in the bad weeks. This piece looks at the bad weeks.
+
+Data and method
+
+All series are weekly to the week to 11 December 2026, taking each series’ last value in a week ending on Friday: 1925 weeks from January 1990 for the yen, US stocks and yields; the baskets from 2006; Japanese flows from the week of 2 January 2005.
+
+Exchange rates: the Federal Reserve Board’s H.10 noon rates in New York for the yen against the US dollar, and its nominal broad and advanced-economy dollar indices, trade-weighted baskets that include the yen (FRED codes DEXJPUS, DTWEXBGS, DTWEXAFEGS, from ALFRED, the St. Louis Fed’s archive). The yen’s change against a basket is computed from its change against the dollar and the basket’s. The baskets take the dollar’s own moves out of the comparison.
+US stocks: the Nasdaq Composite (NASDAQCOM, via ALFRED), whose daily history in the file used runs back to 1971. Because it leans to technology shares, the Cboe VIX index, from Cboe’s own file, is used as a check.
+Yields: the US 2-year Treasury yield (H.15, DGS2) and Japan’s 2-year government bond yield from the Ministry of Finance’s yield-curve file.
+Flows: the Ministry of Finance’s weekly report of Japanese residents’ net purchases of foreign equity and long-term debt securities, from the large financial institutions that must report.
+
+The measure. A currency’s sell-off gain is its change in a week in which the Nasdaq falls 5%, relative to a week in which it is flat. It comes from a regression of each week’s per-cent change on the Nasdaq’s change in which falls and rises have separate slopes, with robust standard errors; the gain is minus five times the slope on falls (a fall is a negative change). Weeks with no Japanese yield on file, such as Japanese public holidays, are left out.
+
+The split. The week’s change in the US 2-year yield is added to the regression. The slope on falls then gives the yen’s own gain; the yen’s response to the yield times the yield’s response to a sell-off is the part through US yields. The two add up exactly to the total. Both the yen and yields react to the same news within the week, so the split is an accounting, not a measure of cause, and holding the yield constant removes one of the ways a haven works. It isolates the part of the yen’s gain that is not simply a bet on lower US rates.
+
+The periods do not overlap: 2008–⁠12 (the financial and euro crises), 2013–⁠19, 2020–⁠22 (the pandemic and the start of the rate rises) and 2023 to December 2026, with two-year blocks for the timing.
+
+Findings
+Net of US yields, the yen’s sell-off gain against the basket fell from +1.2% in 2013–19 to +0.4% in 2020–22 and +0.5% since 2023; the part through US yields was near zero only in 2020–22
+
+The yen’s change against the Federal Reserve’s broad basket of currencies in a week in which the Nasdaq Composite falls 5%, relative to a flat week, per cent, split into the part that comes through that week’s move in the US 2-year Treasury yield and the rest. 2023–26 runs to 11 Dec 2026.
+
+Net of US yields
+Through US yields
+
+0%
+1%
+2%
+3%
++2.2%
++0.2%
+2008–12
++1.2%
++0.4%
+2013–19
++0.4%
++0.1%
+2020–22
++0.5%
++0.3%
+2023–26
+Source: Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yield, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+The yen’s own gain is much lower after 2019: clearly against the broad basket, less surely against the advanced-economy one. Net of US yields, against the broad basket: +2.16% in 2008–⁠12, +1.15% (0.25) in 2013–⁠19, +0.37% (0.23) in 2020–⁠22 and +0.55% (0.20) since 2023, standard errors in brackets. The 2008–⁠12 figure rests on the crash of late 2008; without September to December 2008 it is +1.17%, about the same as 2013–⁠19.
+
+Against the advanced-economy basket, which leaves out the managed renminbi and the emerging-market currencies that fall in sell-offs, the figures are +2.22%, +0.81%, +0.36% and +0.36%: from 2013–⁠19 to 2020–⁠26 a change of −⁠0.44 points with a standard error of 0.27, the same direction but less sure.
+
+With the change in the US–Japan gap as the control instead of the US yield, the own gain is +1.21% in 2013–⁠19 and +0.67% since 2023, 55% of the earlier size. With the VIX in place of the Nasdaq, the yen’s gain against the basket in a week when the VIX rises 10 points fell from +2.02% in 2013–⁠19 to +0.86% since 2020. Net of US yields the VIX version falls from +1.57% to +0.71%.
+
+Change in a week with a 5% Nasdaq fall, relative to a flat week, per cent. Basket is the yen against the broad basket; Net and Via yields split it exactly before rounding (2023–⁠26: +0.549 and +0.346, total +0.895). Dollar is the dollar’s own gain against the same basket; Yen/$ is not exactly Basket less Dollar, because the yen’s change against the basket compounds its change against the dollar with the basket’s, which matters in large weeks. Gap is the average US less Japanese 2-year yield, percentage points.
+
+Period	Yen/$	Basket	Net	Via yields	Dollar	Gap
+2008–⁠12	+1.07	+2.37	+2.16	+0.21	+1.22	0.60
+2013–⁠19	+1.51	+1.59	+1.15	+0.44	+0.07	1.24
+2020–⁠22	−⁠0.41	+0.43	+0.37	+0.06	+0.84	1.33
+2023–⁠26	+0.74	+0.89	+0.55	+0.35	+0.15	3.57
+2020–⁠26	+0.07	+0.62	+0.45	+0.17	+0.55	2.60
+
+The dollar’s own swings explain the bilateral rate, not the drop. Against the dollar the yen’s sell-off gain swung from +1.51% in 2013–⁠19 to −⁠0.41% in 2020–⁠22, more than against the basket, because the dollar itself gained +0.84% in a 2020–⁠22 sell-off against +0.07% in 2013–⁠19. Since 2023 the dollar’s own gain is back to +0.15%. The drop in the yen’s own gain shows against the baskets, which remove the dollar.
+
+A US sell-off brought a fall of 6.7 to 10.3 basis points in the US 2-year yield, except in 2020–22, when it barely moved (−⁠1.3)
+
+Change in the US 2-year Treasury yield in a week in which the Nasdaq Composite falls 5%, relative to a flat week, basis points.
+
+−15
+−10
+−5
+0
+−6.7
+2008–12
+−7.3
+2013–19
+−1.3
+2020–22
+−10.3
+2023–26
+Source: Federal Reserve Board H.15 2-year yield (DGS2) and Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+The part through US yields was positive in every period, and near zero only in 2020–⁠22. A 5% Nasdaq fall brought a fall in the US 2-year yield of 6.7 basis points in 2008–⁠12, 7.3 in 2013–⁠19 and 10.3 since 2023, but only 1.3 (standard error 4.6) in 2020–⁠22, when sell-offs often came with rising yields. So the part through yields was +0.06% in 2020–⁠22 and +0.35% since 2023. It deepened the 2020–⁠22 trough; it does not explain why the own gain stayed low afterwards.
+
+Japanese investors pulled back more in sell-off weeks since 2020 than in 2015–19, but within the margin of error
+
+Japanese residents’ net purchases of foreign equity and long-term debt securities, billion yen a week, estimated for a week in which the Nasdaq Composite is flat and for one in which it falls 5%. February 2015 to December 2019 and January 2020 to 11 Dec 2026.
+
+Flat week
+Week with a 5% fall
+
+−200
+0
+200
+400
++313
++235
+2015–19
++31
+−179
+2020–26
+Source: Japan Ministry of Finance, International Transactions in Securities (weekly, designated major investors); Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+Japanese flows cannot settle the repatriation story. In 2015–⁠19 Japanese residents’ net purchases of foreign securities were +313 billion yen in a flat week and +235 billion in a week with a 5% Nasdaq fall; since 2020, +31 and −⁠179 billion. The difference between the two periods’ pull-backs, −⁠132 billion, has a standard error of 239, so the data cannot tell whether the pull-back grew or vanished. In 2008–⁠12 purchases in a sell-off week were 88 billion yen higher than in a flat week (standard error 130), not lower.
+
+The largest sell-offs. The ten worst weeks for the Nasdaq since 2008, and the week to 2 August 2024, when a sharp yen rise came with a smaller fall in stocks. Weekly per-cent changes, and changes in 2-year yields in basis points:
+
+Week to	Nasdaq	Yen/$	Yen/bskt	US 2y	Japan 2y
+3 Oct 08	−⁠10.8	+0.3	+3.4	−⁠51	−⁠8
+10 Oct 08	−⁠15.3	+6.4	+11.4	+2	+12
+24 Oct 08	−⁠9.3	+9.5	+14.1	−⁠7	−⁠7
+21 Nov 08	−⁠8.7	+1.3	+4.0	−⁠13	+1
+21 Dec 18	−⁠8.4	+2.0	+1.5	−⁠10	+1
+28 Feb 20	−⁠10.5	+3.3	+3.9	−⁠48	−⁠9
+13 Mar 20	−⁠8.2	−⁠1.7	+1.4	0	+8
+20 Mar 20	−⁠12.6	−⁠3.7	−⁠0.1	−⁠12	+4
+2 Aug 24	−⁠3.4	+4.7	+4.5	−⁠48	0
+4 Apr 25	−⁠10.0	+3.0	+2.5	−⁠21	−⁠27
+20 Nov 26	−⁠10.0	+0.7	+1.5	−⁠25	−⁠6
+
+The single weeks are mixed. The large yen rises since 2020 (the weeks to 28 February 2020, 2 August 2024 and 4 April 2025) all came with the US 2-year yield down 20 basis points or more. But in the week to 20 November 2026 the US yield fell 25 basis points and the yen gained only 0.7% against the dollar, and in the week to 20 March 2020 the yen fell 3.7% against the dollar while the US yield fell 12 basis points.
+
+The argument
+
+What the data show: net of what US yields do, the yen’s gain in a US sell-off dropped in the late 2010s, clearly against the broad basket and in the same direction against the advanced-economy one, and has stayed low since. Before that it was steady from 2010–⁠11 to 2016–⁠17 once the 2008 crash is set aside. The part through US yields has been positive throughout, except near zero in 2020–⁠22. The dollar’s own strength in 2020–⁠22 made the yen’s fall against the dollar look sudden, but the drop shows without the dollar.
+
+The rival explanation, the carry trade, says the yen stopped being a haven because the US–Japan rate gap widened. It has support: taken alone across weeks since 2008, a wider gap goes with a smaller own gain (−⁠0.33 points per point of gap, standard error 0.12), and within 2013–⁠19 the same holds (−⁠0.41, 0.17). In 2018–⁠19 the gap was 2.41 points and the own gain +0.73%.
+
+But the gap does not track the drop. In 2020–⁠21 the gap fell back to 0.47 points and the own gain was the lowest of any two years (+0.18%); in 2022–⁠23 the gap was 3.83 points and the gain +0.48%. When a step after 2019 and the gap enter one regression on weeks from 2010, the step stays large (−⁠1.00, standard error 0.25) and the gap’s central effect is close to zero (−⁠0.01, 0.08); from 2008, with the 2008 crash in the baseline, the step is −⁠1.31.
+
+But the gap’s interval reaches −⁠0.17 per point. Times the gap’s rise of 2.33 points from 2013–⁠19 to 2023–⁠26, that is 0.40, about 67% of the 0.60-point fall in the own gain. So the gap may account for part of the fall since 2023; it does not account for the drop in 2020–⁠21, when it was narrow. The repatriation story cannot be tested on these flows.
+
+A further rival is that sell-offs changed kind. Since 2020 about half of the weeks in which the Nasdaq fell also saw US yields rise, against about a third in 2008–⁠19, and a linear control for yields may not fully absorb that. Split that way, the yen’s gain against the basket in sell-offs with falling US yields was +1.17% since 2023 against +1.75% in 2015–⁠19, about two-thirds of its earlier size: a smaller fall than the own-gain measure shows, in the same direction.
+
+What is inferred, as a hypothesis: something changed in the late 2010s in how investors use the yen in a sell-off, other than the level of rates, such as a shift in how Japanese and foreign investors hold and hedge yen positions. The data here cannot identify it. Investors’ positions in yen futures and the currency hedging of Japanese institutions would test it; neither is used here.
+
+Objections and replies
+
+“The change since 2013–⁠19 could be noise.” The fall from +1.15% to +0.45% is 0.70 points with a standard error of 0.30, 2.3 standard errors. Every two-year block since 2018–⁠19 is below every block from 2010–⁠11 to 2016–⁠17.
+
+“Taking out US yields removes part of what a haven is.” It does. The total gain against the basket fell too, from +1.59% to +0.62%. The split asks a narrower question: whether the yen still gains when US rates are not expected to fall.
+
+“The yen still jumps in a real crisis.” It rose 4.7% against the dollar in the week to 2 August 2024 and 3.0% in the week to 4 April 2025. Single weeks can still be large; the averages say they are rarer.
+
+“A tech-heavy index is the wrong measure of risk.” The VIX, which measures expected swings in the broader S&P 500, shows the same fall.
+
+Limits
+The split into an own part and a part through yields is an accounting within the week, not a causal estimate.
+The 5% scale extrapolates from mostly smaller falls: there were 6 weeks with a Nasdaq fall of 5% or more in 2013–⁠19 and 4 since 2023. The measure is linear, so a 3% scale gives the same comparisons at three-fifths the size.
+The timing is poorly identified: a search over monthly break dates from 2014 to 2022 fits October 2016 best (residual sum of squares 882, against 889 for January 2020), and the data cannot tell a sharp break from a decline over several years.
+The baskets include the yen, which slightly understates the yen’s moves against them.
+The H.10 rates are noon New York rates; stock and VIX figures are closing values.
+The flows cover reporting institutions only, are net, and do not show hedging.
+Positions in yen futures could not be downloaded from the regulator’s site and are not used.
+None of this is a statement about where the yen will go.
+Sources
+Board of Governors of the Federal Reserve System, H.10 Foreign Exchange Rates and H.15 Selected Interest Rates, via the Federal Reserve Bank of St. Louis’s archive ALFRED: DEXJPUS, DTWEXBGS, DTWEXAFEGS, DGS2; also DEXSZUS and DEXUSEU in the downloadable tables.
+Nasdaq Composite index, NASDAQCOM, via ALFRED.
+Cboe Global Markets, VIX index daily history.
+Ministry of Finance, Japan, JGB interest rates, historical and current-month files.
+Ministry of Finance, Japan, International Transactions in Securities, weekly, based on reports from designated major investors.
+Ministry of Finance, Japan, International Investment Position of Japan (End of 2025).
+
+All data files and the script that computes every figure are on the data page and in analysis/yen-safe-haven/.
+
+Revision history
+19 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Does the yen still rise when stock markets fall?
+Is the wider US–Japan rate gap why the yen stopped being a haven?
+Recently revised
+Turkish Airlines: since 2019 real pay rises and more staff have taken pay to 23.1% of revenue; a cheap lira hid the pay rises until 2022
+19 December, first published
+Why did food prices stay high after energy prices fell?
+19 December, data to November 2026; 36 models of the commodity share; pay and core prices as yardsticks; pass-through labelled in log points
+Who paid for the euro area’s rate rises: borrowers, savers or banks?
+18 December, first published
+Data for this analysis
+Weekly changes: yen, franc, euro, baskets, Nasdaq, VIX, yields, Japanese flows
+1925 weeks, 1990 to 2026, CSV
+The yen’s own sell-off gain by two-year block
+9 blocks, 2008 to 2026, CSV
+All 28 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of the yen’s own sell-off gain against a broad basket, net of US yields, in two-year blocks from 2008–09 to 2024–26: above 1.2% in every block to 2016–17, below 0.8% in every block since. Own gain, net of US yields: 2008–09 +2.6%; 2010–11 +1.2%; 2012–13 +1.7%; 2014–15 +1.6%; 2016–17 +1.6%; 2018–19 +0.7%; 2020–21 +0.2%; 2022–23 +0.5%; 2024–26 +0.5%.
+Bar chart of the yen’s gain against a broad basket in a week when US stocks fall 5%, split into the part net of US yields and the part through US yields, in four periods from 2008 to 2026. Net of US yields: 2008–12 +2.2%; 2013–19 +1.2%; 2020–22 +0.4%; 2023–26 +0.5%. Through US yields: 2008–12 +0.2%; 2013–19 +0.4%; 2020–22 +0.1%; 2023–26 +0.3%.
+Bar chart of the change in the US two-year yield in a week when US stocks fall 5%, in four periods from 2008 to 2026. US 2-year yield: 2008–12 −6.7; 2013–19 −7.3; 2020–22 −1.3; 2023–26 −10.3.
+Bar chart of Japanese residents’ weekly net purchases of foreign securities in a flat week and in a week when US stocks fall 5%, in 2015 to 2019 and since 2020. Flat week: 2015–19 +313; 2020–26 +31. Week with a 5% fall: 2015–19 +235; 2020–26 −179.

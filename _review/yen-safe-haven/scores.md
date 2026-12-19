@@ -36,3 +36,10 @@ Tutor 7.6, finance 7.4, economist 6.7, fact-checker 7.8, designer 8.1. No number
 - Designer: yields and flows titles; table hides the gap column on phones; caption below table.
 - Run 49 response (v5): claim restated as a step around 2018–20 against 2013–19 (own 1.15 → 0.45 since 2020, z 2.4); lead chart is the two-year blocks; step and gap in one regression (step −1.31, se 0.37; gap −0.07, se 0.09); the 2018–19 and 2020–21 blocks cited both ways; bootstrap error rates (12% / 72%); all wording mismatches fixed; table note on rounding and non-additivity.
 
+## Round 5 (v5, run 49): 7.84, blocked (fact-checker found figure mismatches; average below 8.0)
+Tutor 8.2, finance 8.0, economist 7.4, fact-checker 8.0, designer 7.6. No raw figure disagreed with the data.
+- Mismatches (fact-checker, tutor, economist): "2.4 standard errors" ×3 (0.70/0.30 = 2.3 from the printed figures; the script divided by rounded inputs); the table note's reason for non-additivity was wrong (compounding, not separate regressions); "five times the slope" should be minus five; 2023–26 Net + Via = 0.90 against 0.89 shown; "−0.26" is −0.25 from printed figures; "+1.17%, the same as" 1.15. Designer: title figures (1.65, 0.55) against 1-decimal bar labels.
+- Finance and economist: the step −1.31 is inflated by the 2008 crash in the baseline (from 2010: −1.00, se 0.25; from 2013: −0.92); the advanced-economy fall is z 1.6; "less than half" rests on 2020–22. Economist: a break search fits October 2016 best, barely better than January 2020; false alarms 17–25% when resampling 2023–26.
+- Tutor: the gap's lower bound × its rise could match the whole fall since 2023; 2020–21 block se 0.29 and includes March 2020; the rate-shock split (kinds) is a rival the page should address.
+- Run 49 response (v6): step quoted from 2010 (−1.00, se 0.25); gap's interval arithmetic stated (up to about two-thirds of the fall since 2023); timing "late 2010s" with the break search; false-alarm range 12–17%; AFE precision; VIX net of yields; kinds paragraph; 2020–26 row; z and intervals computed from printed figures; table note corrected; lead chart labels and title decimals fixed.
+
