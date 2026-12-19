@@ -1,0 +1,53 @@
+{
+ "sector": "Electric cars, batteries and electronics, China",
+ "stats": [
+  {
+   "label": "Revenue",
+   "value": "RMB 804bn",
+   "note": "FY25, +3.5% y/y"
+  },
+  {
+   "label": "Net income",
+   "value": "RMB 32.6bn",
+   "note": "FY25, to shareholders, −19.0% y/y as reported"
+  },
+  {
+   "label": "Op. margin",
+   "value": "5.0%",
+   "note": "FY25, −1.5 pts y/y"
+  },
+  {
+   "label": "Market value",
+   "value": "HK$501bn",
+   "note": "18 Dec 2026, all shares at the Hong Kong price"
+  }
+ ],
+ "revenue": {
+  "labels": [
+   "FY21",
+   "FY25"
+  ],
+  "values": [
+   216.0,
+   424.0,
+   602.0,
+   777.0,
+   804.0
+  ],
+  "range": "RMB 216bn to RMB 804bn"
+ },
+ "mix": [
+  {
+   "name": "cars etc., China",
+   "pct": 57
+  },
+  {
+   "name": "cars etc., abroad",
+   "pct": 24
+  },
+  {
+   "name": "electronics",
+   "pct": 19
+  }
+ ]
+}

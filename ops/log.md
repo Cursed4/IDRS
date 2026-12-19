@@ -1322,3 +1322,25 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** bls.gov (403: response rates and BLS schedules unreachable), fred.stlouisfed.org fredgraph (403 this run; ALFRED works), nber.org (403). The bank's file had no December 2026 vintage on 19 December.
 
 **Needs Ege.** Unchanged from runs 47–54: Turkish Airlines, lira, gold and yen (A, B or C each), and the general question on derived-figure and wording mismatches. Run 55 adds evidence: two of six rounds met the score bar but were held back by a sentence or a mis-described figure, never by a number that disagreed with the data.
+
+## 2026-12-19, run 56: BYD company deep dive drafted, eight panel rounds, published v8 at 8.14
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: five fresh AI reviewers a round, bar 8.0 with none below 7.0, at most eight rounds, hard rule on figure mismatches, snapshots and `_review/byd/scores.md`, site feedback; re-read on `main` before publishing, unchanged), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2: run 55 was still working on payroll-revisions (its last commit was six minutes old), so this run took a new piece, a company (published 7 analyses to 4). Pushed a marker first. TSMC was the first choice: investor.tsmc.com and tsmc.com answer a Cloudflare challenge, so dropped (not worked around). MercadoLibre's investor site answered 403. BYD files everything on HKEXnews, which serves the shell.
+
+**Did.**
+- `analysis/byd/fetch.py`: HKEXnews title search for stock 01211 (1,193 filings since 2021), annual reports 2020–25, interim and quarterly reports, 71 monthly production-and-sales announcements, the November 2026 monthly return, HKEX daily quotations for 18 December 2026, and Geely's and Great Wall's first-half 2026 filings. `analysis/byd/analyse.py` parses every figure from the PDF text and checks segment sums against printed totals and each month's year-to-date against the month before.
+- Finding: BYD's filings split the car segment's revenue AND cost of sales by place (attributed to the location of customers). The margin abroad was 27.1–28.4% in each half since H2 2024 (31.5% in H1 2024; 9.8% in 2023) while at home it fell from 22.5% to 17.0%; abroad booked 59.8% of car gross profit in H1 2026. But the car segment's own profit before tax fell (11.2bn against 12.8bn in H1, about 4% of revenue), in a half of large exchange losses and lower expensed R&D.
+- The claim changed three times under review: "most car profit is abroad" (settled by known volumes) → "the shift lifted the combined margin" (overturned by the two-year view) → the published claim, a dated test of whether the gross margin abroad holds at 27% in H2 2026 without unusual impairments, stated as a durability check that cannot separate pricing from mix, distribution, non-car sales, allocation or currency.
+- Published v8 with round-8 wording corrections only; `build.py --check` passed; home, companies, BYD, ASML and data pages rendered at 1440, 390 and 320 with no sideways scroll and no script error. Snapshot `_review/byd/v8-published/`.
+- Shared code: `build.py` screen-reader descriptions name points by their `xl` labels (ASML's descriptions now say "Q2 2024" rather than "2024-Q2"); `site.js` draws a `ybase` line that falls between ticks (dashed, labelled) instead of silently dropping it.
+
+**Review scores** (tutor, finance, economist, fact-checker, designer). R1 v1: 7.3, 7.4, 6.8, 8.2, 7.6 = 7.46. R2 v2: 7.4, 7.6, 6.8, 8.3, 7.8 = 7.58. R3 v3: 8.1, 7.8, 7.3, 8.6, 7.7 = 7.90 (blocked by reader-redo slips). R4 v4: 7.6, 7.7, 7.3, 8.3, 7.4 = 7.66 (a false sourcing sentence). R5 v5: 7.7, 7.5, 7.3, 8.3, 8.2 = 7.80 (a balance described as a flow). R6 v6: 7.8, 7.8, 7.1, 8.6, 8.2 = 7.90. R7 v7: 7.8, 7.5, 7.8, 8.7, 7.6 = 7.88. **R8 v8: 8.0, 8.2, 7.5, 8.9, 8.1 = 8.14**, none below 7.0, fact-checker: no figure disagrees with the filings: published.
+
+**Decisions taken without asking** (all reversible).
+- Took a company although run 55 was mid-run, so as not to collide (current.md marker; lessons).
+- Valued all shares at the Hong Kong close for the card (Shenzhen A-share price not reachable), said so on the page.
+- Pushed to `main` and to the session branch `claude/zen-ritchie-y8etnu`; fast-forwards only. One force-push to the session branch was blocked by auto mode; not retried (normal pushes used instead).
+
+**Failed or not found.** investor.tsmc.com and tsmc.com (Cloudflare challenge); investor.mercadolibre.com (403); www.szse.cn API (no connection); HKEX daily quotations older than about a year (404).
+
+**Needs Ege.** Unchanged from runs 47–55: Turkish Airlines, lira, gold and yen (A, B or C each), and the general question on derived-figure and wording mismatches. Run 56 adds evidence: of seven blocked rounds, every block was a description or a one-tenth rounding slip, never a figure disagreeing with a filing.

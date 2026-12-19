@@ -4,7 +4,7 @@
   {
    "id": "margins",
    "type": "line",
-   "title": "BYD's car business earned {{v:gm_o_h12026}}% gross margin abroad in the first half of 2026, against {{v:gm_h_h12026}}% at home",
+   "title": "BYD's car business abroad has kept a gross margin of {{v:gm_o_min_h2}}–{{v:gm_o_max_h2}}% since H2 2024; at home its margin fell to {{v:gm_h_h12026}}%",
    "sub": "Gross margin on the segment \"automobiles and related products\" (cars, parts, batteries, solar, rail) by place of operation and combined, per cent, each half-year (second half = year less first half). Dashed line: 27%, the claim's floor for H2 2026.",
    "source": "BYD Company Limited, annual reports 2024 and 2025 and interim reports 2024 to 2026, notes on the disaggregation of revenue and cost; margins computed here. Fetched 19 Dec 2026.",
    "alt": "Line chart of BYD's gross margin on the car business abroad and at home, by half-year. Abroad: {{v:gm_o_h12024}} per cent in the first half of 2024, {{v:gm_o_h22024}} in the second half, {{v:gm_o_h12025}} and {{v:gm_o_h22025}} in 2025, and {{v:gm_o_h12026}} in the first half of 2026. At home: {{v:gm_h_h12024}}, {{v:gm_h_h22024}}, {{v:gm_h_h12025}}, {{v:gm_h_h22025}} and {{v:gm_h_h12026}} per cent. Combined: {{v:cm_h12024}}, {{v:cm_h22024}}, {{v:cm_h12025}}, {{v:cm_h22025}} and {{v:cm_h12026}} per cent.",
@@ -58,7 +58,7 @@
   {
    "id": "units",
    "type": "line",
-   "title": "From July to November 2026 BYD's sales abroad were {{v:u_exp_chg_julnov_abs}}% higher than a year earlier, and its home sales {{v:u_home_chg_julnov_abs}}% lower",
+   "title": "From July to November 2026 BYD's exports were {{v:u_exp_chg_julnov_abs}}% higher than a year earlier, and its home sales {{v:u_home_chg_julnov_abs}}% lower",
    "sub": "New-energy vehicles sold each month, units, January 2024 to November 2026. Abroad: the monthly overseas or export figure BYD announces (its wording changed in 2025; exports from July 2025); at home: total sales less that figure.",
    "source": "BYD Company Limited, voluntary announcements of production and sales volume, monthly; home sales computed here. Fetched 19 Dec 2026.",
    "alt": "Line chart of BYD's monthly sales abroad and at home from January 2024 to November 2026. Sales abroad rose from tens of thousands a month in 2024 to a peak of {{v:exp_peak}} in {{v:exp_peak_month}} and {{v:m_exp_nov26}} in November 2026. Home sales fell in early 2026 and rose every month after February to {{v:home_nov26}} in November, {{v:home_nov_fall}} per cent below a year earlier.",

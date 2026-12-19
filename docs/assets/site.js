@@ -177,6 +177,11 @@
       svg.appendChild(el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: base ? SLATE : RULE, "stroke-width": base ? 1 : 0.75 }));
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
     }
+    /* an emphasised line that falls between ticks is drawn dashed, with its value just above it inside the plot */
+    if (spec.ybase != null && spec.ybase > lo && spec.ybase < hi && Math.abs((spec.ybase - lo) / step - Math.round((spec.ybase - lo) / step)) > 1e-6) {
+      svg.appendChild(el("line", { x1: L, x2: W - R, y1: Y(spec.ybase), y2: Y(spec.ybase), stroke: SLATE, "stroke-width": 1, "stroke-dasharray": "5 4" }));
+      svg.appendChild(el("text", { x: L + 6, y: Y(spec.ybase) - 5, "text-anchor": "start", fill: SLATE }, fmt(spec.ybase, tf)));
+    }
     var ys = Math.ceil(x0), ye = Math.floor(x1), span = ye - ys, maxT = Math.max(2, Math.floor((W - L - R) / 62));
     var ystep = [1, 2, 5, 10, 20, 25, 50].filter(function (s) { return span / s <= maxT; })[0] || 50;
     if (xl) {

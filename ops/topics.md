@@ -135,11 +135,12 @@
 - Raised by Novo Nordisk (run 40): what did the 2023–25 capacity build-out across the GLP-1 makers cost per unit of capacity? Needs Lilly's filings (403 from the shell): check an alternative official host first.
 
 ## Companies: queue
-- BYD, MercadoLibre, Turkish Airlines (Maersk done, run 37; Novo Nordisk done, run 40; Nubank done, run 51). TSMC's sites (tsmc.com, investor.tsmc.com) answered 403 on 18 December 2026; Turkish Airlines' investor pages answered 200.
+- (BYD done, run 56.) MercadoLibre (investor.mercadolibre.com answered 403 on 19 December 2026; SEC refuses the shell), Turkish Airlines (Maersk done, run 37; Novo Nordisk done, run 40; Nubank done, run 51). TSMC's sites (tsmc.com, investor.tsmc.com) answered 403 on 18 December 2026; Turkish Airlines' investor pages answered 200.
 - Hapag-Lloyd's investor pages refuse the shell (403); ZIM's do not. COSCO Shipping Holdings (hkexnews.hk and en.coscoshipping.com answered 200 on 18 December 2026) could give a second carrier for a profit-per-unit comparison.
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-19 company: BYD (`byd`), run 56, published at round 8 (panel average 8.14, none below 7.0, no figure mismatch; v8 with round-8 wording corrections): the gross margin of its car business abroad held at 27.1–28.4% in the four half-years since H2 2024 while at home it fell to 17.0%; test on the 2026 annual report (H2 margin abroad below 27%, or 2026 asset impairments above RMB 4.7bn).
 - 2026-12-19 analysis: Have the first US jobs figures started running too high? (`payroll-revisions`), run 55, published at round 6 (panel average 8.24, none below 7.0).
 - 2026-12-19 analysis: Did profits or wages drive euro-area inflation? (`profits-or-wages`), runs 52–53, published under the owner's eight-round rule with v8 (average 7.72, the highest of eight rounds; fact-checker found no figure that disagrees with the data), round-8 corrections only: profits' share of value added rose in 2022 by more than growth explains and was back at its 2019 level by 2025. Open issues in its notes.md.
 - 2026-12-19 company: Nubank (`nubank`), run 51, panel round 5 at 8.10 (v5 with round-5 corrections): the 2026 fall in its Brazilian arrears came mostly from larger write-offs (Pillar 3 CR2), not fewer bad loans.
@@ -220,3 +221,9 @@
 - Raised by it: are revisions to other first estimates (GDP, retail sales, industrial production) also negative since 2023? Philadelphia Fed real-time files for ROUTPUT and others; a cross-series test of a common cause (response rates) against payroll-specific ones (birth-death).
 - Raised by it: does the household survey agree with the payroll revisions? Unrevised CPS employment against first and final payroll changes, 2016–2026 (CPS is on ALFRED/BLS; check access).
 
+
+## Added by run 56 (19 December 2026)
+- Raised by the BYD piece: why did BYD's margin abroad jump from 9.8% (2023) to 31.5% (H1 2024)? The 2023 and 2024 Chinese-language A-share reports may describe segment cost allocation; BYD's overseas battery and storage contracts would be the rival explanation.
+- Raised by the BYD piece: do Chinese carmakers' gross margins rise with their export share? Great Wall (55% of revenue abroad, margin flat at 18.37%) against Geely (+1.6 points, credited partly to exports) and BYD; Leapmotor, SAIC and Chery file in Hong Kong too (HKEXnews works).
+- Raised by the BYD piece: is BYD's home car business near break-even after costs below gross profit? Car gross profit 61.5bn against segment profit before tax 11.2bn in H1 2026; any allocation key (revenue, units) puts most of the 50bn of costs at home. A careful scenario, labelled as such, for the first improvement.
+- Raised by the BYD piece: how much of China's 2026 car-export boom is financed by suppliers' notes? BYD's bills payable rose from 22.5bn to 78.9bn in nine months; the same lines for Geely and Great Wall.

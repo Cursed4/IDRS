@@ -733,13 +733,104 @@ put("ncl_dec25", bn(ncl[0])); put("ncl_sep26", f(ncl[1] / 1e6)); put("ltb_dec25"
 put("ocf_less_bills_9m26", f(r(q3_ocf9[0] / 1e6) - float(V["bp_chg_9m26"])))
 put("bp_chg_9m26_disp", f(r(Q3V["bills_payable"] / 1e6) - r(BS[2025]["bills_payable"] / 1e6)))
 
+# ---------------------------------------------------------------- 12. round-5 additions
+# car segment profit before tax (segment note; not split by place)
+def segprofit(doc):
+    L = text(doc); out = []
+    for i, l in enumerate(L):
+        if re.match(r"^\s*Total profit\s+利潤總額", l):
+            n = [x for x in nums(l)]
+            if len(n) == 4 and abs(n[0] + n[1] + n[2] - n[3]) < 3:
+                out.append(n)
+    return out
+sp26 = segprofit("h1_2026"); sp25 = segprofit("ar_2025")
+assert len(sp26) >= 2 and len(sp25) >= 2, (sp26, sp25)
+put("segpbt_h126", f(sp26[0][1] / 1e6)); put("segpbt_h125", f(sp26[1][1] / 1e6))
+put("segpbt_fy25", f(sp25[0][1] / 1e6)); put("segpbt_fy24", f(sp25[1][1] / 1e6))
+H1S = text("h1_2026")
+ext = []
+for l in H1S:
+    if re.match(r"^\s*Revenue from external trading\s+對外交易收入", l):
+        n = nums(l)
+        if len(n) == 4: ext.append(n[1] / 1e6)
+put("segrev_h126", f(ext[0])); put("segrev_h125", f(ext[1]))
+put("segpbt_m_h126", f(100 * r(sp26[0][1] / 1e6) / r(ext[0]))); put("segpbt_m_h125", f(100 * r(sp26[1][1] / 1e6) / r(ext[1])))
+# 2025 financing (cash flow statement)
+def cfl(pattern, look=2):
+    return line("ar_2025", pattern, 0, look)
+put("cf_equity_2025", bn(cfl(r"^\s*Cash received from capital injection\s")))
+put("cf_borrow_2025", bn(cfl(r"^\s*Cash received from borrowings\s")))
+put("cf_bonds_2025", bn(cfl(r"^\s*Cash received from bonds issuance\s")))
+put("cf_perp_2025", bn(cfl(r"^\s*Cash contribution by other equity\s")))
+put("cf_repay_2025", bn(cfl(r"^\s*Cash paid for repayment of debts\s")))
+# factoring 2024 (Chinese text of the 2024 report)
+j24 = re.sub(r"\s+", "", "".join(text("ar_2024")[16340:16360]))
+m = re.search(r"保理協議人民幣([\d,]+)千元", j24); put("factoring_2024", f(float(m.group(1).replace(",", "")) / 1e6, 2))
+# super short-term commercial paper sits in other current liabilities
+ocl = q3(r"^\s+Other current liabilities\s"); put("ocl_sep26", f(ocl[0] / 1e6)); put("ocl_dec25", f(ocl[1] / 1e6))
+# impairment losses on assets, full year 2025 and the 2026 line
+imp25 = line("ar_2025", r"^\s*Impairment losses on asset\s", 0)
+put("imp_2025", bn(abs(imp25))); put("imp_line_2026", f(1.5 * r(-imp[0], 1), 1))
+# the three points of the two-year mix comparison
+put("mix24_cm", f(x24))
+# exports per half since H2 2024 (revenue abroad base) and the doubling
+put("rev_o_ratio_h2", f(r(CAR["H1 2026"]["overseas"][0]) / r(CAR["H2 2024"]["overseas"][0]), 1))
+# owners' profit change from the displayed five-year figures (for the card)
+put("np_chg_disp", f(100 * (r(five["profit_attr"][2025] / 1e6) / r(five["profit_attr"][2024] / 1e6) - 1), 1))
+
+# ---------------------------------------------------------------- 13. round-6 additions
+# impairment losses on assets: full year over nine months, 2023-2025 (third quarterly reports and annual reports)
+ratios = []
+for y, ar in [(2023, "ar_2024"), (2024, "ar_2025"), (2025, "ar_2025")]:
+    fy = abs(line(ar, r"^\s*Impairment losses on asset\s", 1 if (y, ar) != (2025, "ar_2025") else 0))
+    if (y, ar) == (2023, "ar_2024"): fy = abs(line("ar_2024", r"^\s*Impairment losses on asset\s", 1))
+    T = text("q3_%d" % y)
+    nm = None
+    for l in T:
+        if re.match(r"^\s*Impairment loss(es)? on assets?\s+-", l):
+            nm = abs(float(re.findall(r"-?[\d,]+\.\d\d", l)[0].replace(",", ""))) / 1e3; break
+    assert nm, y
+    ratios.append(fy / nm); put(f"imp_ratio_{y}", f(fy / nm, 2))
+put("imp_mult", "1.75"); put("imp_line_2026", f(1.75 * (-imp[0]), 1))
+# first-half finance expenses swing (group), mainly exchange losses
+put("fin_swing_h1", f(r(fin_h1[0]) - r(fin_h1[1])))
+
+# ---------------------------------------------------------------- 14. round-7 additions
+# fourth-quarter impairment losses on assets, 2023-2025 (full year less nine months), and the 2026 line as a fourth quarter
+q4 = {}
+for y, ar, col in [(2023, "ar_2024", 1), (2024, "ar_2025", 1), (2025, "ar_2025", 0)]:
+    fy = abs(line(ar, r"^\s*Impairment losses on asset\s", col)) / 1e6
+    for l in text("q3_%d" % y):
+        if re.match(r"^\s*Impairment loss(es)? on assets?\s+-", l):
+            nm = abs(float(re.findall(r"-?[\d,]+\.\d\d", l)[0].replace(",", ""))) / 1e9; break
+    q4[y] = fy - nm; put(f"imp_q4_{y}", f(fy - nm, 2))
+put("imp_q4_line", f(float(V["imp_line_2026"]) - r(-imp[0], 1), 1))
+# R&D expensed (first halves) and development expenditure capitalised on the balance sheet
+rnd_h1 = h1line(r"^\s+Research and development expenses\s")
+put("rnd_h126", f(rnd_h1[0])); put("rnd_h125", f(rnd_h1[1]))
+dev = (line("ar_2025", r"^Development expenditures\s", 1), line("ar_2025", r"^Development expenditures\s", 0))
+put("mix_expl", f(r(float(V["mixonly_cm_h12026"])) - r(float(V["cm_h12025"])))); put("mix_rise", f(r(float(V["cm_h12026"])) - r(float(V["cm_h12025"]))))
+put("segrev_tab_h126", f(r(CAR["H1 2026"]["home"][0]) + r(CAR["H1 2026"]["overseas"][0])))
+put("dev_jun26", f(line("h1_2026", r"^\s*Development expenditures\s", 0) / 1e6)); put("dev_dec24", bn(dev[0])); put("dev_dec25", bn(dev[1])); put("dev_sep26", f(q3(r"^\s+Development expenditure\s")[0] / 1e6))
+# group gross margin by quarter in 2026 (first quarterly report; second quarter = first half less first quarter)
+Q1T = text("q1_2026"); q1r = q1c = None
+for l in Q1T:
+    if re.match(r"^\s+Including: Operating revenue\s", l): q1r = float(re.findall(r"[\d,]+\.\d\d", l)[0].replace(",", "")) / 1e9
+    if re.match(r"^\s+Including: Operating costs\s", l): q1c = float(re.findall(r"[\d,]+\.\d\d", l)[0].replace(",", "")) / 1e9
+put("ggm_q126", f(100 * (q1r - q1c) / q1r)); put("ggm_q226", f(100 * ((rev_h1[0] - q1r) - (cost_h1[0] - q1c)) / (rev_h1[0] - q1r)))
+# other equity instruments redeemed in 2025
+for i, l in enumerate(A25):
+    if re.match(r"^\s*Cash paid for redemption of other equity\s", l):
+        n = [x for x in nums(A25[i + 1]) if x > 1e5]
+        put("cf_perp_redeemed_2025", bn(n[0])); break
+
 # ---------------------------------------------------------------- 5. company card
 V["_note"] = "Written by analysis/byd/analyse.py; do not edit by hand."
 company = {
     "sector": "Electric cars, batteries and electronics, China",
     "stats": [
         {"label": "Revenue", "value": "RMB " + f(five["revenue"][2025] / 1e6, 0) + "bn", "note": "FY25, +" + f(float(V["rev_chg_2025_printed"]), 1) + "% y/y"},
-        {"label": "Net income", "value": "RMB " + f(five["profit_attr"][2025] / 1e6, 1) + "bn", "note": "FY25, to shareholders, −" + f(float(V["np_chg_2025_printed"]), 1) + "% y/y"},
+        {"label": "Net income", "value": "RMB " + f(five["profit_attr"][2025] / 1e6, 1) + "bn", "note": "FY25, to shareholders, −" + f(float(V["np_chg_2025_printed"]), 1) + "% y/y as reported"},
         {"label": "Op. margin", "value": V["opm_2025"] + "%", "note": "FY25, " + f(r(float(V["opm_2025"])) - r(float(V["opm_2024"])), 1, plus=True) + " pts y/y"},
         {"label": "Market value", "value": "HK$" + V["mv_all_hkd"] + "bn", "note": "18 Dec 2026, all shares at the Hong Kong price"},
     ],
