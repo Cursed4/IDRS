@@ -435,7 +435,8 @@ pr = []
 for p in PEERS:
     a0, a1 = float(p["exfuel_cask_2019_usc"]), float(p["exfuel_cask_ltm_usc"])
     pr.append([p["airline"], a0, a1, r(100 * (a1 / a0 - 1), 1)])
-write_csv("chart_peers.csv", ["airline", "exfuel_cask_2019_us_cents", "exfuel_cask_ltm_us_cents", "change_pct"], pr)
+write_csv("chart_peers.csv", ["airline", "label", "exfuel_cask_2019_us_cents", "exfuel_cask_ltm_us_cents", "change_pct"],
+          [[x[0], f"{x[0]} ({s(x[3], 0, True)}%)", x[1], x[2], x[3]] for x in pr])
 thy = next(x for x in pr if x[0] == "Turkish Airlines")
 put("thy_cask19", thy[1], 1); put("thy_casklt", thy[2], 1); put("thy_cask_chg", thy[3], 0)
 others = [x for x in pr if x[0] != "Turkish Airlines"]
@@ -695,7 +696,7 @@ put("j_keep_pct", 100 * (1 + r(j2, 2)), 0)
 def dE(y, months=range(1, 13)):
     return lg(mavg("try_per_usd_avg", y, months)[0], mavg("try_per_usd_avg", y - 1, months)[0])
 lagd = {y: dE(y - 1) - pi_tr(y) for y in fit_years}
-lagd["9M 2026"] = dE(2025) - pi_tr(2026, range(1, 10))
+lagd["9M 2026"] = lg(mavg("try_per_usd_avg", 2025, common(2025))[0], mavg("try_per_usd_avg", 2024, common(2024))[0]) - pi_tr(2026, range(1, 10))
 for k in (2016, 2019, 2023, 2024, "9M 2026"):
     put(f"ld_{str(k).replace('9M ', 'm')}", lagd[k], 1, True)
 put("ld_rmse", math.sqrt(st.mean((dreal[y] - lagd[y]) ** 2 for y in fit_years)), 1)
@@ -749,7 +750,9 @@ put("split_fall", fb, 2); put("split_fall_se", fbe, 2); put("split_rise", rb2, 2
 put("t26_mid", (r(rmean) + r(-(d9r + d9u))) / 2, 1, True)
 put("t26_mid_abs", -(r(rmean) + r(-(d9r + d9u))) / 2, 1)
 put("t26_sds", (r(rmean) - r(-(d9r + d9u))) / 2 / r(rsdv), 1)  # each forecast's distance from the line, in ordinary-year sds
-put("sep_needed", 4 * r(rsdv) - r(rmean) - r(d9u), 0)  # real rise needed for each forecast to sit two sds from the line
+put("sep_needed", 4 * r(rsdv) - r(rmean) - r(d9u), 1)
+put("sep_needed_25", 4 * r(rsdv) - r(rmean) - r(dus[2025]), 1)  # at 2025's US inflation
+put("four_sd", 4 * r(rsdv), 1)  # real rise needed for each forecast to sit two sds from the line
 # lira exposure in the company's terms (9M 2026)
 put("try_cost_bn", FACT["expenses_in_try_pct_9m2026"] / 100 * N["9M 2026"]["total_operating_expenses"] / 1000, 1)
 put("try_rev_bn", FACT["revenue_in_try_pct_9m2026"] / 100 * N["9M 2026"]["revenue"] / 1000, 1)
@@ -763,6 +766,33 @@ v["restated_2018"] = f"{RESTATED_EMP[2018][1]:,}"; v["first_2018"] = f"{RESTATED
 # unsigned copies for sentences that say "rose"
 for k in ("real_mean", "pand_act", "d9_real", "d9_rer", "dreal_2023"):
     assert v[k].startswith("+"); v[k + "_n"] = v[k][1:]
+# net debt as the statements define it; ten-percent move on the nine-month lira short
+NDS = {x["date"]: int(x["net_debt_usd_m"]) for x in csv.DictReader(open(os.path.join(DATA, "raw_net_debt_statements.csv")))}
+put("nds_2025", NDS["2025-12-31"] / 1000, 1); put("nds_2024", NDS["2024-12-31"] / 1000, 1)
+put("nds_x", NDS["2025-12-31"] / HF[("Income Statements", "EBITDA (EBIT + Depreciation)", "2025")], 1)
+put("bs_net_2025", (FACT["lease_obligations_2025_usd_m"] + FACT["bank_borrowings_2025_usd_m"] - FACT["cash_and_st_investments_2025_usd_m"]) / 1000, 1)
+put("ebitda_2025", HF[("Income Statements", "EBITDA (EBIT + Depreciation)", "2025")] / 1000, 2)
+assert HF[("Income Statements", "EBITDA (EBIT + Depreciation)", "2025")] == HF[("Income Statements", "EBITDA (EBIT + Depreciation)", "2024")]  # the workbook repeats 5,059
+put("short10", 0.1 * float(v["try_short_bn"]), 2)
+v["fact_fuel_hedge_2027_pct"] = str(int(FACT["fuel_hedge_2027_pct"]))
+# mean absolute misses, beside the root-mean-square ones
+put("ld_mae", st.mean(abs(dreal[y] - lagd[y]) for y in fit_years), 1); put("nr_mae", st.mean(abs(dreal[y] - rmean) for y in fit_years), 1)
+put("j_rev_pct", -100 * r(j2, 2), 0)
+# the test, rebuilt on the ten-year fit with this year's and last year's change (printed coefficients)
+(ja, _, _), _, jsd, _ = olsm([[1, dR[y], dR[y - 1]] for y in fit_years], [dreal[y] for y in fit_years])
+put("j_a", ja, 2, True); put("j_sd", jsd, 1)
+jf = lambda x, xl: r(ja, 2) + r(j1, 2) * r(x, 1) + r(j2, 2) * r(xl, 1)
+put("t6_claim", jf(d9r, dR[2025]), 1, True)
+put("t6_line", (r(jf(d9r, dR[2025])) + r(-(d9r + d9u))) / 2, 1, True)
+put("t6_line_abs", -(r(jf(d9r, dR[2025])) + r(-(d9r + d9u))) / 2, 1)
+put("t6_sds", (r(jf(d9r, dR[2025])) - r(-(d9r + d9u))) / 2 / r(jsd), 1)
+# real rise x needed (with last year's change equal to x, US inflation 3) for each forecast to sit two residual sds from the line:
+# claim - rival = ja + (j1 + 1) x + j2 x + us  >= 4 sd
+put("t6_need", (4 * r(jsd) - r(ja, 2) - 3.0) / (r(j1, 2) + 1 + r(j2, 2)), 1)
+# with 2022 in the fit (and all thirteen years), the same-year slope
+for tag, ys in (("w22", fit_years + [2022]), ("all", YEARS[1:])):
+    (_, bb_), (_, ee_), _, _ = olsm([[1, dR[y]] for y in ys], [dreal[y] for y in ys])
+    put(f"s_{tag}", bb_, 2); put(f"s_{tag}_se", ee_, 2)
 # ------------------------------------------------------------------ sparkline
 write_csv("chart_spark.csv", ["year", "pay_pct_of_revenue"], [[y, r(share[y]["personnel"], 2)] for y in YEARS])
 

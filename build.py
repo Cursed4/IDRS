@@ -218,7 +218,11 @@ def describe(piece, c, spec):
             def when(v):
                 # every period that shows the same rounded value: a tie at the shown precision is not one period
                 ts = [x for x, w in pts if fmt_num(w, f) == fmt_num(v, f)]
-                return f"in {ts[0]}" if len(ts) == 1 else f"in {len(ts)} periods from {ts[0]} to {ts[-1]}"
+                if len(ts) == 1:
+                    return f"in {ts[0]}"
+                if len(ts) <= 3:   # name each period ("in 2012 and 2022")
+                    return "in " + ", ".join(ts[:-1]) + " and " + ts[-1]
+                return f"in {len(ts)} periods from {ts[0]} to {ts[-1]}"
             parts.append(f"{s['name']}: {fmt_num(pts[0][1], f)} in {pts[0][0]}, {fmt_num(pts[-1][1], f)} in {pts[-1][0]}; "
                          f"lowest {fmt_num(lo[1], f)} {when(lo[1])}, highest {fmt_num(hi[1], f)} {when(hi[1])}.")
     return " ".join(parts)

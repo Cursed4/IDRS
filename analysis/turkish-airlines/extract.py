@@ -242,11 +242,12 @@ more = [
     ("lease_obligations_2025_usd_m", "14,886", 32, "PDF page 32, balance sheet, Lease Obligations, 2025"),
     ("lease_obligations_30sep2026_usd_m", "16,319", 32, "PDF page 32, Lease Obligations, 30.09.2026"),
     ("bank_borrowings_2025_usd_m", "2,918", 32, "PDF page 32, Bank Borrowings, 2025"),
+    ("fuel_hedge_2027_pct", "12%", 26, "PDF page 26, 'Effect of Hedging on Fuel Price': current fuel hedging levels, 2027: 12%"),
     ("cash_and_st_investments_2025_usd_m", "6,273", 32, "PDF page 32, Cash and Cash Eqv. & Short-Term Financial Investments, 2025"),
 ]
 for item, val, pg, where in more:
     assert val in IRP[pg - 1] or val.replace(".", "") in IRP[pg - 1], (item, val)
-    facts.append((item, int(val.replace(",", "")) if "." not in val else val, where))
+    facts.append((item, int(val.replace(",", "").replace("%", "")) if "." not in val else val, where))
 assert "Inflation-Currency Difference" in IRP[5] and "Expenses by Currency" in IRP[24] and "Lease Obligations" in IRP[31]
 with open(os.path.join(OUT, "facts_investor_presentation.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
@@ -366,3 +367,16 @@ with open(os.path.join(OUT, "raw_fx_sensitivity_2025.csv"), "w", newline="") as 
     for x in rows:
         w.writerow(x + ["final-31_12_2025-usd-ifrs-rapor_mzasiz.pdf, note 34 (b.4.1), page 86: monetary items at 31 December 2025 against the US dollar"])
 print("fx sensitivity", rows[0], rows[-1], "OCF 2024 first reported", ocf24_first)
+
+# ---- net debt as the statements define it (capital risk management note, 2025 statements)
+L = text("final-31_12_2025-usd-ifrs-rapor_mzasiz.pdf")
+k = next(i for i, l in enumerate(L) if l.strip().startswith("Net debt (A)"))
+assert "Lease liabilities" in " ".join(L[k - 6:k]) and "Capital risk management" in " ".join(L[k - 30:k])
+nd25, nd24 = [num(g) for g in re.findall(r"[\d,]+", L[k].split(")", 1)[1])][:2]
+with open(os.path.join(OUT, "raw_net_debt_statements.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["date", "net_debt_usd_m", "definition", "source"])
+    for d, x in (("2025-12-31", nd25), ("2024-12-31", nd24)):
+        w.writerow([d, x, "total debts (bank borrowings and other financial liabilities) plus lease liabilities, less cash, cash equivalents and time deposits over three months",
+                    "final-31_12_2025-usd-ifrs-rapor_mzasiz.pdf, note on capital risk management"])
+print("statements net debt", nd25, nd24)

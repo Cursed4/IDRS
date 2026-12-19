@@ -7,7 +7,7 @@
    "title": "Real lira pay rose in both periods; the lira's real fall hid it until 2022, and its rise since added {{v:q_fx}} log points to pay's share of revenue",
    "sub": "Contributions to the change in pay as a share of revenue, log points, fiscal 2019 to 2022 and 2022 to 2025; the parts are rounded and can differ from the total by 0.1. Pay's share = the lira's real rate × real lira pay × staff per seat-kilometre ÷ real revenue per seat-kilometre (revenue divided by US prices); a fall in real revenue per seat-kilometre counts as a rise.",
    "source": "Turkish Airlines, consolidated US$ IFRS financial statements for 2019, 2022 and 2025 (personnel expenses, revenue, average employees) and traffic workbooks (seat-kilometres); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
-   "alt": "Paired bar chart of contributions to the change in pay's share of Turkish Airlines' revenue. From 2019 to 2022: the lira's real rate {{v:q1_fx}}, real lira pay {{v:q1_real}}, staff per seat-kilometre {{v:q1_staff}}, lower real revenue per seat-kilometre {{v:q1_rrev}}, pay's share {{v:q1_tot}}. From 2022 to 2025: the lira's real rate {{v:q_fx}}, real lira pay {{v:q_real}}, staff per seat-kilometre {{v:q_staff}}, lower real revenue per seat-kilometre {{v:q_rrev}}, pay's share {{v:q_tot}}.",
+   "alt": "Paired bar chart of the contributions to the change in pay's share of Turkish Airlines' revenue, 2019 to 2022 and 2022 to 2025: the lira's real rate, real lira pay, staff per seat-kilometre and lower real revenue per seat-kilometre, with the total.",
    "file": "chart_lead.csv",
    "x": "part",
    "xm": "short",
@@ -86,7 +86,7 @@
    "title": "After the lira's real rises, real lira pay did not fall as the pre-2020 pattern predicted: 2024 to September 2026 add to {{v:act_sum}} against {{v:pred_sum}}",
    "sub": "Log points. For each period, the change in real lira pay per employee predicted by the pattern fitted on 2013 to 2019 (the previous year's real change of the lira times {{v:p_b}}, plus {{v:p_a}}), and the outturn. 2023 followed a real fall of the lira; 2024, 2025 and 9M 2026 followed real rises. 9M 2026 is the first nine months on a year earlier.",
    "source": "Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 and interim statements to 30 September 2026 (personnel expenses, average employees); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
-   "alt": "Paired bar chart of the pre-2020 pattern's prediction and the outturn for real lira pay per employee: 2023 {{v:o_p_2023}} and {{v:o_a_2023}}; 2024 {{v:o_p_2024}} and {{v:o_a_2024}}; 2025 {{v:o_p_2025}} and {{v:o_a_2025}}; first nine months of 2026 {{v:o_p_m2026}} and {{v:o_a_m2026}}. The three periods after real rises add to {{v:pred_sum}} predicted and {{v:act_sum}} in outturn.",
+   "alt": "Paired bar chart of the pre-2020 pattern's prediction and the outturn for real lira pay per employee in 2023, 2024, 2025 and the first nine months of 2026. The three periods after real rises add to {{v:pred_sum}} predicted and {{v:act_sum}} in outturn.",
    "file": "chart_lag.csv",
    "x": "period",
    "series": [
@@ -112,7 +112,7 @@
    "source": "Turkish Airlines, investor presentation 3Q 2026, slide 16. Fetched 19 Dec 2026.",
    "alt": "Bar chart of ex-fuel cost per seat-kilometre in US cents, 2019 and latest twelve months: Turkish Airlines {{v:thy_cask19}} and {{v:thy_casklt}}; IAG 5.4 and 7.3; United 6.5 and 8.2; Air France-KLM 6.9 and 8.6; Delta 7.2 and 11.0; Lufthansa Group 9.5 and 12.1.",
    "file": "chart_peers.csv",
-   "x": "airline",
+   "x": "label",
    "series": [
     {
      "col": "exfuel_cask_2019_us_cents",
@@ -248,6 +248,11 @@
    "file": "raw_cash_flow_first_reported.csv",
    "label": "2024 operating cash flow as first reported",
    "note": "CSV"
+  },
+  {
+   "file": "raw_net_debt_statements.csv",
+   "label": "Net debt as the statements define it",
+   "note": "2024 and 2025, CSV"
   }
  ]
 }
