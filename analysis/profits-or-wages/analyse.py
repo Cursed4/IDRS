@@ -253,7 +253,22 @@ big = [s for s in SECTIONS if max(abs(c1[s]), abs(c2[s])) >= 0.045]
 small = [s for s in SECTIONS if s not in big]
 g1 = {s: c1[s] for s in big}; g1["OTHER"] = sum(c1[s] for s in small)
 g2 = {s: c2[s] for s in big}; g2["OTHER"] = sum(c2[s] for s in small)
-d1 = lr_round(g1, list(g1)); d2 = lr_round(g2, list(g2))
+def split_round(g):
+    """Energy's shown value is the rounded total less the rounded total without energy, so that "total less
+    energy" read off the chart equals the unrounded ex-energy sum rounded once; the rest by largest remainder."""
+    tot = sum(g.values())
+    out = {"D": rnd(tot, 2) - rnd(tot - g["D"], 2)}
+    rest = {k: v for k, v in g.items() if k != "D"}
+    m = 100
+    target = round(rnd(tot - g["D"], 2) * m)
+    fl = {k: math.floor(v * m) for k, v in rest.items()}
+    for k in sorted(rest, key=lambda k: -(rest[k] * m - fl[k]))[:target - sum(fl.values())]:
+        fl[k] += 1
+    out.update({k: fl[k] / m for k in rest})
+    return out
+
+
+d1 = split_round(g1); d2 = split_round(g2)
 order = sorted(big, key=lambda s: (-d2[s], -d1[s]))
 rows = []
 for s in order:
@@ -294,8 +309,9 @@ for s in SECTIONS:
     for y in [2019, 2021, 2022, 2023, 2025]:
         V[f"m_{s}_{y}"] = fmt(margin("EA20", s, y), 2)
 # without energy: the shown total less energy's shown contribution (weights not rescaled)
-V["noD_19_22"] = fmt(rnd(s1, 2) - d1["D"], 2, plus=True)
-V["noD_22_23"] = fmt(rnd(s2, 2) - d2["D"], 2, plus=True)
+V["noD_19_22"] = fmt(rnd(s1 - c1["D"], 2), 2, plus=True)
+V["noD_22_23"] = fmt(rnd(s2 - c2["D"], 2), 2, plus=True)
+assert abs(rnd(s1, 2) - d1["D"] - rnd(s1 - c1["D"], 2)) < 1e-9 and abs(rnd(s2, 2) - d2["D"] - rnd(s2 - c2["D"], 2)) < 1e-9
 V["noD_19_25"] = fmt(rnd(s4 - c4["D"], 2), 2, plus=True)
 # market sectors: without real estate, public services and households as employers, reweighted to their output
 drop = ("L", "O", "P", "Q", "T")
@@ -564,8 +580,12 @@ V2["resid_sd"] = fmt(math.sqrt(sum((c - (b[0] + b[1] * i + b[2] * l)) ** 2 for c
 # years chart
 rows = []
 for y, ch, imp in hist:
-    rows.append([y, f"'{str(y)[2:]}", f"{ch:.2f}"])
-write("chart_years.csv", ["year", "short", "within_industry_margin_change_pp"], rows)
+    rows.append([y, f"{ch:.2f}", f"{HX[y]:.2f}"])
+write("chart_years.csv", ["year", "within_industry_margin_change_pp", "without_energy_contribution_pp"], rows)
+V["tx_min_year"] = str(min(HX, key=HX.get))
+V["tx_min"] = fmt(rnd(min(HX.values()), 2), 2, plus=True)
+V["tx_max_year"] = str(max(HX, key=HX.get))
+V["tx_max"] = fmt(rnd(max(HX.values()), 2), 2, plus=True)
 V.update(V2)
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
@@ -637,7 +657,7 @@ for y in range(FIRST, LAST + 1):
     rows.append([y, f"{rnd(N / P * 100, 2):.2f}", f"{rnd((PI - N) / P * 100, 2):.2f}"])
     if y in (2019, 2021, 2022, 2023, 2025):
         V5[f"net_{y}"] = fmt(rnd(N / P * 100, 2), 2)
-        V5[f"cfc_{y}"] = fmt(rnd((PI - N) / P * 100, 2), 2)
+        V5[f"cfc_{y}"] = fmt(rnd(PI / P * 100, 2) - rnd(N / P * 100, 2), 2)   # gross less net, as shown
 write("table_net.csv", ["year", "net_profits_pct_of_output", "consumption_of_fixed_capital_pct_of_output"], rows)
 NET = {int(r[0]): float(r[1]) for r in rows}
 V5["d_net_2019_2022"] = fmt(rnd(NET[2022] - NET[2019], 2), 2, plus=True)
@@ -685,5 +705,115 @@ with open(OUT, "w") as f:
 
 # ---------------------------------------------------------------- 11. sums of displayed parts
 V["a_sumparts_2022"] = fmt(sum(rnd(ANN[2022][k], 2) for k in ["labour", "profits", "taxes"]), 2)
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+
+# ---------------------------------------------------------------- 12. 2019 to 2023, and refining by country
+c3 = within("EA20", B0, 2023, wy=B0)
+V["within_19_23"] = fmt(rnd(sum(c3.values()), 2), 2, plus=True)
+V["noD_19_23"] = fmt(rnd(sum(c3.values()) - c3["D"], 2), 2, plus=True)
+V["within_adj_2019_2023"] = fmt(rnd(sum(within("EA20", B0, 2023, wy=B0, adj=True).values()), 2), 2, plus=True)
+rob23 = [r for r in csv.reader(open(os.path.join(DATA, "table_robustness.csv")))][1:]
+V["rob_2023_pos_n"] = str(sum(1 for r in rob23 if float(r[3]) > 0))
+for g in COUNTRIES[1:]:
+    for y in [2019, 2022, 2023]:
+        try:
+            V[f"m_{g}_C19_{y}"] = fmt(margin(g, "C19", y), 1)
+        except KeyError:
+            V[f"m_{g}_C19_{y}"] = "n/a"
+V["c19_ea20_published"] = "yes" if "2022" in A.get(("EA20", "C19", "P1"), {}) else "no"
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+
+# ---------------------------------------------------------------- 13. v3: measures, benchmark, subsidies, composition
+def mg(geo, s, y, pre=False, adj=False):
+    """Margin on sales: profits after (default) or before other taxes less subsidies on production, with or
+    without an imputed wage for the self-employed."""
+    a = acc(geo, s, y)
+    pi = a["PI"] + (a["TX"] if pre else 0.0)
+    if adj:
+        pi -= imputed_self(geo, s, y)
+    return pi / a["P1"] * 100
+
+
+def wchange(y0, y1, drop=(), wy=None, **k):
+    wy = y0 if wy is None else wy
+    secs = [s for s in SECTIONS if s not in drop]
+    W = sum(acc("EA20", s, wy)["P1"] for s in secs)
+    return sum(acc("EA20", s, wy)["P1"] / W * (mg("EA20", s, y1, **k) - mg("EA20", s, y0, **k)) for s in secs)
+
+
+MEAS = [("after", False, False, "After production subsidies and taxes (headline)"),
+        ("after_imputed", False, True, "After subsidies, self-employed pay imputed"),
+        ("before", True, False, "Before production subsidies and taxes"),
+        ("before_imputed", True, True, "Before subsidies, self-employed pay imputed")]
+SCOPES = [("all", (), "All industries"), ("no_energy", ("D",), "Without energy"),
+          ("market_no_energy", ("D", "L", "O", "P", "Q", "T"), "Market industries without energy")]
+rows, allv = [], {2022: [], 2023: [], 2025: []}
+for mk, pre, adj, mname in MEAS:
+    for sk, drop, sname in SCOPES:
+        vals = {y: rnd(wchange(B0, y, drop, pre=pre, adj=adj), 2) for y in (2022, 2023, 2025)}
+        for y in vals:
+            allv[y].append(vals[y])
+        rows.append([mname, sname] + [f"{vals[y]:.2f}" for y in (2022, 2023, 2025)])
+        V[f"mx_{mk}_{sk}_22"] = fmt(vals[2022], 2, plus=True)
+        V[f"mx_{mk}_{sk}_23"] = fmt(vals[2023], 2, plus=True)
+        V[f"mx_{mk}_{sk}_25"] = fmt(vals[2025], 2, plus=True)
+write("table_measures.csv", ["measure", "industries", "change_2019_to_2022_pp", "change_2019_to_2023_pp",
+                             "change_2019_to_2025_pp"], rows)
+V["mx_n"] = str(len(rows))
+for y in allv:
+    V[f"mx_min_{y}"] = fmt(min(allv[y]), 2, plus=True)
+    V[f"mx_max_{y}"] = fmt(max(allv[y]), 2, plus=True)
+    V[f"mx_pos_{y}"] = str(sum(1 for v in allv[y] if v > 0))
+srt = sorted(allv[2022])
+V["mx_median_2022"] = fmt((srt[5] + srt[6]) / 2, 2, plus=True)
+# constant-margin benchmark: profits' share of value added if every section kept its 2019 margin on sales
+rows = []
+BM = {}
+for y in range(2015, LAST + 1):
+    num = sum(margin("EA20", s, B0) / 100 * acc("EA20", s, y)["P1"] for s in SECTIONS)
+    va = sum(acc("EA20", s, y)["VA"] for s in SECTIONS)
+    BM[y] = rnd(num / va * 100, 2)
+    rows.append([y, f"{rnd(SH[y]['profit_va'] - SH[B0]['profit_va'], 2):.2f}", f"{rnd(BM[y] - SH[B0]['profit_va'], 2):.2f}",
+                 f"{SH[y]['profit_va']:.2f}", f"{BM[y]:.2f}"])
+write("chart_benchmark.csv", ["year", "actual_change_since_2019_pp", "constant_2019_margins_change_since_2019_pp",
+                              "actual_profit_share_of_value_added_pct", "constant_2019_margins_profit_share_pct"], rows)
+for y in (2021, 2022, 2023, 2025):
+    V[f"bm_{y}"] = fmt(BM[y], 2)
+    V[f"bm_d_{y}"] = fmt(rnd(BM[y] - SH[B0]["profit_va"], 2), 2, plus=True)
+    V[f"bm_gap_{y}"] = fmt(rnd(SH[y]["profit_va"] - BM[y], 2), 2, plus=True)
+# energy: other taxes less subsidies on production as a share of its output
+for g in ("EA20", "DE", "FR"):
+    for y in (2019, 2022):
+        a = acc(g, "D", y)
+        V[f"tx_D_{g}_{y}"] = fmt(a["TX"] / a["P1"] * 100, 2)
+        V[f"pre_D_{g}_{y}"] = fmt(mg(g, "D", y, pre=True), 2)
+V["c1922_D_pre"] = fmt(rnd(within("EA20", B0, 2022)["D"] + 0, 2), 2, plus=True)
+_sD = acc("EA20", "D", B0)["P1"] / sum(acc("EA20", x, B0)["P1"] for x in SECTIONS)
+V["c1922_D_pre"] = fmt(rnd(_sD * (mg("EA20", "D", 2022, pre=True) - mg("EA20", "D", B0, pre=True)), 2), 2, plus=True)
+# composition: between-industry part of the 2019-22 change, by section (exact: sum of m1 * change in weight)
+P0 = sum(acc("EA20", s, B0)["P1"] for s in SECTIONS)
+P2_ = sum(acc("EA20", s, 2022)["P1"] for s in SECTIONS)
+btw = {s: margin("EA20", s, 2022) * (acc("EA20", s, 2022)["P1"] / P2_ - acc("EA20", s, B0)["P1"] / P0) for s in SECTIONS}
+V["btw_total"] = fmt(rnd(sum(btw.values()), 2), 2, plus=True)
+V["btw_L"] = fmt(rnd(btw["L"], 2), 2, plus=True)
+V["w_L_2019"] = fmt(acc("EA20", "L", B0)["P1"] / P0 * 100, 2)
+V["w_L_2022"] = fmt(acc("EA20", "L", 2022)["P1"] / P2_ * 100, 2)
+# headline test at 0.30 on the whole-economy series
+T3 = 0.30
+V["t3"] = fmt(T3, 2)
+V["t3_n_above"] = str(sum(1 for y, ch, _ in hist if ch >= T3))
+V["t3_years"] = ", ".join(str(y) for y, ch, _ in hist if ch >= T3)
+V["t3_imp2_n_above"] = str(sum(1 for y, ch, imp in hist if imp is not None and imp >= 2.0 and ch >= T3))
+V["imp2_max_all"] = fmt(rnd(max(ch for y, ch, imp in hist if imp is not None and imp >= 2.0), 2), 2, plus=True)
+V["imp2_max_all_year"] = str(max(((y, ch) for y, ch, imp in hist if imp is not None and imp >= 2.0), key=lambda t: t[1])[0])
+V["pred_sd_ratio"] = fmt((T3 - (b[0] + b[1] * imp26 + b[2] * ANN[2025]["imports"])) / math.sqrt(sum((c - (b[0] + b[1] * i + b[2] * l)) ** 2 for c, i, l in xs) / (n - 3)), 1)
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+V["btw_L_abs"] = V["btw_L"].lstrip("+\u2212")
+V["t3_years_and"] = " and ".join(V["t3_years"].split(", "))
+V["tx_2021"] = fmt(rnd(HX[2021], 2), 2, plus=True)
+V["va_out_2022"] = fmt(rnd(100 - SH[2022]["inputs"], 2), 2)
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)

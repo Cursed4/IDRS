@@ -34,9 +34,11 @@
     {
      "from": "2019",
      "to": "2022",
-     "figLabel": "inputs",
-     "fig": "{{v:d_inputs_2019_2022}} pts",
-     "label": "2019 to 2022"
+     "figLabel": "2019 to 2022",
+     "fig": "inputs {{v:d_inputs_2019_2022}}, labour {{v:d_labour_2019_2022}}, profits {{v:d_profits_2019_2022}}",
+     "figShort": "{{v:d_inputs_2019_2022}}, {{v:d_labour_2019_2022}}, {{v:d_profits_2019_2022}}",
+     "label": "points of output",
+     "labelShort": "inputs, labour, profits"
     }
    ]
   },
@@ -44,23 +46,23 @@
    "id": "deflator",
    "type": "line",
    "title": "Counted per unit of real output, profits supplied about half the rise in domestic prices in 2022 and 2023, and again in the third quarter of 2026",
-   "sub": "Contributions to the year-on-year change in the euro area’s GDP deflator, percentage points: compensation of employees, gross operating surplus and mixed income, and taxes less subsidies on production and imports, each per unit of real GDP. The three add up to the deflator’s change. Quarterly, seasonally adjusted, 2019 Q1 to {{v:lastq}}.",
+   "sub": "The euro area’s GDP deflator, % change on a year earlier, and the contributions of profits (gross operating surplus and mixed income) and of labour costs (compensation of employees), percentage points, each per unit of real GDP. The third part, taxes less subsidies on production and imports, is not drawn ({{v:q_taxes_2026Q3}} in {{v:lastq}}); with it the parts add up to the deflator’s change. Quarterly, seasonally adjusted, 2019 Q1 to {{v:lastq}}.",
    "source": "Eurostat, quarterly national accounts (namq_10_gdp: B1GQ, D1, B2A3G, D2X3; current prices and chain-linked volumes, SCA), euro area (EA20); IDRS calculations. Read 19 Dec 2026.",
-   "alt": "Line chart of the contributions of labour costs, profits and taxes to the euro-area GDP deflator’s yearly change, 2019 to 2026.",
+   "alt": "Line chart of the euro-area GDP deflator’s yearly change and the contributions of profits and labour costs, 2019 to 2026.",
    "file": "chart_deflator.csv",
    "x": "quarter",
    "series": [
     {
-     "col": "labour_costs_pp",
-     "name": "Labour costs"
+     "col": "gdp_deflator_pct",
+     "name": "GDP deflator"
     },
     {
      "col": "profits_pp",
      "name": "Profits"
     },
     {
-     "col": "taxes_pp",
-     "name": "Taxes"
+     "col": "labour_costs_pp",
+     "name": "Labour costs"
     }
    ],
    "yfmt": {
@@ -70,10 +72,36 @@
    "ybase": 0
   },
   {
+   "id": "benchmark",
+   "type": "line",
+   "title": "Had every industry kept its 2019 margin on sales, profits’ share of value added would have risen more in 2022 than it did",
+   "sub": "Profits’ share of the euro area’s gross value added, change since 2019, percentage points: actual, and with each of the 20 industries’ margin on sales held at its 2019 value while its output and value added take their actual values. Annual, 2015 to 2025.",
+   "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries; IDRS calculations. Read 19 Dec 2026.",
+   "alt": "Line chart of the change since 2019 in profits’ share of euro-area value added, actual and at constant 2019 margins, 2015 to 2025.",
+   "file": "chart_benchmark.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "actual_change_since_2019_pp",
+     "name": "Actual"
+    },
+    {
+     "col": "constant_2019_margins_change_since_2019_pp",
+     "name": "At 2019 margins"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0
+  },
+  {
    "id": "industries",
    "type": "bar",
    "title": "Margins narrowed or held in most industries to 2022, then widened in 2023, mostly in energy, real estate and manufacturing",
-   "sub": "Each industry’s contribution to the change in the euro area’s margin on sales (profits as a share of output), percentage points, with industries’ shares of output held at the starting year’s values: 2019 to 2022 (2019 weights) and 2022 to 2023 (2022 weights). The contributions are rounded so that they add up to the totals, {{v:within_19_22}} and {{v:within_22_23}}. NACE sections; the {{v:small_n}} with no contribution of 0.05 points or more are summed (listed in the source note).",
+   "sub": "Each industry’s contribution to the change in the euro area’s margin on sales (profits after production subsidies and taxes, as a share of output), percentage points, with industries’ shares of output held at the starting year’s values: 2019 to 2022 (2019 weights) and 2022 to 2023 (2022 weights). Rounded so that they add up to the totals, {{v:within_19_22}} and {{v:within_22_23}}, and so that the total less energy equals the figure without energy. The {{v:small_n}} industries with no contribution of 0.045 points or more are summed (listed in the source note).",
    "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries; IDRS calculations. Read 19 Dec 2026. Summed as “other”: {{v:small_names}}.",
    "alt": "Bar chart of each industry’s contribution to the change in the euro-area margin on sales, 2019 to 2022 and 2022 to 2023.",
    "file": "chart_industries.csv",
@@ -98,10 +126,10 @@
   {
    "id": "years",
    "type": "bar",
-   "title": "Over {{v:test_n_hist}} years the euro area’s margin on sales narrowed most in 2022 and widened most in 2023",
-   "sub": "Change in the margin on sales on the year before, within industries (each industry’s share of output held at the previous year’s value), percentage points, 2000 to 2025. 2022 ({{v:hist_2022}}) and 2023 ({{v:hist_2023}}) in ink. The 2022 change is measured from 2021, when subsidies on production were high; from 2019 the fall to 2022 is {{v:within_19_22}}.",
+   "title": "Over {{v:test_n_hist}} years the margin on sales within industries rose by {{v:t3}} points or more only twice, in {{v:t3_years_and}}",
+   "sub": "Yearly change in the euro area’s margin on sales within industries (each industry’s share of output held at the previous year’s value; profits after production subsidies and taxes), percentage points, 2000 to 2025. 2015 and 2023, the years at or above the 2026 test’s line of +{{v:t3}}, in ink. The 2022 change ({{v:hist_2022}}) is measured from 2021, when production subsidies were high.",
    "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries, NACE sections A to T; IDRS calculations. Read 19 Dec 2026.",
-   "alt": "Bar chart of the yearly change in the euro-area margin on sales, 2000 to 2025.",
+   "alt": "Bar chart of the yearly change in the euro-area margin on sales within industries, 2000 to 2025.",
    "file": "chart_years.csv",
    "x": "year",
    "series": [
@@ -116,7 +144,7 @@
     "plus": true
    },
    "highlight": [
-    22,
+    15,
     23
    ]
   }
@@ -156,6 +184,16 @@
    "file": "table_unit_costs.csv",
    "label": "Unit labour costs, unit profits and unit taxes, annual growth",
    "note": "2000 to 2025, CSV"
+  },
+  {
+   "file": "table_measures.csv",
+   "label": "Margin changes under 12 measures (subsidies, self-employed pay, industries)",
+   "note": "2019 to 2022, 2023, 2025, CSV"
+  },
+  {
+   "file": "chart_benchmark.csv",
+   "label": "Profits’ share of value added: actual and at constant 2019 margins",
+   "note": "2010 to 2025, CSV"
   },
   {
    "file": "table_industries.csv",

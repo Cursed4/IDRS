@@ -1,16 +1,16 @@
 ---
 title: Did profits or wages drive euro-area inflation?
 topic: Inflation
-standfirst: Profits, counted per unit of output. But firms did not price above their costs: outside energy, their margin on sales held in 2022 while dearer inputs took a bigger slice of every euro. Profits came through the shock far better than wages, without margins widening.
-summary: From 2019 to 2022 inputs’ share of euro-area sales rose {{v:d_inputs_2019_2022_abs}} points; labour’s share fell {{v:d_labour_2019_2022_abs}} and the margin on sales {{v:d_profits_2019_2022_abs}}, to its lowest in the series from {{v:first_year}}; outside energy, margins within industries were unchanged ({{v:noD_19_22}} points).
-description: Eurostat’s national accounts by industry show that euro-area firms’ margin on sales fell to its lowest since the series began in 1999 in 2022, and held outside energy, even as profits’ share of value added rose: dearer inputs squeezed labour’s share of sales far more than profits’.
-claim: Outside energy, euro-area firms pass a rise in input costs on in proportion and no more, so their margin on sales holds while wages fall behind. On that reading, 2026’s rise in profits per unit of output will not show up as wider margins outside energy.
-evidence: Margin on sales: **{{v:profits_2019}}%** in 2019, **{{v:profits_2022}}%** in 2022, the lowest since {{v:first_year}}; within industries **{{v:within_19_22}} points**, of which energy **{{v:c1922_D}}**. Inputs’ share of sales **{{v:d_inputs_2019_2022}}**; labour’s **{{v:d_labour_2019_2022}}**, profits’ **{{v:d_profits_2019_2022}}** (**−{{v:prop_labour}}** and **−{{v:prop_profits}}** if shared in proportion to value added).
-objection: Passing costs on in proportion is what “sellers’ inflation” means: profits kept pace with prices while wages fell behind, and profits’ share of value added rose **{{v:d_profit_va_2019_2022_abs}} points**. And outside energy, margins widened in 2023 (**{{v:noD_22_23}}**).
-reply: On how income was split, agreed: profits were protected and wages were not. What did not happen is pricing above total costs: the markup over costs was {{v:markup_2019}}% in 2019 and {{v:markup_2022}}% in 2022. The 2023 rise came as import prices fell and was gone by 2025.
-disproof: Eurostat’s first annual accounts by industry for 2026 (due during 2027) show the margin on sales outside energy up **{{v:tx_thresh}} points or more** on 2025 (previous-year weights): seen in {{v:tx_n_above}} of {{v:test_n_hist}} years since 2000, and in {{v:tx_imp2_above_n}} of the {{v:tx_imp2_n}} years when import prices rose 2% or more.
-disproof_short: The 2026 annual accounts by industry (due 2027) showing the euro-area margin on sales outside energy up 0.20 points or more on 2025.
-questions: Did greedflation happen in the euro area? | Why did profits rise in 2022 if margins fell?
+standfirst: Counted per unit of output, profits supplied half the rise in domestic prices in 2022. But firms’ margins on sales moved by tenths of a point while dearer inputs took nearly three points more of every hundred euros of sales. Profits’ bigger share came from that arithmetic and from wages falling behind, not from wider margins.
+summary: From 2019 to 2022 inputs’ share of euro-area sales rose {{v:d_inputs_2019_2022_abs}} points and labour’s fell {{v:d_labour_2019_2022_abs}}; margins within industries changed by {{v:mx_min_2022}} to {{v:mx_max_2022}} points across 12 measures, and widened a little in 2023 before falling back by 2025.
+description: Eurostat’s national accounts by industry show that euro-area firms’ margins on sales barely changed in the 2022 cost shock while inputs took 2.87 points more of sales; profits’ rising share of value added was the arithmetic of dearer inputs and lagging wages. Margins widened modestly in 2023 and were back by 2025.
+claim: In the euro area’s cost shock, firms’ margins on sales moved by tenths of a point while inputs took {{v:d_inputs_2019_2022_abs}} points more of sales: profits’ bigger share of value added came from dearer inputs and lagging wages, not wider margins. 2026’s rise in profits per unit of output will likewise not lift margins {{v:t3}} points or more above 2025.
+evidence: Margin on sales within industries, 2019 to 2022: **{{v:mx_min_2022}} to {{v:mx_max_2022}} points** across 12 measures (median **{{v:mx_median_2022}}**). Had every industry kept its 2019 margin, profits’ share of value added would have risen **{{v:bm_d_2022}} points**; it rose **{{v:d_profit_va_2019_2022}}**. Yet profits supplied **{{v:a_profits_2022}}** of the GDP deflator’s **{{v:a_deflator_2022}}%** rise in 2022.
+objection: Margins did widen, just not at the peak: by 2023 every one of the 12 measures was up on 2019, by **{{v:mx_min_2023}} to {{v:mx_max_2023}} points**, and in market industries with self-employed pay imputed the rise had come by 2022 ({{v:mx_after_imputed_market_no_energy_22}}).
+reply: A widening of a few tenths of a point of sales, against an input shock of {{v:d_inputs_2019_2022_abs}} points, came after costs peaked and was gone by 2025: {{v:mx_min_2025}} to {{v:mx_max_2025}} points against 2019.
+disproof: Eurostat’s first annual accounts by industry for 2026 (due during 2027) show the margin on sales within industries up **{{v:t3}} points or more** on 2025 (headline measure, previous-year weights): seen in {{v:t3_n_above}} of {{v:test_n_hist}} years since 2000 ({{v:t3_years}}) and in none of the {{v:tx_imp2_n}} years when import prices rose 2% or more.
+disproof_short: The 2026 annual accounts by industry (due 2027) showing the euro-area margin on sales within industries up 0.30 points or more on 2025.
+questions: Did greedflation happen in the euro area? | Why did profits rise in 2022 if margins did not?
 status: draft
 published: 2026-12-19
 run: 52
@@ -18,53 +18,71 @@ run: 52
 
 ## The short answer
 
-Counted the usual way, per unit of real output, profits supplied about half the rise in the euro area’s domestic prices in 2022 and 2023. The GDP deflator, the price of what the economy itself produces, rose {{v:a_deflator_2022}}% in 2022; profits contributed {{v:a_profits_2022}} points, labour costs {{v:a_labour_2022}} and taxes {{v:a_taxes_2022}} (the parts are rounded and add up to {{v:a_sumparts_2022}}). In the {{v:lastq_words}} profits again supplied {{v:q_profits_2026Q3}} of {{v:q_deflator_2026Q3}} points.
+Counted the usual way, per unit of real output, profits supplied about half the rise in the euro area’s domestic prices in 2022 and 2023. The GDP deflator, the price of what the economy itself produces, rose {{v:a_deflator_2022}}% in 2022; profits contributed {{v:a_profits_2022}} points, labour costs {{v:a_labour_2022}} and taxes {{v:a_taxes_2022}} (the rounded parts add up to {{v:a_sumparts_2022}}). In the {{v:lastq_words}} profits again supplied {{v:q_profits_2026Q3}} of {{v:q_deflator_2026Q3}} points.
 
-But a firm’s profit per unit of output can rise without its margin rising. Measured against whole sales, the picture changes. From 2019 to 2022, intermediate inputs (energy, materials, bought-in services) took {{v:d_inputs_2019_2022_abs}} points more of every hundred euros of output. Labour’s share fell {{v:d_labour_2019_2022_abs}} points and profits’ share, the margin on sales, {{v:d_profits_2019_2022_abs}}, to {{v:profits_2022}}%, the lowest in the series from {{v:first_year}}. Within industries the margin fell {{v:within_19_22_abs}} points, almost all of it in energy; elsewhere it held.
+That count cannot tell a firm that raised its margin from one that kept its margin on a bigger bill. Measured against whole sales, the shock looks different. From 2019 to 2022, intermediate inputs (energy, materials, bought-in services) took {{v:d_inputs_2019_2022_abs}} points more of every hundred euros of output. Labour’s share fell {{v:d_labour_2019_2022_abs}} points. Firms’ margins, industry by industry, moved between {{v:mx_min_2022}} and {{v:mx_max_2022}} points depending on how profit is measured. Had every industry simply kept its 2019 margin, profits’ share of value added would have risen more than it did.
 
-So the answer depends on the question. Did firms price above their costs? Outside energy, no. Did profits do better than wages? Yes, clearly: had the squeeze been shared in proportion to each one’s part of value added, labour would have lost {{v:prop_labour}} points of sales and profits {{v:prop_profits}}; labour lost {{v:d_labour_2019_2022_abs}} and profits {{v:d_profits_2019_2022_abs}}.
+So profits did far better than wages, but not by widening margins. Margins did widen a little in 2023, after costs peaked, and were back near their 2019 level by 2025.
 
 ## Background
 
-A firm’s sales pay for four things: its inputs, its staff, taxes on production, and what is left, its gross profit. Value added is sales less inputs. When inputs get dearer and a firm keeps the same percentage markup over all its costs, its profit rises in euros and its margin on sales stays the same: with a markup μ over costs, the margin on sales is μ ÷ (1 + μ). Its share of value added rises, though, because value added has become a smaller part of sales.
+A firm’s sales pay for its inputs, its staff, taxes on production (less subsidies), and what is left, its gross profit. Value added is sales less inputs. In 2019 every 100 euros of euro-area output paid {{v:inputs_2019}} for inputs, {{v:labour_2019}} for labour and {{v:taxes_2019}} in net production taxes, leaving {{v:profits_2019}} of profit: {{v:profit_va_2019}}% of value added. In 2022 the same 100 euros paid {{v:inputs_2022}}, {{v:labour_2022}} and {{v:taxes_2022}}, leaving {{v:profits_2022}}. Profit took less of each euro of sales, yet {{v:profit_va_2022}}% of value added, because value added had shrunk to {{v:va_out_2022}} of the 100.
 
-That matters for the usual test. The standard split of the GDP deflator into labour costs, profits and taxes per unit of output runs on value added. It is exact arithmetic, but it cannot tell a firm that raised its markup from one that kept its markup on a bigger bill. The margin on sales can. The value-added split answers a different question: how income was divided between profits and wages.
+That is why the standard split of the GDP deflator, which runs on value added, can show profits “leading” inflation with no change in margins. The margin on sales separates the two. In national-accounts terms, profit here is gross operating surplus plus the mixed income of the self-employed, sales are output at basic prices (what producers receive), and a within-industry change holds each industry’s share of output fixed so that a shift between industries does not count.
 
 ## Data and method
 
 All figures come from Eurostat’s national accounts, downloaded on 19 December 2026 and saved as CSV files on this site.
 
-- **Annual accounts by industry** (nama_10_a64), 1999 to 2025, current prices, for the 20 euro countries and for Germany, France, Italy, Spain and the Netherlands: output (P1), intermediate consumption (P2), gross value added (B1G), compensation of employees (D1, wages and employers’ social contributions), other taxes less subsidies on production (D29X39) and net operating surplus and mixed income (B2A3N). Profits are value added less compensation less those taxes: gross operating surplus plus the mixed income of the self-employed. The margin on sales is profits over output. The 20 NACE sections add up to the published total in every year.
-- **Quarterly national accounts** (namq_10_gdp), seasonally adjusted, to {{v:lastq}}: GDP, compensation, gross operating surplus and mixed income, and taxes less subsidies on production and imports, at current prices, real GDP and the import deflator. Each income per unit of real GDP gives the deflator split.
-- **Within industries.** A fall in the margin could come from output shifting towards low-margin industries, energy above all in 2022. So each industry’s share of output is held at the starting year’s value and the changes in each industry’s own margin are added up. 2019 to 2022 uses 2019 weights; single years use the previous year’s. Totals are summed unrounded and rounded once.
-- **Self-employed pay.** Mixed income is partly a wage. As a check, an imputed wage is subtracted: the number of self-employed times compensation per employee in the same industry (nama_10_a64_e).
-- **Base year.** The comparison starts in 2019, not 2021. In 2020 and 2021 subsidies on production, such as pandemic wage support, ran far above normal (net production taxes fell from {{v:taxes_2019}}% of output to {{v:taxes_2021}}%), which swelled operating surplus; their end in 2022 would count as a fall in margins from 2021 ({{v:within_21_22}} points within industries). Other base years give the same sign: in {{v:rob_2022_neg_n}} of {{v:rob_n}} combinations of base year (2015 to 2019) and measure (gross, net, self-employed pay imputed), the margin within industries was lower in 2022.
+- **Annual accounts by industry** (nama_10_a64), 1999 to 2025, current prices, for the 20 euro countries and for Germany, France, Italy, Spain and the Netherlands: output, intermediate consumption, gross value added, compensation of employees (wages and employers’ contributions), other taxes less subsidies on production, and net operating surplus. The 20 NACE sections add up to the published total in every year.
+- **Quarterly national accounts** (namq_10_gdp), seasonally adjusted, to {{v:lastq}}, for the deflator split and import prices.
+- **Twelve measures.** The headline margin is profit after other taxes and subsidies on production, over output. Because subsidies swung sharply in 2020–22, the same change is also computed before them; with an imputed wage for the self-employed (their number times pay per employee in the same industry); and for all industries, without energy, and for market industries without energy (leaving out real estate, the public services and households as employers, reweighted).
+- **Weights.** 2019 to a later year uses 2019 output weights; single years use the previous year’s. Totals are summed unrounded and rounded once.
+- **Base year.** 2019, before pandemic support: in 2021 net production taxes were {{v:taxes_2021}}% of output against {{v:taxes_2019}}% in 2019, which swelled operating surplus.
 
 ## Findings
 
 {{chart:deflator}}
 
-**On value added, profits led.** The deflator rose {{v:a_deflator_2022}}% in 2022 and {{v:a_deflator_2023}}% in 2023. Profits per unit of real output rose {{v:g_upr_2022}}% and {{v:g_upr_2023}}%; labour costs per unit {{v:g_ulc_2022}}% and {{v:g_ulc_2023}}%. Profits’ share of value added rose from {{v:profit_va_2019}}% in 2019 to {{v:profit_va_2022}}% in 2022, though most of that came by 2021 ({{v:profit_va_2021}}%), when subsidies were high. By 2025 it was {{v:profit_va_2025}}%.
+**On value added, profits led.** The deflator rose {{v:a_deflator_2022}}% in 2022 and {{v:a_deflator_2023}}% in 2023. Profits per unit of real output rose {{v:g_upr_2022}}% and {{v:g_upr_2023}}%; labour costs per unit {{v:g_ulc_2022}}% and {{v:g_ulc_2023}}%. Profits’ share of value added went from {{v:profit_va_2019}}% in 2019 to {{v:profit_va_2022}}% in 2022.
 
-**On sales, they did not.** The lead chart shows it. Between 2019 and 2022 inputs’ share of output went from {{v:inputs_2019}}% to {{v:inputs_2022}}%. Of the {{v:d_inputs_2019_2022_abs}} points, labour’s share gave up {{v:d_labour_2019_2022_abs}} ({{v:labour_part_2022_pct}}%) and the margin on sales {{v:d_profits_2019_2022_abs}} ({{v:profit_part_2022_pct}}%), with net production taxes the rest. The markup over total costs went from {{v:markup_2019}}% to {{v:markup_2022}}%. Net of depreciation the margin went from {{v:net_2019}}% to {{v:net_2022}}%, also the lowest in the series; depreciation fell from {{v:cfc_2019}}% to {{v:cfc_2022}}% of output.
+**On sales, the change was small.** In the lead chart, inputs’ share of output went from {{v:inputs_2019}}% to {{v:inputs_2022}}% between 2019 and 2022. Labour’s share gave up {{v:d_labour_2019_2022_abs}} points ({{v:labour_part_2022_pct}}% of the inputs’ rise) and the margin on sales {{v:d_profits_2019_2022_abs}}, to {{v:profits_2022}}%, the lowest in the series from {{v:first_year}}. That low is mostly composition: real estate, a high-margin industry, shrank from {{v:w_L_2019}}% to {{v:w_L_2022}}% of output, which alone took {{v:btw_L_abs}} points off the average (all shifts between industries together: {{v:btw_total}}). Within industries, the measures range as follows:
 
-**Energy, and nothing else.** With industries’ shares of output held at 2019 values, the margin fell {{v:within_19_22_abs}} points to 2022. Energy (electricity, gas and steam) supplied {{v:c1922_D}}: its margin fell from {{v:m_D_2019}}% to {{v:m_D_2022}}% as its inputs rose from {{v:ic_D_2019}}% to {{v:ic_D_2022}}% of its output. The other industries together moved {{v:noD_19_22}}. Trade ({{v:c1922_G}}) and transport ({{v:c1922_H}}) widened their margins, the best evidence for the rival view; information and health ({{v:c1922_J}}, {{v:c1922_Q}}) narrowed theirs. With the self-employed wage imputed, the whole economy moved {{v:within_adj_2019_2022}}; in market industries without real estate, the public services and energy, reweighted, {{v:within_mktnoD_2019_2022}}.
+| Change in margin on sales since 2019, points | to 2022 | to 2023 | to 2025 |
+|---|---:|---:|---:|
+| After subsidies (headline), all industries | {{v:mx_after_all_22}} | {{v:mx_after_all_23}} | {{v:mx_after_all_25}} |
+| After subsidies, without energy | {{v:mx_after_no_energy_22}} | {{v:mx_after_no_energy_23}} | {{v:mx_after_no_energy_25}} |
+| After subsidies, market industries without energy | {{v:mx_after_market_no_energy_22}} | {{v:mx_after_market_no_energy_23}} | {{v:mx_after_market_no_energy_25}} |
+| Self-employed pay imputed, all industries | {{v:mx_after_imputed_all_22}} | {{v:mx_after_imputed_all_23}} | {{v:mx_after_imputed_all_25}} |
+| Self-employed pay imputed, market without energy | {{v:mx_after_imputed_market_no_energy_22}} | {{v:mx_after_imputed_market_no_energy_23}} | {{v:mx_after_imputed_market_no_energy_25}} |
+| Before subsidies, all industries | {{v:mx_before_all_22}} | {{v:mx_before_all_23}} | {{v:mx_before_all_25}} |
+| Before subsidies, without energy | {{v:mx_before_no_energy_22}} | {{v:mx_before_no_energy_23}} | {{v:mx_before_no_energy_25}} |
+| Before subsidies, market without energy | {{v:mx_before_market_no_energy_22}} | {{v:mx_before_market_no_energy_23}} | {{v:mx_before_market_no_energy_25}} |
+| All 12 measures, lowest to highest | {{v:mx_min_2022}} to {{v:mx_max_2022}} | {{v:mx_min_2023}} to {{v:mx_max_2023}} | {{v:mx_min_2025}} to {{v:mx_max_2025}} |
+
+*Rows with self-employed pay imputed are after subsidies. The other four of the 12 measures are in the data file. Market industries leave out real estate, public services and households as employers.*
+
+To 2022, {{v:mx_pos_2022}} of the 12 measures rose and the median change is {{v:mx_median_2022}}. The measures that rise are those that impute a wage to the self-employed in market industries such as trade and transport. By 2023 all 12 were up; by 2025, {{v:mx_pos_2025}} were above 2019, none by more than {{v:mx_max_2025}}.
+
+{{chart:benchmark}}
+
+**The mechanical benchmark.** Hold each industry’s 2019 margin on sales and let its output and value added take their actual values. Profits’ share of value added would then have been {{v:bm_2022}}% in 2022, a change of {{v:bm_d_2022}} points on 2019; it was {{v:profit_va_2022}}%, a change of {{v:d_profit_va_2019_2022}}. The whole rise is the arithmetic of dearer inputs, with room to spare. In 2021 and 2023 the actual share was {{v:bm_gap_2021}} and {{v:bm_gap_2023}} points above the benchmark: those are the years margins were wider.
 
 {{chart:industries}}
 
-**Energy’s squeeze was not euro-wide.** Its margin fell from {{v:m_FR_D_2019}}% to {{v:m_FR_D_2022}}% in France and from {{v:m_DE_D_2019}}% to {{v:m_DE_D_2022}}% in Germany, but rose in Spain ({{v:m_ES_D_2019}}% to {{v:m_ES_D_2022}}%) and the Netherlands ({{v:m_NL_D_2019}}% to {{v:m_NL_D_2022}}%). The accounts do not say why. Differences in regulated prices are one possible reason, which these data cannot test.
+**Energy was a subsidy story.** On the headline measure energy’s margin fell from {{v:m_D_2019}}% to {{v:m_D_2022}}%, supplying {{v:c1922_D}} of the {{v:within_19_22}} change. But its other taxes less subsidies on production went from {{v:tx_D_EA20_2019}}% of its output to {{v:tx_D_EA20_2022}}% (in Germany from {{v:tx_D_DE_2019}}% to {{v:tx_D_DE_2022}}%). The accounts do not say which payments these were. Before those taxes and subsidies, energy’s margin went from {{v:pre_D_EA20_2019}}% to {{v:pre_D_EA20_2022}}%, a contribution of only {{v:c1922_D_pre}}; Germany’s rose ({{v:pre_D_DE_2019}}% to {{v:pre_D_DE_2022}}%) and France’s fell ({{v:pre_D_FR_2019}}% to {{v:pre_D_FR_2022}}%).
 
-**Margins widened in 2023.** As import prices fell {{v:a_imports_2023_abs}}% in 2023, the margin on sales rose {{v:d_profits_2022_2023_abs}} points, to {{v:profits_2023}}%; within industries (2022 weights) {{v:within_22_23}}. {{v:top3_22_23}} supplied {{v:top3_22_23_sum}} between them. Energy’s margin went back to {{v:m_D_2023}}%, about its 2019 level. Real estate’s rose from {{v:m_L_2022}}% in 2022 to {{v:m_L_2023}}% as its inputs fell from {{v:ic_L_2022}}% to {{v:ic_L_2023}}% of its output. Manufacturing’s, {{v:m_C_2019}}% in 2019, reached {{v:m_C_2023}}% and was {{v:m_C_2025}}% in 2025. Outside energy the 2023 rise was {{v:noD_22_23}}.
+**Refining, where the rival view would look.** Coke and refined petroleum is not published separately for the euro area. In the countries checked its margin rose from 2019 to 2022 in Italy ({{v:m_IT_C19_2019}}% to {{v:m_IT_C19_2022}}%), Spain ({{v:m_ES_C19_2019}}% to {{v:m_ES_C19_2022}}%) and the Netherlands ({{v:m_NL_C19_2019}}% to {{v:m_NL_C19_2022}}%), and fell in Germany ({{v:m_DE_C19_2019}}% to {{v:m_DE_C19_2022}}%) and France ({{v:m_FR_C19_2019}}% to {{v:m_FR_C19_2022}}%). It is a small industry; within manufacturing these moves are averaged in.
 
-**And narrowed again by 2025.** The margin on sales was {{v:profits_2025}}% in 2025, slightly below {{v:profits_2019}}% in 2019; within industries the change since 2019 is {{v:within_19_25}} points, and {{v:noD_19_25}} outside energy. Labour’s share of output came back to {{v:labour_2025}}%, from {{v:labour_2022}}% in 2022.
+**2023 and after.** As import prices fell {{v:a_imports_2023_abs}}%, the headline margin within industries rose {{v:within_22_23}} points, the largest yearly rise since 2000; {{v:top3_22_23}} supplied {{v:top3_22_23_sum}} between them. By 2025 it was {{v:within_19_25}} against 2019, and labour’s share of output was back to {{v:labour_2025}}%.
 
 {{chart:years}}
 
-**The pattern across {{v:test_n_hist}} years.** The yearly change in the margin within industries has a standard deviation of {{v:hist_sd}} points. It fell {{v:hist_2022_abs}} in 2022 (from 2021, so including the end of the subsidies), the largest fall since 2000, and rose {{v:hist_2023}} in 2023, the largest rise. In the {{v:shock_n}} years when import prices rose 4% or more ({{v:shock_years}}), the changes were {{v:shock_changes}}. Across 2001–2025, a 10% rise in import prices goes with a change in the margin of {{v:reg_b_imp10}} points in the same year (standard error {{v:reg_se_imp10}}) and {{v:reg_b_lag10}} the year after (standard error {{v:reg_se_lag10}}). Without 2022 and 2023 the same-year link is weak ({{v:reg_ex_b_imp10}}, standard error {{v:reg_ex_se_imp10}}), and there is no sign of margins catching up the year after ({{v:reg_ex_b_lag10}}, standard error {{v:reg_ex_se_lag10}}). Most of the evidence comes from one episode.
+**Across {{v:test_n_hist}} years.** The yearly change has a standard deviation of {{v:hist_sd}} points. It reached +{{v:t3}} or more only in {{v:t3_years}}. In the {{v:tx_imp2_n}} years when import prices rose 2% or more, the largest rise was {{v:imp2_max_all}} ({{v:imp2_max_all_year}}). A 10% rise in import prices goes with {{v:reg_b_imp10}} points the same year (standard error {{v:reg_se_imp10}}), but only {{v:reg_ex_b_imp10}} (standard error {{v:reg_ex_se_imp10}}) without 2022–23: most of the evidence is one episode.
 
-**Five countries.** From 2019 to 2022 the margin on sales fell in {{v:cty_margin_fell_n}} of the five countries checked:
+**Five countries**, headline measure, 2019 to 2022:
 
-| | Margin, 2019 | 2022 | Change | Within industries | Profit share of value added, change |
+| | Margin, 2019 | 2022 | Change | Within industries | Profit share of value added (pts) |
 |---|---:|---:|---:|---:|---:|
 | Germany | {{v:cty_m_DE_2019}}% | {{v:cty_m_DE_2022}}% | {{v:cty_dm_DE}} | {{v:cty_within_DE}} | {{v:cty_dv_DE}} |
 | France | {{v:cty_m_FR_2019}}% | {{v:cty_m_FR_2022}}% | {{v:cty_dm_FR}} | {{v:cty_within_FR}} | {{v:cty_dv_FR}} |
@@ -73,37 +91,35 @@ All figures come from Eurostat’s national accounts, downloaded on 19 December 
 | Netherlands | {{v:cty_m_NL_2019}}% | {{v:cty_m_NL_2022}}% | {{v:cty_dm_NL}} | {{v:cty_within_NL}} | {{v:cty_dv_NL}} |
 | **Euro area** | **{{v:cty_m_EA20_2019}}%** | **{{v:cty_m_EA20_2022}}%** | **{{v:cty_dm_EA20}}** | **{{v:within_19_22}}** | **{{v:cty_dv_EA20}}** |
 
-*Margin: profits as a share of output. Changes 2019 to 2022, percentage points; within industries at 2019 weights.* In Germany and Italy profits’ share of value added rose while their margin on sales fell. The Netherlands is the exception: its mining and quarrying industry, which includes gas extraction, saw its margin go from {{v:m_NL_B_2019}}% to {{v:m_NL_B_2022}}%.
+The Netherlands stands out: its mining and quarrying industry, which includes gas extraction, went from a {{v:m_NL_B_2019}}% margin to {{v:m_NL_B_2022}}%.
 
 ## The argument
 
-The data show two things that look contradictory and are not. Per unit of real output, profits rose faster than prices in 2022, and on that count they led inflation. As a share of sales, profits fell, to their lowest since {{v:first_year}}. Both are true because inputs became a much larger part of sales.
+The data show two things that look contradictory and are not. Per unit of real output, profits rose faster than prices in 2022 and on that count led inflation. As a share of sales, they barely moved. Both are true because inputs became a much larger part of sales.
 
-> **Hypothesis.** Outside energy, euro-area firms passed dearer inputs on in proportion and no more: their markup over total costs held. Wages, mostly set in advance, did not keep up, so labour’s share of sales fell most. This is the simplest account that fits 2022, and it makes a forecast for 2026.
+> **Hypothesis.** In a cost shock, euro-area firms pass dearer inputs on in proportion, so their margin on sales stays roughly where it was; wages, mostly set in advance, do not keep up. Profits’ share of value added rises as arithmetic. Any widening of margins comes later, is small and fades.
 
-The rival is that firms used a general rise in costs to raise their markups. It predicts margins on sales widening as costs jump. In 2022 they did not: they fell in energy and held elsewhere. The rival fits 2023 better, when margins rose outside energy ({{v:noD_22_23}}) as input prices fell; but that rise had gone by 2025.
+The rival is that firms used the shock to raise margins. On the timing it predicts, margins widen as costs jump; in 2022 the median measure was unchanged and the benchmark shows profits’ share of value added rising less than constant margins imply. The rival does better on 2023, when every measure was up, and in market industries with self-employed pay imputed ({{v:mx_after_imputed_market_no_energy_22}} by 2022). On size it does worse: a few tenths of a point of sales, against {{v:d_inputs_2019_2022_abs}} points taken by inputs, gone by 2025.
 
-Two things this does not settle. First, proportional pass-through is itself a choice: firms could have absorbed part of the shock, and outside energy, on average, they did not. If “sellers’ inflation” means that, the data support it. Second, the data cannot show intent; a margin that held could reflect firms pricing to what the market would bear. The test below is about outcomes.
+What the data cannot show is intent, or whether firms could have absorbed more of the shock. Proportional pass-through protected profits and left wages behind; if that is what “sellers’ inflation” means, the data support it.
 
-The same reading applies to 2026. Import prices in the first {{v:n_q26}} quarters were {{v:imp_2026_ytd}}% above a year earlier, rising to {{v:q_imports_2026Q3}}% in the third quarter, when profits supplied {{v:q_profit_share_lastq_pct}}% of the deflator’s rise. If firms are passing costs on in proportion, the annual accounts for 2026 will show margins outside energy flat. A rise of {{v:tx_thresh}} points or more, which has happened in {{v:tx_n_above}} of {{v:test_n_hist}} years since 2000 ({{v:tx_years_above}}), would count against the hypothesis.
+The same reading applies to 2026. Import prices in the first {{v:n_q26}} quarters were {{v:imp_2026_ytd}}% above a year earlier ({{v:q_imports_2026Q3}}% in the third quarter), when profits supplied {{v:q_profit_share_lastq_pct}}% of the deflator’s rise. The hypothesis says 2026 margins within industries will not rise {{v:t3}} points or more above 2025; the import-price regression forecasts {{v:pred_2026}}, with a typical error of {{v:resid_sd}}.
 
 ## Objections and replies
 
-**“Profits kept pace and wages did not: that is profit-led inflation.”** On the split of income, yes, and the proportional benchmark shows how far: profits gave up {{v:d_profits_2019_2022_abs}} points of sales against {{v:prop_profits}} in proportion. But the question most often asked is whether firms raised prices beyond their costs. Outside energy, in 2022, they did not.
+**“Profits kept pace and wages did not: that is profit-led inflation.”** On the split of income, yes: labour’s share of sales fell {{v:d_labour_2019_2022_abs}} points, profits’ {{v:d_profits_2019_2022_abs}}. The question this page answers is narrower: did firms raise their margins over costs? In 2022, not measurably.
 
-**“Margins did widen, in 2023.”** They did: {{v:within_22_23}} points within industries, the largest yearly rise since 2000, and {{v:noD_22_23}} outside energy. By 2025 the margin within industries was {{v:within_19_25_abs}} points below 2019. A lasting rise in market power would not reverse within two years.
+**“Margins widened in 2021 and 2023.”** In 2021 the headline change was {{v:imp2_max_all}} ({{v:tx_2021}} without energy). In 2023 they rose {{v:within_22_23}} within industries. Both are small against the input shock and neither lasted.
 
-**“Mixed income is not profit.”** Imputing a wage to the self-employed lowers the level of profits and turns the 2019–2022 fall within industries into no change ({{v:within_adj_2019_2022}}). It does not turn it into a rise.
-
-**“Gross profit includes depreciation.”** Net of it, the margin fell from {{v:net_2019}}% to {{v:net_2022}}% ({{v:d_net_2019_2022}} points, against {{v:d_profits_2019_2022}} gross), and {{v:within_net_2019_2022}} within industries.
+**“The answer depends on the measure.”** It does, for 2022, which is why the page shows all twelve. None of them shows a widening by 2022 larger than {{v:mx_max_2022}} points, and by 2025 the range is {{v:mx_min_2025}} to {{v:mx_max_2025}}.
 
 ## Limits
 
-- Output is valued at basic prices and includes sales between firms, so the margin is an average over long and short supply chains.
-- The sections are broad. Manufacturing covers food, chemicals and cars; a finer split is not published for the euro area in every year to 2025.
-- In real estate, {{v:l68a_share}}% of output in {{v:l68a_year}} was rent that owner-occupiers are deemed to pay themselves; public services are valued mostly at cost. The 2022 result holds without them ({{v:within_mkt_2019_2022}} points, reweighted).
-- The test rests heavily on 2022–23. In other years the link between import prices and margins is weak.
-- Annual data cannot show the order of events within a year; the quarterly accounts do not publish output by industry. This page does not compare its results with firm-level studies of markups.
+- Output includes sales between firms, so the margin is an average over long and short supply chains.
+- The sections are broad; manufacturing’s detail is not published for the euro area in every year.
+- Gross profit includes depreciation. Net of it the margin went from {{v:net_2019}}% to {{v:net_2022}}%; depreciation was {{v:cfc_2019}}% of output in 2019 and {{v:cfc_2022}}% in 2022.
+- The test rests heavily on 2022–23 and does not compare its results with firm-level studies of markups.
+- In real estate, {{v:l68a_share}}% of output in {{v:l68a_year}} was rent that owner-occupiers are deemed to pay themselves.
 
 ## Sources
 
