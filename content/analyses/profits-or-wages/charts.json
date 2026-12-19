@@ -34,11 +34,9 @@
     {
      "from": "2019",
      "to": "2022",
-     "figLabel": "2019 to 2022",
-     "fig": "inputs {{v:d_inputs_2019_2022}}, labour {{v:d_labour_2019_2022}}, profits {{v:d_profits_2019_2022}}",
-     "figShort": "{{v:d_inputs_2019_2022}}, {{v:d_labour_2019_2022}}, {{v:d_profits_2019_2022}}",
-     "label": "points of output",
-     "labelShort": "inputs, labour, profits"
+     "figLabel": "inputs",
+     "fig": "{{v:d_inputs_2019_2022}} pts",
+     "label": "2019 to 2022"
     }
    ]
   },
@@ -101,7 +99,7 @@
    "id": "industries",
    "type": "bar",
    "title": "Margins narrowed or held in most industries to 2022, then widened in 2023, mostly in energy, real estate and manufacturing",
-   "sub": "Each industry’s contribution to the change in the euro area’s margin on sales (profits after production subsidies and taxes, as a share of output), percentage points, with industries’ shares of output held at the starting year’s values: 2019 to 2022 (2019 weights) and 2022 to 2023 (2022 weights). Rounded so that they add up to the totals, {{v:within_19_22}} and {{v:within_22_23}}, and so that the total less energy equals the figure without energy. The {{v:small_n}} industries with no contribution of 0.045 points or more are summed (listed in the source note).",
+   "sub": "Each industry’s contribution to the change in the euro area’s margin on sales (profits after production subsidies and taxes, as a share of output), percentage points, with industries’ shares of output held at the starting year’s values: 2019 to 2022 (2019 weights) and 2022 to 2023 (2022 weights). Rounded so that they add up to the totals, {{v:within_19_22}} and {{v:within_22_23}}. The {{v:small_n}} industries with no contribution of 0.045 points or more are summed (listed in the source note).",
    "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries; IDRS calculations. Read 19 Dec 2026. Summed as “other”: {{v:small_names}}.",
    "alt": "Bar chart of each industry’s contribution to the change in the euro-area margin on sales, 2019 to 2022 and 2022 to 2023.",
    "file": "chart_industries.csv",
@@ -126,8 +124,8 @@
   {
    "id": "years",
    "type": "bar",
-   "title": "Over {{v:test_n_hist}} years the margin on sales within industries rose by {{v:t3}} points or more only twice, in {{v:t3_years_and}}",
-   "sub": "Yearly change in the euro area’s margin on sales within industries (each industry’s share of output held at the previous year’s value; profits after production subsidies and taxes), percentage points, 2000 to 2025. 2015 and 2023, the years at or above the 2026 test’s line of +{{v:t3}}, in ink. The 2022 change ({{v:hist_2022}}) is measured from 2021, when production subsidies were high.",
+   "title": "Over {{v:test_n_hist}} years the margin on sales within industries rose by {{v:t4}} points or more only {{v:t4_n_above}} times, never in a year of rising import prices",
+   "sub": "Yearly change in the euro area’s margin on sales within industries (each industry’s share of output held at the previous year’s value; profits after production subsidies and taxes), percentage points, 2000 to 2025. In ink, the years at or above +{{v:t4}}, the 2026 test’s threshold: {{v:t4_years}} (2015 {{v:hist_2015}}, 2023 {{v:hist_2023}}). The 2022 change ({{v:hist_2022}}) is measured from 2021, when production subsidies were high.",
    "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries, NACE sections A to T; IDRS calculations. Read 19 Dec 2026.",
    "alt": "Bar chart of the yearly change in the euro-area margin on sales within industries, 2000 to 2025.",
    "file": "chart_years.csv",
@@ -144,6 +142,8 @@
     "plus": true
    },
    "highlight": [
+    1,
+    4,
     15,
     23
    ]
@@ -223,6 +223,16 @@
   {
    "file": "chart_countries.csv",
    "label": "Change in margin on sales and in profit share, by country, 2019 to 2022",
+   "note": "CSV"
+  },
+  {
+   "file": "table_values.csv",
+   "label": "Every figure quoted on the page",
+   "note": "key and value, CSV"
+  },
+  {
+   "file": "table_robustness.csv",
+   "label": "Margin change to 2022, 2023 and 2025 from base years 2010 to 2019",
    "note": "CSV"
   }
  ]

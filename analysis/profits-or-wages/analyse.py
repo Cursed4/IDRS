@@ -679,7 +679,7 @@ for k, v in V5.items():
 rows = []
 V6 = {}
 rng = {}
-for base in [2015, 2016, 2017, 2018, 2019]:
+for base in range(2010, 2020):
     for (meas, fn) in [("gross", lambda s, y: margin("EA20", s, y)),
                        ("gross_self_employed_imputed", lambda s, y: margin("EA20", s, y, adj=True)),
                        ("net", lambda s, y: net_margin("EA20", s, y))]:
@@ -817,3 +817,44 @@ V["tx_2021"] = fmt(rnd(HX[2021], 2), 2, plus=True)
 V["va_out_2022"] = fmt(rnd(100 - SH[2022]["inputs"], 2), 2)
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+
+# ---------------------------------------------------------------- 14. v4: money, imports, test at 0.15, displayed-consistent values
+V["eur_bn_per_point_2022"] = f"{rnd(sum(acc('EA20', s, 2022)['P1'] for s in SECTIONS) / 100 / 1000, 0):,.0f}"
+mk_secs = [s for s in SECTIONS if s not in ("D", "L", "O", "P", "Q", "T")]
+V["eur_bn_market_054"] = f"{rnd(sum(acc('EA20', s, 2022)['P1'] for s in mk_secs) * float(V['mx_after_imputed_market_no_energy_22'].lstrip('+')) / 100 / 1000, 0):,.0f}"
+for y in (2019, 2022):
+    imp = sum(Q[(G, "CP_MEUR", "P7")][f"{y}-Q{k}"] for k in range(1, 5))
+    V[f"imp_out_{y}"] = fmt(imp / sum(acc("EA20", s, y)["P1"] for s in SECTIONS) * 100, 2)
+V["imp_out_d"] = fmt(float(V["imp_out_2022"]) - float(V["imp_out_2019"]), 2, plus=True)
+T4 = 0.15
+V["t4"] = fmt(T4, 2)
+V["t4_n_above"] = str(sum(1 for y, ch, _ in hist if ch >= T4))
+V["t4_years"] = " and ".join(", ".join(str(y) for y, ch, _ in hist if ch >= T4).rsplit(", ", 1))
+up2h = [(y, ch) for y, ch, imp in hist if imp is not None and imp >= 2.0]
+V["t4_imp2_n_above"] = str(sum(1 for y, ch in up2h if ch >= T4))
+V["imp2_n"] = str(len(up2h))
+# 2021 without energy, as in the measures table (weights rescaled)
+V["noD_resc_2021"] = fmt(rnd(wchange(2020, 2021, ("D",)), 2), 2, plus=True)
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+
+# ---------------------------------------------------------------- 15. v4 extras
+V["pre_D_EA20_2023"] = fmt(mg("EA20", "D", 2023, pre=True), 2)
+V["pre_all_19_21"] = fmt(rnd(wchange(B0, 2021, pre=True), 2), 2, plus=True)
+V["after_all_19_21"] = fmt(rnd(wchange(B0, 2021), 2), 2, plus=True)
+V["mx_rise_impute_n"] = str(sum(1 for mk, pre, adj, _ in MEAS for sk, drop, _ in SCOPES if adj and rnd(wchange(B0, 2022, drop, pre=pre, adj=adj), 2) > 0))
+V["labour_2019_v"] = V["labour_2019"]
+rob = [r for r in csv.reader(open(os.path.join(DATA, "table_robustness.csv")))][1:]
+for meas in ("gross", "gross_self_employed_imputed", "net"):
+    v22 = [float(r[2]) for r in rob if r[1] == meas]
+    V[f"rob10_{meas}_lo"] = fmt(min(v22), 2, plus=True)
+    V[f"rob10_{meas}_hi"] = fmt(max(v22), 2, plus=True)
+    V[f"rob10_{meas}_neg"] = str(sum(1 for v in v22 if v < 0))
+V["rob10_n_bases"] = str(len([r for r in rob if r[1] == "gross"]))
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+V["hist_2015"] = fmt(rnd(dict((y, ch) for y, ch, _ in hist)[2015], 2), 2, plus=True)
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+# every value on the page, for readers of the data page
+write("table_values.csv", ["key", "value"], [[k, v] for k, v in sorted(V.items())])
