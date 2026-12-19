@@ -490,3 +490,22 @@ Main points:
 - **Finance: test the price rival** (relative price in the span regression: shortfall 14.0 instead of 15.7, price coefficient −0.34); second yardstick (imports over fixed investment, 14.7% → 8.2%); composition rival (value-added growth in sectors that never used these imports); chips' exclusion more prominent.
 - **Tutor: the latest spans move towards failure** (shortfall 25.6, 19.9, 10.9); the relative-price rival is muddled (cheaper Chinese goods is substitution; the rival is a passing price advantage or a wrong deflator); disproof box too technical; one objection only.
 - **Designer:** headings inconsistent; families not shown in the parts chart; horizontal groups chart on desktop; lead-chart labels collide at 320; prose repeats figures (the page text about 4,100 words); the rail lists two of four chart files.
+
+## Revision round 3 (19 December 2026, run 57, v23)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.9 |
+| Sceptical academic economist | 7.7 |
+| Fact-checker | 8.7 |
+| Editorial and visual designer | 8.2 |
+| **Average** | **8.02** |
+
+Met the score bar (8.02, none below 7.0), but **held back**: the tutor (and the designer) found the strip's "with chips and computers in, −24.7% to −30.5%" was the figure with computing hardware *and medicines* in (computing only: −27.0% to −32.6%), and the tutor and finance found the test table's fail line set 7.9 above the hypothesis line (a shortfall under 7.8) where the text says a shortfall under 7.9 (−3.5% against −3.6% at +3%). The fact-checker (110 figures, live Comtrade and WDI) found no figure that disagrees with the data. Both corrected in v24.
+
+Main points:
+- **Economist, tutor, finance: "its size is steady" holds only at the full-sample slope**; refits give 9.4 (to 2019, slope 1.05), 14.5 (from 2019, 1.13), 11.0 and 22.3 (alternate spans); give both error rates; the "if the trend stops" alternative was never observed (imports never grew 1.44 times investment), so a pass at high investment means little; pre-specify what a split verdict between deflators means; add a line driven by manufacturing value added (−14.0 + 1.48x).
+- **Finance:** headline volume figure set by the deflator (lead with the share); real manufacturing output; promote the control (other imports −7.9% against −42.1%) to the strip; CIF values include freight.
+- **Designer:** a scatter of the spans for the test; family subtotals on the parts chart; horizontal desktop bars for the groups chart; round the strip to whole numbers; mark 2013 on the share chart.
+- **Fact-checker:** "before 2013" slope included the 2012–14 span (on spans ending by 2013: −0.03); "electrical gear" includes 9013; 8473 also out of chapter 84 machines.
