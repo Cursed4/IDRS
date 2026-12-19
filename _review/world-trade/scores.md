@@ -437,3 +437,34 @@ Main points (open issues for the first revision):
 - **Finance:** most of the 2019–25 constant-price fall is the MUV; give the current-dollar share (25.0 → 13.4) as the deflator-free measure; constant-price shares are rebased to 2015 (the lines meet in 2015), so only changes carry meaning; manufacturing investment (NBS) is the right yardstick.
 - **Designer:** bar chart on phones (horizontal bars with full names; values gone at 320); strip much heavier than the reference; "104.8" struck by the 100 baseline, "142.4" on the dashed line; label 2013 and 2025 on the x-axis; three names for the machinery group; the test paragraph carries about twelve figures; chart widths differ (828 against 884).
 - **Fact-checker:** source lines incomplete (lead lacks TX.UVI; bars lack the WDI); SOURCES.md says the world aggregate is used; "Read 18 Dec" where the text says 17 and 18.
+
+# First revision (run 57, 19 December 2026), from v20 as published
+
+Owner's rule of 18 December: bar 8.0 average with none below 7.0, at most 8 rounds, hard rule on figure mismatches.
+
+## Revision round 1 (19 December 2026, run 57, v21)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.8 |
+| Sceptical academic economist | 6.8 |
+| Fact-checker | 8.7 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.74** |
+
+Below the bar (average under 8.0; economist below 7.0). Fact-checker (about 110 figures, six live Comtrade values): no figure that does not match the data. Tutor, economist and designer flagged "phones and network gear fell 16.0% since 2021" (from levels not printed; 15.8% unrounded) and the strip's −20.0% and +10.2% (computed from rounded levels not shown in the strip).
+
+v21 added: the group's 2013–25 change in twelve parts; China's imports and exports of electronic components, displays and car parts against its exports of assembled phones, computers and TVs (assembly rival); a deflator bound (China's export unit value: −6.1%, −7.2%); a new forward test against the 2013–25 line through investment (fail if imports beat it by more than 7.7 points).
+
+Main points:
+- **Economist: re-imports.** China's imports from China itself (bonded-zone round-tripping) are inside the group: about $100bn in 2013 and $39bn in 2025 in the group's chapters; 8517 $25.5bn → $6.9bn is most of the phones bar; 9013 $11.3bn → $0.2bn. Net of re-imports the group falls about 4.7% in dollars and 9.8% at constant prices; the share of value added still falls about 45%. The decomposition's "mostly inputs to assembly" does not survive as written.
+- **Economist, fact-checker, tutor: component exports ×2.5 is half batteries** (8507 $7.7bn → $82.1bn), and 8541 includes solar cells; component exports are also what assembly abroad predicts. Remove it from the evidence box.
+- **All but the fact-checker: the constant (15.3) is too precise.** OLS se 5.1; non-overlapping spans give −11.1 (b 0.90) and −21.4 (b 1.77); spans ending by 2019 give −7.8 (b 0.80): the shortfall predates the slump but its size is uncertain. On China's export unit value, a = −11.8 (economist). Give a range.
+- **Tutor, economist: the "weak demand" column is a straw man** (forced through zero the best slope is −0.08); frame the test as "does the shortfall persist?"; a pass is consistent with the claim, not proof.
+- **Tutor, designer: the hypothesis box still states the old rule**; the MUV objection quotes the first rule's 4 of 10.
+- **Finance, economist: headline uses the deflator with the biggest fall** (−17% MUV, −13.6% import UVI, −6.1% export UV): give the range in the short answer and lead subtitle.
+- **Finance, fact-checker: net against gross** ($58bn + $32bn = the whole net fall; gross falls $137bn).
+- **Tutor: cars are consumer goods** while medicines are left out for that reason; show the test without cars (constant −13.8 without cars).
+- **Designer:** a chart for the test; bars grouped by family with one-decimal labels; heading for the assembly test; denser paragraph to cut; disproof phrasing ("fall by less than 3.9%").
+- **Fact-checker:** "since 2021 both have fallen" (displays rose); 8541 label should name solar cells; stale comments and docstring in analyse.py.

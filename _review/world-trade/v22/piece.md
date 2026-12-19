@@ -1,0 +1,130 @@
+---
+title: Is China now making what it used to import?
+topic: Trade
+standfirst: China’s imports of industrial chemicals, machinery and vehicles from abroad were smaller in 2025 than in 2013, while its factories’ value added grew by almost two-thirds. Relative to what its factories make, these imports nearly halved.
+summary: From 2013 to 2025 China’s imports of industrial chemicals, machinery and vehicles from abroad fell {{v:rimp_g1325_abs}}% at constant prices while its manufacturing value added rose {{v:rva_g1325}}% and its fixed investment {{v:rinv_g1325}}%.
+description: UN Comtrade and World Bank data show that China’s imports of industrial chemicals, machinery and vehicles from abroad, net of goods it re-imports from itself, shrank from 2013 to 2025 relative to its factory output and investment, while its exports of the same goods soared. The hypothesis is that China now makes much of what it used to buy; the dollar fall is mostly cars.
+claim: China now makes much of the chemicals, machinery and vehicles it used to import, so at constant prices these imports will keep falling short of what its investment predicts, by between about {{v:a_even_abs}} and {{v:a_odd_abs}} points every two years. This is a hypothesis.
+evidence: At constant prices, 2013–19, before the property slump: these imports **+{{v:rimp_g1319}}%**, fixed investment **+{{v:rinv_g1319}}%**. 2013–25: their share of factory value added **−{{v:rq_fall_d}}%** to **−{{v:rx_fall_d}}%**, depending on the deflator.
+objection: Weak demand: these imports follow investment, which slowed after the 2021 property slump. Or the fall is a price effect, or assembly moved abroad.
+reply: Spans ending by 2019 alone show imports {{v:a_pre_abs}} points short of investment every two years, before the slump. Prices are a rival the data cannot exclude after 2019.
+disproof: The claim fails if, over 2025–27, these imports at constant prices fall short of {{v:fit_b}} times investment growth by less than {{v:mid}} points: if investment grows 3%, if imports fall less than {{v:thr_3_abs}}%. A pass is consistent with the claim, not proof of it.
+disproof_short: From 2025 to 2027, China’s imports of chemicals, machinery and vehicles at constant prices falling short of {{v:fit_b}} times investment growth by less than {{v:mid}} points (with investment up 3%, falling less than {{v:thr_3_abs}}%).
+questions: Is China importing fewer machines? | Why have China’s car imports fallen?
+status: published
+published: 2026-12-18
+revised: 2026-12-19
+run: 57
+revised_note: imports net of re-imports, where the fall sits, parts against assembled goods, and a test judged against the 2013–25 line
+---
+
+## The short answer
+
+Relative to what its factories make, yes. China’s imports of industrial chemicals, machinery and vehicles from abroad (not counting goods it re-imports from itself) were {{v:rq_2013}}% of its manufacturing value added in 2013 and {{v:rq_2025}}% in 2025 at constant prices, a fall of {{v:rq_fall_d}}%; on a second deflator the fall is {{v:rx_fall_d}}%. In dollars these imports fell only {{v:cmv_fall1325}}%, from ${{v:cmv_2013}}bn to ${{v:cmv_2025}}bn, and cars account for most of that: chemicals and machinery from abroad barely changed while factory value added grew {{v:mva_g1325}}%. At constant prices they fell {{v:rimp_g1325_abs}}% on the price index used here and rose {{v:rimpx_g1325}}% on China’s own export prices.
+
+Weak demand at home is the main rival. It explains much of the fall in level since 2021: at constant prices these imports rose {{v:rimp_g1321}}% from 2013 to 2021 and fell {{v:rimp_g2125_abs}}% from 2021 to 2025. It does not explain 2013–19, when fixed investment at constant prices grew {{v:rinv_g1319}}% and these imports {{v:rimp_g1319}}%. Cheaper Chinese goods may explain part of the gap after 2019, and the data here cannot rule that out.
+
+## Background
+
+China’s exports plus imports of goods and services fell from {{v:cnt_a}}% of its GDP in 2006–08 to {{v:cnt_b}}% in 2022–24. Kee and Tang (2016) found Chinese exporters replacing imported inputs with domestic ones in 2000–07. This page asks whether whole industries have since done the same.
+
+## Data and method
+
+Trade by product is China’s own reporting to UN Comtrade, in current US dollars, read on 18 and 19 December 2026. Imports here are imports from abroad: China also reports imports from China itself, goods made in China that come back, mostly through bonded zones, and these are taken out. Everything else is from the World Bank, read on 17 and 18 December 2026. The group is industrial chemicals and plastics, machinery and instruments, and vehicles, ships and aircraft, without computing hardware. Imports are put at constant prices with the World Bank’s index of manufactures prices; factory value added and investment with China’s own prices.
+
++++ Re-imports, the group, the deflators and the choice of 2013
+
+- **Re-imports.** China’s imports from China were ${{v:re_all_13}}bn of all its imports in 2013 and ${{v:re_all_25}}bn in 2025; in this group, ${{v:re_13}}bn and ${{v:re_25}}bn. Left in, as in this page’s first version, they make the group fall {{v:gross_fall}}% in dollars (${{v:gross_13}}bn to ${{v:gross_25}}bn) rather than {{v:cmv_fall1325}}%. Most of the change is phones and network gear (${{v:re_ph_13}}bn to ${{v:re_ph_25}}bn) and optical devices and displays, heading 9013 (${{v:re_9013_13}}bn to ${{v:re_9013_25}}bn): the end of goods leaving and re-entering China, not substitution.
+- **The group**: HS chapters 28–29, 31–32 and 34–40 (industrial chemicals and plastics), 84–85 and 90–92 (machinery and instruments) and 86–89 (vehicles, ships and aircraft). Medicines and cosmetics (30, 33) are left out as consumer goods; with them the group rose {{v:wph_g1325}}% in dollars from 2013 to 2025. Cars are also consumer goods but are kept in, since China now exports them; without them the group fell {{v:nocar_g1325_abs}}%.
+- **Computing hardware is left out**: chips (8542), machines for making chips and displays (8486), computers (8471) and their parts (8473). Export controls target the first two; computers and parts jumped from ${{v:cp_23}}bn to ${{v:cp_25}}bn in 2023–25, a separate question. With computers and parts in, these imports rose {{v:cmv_in_g1325}}% in dollars. With all computing hardware and medicines in, they rose {{v:all_g1325}}% (${{v:all_13}}bn to ${{v:all_25}}bn), and their share of value added at constant prices still fell {{v:allin_rq_fall}}% or {{v:allin_rx_fall}}%.
+- **Constant prices.** Imports are divided by the World Bank’s MUV index, the dollar price of manufactures exported by fifteen economies including China ({{v:muv_2013}} in 2013, {{v:muv_2019}} in 2019, {{v:muv_2025}} in 2025; 2010 = 100). Value added and fixed investment are divided by China’s price level, GDP in dollars over GDP at 2015 prices ({{v:pl_2013}}, {{v:pl_2019}}, {{v:pl_2025}}). Value added is also divided by China’s export unit value index, closer to factory prices ({{v:xuvi_13}}, {{v:xuvi_19}}, {{v:xuvi_25}}; 2014 = 100). A dearer renminbi cancels on the price level; a general change in the price of manufactures cancels on export prices.
+- **Why 2013.** China’s price level roughly doubled from 2005 to 2013 ({{v:pl_2005}} to {{v:pl_2013}}), so dollar ratios across those years mostly measure prices. Unspecified goods (chapter 99) were {{v:ch99_sh13}}% of imports in 2013 and small from 2015; from 2015 to 2025 these imports rose {{v:cmv_g1525}}% in dollars against value added +{{v:mva_g1525_i}}%.
+
++++
+
+## Findings
+
+### Which imports fell
+
+{{chart:groups}}
+
+Imports of vehicles, ships and aircraft fell {{v:g_veh_chg_abs}}%; they were about the same in 2021 as in 2013 (${{v:g_veh_13}}bn, ${{v:g_veh_21}}bn) and fell after it. Industrial chemicals and plastics were almost flat (${{v:g_ichem_13}}bn to ${{v:g_ichem_25}}bn), and for plastics that is partly price: polyethylene imports rose from {{v:q_pe_13}} million tonnes in 2013 to {{v:q_pe_19}} million in 2019 and {{v:q_pe_25}} million in 2025, while its unit value fell from ${{v:pe_uv_2013}} a tonne to ${{v:pe_uv_2025}}. So for chemicals the dollar figures understate volumes, and the case rests on the share of output below. Organic chemicals (chapter 29) fell {{v:ch29_chg_abs}}% in dollars; there are no tonnes for them on file.
+
+### Where the fall sits
+
+{{chart:parts}}
+
+Cars and car parts fell ${{v:p_carall_abs}}bn, more than the group’s whole ${{v:cmv_dabs}}bn fall. Organic chemicals and plastics fell ${{v:p_org_dabs}}bn and ${{v:p_plast_dabs}}bn, but other chemicals rose ${{v:p_othchem_d}}bn. Electrical gear and parts from abroad were almost unchanged (${{v:p_elec_m13}}bn in 2013, ${{v:p_elec_m25}}bn in 2025), as were machines in chapter 84 without computers and chip-making tools (${{v:p_mach84_13}}bn to ${{v:p_mach84_25}}bn); instruments rose ${{v:p_instr_d}}bn. Over the same years China’s factory output grew by about two-thirds, so flat imports are a falling share.
+
+### Did assembly move abroad?
+
+{{v:table_assembly}}
+
+^ China’s own reports to UN Comtrade, US$ billion; imports exclude re-imports. Components are headings 8504 (power supplies), 8507 (batteries), 8532–8534 (capacitors, resistors, printed circuits), 8536 (switches and connectors) and 8541 (diodes, transistors, LEDs and solar cells). [Download this table (CSV)](../../data/world-trade/table_china_parts_assembly.csv).
+
+If assembly had moved abroad, China’s exports of assembled phones, computers and TVs would have fallen while it imported fewer parts. From 2013 to 2025 those exports rose {{v:finx_g1325}}%, and imported displays and components were about the same (${{v:partsm_13}}bn, ${{v:partsm_25}}bn), so over the whole period the table does not show assembly leaving. Since 2021 it might: assembled exports fell {{v:finx_g2125_abs}}% and phones and network gear {{v:ph_x_g2125_abs}}%, while imported parts per $100 of assembled exports rose from ${{v:ppd_21}} to ${{v:ppd_25}} (${{v:ppd_13}} in 2013). China’s exports of components grew from ${{v:compx_13}}bn to ${{v:compx_25}}bn, but batteries are {{v:bat_share_rise}}% of that rise, and parts shipped to assemblers elsewhere would also raise it, so it does not separate the stories. Trade processed for re-export would, and is not used here.
+
+### Imports and exports of the same goods
+
+{{v:table_net}}
+
+^ China’s own reports to UN Comtrade, US$ billion; imports exclude re-imports. Groups as in the chart above; cars are heading 8703. Rows are rounded separately. [Download this table (CSV)](../../data/world-trade/table_china_trade_groups.csv).
+
+Industrial chemicals and plastics went from net imports of ${{v:net_ichem_13_abs}}bn in 2013 to net exports of ${{v:net_ichem_25}}bn in 2025, and vehicles, ships and aircraft from balance to a ${{v:net_veh_25}}bn surplus (ships ${{v:x_ship_25}}bn of 2025 exports). Machinery was already a net export in 2013; its surplus grew {{v:net_mach_ratio}} times, from ${{v:net_mach_13}}bn to ${{v:net_mach_25}}bn. China imported {{v:q_car_13}} million cars in 2013, {{v:q_car_21}} million in 2021 and {{v:q_car_25}} million in 2025; it exported {{v:carxq_13}} million in 2013 and {{v:carxq_25}} million in 2025. Weak demand at home also raises net exports, so these figures show what China can now make, not why it imports less.
+
+### Against factory output
+
+{{chart:ratios}}
+
+At constant prices these imports were {{v:rq_2013}}% of manufacturing value added in 2013 and {{v:rq_2025}}% in 2025 with value added deflated by the price level, or {{v:rx_2013}}% and {{v:rx_2025}}% with export prices: a fall of {{v:rq_fall_d}}% or {{v:rx_fall_d}}%. In current dollars, which need no deflator, the share fell from {{v:rm_2013}}% to {{v:rm_2025}}%. Before 2013 the two deflators disagree (falls of {{v:rq_g0513_d}}% and {{v:rx_g0513_d}}% from 2005), so the share cannot date the start.
+
+Other imports did not follow. In dollars, everything outside this group other than medicines, computing hardware, gold (chapter 71) and chapter 99 went from {{v:oth2_2013}}% of value added in 2013 to {{v:oth2_2025}}% in 2025, a fall of {{v:oth2_fall1325}}%, against {{v:rm_fall1325}}% for this group. In tonnes, crude oil imports went from {{v:q_oil_13}} to {{v:q_oil_25}} million, iron ore from {{v:q_ore_13}} to {{v:q_ore_25}} million and soya beans from {{v:q_soy_13}} to {{v:q_soy_25}} million.
+
+## The argument
+
+> **Hypothesis.** China has been making more of the chemicals, machines and vehicles it used to buy, so its imports of them have fallen relative to its own manufacturing, and they will keep running short of what its investment alone would bring. This is the process Kee and Tang found in exporters’ inputs, spread to whole industries.
+
+**The rivals.**
+
+- *Weak demand at home* would cut these imports, mostly after 2021. It fits cars and the fall in level since 2021. It does not fit 2013–19, when investment boomed and all goods imports grew {{v:imq_1319}}% in volume.
+- *Relative prices.* World manufactures, as the MUV measures them, became {{v:relp_g1925}}% dearer against China’s export prices from 2019 to 2025, which by itself shifts buyers to Chinese goods; in 2013–19 they got {{v:relp_g1319_abs}}% cheaper, and imports still lagged. The data here cannot separate this rival from substitution after 2019.
+- *Foreign export controls* hit chips and chip-making machines, which are left out.
+- *Assembly moving abroad* is not visible over 2013–25 but may explain part of the fall since 2021 (see the table above).
+- *Policy*, such as the Made in China 2025 plan of 2015, is a reason for substitution, not a rival to it.
+
+**The test.** It covers 2025 to 2027 and replaces the rule this page first published (see the revision history). Since 2013, over two-year spans, these imports at constant prices have grown about {{v:fit_b}} times as fast as fixed investment less a shortfall of {{v:fit_a_abs}} points (imports ≈ −{{v:fit_a_abs}} + {{v:fit_b}} × investment, in per cent). The shortfall is the part investment does not explain, and the hypothesis says it goes on. The test fails it if the shortfall over 2025–27 is less than {{v:mid}} points, half its 2013–25 size.
+
+{{v:table_newtest}}
+
+^ Growth over 2025–27 at constant prices. “Hypothesis expects”: the 2013–25 line; “if the trend stops”: the same slope without the shortfall. [Download this table (CSV)](../../data/world-trade/table_china_new_test.csv); the record of every span since 2013 is in [this file](../../data/world-trade/table_china_new_test_record.csv).
+
+The size of the shortfall is uncertain. The eleven spans overlap, so they hold about six independent readings; fitted on alternate spans only, it is {{v:a_even_abs}} or {{v:a_odd_abs}} points. On spans ending by 2019, before the slump, it is {{v:a_pre_abs}}; without cars, {{v:a_nocar_abs}}. The rule is a weighted coin, not a proof: refitted without each span and the two that overlap it, {{v:n_new_fail_lo}} of {{v:n_post_all}} past spans fail it ({{v:new_fail_lo_list}}), and the spread of those misses ({{v:res_sd_lo}} points) puts the chance of failing by luck at about {{v:fa_lo}}%. The latest span, 2023–25, was {{v:res_2325}} points above the line. The rule cannot separate substitution from cheaper Chinese goods. A first reading comes with the 2026 figures in 2027, the verdict with 2027’s in 2028.
+
+## Objections and replies
+
+**‘The MUV is the wrong price for these goods.’** It measures manufactures in general, not these goods, and includes China’s own exports. China’s import unit value index covers all goods and jumps {{v:uvi_jump20}}% in 2020 ({{v:uvi_19}} to {{v:uvi_20}}), a year in which the unit value of its crude oil imports fell {{v:oil_uv_fall20}}%, which looks like a break in the series. Used instead of the MUV, it gives a fall in imports of {{v:rimpu_g1325_abs}}% from 2013 to 2025 and in the share of about {{v:ru_i}}%, against about {{v:rq_i}}%.
+
+Deflated by China’s own export unit value, these imports rose {{v:rimpx_g1325}}% from 2013 to 2025. On that measure the claim rests wholly on the share: value added on the same deflator rose {{v:rvx_g1325}}%, and the share fell as in current dollars.
+
+**‘Investment in 2013–21 was mostly housing, which needs few imported machines.’** That is why the share uses manufacturing value added, the output of the factories that buy these goods. The test against investment checks the weak-demand rival on its own terms.
+
+## Limits
+
+- Unit values miss quality gains, which would overstate the fall. Neither deflator is specific to these goods. China’s GDP price level may understate real factory growth, which works against the claim.
+- The World Bank has no fixed investment at constant prices for China, so dollars over the price level stand in for it, and total investment is mostly building and infrastructure; manufacturing investment would be the better yardstick and is not used here.
+- China’s customs records may differ from its partners’ records of exports to China, which this page does not use.
+- HS editions (2007, 2012, 2017, 2022) move headings between chapters; chip-making machines have their own heading only from 2007. HS 2022 moved display modules from headings 9013, 8529 and 8473 into a new heading, 8524. The display row combines 9013, 8524 and 8529; 8473 is outside the group, so some displays entered it in 2022 and the row understates the fall.
+- Comtrade quantities are patchy in some years (iron ore in 2023), so the tonnes and car numbers use 2013, 2019, 2021 and 2025, and Comtrade marks the 2021 car imports and 2025 car exports as estimates. Tonnes and unit values include re-imports. The 2025 figures are early and may be revised.
+
+## Sources
+
+- World Bank, World Development Indicators, via the [World Bank API](https://data.worldbank.org/): NY.GDP.MKTP.CD, NY.GDP.MKTP.KD, NE.GDI.FTOT.CD, NE.GDI.TOTL.KD, NV.IND.MANF.CD, NE.EXP.GNFS.CD, NE.IMP.GNFS.CD, TX.UVI.MRCH.XD.WD, TM.UVI.MRCH.XD.WD, TM.QTY.MRCH.XD.WD, with TX.VAL.MRCH.CD.WT and TM.VAL.MRCH.CD.WT as checks. Read 17 and 18 December 2026.
+- World Bank, [Commodity Price Data (the Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), annual file, sheet “Annual Indices (Real)”, Manufactures Unit Value (MUV) index, 2010 = 100. Read 18 December 2026.
+- United Nations, [UN Comtrade](https://comtradeplus.un.org/), China’s annual imports and exports by HS chapter and eight headings, and its imports of six subheadings, 2005 to 2025, public preview API, read 18 December 2026; its imports and exports of eleven more headings (8504, 8507, 8517, 8528, 8529, 8532–8534, 8536, 8541, 8708), 2013 to 2025, and its imports from China itself by chapter and heading, 2005 to 2025, read 19 December 2026.
+- Hiau Looi Kee and Heiwai Tang (2016), ‘[Domestic Value Added in Exports: Theory and Firm Evidence from China](https://doi.org/10.1257/aer.20131687)’, *American Economic Review* 106(6), 1402–1436.
+- Every file, with its series codes and the date it was read, is listed in [SOURCES.md](../../data/world-trade/SOURCES.md).
+
+## Revision history
+
+- 19 December 2026: revised. Imports are now imports from abroad: goods China re-imports from itself are taken out of every import figure. They had made the group’s fall look larger ({{v:gross_fall}}% in dollars instead of {{v:cmv_fall1325}}%) and put it in phones and displays; most of the dollar fall is now cars, and the claim rests on the share of factory output, which still nearly halves. New: where the fall sits, in twelve parts; parts against assembled goods (the assembly rival); deflator bounds. The forward test is replaced: the first rule (imports growing more than half as fast as investment, when investment grows 5% or more) could fail only with investment growth of about {{v:fit_break}}% or more on the post-2013 line, and left slower growth to a share rule that a slump passes; the new rule judges any pace of investment against the 2013–25 line. Reviewed by a panel of AI reviewers before publication.
+- 18 December 2026: first published, under the owner’s rule that a piece goes out after twenty review rounds with its best-scoring version that has no figure error (panel average 8.02 against a bar of 9.0). Wording and source lines corrected from the twentieth round.
