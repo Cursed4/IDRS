@@ -55,7 +55,7 @@ Elsewhere, the year from a sharp fall was close to normal. Of the {{v:out_n}} fa
 
 The interval cannot rule out a cushion of up to about 13 points; it rules out a typical rise larger than that. The sign depends on how falls are dated: dated at each episode’s deepest quarter, the median gap is {{v:dv_deep_med}} points ({{v:dv_deep_pos}} of {{v:dv_deep_n}} faster); with twelve quarters between falls, {{v:dv_12_med}} ({{v:dv_12_pos}} of {{v:dv_12_n}}). On every dating it is within a few points of zero.
 
-Over two years the gap was {{v:out_med2}} points with {{v:out_pos2}} faster (sign test p = {{v:out_p2}}). That is measured from a low base: in the four quarters just before the fall’s quarter, when the currency had already lost a median {{v:slide_o_med}}% of its dollar value (in the {{v:slide_o_n}} of these falls with rate data for those quarters), these economies’ remittances grew more slowly than others’ (median gap {{v:out_pre}}, {{v:out_pre_pos}} of {{v:out_pre_n}} faster), while a year earlier, before the slide, there was no gap ({{v:out_pre2}}, {{v:out_pre2_pos}} of {{v:out_pre2_n}} faster).
+Over two years the gap was {{v:out_med2}} points with {{v:out_pos2}} faster (sign test p = {{v:out_p2}}). That is measured from a low base: in the four quarters just before the fall’s quarter, when the currency had already lost a median {{v:slide_o_med}}% of its dollar value (in the {{v:slide_o_n}} of these falls with both rate and remittance data for those quarters), these economies’ remittances grew more slowly than others’ (median gap {{v:out_pre}}, {{v:out_pre_pos}} of {{v:out_pre_n}} faster), while a year earlier, before the slide, there was no gap ({{v:out_pre2}}, {{v:out_pre2_pos}} of {{v:out_pre2_n}} faster).
 
 | Window | All ({{v:n}}) | Faster | Outside ({{v:out_n}}) | Faster |
 |---|---:|---:|---:|---:|
@@ -100,7 +100,7 @@ On 6 March 2024 Egypt began unifying its official and parallel exchange rates (I
 
 In Egypt, recorded remittances jumped when the official rate converged with the parallel rate, not when the parallel rate fell; under the dating rule used here, Egypt’s 2024 unification counts as part of its 2022 fall.
 
-Nigeria, which among large recipients has the biggest parallel-rate premium in the IMF’s dataset (measured from local crypto-currency prices), does not show the same. Its remittances averaged ${{v:ng_hi_avg}}bn a quarter in the {{v:ng_hi_n}} quarters from 2021 Q1 to 2023 Q4 when the premium was 30% or more (2023 Q3, at 16.5%, is left out) and ${{v:ng_lo_avg}}bn in the {{v:ng_lo_n}} quarters from {{v:ng_lo_span}} when it was under 5%: {{v:ng_diff}}% more, against {{v:ng_oth_med}}% for the median economy. Recording can move the figures a great deal in one country; it does not explain the pattern across them.
+Nigeria, which among large recipients had the biggest parallel-rate premium in the IMF’s dataset over 2019–25 (measured from local crypto-currency prices), does not show the same. Its remittances averaged ${{v:ng_hi_avg}}bn a quarter in the {{v:ng_hi_n}} quarters from 2021 Q1 to 2023 Q4 when the premium was 30% or more (2023 Q3, at 16.5%, is left out) and ${{v:ng_lo_avg}}bn in the {{v:ng_lo_n}} quarters from {{v:ng_lo_span}} when it was under 5%: {{v:ng_diff}}% more, against {{v:ng_oth_med}}% for the median economy. Recording can move the figures a great deal in one country; it does not explain the pattern across them.
 
 ## Objections and replies
 
@@ -130,4 +130,5 @@ Nigeria, which among large recipients has the biggest parallel-rate premium in t
 
 ## Revision history
 
+- 19 December 2026: wording corrections after an AI recomputation of about 60 figures found no figure that disagrees with the data: the count of falls before the slide is now described as those with both rate and remittance data, and Nigeria’s parallel-rate premium is dated to 2019–25 (it has been near zero since 2024 Q2).
 - 18 December 2026: first published, under the owner’s rule for pieces that reach no publishable round in eight: this is the eighth version (average review score 7.96), the highest-scoring version whose fact-check found no figure that disagrees with the data. Before publication it received wording and labelling corrections only: the claim worded as “not reliably faster”, the effect of a 10% rise stated exactly (+8.4%) and for one currency measure only, the list of tied currencies, the Russian-GDP regression described as a control that contains the rouble itself, and the forward test’s wording.

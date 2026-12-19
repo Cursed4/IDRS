@@ -113,4 +113,5 @@ Novo is still very profitable, but it paid for capacity before the sales arrived
 
 ## Revision history
 
+- 19 December 2026: correction after an AI recomputation of the page’s figures found none that disagrees with the data: the lead chart’s note gave “about DKK 0.2bn” for the obesity part of the Q2 2025 provision reversal, a figure that is in none of the data files; it now gives the reversal’s total across all products (DKK {{v:prov_q2_25}}bn), which is.
 - 18 December 2026: first published. No version reached the review panel's bar in the eight rounds allowed; this is version 6 (panel average 7.86), the highest-scoring version whose fact-check found no figure that disagrees with the data, with wording and label corrections from its review.

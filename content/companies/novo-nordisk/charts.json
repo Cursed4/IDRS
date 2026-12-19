@@ -5,7 +5,7 @@
    "id": "mat",
    "type": "line",
    "title": "Novo's 12-month obesity sales per patient-year have fallen in every quarter since the end of 2024, to DKK {{v:mat_ppy_last}}",
-   "sub": "Obesity sales over 12 months divided by obesity people reached over the same 12 months, DKK per patient-year, 12 months to each quarter from Q4 2024 to Q3 2026. In kroner; 2026 quarters exclude the one-off reversal of a US discount provision, while Q2 2025 still includes about DKK 0.2bn of a smaller one.",
+   "sub": "Obesity sales over 12 months divided by obesity people reached over the same 12 months, DKK per patient-year, 12 months to each quarter from Q4 2024 to Q3 2026. In kroner; 2026 quarters exclude the one-off reversal of a US discount provision, while Q2 2025 still includes the obesity part of a smaller one (DKK {{v:prov_q2_25}}bn across all products).",
    "source": "Novo Nordisk, financial reports for 2025 and Q1 to Q3 2026 (people reached, moving annual totals) and financial workbooks (obesity sales by quarter); per-patient-year figures computed here. Fetched 18 Dec 2026.",
    "alt": "Line chart of Novo Nordisk's obesity sales per patient-year of supply, 12 months to each quarter: falling every quarter from {{v:mat_ppy_first}} kroner in the 12 months to Q4 2024 to {{v:mat_ppy_sep25}} to Q3 2025 and {{v:mat_ppy_last}} to Q3 2026.",
    "file": "chart_obesity_mat.csv",

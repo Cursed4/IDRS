@@ -1139,6 +1139,14 @@ put("acct_bank_total01", str((acct[1][2] - acct[0][2]) + (acct[1][3] - acct[0][3
 put("ca_p0", fmt(mean([v for w, v in ILMW["current_accounts"].items() if week_month(w) == P0]) / 1e6, 2))
 print("constant mix", cm)
 
+# The ECB's latest change from its key-rates page (raw_ecb_key_rates_page.csv, written by
+# analysis/variable-rate-mortgages/fetch_key_rates.py): a change announced but not yet in force is not in the FM file.
+import csv as _csv, datetime as _dt
+_kr = list(_csv.DictReader(open(os.path.join(ROOT, "docs", "data", SLUG, "raw_ecb_key_rates_page.csv"), encoding="utf-8")))
+_last = _kr[-1]
+_d = _dt.date.fromisoformat(_last["effective_date"])
+V["dfr_announced"] = "%.2f" % float(_last["deposit_facility_rate"])
+V["dfr_announced_date"] = f"{_d.day} {_d.strftime('%B')} {_d.year}"
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 print(len(V), "values")

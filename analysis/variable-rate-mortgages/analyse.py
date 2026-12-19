@@ -958,6 +958,14 @@ V["cy_stock_rise"], V["cy_new_rise"] = V["stock_rise_CY"], V["new_rise_CY"]
 assert abs(float(V["hi_rise"]) - (hi1 - hi0)) < 0.006
 for k, v in V.items():
     assert isinstance(v, str), k
+# The ECB's latest change from its key-rates page (raw_ecb_key_rates_page.csv, written by
+# analysis/variable-rate-mortgages/fetch_key_rates.py): a change announced but not yet in force is not in the FM file.
+import csv as _csv, datetime as _dt
+_kr = list(_csv.DictReader(open(os.path.join(ROOT, "docs", "data", SLUG, "raw_ecb_key_rates_page.csv"), encoding="utf-8")))
+_last = _kr[-1]
+_d = _dt.date.fromisoformat(_last["effective_date"])
+V["dfr_announced"] = "%.2f" % float(_last["deposit_facility_rate"])
+V["dfr_announced_date"] = f"{_d.day} {_d.strftime('%B')} {_d.year}"
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
     f.write("\n")
