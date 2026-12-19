@@ -4,7 +4,7 @@
     {
       "id": "twoyear",
       "type": "bar",
-      "title": "Net of US yields, the yen's own gain in a US sell-off week dropped from {{v:y2016_own1}}% in 2016–17 to {{v:y2018_own1}}% in 2018–19 and has stayed below 1% since",
+      "title": "Net of US yields, the yen's own gain in a US sell-off week has been below 1% in every two-year block since 2018–19, after 1.2% or more in every block to 2016–17",
       "sub": "The yen's change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, with that week's move in the US 2-year Treasury yield held constant, per cent. Two-year blocks; the last runs from January 2024 to {{v:end_week_short}}. A search over break dates puts the drop in October 2016, inside the 2016–17 block ({{v:own_13_16}}% before, {{v:own_16_19}}% from then to 2019). On phones, blocks are labelled by their first year.",
       "source": "Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yield, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
       "alt": "Bar chart of the yen's own sell-off gain against a broad basket, net of US yields, in two-year blocks from 2008–09 to 2024–26: 1.2% or more in every block to 2016–17, below 0.8% in every block since.",
@@ -82,7 +82,7 @@
       "title": "Japanese investors' foreign purchases in sell-off weeks: no change since 2013–19 that the data can distinguish from noise",
       "sub": "Japanese residents' net purchases of foreign equity and long-term debt securities, billion yen a week, estimated for a week in which the Nasdaq Composite is flat and for one in which it falls {{v:fall}}%. 2013 to 2019 and January 2020 to {{v:end_week_short}}.",
       "source": "Japan Ministry of Finance, International Transactions in Securities (weekly, designated major investors); Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
-      "alt": "Bar chart of Japanese residents' weekly net purchases of foreign securities in a flat week and in a week when US stocks fall 5%, in 2015 to 2019 and since 2020.",
+      "alt": "Bar chart of Japanese residents' weekly net purchases of foreign securities in a flat week and in a week when US stocks fall 5%, in 2013 to 2019 and since 2020.",
       "file": "chart_flows.csv",
       "x": "period",
       "series": [

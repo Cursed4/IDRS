@@ -1,0 +1,25 @@
+test,estimate,standard_error,note
+"own gain, Jan 2013 to Sep 2016",+1.75,0.34,"broad basket, net of US 2-year yield"
+"own gain, Oct 2016 to Dec 2019",+0.57,0.28,
+"own gain, Oct 2016 to Dec 2026",+0.48,0.14,
+"own gain, 2013-19 without Aug 2015 to Feb 2016",+0.83,0.27,
+"own gain, 2020-21 without Feb to Apr 2020",+0.30,0.34,
+"own gain, 2008-12 without Sep to Dec 2008",+1.17,0.36,
+step at Oct 2016 (two-step regression from 2010),-1.16,0.38,with gap and Jan 2020 step
+step at Jan 2020 (two-step regression from 2010),-0.34,0.27,
+"rate gap, per point (two-step regression from 2010)",+0.12,0.08,
+"rate gap, per point (two-step, without 2020-21)",+0.27,0.13,
+step at Jan 2020 (one-step regression from 2010),-1.00,0.25,with gap
+"rate gap, per point (one-step regression from 2010)",-0.013,0.084,
+"rate gap alone, per point (from 2010)",-0.18,0.09,
+"rate gap, per point, within 2013-19",-0.41,0.17,
+"rate gap, per point, separate slopes by period",-0.02,0.11,"2008-12, 2013-19, 2020-22, 2023-26"
+"VIX version, 2013-19, net of US yields",+1.57,,per 10-point VIX rise
+"VIX version, 2020-26, net of US yields",+0.71,,
+break search: best month,October 2016,,RSS 882; Jan 2020 889
+break search: months within 2 RSS units of the best,July 2016 to June 2017,,8 months
+test line (2027-29 own gain),0.80,,halfway between 2020-26 and 2013-19
+"false alarm, 8-week blocks",9% to 13%,,resampling 2020-26 and 2023-26
+"false alarm, 26-week blocks",13% to 20%,,
+"power, 8-week and 26-week blocks",79% and 73%,,resampling 2013-19
+actual 156-week windows since 2020 at or above the line,14%,,208 windows; highest +1.05

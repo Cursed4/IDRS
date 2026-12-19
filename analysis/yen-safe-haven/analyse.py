@@ -29,7 +29,7 @@ Design.
   long-term debt ("subtotal"), 100 million yen, for the week Sunday to Saturday; matched to the Friday in it.
 - Own part (the page's main measure): the same split with the week's change in the US 2-year yield in place of
   the gap: the slope on falls with the yield change held constant is the yen's own gain; the rest comes through
-  US yields. Also two kinds of sell-off (yield up / yield down), kept in the data files only.
+  US yields. Also two kinds of sell-off (yield up / yield down), in table_kinds.csv and quoted on the page.
 - Periods: 1990-99, 2000-07, 2008-19 (with 2008-12, 2013-19, 2015-19), 2020-26 to the latest common week
   (with 2020-22, 2023-26, 2020-21, 2022-24, 2025-26). The Swiss National Bank held a floor of CHF 1.20 per euro from 6 September 2011 to
   15 January 2015, so franc comparisons also use 2015-19 (from February 2015), which excludes it.
@@ -202,6 +202,9 @@ PERIODS = [("1990-99", per(D0(1990, 1, 1), D0(1999, 12, 31))), ("2000-07", per(D
 SEL = {k: [r for r in rows if fn(r["week"])] for k, fn in PERIODS}
 SEL["2020-21x"] = [r for r in SEL["2020-21"] if not (r["week"].year == 2020 and 2 <= r["week"].month <= 4)]
 
+dropped = [w for w in weeks if w >= D0(2008, 1, 1) and w not in {r["week"] for r in rows}]
+put("dropped_since2008", str(len(dropped)))
+put("dropped_list", " and ".join(x.strftime("%-d %B %Y") for x in dropped))
 put("start_week", rows[0]["week"].strftime("%-d %B %Y"))
 put("end_week", END.strftime("%-d %B %Y"))
 put("end_week_short", END.strftime("%-d %b %Y"))
@@ -677,6 +680,26 @@ for yy in range(2014, 2023):
         rss_, _ = rss_at(R10, D0(yy, mm, 1))
         if rss_ <= best[0] + 2:
             near.append(D0(yy, mm, 1))
+# a likelihood-ratio band: months whose LR against the best, (RSS - RSS_best) / sigma^2, is at most 3.84
+n_par = 5
+sig2 = best[0] / (len(R10) - n_par)
+lr_band = []
+for yy in range(2014, 2023):
+    for mm in range(1, 13):
+        rss_, _ = rss_at(R10, D0(yy, mm, 1))
+        if (rss_ - best[0]) / sig2 <= 3.84:
+            lr_band.append(D0(yy, mm, 1))
+put("break_lr_first", min(lr_band).strftime("%B %Y"))
+put("break_lr_last", max(lr_band).strftime("%B %Y"))
+put("break_lr_2020", f((rss20 - best[0]) / sig2, 1))
+# the gap model without a step, for comparison
+b_, _ = ols([r["yenbroad"] for r in R10], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"]] for r in R10])
+Xg = [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"]] for r in R10]
+put("rss_gap_only", f(sum((r["yenbroad"] - sum(bi * xi for bi, xi in zip(b_, x))) ** 2 for r, x in zip(R10, Xg)), 0))
+put("gap_avg_13_16", f(sum(r["gap"] for r in R10 if D0(2013, 1, 1) <= r["week"] < B16) /
+                       len([r for r in R10 if D0(2013, 1, 1) <= r["week"] < B16]), 2))
+put("gap_avg_16_19", f(sum(r["gap"] for r in R10 if B16 <= r["week"] <= D0(2019, 12, 31)) /
+                       len([r for r in R10 if B16 <= r["week"] <= D0(2019, 12, 31)]), 2))
 put("break_near_first", min(near).strftime("%B %Y"))
 put("break_near_last", max(near).strftime("%B %Y"))
 put("break_near_n", str(len(near)))
@@ -806,6 +829,8 @@ put("own_power", f(100 * sum(x >= line for x in bs_old) / len(bs_old), 0))
 bs_now23 = boot("2023-26")
 fa26 = [100 * sum(x >= line for x in boot(k, block=26)) / 2000 for k in ("2020-26", "2023-26")]
 pw26 = 100 * sum(x >= line for x in boot("2013-19", block=26)) / 2000
+SEL["2013-19x"] = [r for r in SEL["2013-19"] if not (D0(2015, 8, 1) <= r["week"] <= D0(2016, 2, 29))]
+put("own_power_x", f(100 * sum(x >= line for x in boot("2013-19x")) / 2000, 0))
 put("own_false_alarm26_low", f(min(fa26), 0))
 put("own_false_alarm26_high", f(max(fa26), 0))
 put("own_power26", f(pw26, 0))

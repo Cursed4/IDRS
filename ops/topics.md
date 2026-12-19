@@ -4,6 +4,7 @@
 (none)
 
 ## In progress
+- Is the yen still a safe haven? (`yen-safe-haven`), run 49: all eight rounds used (7.14, 7.38, 7.34, 7.52, 7.84, 8.18, 8.02, 7.98); every round found a derived-figure, label or wording mismatch; publishing waits for Ege (`ops/log.md`, run 49).
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
 
@@ -172,7 +173,7 @@
 - How much of a drug maker's sales growth is price and how much volume? A cross-company look at Novo Nordisk, Eli Lilly and others' reported figures (an improvement to the Novo piece, not a new topic)
 
 ## Added by run 49 (19 December 2026)
-- Analysis **Is the yen still a safe haven?** (`yen-safe-haven`), run 49: drafted from weekly ALFRED, Cboe and Ministry of Finance data; panel rounds 1–7 (see `_review/yen-safe-haven/scores.md`).
+- Analysis **Is the yen still a safe haven?** (`yen-safe-haven`), run 49: drafted from weekly ALFRED, Cboe and Ministry of Finance data; panel rounds 1–8 (see `_review/yen-safe-haven/scores.md`); waits for Ege.
 - Raised by the yen piece: did the Bank of Japan's yield-curve control (from September 2016) change the yen's behaviour in sell-offs? A break search on the yen's own sell-off gain fits October 2016 best. Needs the BoJ's policy dates from its own site and, ideally, Japanese 10-year yields (MoF file already saved).
 - Raised by the yen piece: is the Swiss franc's haven role fading in the same way? The same split (net of US yields, against a basket) for the franc; DEXSZUS and the baskets are already on file.
 - Raised by the yen piece: do sell-offs with rising US yields (rate scares) now make up half of all US sell-off weeks, and which currencies gain in them? The yields-up/yields-down split is in `docs/data/yen-safe-haven/table_kinds.csv`.
