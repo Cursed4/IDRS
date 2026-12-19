@@ -1,0 +1,13 @@
+estimate,short,commodity_share_of_rise_pct
+"FAO index, lags to 48 months, whole sample","FAO 48m, whole",34
+"US farm prices, whole sample","Farm, whole",33
+"FAO's five parts, whole sample","Five parts, whole",32
+"FAO and US farm prices, whole sample","FAO + farm, whole",31
+"FAO index, fitted since 2020","FAO, since 2020",29
+"US farm prices, before 2020","Farm, pre-2020",29
+"FAO index, lags to 36 months, whole sample","FAO 36m, whole",26
+"FAO and US farm prices, before 2020","FAO + farm, pre-2020",25
+"FAO's five parts, before 2020","Five parts, pre-2020",22
+"FAO index, whole sample 2006–2026","FAO, whole",20
+"FAO index, lags to 24 months","FAO, 24 months",19
+"FAO index, fitted before 2020","FAO, pre-2020",16

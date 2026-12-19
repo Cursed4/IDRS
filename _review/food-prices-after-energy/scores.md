@@ -13,3 +13,16 @@ The page was published on 17 December 2026 under the earlier two-reviewer rule. 
 - Tutor (8.0): standfirst outruns the regression ("further down the chain" is a residual); farm-price PPI (WPU01) as the rival for the residual; drift decimals; minus signs and units.
 - Designer (7.6): meat title not shown by its chart; ratio title breaks on "post-"; table headers wrap on phones; strip jargon; h3s repeat chart titles; "independent recomputation" in the revision history may imply a person.
 - Response in v2: meat demoted to a hedged secondary result; claim and lead finding put back on the commodity share, now charted across six estimates (16% to 32%); 24-month lags reported; fall effect with its s.e.; all-employee ratio (0.4% cheaper, against 3.0% for production workers); trend sentence given as a range; drift to two decimals; minus signs; shorter table headers.
+
+## Round 2 (v2), 18–19 December 2026, run 44: average 8.00, none below 7.0, BLOCKED by the hard rule
+| Tutor | Finance | Economist | Fact-checker | Designer |
+|---|---|---|---|---|
+| 8.1 | 7.4 | 7.8 | 8.7 | 8.0 |
+
+- Mismatch (hard rule): the screen-reader description of the out-of-sample chart ("lowest 100 in 3 periods"; "highest 115 in 4 periods from 2026-08") came from chart_outofsample.csv stored to one decimal and rounded again (true: 2 periods; 5 from 2026-07). Fix: two decimals. Also flagged: ratio title "highest since 2020" (last as high February 2018); AHETPI vintage header.
+- Process fault: the working tree was changed during the round (v3 edits and a stash/pull), which the fact-checker saw. Do not touch `docs/` or `content/` while a round is running; prepare the next version in a copy.
+- Finance (7.4): measure US farm prices (WPU01) and say "world prices as the FAO measures them"; "narrow band" for 16–32%; print the 12-month forecast; gas +200% in 2026; "10% rise" is 10 log points; ~1.0 of the 4.6 comes from pre-2020 FAO moves.
+- Economist (7.8): "at most 49%" is a 95% limit; 36/48-month lags (whole-sample 26%, 34%, top 51%); the direct error-correction test of the wage anchor fails (pre +0.010, t 1.1; whole −0.012, t −1.3); break down the title's window (commodities 0.0, drift 5.2, actual 13.0); disproof fails could be US-only shocks.
+- Tutor (8.1): put the 3.7-point answer in the short answer; farm prices; reply non sequitur; oil causal wording with s.e.; gas.
+- Designer (8.0): shares chart emphasis on the wrong bar and no ranges; ratio title; lead subtitle for the band and Brent's 2026 rise; table headings and bold totals; plainer strip.
+- Response in v3: US farm prices added (29% before 2020, 33% whole sample; 25% and 31% beside the FAO index); 36- and 48-month lags; twelve estimates, 16% to 34%, claim "about a sixth to a third"; main estimate dark and last; window breakdown in the short answer; error-correction test reported and the hypothesis called weak; forecast and gas; five-part table cut to a paragraph; prose cut to about 2,280 words; two-decimal chart files.

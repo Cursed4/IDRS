@@ -1,0 +1,279 @@
+Analysis  Inflation
+
+Why did food prices stay high after energy prices fell?
+
+Because commodity prices explain only about a sixth to a third of the rise in shop prices, so even a large fall in them could undo little of it. A 10% move in world food commodity prices shifts US grocery prices by about 1.5%. The rest of the rise is not explained by world or American farm prices, and it did not reverse.
+
+IDRS research, directed by Ege Ozat. Published 17 Dec 2026, revised 18 Dec.
+
+From March 2022 to December 2025 oil fell 45% and world food commodities 22%; US grocery prices rose 14%
+
+Brent crude oil (US dollars), FAO Food Price Index (US dollars) and US consumer prices for food at home. Indices, December 2019 = 100, monthly to November 2026. Shaded: March 2022 to December 2025. Brent rose 54% from December 2025 to November 2026.
+
+oil −45%, food commodities −22%
+grocery prices+14%
+0
+50
+100
+150
+200
+2020
+2021
+2022
+2023
+2024
+2025
+2026
+Brent crude oil
+145
+US grocery prices
+134
+Food commodities
+131
+Source: IMF Primary Commodity Prices; FAO Food Price Index; US Bureau of Labor Statistics via ALFRED; IDRS calculations. Downloaded 18 Dec 2026.
+Download the data (CSV)
+Claim
+
+Food prices stayed high because commodity prices, world or American, explain only about a sixth to a third of their rise since 2019. The rest of the rise has not reversed.
+
+Evidence
+
+A 10% rise in world food commodity prices adds 1.45% to US grocery prices within 18 months. Of the 33.7% rise from December 2019 to November 2026, commodity prices explain 16% to 34% across 12 estimates.
+
+Strongest objection
+
+Calm years may understate a shock this large: fitted since 2020 alone, pass-through is 2.68%. And world prices may miss American farm costs.
+
+Reply: Fitted since 2020, on US farm prices or with lags to four years, the share is still 34% or less; the highest upper 95% limit is about half (51%).
+
+What would disprove it
+
+US grocery prices rising more than 2 points faster than hourly wages in the year to October 2027 while the FAO food index stays below 139. That happened in 2 of 239 twelve-month periods since 2007.
+
+The short answer
+
+Between March 2022 and December 2025 the price of Brent crude fell 45%, European natural gas 77% and the United Nations' index of world food commodity prices 22%. Over the same months consumer prices for food bought to eat at home rose 14% in the United States and 26% in the European Union.
+
+The usual explanation is delay: shop prices will follow commodities down in the end. The data give it little support. Before 2020, changes in world food commodity prices reached American grocery prices mostly within a year, and diluted: a 10% move shifted grocery prices by 1.45% within 18 months. Oil added nothing measurable once food commodities were counted.
+
+So the 2022 to 2025 fall in world food prices was worth only about 3.7 log points (roughly 3½%) off grocery prices. Over the window itself the model's commodity contribution was 0.0, because lagged rises from 2021 and early 2022 offset the fall; grocery prices rose 13.0 log points, of which drift accounts for 5.2 and 7.8 is unexplained.
+
+Since 2019 as a whole, commodities explain only a minority of the rise: 16% to 34% on 12 estimates, using world prices or American farm prices. The rest did not come back down. By November 2026 grocery prices were 33.7% above December 2019, while hourly pay rose 37.8% for production and non-supervisory workers and 34.2% for all private employees. In hours of their work, groceries cost 3.0% and 0.4% less than before the pandemic.
+
+Background
+
+Three explanations are common. Delay: costs pass slowly through contracts and stocks. Rockets and feathers: sellers pass cost rises on quickly and falls slowly. Margins: retailers widened their mark-up in 2022 and kept it. A fourth is plainer: commodities are a small share of the shelf price, and the rest follows the general level of costs, chiefly pay, which almost never falls in money terms.
+
+Data and method
+
+Series are monthly, January 2005 to November 2026 (from March 2006 for all-employee pay and January 2020 for the EU).
+
+Commodities: the FAO Food Price Index and its five parts (meat, dairy, cereals, vegetable oils, sugar), world trade prices in US dollars; and the US producer price index for farm products.
+Energy: Brent crude and European natural gas (IMF Primary Commodity Prices).
+Shop prices: the US consumer price index for food at home, seasonally adjusted ("grocery prices" below); EU harmonised consumer prices for food and energy, which begin in January 2020.
+Other costs: US average hourly earnings of production and non-supervisory employees and of all private employees; the producer price index for food manufacturing ("factory-gate prices").
+
+Changes are log changes times 100 ("log points"), close to percentages for small moves and additive; the 33.7% rise in grocery prices is 29.0 log points, and a "10% rise" in the regressions is 10 log points. Sums in the text use the rounded figures shown.
+
+The main model regresses the monthly change in grocery prices on the change in the FAO index over the previous 18 months, in five blocks of lags, with a constant for drift from everything else. It is fitted to July 2006 to December 2019 (162 months) and asked to predict January 2020 to November 2026. Variants use lags to 48 months, other periods, the five parts of the index weighted separately, or US farm prices. Standard errors are Newey-West with twelve lags. The estimates describe association, not cause.
+
+Every series was downloaded on 18 December 2026 from the FAO, IMF and Eurostat, and from ALFRED, FRED's archive, for the Bureau of Labor Statistics series. The unpublished October 2025 value of the US grocery index is filled with the geometric mean of the months either side. Files and scripts are on the data page.
+
+Findings
+Commodities reach the shelf diluted, mostly within a year
+A 10% rise in world food commodity prices adds 1.45% to US grocery prices, most of it within a year
+
+Cumulative rise in US consumer prices for food at home, in per cent, after a 10% rise in the FAO Food Price Index. Estimated on monthly data, July 2006 to December 2019.
+
+0.0%
+0.5%
+1.0%
+1.5%
+0.06%
+After 3 months
+0.56%
+After 6 months
+0.92%
+After 9 months
+1.23%
+After 12 months
+1.45%
+After 18 months
+Source: US Bureau of Labor Statistics via ALFRED; FAO Food Price Index; IDRS calculations. Downloaded 18 Dec 2026.
+Download the data (CSV)
+
+A 10% rise in the FAO index is followed by a rise of 0.56% in grocery prices after six months, 1.23% after twelve and 1.45% after eighteen (95% range 1.13% to 1.77%), so 85% of the 18-month effect is in place within a year. With lags to 24 months the total is 1.78%, 75% of it within a year. Factory-gate prices respond about twice as much, 2.99%.
+
+The size is less settled than the timing: 1.77% fitted to the whole sample and 2.68% (standard error 0.79) on the 83 months since 2020 alone. Since 2020 rises seem to pass through more than falls (2.84% against 1.29%, t statistic for the difference 1.4), as rockets and feathers predicts, but not reliably; before 2020 they did not (1.34% against 1.44%).
+
+Oil alone shows an effect (0.63% for a 10% rise), because oil and food commodities move together. Once the FAO index is included, oil shows no separate association with grocery prices: −⁠0.12% before 2020 (standard error 0.11), −⁠0.08% since (0.23) and −⁠0.09% over the whole sample (0.21).
+
+On every estimate, about a sixth to a third of the rise
+Commodities and the old trend predict a 15.3% rise in grocery prices since 2019; prices rose 33.7% and wages 37.8%
+
+US consumer prices for food at home; the same index as predicted from world food commodity prices and the 2006 to 2019 trend; and average hourly earnings. December 2019 = 100, monthly to November 2026.
+
+100
+110
+120
+130
+140
+2020
+2021
+2022
+2023
+2024
+2025
+2026
+Hourly wages
+138
+Grocery prices
+134
+Predicted
+115
+Source: US Bureau of Labor Statistics via ALFRED; FAO Food Price Index; IDRS calculations. Downloaded 18 Dec 2026.
+Download the data (CSV)
+Rise in US grocery prices, December 2019 to November 2026	Log points	Share
+Drift at the 2006 to 2019 average rate (1.39% a year)	9.6	33%
+World food commodity prices	4.6	16%
+Not explained by either	14.8	51%
+Actual	29.0	100%
+
+The commodity line is the robust part of the table above; about 1.0 of its 4.6 log points come from FAO moves before December 2019 that were still passing through. The drift line is the weakest: fitted to 2012, the model overpredicts 2013 to 2019 (7.5 log points against 4.0) because drift slowed from 1.64% a year to 0.82%. At the slower rate drift accounts for 5.7 log points and the unexplained part is 18.7.
+
+On 12 estimates, world and US farm commodity prices explain 16% to 34% of the rise in US grocery prices since 2019
+
+Contribution of commodity prices to the rise in US consumer prices for food at home, December 2019 to November 2026, as a per cent of the rise, under 12 versions of the pass-through regression; the main estimate (FAO index, fitted before 2020) is dark. Highest upper 95% limits: 51% (48-month lags, whole sample), 49% (five parts, whole sample), 46% (since 2020).
+
+FAO index, lags to 48 months, whole sample
+34%
+US farm prices, whole sample
+33%
+FAO's five parts, whole sample
+32%
+FAO and US farm prices, whole sample
+31%
+FAO index, fitted since 2020
+29%
+US farm prices, before 2020
+29%
+FAO index, lags to 36 months, whole sample
+26%
+FAO and US farm prices, before 2020
+25%
+FAO's five parts, before 2020
+22%
+FAO index, whole sample 2006–2026
+20%
+FAO index, lags to 24 months
+19%
+FAO index, fitted before 2020
+16%
+Source: US Bureau of Labor Statistics via ALFRED; FAO Food Price Index; IDRS calculations. Downloaded 18 Dec 2026.
+Download the data (CSV)
+
+Fitted other ways, the commodity share varies within a wide band whose top is about a third: 19%, 18% and 18% with lags to 24, 36 and 48 months before 2020; 20%, 26% and 34% with 18, 36 and 48 months over the whole sample; 29% fitted since 2020 (95% range 13% to 46%). That it is a minority is close to built in: at about 1.5% per 10%, only a far larger rise in commodities than the FAO index's 31.0% could have explained most of the rise. The share was larger while the rise was young (35% to December 2021, 29% to December 2022) and shrank because the rest stayed.
+
+American farm prices are the obvious rival measure: they rose 40.9% from December 2019 and include beef cattle, eggs and produce that world trade prices miss. In place of the FAO index they explain 29% of the rise fitted before 2020 and 33% fitted to the whole sample (95% range 21% to 45%); beside it, 25% and 31%. They lift the share to the top of the range, not past it.
+
+Weighting the FAO index's five parts separately gives 22% and 32% (95% range to 49%). Meat has the largest effect (1.39% per 10%, t 2.5, before 2020), and meat ended 2025 higher than in March 2022, so this model values the 2022 to 2025 fall at 2.3 log points rather than 3.7 (standard error 1.0). The result is fragile: meat is not clearly significant in either half of the fitting period (t 0.7 and 1.7), the model predicts 2020 onwards worse than the single index (twelve-month errors 3.57 against 3.16 log points), and the FAO meat index includes American export prices.
+
+Much of the surprise arose before the shop
+
+Factory-gate food prices rose 29.1 log points from December 2019 to November 2026; their pre-2020 link with the FAO index explains 9.4 (32%), drift 11.9, and 7.8 is unexplained. They moved first: by June 2021 they were up 12.8% against 5.8% for grocery prices, by June 2022 26.1% against 18.8%. The pre-2020 link from factory-gate to grocery prices predicts 19.0 of the 29.0 log points. So much of what commodities miss was already in what food makers charged, from input costs the commodity indices do not cover (packaging, energy, labour) or from wider margins; these data cannot say which.
+
+Then the shop caught up. From June 2022 to December 2023 factory-gate prices slipped 0.9% while grocery prices rose 5.5%, turning a gap of 7.3 index points into −⁠0.4. Over the whole period retail margins do not show up: factory-gate and grocery prices both rose 33.7%.
+
+What did not reverse, and the part played by wages
+
+Hourly wages of production and non-supervisory workers rose 32.0 log points from December 2019 to November 2026, 13.8 more than their 2006 to 2019 pace of 2.63 a year would have given over those 83 months. That is close to the 14.8 points the model cannot explain, but the match should not be leaned on (18.7 with the slower drift). The timing does not show wages driving prices: in 2022 grocery prices rose 11.7% and wages 5.5%; since December 2022 grocery prices are up 8.0% and wages 16.4%.
+
+Against hourly wages, groceries were 4.6% dearer than in 2019 by the winter of 2022 to 2023, the most since early 2018, and are now 3.0% cheaper
+
+US consumer prices for food at home divided by average hourly earnings of production and non-supervisory employees. Index, December 2019 = 100, monthly, January 2005 to November 2026. The spring 2020 dip reflects a change in who was employed, not a fall in food prices.
+
+95
+100
+105
+110
+115
+120
+2005
+2010
+2015
+2020
+2026
+Groceries vs wages
+97
+Source: US Bureau of Labor Statistics via ALFRED (CUSR0000SAF11, AHETPI); IDRS calculations. Downloaded 18 Dec 2026.
+Download the data (CSV)
+
+Relative to these wages, groceries were 4.6% dearer than in December 2019 by the winter of 2022 to 2023 (the ratio is at 104.6 from November to January, a level last reached in February 2018) and are now 3.0% cheaper; against the pay of all private employees, 0.4% cheaper. Whether the ratio sits above or below its pre-2020 downward path (0.73% a year, fitted) depends on how the path is drawn: from −⁠3.5% to +5.9%.
+
+Europe shows the same shape more sharply: EU energy prices fell 13% from October 2022 to May 2025 while food rose 12%, and EU food inflation peaked at 19.6% a year against 13.6% in the United States.
+
+The argument
+
+The data show that commodity prices, world or American, are a minority input to the grocery price level: 16% to 34% of the rise since 2019, with no separate effect of oil. Much of the remainder was already present at the factory gate, and it was not reversed, while grocery prices, having run ahead of wages in 2022, were overtaken by them afterwards.
+
+Hypothesis. The level of grocery prices is anchored to the level of domestic costs, of which pay is the largest. In 2021 and 2022 prices jumped ahead of those costs, starting at the factory gate, for reasons these data cannot separate: larger pass-through, costs the commodity indices miss, or wider margins among food makers. Wages then rose to meet the jump, and once pay had caught up nothing was left to pull prices down.
+
+The one direct test does not support the anchor. If prices were anchored to pay, a gap between the grocery-to-wage ratio and its old trend should pull grocery inflation back the next month; added to the model, the gap has a coefficient of 0.010 before 2020 (t 1.1, the wrong sign) and −⁠0.012 over the whole sample (t −⁠1.3). Wages catching up after an inflation burst is also what sticky wages produce under any shock, and a rival reading, that prices and wages both followed the general inflation of 2021 to 2023, fits as well. So the hypothesis is weak. For the title's question both readings give the same answer: the part of the price that is not commodities moved with the general level of prices and pay, which did not come back down.
+
+Objections and replies
+
+Calm years understate a large shock, and world prices miss American input costs. This is the strongest objection, and the data partly support it: pass-through is higher since 2020 and with long lags over the whole sample, factory-gate prices rose by more than commodities explain, and falls may now pass through less than rises. Reply: no estimate on the page, including US farm prices, puts the share above 34%, and the highest upper 95% limit is 51%. Commodities could at most be about half the story, and a larger share would still need falls to pass through less than rises to explain why prices stayed.
+
+Shop prices simply track commodities: both are about a third above December 2019 (the FAO index 31.0%, grocery prices 33.7%). Reply: a coincidence of the base date. From February 2011 to January 2016 the FAO index fell 38% while grocery prices rose 9%, in step with wages (10%).
+
+Energy is rising again. From December 2025 to November 2026 Brent rose 54% and European gas 200%, so the title's premise no longer holds; the FAO index rose 6% and grocery prices 2.4%. With the FAO index held at its November level, the model expects grocery prices to rise about 1.7 log points over the next twelve months (typical error 1.2). If energy had a route to the shelf that bypasses food commodities, grocery prices should now outrun wages while the FAO index stays calm; in the year to November 2026 they rose 3.1% and wages 3.4%.
+
+The disproof test, unchanged since first publication, watches for that. Grocery prices beat wages by more than 2 points in 34 of 239 overlapping twelve-month periods since 2007, all in three episodes (2007 to 2009, 2011 to 2012, 2022 to 2023), and only 2, both at the end of a spike, came with the FAO index up less than 10% over two years. The ceiling for October 2027 is 139, 10% above October 2025's 126.4. A pass shows only that no new route has opened; a fail would need checking against shocks confined to the United States (the cattle cycle, bird flu, tariffs) before it counted against the claim.
+
+Limits
+The estimates are for the United States; the EU comparison covers consumer prices only, from 2020.
+World commodity prices are in dollars and weighted by world trade; US farm prices enter as one aggregate. Food makers' packaging, transport, energy and labour costs are not modelled, and their margins are not observed.
+The five-part model is noisy and predicts worse out of sample; its meat result is a lead, not a finding.
+The wage link rests on one episode and fails the direct test; the ratio's position against its old trend depends on how the trend is drawn.
+Sources
+Food and Agriculture Organization of the United Nations, FAO Food Price Index, monthly data file with the five sub-indices.
+International Monetary Fund, Primary Commodity Prices, Brent crude (POILBRE) and EU natural gas (PNGASEU), monthly, US dollars.
+US Bureau of Labor Statistics, via ALFRED: consumer price index for food at home, CUSR0000SAF11; producer price index for food manufacturing, PCU311311; average hourly earnings, AHETPI and CES0500000003; producer price index for farm products, WPU01.
+Eurostat, harmonised indices of consumer prices, food (CP011) and energy, European Union, 2025 = 100.
+Every file, with its link and the date it was downloaded, is listed in SOURCES.md. The file names of the IMF and Eurostat series keep the FRED codes under which they were first read; SOURCES.md explains why.
+Revision history
+17 December 2026: first published.
+17 December 2026: corrections after a separate AI check recomputed about 110 figures from the raw files. Two figures changed in the last digit because they had been worked out from rounded index values the page did not print (grocery prices June 2022 to December 2023, 5.5% not 5.6%; the ratio against its old trend, 3.5% not 3.4%); the European chart's end label read 137 for food, not 138; the note on the data reported the check against direct downloads. Nothing in the argument changed.
+18 December 2026: corrections after a second AI recomputation. The standfirst's statement that oil never fell back to where it started was withdrawn (Brent was below its December 2019 level in December 2025); Brent's 2026 rise was dated instead of stated in the present tense; two figures were printed to one more decimal so that the sums after them could be redone. Nothing in the argument changed.
+18 December 2026: revised. All series downloaded again and extended to November 2026; Brent, gas and the EU indices now come directly from the IMF and Eurostat, and the factory-gate series takes in the publisher's revisions of July to October 2026. The commodity share is now shown on 12 estimates (16% to 34%; the claim reads "about a sixth to a third", was "a sixth to three-tenths"), including lags to 24, 36 and 48 months, US farm prices as a second commodity measure, and a model that weights the five parts of the FAO index separately; that model's meat result and its smaller estimate of the 2022 to 2025 fall are reported with their weaknesses. The wage hypothesis is now tested directly (an error-correction term) and found weak. The ratio of grocery prices to wages is also shown against the pay of all private employees, and its position against the old trend is given as a range instead of one figure. The European chart was replaced by the chart of estimates, with its figures kept in the text; the table of the five parts was replaced by a paragraph. The twelve-month comparisons now start from November 2025, a published month, instead of the filled October value. The disproof test is unchanged.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+How much of the rise in grocery prices came from commodity prices?
+Do grocery prices ever fall?
+Recently revised
+Who paid for the euro area’s rate rises: borrowers, savers or banks?
+18 December, first published
+Do remittances cushion a country when its currency falls?
+18 December, first published
+When the dollar strengthens, why do emerging-market currencies fall together?
+18 December, Month-end rates and a ten-currency basket added
+Data for this analysis
+All series, monthly
+Jan 2005 to Nov 2026, CSV
+Actual and predicted grocery prices, wages
+Dec 2019 = 100, CSV
+All 19 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of Brent crude oil, world food commodity prices and US grocery prices since December 2019, each set to 100 in that month. US grocery prices: 100 in 2019-12, 134 in 2026-11; lowest 100 in 2 periods from 2019-12 to 2020-01, highest 134 in 2026-11. Food commodities: 100 in 2019-12, 131 in 2026-11; lowest 90 in 2020-05, highest 159 in 2022-03. Brent crude oil: 100 in 2019-12, 145 in 2026-11; lowest 41 in 2020-04, highest 180 in 2022-06.
+Bar chart of the cumulative response of US grocery prices to a 10% rise in world food commodity prices after 3, 6, 9, 12 and 18 months. Rise in grocery prices: After 3 months 0.06%; After 6 months 0.56%; After 9 months 0.92%; After 12 months 1.23%; After 18 months 1.45%.
+Line chart comparing actual US grocery prices since December 2019 with the path predicted from commodity prices and the earlier trend, and with hourly wages. Grocery prices: 100 in 2019-12, 134 in 2026-11; lowest 100 in 2 periods from 2019-12 to 2020-01, highest 134 in 2026-11. Hourly wages: 100 in 2019-12, 138 in 2026-11; lowest 100 in 2 periods from 2019-12 to 2020-01, highest 138 in 2026-11. Predicted: 100 in 2019-12, 115 in 2026-11; lowest 100 in 3 periods from 2019-12 to 2020-02, highest 115 in 5 periods from 2026-07 to 2026-11.
+Bar chart of the share of the rise in US grocery prices since December 2019 explained by commodity prices under twelve estimates, using the FAO index, its five parts or US farm prices, and lags of 18 to 48 months. Share of the rise explained: FAO index, lags to 48 months, whole sample 34%; US farm prices, whole sample 33%; FAO's five parts, whole sample 32%; FAO and US farm prices, whole sample 31%; FAO index, fitted since 2020 29%; US farm prices, before 2020 29%; FAO index, lags to 36 months, whole sample 26%; FAO and US farm prices, before 2020 25%; FAO's five parts, before 2020 22%; FAO index, whole sample 2006–2026 20%; FAO index, lags to 24 months 19%; FAO index, fitted before 2020 16%.
+Line chart of US grocery prices relative to hourly wages since 2005. Groceries vs wages: 116 in 2005-01, 97 in 2026-11; lowest 97 in 8 periods from 2025-11 to 2026-11, highest 118 in 3 periods from 2008-09 to 2008-11.
