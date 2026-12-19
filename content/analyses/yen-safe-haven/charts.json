@@ -32,7 +32,7 @@
     {
       "id": "parts",
       "type": "bar",
-      "title": "Net of US yields, the yen's sell-off gain against the basket fell from {{v:2013_19_yenbroad_own1}}% in 2013–19 to {{v:2020_22_yenbroad_own1}}% in 2020–22 and {{v:2023_26_yenbroad_own1}}% since 2023; the part through US yields was near zero only in 2020–22",
+      "title": "Net of US yields, the yen's sell-off gain against the basket fell from {{v:2013_19_yenbroad_own1}}% in 2013–19 to {{v:2020_22_yenbroad_own1}}% in 2020–22 and {{v:2023_26_yenbroad_own1}}% since 2023",
       "sub": "The yen's change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, per cent, split into the part that comes through that week's move in the US 2-year Treasury yield and the rest. 2023–26 runs to {{v:end_week_short}}.",
       "source": "Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yield, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
       "alt": "Bar chart of the yen's gain against a broad basket in a week when US stocks fall 5%, split into the part net of US yields and the part through US yields, in four periods from 2008 to 2026.",
