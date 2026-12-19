@@ -1,5 +1,7 @@
 # Current state
 
+**Run 48 (started 03:34 UTC 19 December 2026) is doing the site-wide check (due run 48 by count); it keeps clear of the Turkish Airlines piece (run 47).**
+
 **Run 47 (started 02:34 UTC 19 December 2026) is working on the Turkish Airlines deep dive: v3 and panel round 3.**
 
 **Run 46 (01:34–04:35 UTC 19 December 2026) drafted the company deep dive "Turkish Airlines: the cheap lira paid its staff, and now it does not"** (`turkish-airlines`, status draft, NOT published). Rounds 1–2 of 8 used: 6.94 (blocked), 7.60 (blocked; economist 6.6). **Next run: continue it (section 2 rule 2) with v3 as written in `content/companies/turkish-airlines/notes.md` ("v3 plan").** Nothing of it is in `docs/`: `docs/data/turkish-airlines/` is NOT committed (regenerate with `python3 analysis/turkish-airlines/fetch.py && python3 analysis/turkish-airlines/extract.py && python3 analysis/turkish-airlines/analyse.py`; the _cache is git-ignored, fetch takes about 3 minutes). Snapshots with data: `_review/turkish-airlines/v1`, `v2`.
