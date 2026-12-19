@@ -102,6 +102,12 @@ wcsv("table_financials.csv",
 # displayed values ($bn to one decimal for card; table in $m)
 for y in YEARS:
     V[f"rev_{y}"] = fmt0(F[y]["revenue"]); V[f"ni_{y}"] = fmt0(F[y]["net_income"])
+for r in fin:
+    k = r["period"].lower() if r["period"].startswith("9M") else r["period"]
+    k = k.replace("9m20", "9m")
+    V[f"pbt_{k}"] = fmt0(r["pretax"]); V[f"pm_{k}"] = fmt1(r["pretax_margin"])
+    V[f"portb_{k}"] = fmt1(r["portfolio_end"] / 1000); V[f"depb_{k}"] = fmt1(r["deposits_end"] / 1000)
+    V[f"actm_{k}"] = fmt1(r["active_customers_end_m"])
 V["rev_9m26"] = fmt0(F["9M2026"]["revenue"]); V["rev_9m25"] = fmt0(F["9M2025"]["revenue"])
 V["ni_9m26"] = fmt0(F["9M2026"]["net_income"]); V["ni_9m25"] = fmt0(F["9M2025"]["net_income"])
 rev25 = round(F["2025"]["revenue"]); rev24 = round(F["2024"]["revenue"])
@@ -166,7 +172,7 @@ V["mkt_card_sep24"] = "%.2f" % (SG["arrears_card"]["2024-09"]); V["mkt_card_sep2
 V["mkt_pers_sep25"] = "%.2f" % SG["arrears_personal_nonpayroll"]["2025-09"]; V["mkt_pers_sep26"] = "%.2f" % SG["arrears_personal_nonpayroll"]["2026-09"]
 V["mkt_card_chg"] = f"{float(V['mkt_card_sep26']) - float(V['mkt_card_sep25']):+.2f}"
 V["npl90_chg"] = f"{float(V['npl90_q3_26']) - float(V['npl90_q3_25']):+.1f}"
-V["selic_sep26"] = f"{SG['selic']['2026-09']:.2f}"; V["selic_sep25"] = f"{SG['selic']['2025-09']:.2f}"
+V["selic_sep24"] = f"{SG['selic']['2024-09']:.2f}"; V["selic_sep26"] = f"{SG['selic']['2026-09']:.2f}"; V["selic_sep25"] = f"{SG['selic']['2025-09']:.2f}"
 # 90+ balances against the book a year earlier (seasoning check, group IFRS basis)
 lag = npl90["2026-Q3"] * port["2026-Q3"] / port["2025-Q3"] * 100
 V["npl90_lag"] = fmt1(lag)
@@ -176,7 +182,9 @@ V["port_g"] = str(round((round(port["2026-Q3"] / 1000, 1) / round(port["2025-Q3"
 nw = {}
 for y, n in [("2024", 3), ("2025", 3), ("2026", 3), ("2023", 4), ("2024", 4), ("2025", 4)]:
     net = -wo[f"{y}-Q{n}"] - rec[f"{y}-Q{n}"]
-    avg = sum(port[f"{y}-Q{i}"] for i in range(1, n + 1)) / n
+    prev_q4 = f"{int(y) - 1}-Q4"
+    pts = [port[prev_q4]] + [port[f"{y}-Q{i}"] for i in range(1, n + 1)]
+    avg = sum(pts) / len(pts)
     nw[(y, n)] = (net, avg, net / avg * 100 * 4 / n)
 V["nwo_9m25"] = fmt1(nw[("2025", 3)][2]); V["nwo_9m26"] = fmt1(nw[("2026", 3)][2]); V["nwo_fy23"] = fmt1(nw[("2023", 4)][2])
 V["nwo_9m25_m"] = fmt0(nw[("2025", 3)][0]); V["nwo_9m26_m"] = fmt0(nw[("2026", 3)][0])
@@ -202,8 +210,14 @@ ALL = "All prudential conglomerates"
 peers = ["Nubank", ALL, "Itaú Unibanco", "Bradesco", "Banco do Brasil", "Santander Brasil", "Mercado Pago", "Inter"]
 short = {"Nubank": "Nubank", ALL: "All banks", "Itaú Unibanco": "Itaú", "Bradesco": "Bradesco", "Banco do Brasil": "B. do Brasil",
          "Santander Brasil": "Santander", "Mercado Pago": "M. Pago", "Inter": "Inter"}
+OTH = "Other banks"
+for am in ("202509", "202609"):
+    for t in (CARD, NONPAY):
+        for col in (TOT, OD):
+            I[(am, OTH, t, col)] = I[(am, ALL, t, col)] - I[(am, "Nubank", t, col)]
+short[OTH] = "Others"
 lead = []; table = []
-for n in peers:
+for n in peers + [OTH]:
     row = {}
     for t, tag in [(CARD, "card"), (NONPAY, "pers")]:
         a = I[("202509", n, t, TOT)] / 1e9; b = I[("202609", n, t, TOT)] / 1e9
@@ -212,7 +226,7 @@ for n in peers:
         a, b, oa, ob = round(a, 1), round(b, 1), round(oa, 2), round(ob, 2)
         row[tag] = (a, b, oa, ob, (b / a - 1) * 100, (ob / oa - 1) * 100, oa / a * 100, ob / b * 100)
     c = row["card"]; p = row["pers"]
-    if n != "Inter":
+    if n not in ("Inter", OTH):
         lead.append([short[n] if n == ALL else n, short[n], r1(c[4]), r1(c[5])])
     table.append([n, c[0], c[1], r1(c[4]), c[2], c[3], r1(c[5]), r1(c[6]), r1(c[7]), p[0], p[1], p[2], p[3], r1(p[6]), r1(p[7])])
     k = short[n].lower().replace(". ", "").replace(" ", "")
@@ -264,8 +278,8 @@ company = {
     "stats": [
         {"label": "Revenue", "value": f"${rev25 / 1000:.1f}bn", "note": f"US$, FY25, +{V['rev_g25']}% y/y"},
         {"label": "Net income", "value": f"${ni25 / 1000:.2f}bn", "note": f"US$, FY25, +{V['ni_g25']}% y/y"},
-        {"label": "Op. margin", "value": f"{V['pm25']}%", "note": f"pre-tax, FY25, {V['pm_chg']} pts y/y"},
-        {"label": "Market value", "value": f"${V['mv26']}bn", "note": f"US$, {int(d26[8:])} Dec 2026, {float(V['mv_g']):+.1f}% y/y"},
+        {"label": "Pre-tax margin", "value": f"{V['pm25']}%", "note": f"FY25, {V['pm_chg']} pts y/y"},
+        {"label": "Market value", "value": f"${V['mv26']}bn", "note": f"US$, {int(d26[8:])} Dec 2026, {float(V['mv_g']):+.1f}% y/y".replace("-", "−")},
     ],
     "revenue": {"labels": ["FY21", "FY25"], "values": [round(F[y]["revenue"] / 1000, 2) for y in YEARS],
                 "range": f"${F['2021']['revenue'] / 1000:.1f}bn to ${F['2025']['revenue'] / 1000:.1f}bn"},
@@ -277,6 +291,78 @@ os.makedirs(CONTENT, exist_ok=True)
 json.dump(V, open(os.path.join(CONTENT, "values.json"), "w"), indent=1, ensure_ascii=False, sort_keys=True)
 json.dump(company, open(os.path.join(CONTENT, "company.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps(V, indent=0, ensure_ascii=False)[:6000])
+
+# ---------- quarterly overdue shares, Nubank against all other conglomerates (IF.data, March 2025 to September 2026) ----------
+QM = ["202503", "202506", "202509", "202512", "202603", "202606", "202609"]
+qrows = []
+for m in QM:
+    row = [f"{m[:4]}-Q{int(m[4:]) // 3}"]
+    for t in (CARD, NONPAY):
+        nb = I[(m, "Nubank", t, TOT)]; no = I[(m, "Nubank", t, OD)]
+        ob = I[(m, ALL, t, TOT)] - nb; oo = I[(m, ALL, t, OD)] - no
+        row += [round(nb / 1e9, 1), round(no / 1e9, 2), round(no / nb * 100, 3), round(ob / 1e9, 1), round(oo / 1e9, 2), round(oo / ob * 100, 3)]
+    qrows.append(row)
+wcsv("chart_overdue_quarterly.csv",
+     ["quarter", "nubank_card_book_brl_bn", "nubank_card_overdue15_brl_bn", "nubank_card_overdue15_pct",
+      "other_banks_card_book_brl_bn", "other_banks_card_overdue15_brl_bn", "other_banks_card_overdue15_pct",
+      "nubank_personal_book_brl_bn", "nubank_personal_overdue15_brl_bn", "nubank_personal_overdue15_pct",
+      "other_banks_personal_book_brl_bn", "other_banks_personal_overdue15_brl_bn", "other_banks_personal_overdue15_pct"], qrows)
+QQ = {r[0]: r for r in qrows}
+for q in QQ:
+    k = q[2:4] + q[5:].lower()  # e.g. 25q1
+    r = QQ[q]
+    V[f"nc_book_{k}"] = fmt1(r[1]); V[f"nc_od_{k}"] = f"{r[2]:.2f}"; V[f"nc_pct_{k}"] = fmt1(r[3]); V[f"oc_pct_{k}"] = fmt1(r[6])
+    V[f"np_book_{k}"] = fmt1(r[7]); V[f"np_od_{k}"] = f"{r[8]:.2f}"; V[f"np_pct_{k}"] = fmt1(r[9]); V[f"op_pct_{k}"] = fmt1(r[12])
+    V[f"oc_book_{k}"] = fmt1(r[4]); V[f"oc_od_{k}"] = f"{r[5]:.2f}"
+# the one-quarter step, March to June 2026 (from displayed balances)
+for tag, ib, io in (("nc", 1, 2), ("np", 7, 8)):
+    a, b = QQ["2026-Q1"], QQ["2026-Q2"]
+    V[f"{tag}_step_od"] = fmt1((b[io] / a[io] - 1) * 100).replace("-", "−")
+    V[f"{tag}_step_od_abs"] = fmt1(abs((b[io] / a[io] - 1) * 100))
+    V[f"{tag}_step_book"] = f"{(b[ib] / a[ib] - 1) * 100:+.1f}".replace("-", "−")
+    V[f"{tag}_step_book_abs"] = fmt1(abs((b[ib] / a[ib] - 1) * 100))
+    V[f"{tag}_step_pts"] = fmt1(round(a[ib + 2], 1) - round(b[ib + 2], 1))
+n_above_card = sum(1 for r in qrows if round(r[3], 1) > round(r[6], 1)); n_above_pers = sum(1 for r in qrows if round(r[9], 1) > round(r[12], 1))
+V["n_q"] = str(len(qrows)); V["n_above_card"] = str(n_above_card); V["n_above_pers"] = str(n_above_pers)
+# rise before and after the step (percentage points, from displayed shares)
+V["nc_rise_pre"] = fmt1(round(QQ["2026-Q1"][3], 1) - round(QQ["2025-Q1"][3], 1)); V["oc_rise_pre"] = fmt1(round(QQ["2026-Q1"][6], 1) - round(QQ["2025-Q1"][6], 1))
+V["np_rise_pre"] = fmt1(round(QQ["2026-Q1"][9], 1) - round(QQ["2025-Q1"][9], 1)); V["op_rise_pre"] = fmt1(round(QQ["2026-Q1"][12], 1) - round(QQ["2025-Q1"][12], 1))
+V["nc_rise_post"] = fmt1(round(QQ["2026-Q3"][3], 1) - round(QQ["2026-Q2"][3], 1)); V["oc_rise_post"] = fmt1(round(QQ["2026-Q3"][6], 1) - round(QQ["2026-Q2"][6], 1))
+V["np_rise_post"] = fmt1(round(QQ["2026-Q3"][9], 1) - round(QQ["2026-Q2"][9], 1)); V["op_rise_post"] = fmt1(round(QQ["2026-Q3"][12], 1) - round(QQ["2026-Q2"][12], 1))
+# group IFRS write-offs by quarter (de-cumulated within each year), to see whether Q2 2026 stands out
+wq = []
+for y in ("2025", "2026"):
+    prev = 0.0; prevr = 0.0
+    for i in range(1, 5):
+        q = f"{y}-Q{i}"
+        if q not in wo:
+            continue
+        g = -wo[q] - prev; rr = rec[q] - prevr; prev = -wo[q]; prevr = rec[q]
+        wq.append([q, round(g), round(rr), round(g - rr)])
+wcsv("table_writeoffs_quarterly.csv", ["quarter", "gross_writeoffs_usd_m", "recoveries_usd_m", "net_writeoffs_usd_m"], wq)
+WQ = {r[0]: r for r in wq}
+for q in WQ:
+    V["wo_" + q[2:4] + q[5:].lower()] = fmt0(WQ[q][1])
+# size of the step in reais against the rise in group write-offs that quarter
+V["step_brl"] = fmt1((QQ["2026-Q1"][2] - QQ["2026-Q2"][2]) + (QQ["2026-Q1"][8] - QQ["2026-Q2"][8]))
+V["wo_rise_q2_brl"] = fmt1((WQ["2026-Q2"][1] - WQ["2026-Q1"][1]) * round(fx["2026-Q2"], 2) / 1000)
+V["fx_q2_26"] = f"{fx['2026-Q2']:.2f}"
+# managerial cost of credit and the allowance
+V["coc_9m25"] = fmt0(F["9M2025"]["cost_of_credit"])
+V["coc_g"] = str(round((round(F["9M2026"]["cost_of_credit"]) / round(F["9M2025"]["cost_of_credit"]) - 1) * 100))
+ecl_all = {}
+for q in ("2025-Q3", "2026-Q3"):
+    e = -s("IFRS - Credit operations", "Credit card expected credit loss", "Total credit card expected credit loss")[q] - \
+        s("IFRS - Credit operations", "Lending receivables", "Loan expected credit loss")[q]
+    ecl_all[q] = e
+    k = q[2:4]
+    V[f"ecl_{k}"] = f"{e / 1000:.2f}"; V[f"ecl_pct_{k}"] = fmt1(round(e / 1000, 2) / round(port[q] / 1000, 1) * 100)
+    V[f"cov_{k}"] = fmt1(round(e / 1000, 2) / (round(port[q] / 1000, 1) * round(npl90[q] * 100, 1) / 100))
+V["ecl_q3_26"] = fmt1(ecl_all["2026-Q3"] / 1000)
+# 90+ over interest-earning balances
+iep = s("Managerial indicators", "Balances EoP", "Total Interest Earning Portfolio (IEP)")
+for q in ("2025-Q3", "2026-Q3"):
+    V["iep_share_" + q[2:4]] = str(round(iep[q] / port[q] * 100))
 
 # ---------- how many large card lenders saw overdue card balances fall (book of R$10bn or more in Sept 2026) ----------
 big = []
@@ -293,6 +379,8 @@ wcsv("table_large_card_lenders.csv", ["bank_conglomerate_as_named_by_bcb", "card
 V["n_big"] = str(len(big)); V["n_big_fall"] = str(sum(1 for _, _, g in big if g < 0))
 fallers = [n for n, _, g in big if g < 0]
 assert fallers == ["Nubank", "BANCO BMG S.A."], fallers
+bmg = "BANCO BMG S.A."
+V["bmg_book_g"] = fmt1(abs((I[("202609", bmg, CARD, TOT)] / I[("202509", bmg, CARD, TOT)] - 1) * 100))  # from unrounded balances (not shown on the page)
 V["bmg_card_book"] = fmt1([b for n, b, _ in big if n == "BANCO BMG S.A."][0])
 V["bmg_card_od_g"] = fmt1(-[g for n, _, g in big if n == "BANCO BMG S.A."][0])
 json.dump(V, open(os.path.join(CONTENT, "values.json"), "w"), indent=1, ensure_ascii=False, sort_keys=True)

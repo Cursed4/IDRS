@@ -1,0 +1,23 @@
+# Nubank (`nubank`): working notes
+
+Started run 51 (19 December 2026). Company deep dive from the owner's starting list.
+
+## Sources and access (19 December 2026)
+- Nu Holdings investor-relations site (www.investidores.nu, MZ platform) serves its documents through `api.mziq.com/mzfilemanager` (list: POST `company/<id>/filter/categories/year/meta`) and `filemanager-cdn.mziq.com`. The "Historical Data" workbook carries every quarter from 2020 Q1; the share price history comes from the site's own quote page (`api.mziq.com/mzstockinfo`).
+- sec.gov (20-F) refuses the shell; not tried again. itau.com.br investor pages answered 403; not worked around.
+- Banco Central do Brasil: SGS (api.bcb.gov.br) and IF.data OData (olinda.bcb.gov.br) both answer. IF.data report 11 (household credit by type and days overdue) is published for prudential conglomerates (type 1) only from 2025; earlier years are for financial conglomerates (type 2), a different basis, so the page uses September 2025 and 2026 only. The September 2025 file repeats every record three times.
+- planalto.gov.br (law texts) did not connect: no statement about the 2023 card-interest law is on the page.
+
+## Data quirks
+- The workbook labels the weighted share count "in thousands of shares"; the values are millions (checked against EPS in analyse.py).
+- Write-offs and recoveries in the credit-operations sheet are cumulative within each year. The FY2021 "Total write-offs" cell (107.6) is less than the sum of its card and lending rows (131.7); 2021 write-offs are not used.
+- Some 2026 cells are printed rounded to whole millions.
+- The group's IFRS overdue balances and the central bank's figures for Nubank's Brazilian household book cannot be reconciled: in September 2025 the Brazilian part (R$19.6bn overdue 15+ days) exceeded the group total (R$17.8bn), so the two count differently. The page says so.
+
+## Open questions for later rounds or improvements
+- Nubank's Q3 2026 presentation (slide "Credit as a superpower") shows Brazil-only card NPL 90+ by income band against S1–S2 banks, from BCB data, as a chart; values are only printed as labels (not used).
+- The presentation says headline NPLs are raised by the rising share of interest-earning balances in the portfolio (44% to 58% since Q3 2023). 90+ NPL over IEP computed from the workbook: 11.5% in Q3 2025, 12.1% in Q3 2026.
+- IF.data for December 2026 (about March 2027) gives a first interim reading of the test.
+
+## Review scores
+See `_review/nubank/scores.md`.

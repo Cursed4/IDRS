@@ -36,7 +36,7 @@ PEERS = {"C0084693": "Nubank", "C0080099": "Itaú Unibanco", "C0080075": "Brades
 # September 2025 and 2026 (prudential conglomerates; before 2025 report 11 was published only for financial
 # conglomerates, a different basis, so earlier years are not used). The 202509 file repeats every record three
 # times; identical records are counted once.
-MONTHS = ["202509", "202609"]
+MONTHS = ["202503", "202506", "202509", "202512", "202603", "202606", "202609"]
 # Workbook lines kept: (sheet, line label as printed)
 KEEP = {
     "Managerial P&L ": ["Total Revenue", "Credit Income", "Float Income", "Fee Revenue", "Total Direct Costs", "Funding Cost",
