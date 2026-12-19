@@ -4,17 +4,13 @@
   {
    "id": "lead",
    "type": "line",
-   "title": "From 2019 to 2022 dearer inputs took {{v:d_inputs_2019_2022_abs}} points more of euro-area sales; wages’ share gave up {{v:d_labour_2019_2022_abs}} of them and profits’ {{v:d_profits_2019_2022_abs}}",
-   "sub": "Change since 2019 in each part’s share of the euro area’s output (sales at basic prices), percentage points: intermediate inputs, compensation of employees, and profits (gross operating surplus and mixed income). The fourth part, other taxes less subsidies on production, is not drawn. Annual, 2010 to 2025, current prices, 20 euro countries.",
+   "title": "From 2019 to 2022 dearer inputs took {{v:d_inputs_2019_2022_abs}} points more of euro-area sales; labour’s share gave up {{v:d_labour_2019_2022_abs}} of them and profits’ {{v:d_profits_2019_2022_abs}}",
+   "sub": "Change since 2019 in each part’s share of the euro area’s output (sales at basic prices), percentage points: compensation of employees (labour), profits (gross operating surplus and mixed income) and intermediate inputs. The fourth part, other taxes less subsidies on production, is not drawn. Annual, 2010 to 2025, current prices, 20 euro countries.",
    "source": "Eurostat, national accounts by industry (nama_10_a64: P1, P2, D1, D29X39, B1G), sum of NACE sections A to T; IDRS calculations. Read 19 Dec 2026.",
-   "alt": "Line chart of the change since 2019 in the shares of inputs, labour and profits in euro-area output, 2010 to 2025.",
+   "alt": "Line chart of the change since 2019 in the shares of labour, profits and inputs in euro-area output, 2010 to 2025.",
    "file": "chart_lead_shares.csv",
    "x": "year",
    "series": [
-    {
-     "col": "inputs_pp",
-     "name": "Inputs"
-    },
     {
      "col": "labour_pp",
      "name": "Labour"
@@ -22,6 +18,10 @@
     {
      "col": "profits_pp",
      "name": "Profits"
+    },
+    {
+     "col": "inputs_pp",
+     "name": "Inputs"
     }
    ],
    "yfmt": {
@@ -43,7 +43,7 @@
   {
    "id": "deflator",
    "type": "line",
-   "title": "Counted per unit of real output, profits supplied about half of the rise in domestic prices in 2022–23, and again in 2026",
+   "title": "Counted per unit of real output, profits supplied about half the rise in domestic prices in 2022 and 2023, and again in the third quarter of 2026",
    "sub": "Contributions to the year-on-year change in the euro area’s GDP deflator, percentage points: compensation of employees, gross operating surplus and mixed income, and taxes less subsidies on production and imports, each per unit of real GDP. The three add up to the deflator’s change. Quarterly, seasonally adjusted, 2019 Q1 to {{v:lastq}}.",
    "source": "Eurostat, quarterly national accounts (namq_10_gdp: B1GQ, D1, B2A3G, D2X3; current prices and chain-linked volumes, SCA), euro area (EA20); IDRS calculations. Read 19 Dec 2026.",
    "alt": "Line chart of the contributions of labour costs, profits and taxes to the euro-area GDP deflator’s yearly change, 2019 to 2026.",
@@ -73,19 +73,19 @@
    "id": "industries",
    "type": "bar",
    "title": "Margins narrowed or held in most industries to 2022, then widened in 2023, mostly in energy, real estate and manufacturing",
-   "sub": "Each industry’s contribution to the change in the euro area’s margin on sales (profits as a share of output) with industries’ shares of output held at 2019 values, percentage points: 2019 to 2022, and 2022 to 2023. The contributions add up to {{v:within_19_22}} and {{v:within_22_23}}. NACE sections, 2019 output weights; the {{v:small_n}} sections with no contribution of 0.05 points or more in either period are summed ({{v:small_names}}).",
-   "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries; IDRS calculations. Read 19 Dec 2026.",
+   "sub": "Each industry’s contribution to the change in the euro area’s margin on sales (profits as a share of output), percentage points, with industries’ shares of output held at the starting year’s values: 2019 to 2022 (2019 weights) and 2022 to 2023 (2022 weights). The contributions are rounded so that they add up to the totals, {{v:within_19_22}} and {{v:within_22_23}}. NACE sections; the {{v:small_n}} with no contribution of 0.05 points or more are summed (listed in the source note).",
+   "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries; IDRS calculations. Read 19 Dec 2026. Summed as “other”: {{v:small_names}}.",
    "alt": "Bar chart of each industry’s contribution to the change in the euro-area margin on sales, 2019 to 2022 and 2022 to 2023.",
    "file": "chart_industries.csv",
    "x": "industry",
    "xm": "short",
    "series": [
     {
-     "col": "2019_to_2022_pp",
+     "col": "2019_to_2022_pp_2019_weights",
      "name": "2019 to 2022"
     },
     {
-     "col": "2022_to_2023_pp",
+     "col": "2022_to_2023_pp_2022_weights",
      "name": "2022 to 2023"
     }
    ],
@@ -98,13 +98,12 @@
   {
    "id": "years",
    "type": "bar",
-   "title": "In {{v:test_n_hist}} years the margin on sales narrowed most in 2022, when import prices jumped, and widened most in 2023, when they fell",
-   "sub": "Change in the euro area’s margin on sales on the year before, holding industries’ shares of output at the previous year’s values, percentage points, 2000 to 2025. 2022 and 2023 in ink.",
+   "title": "Over {{v:test_n_hist}} years the euro area’s margin on sales narrowed most in 2022 and widened most in 2023",
+   "sub": "Change in the margin on sales on the year before, within industries (each industry’s share of output held at the previous year’s value), percentage points, 2000 to 2025. 2022 ({{v:hist_2022}}) and 2023 ({{v:hist_2023}}) in ink. The 2022 change is measured from 2021, when subsidies on production were high; from 2019 the fall to 2022 is {{v:within_19_22}}.",
    "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries, NACE sections A to T; IDRS calculations. Read 19 Dec 2026.",
    "alt": "Bar chart of the yearly change in the euro-area margin on sales, 2000 to 2025.",
    "file": "chart_years.csv",
    "x": "year",
-   "xm": "short",
    "series": [
     {
      "col": "within_industry_margin_change_pp",

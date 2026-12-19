@@ -213,7 +213,7 @@ def describe(piece, c, spec):
             continue
         lo, hi = min(pts, key=lambda p: p[1]), max(pts, key=lambda p: p[1])
         if spec["type"] == "bar":
-            parts.append(f"{s['name']}: " + "; ".join(f"{x.replace('|', ', ')} {fmt_num(v, f)}" for x, v in pts[:24]) + ".")
+            parts.append(f"{s['name']}: " + "; ".join(f"{x.replace('|', ', ')} {fmt_num(v, f)}" for x, v in pts[:30]) + ("." if len(pts) <= 30 else f"; and {len(pts) - 30} more in the data file."))
         else:
             def when(v):
                 # every period that shows the same rounded value: a tie at the shown precision is not one period
