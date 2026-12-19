@@ -1,0 +1,306 @@
+Analysis  Inflation
+
+Did profits or wages drive euro-area inflation?
+
+Profits’ share of euro-area value added rose in 2022 by more than the year’s growth explains, as firms’ prices outran pay. It did not last: by 2025 the share was back at its 2019 level, lower than in any year from 1999 to 2019.
+
+IDRS research, directed by Ege Ozat. Published 19 Dec 2026.
+
+In 2022 profits’ share of value added rose by more than growth predicts, a gain of +0.55 points of output against +0.18; in 2024 and 2025 it fell below the prediction
+
+Yearly gain in profits’ share of value added within the euro area’s 20 industries, before production subsidies and taxes, in points of output (margin change less the change if each industry had kept last year’s split of value added; one point of output is about 2.2 points of value added); and the gain predicted from that year’s real GDP growth, fitted on 2000–2025 outside 2020–23 (predicted for 2022: +0.18). Annual, 2000 to 2025, current prices.
+
+−1.0
+−0.5
+0.0
+0.5
+1.0
+2000
+2005
+2010
+2015
+2020
+2025
+−0.68
++0.60
++0.55
+Predicted from growth
+−0.06
+Actual
+−0.20
+Source: Eurostat, national accounts by industry (nama_10_a64: P1, B1G, D1) and quarterly national accounts (namq_10_gdp: B1GQ), 20 euro countries; IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+Claim
+
+Euro-area profits’ share of value added rose in 2022 by more than growth explains, but the rise did not last: by 2025 the share was back at its 2019 level, lower than in any year from 1999 to 2019.
+
+Evidence
+
+Before production subsidies, profits gained +0.55 points of output of value added within industries in 2022 against +0.18 predicted from growth, a miss 2.3 times the typical one and the largest in 2000–⁠2025. Their share of value added went from 46.13% in 2019 to 47.38% in 2022 and 46.07% in 2025.
+
+Strongest objection
+
+Count production subsidies and 2022 is not unusual. After them, profits’ gain was −⁠0.05 in 2022; the gain before them matches the +0.61 by which those subsidies fell as pandemic support ended.
+
+Reply: Manufacturing and transport, where those subsidies barely changed, supplied +0.30 of the 2022 gain. Over 2020–⁠22 both measures put profits ahead of growth: +0.63 before subsidies, +0.75 after.
+
+What would disprove it
+
+The 2026 accounts by industry (due 2027) show profits before production subsidies gaining 0.20 points of output or more (to two decimals). Growth predicts −⁠0.09; the chance of that gain is about 4% if the claim is right.
+
+The short answer
+
+Counted the usual way, per unit of real GDP, profits supplied about half the rise in the euro area’s domestic prices in 2022: the GDP deflator rose 5.10%, and profits contributed 2.49 points, labour costs 1.60 and taxes 1.00 (the rounded parts add up to 5.09). In 2023 labour supplied slightly more than profits (3.05 against 3.01). That split is an accounting identity: it says where the money went, not why.
+
+Two other measures say more. Margins on sales were lower in 2022 than in 2019. But profits’ share of value added, the income left after paying for inputs, rose in 2022 by more than the year’s growth explains: prices outran pay. The rise did not last. Before production subsidies, profits took 46.13% of value added in 2019, 47.38% in 2022 and 46.07% in 2025, lower than in any year from 1999 to 2019.
+
+Background
+
+A firm’s sales pay for its inputs, its staff, taxes on production (less subsidies), and what is left, its gross profit. Value added is sales less inputs. In 2019 every 100 euros of euro-area output paid 51.99 for inputs, 25.86 for labour and 0.47 in net production taxes, leaving 21.67 of profit (the parts are rounded). Value added was 48.01 euros, so profit after those taxes was 45.14% of it, and before them (value added less pay) 46.13%. In 2022 the same 100 euros paid 54.86, 23.75 and 0.34, leaving 21.04 of profit from 45.14 euros of value added: 46.62% after those taxes, 47.38% before. Profit took less of each euro of sales but more of value added.
+
+This is why the two common measures disagree. When inputs get dearer, a firm that keeps its split of value added between pay and profit sees its margin on sales fall, and one that keeps its margin on sales sees its share of value added rise. This page holds the split fixed and measures what changes.
+
+Data and method
+
+All figures come from Eurostat’s national accounts, downloaded on 19 December 2026 and saved as CSV files on this site, with every figure on the page in table_values.csv.
+
+Annual accounts by industry (nama_10_a64), 1999 to 2025, current prices, 20 euro countries and Germany, France, Italy, Spain and the Netherlands. The 20 NACE sections add up to the published total in every year.
+Quarterly national accounts (namq_10_gdp), seasonally adjusted, to 2026 Q3: the deflator split, real GDP and the import deflator.
+Profit before production subsidies is value added less pay: gross operating surplus and mixed income plus other taxes less subsidies on production. It is the pricing measure, because the production subsidies of 2020–⁠22 raised income without touching prices. Every result is also shown after those taxes and subsidies.
+Profits’ gain. For each year and each of the 20 industries, the change in the margin on sales less the change it would have had if profits kept last year’s share of the industry’s value added: the change in profits’ share of value added, in points of output. One point of output is about 2.2 points of value added, and was about €274bn in 2022. Industries are weighted by last year’s output. Yearly values are rounded once, and sums over several years add the rounded yearly values.
+The growth yardstick. The yearly gain regressed on real GDP growth over the 22 years 2000–⁠2025 outside 2020–⁠23, so the episode does not shape its own prediction. A “miss” is the gain less the prediction. Import prices are left out, because they are what the rival explanation says matters.
+Findings
+
+2021 looks like the recovery; 2022 does not. In the yardstick years each point of real GDP growth goes with +0.10 points of gain (standard error 0.02). For 2021, with growth of 6.40%, the yardstick predicts +0.44, close to the actual +0.60. For 2022, with growth of 3.75%, it predicts +0.18; the gain was +0.55, a miss of +0.37 (about €101bn), 2.3 times the typical miss of 0.16. No yardstick year missed by as much; the largest miss was 0.27 (2024).
+
+The 2022 miss survives other choices. With growth measured fourth quarter on fourth quarter (2.19% in 2022) the miss is +0.51. Adding import prices makes it larger, +0.57, because in the yardstick years dearer imports went with a lower profit share (−⁠0.15 points per 10% rise, standard error 0.14): in normal years firms absorbed part of a cost shock. In 2022 they did not.
+
+Points of output	2020	2021	2022	2023	2024	2025
+GDP growth, %	−⁠6.11	+6.40	+3.75	+0.54	+1.20	+1.29
+Gain	−⁠0.68	+0.60	+0.55	−⁠0.06	−⁠0.34	−⁠0.20
+Predicted	−⁠0.78	+0.44	+0.18	−⁠0.13	−⁠0.07	−⁠0.06
+Miss	+0.10	+0.16	+0.37	+0.07	−⁠0.27	−⁠0.14
+Gain since 2019	−⁠0.68	−⁠0.08	+0.47	+0.41	+0.07	−⁠0.13
+Miss since 2019	+0.10	+0.26	+0.63	+0.70	+0.43	+0.29
+
+Profits before production subsidies. Predicted: from that year’s real GDP growth, fitted outside 2020–⁠23. Every year from 2000 is in table_split_cycle.csv.
+
+Before production subsidies, profits took 46.13% of euro-area value added in 2019, 47.38% in 2022 and 46.07% in 2025, lower than in any year from 1999 to 2019
+
+Value added less compensation of employees, as a percentage of gross value added, sum of the 20 NACE sections, 20 euro countries. Annual, 1999 to 2025, current prices.
+
+45%
+46%
+47%
+48%
+49%
+1999
+2004
+2009
+2014
+2019
+2025
+46.13%
+47.38%
+48.66%
+Profits before subsidies
+46.07%
+Source: Eurostat, national accounts by industry (nama_10_a64: B1G, D1); IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+
+The rise did not last. Profits’ gain was −⁠0.06 in 2023, −⁠0.34 in 2024 and −⁠0.20 in 2025; the gain since 2019 went from +0.47 to −⁠0.13. In the whole economy, profits’ share of value added before subsidies rose to 47.59% in 2023, then fell to 46.07% in 2025. The quarterly accounts agree: profits’ share of pay plus profits in the first three quarters was 45.68% in 2019, 46.83% in 2022, 47.24% in 2023, 45.72% in 2025 and 45.63% in 2026.
+
+Two cautions. 2019 is a low base: its share, 46.13%, was the lowest of 1999–⁠2019 (average 46.98%). And against the growth yardstick the reversal is partial: the miss since 2019 peaked at +0.70 in 2023 and was +0.29 in 2025, about 41% of the peak. That remainder is small against the spread of a six-year sum of misses (0.50, allowing for the correlation between successive years), so the data cannot say whether it is real.
+
+Subsidies decide the timing, not the total. After production taxes and subsidies, profits gained +0.61 in 2021 and −⁠0.05 in 2022: the rise came a year earlier, while pandemic support was still being paid. Within industries those subsidies fell by +0.61 points of output in 2022, close to the before-subsidy gain. Two things suggest the 2022 gain was more than support unwinding. Manufacturing (+0.18) and transport (+0.12), where net production taxes rose only +0.02 and +0.05, supplied +0.30 of it; accommodation and food (+0.09, with +0.15 of subsidy withdrawn) is the clearest case of unwinding. And over 2020–⁠22 together, profits ran ahead of the yardstick on both measures: by +0.63 before subsidies and +0.75 after (by 2025, +0.29 and +0.39).
+
+Five countries, each against its own yardstick. Each country’s gain is set against a yardstick fitted on its own growth, outside 2020–⁠23:
+
+Points of output	2022 gain	2022 miss	Typical miss	Miss since 2019, at 2025	Gain since 2019, at 2025
+Germany	+0.70	+0.69	0.40	+1.34	−⁠0.30
+France	+0.06	−⁠0.06	0.22	+0.68	+0.27
+Italy	+0.50	+0.26	0.18	+0.36	−⁠0.01
+Spain	+0.50	+0.69	0.30	−⁠1.28	−⁠1.29
+Netherlands	+0.60	+0.27	0.32	−⁠0.95	−⁠0.47
+
+Profits before production subsidies. Every year is in table_countries_split.csv; the yardsticks are in analyse.py.
+
+The 2022 gain beat its own yardstick in four of the five, by most in Germany and Spain; France is the exception. By 2025 the gain since 2019 was below zero in four of the five, France again the exception. Against their own yardsticks the picture is mixed: Spain and the Netherlands are below, Germany (+1.34), France and Italy above. Across the five countries and the years 2000–⁠2025 (130 observations), the growth link is +0.09 (standard error 0.01) allowing for country differences, but +0.02 (0.03) once each year’s common shock is allowed for: the yardstick describes good and bad years, not why profits move with them.
+
+Margins on sales were lower in 2022 than in 2019: dearer inputs took 2.87 points more of sales, labour’s share gave up 2.11 and profits’ 0.63
+
+Change since 2019 in each part’s share of the euro area’s output (sales at basic prices), percentage points: compensation of employees (labour), profits (gross operating surplus and mixed income) and intermediate inputs. The fourth part, other taxes less subsidies on production, is not drawn. Annual, 2010 to 2025, current prices, 20 euro countries.
+
+2019 to 2022
+inputs+2.87 pts
+−3
+−2
+−1
+0
+1
+2
+3
+2010
+2012
+2014
+2016
+2018
+2020
+2022
+2025
+−2.11
+−0.63
+Inputs
++0.63
+Profits
+−0.23
+Labour
+−0.31
+Source: Eurostat, national accounts by industry (nama_10_a64: P1, P2, D1, D29X39, B1G), sum of NACE sections A to T; IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+
+Margins on sales were lower in 2022 than in 2019. From 2019 to 2022 inputs’ share of output rose 2.87 points; labour’s share gave up 2.11 and profits’ 0.63. Within industries the headline margin moved +0.14 in 2020, +0.11 in 2021 and −⁠0.64 in 2022, each at the previous year’s weights (together −⁠0.39); from 2019 to 2022 at 2019 weights it moved −⁠0.28, and between −⁠0.38 and +0.78 on 18 variants (all in table_measures.csv). In 2023 it moved +0.70, the most in 2000–⁠2025, but that is mostly arithmetic: inputs got cheaper, and a constant split of value added alone gives +0.83.
+
+Margins narrowed or held in most industries to 2022, then widened in 2023, mostly in energy, real estate and manufacturing
+
+Each industry’s contribution to the change in the euro area’s margin on sales (profits after production subsidies and taxes, as a share of output), percentage points, with industries’ shares of output held at the starting year’s values: 2019 to 2022 (2019 weights) and 2022 to 2023 (2022 weights). Rounded so that they add up to the totals, −0.28 and +0.70. The 9 industries with no contribution of 0.045 points or more are summed (listed in the source note).
+
+2019 to 2022
+2022 to 2023
+
+Electricity, gas and steam
+−0.26
++0.40
+Real estate
+−0.06
++0.27
+Manufacturing
++0.07
++0.18
+Finance and insurance
+−0.01
++0.08
+Construction
+−0.05
++0.06
+Information and communication
+−0.08
++0.02
+Professional and scientific
+−0.07
+−0.03
+Health and social work
+−0.09
+−0.04
+Wholesale and retail trade
++0.12
+−0.05
+Mining and quarrying
++0.04
+−0.05
+Transport and storage
++0.13
+−0.11
+Other 9 industries
+−0.02
+−0.03
+Source: Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries; IDRS calculations. Read 19 Dec 2026. Summed as “other”: agriculture, forestry and fishing; water, sewerage and waste; accommodation and food; administrative and support; public administration; education; arts and recreation; other services; households as employers.
+Download the data (CSV)
+
+Energy, a subsidy story in 2022. Energy’s headline margin fell from 28.08% to 16.83%, but its other taxes less subsidies on production went from −⁠7.40% of its output to 0.45%. Before them its margin went from 20.68% to 17.28%. A hypothesis, not tested here: support for renewable producers shrinks when wholesale prices rise, so market revenue replaced subsidy.
+
+Counted per unit of real GDP, profits supplied about half the rise in domestic prices over 2022 as a whole (2.49 of 5.10 points) and in the third quarter of 2026
+
+The euro area’s GDP deflator, % change on a year earlier, and the contributions of profits (gross operating surplus and mixed income) and of labour costs (compensation of employees), percentage points, each per unit of real GDP. The third part, taxes less subsidies on production and imports, is not drawn (0.19 in 2026 Q3); with it the parts add up to the deflator’s change. Quarterly, seasonally adjusted, 2019 Q1 to 2026 Q3.
+
+−4
+−2
+0
+2
+4
+6
+8
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+Q3 2026
+GDP deflator
+2.99
+Profits
+1.59
+Labour costs
+1.21
+Source: Eurostat, quarterly national accounts (namq_10_gdp: B1GQ, D1, B2A3G, D2X3; current prices and chain-linked volumes, SCA), euro area (EA20); IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+
+The deflator view, and 2026. Per unit of real GDP, profits rose 6.0% in 2022 and unit labour costs 3.3%. In 2026 Q3 profits again supplied 53% of the deflator’s rise (1.59 of 2.99 points). That is one quarter: over 2026’s first three quarters, profits’ share of pay plus profits (45.63%) was 0.09 points below 2025’s.
+
+The argument
+
+What the data show: margins on sales were lower in 2022 than in 2019; profits’ share of value added rose in 2021 about as the recovery predicts and in 2022 by more, before subsidies; over 2020–⁠22 it ran ahead of growth on both treatments of subsidies; and by 2025 the share was back at its 2019 level, though against the yardstick only about half the excess has gone.
+
+Hypothesis. In 2022 prices rose ahead of pay. Firms passed on the cost shock quickly, and more fully than in normal years, while pay, set in contracts and wage rounds, followed a year or two later. As pay caught up in 2024–⁠25, profits’ share fell back.
+
+Two readings fit the data less well. Pure recovery, in which profits’ share simply followed growth, fits 2021 but misses 2022 by +0.37, and cannot explain why Germany, which grew least in 2022 (2.0%), gained most. A lasting shift to profits, the strong form of “greedflation”, predicts that the share stays high; in 2025 it was lower than in any year from 1999 to 2019.
+
+The hypothesis is close to the account often called sellers’ inflation, in which profits lead and wages catch up. The page does not separate firms pricing the shock deliberately from pay simply lagging prices; in these accounts the two look the same. What it adds is a size, about +0.37 points of output in 2022 (about +0.8 points of value added) more than growth explains, and a duration: back to the 2019 level by 2025.
+
+The test is 2026. Growth in the first three quarters was 1.01% and import prices were up 3.30%. The yardstick predicts −⁠0.09. A gain of 0.20 or more, to two decimals, would mean profits taking a larger share again in a slow year: about a 4% chance if the claim is right (with the yardstick’s own uncertainty, 4%). In 2000–⁠2025 the gain was 0.20 or more, to two decimals, in 2001, 2004, 2010, 2015, 2021 and 2022. A repeat of 2022’s miss would cross the line about 70% of the time. The quarterly accounts already point to a pass, so the test is a check on “did not last” rather than an open question.
+
+Objections and replies
+
+“Profits per unit of real GDP rose faster than prices: that is profit-led inflation.” For 2022 the page agrees that profits took more than growth explains. It disagrees that this was a lasting shift.
+
+“The yardstick is a correlation.” It is. Growth is not a cause the page has isolated, and across countries the link vanishes once common year effects are allowed for. The yardstick is used only to say which years were ordinary for profits’ share; 2022 was not.
+
+“Classical standard errors on 22 yearly points are too small.” Misses in successive years are correlated (0.29), so they may understate the uncertainty, and the page allows for that in the six-year spread. The 2022 miss is still larger than any in the yardstick years.
+
+Limits
+“Before production subsidies” removes other subsidies on production only. Subsidies on products stay inside output at basic prices and are not removed.
+Output includes sales between firms, so margins on sales average over long and short supply chains; the split of value added does not have that problem.
+The sections are broad, and euro-area manufacturing detail is not published in every year.
+Annual data give few points: 22 yardstick years and one episode.
+This page does not compare its results with firm-level studies of markups or with central banks’ published decompositions, and does not test pay against prices directly.
+In real estate, 50% of output in 2024 was rent that owner-occupiers are deemed to pay themselves.
+Sources
+Eurostat, National accounts aggregates by industry (up to NACE A*64), nama_10_a64: P1, P2, B1G, D1, D29X39, B2A3N, current prices, million euro.
+Eurostat, National accounts employment data by industry (up to NACE A*64), nama_10_a64_e: EMP_DC, SAL_DC, thousand persons.
+Eurostat, GDP and main components (output, expenditure and income), quarterly, namq_10_gdp: B1GQ, D1, B2A3G, D2X3, P7, seasonally and calendar adjusted.
+Every file, series code and calculation: data sources for this piece.
+Revision history
+19 December 2026: first draft.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Did greedflation happen in the euro area?
+Why did profits rise in 2022 if margins did not?
+Recently revised
+Nubank: lending more to its own customers, and a fall in Brazilian arrears that came mostly from write-offs
+19 December, first published
+Who paid for the euro area’s rate rises: borrowers, savers or banks?
+19 December, reported bank margins by country from ECB supervisory data; a deposit-market control; the 2027 test with stated error rates
+Is the yen still a safe haven?
+19 December, first published
+Data for this analysis
+Profits’ gain on a constant split of value added, predicted from growth, misses, cumulative since 2019
+annual, 2000 to 2025, CSV
+Profits’ share of value added before production subsidies (value added less pay)
+annual, 1999 to 2025, CSV
+All 28 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of the yearly gain in profits’ share of euro-area value added within industries, actual and predicted from real GDP growth, 2000 to 2025. Actual: −0.04 in 2000, −0.20 in 2025; lowest −0.70 in 2009, highest +0.60 in 2021. Predicted from growth: +0.21 in 2000, −0.06 in 2025; lowest −0.78 in 2020, highest +0.44 in 2021.
+Line chart of profits’ share of euro-area value added before production subsidies, 1999 to 2025. Profits before subsidies: 46.49% in 1999, 46.07% in 2025; lowest 45.08% in 2020, highest 48.66% in 2007.
+Line chart of the change since 2019 in the shares of labour, profits and inputs in euro-area output, 2010 to 2025. Labour: −0.28 in 2010, −0.31 in 2025; lowest −2.11 in 2022, highest +0.86 in 2020. Profits: +0.49 in 2010, −0.23 in 2025; lowest −0.63 in 2022, highest +0.85 in 2016. Inputs: −0.03 in 2010, +0.63 in 2025; lowest −0.91 in 2016, highest +2.87 in 2022.
+Bar chart of each industry’s contribution to the change in the euro-area margin on sales, 2019 to 2022 and 2022 to 2023. 2019 to 2022: Electricity, gas and steam −0.26; Real estate −0.06; Manufacturing +0.07; Finance and insurance −0.01; Construction −0.05; Information and communication −0.08; Professional and scientific −0.07; Health and social work −0.09; Wholesale and retail trade +0.12; Mining and quarrying +0.04; Transport and storage +0.13; Other 9 industries −0.02. 2022 to 2023: Electricity, gas and steam +0.40; Real estate +0.27; Manufacturing +0.18; Finance and insurance +0.08; Construction +0.06; Information and communication +0.02; Professional and scientific −0.03; Health and social work −0.04; Wholesale and retail trade −0.05; Mining and quarrying −0.05; Transport and storage −0.11; Other 9 industries −0.03.
+Line chart of the euro-area GDP deflator’s yearly change and the contributions of profits and labour costs, 2019 to 2026. Labour costs: 1.00 in 2019-Q1, 1.21 in 2026-Q3; lowest −2.06 in 2021-Q2, highest 3.81 in 2020-Q2. Profits: 0.23 in 2019-Q1, 1.59 in 2026-Q3; lowest 0.02 in 2024-Q4, highest 4.05 in 2023-Q1. GDP deflator: 1.59 in 2019-Q1, 2.99 in 2026-Q3; lowest 0.65 in 2021-Q2, highest 6.78 in 2023-Q2.

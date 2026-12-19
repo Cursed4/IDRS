@@ -1170,6 +1170,90 @@ for _k in ("labour", "profits"):
 V["taxes_swing_1920"] = fmt(rnd(float(V["taxes_2019"]) - float(V["taxes_2020"].replace("\u2212", "-")), 2), 2)
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+# ---------------------------------------------------------------- 20. v8: uncertainty of sums, units, pre-subsidy shares
+_rho = float(V["y_ac"])
+def _sd_sum(k, rho=_rho):
+    """Standard deviation of a sum of k yearly misses with first-order autocorrelation rho (AR(1))."""
+    return sg * math.sqrt(k + 2 * sum((k - j) * rho ** j for j in range(1, k)))
+V["sd6_ar"] = fmt(rnd(_sd_sum(6), 2), 2)
+V["sd3_ar"] = fmt(rnd(_sd_sum(3), 2), 2)
+V["sd3"] = fmt(rnd(sg * math.sqrt(3), 2), 2)
+V["z_cu22_ar"] = fmt(rnd(CUM[2022][0] - CUM[2022][1], 2) / rnd(_sd_sum(3), 2), 1)
+V["z_cu25_ar"] = fmt(rnd(CUM[2025][0] - CUM[2025][1], 2) / rnd(_sd_sum(6), 2), 1)
+V["cu25_share_of_cu23_pct"] = fmt(rnd(CUM[2025][0] - CUM[2025][1], 2) / rnd(CUM[2023][0] - CUM[2023][1], 2) * 100, 0)
+_k = 100 / (100 - SH[2022]["inputs"])
+V["p_2022_va"] = fmt(rnd(rP[2022] * _k, 1), 1, plus=True)
+V["f_2022_va"] = fmt(rnd(rF[2022] * _k, 1), 1, plus=True)
+# prediction standard error for 2026, with the yardstick's parameter uncertainty
+_xm = sum(GROW[y] for y in EXY) / len(EXY)
+_sxx = sum((GROW[y] - _xm) ** 2 for y in EXY)
+_spe = sg * math.sqrt(1 + 1 / len(EXY) + (g26 - _xm) ** 2 / _sxx)
+V["spe_2026"] = fmt(_spe, 2)
+V["t6_fa_pct_pe"] = fmt(100 * 0.5 * math.erfc((T6 - p26) / _spe / math.sqrt(2)), 0)
+V["t6_power_pct_pe"] = fmt(100 * 0.5 * math.erfc((T6 - _m2122) / _spe / math.sqrt(2)), 0)
+# profits before production subsidies as a share of value added (value added less pay), whole economy
+for y in (2019, 2022, 2023, 2025):
+    t_ = total("EA20", y)
+    V[f"pre_va_{y}"] = fmt(rnd((t_["VA"] - t_["D1"]) / t_["VA"] * 100, 2), 2)
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+# ---------------------------------------------------------------- 21. v8: subsidies, industries, country yardsticks, level
+# after-subsidy series against the same kind of yardstick (growth only, fitted outside 2020-23)
+bha, _, nha = ols([RES[y] for y in EXY], [(GROW[y],) for y in EXY])
+_sha = math.sqrt(sum((RES[y] - bha[0] - bha[1] * GROW[y]) ** 2 for y in EXY) / (nha - 2))
+rFA = {y: rnd(bha[0] + bha[1] * GROW[y], 2) for y in YRS}
+for y in (2020, 2021, 2022, 2023, 2024, 2025):
+    V[f"ha_u_{y}"] = fmt(rnd(rH[y] - rFA[y], 2), 2, plus=True)
+V["ha_s"] = fmt(_sha, 2)
+V["ha_cu_2022"] = fmt(rnd(sum(rH[y] - rFA[y] for y in (2020, 2021, 2022)), 2), 2, plus=True)
+V["ha_cu_2025"] = fmt(rnd(sum(rH[y] - rFA[y] for y in range(2020, 2026)), 2), 2, plus=True)
+V["cu_2022_2"] = V["cu_2022"]
+# 2022 by industry: before-subsidy gain, and the change in other taxes less subsidies on production (points of output)
+W21 = sum(acc("EA20", s_, 2021)["P1"] for s_ in SECTIONS)
+rows, IND22 = [], {}
+for s_ in SECTIONS:
+    a0, a1 = acc("EA20", s_, 2021), acc("EA20", s_, 2022)
+    w = a0["P1"] / W21
+    g_ = w * ((a1["VA"] - a1["D1"]) / a1["P1"] - (a0["VA"] - a0["D1"]) / a0["VA"] * a1["VA"] / a1["P1"]) * 100
+    tx = w * (a1["TX"] / a1["P1"] - a0["TX"] / a0["P1"]) * 100
+    IND22[s_] = (g_, tx)
+    rows.append([s_, SECTION_NAMES[s_], f"{g_:.4f}", f"{tx:.4f}"])
+write("table_industries_2022_split.csv", ["section", "industry", "gain_before_subsidies_2022_pp_of_output",
+                                          "change_in_net_production_taxes_2022_pp_of_output"], rows)
+V["tx_swing_2022"] = fmt(rnd(sum(t for _, t in IND22.values()), 2), 2, plus=True)
+for s_ in ("C", "H", "I", "D"):
+    V[f"ind22_{s_}"] = fmt(rnd(IND22[s_][0], 2), 2, plus=True)
+    V[f"indtx22_{s_}"] = fmt(rnd(IND22[s_][1], 2), 2, plus=True)
+V["ind22_CH"] = fmt(rnd(rnd(IND22["C"][0], 2) + rnd(IND22["H"][0], 2), 2), 2, plus=True)
+# each country's own yardstick (growth only, fitted outside 2020-23)
+for geo in COUNTRIES[1:]:
+    ys_ = [y for y in range(2000, LAST + 1) if (geo, y) in CG and y not in (2020, 2021, 2022, 2023)]
+    bc, _, nc = ols([CG[(geo, y)][0] for y in ys_], [(CG[(geo, y)][1],) for y in ys_])
+    sc = math.sqrt(sum((CG[(geo, y)][0] - bc[0] - bc[1] * CG[(geo, y)][1]) ** 2 for y in ys_) / (nc - 2))
+    mis = {y: rnd(CG[(geo, y)][0], 2) - rnd(bc[0] + bc[1] * CG[(geo, y)][1], 2) for y in range(2020, 2026)}
+    V[f"cm22_{geo}"] = fmt(rnd(mis[2022], 2), 2, plus=True)
+    V[f"cmz_{geo}"] = fmt(rnd(rnd(mis[2022], 2) / rnd(sc, 2), 1), 1)
+    V[f"cs_{geo}"] = fmt(sc, 2)
+    V[f"cmc22_{geo}"] = fmt(rnd(mis[2020] + mis[2021] + mis[2022], 2), 2, plus=True)
+    V[f"cmc25_{geo}"] = fmt(rnd(sum(mis.values()), 2), 2, plus=True)
+# level of profits' share of value added before subsidies, 1999-2025
+PVA = {}
+for y in range(FIRST, LAST + 1):
+    t_ = total("EA20", y)
+    PVA[y] = rnd((t_["VA"] - t_["D1"]) / t_["VA"] * 100, 2)
+V["pre_va_2019_rank_low_9919"] = str(sorted(PVA[y] for y in range(FIRST, 2020)).index(PVA[2019]) + 1)
+V["pre_va_2022_rank_high"] = str(sorted(PVA.values(), reverse=True).index(PVA[2022]) + 1)
+V["pre_va_n"] = str(len(PVA))
+V["pre_va_max"] = fmt(max(PVA.values()), 2)
+V["pre_va_max_year"] = str(max(PVA, key=PVA.get))
+V["pre_va_mean_9919"] = fmt(rnd(sum(PVA[y] for y in range(FIRST, 2020)) / (2020 - FIRST), 2), 2)
+write("table_profit_share_before_subsidies.csv", ["year", "value_added_less_pay_pct_of_value_added"],
+      [[y, f"{PVA[y]:.2f}"] for y in sorted(PVA)])
+# margins on sales: yearly values add to this; 2019 weights give within_19_22
+V["hist_sum_20_22"] = fmt(rnd(float(V["hist_2020"].replace("\u2212", "-")) + float(V["hist_2021"].replace("\u2212", "-")) + float(V["hist_2022"].replace("\u2212", "-")), 2), 2, plus=True)
+V["qs_d_25_26_abs"] = V["qs_d_25_26"].lstrip("+\u2212")
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 # every value on the page (only keys the page uses), for readers of the data page
 import re as _re
 _src = open(os.path.join(ROOT, "content", "analyses", SLUG, "piece.md")).read() + open(os.path.join(ROOT, "content", "analyses", SLUG, "charts.json")).read()
