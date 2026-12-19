@@ -14,6 +14,10 @@ Started run 51 (19 December 2026). Company deep dive from the owner's starting l
 - Some 2026 cells are printed rounded to whole millions.
 - The group's IFRS overdue balances and the central bank's figures for Nubank's Brazilian household book cannot be reconciled: in September 2025 the Brazilian part (R$19.6bn overdue 15+ days) exceeded the group total (R$17.8bn), so the two count differently. The page says so.
 
+## How the claim changed
+- v1 claimed Nubank's Brazilian card arrears fell while the market's rose (September 2025 to September 2026, IF.data). Round 1 (7.58) showed the "lagged" check was circular and the write-off reply used the wrong basis.
+- Run 51 then fetched every quarter from March 2025: the fall came in one quarter (March to June 2026: overdue card balances −24.3%, personal −33.4%, books flat), with no matching rise in IFRS write-offs. v2 claims the opposite of v1: Nubank's Brazilian lending is not getting safer than the market's.
+
 ## Open questions for later rounds or improvements
 - Nubank's Q3 2026 presentation (slide "Credit as a superpower") shows Brazil-only card NPL 90+ by income band against S1–S2 banks, from BCB data, as a chart; values are only printed as labels (not used).
 - The presentation says headline NPLs are raised by the rising share of interest-earning balances in the portfolio (44% to 58% since Q3 2023). 90+ NPL over IEP computed from the workbook: 11.5% in Q3 2025, 12.1% in Q3 2026.

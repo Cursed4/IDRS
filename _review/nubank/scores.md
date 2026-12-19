@@ -15,3 +15,13 @@ Main points:
 - Untested rival: a fall from a bad year (needs earlier data on the same basis; report 11 for prudential conglomerates starts in 2025).
 
 After the round, run 51 fetched IF.data for every quarter from March 2025: Nubank's overdue card balances fell from R$15.77bn (March 2026) to R$11.94bn (June 2026) in one quarter with the book flat, which supports the economist's write-off reading. v2 rewrites the claim around it.
+
+## Round 2 (v2, run 51)
+Tutor 7.6, finance 7.6, economist 7.2, fact-checker 8.0, designer 8.2: **average 7.72**. Blocked: "15 conglomerates with card books of R$10bn or more" for 14 (the script counted the "Other banks" aggregate; all five found it); also "−0.2%" for a card-book change of −0.10% whose balances the page did not show, and a stale source line under the personal-loan chart.
+
+Main points:
+- The rise before March 2026 was also mostly one quarter (March to June 2025: card +1.6 points, personal +2.2); between and after the steps Nubank's shares rose no faster than other banks' (economist: excluding both step quarters, card +0.65 v +1.49, personal +1.16 v +1.66). The claim treated the two steps differently.
+- Finance and economist: the IFRS group card book in reais and the central bank's Brazilian card book grew together for four quarters, then split in Q2 2026 (IFRS +6.4%, central bank −0.1%); the gap is larger than the fall in overdue balances and favours balances leaving the prudential conglomerate over better lending. Recoveries doubled in Q2 2026 (US$156m to US$309m).
+- The write-off reply compared a flow with a stock and could not rule out a write-off under Brazilian rules.
+- Growth share flat in the last two years (56.6, 56.5); portfolio growth should be quoted in reais (33%); Selic series is the effective rate.
+- Design: label quarters, shorter personal-loan title, phone tables.

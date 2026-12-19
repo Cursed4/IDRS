@@ -139,12 +139,13 @@ for a, b in [("2022-Q3", "2023-Q3"), ("2023-Q3", "2024-Q3"), ("2024-Q3", "2025-Q
     gp = g - gc
     lab = f"Q3 {a[:4]}–Q3 {b[2:4]}"
     gro.append([lab, f"{a[2:4]}–{b[2:4]}", r1(gc), r1(gp), r1(g), r1(gp / g * 100)])
+gro = [r[:5] + [r1(r[3] / r[4] * 100)] for r in gro]  # share from the displayed components
 wcsv("chart_growth.csv", ["period", "short", "customers_logpts", "revenue_per_customer_logpts", "revenue_logpts", "per_customer_share_pct"], gro)
 for i, row in enumerate(gro):
     k = ["23", "24", "25", "26"][i]
     # shares computed from the displayed (rounded) components
     V[f"g_cust_{k}"] = fmt1(row[2]); V[f"g_pc_{k}"] = fmt1(row[3]); V[f"g_tot_{k}"] = fmt1(row[2] + row[3])
-    V[f"g_share_{k}"] = str(round(row[3] / (row[2] + row[3]) * 100))
+    V[f"g_share_{k}"] = fmt1(row[3] / (row[2] + row[3]) * 100)
 V["act_q3_25"] = fmt1(active["2025-Q3"]); V["act_q3_26"] = fmt1(active["2026-Q3"])
 V["cust_br"] = fmt1(cust_br["2026-Q3"]); V["cust_mx"] = fmt1(cust_mx["2026-Q3"]); V["cust_co"] = fmt1(cust_co["2026-Q3"])
 V["cust_all"] = fmt1(round(cust_br["2026-Q3"], 1) + round(cust_mx["2026-Q3"], 1) + round(cust_co["2026-Q3"], 1))
@@ -249,7 +250,7 @@ for n in ["Nubank", ALL]:
     c = I[("202609", n, CARD, OD)] / 1e9; b0 = I[("202509", n, CARD, TOT)] / 1e9
     V[f"card_od_lag_{k}"] = fmt1(round(c, 2) / round(b0, 1) * 100)
 # market shares of household card credit, Sept 2026 (top lenders among prudential conglomerates)
-names = sorted(set(k[1] for k in I if k[0] == "202609" and k[1] != ALL))
+names = sorted(set(k[1] for k in I if k[0] == "202609" and k[1] not in (ALL, OTH)))
 allc = I[("202609", ALL, CARD, TOT)]
 share = sorted(((n, I[("202609", n, CARD, TOT)] / allc * 100) for n in names if ("202609", n, CARD, TOT) in I), key=lambda t: -t[1])
 share6 = [x for x in share if x[0] in ("Itaú Unibanco", "Nubank", "Bradesco", "Banco do Brasil", "Santander Brasil", "Mercado Pago")]
@@ -319,7 +320,7 @@ for tag, ib, io in (("nc", 1, 2), ("np", 7, 8)):
     a, b = QQ["2026-Q1"], QQ["2026-Q2"]
     V[f"{tag}_step_od"] = fmt1((b[io] / a[io] - 1) * 100).replace("-", "−")
     V[f"{tag}_step_od_abs"] = fmt1(abs((b[io] / a[io] - 1) * 100))
-    V[f"{tag}_step_book"] = f"{(b[ib] / a[ib] - 1) * 100:+.1f}".replace("-", "−")
+    V[f"{tag}_step_book"] = f"{(b[ib] / a[ib] - 1) * 100:+.1f}".replace("-", "−")  # from balances as displayed (R$0.1bn)
     V[f"{tag}_step_book_abs"] = fmt1(abs((b[ib] / a[ib] - 1) * 100))
     V[f"{tag}_step_pts"] = fmt1(round(a[ib + 2], 1) - round(b[ib + 2], 1))
 n_above_card = sum(1 for r in qrows if round(r[3], 1) > round(r[6], 1)); n_above_pers = sum(1 for r in qrows if round(r[9], 1) > round(r[12], 1))
@@ -343,6 +344,46 @@ wcsv("table_writeoffs_quarterly.csv", ["quarter", "gross_writeoffs_usd_m", "reco
 WQ = {r[0]: r for r in wq}
 for q in WQ:
     V["wo_" + q[2:4] + q[5:].lower()] = fmt0(WQ[q][1])
+# the other one-quarter step (March to June 2025) and the changes between and after the steps (points, displayed shares)
+def d1(a, b, i): return round(QQ[b][i], 1) - round(QQ[a][i], 1)
+for tag, i in (("nc", 3), ("oc", 6), ("np", 9), ("op", 12)):
+    V[f"{tag}_step25"] = fmt1(d1("2025-Q1", "2025-Q2", i))
+    V[f"{tag}_between"] = fmt1(d1("2025-Q2", "2026-Q1", i))
+    V[f"{tag}_after"] = fmt1(d1("2026-Q2", "2026-Q3", i))
+    V[f"{tag}_whole"] = f"{d1('2025-Q1', '2026-Q3', i):+.1f}".replace("-", "−")
+for tag, ib in (("nc", 1), ("np", 7)):
+    V[f"{tag}_book25_g"] = fmt1((QQ["2025-Q2"][ib] / QQ["2025-Q1"][ib] - 1) * 100)
+V["rec_26q1"] = fmt0(WQ["2026-Q1"][2]); V["rec_26q2"] = fmt0(WQ["2026-Q2"][2])
+V["nwo_26q1"] = fmt0(WQ["2026-Q1"][3]); V["nwo_26q2"] = fmt0(WQ["2026-Q2"][3])
+mfl = s("Managerial P&L", "US$", "Float Income"); mfc = s("Managerial P&L", "US$", "Funding Cost")
+V["float_q3_26"] = fmt0(mfl["2026-Q3"]); V["funding_q3_26"] = fmt0(-mfc["2026-Q3"])
+# IFRS group books in reais (period-end rate) against the central bank's Brazilian household books, each quarter
+gap_rows = []
+for m in QM:
+    q = f"{m[:4]}-Q{int(m[4:]) // 3}"
+    ic = card_bal[q] * fxe[q] / 1000; il = loan_bal[q] * fxe[q] / 1000
+    cc = I[(m, "Nubank", CARD, TOT)] / 1e9
+    cl = sum(I[(m, "Nubank", t, TOT)] for t in (NONPAY, PAY, "Outros Créditos") if (m, "Nubank", t, TOT) in I) / 1e9
+    lab = {"03": "Mar", "06": "Jun", "09": "Sep", "12": "Dec"}[m[4:]] + " " + m[2:4]
+    # gaps from the displayed books (R$0.1bn)
+    gap_rows.append([lab, q, round(ic, 1), round(cc, 1), round(round(ic, 1) - round(cc, 1), 1), round(il, 1), round(cl, 1), round(round(il, 1) - round(cl, 1), 1)])
+wcsv("chart_book_gap.csv", ["label", "quarter", "ifrs_group_card_brl_bn", "bcb_brazil_card_brl_bn", "card_gap_brl_bn",
+                            "ifrs_group_loans_brl_bn", "bcb_brazil_household_loans_brl_bn", "loan_gap_brl_bn"], gap_rows)
+G = {r[1]: r for r in gap_rows}
+for q, r in G.items():
+    k = q[2:4] + q[5:].lower()
+    V[f"gap_card_{k}"] = fmt1(r[4]); V[f"gap_loan_{k}"] = fmt1(r[7]).replace("-", "−")
+    V[f"ifrs_card_{k}"] = fmt1(r[2]); V[f"cb_card_{k}"] = fmt1(r[3])
+V["gap_card_jump"] = fmt1(G["2026-Q2"][4] - G["2026-Q1"][4]); V["gap_loan_jump"] = fmt1(G["2026-Q2"][7] - G["2026-Q1"][7])
+V["gap_jump_total"] = fmt1(round(G["2026-Q2"][4] - G["2026-Q1"][4], 1) + round(G["2026-Q2"][7] - G["2026-Q1"][7], 1))
+prior = [round(G[b][4] - G[a][4], 1) for a, b in (("2025-Q1", "2025-Q2"), ("2025-Q2", "2025-Q3"), ("2025-Q3", "2025-Q4"), ("2025-Q4", "2026-Q1"))]
+V["gap_card_prior_max"] = fmt1(max(prior))
+V["gap_jump_ratio"] = fmt1(float(V["gap_card_jump"]) / max(prior))
+V["gap_card_26q3_rise"] = fmt1(G["2026-Q3"][4] - G["2026-Q2"][4])
+V["ifrs_card_g_26q2"] = fmt1((G["2026-Q2"][2] / G["2026-Q1"][2] - 1) * 100); V["cb_card_g_26q2"] = f"{(G['2026-Q2'][3] / G['2026-Q1'][3] - 1) * 100:+.1f}".replace("-", "−")
+V["ifrs_card_g_25q2"] = fmt1((G["2025-Q2"][2] / G["2025-Q1"][2] - 1) * 100); V["cb_card_g_25q2"] = fmt1((G["2025-Q2"][3] / G["2025-Q1"][3] - 1) * 100)
+# portfolio growth in reais (period-end rates, displayed US$bn and rates)
+V["port_g_brl"] = str(round((round(port["2026-Q3"] / 1000, 1) * round(fxe["2026-Q3"], 2)) / (round(port["2025-Q3"] / 1000, 1) * round(fxe["2025-Q3"], 2)) * 100 - 100))
 # size of the step in reais against the rise in group write-offs that quarter
 V["step_brl"] = fmt1((QQ["2026-Q1"][2] - QQ["2026-Q2"][2]) + (QQ["2026-Q1"][8] - QQ["2026-Q2"][8]))
 V["wo_rise_q2_brl"] = fmt1((WQ["2026-Q2"][1] - WQ["2026-Q1"][1]) * round(fx["2026-Q2"], 2) / 1000)
@@ -364,6 +405,7 @@ iep = s("Managerial indicators", "Balances EoP", "Total Interest Earning Portfol
 for q in ("2025-Q3", "2026-Q3"):
     V["iep_share_" + q[2:4]] = str(round(iep[q] / port[q] * 100))
 
+assert "Other banks" not in names and ALL not in names
 # ---------- how many large card lenders saw overdue card balances fall (book of R$10bn or more in Sept 2026) ----------
 big = []
 for n in names:
