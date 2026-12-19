@@ -53,3 +53,14 @@ The page was published on 17 December 2026 under the earlier two-reviewer rule. 
 
 ## State after run 44
 Best clean version: **v3 (7.84)**. Rounds used: 4 of 8. Next: v5 as set out in `ops/current.md`.
+
+## Round 5 (v5), 19 December 2026, run 45: average 7.98, clean (no figure mismatch), below the bar
+| Tutor | Finance | Economist | Fact-checker | Designer |
+|---|---|---|---|---|
+| 8.3 | 7.8 | 7.3 | 8.7 | 7.8 |
+
+- Mismatches: none in figures (fact-checker ~70 figures with independent code; tutor ~45; finance ~45; economist reproduced all 506 values; designer recomputed the main ones). Documentation only: SOURCES.md entries for chart_ratio.csv (still described as the ratio, now gaps to trend) and chart_outofsample.csv (farm-and-pay column missing); chart_eu.csv "since 18 December" against a 19 December revision; the oil-beside-FAO specification (two six-month blocks) not described.
+- Economist (7.3): "back on trend" depends on the first year of the fitted line: against core −0.4 (2005), +5.4 (2008), +8.5 (2010), +14.0 (2012); against pay −3.5, +0.1, +2.5. The twelve-month pull-back regressions are what detrended random walks give (median −0.52; observed pre-2020 values show less reversion than 90–94% of draws). "Because" is causal; cost index fragile. Disproof rarity comes from the 24-month calm window (18 with a 12-month window).
+- Tutor (8.3) and finance (7.8): the claim's "because" is near-circular/causal and contradicts the hypothesis' direction; lead the evidence with the robust result; "a sixth" vs 13% common-sample minimum; disproof test does not test the relative-price claim; "Rival three fails" overstates; "April 2022" vs March in the title.
+- Designer (7.8): lead chart should show pay; same style means different series across charts (dashed red = Brent and farm-and-pay; oxblood = groceries and "against core"); phone tables wrap; "pre-/2020" title break; title % against subtitle log points; "the earlier draft's own".
+
