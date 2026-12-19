@@ -244,6 +244,11 @@ wcsv("table_household_credit_by_bank.csv",
       "personal_nonpayroll_book_sep2025_brl_bn", "personal_nonpayroll_book_sep2026_brl_bn", "personal_nonpayroll_overdue15_sep2025_brl_bn",
       "personal_nonpayroll_overdue15_sep2026_brl_bn", "personal_nonpayroll_overdue15_share_sep2025_pct", "personal_nonpayroll_overdue15_share_sep2026_pct"],
      table)
+cx = "Caixa"
+ob_ex = (I[("202609", OTH, CARD, TOT)] - I[("202609", cx, CARD, TOT)]) / (I[("202509", OTH, CARD, TOT)] - I[("202509", cx, CARD, TOT)])
+V["oth_book_g_excaixa"] = fmt1((ob_ex - 1) * 100); V["caixa_book_sep25"] = fmt1(I[("202509", cx, CARD, TOT)] / 1e9); V["caixa_book_sep26"] = fmt1(I[("202609", cx, CARD, TOT)] / 1e9)
+oo_ex = (I[("202609", OTH, CARD, OD)] - I[("202609", cx, CARD, OD)]) / (I[("202509", OTH, CARD, OD)] - I[("202509", cx, CARD, OD)])
+V["oth_od_g_excaixa"] = fmt1((oo_ex - 1) * 100)
 # lagged denominator (overdue Sept 2026 against the book of Sept 2025), displayed figures
 for n in ["Nubank", ALL]:
     k = short[n].lower().replace(" ", "")
@@ -383,17 +388,52 @@ V["gap_card_min_pre"] = fmt1(min(G[q][4] for q in ("2025-Q1", "2025-Q2", "2025-Q
 V["gap_card_max_pre"] = fmt1(max(G[q][4] for q in ("2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1")))
 V["gap_jump_ratio"] = fmt1(float(V["gap_card_jump"]) / max(prior))
 V["gap_card_26q3_rise"] = fmt1(G["2026-Q3"][4] - G["2026-Q2"][4])
-V["ifrs_card_g_26q2"] = fmt1((G["2026-Q2"][2] / G["2026-Q1"][2] - 1) * 100); V["cb_card_g_26q2"] = f"{(G['2026-Q2'][3] / G['2026-Q1'][3] - 1) * 100:+.1f}".replace("-", "−")
-V["ifrs_card_g_25q2"] = fmt1((G["2025-Q2"][2] / G["2025-Q1"][2] - 1) * 100); V["cb_card_g_25q2"] = fmt1((G["2025-Q2"][3] / G["2025-Q1"][3] - 1) * 100)
+# growth rates of the two card books from unrounded balances (the books are not shown on the page)
+def ib(q): return card_bal[q] * fxe[q] / 1000
+def cbk(m): return I[(m, "Nubank", CARD, TOT)] / 1e9
+V["ifrs_card_g_26q2"] = fmt1((ib("2026-Q2") / ib("2026-Q1") - 1) * 100)
+V["ifrs_card_g_25q2"] = fmt1((ib("2025-Q2") / ib("2025-Q1") - 1) * 100)
+V["cb_card_g_25q2"] = fmt1((cbk("202506") / cbk("202503") - 1) * 100)
+V["_unused"] = fmt1((G["2026-Q2"][2] / G["2026-Q1"][2] - 1) * 100); V["cb_card_g_26q2"] = f"{(G['2026-Q2'][3] / G['2026-Q1'][3] - 1) * 100:+.1f}".replace("-", "−")
+
 # portfolio growth in reais (period-end rates, displayed US$bn and rates)
 V["port_g_brl"] = str(round((round(port["2026-Q3"] / 1000, 1) * round(fxe["2026-Q3"], 2)) / (round(port["2025-Q3"] / 1000, 1) * round(fxe["2025-Q3"], 2)) * 100 - 100))
 # outside the two step quarters: sum of the between and after changes (displayed)
 for tag in ("nc", "oc", "np", "op"):
     V[f"{tag}_nonstep"] = fmt1(float(V[f"{tag}_between"]) + float(V[f"{tag}_after"]))
+# excluding only the 2026 step quarter (displayed shares): March 2025 to March 2026 plus June to September 2026
+for tag, i in (("nc", 3), ("oc", 6), ("np", 9), ("op", 12)):
+    V[f"{tag}_ex26"] = fmt1(d1("2025-Q1", "2026-Q1", i) + d1("2026-Q2", "2026-Q3", i))
 # customers added in Mexico and Colombia by quarter (millions, as printed to 0.1)
 for q0, q1 in (("2025-Q3", "2025-Q4"), ("2025-Q4", "2026-Q1"), ("2026-Q1", "2026-Q2"), ("2026-Q2", "2026-Q3")):
     k = q1[2:4] + q1[5:].lower()
     V[f"mx_add_{k}"] = fmt1(round(cust_mx[q1], 1) - round(cust_mx[q0], 1)); V[f"co_add_{k}"] = fmt1(round(cust_co[q1], 1) - round(cust_co[q0], 1))
+# Pillar 3, CR2: movement in the prudential conglomerate's problem assets (R$ thousand -> R$ bn, one decimal)
+P3 = {}
+for r in csv.DictReader(open(os.path.join(DATA, "raw_pillar3_cr2_sec1.csv"))):
+    if r["table"] == "CR2":
+        P3[(r["half_year"], r["item"])] = round(float(r["value"]) / 1e6, 1)
+for h, k in (("2025-H2", "h225"), ("2026-H1", "h126")):
+    for it in ("problem_assets_start", "became_problem_assets", "ceased_problem_assets", "written_off", "problem_assets_end"):
+        V[f"p3_{it}_{k}"] = fmt1(abs(P3[(h, it)]))
+    V[f"p3_change_{k}_abs"] = fmt1(abs(P3[(h, 'problem_assets_end')] - P3[(h, 'problem_assets_start')]))
+    V[f"p3_change_{k}"] = f"{P3[(h, 'problem_assets_end')] - P3[(h, 'problem_assets_start')]:+.1f}".replace("-", "−")
+sw = (P3[("2026-H1", "problem_assets_end")] - P3[("2026-H1", "problem_assets_start")]) - (P3[("2025-H2", "problem_assets_end")] - P3[("2025-H2", "problem_assets_start")])
+d_wo = P3[("2026-H1", "written_off")] - P3[("2025-H2", "written_off")]
+d_new = P3[("2026-H1", "became_problem_assets")] - P3[("2025-H2", "became_problem_assets")]
+d_cure = P3[("2026-H1", "ceased_problem_assets")] - P3[("2025-H2", "ceased_problem_assets")]
+d_oth = sw - d_wo - d_new - d_cure
+# the three components as displayed (one decimal), their sum, and shares of that sum (from the displayed figures)
+cw, cn, cc3 = round(abs(d_wo), 1), round(abs(d_new), 1), round(abs(d_cure), 1)
+tot3 = round(cw + cn + cc3, 1)
+V["p3_sum3"] = fmt1(tot3); V["p3_d_wo"] = fmt1(cw); V["p3_d_new"] = fmt1(cn); V["p3_d_cure"] = fmt1(cc3)
+V["p3_share_wo"] = str(round(cw / tot3 * 100)); V["p3_share_new"] = str(round(cn / tot3 * 100)); V["p3_share_cure"] = str(round(cc3 / tot3 * 100))
+assert int(V["p3_share_wo"]) + int(V["p3_share_new"]) + int(V["p3_share_cure"]) == 100
+V["p3_wo_g"] = str(round((abs(P3[("2026-H1", "written_off")]) / abs(P3[("2025-H2", "written_off")]) - 1) * 100))
+V["p3_new_g"] = str(abs(round((P3[("2026-H1", "became_problem_assets")] / P3[("2025-H2", "became_problem_assets")] - 1) * 100)))
+assert abs(d_oth) < 0.15, d_oth
+wcsv("table_problem_assets.csv", ["half_year", "start_brl_bn", "became_problem_brl_bn", "ceased_brl_bn", "written_off_brl_bn", "end_brl_bn"],
+     [[h] + [P3[(h, it)] for it in ("problem_assets_start", "became_problem_assets", "ceased_problem_assets", "written_off", "problem_assets_end")] for h in ("2025-H2", "2026-H1")])
 # size of the step in reais against the rise in group write-offs that quarter
 V["step_brl"] = fmt1((QQ["2026-Q1"][2] - QQ["2026-Q2"][2]) + (QQ["2026-Q1"][8] - QQ["2026-Q2"][8]))
 V["wo_rise_q2_brl"] = fmt1((WQ["2026-Q2"][1] - WQ["2026-Q1"][1]) * round(fx["2026-Q2"], 2) / 1000)

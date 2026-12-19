@@ -38,3 +38,14 @@ Main points:
 - Design: shorter headline, dek and strip; phone tables; gap-chart annotation; "Q3" in the growth labels.
 
 v4: Run 51 read Nubank's IFRS statements for June 2026: the group consolidates investment funds, shows for the first time obligations for outside holders' fund quotas (US$26.4m; nil at end-2025), and holds the senior quota of a credit-rights fund (FIDC). Recorded in `raw_nu_documents.csv`. The Brazilian-GAAP statements of Nu Pagamentos and Nu Financeira were not found this run; the disproof test now names them.
+
+## Round 4 (v4, run 51)
+Tutor 8.1, finance 7.6, economist 7.4, fact-checker 8.6, designer 8.1: **average 7.96**. Blocked (fact-checker, designer, tutor, finance): three point changes computed from quarterly shares the page did not print (card step 1.5 against 1.58 in the file; others 1.4 against 1.49; personal 1.1 against 1.16); "6.7%" for a 6.6% growth rate; SOURCES.md called `raw_ifdata_summary.csv` unused while the page quoted it.
+
+Main points:
+- The standfirst stated the R$11.6bn gap as book that "dropped out"; only R$6.4bn of overdue balances left.
+- Dropping both step quarters to find "better-than-market lending" is selection; dropping only the 2026 step, Nubank is level in cards and worse in personal loans; denominator growth also flatters Nubank.
+- Report 1's credit figure is not gross total credit (smaller than the household book); the sentence proved nothing.
+- Caixa's card book changed coverage; exclude or footnote.
+- Allowance stayed at 2.3 times 90-day balances: the rise reflects more bad loans, not a gloomier view per loan.
+- Read the Brazilian disclosures now. Run 51 found Nubank's Pillar 3 annexes: problem loans R$27.3bn → R$24.0bn in H1 2026 with write-offs R$14.6bn (H2 2025: R$9.6bn) and new problem loans R$12.9bn (H2 2025: R$15.2bn); no securitisation of its own loans. v5 is built on this.

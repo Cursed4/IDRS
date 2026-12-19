@@ -223,6 +223,37 @@ def release():
     print("raw_nu_documents.csv", len(rows))
 
 
+PILLAR3 = [("2025-H2", "https://cdn.nubank.com.br/p4rc/docs/anexo-pilar3-circular-3930-q4-2025.xlsx", "pilar3_q4_2025.xlsx"),
+           ("2026-H1", "https://cdn.nubank.com.br/p4rc/docs/anexo-pilar3-circular-3930-q2-2026.xlsx", "pilar3_q2_2026.xlsx")]
+CR2_ROWS = {"1": "problem_assets_start", "2": "became_problem_assets", "3": "ceased_problem_assets", "4": "written_off", "5": "other_adjustments", "6": "problem_assets_end"}
+
+
+def pillar3():
+    """Nubank prudential conglomerate, Pillar 3 annex (Circular 3,930), tables CR2 (R$ thousand) and SEC1 (R$).
+    Listed at https://nubank.com.br/transparencia/relatorios-financeiros. CR2 is half-yearly (the June and December
+    annexes); the June 2025 annex mixes units and is not used."""
+    rows = []
+    for half, url, name in PILLAR3:
+        wb = openpyxl.load_workbook(get(url, name), data_only=True, read_only=True)
+        for r in wb["CR2"].iter_rows(values_only=True):
+            v = [x for x in r if x not in (None, "")]
+            if v and str(v[0]).strip() in CR2_ROWS and len(v) >= 3:
+                rows.append([half, "CR2", CR2_ROWS[str(v[0]).strip()], str(v[1]).strip(), "R$ thousand", repr(float(v[2]))])
+        for r in wb["SEC1"].iter_rows(values_only=True):
+            v = [x for x in r if x not in (None, "")]
+            if v and str(v[0]).strip() in ("1", "3", "4", "6") and len(v) >= 11:
+                rows.append([half, "SEC1", "row_" + str(v[0]).strip(), str(v[1]).strip(), "R$",
+                             "retained=%s;sponsor=%s;investor=%s" % (float(v[4]), float(v[7]), float(v[10]))])
+    # check the movement adds up in each half
+    for half in ("2025-H2", "2026-H1"):
+        d = {r[2]: float(r[5]) for r in rows if r[0] == half and r[1] == "CR2"}
+        tot = d["problem_assets_start"] + d["became_problem_assets"] + d["ceased_problem_assets"] + d["written_off"] + d["other_adjustments"]
+        assert abs(tot - d["problem_assets_end"]) < 5, (half, tot, d)
+    with open(os.path.join(OUT, "raw_pillar3_cr2_sec1.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["half_year", "table", "item", "label_as_printed", "unit", "value"]); w.writerows(rows)
+    print("raw_pillar3_cr2_sec1.csv", len(rows))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    workbook(); price(); sgs(); ifdata(); release()
+    workbook(); price(); sgs(); ifdata(); release(); pillar3()

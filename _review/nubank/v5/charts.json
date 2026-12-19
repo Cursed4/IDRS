@@ -1,0 +1,251 @@
+{
+ "lead": "cards",
+ "charts": [
+  {
+   "id": "cards",
+   "type": "line",
+   "title": "Nubank's overdue share of Brazilian card credit fell {{v:nc_step_pts}} points in one quarter, to below other banks'",
+   "sub": "Household credit-card balances overdue 15 days or more, per cent of card balances, at each quarter end, March 2025 to September 2026. Brazil only, prudential conglomerates; other banks are all conglomerates except Nubank.",
+   "source": "Banco Central do Brasil, IF.data, report 11 (household credit by type and days overdue), prudential conglomerates; shares computed here. Fetched 19 Dec 2026.",
+   "alt": "Line chart of the share of household card balances overdue 15 days or more. Nubank: {{v:nc_pct_25q1}} per cent in March 2025, {{v:nc_pct_26q1}} in March 2026, {{v:nc_pct_26q2}} in June 2026 and {{v:nc_pct_26q3}} in September 2026. Other banks: {{v:oc_pct_25q1}}, {{v:oc_pct_26q1}}, {{v:oc_pct_26q2}} and {{v:oc_pct_26q3}}.",
+   "file": "chart_overdue_quarterly.csv",
+   "x": "quarter",
+   "series": [
+    {
+     "col": "nubank_card_overdue15_pct",
+     "name": "Nubank"
+    },
+    {
+     "col": "other_banks_card_overdue15_pct",
+     "name": "Other banks"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "ybase": 0,
+   "bands": [
+    {
+     "from": "2026-Q1",
+     "to": "2026-Q2",
+     "figLabel": "Nubank",
+     "fig": "−{{v:nc_step_pts}} pts",
+     "label": "March to June 2026"
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "type": "bar",
+   "title": "In the same quarter the gap between Nubank's own books and the central bank's figures for them widened by R${{v:gap_jump_total}}bn",
+   "sub": "Nubank's group IFRS card receivables and loans, converted at the quarter-end rate, less the central bank's figures for its Brazilian household card and loan books, R$ billion, each quarter end. From March to June 2026: cards +R${{v:gap_card_jump}}bn, loans +R${{v:gap_loan_jump}}bn. The group figures include Mexico, Colombia and small-business loans, so a steady gap is expected; a jump is not.",
+   "source": "Nu Holdings, Historical Data workbook 3Q26 (credit operations; period-end BRL/USD); Banco Central do Brasil, IF.data, report 11, prudential conglomerates; differences computed here from balances rounded to R$0.1bn. Fetched 19 Dec 2026.",
+   "alt": "Bar chart of the gap between Nubank's group books and the central bank's Brazilian household books. Cards: {{v:gap_card_25q1}} billion reais in March 2025, {{v:gap_card_26q1}} in March 2026, {{v:gap_card_26q2}} in June 2026 and {{v:gap_card_26q3}} in September 2026. Loans: {{v:gap_loan_26q1}} in March 2026 and {{v:gap_loan_26q2}} in June 2026.",
+   "file": "chart_book_gap.csv",
+   "x": "label",
+   "series": [
+    {
+     "col": "card_gap_brl_bn",
+     "name": "Cards"
+    },
+    {
+     "col": "loan_gap_brl_bn",
+     "name": "Loans"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "prefix": "R$",
+    "suffix": "bn"
+   },
+   "ybase": 0
+  },
+  {
+   "id": "loans",
+   "type": "line",
+   "title": "Nubank's overdue share of personal loans fell {{v:np_step_pts}} points in the same quarter, though it stays above other banks'",
+   "sub": "Household personal loans not linked to payroll, balances overdue 15 days or more, per cent of balances, at each quarter end, March 2025 to September 2026. Brazil only, prudential conglomerates; other banks exclude Nubank.",
+   "source": "Banco Central do Brasil, IF.data, report 11 (household credit by type and days overdue), prudential conglomerates; shares computed here. Fetched 19 Dec 2026.",
+   "alt": "Line chart of the share of personal-loan balances (not linked to payroll) overdue 15 days or more. Nubank: {{v:np_pct_25q1}} per cent in March 2025, {{v:np_pct_26q1}} in March 2026, {{v:np_pct_26q2}} in June 2026, {{v:np_pct_26q3}} in September 2026. Other banks: {{v:op_pct_25q1}}, {{v:op_pct_26q1}}, {{v:op_pct_26q2}}, {{v:op_pct_26q3}}.",
+   "file": "chart_overdue_quarterly.csv",
+   "x": "quarter",
+   "series": [
+    {
+     "col": "nubank_personal_overdue15_pct",
+     "name": "Nubank"
+    },
+    {
+     "col": "other_banks_personal_overdue15_pct",
+     "name": "Other banks"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "ybase": 0,
+   "bands": [
+    {
+     "from": "2026-Q1",
+     "to": "2026-Q2",
+     "figLabel": "Nubank",
+     "fig": "−{{v:np_step_pts}} pts",
+     "label": "March to June 2026"
+    }
+   ]
+  },
+  {
+   "id": "growth",
+   "type": "bar",
+   "title": "Revenue per customer has supplied over half of Nubank's growth since 2024, against {{v:g_share_23}}% in the year to Q3 2023",
+   "sub": "Change in quarterly IFRS revenue, converted to reais at each quarter's average rate, split into the change in active customers and the change in revenue per active customer, log points, third quarter on third quarter. Revenue per customer's share of the total: {{v:g_share_23}}%, {{v:g_share_24}}%, {{v:g_share_25}}% and {{v:g_share_26}}%.",
+   "source": "Nu Holdings, Historical Data workbook 3Q26 (IFRS statement of income; active customers; average BRL/USD rate); split computed here. Fetched 19 Dec 2026.",
+   "alt": "Bar chart splitting Nubank's yearly revenue growth into customers and revenue per customer. Year to Q3 2023: customers {{v:g_cust_23}}, per customer {{v:g_pc_23}} log points. Year to Q3 2026: customers {{v:g_cust_26}}, per customer {{v:g_pc_26}}.",
+   "file": "chart_growth.csv",
+   "x": "period",
+   "xm": "short",
+   "series": [
+    {
+     "col": "customers_logpts",
+     "name": "More active customers"
+    },
+    {
+     "col": "revenue_per_customer_logpts",
+     "name": "More revenue per customer"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": ""
+   },
+   "ybase": 0
+  },
+  {
+   "id": "arrears",
+   "type": "line",
+   "title": "Nubank's group-wide 90-day arrears ratio reached {{v:npl90_q3_26}}% in Q3 2026, the highest in a series that starts in 2020",
+   "sub": "Share of loans 90 days or more overdue, per cent, at each quarter end, 2020 Q1 to 2026 Q3. Nubank: whole group (Brazil, Mexico, Colombia), cards and loans, IFRS. Banks: Brazil, households, free-rate credit, all institutions. The definitions differ, so compare the movements, not the levels.",
+   "source": "Nu Holdings, Historical Data workbook 3Q26 (NPL 90+); Banco Central do Brasil, SGS series 21129 (card) and 21114 (personal credit not linked to payroll). Fetched 19 Dec 2026.",
+   "alt": "Line chart of 90-day arrears from 2020 to 2026: Nubank's group ratio rose from {{v:npl90_q3_25}} per cent in Q3 2025 to {{v:npl90_q3_26}} per cent in Q3 2026; Brazilian banks' card arrears from {{v:mkt_card_sep25}} to {{v:mkt_card_sep26}} per cent and personal-loan arrears from {{v:mkt_pers_sep25}} to {{v:mkt_pers_sep26}} per cent over the same year.",
+   "file": "chart_arrears.csv",
+   "x": "quarter",
+   "series": [
+    {
+     "col": "nubank_group_npl90_pct",
+     "name": "Nubank group"
+    },
+    {
+     "col": "brazil_banks_card_90d_pct",
+     "name": "Brazil banks, cards"
+    },
+    {
+     "col": "brazil_banks_personal_nonpayroll_90d_pct",
+     "name": "Brazil banks, personal loans"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "%"
+   },
+   "ybase": 0
+  }
+ ],
+ "spark": {
+  "file": "chart_overdue_quarterly.csv",
+  "x": "quarter",
+  "col": "nubank_card_overdue15_pct",
+  "name": "Nubank overdue card balances, % (Brazil)",
+  "fmt": {
+   "dec": 1,
+   "suffix": "%"
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_overdue_quarterly.csv",
+   "label": "Overdue household card and personal credit, Nubank and other banks",
+   "note": "Quarterly, 2025 to 2026, CSV"
+  },
+  {
+   "file": "chart_book_gap.csv",
+   "label": "Nubank's group books against the central bank's Brazilian figures",
+   "note": "Quarterly, 2025 to 2026, CSV"
+  },
+  {
+   "file": "chart_card_arrears_by_bank.csv",
+   "label": "Card book and overdue balances by bank, Brazil",
+   "note": "Sept 2025 to Sept 2026, CSV"
+  },
+  {
+   "file": "table_household_credit_by_bank.csv",
+   "label": "Household card and personal credit by bank",
+   "note": "Sept 2025 and Sept 2026, CSV"
+  },
+  {
+   "file": "table_large_card_lenders.csv",
+   "label": "Card lenders with books of R$10bn or more",
+   "note": "Sept 2026, CSV"
+  },
+  {
+   "file": "table_writeoffs_quarterly.csv",
+   "label": "Write-offs by quarter (group, IFRS)",
+   "note": "2025 to 2026, CSV"
+  },
+  {
+   "file": "table_two_measures.csv",
+   "label": "Overdue balances: group IFRS against central bank",
+   "note": "Sept 2025 and 2026, CSV"
+  },
+  {
+   "file": "chart_growth.csv",
+   "label": "Revenue growth split, customers and per customer",
+   "note": "2022 to 2026, CSV"
+  },
+  {
+   "file": "chart_arrears.csv",
+   "label": "90-day arrears, Nubank and Brazilian banks",
+   "note": "2020 to 2026, CSV"
+  },
+  {
+   "file": "table_financials.csv",
+   "label": "Nubank financials, IFRS",
+   "note": "FY2021 to 9M2026, CSV"
+  },
+  {
+   "file": "table_writeoffs.csv",
+   "label": "Net write-offs against the book",
+   "note": "2023 to 2026, CSV"
+  },
+  {
+   "file": "chart_card_share.csv",
+   "label": "Shares of household card credit",
+   "note": "Sept 2026, CSV"
+  },
+  {
+   "file": "raw_nu_quarterly.csv",
+   "label": "Nubank workbook lines (raw)",
+   "note": "2020 to 2026, CSV"
+  },
+  {
+   "file": "raw_ifdata_household_credit.csv",
+   "label": "IF.data household credit (raw)",
+   "note": "Sept 2025 and 2026, CSV"
+  },
+  {
+   "file": "raw_bcb_sgs.csv",
+   "label": "Central bank series (raw)",
+   "note": "2019 to 2026, CSV"
+  },
+  {
+   "file": "raw_nu_price.csv",
+   "label": "Nubank share price (raw)",
+   "note": "December 2025 and 2026, CSV"
+  },
+  {
+   "file": "raw_nu_documents.csv",
+   "label": "Statements from the Q3 2026 release (raw)",
+   "note": "CSV"
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+Company deep dive  Banking
+
+Nubank: lending more to its own customers, and a fall in Brazilian arrears that came mostly from write-offs
+
+Nubank now grows mainly by lending more to customers it already has. The central bank’s figures seem to show its Brazilian arrears falling while the market’s rose, but the whole fall came in one quarter of 2026, and Nubank’s own regulatory disclosures show that it came mostly from writing off bad loans faster.
+
+IDRS research, directed by Ege Ozat. Published 19 Dec 2026.
+
+Nubank’s overdue share of Brazilian card credit fell 3.3 points in one quarter, to below other banks’
+
+Household credit-card balances overdue 15 days or more, per cent of card balances, at each quarter end, March 2025 to September 2026. Brazil only, prudential conglomerates; other banks are all conglomerates except Nubank.
+
+March to June 2026
+Nubank−3.3 pts
+0%
+5%
+10%
+15%
+2025
+2026
+Q3 2026
+Other banks
+13.0%
+Nubank
+10.9%
+Source: Banco Central do Brasil, IF.data, report 11 (household credit by type and days overdue), prudential conglomerates; shares computed here. Fetched 19 Dec 2026.
+Download the data (CSV)
+Claim
+
+Most of the 2026 fall in Nubank’s Brazilian arrears came from writing off bad loans faster, not from fewer loans going bad, so it is no evidence that Nubank lends more safely than other banks.
+
+Evidence
+
+Its Brazilian problem loans fell R$27.3bn → R$24.0bn in the first half of 2026 after rising the half before. Against that half, write-offs were R$5.0bn larger, new problem loans R$2.3bn fewer and cures R$1.1bn more.
+
+Strongest objection
+
+Fewer new problem loans on a growing book is real improvement, and writing off old debt is normal housekeeping.
+
+Reply: Some improvement is real, but it is the smaller part (27% against 60%). Leaving out only the June 2026 quarter, Nubank’s overdue shares rose as fast as other banks’ in cards and faster in personal loans.
+
+What would disprove it
+
+Nubank’s Pillar 3 report for the second half of 2026 (about March 2027) showing new problem loans below R$12.9bn again with write-offs no larger than R$9.6bn: a falling stock from fewer bad loans, not faster write-offs.
+
+What it sells and to whom
+
+Nu Holdings, listed in New York and run from São Paulo, owns Nubank, a bank without branches that sells through a phone app. It offers a current account, a credit card, personal loans (unsecured, and secured loans repaid straight from the borrower’s pay or pension), insurance and investments. At September 2026 it had 119.9 million customers in Brazil, 16.6 million in Mexico and 6.1 million in Colombia; the company says the Brazilian figure is 65% of the country’s adults. Of all customers, 119.3 million were active in the month.
+
+Its customers are mostly individuals. On 10 September 2026 it launched accounts in the United States, and soon after a stablecoin-based account for customers abroad; it says the two will add at most 100 basis points to its efficiency ratio in each of 2026 and 2027.
+
+How it makes money
+
+Nubank is a lender first. In 2025, under IFRS, interest on credit cards made 29% of its revenue and interest on loans 30%; fees (interchange on card spending, late fees and commissions) made 15%, against 38% in 2021. The remaining 26% is mostly interest on the deposits it does not lend, held in government securities and at the central bank. That float roughly pays for the deposits: in Q3 2026 float income was US$1,550 million against a funding cost of US$1,474 million in the management accounts, and, the company says, deposits cost 87% of the interbank rate, with the Selic (the effective rate accumulated over the month, annualised) at 13.78% in September.
+
+Its operating costs are low for a bank. In Q3 2026 the company put monthly cost to serve an active customer at US$1.1, against monthly revenue per active customer of US$17.7, and its efficiency ratio (operating expenses over revenue net of funding, transaction costs and revenue taxes) at 19.3%. Its largest cost is credit losses: in the first nine months of 2026 the cost of credit in its management accounts was US$5,274 million, more than its pre-tax profit on the same basis (US$4,603 million). The management accounts treat some revenue-based taxes and other items differently from IFRS, so their pre-tax profit is higher than the IFRS figure in the table below (US$3,541 million).
+
+Where the growth comes from
+Revenue per customer has supplied over half of Nubank’s growth since 2024, against 40.2% in the year to Q3 2023
+
+Change in quarterly IFRS revenue, converted to reais at each quarter’s average rate, split into the change in active customers and the change in revenue per active customer, log points, third quarter on third quarter. Revenue per customer’s share of the total: 40.2%, 51.5%, 56.5% and 56.6%.
+
+More active customers
+More revenue per customer
+
+0
+10
+20
+30
+25.1
+16.9
+Q3 2022–Q3 23
+21.7
+23.0
+Q3 2023–Q3 24
+14.4
+18.7
+Q3 2024–Q3 25
+11.9
+15.5
+Q3 2025–Q3 26
+Source: Nu Holdings, Historical Data workbook 3Q26 (IFRS statement of income; active customers; average BRL/USD rate); split computed here. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+Revenue can grow because there are more customers or because each brings in more. Splitting the change in quarterly revenue, converted to reais so that the exchange rate drops out, shows a shift. In the year to Q3 2023, active customers grew 25.1 log points and revenue per customer 16.9, so revenue per customer supplied 40.2% of growth. In the year to Q3 2026 the figures were 11.9 and 15.5: 56.6%, the same as a year earlier (56.5%), so the shift has levelled off. Growth per customer has itself slowed, from 23.0 log points in the year to Q3 2024; its share rose because customer growth slowed faster. The split uses revenue before funding costs, so part of it is not lending at all: the Selic went from 10.50% in September 2024 to 14.90% a year later, raising the return on the float for every customer.
+
+With 65% of Brazilian adults signed up, that shift is what one would expect. The rest comes from lending: the gross credit portfolio grew from US$30.4bn to US$41.6bn in the year to September 2026 (37% in dollars, 33% in reais at the period-end rates), well ahead of active customers (105.9 million to 119.3 million). The question for any lender growing like this is whether the new loans are worse.
+
+Five years of financials
+
+IFRS; balances at period end; US$ million unless the row says otherwise.
+
+US$m	FY2021	FY2022	FY2023	FY2024	FY2025	9M2025	9M2026
+Revenue	1,698	4,792	8,029	11,517	15,775	11,089	16,302
+Pre-tax profit	−⁠170	−⁠309	1,539	2,795	3,868	2,791	3,541
+Pre-tax margin, %	−⁠10.0	−⁠6.4	19.2	24.3	24.5	25.2	21.7
+Net income	−⁠165	−⁠365	1,031	1,972	2,872	1,977	3,024
+Credit book, US$bn	6.6	11.2	18.2	20.7	32.7	30.4	41.6
+Deposits, US$bn	9.7	15.8	23.7	28.9	41.9	38.8	47.5
+Active customers, m	41.1	61.2	78.0	94.9	109.3	105.9	119.3
+
+Revenue rose 9.3 times from 2021 to 2025, by 37.0% in 2025 alone, and net income by 45.6%. The IFRS pre-tax margin held at about a quarter in 2024 and 2025 and was 21.7% in the first nine months of 2026, against 25.2% a year earlier; but the tax charge fell from 29.2% to 14.6% of pre-tax profit, so the net margin rose (17.8% to 18.5%), and the management accounts’ pre-tax margin barely moved (26.8% to 26.4%). The fall in the IFRS pre-tax margin reflects where charges are booked more than lower profitability. All figures are in dollars; most revenue is earned in reais, so a stronger real (an average of 5.14 per dollar in Q3 2026 against 5.45 a year earlier) flatters growth in dollars. Write-offs and the cost of credit are in the data files.
+
+Position against competitors
+
+In Brazilian household card credit, Nubank is second only to Itaú: 15.8% of balances in September 2026, up from 14.8% a year earlier, on the central bank’s figures for prudential conglomerates. Its card book grew 21.8% in the year, against 7.8% at Itaú, 8.5% at Bradesco and 12.5% for all other banks. Its closest digital rival in cards, Mercado Pago, grew faster (63.5%) from a book less than a third the size.
+
+The same central-bank report counts, for every bank, the part of each type of household loan overdue 15 days or more, on one definition. Over the year to September 2026 the comparison looks flattering to Nubank.
+
+Sept 2025 to 2026, R$bn	Card book, 2026	Book change	Overdue, 2025	Overdue, 2026	Overdue change	Overdue share, 2026
+Nubank	120.1	21.8%	13.44	13.07	−⁠2.8%	10.9%
+Itaú	154.2	7.8%	9.92	10.66	+7.5%	6.9%
+Bradesco	80.5	8.5%	8.09	9.59	+18.5%	11.9%
+Banco do Brasil	69.5	7.8%	6.39	11.90	+86.2%	17.1%
+Santander	65.8	7.9%	3.72	4.88	+31.2%	7.4%
+Mercado Pago	34.5	63.5%	3.46	5.49	+58.7%	15.9%
+Other banks (all but Nubank)	639.8	12.5%	61.75	83.10	+34.6%	13.0%
+
+Nubank’s overdue card balances fell while its book grew by a fifth; other banks’ rose by a third. Of the 14 conglomerates with household card books of R$10bn or more, only Nubank and BMG (whose card book shrank 14.9%) saw overdue card balances fall. Changes are computed from the balances as shown. One caution on the benchmark: Caixa’s card book went from R$6.2bn to R$23.9bn in the year, a change in what its figures cover rather than lending; without Caixa, other banks’ card books grew 9.5% and their overdue balances 34.7%.
+
+Quarter by quarter
+
+The yearly comparison hides how the fall happened. The central bank’s report is quarterly on this basis from March 2025. The table gives the share of household balances overdue 15 days or more at each quarter end; the changes below are computed from it.
+
+Quarter end, % overdue	Nubank cards	Other banks’ cards	Nubank personal loans	Other banks’ personal loans
+March 2025	12.0	9.6	9.3	4.2
+June 2025	13.5	10.4	11.5	4.7
+September 2025	13.6	10.9	11.8	4.8
+December 2025	13.0	10.7	12.2	4.9
+March 2026	13.6	11.3	12.3	5.5
+June 2026	10.3	12.5	8.4	6.0
+September 2026	10.9	13.0	8.7	6.9
+
+Nubank’s shares moved in two single-quarter steps. Between March and June 2025 they rose: cards 1.5 points (other banks 0.8), personal loans 2.2 (others 0.5). Between March and June 2026 they fell: cards 3.3 points and personal loans 3.9, as overdue card balances fell from R$15.77bn to R$11.94bn (−⁠24.3%) while the card book went from R$116.0bn to R$115.8bn, and overdue personal-loan balances from R$7.60bn to R$5.06bn (−⁠33.4%).
+
+Which quarters one leaves out decides the comparison. Leaving out only the June 2026 quarter, the one this page explains below, Nubank’s card share rose 2.2 points against other banks’ 2.2, and its personal-loan share 3.3 against 2.2: no better than the market in cards and worse in personal loans. Leaving out both step quarters, Nubank’s shares rose less (cards 0.7 against 1.4, personal loans 1.1 against 1.7), but there is no accounting reason in these data to drop the 2025 rise. In personal loans Nubank’s overdue share was above other banks’ in all 7 quarters; in cards, in 5 of 7, and below only after the June 2026 step.
+
+Nubank’s overdue share of personal loans fell 3.9 points in the same quarter, though it stays above other banks’
+
+Household personal loans not linked to payroll, balances overdue 15 days or more, per cent of balances, at each quarter end, March 2025 to September 2026. Brazil only, prudential conglomerates; other banks exclude Nubank.
+
+March to June 2026
+Nubank−3.9 pts
+0.0%
+2.5%
+5.0%
+7.5%
+10.0%
+12.5%
+2025
+2026
+Q3 2026
+Nubank
+8.7%
+Other banks
+6.9%
+Source: Banco Central do Brasil, IF.data, report 11 (household credit by type and days overdue), prudential conglomerates; shares computed here. Fetched 19 Dec 2026.
+Download the data (CSV)
+What Nubank’s own disclosures show
+
+Every Brazilian bank publishes, half-yearly, a regulatory table (Pillar 3 table CR2) of how its stock of “problem assets” (broadly, loans in serious arrears or judged unlikely to be repaid in full) changed: new problem loans, loans that recovered, and write-offs. Nubank’s prudential conglomerate, the same group the central bank’s figures above cover, gives these, in R$ billion:
+
+Half-year	Problem loans at start	New problem loans	Recovered	Written off	At end
+July–December 2025	22.3	15.2	−⁠0.5	−⁠9.6	27.3
+January–June 2026	27.3	12.9	−⁠1.6	−⁠14.6	24.0
+
+The stock rose R$5.0bn in the second half of 2025 and fell R$3.3bn in the first half of 2026. Compared with the half before, write-offs were R$5.0bn larger (52% more), new problem loans R$2.3bn fewer (15% fewer) and recoveries R$1.1bn more. Of the R$8.4bn those three changes add up to, faster write-offs make 60%, fewer new problem loans 27% and more recoveries 13%. So some of the improvement is real: fewer loans turned bad in the first half of 2026 than in the second half of 2025, on a larger book. Most of it is housekeeping. The same disclosure shows no securitisation of Nubank’s own loans, either sponsored or retained, at December 2025 or June 2026, which argues against a transfer of its loans into a fund: the fall came from write-offs. The half-yearly table cannot say how much of the write-off fell in the June quarter, but that is when the overdue balances dropped.
+
+A second check: the two sets of books
+In the same quarter the gap between Nubank’s own books and the central bank’s figures for them widened by R$11.6bn
+
+Nubank’s group IFRS card receivables and loans, converted at the quarter-end rate, less the central bank’s figures for its Brazilian household card and loan books, R$ billion, each quarter end. From March to June 2026: cards +R$8.3bn, loans +R$3.3bn. The group figures include Mexico, Colombia and small-business loans, so a steady gap is expected; a jump is not.
+
+Cards
+Loans
+
+−R$10bn
+R$0bn
+R$10bn
+R$20bn
+R$30bn
+7.6
+−0.1
+Mar 25
+6.8
+−0.8
+Jun 25
+8.0
+−0.5
+Sep 25
+9.6
+−0.5
+Dec 25
+9.9
+−0.6
+Mar 26
+18.2
+2.7
+Jun 26
+20.5
+2.0
+Sep 26
+Source: Nu Holdings, Historical Data workbook 3Q26 (credit operations; period-end BRL/USD); Banco Central do Brasil, IF.data, report 11, prudential conglomerates; differences computed here from balances rounded to R$0.1bn. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+Nubank’s group accounts give a second check. Its group card receivables, converted to reais at the quarter-end rate, exceeded the central bank’s figure for its Brazilian card book by between R$6.8bn and R$9.9bn from March 2025 to March 2026, a gap that grew by at most R$1.6bn in any quarter, as it would with steady growth in Mexico and Colombia (which added 0.8 million and 0.6 million customers in the June 2026 quarter, close to the quarters before). In the quarter to June 2026 the card gap jumped R$8.3bn: the group card book grew 6.4% in reais while the central bank’s Brazilian figure changed −⁠0.2%. In the June 2025 quarter, by contrast, the two grew together (6.6% and 8.2%).
+
+That fits the write-offs if, as seems likely, IFRS writes bad loans off sooner than Brazilian rules do: that would explain why the central bank’s overdue figure for Brazil alone exceeded the group’s in 2025 (below), and writing those loans off under Brazilian rules would shrink the central bank’s figure while leaving the IFRS books untouched. Recoveries in the group accounts also roughly doubled, from US$156 million in the first quarter of 2026 to US$309 million in the second. But the jump in the two gaps together (R$11.6bn) is larger than the fall in overdue balances (R$6.4bn), and the rest is unexplained here: it could be performing loans moved to a fund the group consolidates (its June 2026 IFRS statements show, for the first time, US$26.4 million owed to outside holders of such funds) or loans reclassified from households to small businesses, which the household figures exclude.
+
+What could break it
+Nubank’s group-wide 90-day arrears ratio reached 7.3% in Q3 2026, the highest in a series that starts in 2020
+
+Share of loans 90 days or more overdue, per cent, at each quarter end, 2020 Q1 to 2026 Q3. Nubank: whole group (Brazil, Mexico, Colombia), cards and loans, IFRS. Banks: Brazil, households, free-rate credit, all institutions. The definitions differ, so compare the movements, not the levels.
+
+0.0%
+2.5%
+5.0%
+7.5%
+10.0%
+12.5%
+2020
+2021
+2022
+2023
+2024
+2025
+Q3 2026
+Brazil banks, personal loans
+11.05%
+Brazil banks, cards
+10.06%
+Nubank group
+7.30%
+Source: Nu Holdings, Historical Data workbook 3Q26 (NPL 90+); Banco Central do Brasil, SGS series 21129 (card) and 21114 (personal credit not linked to payroll). Fetched 19 Dec 2026.
+Download the data (CSV)
+
+Credit losses. The cost of credit in Nubank’s management accounts was US$5,274 million in the first nine months of 2026, 69% more than a year earlier (US$3,129 million), on a portfolio 37% larger. Its allowance for expected losses rose from US$4.68bn (15.4% of the book) in September 2025 to US$7.09bn (17.0%), about 2.3 times its balances 90 days or more overdue in both years. Because the allowance stayed at about 2.3 times the 90-day balances, the rise against the book reflects more bad loans rather than a gloomier view of each one; part of it is also the accounting for fast growth, which books expected losses when a loan is made.
+
+Its own arrears figure. The group’s ratio of loans 90 days or more overdue rose from 6.7% in Q3 2025 to 7.3% in Q3 2026, above its earlier peak of 7.0% in a series that starts in 2020; the 15–⁠90 day ratio rose from 4.3% to 4.9%. These figures cover the whole group (Mexico, Colombia and small-business loans too) under IFRS, and they rose in the quarter in which the central bank’s Brazilian figures fell. The two cannot be reconciled from published data. In reais at the period-end rate, the group’s balances overdue 15 days or more (the 15–⁠90 day and 90-day ratios added: 4.3% + 6.7% in 2025, 4.9% + 7.3% in 2026) were R$17.8bn in September 2025 (US$30.4bn × 11.0% × 5.32) and R$26.2bn in September 2026 (US$41.6bn × 12.2% × 5.17); the central bank’s figure for the Brazilian household book alone was R$19.6bn and R$18.9bn. In 2025 the central bank’s figure for the Brazilian household book alone was larger than the group’s figure for everything, so the two must count overdue loans differently.
+
+Write-offs. Net write-offs (write-offs less recoveries) were US$2,945 million in the first nine months of 2026, 48% more than a year earlier, and 10.4% a year of the average book in both periods (against 8.2% in 2023), counting the opening balance in the average.
+
+Brazil’s credit cycle. Across all Brazilian institutions (central-bank series 21129 and 21114), 90-day card arrears rose from 7.51% in September 2024 to 9.09% in September 2025 and 10.06% in September 2026, with the effective Selic (series 4189) at 10.50%, 14.90% and 13.78% in those months. Arrears on personal loans not linked to payroll rose from 8.78% to 11.05% in the last year alone. A lender whose largest cost is credit losses feels that first.
+
+Rules and rates. Card and personal-loan pricing in Brazil is a political subject, and changes in the rules on card interest or payroll lending would fall hardest on the largest unsecured lenders. A lower Selic would cut the return on its float, though also the cost of its deposits.
+
+New markets. Mexico and Colombia are growing faster than Brazil and the United States has only just started. The company has limited what the US and global accounts may add to its cost ratio; it gives no such limit for credit losses in new markets.
+
+The view
+
+Nubank has become one of Brazil’s largest consumer lenders, and its growth now depends on lending more to the people it already serves. The central bank’s bank-by-bank figures do not show that this lending is safer than the market’s. The improvement in its 2026 record came in one quarter, and its own regulatory disclosure shows that most of it came from writing off bad loans faster; the smaller part, fewer loans turning bad, is real but is one half-year. Its group accounts point the same way: the cost of credit and the allowance have grown faster than the book, and the 90-day ratio is the highest in its series. Its Pillar 3 report for the second half of 2026 will show whether fewer loans keep turning bad.
+
+Sources
+Nu Holdings, Historical Data workbook 3Q26 (IFRS statements, managerial P&L and indicators, operating figures, NPLs, exchange rates), investor-relations Results Center, investidores.nu.
+Nu Holdings, Third Quarter 2026 Financial Results, press release of 12 November 2026 (share of Brazilian adults, cost of deposits, efficiency ratio, new markets), same site.
+Nubank prudential conglomerate, Pillar 3 annexes (Circular 3,930) for December 2025 and June 2026, tables CR2 and SEC1, nubank.com.br.
+Nu Holdings, unaudited interim condensed consolidated financial statements at 30 June 2026 (IFRS; consolidated investment funds, obligations for quotas of investment funds, the credit-rights fund), same site.
+Nu Holdings, share price history (NYSE: NU), investor-relations “Stock chart and quote” page; market value on the companies index card is the closing price times the weighted average basic share count for the third quarter.
+Banco Central do Brasil, IF.data, report 11 (household credit by type and days overdue), prudential conglomerates, each quarter end from March 2025 to September 2026, olinda.bcb.gov.br.
+Banco Central do Brasil, SGS series 4189 (Selic), 21129 (card arrears) and 21114 (personal-credit arrears), api.bcb.gov.br.
+All files, with addresses and dates: data/nubank.
+Revision history
+19 December 2026: first draft.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Where does Nubank’s growth come from?
+Why did Nubank’s Brazilian arrears fall in 2026?
+Recently revised
+Who paid for the euro area’s rate rises: borrowers, savers or banks?
+19 December, reported bank margins by country from ECB supervisory data; a deposit-market control; the 2027 test with stated error rates
+Is the yen still a safe haven?
+19 December, first published
+Turkish Airlines: since 2019 real pay rises and more staff have taken pay to 23.1% of revenue; a cheap lira hid the pay rises until 2022
+19 December, first published
+Data for this company
+Overdue household card and personal credit, Nubank and other banks
+Quarterly, 2025 to 2026, CSV
+Nubank’s group books against the central bank’s Brazilian figures
+Quarterly, 2025 to 2026, CSV
+All 21 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of the share of household card balances overdue 15 days or more. Nubank: 12.0 per cent in March 2025, 13.6 in March 2026, 10.3 in June 2026 and 10.9 in September 2026. Other banks: 9.6, 11.3, 12.5 and 13.0. Nubank: 12.0% in 2025-Q1, 10.9% in 2026-Q3; lowest 10.3% in 2026-Q2, highest 13.6% in 2025-Q3 and 2026-Q1. Other banks: 9.6% in 2025-Q1, 13.0% in 2026-Q3; lowest 9.6% in 2025-Q1, highest 13.0% in 2026-Q3.
+Bar chart splitting Nubank’s yearly revenue growth into customers and revenue per customer. Year to Q3 2023: customers 25.1, per customer 16.9 log points. Year to Q3 2026: customers 11.9, per customer 15.5. More active customers: Q3 2022–Q3 23 25.1; Q3 2023–Q3 24 21.7; Q3 2024–Q3 25 14.4; Q3 2025–Q3 26 11.9. More revenue per customer: Q3 2022–Q3 23 16.9; Q3 2023–Q3 24 23.0; Q3 2024–Q3 25 18.7; Q3 2025–Q3 26 15.5.
+Line chart of the share of personal-loan balances (not linked to payroll) overdue 15 days or more. Nubank: 9.3 per cent in March 2025, 12.3 in March 2026, 8.4 in June 2026, 8.7 in September 2026. Other banks: 4.2, 5.5, 6.0, 6.9. Nubank: 9.3% in 2025-Q1, 8.7% in 2026-Q3; lowest 8.4% in 2026-Q2, highest 12.3% in 2026-Q1. Other banks: 4.2% in 2025-Q1, 6.9% in 2026-Q3; lowest 4.2% in 2025-Q1, highest 6.9% in 2026-Q3.
+Bar chart of the gap between Nubank’s group books and the central bank’s Brazilian household books. Cards: 7.6 billion reais in March 2025, 9.9 in March 2026, 18.2 in June 2026 and 20.5 in September 2026. Loans: −0.6 in March 2026 and 2.7 in June 2026. Cards: Mar 25 R$7.6bn; Jun 25 R$6.8bn; Sep 25 R$8.0bn; Dec 25 R$9.6bn; Mar 26 R$9.9bn; Jun 26 R$18.2bn; Sep 26 R$20.5bn. Loans: Mar 25 −R$0.1bn; Jun 25 −R$0.8bn; Sep 25 −R$0.5bn; Dec 25 −R$0.5bn; Mar 26 −R$0.6bn; Jun 26 R$2.7bn; Sep 26 R$2.0bn.
+Line chart of 90-day arrears from 2020 to 2026: Nubank’s group ratio rose from 6.7 per cent in Q3 2025 to 7.3 per cent in Q3 2026; Brazilian banks’ card arrears from 9.09 to 10.06 per cent and personal-loan arrears from 8.78 to 11.05 per cent over the same year. Nubank group: 5.00% in 2020-Q1, 7.30% in 2026-Q3; lowest 2.80% in 2021-Q2, highest 7.30% in 2026-Q3. Brazil banks, cards: 6.63% in 2020-Q1, 10.06% in 2026-Q3; lowest 3.89% in 2021-Q1, highest 10.06% in 2026-Q3. Brazil banks, personal loans: 8.39% in 2020-Q1, 11.05% in 2026-Q3; lowest 5.13% in 2021-Q3, highest 11.05% in 2026-Q3.

@@ -1,0 +1,21 @@
+half_year,table,item,label_as_printed,unit,value
+2025-H2,CR2,problem_assets_start,Valor das exposições classificadas como ativos problemáticos ao final do período anterior,R$ thousand,22257500.0
+2025-H2,CR2,became_problem_assets,Valor das exposições que passaram a ser classificadas como ativos problemáticos no período corrente,R$ thousand,15209958.0
+2025-H2,CR2,ceased_problem_assets,Valor das exposições que deixaram de ser caracterizadas como ativos problemáticos no período corrente,R$ thousand,-521011.0
+2025-H2,CR2,written_off,Valor da baixa contábil por prejuízo,R$ thousand,-9609467.0
+2025-H2,CR2,other_adjustments,Outros ajustes,R$ thousand,1044.0
+2025-H2,CR2,problem_assets_end,Valor das exposições classificadas como ativos problemáticos no final do período corrente (1+2+3+4+5),R$ thousand,27338024.0
+2025-H2,SEC1,row_1,"Varejo (total), das quais:",R$,retained=0.0;sponsor=0.0;investor=0.0
+2025-H2,SEC1,row_3,cartão de crédito,R$,retained=0.0;sponsor=0.0;investor=0.0
+2025-H2,SEC1,row_4,outras,R$,retained=0.0;sponsor=0.0;investor=242371827.0
+2025-H2,SEC1,row_6,"Atacado (total), das quais:",R$,retained=0.0;sponsor=0.0;investor=0.0
+2026-H1,CR2,problem_assets_start,Valor das exposições classificadas como ativos problemáticos ao final do período anterior,R$ thousand,27338024.0
+2026-H1,CR2,became_problem_assets,Valor das exposições que passaram a ser classificadas como ativos problemáticos no período corrente,R$ thousand,12915361.0
+2026-H1,CR2,ceased_problem_assets,Valor das exposições que deixaram de ser caracterizadas como ativos problemáticos no período corrente,R$ thousand,-1584012.0
+2026-H1,CR2,written_off,Valor da baixa contábil por prejuízo,R$ thousand,-14622045.0
+2026-H1,CR2,other_adjustments,Outros ajustes,R$ thousand,1819.0
+2026-H1,CR2,problem_assets_end,Valor das exposições classificadas como ativos problemáticos no final do período corrente (1+2+3+4+5),R$ thousand,24049147.0
+2026-H1,SEC1,row_1,"Varejo (total), das quais:",R$,retained=0.0;sponsor=0.0;investor=0.0
+2026-H1,SEC1,row_3,cartão de crédito,R$,retained=0.0;sponsor=0.0;investor=0.0
+2026-H1,SEC1,row_4,outras,R$,retained=0.0;sponsor=0.0;investor=691188587.0
+2026-H1,SEC1,row_6,"Atacado (total), das quais:",R$,retained=0.0;sponsor=0.0;investor=0.0
