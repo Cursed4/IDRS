@@ -1,0 +1,12 @@
+span,fixed_investment_constant_prices_growth_pct,imports_constant_prices_growth_pct,fitted_line_pct,miss_pct,miss_line_refitted_without_overlapping_spans_pct,verdict_in_sample,verdict_refitted
+2013-2015,8.550,2.272,-4.517,6.789,7.799,pass,fail
+2014-2016,8.173,-3.433,-4.995,1.562,2.995,pass,pass
+2015-2017,13.588,5.365,1.860,3.505,7.722,pass,fail
+2016-2018,17.725,10.863,7.096,3.767,4.816,pass,pass
+2017-2019,15.509,-2.775,4.291,-7.066,-9.242,pass,pass
+2018-2020,7.189,-7.128,-6.240,-0.889,-0.201,pass,pass
+2019-2021,8.748,3.974,-4.266,8.240,8.539,fail,fail
+2020-2022,10.323,-7.710,-2.272,-5.438,-6.503,pass,pass
+2021-2023,6.359,-19.033,-7.289,-11.744,-15.934,pass,pass
+2022-2024,6.400,-11.508,-7.238,-4.270,-7.053,pass,pass
+2023-2025,3.038,-5.949,-11.493,5.544,7.138,pass,pass
