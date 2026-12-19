@@ -581,7 +581,8 @@ V2["resid_sd"] = fmt(math.sqrt(sum((c - (b[0] + b[1] * i + b[2] * l)) ** 2 for c
 rows = []
 for y, ch, imp in hist:
     rows.append([y, f"{ch:.2f}", f"{HX[y]:.2f}"])
-write("chart_years.csv", ["year", "within_industry_margin_change_pp", "without_energy_contribution_pp"], rows)
+# v6: chart dropped
+# write("chart_years.csv", ["year", "within_industry_margin_change_pp", "without_energy_contribution_pp"], rows)
 V["tx_min_year"] = str(min(HX, key=HX.get))
 V["tx_min"] = fmt(rnd(min(HX.values()), 2), 2, plus=True)
 V["tx_max_year"] = str(max(HX, key=HX.get))
@@ -942,6 +943,125 @@ c23 = within("EA20", 2022, 2023, wy=2022)
 V["noDL_22_23"] = fmt(rnd(sum(c23.values()) - c23["D"] - c23["L"], 2), 2, plus=True)
 V["va_out_2019"] = fmt(rnd(100 - SH[2019]["inputs"], 2), 2)
 V["d_taxes_2019_2022_abs"] = V["d_taxes_2019_2022"].lstrip("+\u2212")
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+# ---------------------------------------------------------------- 18. v6: the split of value added against the cycle
+# PRE[y]: actual yearly change in the margin on sales within industries BEFORE other taxes less subsidies on
+# production, less the constant-split benchmark (each industry keeps last year's profit share of value added).
+# It is the within-industry change in profits' share of value added, expressed in points of output.
+# Regressed on the same year's import-deflator change and real GDP growth (annual, sum of four quarters).
+def _gdp_growth(y, nq=4):
+    qs = [f"{y}-Q{k}" for k in range(1, nq + 1)]
+    ps = [f"{y - 1}-Q{k}" for k in range(1, nq + 1)]
+    return (sum(CLV("B1GQ")[q] for q in qs) / sum(CLV("B1GQ")[q] for q in ps) - 1) * 100
+
+
+PRE = {}
+for y, ch, imp in hist:
+    PRE[y] = wchange(y - 1, y, wy=y - 1, pre=True) - null_change(y, pre=True)
+GROW = {y: _gdp_growth(y) for y in PRE}
+IMP = {y: imp for y, _, imp in hist}
+YRS = sorted(PRE)
+bg, seg, ng = ols([PRE[y] for y in YRS], [(IMP[y], GROW[y]) for y in YRS])
+FIT = {y: bg[0] + bg[1] * IMP[y] + bg[2] * GROW[y] for y in YRS}
+sg = math.sqrt(sum((PRE[y] - FIT[y]) ** 2 for y in YRS) / (ng - 3))
+bi, sei, _ = ols([PRE[y] for y in YRS], [(IMP[y],) for y in YRS])
+EXY = [y for y in YRS if y not in (2020, 2021, 2022, 2023)]
+bx, sex, nx = ols([PRE[y] for y in EXY], [(IMP[y], GROW[y]) for y in EXY])
+bh_, seh_, _ = ols([RES[y] for y in YRS], [(IMP[y], GROW[y]) for y in YRS])
+V["g_n"], V["g_first"], V["g_ex_n"] = str(ng), str(YRS[0]), str(nx)
+V["g_b_imp10"], V["g_se_imp10"] = fmt(bg[1] * 10, 2, plus=True), fmt(seg[1] * 10, 2)
+V["g_b_gdp"], V["g_se_gdp"] = fmt(bg[2], 2, plus=True), fmt(seg[2], 2)
+V["g_const"] = fmt(bg[0], 2, plus=True)
+V["g_s"] = fmt(sg, 2)
+V["i_b_imp10"], V["i_se_imp10"] = fmt(bi[1] * 10, 2, plus=True), fmt(sei[1] * 10, 2)
+V["gx_b_imp10"], V["gx_se_imp10"] = fmt(bx[1] * 10, 2, plus=True), fmt(sex[1] * 10, 2)
+V["gx_b_gdp"], V["gx_se_gdp"] = fmt(bx[2], 2, plus=True), fmt(sex[2], 2)
+V["gh_b_imp10"], V["gh_se_imp10"] = fmt(bh_[1] * 10, 2, plus=True), fmt(seh_[1] * 10, 2)
+V["gh_b_gdp"], V["gh_se_gdp"] = fmt(bh_[2], 2, plus=True), fmt(seh_[2], 2)
+# displayed (rounded) yearly values; every sum on the page is a sum of these
+rP = {y: rnd(PRE[y], 2) for y in YRS}
+rF = {y: rnd(FIT[y], 2) for y in YRS}
+rH = {y: rnd(RES[y], 2) for y in YRS}
+rows = []
+cP = cF = cH = 0.0
+CUM = {}
+for y in YRS:
+    if y >= 2020:
+        cP, cF, cH = cP + rP[y], cF + rF[y], cH + rH[y]
+    CUM[y] = (rnd(cP, 2), rnd(cF, 2), rnd(cH, 2))
+    rows.append([y, f"{rP[y]:.2f}", f"{rF[y]:.2f}", f"{rP[y] - rF[y]:.2f}", f"{rH[y]:.2f}", f"{rnd(GROW[y], 2):.2f}",
+                 f"{rnd(IMP[y], 2):.2f}", "" if y < 2020 else f"{CUM[y][0]:.2f}", "" if y < 2020 else f"{CUM[y][1]:.2f}",
+                 "" if y < 2020 else f"{CUM[y][2]:.2f}"])
+write("table_split_cycle.csv", ["year", "profit_share_change_before_subsidies_pp_of_output",
+                                "predicted_from_growth_and_import_prices_pp", "unexplained_pp",
+                                "profit_share_change_after_subsidies_pp_of_output", "real_gdp_growth_pct",
+                                "import_deflator_change_pct", "cumulative_since_2019_before_subsidies_pp",
+                                "cumulative_since_2019_predicted_pp", "cumulative_since_2019_after_subsidies_pp"], rows)
+write("chart_split.csv", ["year", "actual_pp", "predicted_pp"],
+      [[y, f"{rP[y]:.2f}", f"{rF[y]:.2f}"] for y in YRS])
+for y in range(2019, 2026):
+    V[f"p_{y}"] = fmt(rP[y], 2, plus=True)
+    V[f"f_{y}"] = fmt(rF[y], 2, plus=True)
+    V[f"u_{y}"] = fmt(rnd(rP[y] - rF[y], 2), 2, plus=True)
+    V[f"h_{y}"] = fmt(rH[y], 2, plus=True)
+    V[f"gr_{y}"] = fmt(rnd(GROW[y], 2), 2, plus=True)
+    if y >= 2020:
+        V[f"cp_{y}"] = fmt(CUM[y][0], 2, plus=True)
+        V[f"cf_{y}"] = fmt(CUM[y][1], 2, plus=True)
+        V[f"ch_{y}"] = fmt(CUM[y][2], 2, plus=True)
+        V[f"cu_{y}"] = fmt(rnd(CUM[y][0] - CUM[y][1], 2), 2, plus=True)
+# two-year sums of the displayed yearly values
+two = {y: rnd(rP[y - 1] + rP[y], 2) for y in YRS if y - 1 in rP}
+V["two_2122"] = fmt(two[2022], 2, plus=True)
+_rank = sorted(two, key=lambda k: -two[k])
+V["two_2122_rank"] = str(_rank.index(2022) + 1)
+_other = [k for k in _rank if k not in (2021, 2022, 2023)]
+V["two_next"] = fmt(two[_other[0]], 2, plus=True)
+V["two_next_years"] = f"{_other[0] - 1}\u2013{str(_other[0])[2:]}"
+V["two_u_2122"] = fmt(rnd(rP[2021] - rF[2021] + rP[2022] - rF[2022], 2), 2, plus=True)
+V["u_sd_n_2022"] = fmt(rnd(rP[2022] - rF[2022], 2) / sg, 1)
+V["n_u_ge_021"] = str(sum(1 for y in YRS if rnd(rP[y] - rF[y], 2) >= rnd(rP[2022] - rF[2022], 2)))
+V["u_max_year"] = str(max(YRS, key=lambda y: rP[y] - rF[y]))
+_u22 = rnd(rP[2022] - rF[2022], 2)
+_ge = [y for y in YRS if rnd(rP[y] - rF[y], 2) >= _u22 and y != 2022]
+V["u_ge_years"] = " and ".join(str(y) for y in _ge)
+V["u_ge_vals"] = " and ".join(fmt(rnd(rP[y] - rF[y], 2), 2, plus=True) for y in _ge)
+V["u_neg_2425"] = fmt(rnd(rP[2024] - rF[2024] + rP[2025] - rF[2025], 2), 2, plus=True)
+V["p_2324"] = fmt(rnd(rP[2023] + rP[2024] + rP[2025], 2), 2, plus=True)
+V["g_ex_first"] = str(EXY[0])
+for _y in (2021, 2022):
+    V[f"gr_{_y}_n"] = fmt(rnd(GROW[_y], 2), 2)
+V["hist_2022_abs"] = V["hist_2022"].lstrip("+\u2212")
+V["u_max"] = fmt(rnd(max(rP[y] - rF[y] for y in YRS), 2), 2, plus=True)
+# 2026: first three quarters
+g26 = _gdp_growth(2026, 3)
+V["gr_2026_ytd"] = fmt(rnd(g26, 2), 2)
+p26 = bg[0] + bg[1] * imp26 + bg[2] * g26
+V["g_pred_2026"] = fmt(rnd(p26, 2), 2, plus=True)
+T6 = 0.30
+V["t6"] = fmt(T6, 2)
+V["t6_fa_pct"] = fmt(100 * 0.5 * math.erfc((T6 - p26) / sg / math.sqrt(2)), 0)
+_m2122 = (rP[2021] + rP[2022]) / 2
+V["m2122"] = fmt(rnd(_m2122, 3), 3, plus=True)
+V["t6_power_pct"] = fmt(100 * 0.5 * math.erfc((T6 - _m2122) / sg / math.sqrt(2)), 0)
+V["t6_n_hist"] = str(sum(1 for y in YRS if rP[y] >= T6))
+V["t6_years_hist"] = ", ".join(str(y) for y in YRS if rP[y] >= T6)
+V["t6_n_hist_u"] = str(sum(1 for y in YRS if rnd(rP[y] - rF[y], 2) >= T6))
+# quarterly: profits' share of factor income (gross operating surplus and mixed income over itself plus pay)
+rows = []
+for y in range(2019, 2027):
+    qs = [f"{y}-Q{k}" for k in range(1, 4)]
+    pi = sum(CP("B2A3G")[q] for q in qs)
+    d1 = sum(CP("D1")[q] for q in qs)
+    rows.append([y, f"{rnd(pi / (pi + d1) * 100, 2):.2f}"])
+    V[f"qs_{y}"] = fmt(rnd(pi / (pi + d1) * 100, 2), 2)
+write("table_factor_shares_q1_q3.csv", ["year", "profits_share_of_pay_plus_profits_q1_to_q3_pct"], rows)
+V["qs_d_19_22"] = fmt(float(V["qs_2022"]) - float(V["qs_2019"]), 2, plus=True)
+V["qs_d_19_26"] = fmt(float(V["qs_2026"]) - float(V["qs_2019"]), 2, plus=True)
+V["qs_d_25_26"] = fmt(float(V["qs_2026"]) - float(V["qs_2025"]), 2, plus=True)
+V["eur_bn_two_2122"] = f"{rnd(float(V['eur_bn_per_point_2022'].replace(',', '')) * two[2022], 0):,.0f}"
+V["eur_bn_cu_2022"] = f"{rnd(float(V['eur_bn_per_point_2022'].replace(',', '')) * rnd(CUM[2022][0] - CUM[2022][1], 2), 0):,.0f}"
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 # every value on the page (only keys the page uses), for readers of the data page

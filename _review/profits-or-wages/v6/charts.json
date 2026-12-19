@@ -1,0 +1,247 @@
+{
+ "lead": "lead",
+ "charts": [
+  {
+   "id": "lead",
+   "type": "line",
+   "title": "Profits took {{v:two_2122}} points of output more of value added in 2021–22 than a constant split implies; growth and import prices predict all but {{v:two_u_2122}}, and by 2025 the gain had gone",
+   "sub": "Yearly gain in profits’ share of value added within the euro area’s 20 industries, before production subsidies and taxes, in points of output: actual (margin change less the change if each industry had kept last year’s split of value added) and predicted from that year’s real GDP growth and import-price change (least squares, 2000–2025). Annual, 2000 to 2025, current prices.",
+   "source": "Eurostat, national accounts by industry (nama_10_a64: P1, P2, B1G, D1) and quarterly national accounts (namq_10_gdp: B1GQ, P7), 20 euro countries; IDRS calculations. Read 19 Dec 2026.",
+   "alt": "Line chart of the yearly gain in profits’ share of euro-area value added within industries, actual and predicted from growth and import prices, 2000 to 2025.",
+   "file": "chart_split.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "actual_pp",
+     "name": "Actual"
+    },
+    {
+     "col": "predicted_pp",
+     "name": "Predicted from growth and import prices"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0,
+   "labels": [
+    {
+     "x": "2020",
+     "s": 0,
+     "below": true
+    },
+    {
+     "x": "2021",
+     "s": 0,
+     "dx": -6,
+     "anchor": "end"
+    },
+    {
+     "x": "2022",
+     "s": 0,
+     "dx": 6,
+     "anchor": "start"
+    }
+   ]
+  },
+  {
+   "id": "shares",
+   "type": "line",
+   "title": "Margins on sales did not widen while costs rose: from 2019 to 2022 dearer inputs took {{v:d_inputs_2019_2022_abs}} points more of sales, labour’s share gave up {{v:d_labour_2019_2022_abs}} and profits’ {{v:d_profits_2019_2022_abs}}",
+   "sub": "Change since 2019 in each part’s share of the euro area’s output (sales at basic prices), percentage points: compensation of employees (labour), profits (gross operating surplus and mixed income) and intermediate inputs. The fourth part, other taxes less subsidies on production, is not drawn. Annual, 2010 to 2025, current prices, 20 euro countries.",
+   "source": "Eurostat, national accounts by industry (nama_10_a64: P1, P2, D1, D29X39, B1G), sum of NACE sections A to T; IDRS calculations. Read 19 Dec 2026.",
+   "alt": "Line chart of the change since 2019 in the shares of labour, profits and inputs in euro-area output, 2010 to 2025.",
+   "file": "chart_lead_shares.csv",
+   "x": "year",
+   "series": [
+    {
+     "col": "labour_pp",
+     "name": "Labour"
+    },
+    {
+     "col": "profits_pp",
+     "name": "Profits"
+    },
+    {
+     "col": "inputs_pp",
+     "name": "Inputs"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0,
+   "bands": [
+    {
+     "from": "2019",
+     "to": "2022",
+     "figLabel": "inputs",
+     "fig": "{{v:d_inputs_2019_2022}} pts",
+     "label": "2019 to 2022"
+    }
+   ]
+  },
+  {
+   "id": "industries",
+   "type": "bar",
+   "title": "Margins narrowed or held in most industries to 2022, then widened in 2023, mostly in energy, real estate and manufacturing",
+   "sub": "Each industry’s contribution to the change in the euro area’s margin on sales (profits after production subsidies and taxes, as a share of output), percentage points, with industries’ shares of output held at the starting year’s values: 2019 to 2022 (2019 weights) and 2022 to 2023 (2022 weights). Rounded so that they add up to the totals, {{v:within_19_22}} and {{v:within_22_23}}. The {{v:small_n}} industries with no contribution of 0.045 points or more are summed (listed in the source note).",
+   "source": "Eurostat, national accounts by industry (nama_10_a64), current prices, 20 euro countries; IDRS calculations. Read 19 Dec 2026. Summed as “other”: {{v:small_names}}.",
+   "alt": "Bar chart of each industry’s contribution to the change in the euro-area margin on sales, 2019 to 2022 and 2022 to 2023.",
+   "file": "chart_industries.csv",
+   "x": "industry",
+   "xm": "short",
+   "series": [
+    {
+     "col": "2019_to_2022_pp_2019_weights",
+     "name": "2019 to 2022"
+    },
+    {
+     "col": "2022_to_2023_pp_2022_weights",
+     "name": "2022 to 2023"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   }
+  },
+  {
+   "id": "deflator",
+   "type": "line",
+   "title": "Counted per unit of real GDP, profits supplied about half the rise in domestic prices in 2022 and 2023, and in the third quarter of 2026",
+   "sub": "The euro area’s GDP deflator, % change on a year earlier, and the contributions of profits (gross operating surplus and mixed income) and of labour costs (compensation of employees), percentage points, each per unit of real GDP. The third part, taxes less subsidies on production and imports, is not drawn ({{v:q_taxes_2026Q3}} in {{v:lastq}}); with it the parts add up to the deflator’s change. Quarterly, seasonally adjusted, 2019 Q1 to {{v:lastq}}.",
+   "source": "Eurostat, quarterly national accounts (namq_10_gdp: B1GQ, D1, B2A3G, D2X3; current prices and chain-linked volumes, SCA), euro area (EA20); IDRS calculations. Read 19 Dec 2026.",
+   "alt": "Line chart of the euro-area GDP deflator’s yearly change and the contributions of profits and labour costs, 2019 to 2026.",
+   "file": "chart_deflator.csv",
+   "x": "quarter",
+   "series": [
+    {
+     "col": "labour_costs_pp",
+     "name": "Labour costs"
+    },
+    {
+     "col": "profits_pp",
+     "name": "Profits"
+    },
+    {
+     "col": "gdp_deflator_pct",
+     "name": "GDP deflator"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": ""
+   },
+   "ybase": 0
+  }
+ ],
+ "spark": {
+  "file": "chart_split.csv",
+  "x": "year",
+  "col": "actual_pp",
+  "name": "Profits’ yearly gain in value added, before subsidies, pts of output",
+  "fmt": {
+   "dec": 2,
+   "suffix": "",
+   "plus": true
+  }
+ },
+ "datasets": [
+  {
+   "file": "table_split_cycle.csv",
+   "label": "Profits’ gain on a constant split of value added, predicted from growth and import prices, cumulative since 2019",
+   "note": "annual, 2000 to 2025, CSV"
+  },
+  {
+   "file": "chart_split.csv",
+   "label": "Actual and predicted gain (lead chart)",
+   "note": "annual, 2000 to 2025, CSV"
+  },
+  {
+   "file": "table_shares.csv",
+   "label": "Shares of euro-area output and value added: inputs, labour, taxes, profits",
+   "note": "annual, 1999 to 2025, CSV"
+  },
+  {
+   "file": "chart_lead_shares.csv",
+   "label": "Change in shares of output since 2019 (lead chart)",
+   "note": "annual, 2010 to 2025, CSV"
+  },
+  {
+   "file": "chart_deflator.csv",
+   "label": "Contributions to the GDP deflator, import and consumption deflators, real GDP",
+   "note": "quarterly, 2019 to 2026, CSV"
+  },
+  {
+   "file": "table_deflator_annual.csv",
+   "label": "Contributions to the GDP deflator, annual",
+   "note": "2000 to 2025, CSV"
+  },
+  {
+   "file": "table_unit_costs.csv",
+   "label": "Unit labour costs, unit profits and unit taxes, annual growth",
+   "note": "2000 to 2025, CSV"
+  },
+  {
+   "file": "table_measures.csv",
+   "label": "Margin changes under 18 measures (subsidies, depreciation, self-employed pay, industries)",
+   "note": "2019 to 2022, 2023, 2025, CSV"
+  },
+  {
+   "file": "chart_benchmark.csv",
+   "label": "Profits’ share of value added: actual and at constant 2019 margins",
+   "note": "2010 to 2025, CSV"
+  },
+  {
+   "file": "table_industries.csv",
+   "label": "Margins on sales by industry and contributions to the change",
+   "note": "20 sections, CSV"
+  },
+  {
+   "file": "chart_industries.csv",
+   "label": "Industry contributions (chart)",
+   "note": "CSV"
+  },
+  {
+   "file": "table_test.csv",
+   "label": "Yearly margin change and import-price change",
+   "note": "2000 to 2025, CSV"
+  },
+  {
+   "file": "table_countries.csv",
+   "label": "Germany, France, Italy, Spain, the Netherlands: margins and shares",
+   "note": "2019 to 2025, CSV"
+  },
+  {
+   "file": "chart_countries.csv",
+   "label": "Change in margin on sales and in profit share, by country, 2019 to 2022",
+   "note": "CSV"
+  },
+  {
+   "file": "table_values.csv",
+   "label": "Every figure quoted on the page",
+   "note": "key and value, CSV"
+  },
+  {
+   "file": "table_robustness.csv",
+   "label": "Margin change to 2022, 2023 and 2025 from base years 2010 to 2019",
+   "note": "CSV"
+  },
+  {
+   "file": "table_constant_split.csv",
+   "label": "Yearly margin change and the constant-split benchmark, after and before subsidies",
+   "note": "2000 to 2025, CSV"
+  },
+  {
+   "file": "table_factor_shares_q1_q3.csv",
+   "label": "Profits’ share of pay plus profits, first three quarters",
+   "note": "2019 to 2026, CSV"
+  }
+ ]
+}
