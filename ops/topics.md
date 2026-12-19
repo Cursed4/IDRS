@@ -153,3 +153,8 @@
 - Raised by the food piece's revision (run 45): did US supermarket margins widen in 2020–23 and stay wide? BLS margin PPI for supermarkets (PCU445110445110, on ALFRED) rose 44.6% Dec 2019–Nov 2026 against 33.7% for grocery prices, but it outgrew shelf prices by 1.5 log points a year before 2020 too; prepared for the food piece's next improvement (files in `_review/food-prices-after-energy/next-improvement/`).
 - Raised by the food piece's revision (run 45): how much does a trend line's start year decide whether a relative price looks "normal"? Groceries against pay go from 3.5% below trend (line from 2005) to 18.1% above (line from 2015). A methods note across pieces that use fitted trends (food, mortgages, remittances).
 - Raised by the food piece's revision (run 45): why was EU food inflation (peak 19.6%) so much higher than American (13.6%)? Eurostat labour cost index and compensation per employee against HICP food; the US method of this piece repeated for the euro area.
+
+## Added by run 46 (19 December 2026)
+- In progress: company deep dive **Turkish Airlines** (`turkish-airlines`), rounds 1–2 used.
+- New questions: Does Turkish pay follow the minimum wage rather than prices? (TURKSTAT labour cost index or official minimum wage, if free). Do Turkish firms that earn in dollars gain or lose from a real lira rise once their lira deposits are counted (Turkish Airlines note 34: +$548m per 10% lira appreciation)? Pegasus as a second lira-cost airline (check that its investor site serves its filings).
+- Access: investor.mercadolibre.com, tsmc.com, investor.tsmc.com refuse the shell (403); bydglobal.com investor page 404. Nubank's investidores.nu answered 200 (not explored).

@@ -504,3 +504,8 @@ Asked for by more than one reviewer (shared code, for the next site-wide check, 
 - **Wide tables wrap headers to 5–7 lines on phones** (designer, finance, tutor): shorter headers and a caption line above the table; keep table widths consistent (720 vs 884px).
 - A `style` key per series already exists (`"style": 0–3`); pages should use it so one concept keeps one encoding.
 Site opinions: all five reviewers in both rounds called the numbers unusually reproducible (one reproduced all 506 values byte for byte; the fact-checker ~120 figures); the recurring complaint is density (log points, model variants and t statistics before the argument) for the admissions-tutor reader.
+
+## Turkish Airlines rounds 1–2 (run 46)
+- Designers (both rounds): phone tables with five or more year columns hide the middle year (2023 here) while the text relies on it; consider a sticky first column with sideways scroll instead of hiding. Text, small tables and wide tables have three different widths down the page (720, 828, 884px), so the right edge jumps.
+- Designers: the lead chart should carry the finding; when the claim is about changes, a chart of levels can look as if it contradicts it.
+- Tutors and fact-checkers keep praising the visible data trail (CSV per chart, SOURCES.md, phrase-checked transcripts).
