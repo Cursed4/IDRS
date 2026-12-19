@@ -3,38 +3,27 @@
  "charts": [
   {
    "id": "lead",
-   "type": "line",
-   "title": "Turkish Airlines' real pay in lira rose in {{v:n_real_up}} of {{v:n_years}} years whatever the lira did, so its dollar pay followed the currency",
-   "sub": "Index, 2019 = 100, yearly averages, 2012 to 2025. Real lira pay: personnel expenses per average employee in lira, deflated by Turkish consumer prices. Lira, real: the lira's real exchange rate against the dollar (Turkish over US consumer prices, divided by lira per dollar); up means a dearer lira. Dollar pay: personnel expenses per average employee in dollars. Shaded: 2020 to 2022, pandemic pay agreements and catch-up.",
-   "source": "Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 (expenses by nature; average employees); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
-   "alt": "Line chart of three indices, 2019 = 100, from 2012 to 2025. Real lira pay rises from {{v:realix_2012}} in 2012 to 100 in 2019, drops in 2020 and stands at {{v:realix_2022}} in 2022 and {{v:realix_2025}} in 2025. The lira's real rate falls from {{v:rerix_2012}} in 2012 to 100 in 2019 and {{v:rerix_2022}} in 2022, then rises to {{v:rerix_2025}} in 2025. Dollar pay per employee goes from {{v:payidx_2012}} in 2012 to 100 in 2019, {{v:payidx_2022}} in 2022 and {{v:payidx_2025}} in 2025.",
+   "type": "bar",
+   "title": "Before 2020 real lira pay rose most after the lira's steepest real falls; after its real rises of 2023 to 2025 it still rose, by {{v:act_sum_abs}} log points in all",
+   "sub": "Log points. For each period: the change in the lira's real exchange rate against the dollar in the year before (up means a dearer lira), and the change in real lira pay per employee (personnel expenses per average employee in lira, deflated by Turkish consumer prices). Yearly averages, 2013 to 2019 and 2023 to 2025; 9M 2026 is the first nine months on a year earlier, set against 2025's real change. 2020 to 2022 left out (pandemic pay agreements; in the table below).",
+   "source": "Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 and interim statements to 30 September 2026 (personnel expenses, average employees); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
+   "alt": "Paired bar chart for 2013 to 2019, 2023, 2024, 2025 and the first nine months of 2026. In 2013 to 2019 the lira's real change the year before was negative in every year, from {{v:xs_max}} to {{v:xs_min}}, and real lira pay rose most in 2016, 2018 and 2019 ({{v:dreal_2016}}, {{v:dreal_2018}}, {{v:dreal_2019}}), the years after the three steepest real falls. In 2023 real pay rose {{v:dreal_2023}} after a real fall of {{v:o_x_2023}} in 2022. After real rises of {{v:o_x_2024}} in 2023, {{v:o_x_2025}} in 2024 and {{v:o_x_m2026}} in 2025, real lira pay changed {{v:o_a_2024}} in 2024, {{v:o_a_2025}} in 2025 and {{v:o_a_m2026}} in the first nine months of 2026, {{v:act_sum}} in all.",
    "file": "chart_lead.csv",
-   "x": "year",
+   "x": "period",
    "series": [
     {
-     "col": "real_lira_pay_per_employee_2019_100",
+     "col": "lira_real_change_previous_year_logpts",
+     "name": "Lira, real, year before"
+    },
+    {
+     "col": "real_lira_pay_per_employee_change_logpts",
      "name": "Real lira pay"
-    },
-    {
-     "col": "lira_real_rate_vs_usd_2019_100",
-     "name": "Lira, real"
-    },
-    {
-     "col": "dollar_pay_per_employee_2019_100",
-     "name": "Dollar pay"
     }
    ],
    "yfmt": {
-    "dec": 0
-   },
-   "ybase": 100,
-   "bands": [
-    {
-     "from": "2020",
-     "to": "2022",
-     "label": "Pandemic pay agreements and catch-up"
-    }
-   ]
+    "dec": 1,
+    "plus": true
+   }
   },
   {
    "id": "shares",
@@ -68,7 +57,7 @@
   {
    "id": "bridge",
    "type": "bar",
-   "title": "From 2022 to 2025 pay took {{v:br1_personnel}} points of revenue and cheaper fuel gave back {{v:br1_fuel}}; in 2026 fuel took {{v:br2_fuel}}",
+   "title": "From 2022 to 2025 pay took {{v:br1_personnel}} points of revenue and cheaper fuel offset {{v:br1_fuel_abs}}; in the first nine months of 2026 fuel took {{v:br2_fuel}}",
    "sub": "Change in each cost as a share of revenue, and in the net operating margin, percentage points, computed from the rounded shares in the table above: fiscal 2022 to 2025, and the first nine months of 2025 to those of 2026. A cost share that rises lowers the margin.",
    "source": "Turkish Airlines, consolidated US$ IFRS financial statements for 2022 and 2025 and interim statements to 30 September 2026 (expenses by nature). Fetched 19 Dec 2026.",
    "alt": "Bar chart of changes in cost shares of revenue. From 2022 to 2025: pay {{v:br1_personnel}} points, fuel {{v:br1_fuel}}, other costs {{v:br1_other}}, operating margin {{v:br1_margin}}. From the first nine months of 2025 to those of 2026: pay {{v:br2_personnel}}, fuel {{v:br2_fuel}}, other costs {{v:br2_other}}, margin {{v:br2_margin}}.",
@@ -136,9 +125,14 @@
    "note": "2013 to 2025, CSV"
   },
   {
+   "file": "table_out_of_sample.csv",
+   "label": "The pre-2020 pattern against 2020 to 2026",
+   "note": "CSV"
+  },
+  {
    "file": "chart_lead.csv",
-   "label": "Lead chart: pay and the real lira, indices",
-   "note": "2012 to 2025, CSV"
+   "label": "Lead chart: the lira's real change and real lira pay",
+   "note": "2013 to 9M 2026, CSV"
   },
   {
    "file": "chart_shares.csv",
@@ -213,6 +207,16 @@
   {
    "file": "raw_2021_extra.csv",
    "label": "2021 operating profit",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_fx_sensitivity_2025.csv",
+   "label": "Currency sensitivity, 31 Dec 2025",
+   "note": "Note 34, CSV"
+  },
+  {
+   "file": "raw_cash_flow_first_reported.csv",
+   "label": "2024 operating cash flow as first reported",
    "note": "CSV"
   }
  ]

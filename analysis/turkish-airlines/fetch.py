@@ -37,6 +37,9 @@ DOCS = [
     # traffic workbooks
     "/documents/trafik/turkish-airlines-traffic-november_2026.xlsx",
     "/documents/trafik/turkish-airlines-traffic-dec_2025.xlsx",
+    "/documents/trafik/turkish-airlines-traffic-december_2023.xlsx",
+    "/documents/turkish-airlines-traffic-december_2024.xlsx",
+    "/documents/turkish-airlines-traffic-december-2022.xlsx",
 ]
 
 IMF = "https://api.imf.org/external/sdmx/2.1/data/"
@@ -53,6 +56,12 @@ def curl(url, out, accept=None):
     r = subprocess.run(cmd)
     return r.returncode == 0
 
+# market value inputs: Borsa Istanbul equity market daily bulletin (session 1) and the CBRT's indicative rates, 18 December 2026
+OTHER = {
+    "thb202612181.zip": "https://www.borsaistanbul.com/data/thb/2026/12/thb202612181.zip",
+    "tcmb_18122026.xml": "https://www.tcmb.gov.tr/kurlar/202612/18122026.xml",
+}
+
 def main():
     only_macro = "--macro" in sys.argv
     if not only_macro:
@@ -61,7 +70,14 @@ def main():
             if os.path.exists(out) and os.path.getsize(out) > 1000:
                 continue
             ok = curl(B + d, out)
+            if ok and d.endswith((".xlsx", ".pdf")) and open(out, "rb").read(5) in (b"<!DOC", b"<html", b"\r\n<!D"):
+                os.remove(out); ok = False  # the site answers a missing file with an HTML page
             print(("ok  " if ok else "FAIL"), d)
+    for name, url in OTHER.items():
+        out = os.path.join(CACHE, name)
+        if os.path.exists(out) and os.path.getsize(out) > 1000:
+            continue
+        print(("ok  " if curl(url, out) else "FAIL"), name)
     for name, url in MACRO.items():
         ok = curl(url, os.path.join(CACHE, name), "application/vnd.sdmx.data+csv;version=1.0.0")
         print(("ok  " if ok else "FAIL"), name)

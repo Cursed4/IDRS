@@ -22,7 +22,8 @@
     var d = f.dec == null ? 1 : f.dec;
     var s = Math.abs(v).toFixed(d);
     if (f.thousands) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    return (v < 0 ? "−" : (f.plus && v > 0 ? "+" : "")) + (f.prefix || "") + s + (f.suffix || "");
+    var z = +s.replace(/,/g, "") === 0;   /* a value that rounds to zero carries no sign ("0", not "−0") */
+    return (v < 0 && !z ? "−" : (f.plus && v > 0 && !z ? "+" : "")) + (f.prefix || "") + s + (f.suffix || "");
   }
   /* "2018", "2018-03", "2018-03-15", "2018-Q2" -> decimal year; otherwise null */
   function tnum(s) {

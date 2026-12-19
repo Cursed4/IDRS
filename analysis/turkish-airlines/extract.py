@@ -276,6 +276,10 @@ calls = [
     ("hedge_ratio_2027_high_pct", 20, has("For 2027 hedge ratio is still limited, about like a 15-20% levels")),
     ("hedging_gain_9m_usd_m", 180, has("bringing the total to $180 million for the first nine")),
     ("q4_ebitdar_margin_answer_low_pct", 6, has("The EBITDAR margin will be around 6-")),
+    ("efficiency_2027_28_low_usd_m", 300, has("with a combined annual contribution of 300 to 350 million US dollars")),
+    ("efficiency_2027_28_high_usd_m", 350, has("with a combined annual contribution of 300 to 350 million US dollars")),
+    ("pay_steps", 1, has("encouraging early retirement, adjusting the work hours and overtime compensation scheme")),
+    ("h2_salary_adjustments", 1, has("higher than expected domestic inflation and the resulting salary adjustments for the second half of the year")),
     ("budgeted_ask_share_of_exfuel_rise_pct", 40, has("roughly 40% of this increase was led by the budgeted ASK growth")),
 ]
 with open(os.path.join(OUT, "facts_earnings_call.csv"), "w", newline="") as fh:
@@ -311,3 +315,33 @@ with open(os.path.join(OUT, "raw_2021_extra.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["item", "fy2022", "fy2021", "source"])
     w.writerow(["operating profit before investment activities", num(m.group(1)), num(m.group(2)), "31_12_2022_eng_usd.pdf, statement of profit or loss"])
+
+# ---- operating cash flow for 2024 as first reported (the 2025 statements restate it)
+L = text("31_12_2024-usd-ifrs.pdf")
+line = next(l for l in L if re.match(r"\s*Net Cash (Generated )?From Operating Activities", l, re.I))
+ocf24_first = [num(g) for g in re.findall(r"\(?[\d][\d.,]*\)?", line)][0]
+with open(os.path.join(OUT, "raw_cash_flow_first_reported.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["period", "net_cash_from_operating_activities_usd_m", "source"])
+    w.writerow([2024, ocf24_first, "31_12_2024-usd-ifrs.pdf, statement of cash flows (as first reported)"])
+
+# ---- foreign-currency sensitivity, 31 December 2025 (note 34, b.4.1, page 86 of the 2025 statements)
+L = text("final-31_12_2025-usd-ifrs-rapor_mzasiz.pdf")
+k = next(i for i, l in enumerate(L) if "31 December 2025" in l and i > 0 and any("sensitivity to a 10% increase" in q for q in L[max(0, i - 25):i]))
+rows = []
+for l in L[k:k + 30]:
+    m = re.match(r"\s*(\d+)- (.+?)\s{2,}(\(?[\d,]+\)?|-)\s+(\(?[\d,]+\)?|-)\s+(\(?[\d,]+\)?|-)\s+(\(?[\d,]+\)?|-)\s*$", l)
+    if m:
+        rows.append([m.group(2).strip()] + [0 if g == "-" else num(g) for g in m.group(3, 4, 5, 6)])
+    if l.strip().startswith("TOTAL"):
+        m = re.findall(r"\(?[\d,]+\)?", l.split(")", 1)[1])
+        rows.append(["TOTAL"] + [num(g) for g in m[:4]])
+        break
+assert rows[0][0] == "TL net asset / liability" and rows[0][1] == 548 and rows[-1][0] == "TOTAL"
+with open(os.path.join(OUT, "raw_fx_sensitivity_2025.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["item", "profit_before_tax_if_currency_up_10pct_usd_m", "profit_before_tax_if_down_10pct_usd_m",
+                "equity_if_up_10pct_usd_m", "equity_if_down_10pct_usd_m", "source"])
+    for x in rows:
+        w.writerow(x + ["final-31_12_2025-usd-ifrs-rapor_mzasiz.pdf, note 34 (b.4.1), page 86: monetary items at 31 December 2025 against the US dollar"])
+print("fx sensitivity", rows[0], rows[-1], "OCF 2024 first reported", ocf24_first)
