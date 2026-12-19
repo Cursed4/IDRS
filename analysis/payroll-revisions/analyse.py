@@ -347,6 +347,16 @@ V["pre_b"] = f(100 * b0[1], 1)
 V["pre_sd"] = f(sd0)
 V["pre_pos"] = str(sum(1 for y in B0 if years[y]["samp"] > 0))
 assert sum(1 for y in B0 if years[y]["samp"] > 0) > len(B0) / 2
+B03 = [y for y in H if 2003 <= y <= 2015]
+b03, _, _, sd03 = fit(B03)
+V["b03_b"] = f(100 * b03[1], 1)
+V["b03_sd"] = f(sd03)
+res03 = {y: years[y]["samp"] - (b03[0] + b03[1] * years[y]["dF"]) for y in H}
+V["b03_2023"] = f(res03[2023], 0, True)
+V["b03_mean23_abs"] = f(abs(st.mean(r(res03[y]) for y in (2023, 2024, 2025, 2026))))
+V["b03_below"] = str(sum(1 for y in (2016, 2017, 2018, 2019, 2023, 2024, 2025, 2026) if res03[y] < 0))
+V["s2008"] = f(years[2008]["samp"], 0, True)
+V["s2009"] = f(years[2009]["samp"], 0, True)
 resid = {y: years[y]["samp"] - (b0[0] + b0[1] * years[y]["dF"]) for y in H}
 recent = [y for y in H if y >= 2016]
 assert recent == [2016, 2017, 2018, 2019, 2023, 2024, 2025, 2026]
@@ -390,7 +400,7 @@ kbest = max(ks, key=lambda k: abs(T[k][0]))
 bn, _, _, sdn = fit(H)
 random.seed(55)
 sups = []
-for i in range(2000):
+for i in range(10000):
     ysim = {y: bn[0] + bn[1] * years[y]["dF"] + random.gauss(0, sdn) for y in H}
     sups.append(max(abs(shift_t(ysim, k)[0]) for k in ks))
 sups.sort()
@@ -414,7 +424,7 @@ _, _, resn0, _ = fit(B0)
 rho_ = ac1(resn0)
 random.seed(56)
 sups2 = []
-for i in range(2000):
+for i in range(10000):
     e = random.gauss(0, sdn) / math.sqrt(1 - rho_ ** 2)
     ysim = {}
     for y in H:  # pandemic gap treated as continuous for the error process
@@ -596,6 +606,17 @@ V["pA_diff_t"] = f(bA[1] / sA[1], 1)
 nb = lambda ms: [m for m in ms if int(m[5:]) not in (11, 12)]
 V["nb_p4"] = f(st.mean(rv(m) for m in nb(P4)), 1, True)
 V["nb_p2"] = f(st.mean(rv(m) for m in nb(P2)), 1, True)
+V["tb_p4"] = f(st.mean(rv(m) for m in P4 if not touched(m)), 1, True)
+V["tb_p2"] = f(st.mean(rv(m) for m in P2 if not touched(m)), 1, True)
+# trailing 12-month average of the first two revisions at March and August 2026, and March-August 2026
+def trail12(end):
+    ms = [m for m in MM if m <= end][-12:]
+    return st.mean(rv(m) for m in ms)
+V["tr_mar26"] = f(trail12("2026-03"), 1, True)
+V["tr_aug26"] = f(trail12("2026-08"), 1, True)
+V["p_marAug26"] = f(st.mean(rv(m) for m in MM if "2026-03" <= m <= "2026-08"), 1, True)
+# shutdown cells: values the bank's table leaves blank, filled here from the vintages
+V["jul25_rev"] = f(rv("2025-07"), 0, True)
 # net revision seen in each release since 2023: the second estimate of the previous month less its first,
 # plus the third estimate of the month before that less its second
 rel = []
@@ -617,7 +638,7 @@ CY = {row[0]: row for row in cy}
 p2row = prow[1]
 wcsv("chart_lead_calendar.csv", ["label", "short", "months", "mean_two_revisions_per_month", "percent_revised_down"],
      [["2000\u201315 average", "2000\u201315 avg", p2row[2], p2row[3], p2row[4]]] +
-     [[row[1], str(row[0]) + ("*" if row[0] in (2020, 2022, 2026) else ""), row[2], row[3], row[4]] for row in cy if row[0] >= 2016])
+     [[row[1], str(row[0]), row[2], row[3], row[4]] for row in cy if row[0] >= 2016 and row[0] != 2020])
 for y in (2022, 2023, 2024, 2025, 2026):
     V["cy%d" % y] = f(CY[y][3], 1, True)
     V["cy%d_down" % y] = f(CY[y][4])

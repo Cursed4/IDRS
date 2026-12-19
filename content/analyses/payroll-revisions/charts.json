@@ -4,10 +4,10 @@
   {
    "id": "calyears",
    "type": "bar",
-   "title": "The first two revisions to US payroll growth went from +{{v:p2_mean_abs}} thousand jobs a month in 2000–15 to cuts of {{v:cy2024_abs0}} to {{v:cy2025_abs0}} thousand in 2023–25, and a cut of {{v:cy2026_abs}} in January–August 2026",
-   "sub": "Third estimate less first estimate of the monthly change in nonfarm payrolls, thousands of jobs, seasonally adjusted, average per month: 2000–15, then each calendar year. March 2020 to March 2022 left out; part years show their months (on phones, marked *).",
+   "title": "The first two revisions to US payroll growth went from +{{v:p2_mean_abs}} thousand jobs a month in 2000⁠–⁠15 to cuts of {{v:cy2024_abs0}} to {{v:cy2025_abs0}} thousand in 2023–25",
+   "sub": "Third estimate less first estimate of the monthly change in nonfarm payrolls, thousands of jobs, seasonally adjusted, average per month: 2000–15, then each calendar year. Dark: 2023–25. March 2020 to March 2022 left out; part years show their months (January–February 2020 is in the data file only).",
    "source": "Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY, vintages December 1964 to November 2026); data from the US Bureau of Labor Statistics; IDRS calculations. Read 19 Dec 2026.",
-   "alt": "Bar chart of the average monthly first two revisions to US payroll growth in 2000–15 and in each calendar year from 2016 to 2026.",
+   "alt": "Bar chart of the average monthly first two revisions to US payroll growth in 2000–15 and in each calendar year from 2016 to 2026, without 2020 and 2021.",
    "file": "chart_lead_calendar.csv",
    "x": "label",
    "xm": "short",
@@ -24,9 +24,9 @@
    },
    "ybase": 0,
    "highlight": [
+    6,
     7,
-    8,
-    9
+    8
    ]
   },
   {

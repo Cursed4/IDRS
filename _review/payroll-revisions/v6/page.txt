@@ -1,0 +1,201 @@
+Analysis  Labour markets
+
+Have the first US jobs figures started running too high?
+
+Since 2023, yes, though 2026 so far is mixed. The two revisions that follow each monthly estimate took off 30.4 thousand jobs a month on average from January 2023 to August 2026, where in 2000–⁠15 they added 11.9 thousand.
+
+IDRS research, directed by Ege Ozat. Published 19 Dec 2026.
+
+The first two revisions to US payroll growth went from +11.9 thousand jobs a month in 2000⁠–⁠15 to cuts of 20 to 56 thousand in 2023–25
+
+Third estimate less first estimate of the monthly change in nonfarm payrolls, thousands of jobs, seasonally adjusted, average per month: 2000–15, then each calendar year. Dark: 2023–25. March 2020 to March 2022 left out; part years show their months (January–February 2020 is in the data file only).
+
+−60
+−40
+−20
+0
+20
++11.9
+2000–15
+average
+−2.8
+2016
+−4.5
+2017
++12.3
+2018
++8.4
+2019
+−11.8
+2022
+(Apr–Dec)
+−30.0
+2023
+−20.1
+2024
+−56.1
+2025
+−7.9
+2026
+(Jan–Aug)
+Source: Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY, vintages December 1964 to November 2026); data from the US Bureau of Labor Statistics; IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+Claim
+
+Since 2023 the revisions to US payroll growth have fallen short of what their 1985–⁠2015 relation with the pace of hiring predicts, and they will again fall at least 195 thousand short over September 2026 – August 2027.
+
+Evidence
+
+First two revisions, average a month: −⁠30.4 thousand from January 2023 to August 2026, against +11.9 in 2000–⁠15. Years to March 2023–⁠26: 389 thousand a year below the 1985–⁠2015 relation, though a break of that size arises by chance in 5.6–⁠17% of simulated histories.
+
+Strongest objection
+
+Hiring slowed in each of those years, and slowing years have tended to be revised up by less.
+
+Reply: Partly. Three 1985–⁠2015 slowdowns of similar size (1990, 1996, 2001) were all revised up; but 2008 and 2009 were revised down, and on a 2003–⁠15 base the shortfall is smaller.
+
+What would disprove it
+
+The first two revisions to September 2026 – August 2027, summed over the twelve months, come in above −⁠27 thousand (about −⁠2.2 a month), plus 10.2 thousand for every 100,000 by which that year’s first estimates beat the year before.
+
+The short answer
+
+Each month’s first estimate of US payroll growth is revised twice over the next two months. From 2000 to 2015 those first two revisions added 11.9 thousand jobs a month on average: the first figure was, if anything, too low. From January 2023 to August 2026 they took off 30.4 thousand a month, and 70% of months were revised down. The cut was largest in 2025. In 2026 it has faded: the average of the latest twelve months went from −⁠40.2 thousand in March to −⁠16.6 in August.
+
+Hiring slowed over the same years, and slowing years have tended to be revised up by less. Allowing for that with the 1985–⁠2015 relation, all eight years to March since 2016 outside the pandemic fell short of it, the four since 2023 by most. Whether the change began around 2016 or after the pandemic, the yearly data cannot tell.
+
+Background
+
+The Bureau of Labor Statistics estimates the monthly change in nonfarm payroll jobs from a survey of employers. The first estimate uses the returns received by the publication date; the second and third, a month and two months later, add late returns. Once a year an annual benchmark resets the level to a near-complete count from unemployment-insurance tax records. All figures here are seasonally adjusted, so any change in seasonal factors between estimates is counted too.
+
+Why would revisions follow the pace of hiring? Two possible reasons, neither tested here: late returns may come disproportionately from firms that are shrinking or closing, and the estimates for firms opening and closing lean on recent trends, so they lag at turning points.
+
+Data and method
+
+The Federal Reserve Bank of Philadelphia keeps every published vintage of the payroll series in its Real-Time Data Set for Macroeconomists: the whole history as it stood each month from December 1964 to November 2026. The script takes each month’s change in the first, second and third vintage that carries it, and skips the October 2025 vintage, which repeats September’s because no figures were released during the government shutdown. It reproduces all 2,214 first, second and third estimates in the bank’s own release table. That table leaves blank the estimates the shutdown disturbed (July to October 2025); the script takes them from the vintages.
+
+The first two revisions of a month are its third estimate less its first. Revisions for March 2020 to March 2022 are left out of every average and fit, except one robustness check that is labelled as including them: March 2020 alone was revised from −⁠701 to −⁠1,373 thousand. Yearly figures run from April to March, the month the benchmark is set on. The change in pace is the sum of a year’s first estimates less the sum for the year before; for the year to March 2023 it is measured against the reopening year to March 2022.
+
+The 1985–⁠2015 relation is a straight-line fit of each year’s first two revisions on its change in pace over the 31 years to March 1985–⁠2015: +170 thousand plus 10.8 thousand per 100,000 change in pace, with a typical miss of 249 thousand.
+
+Findings
+
+The lead chart shows the averages without any fitted line. The first two revisions averaged +16.8 thousand a month in 1985–⁠99, +11.9 in 2000–⁠15 and +2.1 from 2016 to February 2020, a fall too small to tell from chance (t −⁠1.2 against 2000–⁠15). April–December 2022 averaged −⁠11.8 (t −⁠1.7).
+
+The averages turn sharply in 2023: −⁠30.0 that year, −⁠20.1 in 2024 and −⁠56.1 in 2025, when every month was revised down (July only just: −⁠1 thousand, one of the estimates the bank’s table leaves blank). In January–August 2026 the average was −⁠7.9, but the median month was revised up, by +18.5, and March–August averaged −⁠4.8. Individual months swing widely around these averages (standard deviation 53 thousand since 2023), so the shortfall is a bias across many months, not a forecast for any one release.
+
+Allowing for the pace of hiring, all four years to March 2023–26 came in below the 1985–2015 relation
+
+First two revisions summed over each year to March, less the 1985–2015 relation for that year’s change in pace (zero = on the relation). Thousands of jobs, 1985 to 2026; 2020–22 left out. Shaded: periods discussed in the text, with their average gap.
+
+−252
+−130
+−389
+−750
+−500
+−250
+0
+250
+500
+1985
+1990
+1995
+2000
+2005
+2010
+2015
+2020
+2026
+Gap
+−514
+Source: Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY); IDRS calculations. Read 19 Dec 2026.
+Download the data (CSV)
+
+Allowing for the pace of hiring, all four years to March 2023–⁠26 fell short of the 1985–⁠2015 relation, by 246 to 514 thousand (389 on average). The years to March 2016–⁠19 were below it too, by 130 thousand on average, each by less than a typical miss. Runs below the line have happened before: 1985 to 1989 were five years in a row below it, by 252 thousand on average, and 1990 was above it.
+
+Year to March	First two revisions	Less the 1985–⁠2015 relation	Change in pace
+2016	+20	−⁠126	−⁠219
+2017	−⁠75	−⁠187	−⁠536
+2018	+47	−⁠128	+54
+2019	+110	−⁠78	+173
+2020–⁠22 (left out)
+2023	−⁠233	−⁠246	−⁠1,456
+2024	−⁠362	−⁠413	−⁠1,100
+2025	−⁠301	−⁠381	−⁠827
+2026	−⁠482	−⁠514	−⁠1,278
+
+Thousands of jobs, seasonally adjusted, sums over April to March. Each cell is rounded on its own.
+
+The base matters. Fitted on 2003–⁠15 instead, the relation is steeper (16.4 thousand per 100,000): the 2023 gap shrinks to −⁠91 and the 2023–⁠26 average to 251 below, though all 8 recent years stay below. The link with the pace is positive in all 10 samples in the data files, from 6.3 to 16.3 thousand per 100,000.
+
+Month by month, a revision is not related to its own first estimate (t −⁠0.5) but does line up with the third (t 3.9). If the first figure were a best guess, that is what one would see: revisions bring news it could not contain. That is only half the textbook test, though. The revisions are not news in the full sense: their average has moved, and over a year they relate to figures published earlier (−⁠13.2 thousand per 100,000 of the previous year’s first estimates).
+
+The argument
+
+What the data show: since 2023 the first two revisions have been negative on average, and below what the 1985–⁠2015 relation with the pace of hiring predicts. The first estimates were never quite efficient forecasts, since their revisions did not average zero before either; what is new is the change in sign.
+
+Hypothesis: the first estimate now rests on a different mix of employers’ returns, for example because fewer employers reply in time, so the late returns pull it down on average. The data here cannot test this: it would need the survey’s returns by reporting date.
+
+The rival reading is that the survey has not changed: revisions simply react more strongly to slowdowns than they used to. The data cannot yet tell this from a lower average, and past years cannot speak to it; only the test below can, and only if hiring does not slow sharply. Allowing both from 2016, the step is −⁠125 thousand a year (t −⁠1.0) and the extra slope +20.6 per 100,000 (t 1.4). Together they reject “no change” at 5% if misses are independent (p&nbsp;1.5%); if misses persist, the result is borderline (3.7–⁠6.4%).
+
+When did it start? The break tests in detail
+
+Adding a step to the yearly relation from each start year from 1990 to 2023, the largest starts in 2023 (−⁠373 thousand a year, t −⁠2.97), but starts from 2016 to 2019 fit almost as well (t −⁠2.7 from 2016). Because the search picks the year, the bar is higher: in 10,000 simulated histories with no break, 5.6% reach that t, just short of the usual 5% bar. If misses persist from year to year as they did in 1985–⁠2015 (correlation 0.22), the bar rises to about 3.8 and 17% reach it.
+
+Month by month, the averages turn in 2022–⁠23: a shift from April 2022, the first month after the pandemic gap, fits as well as one from January 2023 (t −⁠4.3 and −⁠4.4 against 2000–⁠15, both with the start chosen after looking).
+
+The test is the twelve months from September 2026 to August 2027. None of them has a third estimate in the bank’s files yet, though September’s first two estimates are there (29 and then 60 thousand). Fitted on the same September-to-August windows of 1985–⁠2015, the relation is +168 thousand plus 10.2 per 100,000 change in pace (typical miss 228). The four windows since 2023 all fell below it, by 389 thousand on average (the first of them measured against a year that included pandemic months).
+
+The test line sits halfway, 195 thousand below the relation: −⁠27 thousand over the twelve months, about −⁠2.2 a month, if the pace is unchanged. Below the line, the shortfall has persisted; above it, the claim fails. The answer comes with August 2027’s third estimate.
+
+How reliable the test is
+
+The test is weak. If nothing had changed since 2015, revisions would fall below the line 20% of the time with independent misses, and about 34% given how misses persist (correlation 0.42 between windows in 1985–⁠2015; the last window was −⁠264). If the shift continues, they would come in above it 20% of the time with independent misses, about 25% with persistent ones. A pass makes the shift two to four times likelier than no change; it cannot rule out a run of misses like 1985–⁠89. The shift itself rests on four windows. The test separates a lower average from a stronger reaction to slowdowns unless the window’s pace falls by more than about 610 thousand.
+
+Objections and replies
+
+March 2020 drives it. It cannot: its revisions and those of every month to March 2022 are left out.
+
+It is the benchmark. Leaving out every month whose second or third estimate came out with the annual benchmark, the first two revisions averaged −⁠37.0 thousand a month from January 2023 to August 2026, against +7.9 in 2000–⁠15.
+
+It is the 2025 shutdown. The skipped vintage is not counted as a release, and 2023 and 2024 were already 246 and 413 thousand below the relation.
+
+Limits
+One survey and seasonally adjusted data only: changes in seasonal factors are part of the revisions and cannot be separated here.
+The size of the shortfall depends on the base period (2003–⁠15 gives a smaller one), and 2026 so far does not clearly continue it.
+Survey response rates, the obvious test of the hypothesis, are not in these files: bls.gov refused the download.
+Later revisions, including the annual benchmark, are not the subject here. For the year to March 2025 they came to −⁠968 thousand, on top of −⁠301 from the first two revisions.
+Sources
+Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists: nonfarm payroll employment (EMPLOY), monthly vintages and first-, second- and third-release values; data from the US Bureau of Labor Statistics, Current Employment Statistics.
+Federal Reserve Bank of St Louis, ALFRED, USREC: recession months from the NBER’s business-cycle dates, vintage 1 December 2026.
+Every file, series code and calculation: data sources for this piece.
+Revision history
+19 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why are US jobs numbers revised so much?
+Were the 2025 payroll revisions unusual?
+Recently revised
+ASML: South Korea took the growth of early 2026
+19 December, the rivals compared on the same months of 2025 and 2026, from Canon’s and Nikon’s quarterly reports
+Did profits or wages drive euro-area inflation?
+19 December, first published
+Nubank: lending more to its own customers, and a fall in Brazilian arrears that came mostly from write-offs
+19 December, first published
+Data for this analysis
+Average monthly first two revisions by calendar year
+2000 to 2026, CSV
+Lead chart: 2000–15 average and each year from 2016
+CSV
+All 15 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of the average monthly first two revisions to US payroll growth in 2000–15 and in each calendar year from 2016 to 2026, without 2020 and 2021. Average per month: 2000–15 average +11.9; 2016 −2.8; 2017 −4.5; 2018 +12.3; 2019 +8.4; 2022 (Apr–Dec) −11.8; 2023 −30.0; 2024 −20.1; 2025 −56.1; 2026 (Jan–Aug) −7.9.
+Line chart, one point a year, of the first two revisions to US payroll growth less their 1985–2015 pattern, years to March 1985 to 2026, with 2020 to 2022 left out. Gap: −204 in 1985, −514 in 2026; lowest −655 in 2009, highest +364 in 1990.
