@@ -7,6 +7,8 @@
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
 
+- Turkish Airlines company deep dive (`turkish-airlines`), runs 46–47: all eight rounds used (6.94, 7.60, 7.50, 8.06, 8.02, 8.00, 7.94, 8.04); every round found a figure mismatch; publishing waits for Ege (`ops/log.md`, run 47).
+
 ## Analyses: queue
 - (Done, run 39: do countries with variable-rate mortgages feel rate rises faster? Published 18 December 2026.)
 - Raised by the mortgages piece (run 39): who bore the euro area's 2022–23 rate rises, borrowers or banks? Banks' lending margins on outstanding loans (ECB RAI LMGOLNFCH) and deposit rates (MIR) by country, against the variable share. Overlaps "Who pays when central banks raise rates at the same time?": treat as its euro-area half.
@@ -158,3 +160,8 @@
 - In progress: company deep dive **Turkish Airlines** (`turkish-airlines`), rounds 1–2 used.
 - New questions: Does Turkish pay follow the minimum wage rather than prices? (TURKSTAT labour cost index or official minimum wage, if free). Do Turkish firms that earn in dollars gain or lose from a real lira rise once their lira deposits are counted (Turkish Airlines note 34: +$548m per 10% lira appreciation)? Pegasus as a second lira-cost airline (check that its investor site serves its filings).
 - Access: investor.mercadolibre.com, tsmc.com, investor.tsmc.com refuse the shell (403); bydglobal.com investor page 404. Nubank's investidores.nu answered 200 (not explored).
+
+## Added by run 47 (19 December 2026)
+- Raised by Turkish Airlines: did Turkish real wages in general jump in 2022–25, or only at firms that earn in dollars? TurkStat's labour cost index or the official minimum wage (if free and primary) against airline, bank and exporter pay per employee from listed companies' statements.
+- Raised by Turkish Airlines: what happened to air-cargo yields after 2022? Turkish Airlines' cargo revenue per seat-km fell about 40 log points from 2022 to 2025 while passenger revenue per seat-km rose; IATA or company cargo yields, if free.
+- Raised by Turkish Airlines: does Pegasus, with the same currency and labour market, show the same pay-share rise? Its IFRS statements on KAP (check access first).

@@ -509,3 +509,9 @@ Site opinions: all five reviewers in both rounds called the numbers unusually re
 - Designers (both rounds): phone tables with five or more year columns hide the middle year (2023 here) while the text relies on it; consider a sticky first column with sideways scroll instead of hiding. Text, small tables and wide tables have three different widths down the page (720, 828, 884px), so the right edge jumps.
 - Designers: the lead chart should carry the finding; when the claim is about changes, a chart of levels can look as if it contradicts it.
 - Tutors and fact-checkers keep praising the visible data trail (CSV per chart, SOURCES.md, phrase-checked transcripts).
+
+## Added by run 47 (Turkish Airlines rounds 3–8)
+- Designers (rounds 7 and 8) and a tutor: the rail's "Recently revised" notes read like an internal changelog ("36 models of the commodity share; pass-through labelled in log points"); write them for readers.
+- Designers (rounds 3, 5, 6, 7): bar-chart value labels fall back to whole numbers at 320px and drop category labels; tables whose numeric column is followed by a text column run together ("0.22)Pay held"): put numeric columns last or add left padding to text columns after numeric ones.
+- Designers (rounds 5, 7, 8): a three-line headline at 46px is hard to parse; company cards whose stat notes end ", FY2025" wrap to three lines and fall out of line with the cards beside them.
+- Several reviewers in every round: pages are getting dense with log points and regression notation for the stated readers; a one-line gloss of log points and real exchange rates near the strip would help (site-wide partial, not a redesign).

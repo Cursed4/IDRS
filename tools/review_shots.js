@@ -23,8 +23,10 @@ const fs = require('fs');
       await pg.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = false));
     }
     let i = 1;
-    for (let y = 0; y < info.h; y += slice, i++) {
-      await pg.screenshot({ path: `${out}/page_${w}_${String(i).padStart(2, '0')}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(slice, info.h - y) } });
+    // measure again just before slicing: the page can be shorter than first measured, and a clip past its end fails
+    const H = Math.min(info.h, await pg.evaluate(() => document.documentElement.scrollHeight));
+    for (let y = 0; y < H - 1; y += slice, i++) {
+      await pg.screenshot({ path: `${out}/page_${w}_${String(i).padStart(2, '0')}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(slice, H - y) } });
     }
     const dets = await pg.$$('details');
     for (let k = 0; k < dets.length; k++) {

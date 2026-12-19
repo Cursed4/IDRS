@@ -660,7 +660,7 @@ def share_split4(y0, y1):
     return parts
 ask_all.update({y: float(ASK[y]["ask_bn_months_available"]) for y in (2019, 2023, 2024)})
 q1, q2 = share_split4(2019, 2022), share_split4(2022, 2025)
-names4 = ["The lira's real rate against the dollar", "Real lira pay per employee", "Staff per seat-kilometre", "Lower real revenue per seat-kilometre"]
+names4 = ["The lira's real rate against the dollar", "Real lira pay per employee", "Staff per seat-kilometre", "Real revenue per seat-kilometre (sign reversed)"]
 short4 = ["Lira, real", "Real lira pay", "Staff per seat-km", "Real revenue per seat-km"]
 q19 = share_split4(2019, 2025)
 t4 = ["| Log points | 2019 to 2022 | 2022 to 2025 | 2019 to 2025 |", "|---|---:|---:|---:|"]
@@ -841,7 +841,9 @@ put("u_dollar_hi", u1 + T7 * ue1, 2); put("u_dollar_hi_pct", 100 * (u1 + T7 * ue
 put("u_pass", 100 * (1 - u1), 0); put("u_pass_lo", 100 - r(100 * (u1 + T7 * ue1), 0), 0)
 put("pay10_9m_bn", N["9M 2026"]["personnel"] * 0.1 / 1000, 2)
 # the page's own nine-month check: real rise times the net lira short, against the company's inflation-currency charge
-put("icd_rough_bn", r(float(v["d9_rer"].replace("+", ""))) / 100 * float(v["try_short_bn"]), 2)
+put("d9_rer_pct", 100 * (math.exp(r(float(v["d9_rer"].replace("+", ""))) / 100) - 1), 1)
+put("icd_rough_bn", r(float(v["d9_rer_pct"])) / 100 * float(v["try_short_bn"]), 2)
+put("d9_real_flat", -r(d9r), 1, True)  # real dollar pay flat: real lira pay falls by the real rise
 put("us_in_rrev", q2[3] - (-lg(Y[2025]["revenue"] / ask_all[2025], Y[2022]["revenue"] / ask_all[2022])), 1)
 put("nom_rpk_2225", -lg(Y[2025]["revenue"] / ask_all[2025], Y[2022]["revenue"] / ask_all[2022]), 1, True)
 put("nom_rpk_2225_n", -lg(Y[2025]["revenue"] / ask_all[2025], Y[2022]["revenue"] / ask_all[2022]), 1)
@@ -856,6 +858,12 @@ q23 = share_split4(2023, 2025)
 for i, k in enumerate(("fx", "real", "staff", "rrev")):
     put(f"q23_{k}", q23[i], 1, True)
 put("q23_tot", sum(q23), 1, True)
+# low and central ends of the five same-year tests without 2022 (pass-through = 1 + slope)
+lows = {"plain": 100 * (1 + rb - T8 * rse), "robust": 100 * (1 + rb - T8 * seh), "december": 100 * (1 + dd1 - T8 * dde1),
+        "control": 100 * (1 + ci_r - T7 * cie_r), "unrestricted": 100 - 100 * (u1 + T7 * ue1)}
+put("low_min", min(r(q, 0) for q in lows.values()), 0); put("low_max", max(r(q, 0) for q in lows.values()), 0)
+put("ocf_2025_2", OCF["2025"] / 1000, 2); put("capex_net_2025_2", capex[-1] / 1000, 2)
+assert abs(r(OCF["2025"] / 1000, 2) - r(capex[-1] / 1000, 2) - r(-CF["lease_payments"] / 1000, 2) - r(-CF["interest_paid"] / 1000, 2) - r(-CF["dividends_paid"] / 1000, 2) - r(after / 1000, 2)) < 0.006
 # the table of tests (built last, from final values)
 tt = ["| Test | Reading | Slope (s.e.) |", "|---|---|---:|",
       f"| Same year | Pay held in dollars (−1) ruled out | {v['real_b']} ({v['real_se']}) |",

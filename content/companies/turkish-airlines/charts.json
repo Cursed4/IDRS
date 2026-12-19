@@ -30,9 +30,9 @@
    "id": "shares",
    "type": "line",
    "title": "Pay rose to {{v:pers_2025}}% of revenue in 2025, the most since at least 2012, as fuel fell to {{v:fuel_2025}}%",
-   "sub": "Personnel and fuel expenses as a share of revenue, and the operating margin (revenue less operating expenses, as a share of revenue), per cent, fiscal years 2012 to 2025.",
+   "sub": "Personnel and fuel expenses as a share of revenue, and the net operating margin (revenue less operating expenses, as a share of revenue), per cent, fiscal years 2012 to 2025.",
    "source": "Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 (2012 and 2013 from the 2014 statements). Fetched 19 Dec 2026.",
-   "alt": "Line chart of pay, fuel and the operating margin as shares of Turkish Airlines' revenue, 2012 to 2025. Pay is between {{v:pers_pre_min}}% and {{v:pers_pre_max}}% in 2012 to 2019, {{v:pers_2022}}% in 2022 and {{v:pers_2025}}% in 2025. Fuel is {{v:fuel_2022}}% in 2022 and {{v:fuel_2025}}% in 2025. The margin is {{v:margin_2022}}% in 2022 and {{v:margin_2025}}% in 2025.",
+   "alt": "Line chart of pay, fuel and the net operating margin as shares of Turkish Airlines' revenue, 2012 to 2025. Pay is between {{v:pers_pre_min}}% and {{v:pers_pre_max}}% in 2012 to 2019, {{v:pers_2022}}% in 2022 and {{v:pers_2025}}% in 2025. Fuel is {{v:fuel_2022}}% in 2022 and {{v:fuel_2025}}% in 2025. The net operating margin is {{v:margin_2022}}% in 2022 and {{v:margin_2025}}% in 2025.",
    "file": "chart_shares.csv",
    "x": "year",
    "series": [
@@ -46,7 +46,7 @@
     },
     {
      "col": "net_operating_margin_pct",
-     "name": "Margin"
+     "name": "Net op. margin"
     }
    ],
    "yfmt": {
