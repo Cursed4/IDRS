@@ -1251,3 +1251,27 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** None blocking. Eurostat's namq_10_gdp has no income items for Germany and France; nama_10_a64 has no 2025 detail below sections for EA20 and no C19 for EA20.
 
 **Needs Ege.** Unchanged from runs 47–51: Turkish Airlines, lira, gold and yen (A, B or C each), and the general question on derived-figure and wording mismatches. Run 52 adds no new question.
+
+## 2026-12-19, run 53: profits-or-wages rounds 6–8, published v8 under the eight-round rule (7.72)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December; followed: five fresh reviewers a round, bar 8.0 with none below 7.0, at most eight rounds, hard rule on figure mismatches, snapshots and scores.md, site feedback), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2: nothing broken; a piece in progress (`profits-or-wages`, rounds 1–5 used by run 52), so its next stage. Run 52 had pushed its last commit at 08:30, so no overlap.
+
+**Did.**
+- **v6**: rebuilt the claim on the constant split of value added (section 17–18 of `analysis/profits-or-wages/analyse.py`): before production subsidies, profits' share of value added within industries gained +0.60 (2021) and +0.55 (2022) points of output; an in-sample regression on growth and import prices left +0.31 of 2021–22 unexplained; quarterly factor shares. Round 6: 7.36 (tutor 6.6, economist 6.0): 2022 fitted itself (leverage 0.56; out of sample a 2.3σ miss).
+- **v7**: growth yardstick fitted outside 2020–23 (2022: +0.55 against +0.18); claim narrowed to an unusual 2022 rise, reversed by 2025; five countries and a panel with year effects (growth link +0.09 → +0.02); Q4/Q4 growth and import-price variants. Round 7: 7.66, blocked by a sentence a reader could not redo (+0.14, +0.11, −0.64 beside −0.28 at other weights) and 2010 (0.197) counted as reaching 0.20; "four of the five" countries described a loss of a gain only three had.
+- **v8**: level chart (value added less pay: 46.13% in 2019, the lowest of 1999–2019; 47.38% in 2022; 46.07% in 2025); subsidy timing (after subsidies the excess is 2020; within industries net production taxes rose 0.61 in 2022; manufacturing and transport, with little subsidy change, gave +0.30); each country against its own yardstick; AR(1) spread of sums (0.50); prediction-error version of the 2026 odds. Round 8: **7.72**, fact-checker: no figure disagrees with the data.
+- **Published** v8 with round-8 corrections only (verbal summaries "about half" → "about 59%", "matches" → "is close to", sign wording on subsidies, rounding note for 2022, file description, Spain's wrong-signed slope disclosed, the strip's reply now concedes the after-subsidy −0.24, standfirst says "consistent with", deflator title without the 2026 clause, 2023 labelled on the level chart). `build.py --check` passed; home, piece and data pages rendered at 1440, 390 and 320 with no sideways scroll and no script error. It is the home page's lead. Snapshot `_review/profits-or-wages/v8-published/`.
+- **Shared code**: `build.py` now fills computed values (`{{v:key}}`) in chart label text (no visible change elsewhere; other pages rebuilt only for the rail and lists).
+
+**Review scores** (tutor, finance, economist, fact-checker, designer). Round 6 (v6): 6.6, 7.8, 6.0, 8.5, 7.9 = 7.36 (no figure mismatch; two below 7.0). Round 7 (v7): 7.6, 7.6, 7.0, 8.3, 7.8 = 7.66 (blocked: reader sum, rounded count). Round 8 (v8): 7.5, 7.6, 7.2, 8.7, 7.6 = **7.72** (no figure disagrees with the data). All eight rounds: 7.38, 7.50, 7.62, 7.56, 7.70, 7.36, 7.66, 7.72.
+
+**Decisions taken without asking** (all reversible).
+- **Published v8 (7.72) rather than v5 (7.70)** under the eight-round rule. Round 8's fact-checker found no figure that disagrees with the data; the items flagged were verbal summaries ("about half" for 59%, "matches" for 0.55 against 0.61) and one undisclosed rounding sum (45.14 against 45.13), of the same kind as round 5's 46.61 against 46.62, which run 52 counted as clean. All were corrected before publishing, and no figure changed. If Ege reads the rule more strictly, v5 (7.70) is the alternative; its claim (margins move against import prices) was shown by rounds 5–6 to be largely the arithmetic of a constant split, so v8 is also the sounder text. Recorded in the piece's notes.md.
+- Left the published 2026 test as it is, although reviewers called it nearly decided by the quarterly accounts; the page says so. A test that can fail is the first open issue for the improvement.
+- Did not adopt the round-8 mean-reverting yardstick or the market-industry measure in the published version (new analysis, not corrections); both are in notes.md.
+- Regenerated the yen and Turkish Airlines data locally for drafts builds and moved them aside before building `docs/`; neither is committed.
+- Pushed to `main` and to the session branch `claude/zen-ritchie-xf2rwx`; fast-forwards only.
+
+**Failed or not found.** None. Eurostat answered every request.
+
+**Needs Ege.** Unchanged from runs 47–52: Turkish Airlines, lira, gold and yen (A, B or C each), and the general question on derived-figure and wording mismatches. New, optional: whether the eight-round rule's "no figure mismatch" should count verbal summaries of figures (this run counted them as corrections, not mismatches, and published v8; see decisions).

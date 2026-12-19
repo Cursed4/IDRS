@@ -1234,6 +1234,7 @@ for geo in COUNTRIES[1:]:
     V[f"cm22_{geo}"] = fmt(rnd(mis[2022], 2), 2, plus=True)
     V[f"cmz_{geo}"] = fmt(rnd(rnd(mis[2022], 2) / rnd(sc, 2), 1), 1)
     V[f"cs_{geo}"] = fmt(sc, 2)
+    V[f"cb_{geo}"] = fmt(bc[1], 2, plus=True)
     V[f"cmc22_{geo}"] = fmt(rnd(mis[2020] + mis[2021] + mis[2022], 2), 2, plus=True)
     V[f"cmc25_{geo}"] = fmt(rnd(sum(mis.values()), 2), 2, plus=True)
 # level of profits' share of value added before subsidies, 1999-2025
@@ -1252,6 +1253,8 @@ write("table_profit_share_before_subsidies.csv", ["year", "value_added_less_pay_
 # margins on sales: yearly values add to this; 2019 weights give within_19_22
 V["hist_sum_20_22"] = fmt(rnd(float(V["hist_2020"].replace("\u2212", "-")) + float(V["hist_2021"].replace("\u2212", "-")) + float(V["hist_2022"].replace("\u2212", "-")), 2), 2, plus=True)
 V["qs_d_25_26_abs"] = V["qs_d_25_26"].lstrip("+\u2212")
+V["cu25_gone_pct"] = fmt(100 - rnd(CUM[2025][0] - CUM[2025][1], 2) / rnd(CUM[2023][0] - CUM[2023][1], 2) * 100, 0)
+V["tx_swing_2022_abs"] = V["tx_swing_2022"].lstrip("+\u2212")
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 # every value on the page (only keys the page uses), for readers of the data page

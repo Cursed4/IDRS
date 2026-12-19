@@ -337,3 +337,13 @@
 - **A count stated as a law ("never in a year of rising import prices") must hold at every cut-off a reader can try**; give the cut-off in the sentence (2001 and 2004 broke it at 0.07% and 1.74%).
 - **Eurostat's EA20 P7 includes trade between member countries** (44% of GDP); do not call it extra-euro-area imports or set it beside intermediate inputs.
 - **Write table_values.csv from the keys the page uses**, not from everything the script computes, or stale keys from earlier versions get published.
+
+## Run 53 (profits-or-wages, rounds 6–8; published under the eight-round rule)
+- **Never let the episode fit its own yardstick.** An in-sample regression on 2000–2025 "explained" 2022 because 2022 (leverage 0.56) set the import coefficient. Fit benchmarks outside the episode from the first draft, and show leave-one-out misses.
+- **Judge "unusual" and "reversed" against the same benchmark**, or show both on both. Reviewers caught the switch at once (yardstick for the rise, 2019 level for the fall).
+- **Whole-economy time-series links are links between years**: a five-country panel with year effects killed the growth link (+0.09 → +0.02). Run that panel before calling anything "the cycle".
+- **Production subsidies (D29X39) can move the timing of a profit story by a year** (2020–22). Show every result before and after them in the strip, not only in the body.
+- **Verbal summaries are checked like figures**: "about half" for 59%, "matches" for 0.55 against 0.61, "four of the five" where only three had a gain to lose. Compute a summary's percentage in the script and quote it.
+- **A sentence giving yearly values next to a multi-year total must add up** (+0.14, +0.11, −0.64 beside −0.28 at different weights blocked round 7): give the sum of the shown values, then the other total with its weights named.
+- **Each country's own yardstick: print its slope**; a wrong-signed slope (Spain −0.04) makes its miss meaningless.
+- build.py now fills {{v:key}} in chart label `text`; a label far from its point needs saying in the subtitle instead.

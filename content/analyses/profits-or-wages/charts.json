@@ -53,7 +53,7 @@
   {
    "id": "level",
    "type": "line",
-   "title": "Before production subsidies, profits took {{v:pre_va_2019}}% of euro-area value added in 2019, {{v:pre_va_2022}}% in 2022 and {{v:pre_va_2025}}% in 2025, lower than in any year from 1999 to 2019",
+   "title": "Before production subsidies, profits took {{v:pre_va_2019}}% of euro-area value added in 2019, {{v:pre_va_2022}}% in 2022 and {{v:pre_va_2025}}% in 2025, back at the lowest level of 1999–2019",
    "sub": "Value added less compensation of employees, as a percentage of gross value added, sum of the 20 NACE sections, 20 euro countries. Annual, 1999 to 2025, current prices.",
    "source": "Eurostat, national accounts by industry (nama_10_a64: B1G, D1); IDRS calculations. Read 19 Dec 2026.",
    "alt": "Line chart of profits’ share of euro-area value added before production subsidies, 1999 to 2025.",
@@ -85,6 +85,10 @@
     },
     {
      "x": "2007",
+     "s": 0
+    },
+    {
+     "x": "2023",
      "s": 0
     }
    ]
@@ -175,7 +179,7 @@
   {
    "id": "deflator",
    "type": "line",
-   "title": "Counted per unit of real GDP, profits supplied about half the rise in domestic prices over 2022 as a whole ({{v:a_profits_2022}} of {{v:a_deflator_2022}} points) and in the third quarter of 2026",
+   "title": "Counted per unit of real GDP, profits supplied about half the rise in domestic prices over 2022 as a whole ({{v:a_profits_2022}} of {{v:a_deflator_2022}} points)",
    "sub": "The euro area’s GDP deflator, % change on a year earlier, and the contributions of profits (gross operating surplus and mixed income) and of labour costs (compensation of employees), percentage points, each per unit of real GDP. The third part, taxes less subsidies on production and imports, is not drawn ({{v:q_taxes_2026Q3}} in {{v:lastq}}); with it the parts add up to the deflator’s change. Quarterly, seasonally adjusted, 2019 Q1 to {{v:lastq}}.",
    "source": "Eurostat, quarterly national accounts (namq_10_gdp: B1GQ, D1, B2A3G, D2X3; current prices and chain-linked volumes, SCA), euro area (EA20); IDRS calculations. Read 19 Dec 2026.",
    "alt": "Line chart of the euro-area GDP deflator’s yearly change and the contributions of profits and labour costs, 2019 to 2026.",

@@ -565,3 +565,11 @@ Asked for by more than one reviewer (for the next site-wide check, within the ap
 - **Wide tables on phones** (designers rounds 1–5, again): long headers wrap into tall cells and push the last column off-screen.
 - Footer "author's" straight apostrophe (designers rounds 4–5); left unchanged on purpose (the line is fixed).
 Opinions: all fact-checkers found every derived file reproducible from the raw downloads (1,000+ cells checked in rounds 3–5) and called the data trail unusually strong; analysts' recurring point is that pages should test claims against a hard mechanical null and state both error rates of the disproof test.
+
+## Run 53 (profits-or-wages panel, rounds 6–8, 19 December 2026)
+- **One style per concept across a page's charts** (designers rounds 7–8): profits and labour drew differently in the shares and deflator charts; shared code could let a piece fix a series' style by name. Two solid lines told apart only by colour again (rounds 6–8).
+- **Bar value labels fall back to whole numbers** (seen by run 53 before round 6): a two-series bar chart of values below 1 labelled every bar "0" or "1"; site.js should drop labels rather than round values under 10 to whole numbers.
+- **Label text placement**: chart labels have no leader line; a label that cannot sit next to its point is read as belonging to another (designer round 7). Shared code could offer a short leader.
+- **A "which measure says what" table** near the top of measurement-heavy pieces (designer round 8); method below findings for non-specialists (designer round 7).
+- Footer "author's" straight apostrophe (designer round 7): left unchanged on purpose (the line is fixed).
+Opinions: fact-checkers in rounds 6–8 recomputed 120+ figures each from the raw files and found no figure that disagrees with the data; all called the data trail unusually strong. Analysts' recurring point: the site's numbers are cleaner than its inferences; replies in the strip should concede what the data concede. Most-wanted next pieces: a comparison with ECB/IMF unit-profit decompositions, and pay against prices by country.
