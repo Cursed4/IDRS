@@ -1,0 +1,160 @@
+{
+ "lead": "calyears",
+ "charts": [
+  {
+   "id": "calyears",
+   "type": "bar",
+   "title": "The first two revisions to US payroll growth went from +{{v:p2_mean_abs}} thousand jobs a month in 2000–15 to cuts of {{v:cy2024_abs0}} to {{v:cy2025_abs0}} thousand in 2023–25, and {{v:cy2026_abs}} in January–August 2026",
+   "sub": "Third estimate less first estimate of the monthly change in nonfarm payrolls, thousands of jobs, seasonally adjusted, average per month: 2000–15, then each calendar year. March 2020 to March 2022 left out (* part years: 2020 January–February, 2022 April–December, 2026 January–August).",
+   "source": "Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY, vintages December 1964 to November 2026); data from the US Bureau of Labor Statistics; IDRS calculations. Read 19 Dec 2026.",
+   "alt": "Bar chart of the average monthly first two revisions to US payroll growth in 2000–15 and in each calendar year from 2016 to 2026.",
+   "file": "chart_lead_calendar.csv",
+   "x": "label",
+   "xm": "short",
+   "series": [
+    {
+     "col": "mean_two_revisions_per_month",
+     "name": "Average per month"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0
+  },
+  {
+   "id": "years",
+   "type": "line",
+   "marks": true,
+   "title": "Allowing for the pace of hiring, all four years to March 2023–26 came in below the 1985–2015 pattern",
+   "sub": "First two revisions summed over each year to March, less the 1985–2015 pattern for that year’s change in pace (zero = on the pattern). Thousands of jobs, 1985 to 2026; 2020–22 left out. Shaded: runs below the pattern.",
+   "source": "Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY); IDRS calculations. Read 19 Dec 2026.",
+   "alt": "Line chart, one point a year, of the first two revisions to US payroll growth less their 1985–2015 pattern, years to March 1985 to 2026, with 2020 to 2022 left out.",
+   "file": "chart_lead.csv",
+   "x": "year_to_march",
+   "series": [
+    {
+     "col": "two_monthly_revisions_less_1985_2015_rule",
+     "name": "Above (+) or below (−) the pattern"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0,
+   "bands": [
+    {
+     "from": "1985",
+     "to": "1989",
+     "label": "1985–89: {{v:res8589_abs}} below",
+     "labelShort": "1985–89"
+    },
+    {
+     "from": "2016",
+     "to": "2019",
+     "label": "2016–19: {{v:r1619_mean_abs}} below",
+     "labelShort": "2016–19"
+    },
+    {
+     "from": "2023",
+     "to": "2026",
+     "label": "2023–26: {{v:r23_mean_abs}} below",
+     "labelShort": "2023–26"
+    }
+   ],
+   "ymin": -750
+  }
+ ],
+ "spark": {
+  "file": "chart_lead.csv",
+  "x": "year_to_march",
+  "col": "two_monthly_revisions_less_1985_2015_rule",
+  "name": "First two revisions less their 1985–2015 pattern, thousands a year",
+  "fmt": {
+   "dec": 0,
+   "suffix": "",
+   "plus": true
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_calendar_years.csv",
+   "label": "Average monthly first two revisions by calendar year",
+   "note": "2000 to 2026, CSV"
+  },
+  {
+   "file": "chart_lead_calendar.csv",
+   "label": "Lead chart: 2000–15 average and each year from 2016",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_monthly_mean.csv",
+   "label": "Average monthly first two revisions in four periods",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_lead.csv",
+   "label": "First two revisions less the 1985–2015 pattern, by year to March",
+   "note": "annual, 1985 to 2026, CSV"
+  },
+  {
+   "file": "table_recent_years.csv",
+   "label": "Years to March 2016 to 2026",
+   "note": "CSV"
+  },
+  {
+   "file": "monthly_estimates.csv",
+   "label": "Every month’s first, second, third and latest estimate of the change in payroll jobs",
+   "note": "monthly, 1965 to 2026, CSV"
+  },
+  {
+   "file": "table_years_to_march.csv",
+   "label": "First, second, third and latest estimates by year to March, change in pace and revisions",
+   "note": "annual, 1966 to 2026, CSV"
+  },
+  {
+   "file": "table_robustness.csv",
+   "label": "Link with the pace under ten samples, with standard errors",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_bins.csv",
+   "label": "Revisions by the change in pace, three groups",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_slopes.csv",
+   "label": "Link with the pace by sample",
+   "note": "CSV"
+  },
+  {
+   "file": "table_break_search.csv",
+   "label": "Step in the pattern from each start year, 1990 to 2023",
+   "note": "CSV"
+  },
+  {
+   "file": "table_test_window.csv",
+   "label": "September-to-August windows: pace, revisions and the 1985–2015 pattern",
+   "note": "1985 to 2026, CSV"
+  },
+  {
+   "file": "raw_philfed_employ_vintages.csv",
+   "label": "Every vintage of payroll employment, December 1964 to November 2026 (raw)",
+   "note": "levels, thousands, CSV, 2 MB"
+  },
+  {
+   "file": "raw_philfed_employ_first_second_third.csv",
+   "label": "Philadelphia Fed table of first, second and third releases (raw)",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_usrec.csv",
+   "label": "US recession months, NBER dates (raw)",
+   "note": "monthly, CSV"
+  }
+ ]
+}

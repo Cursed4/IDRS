@@ -166,8 +166,7 @@ bench_v = {v for v, d in bench.values()}
 bmon = {}
 for vy, (v, d) in bench.items():
     bmon.setdefault(v[5:], []).append(vy)
-V["bench_june_last"] = str(max(bmon.get("06", [0])))
-V["bench_feb_first"] = str(min(bmon.get("02", [9999])))
+assert all(bench[y][0][5:] == "02" for y in bench if y >= 2004)
 print("benchmark vintage months:", {k: (min(v), max(v), len(v)) for k, v in bmon.items()})
 vidx = {v: i for i, v in enumerate(vlab)}
 est_v = {}  # month -> vintage labels of first, second, third
@@ -318,6 +317,14 @@ slow_pre = [y for y in H if y <= 2015 and years[y]["dF"] < -500]
 V["slow_pre_n"] = str(len(slow_pre))
 V["slow_pre_pos"] = str(sum(1 for y in slow_pre if years[y]["samp"] > 0))
 V["slow_pre_mean"] = f(st.mean(years[y]["samp"] for y in slow_pre), 0, True)
+V["slow_pre_med"] = f(st.median(years[y]["samp"] for y in slow_pre), 0, True)
+V["slow_pre_no09"] = f(st.mean(years[y]["samp"] for y in slow_pre if y != 2009), 0, True)
+V["slow_pre_dF"] = f(st.mean(years[y]["dF"] for y in slow_pre))
+V["dF23_mean"] = f(st.mean(years[y]["dF"] for y in (2023, 2024, 2025, 2026)))
+V["dF23_mean_abs"] = f(abs(st.mean(years[y]["dF"] for y in (2023, 2024, 2025, 2026))))
+V["slow_pre_dF_abs"] = f(abs(st.mean(years[y]["dF"] for y in slow_pre)))
+V["dF2009"] = f(years[2009]["dF"])
+assert all(years[y]["dF"] > years[2009]["dF"] for y in (2023, 2024, 2025, 2026))
 V["other_pre_mean"] = f(st.mean(years[y]["samp"] for y in H if y <= 2015 and years[y]["dF"] >= -500), 0, True)
 
 # ---------------------------------------------------------------- 5. the 1985-2015 rule and the years since
@@ -358,6 +365,7 @@ for y in range(1985, 2027):
 wcsv("chart_lead.csv", ["year_to_march", "two_monthly_revisions_less_1985_2015_rule"], lead)
 V["lead_2026"] = f(resid[2026], 0, True)
 V["r2325_min_abs"] = f(min(abs(resid[y]) for y in (2023, 2024, 2025)))
+V["r2024_abs"] = f(abs(resid[2024]))
 V["r2325_max_abs"] = f(max(abs(resid[y]) for y in (2023, 2024, 2025)))
 
 # break search: shift dummy from year k on, slope on pace common; sup |t| against a simulated null
@@ -387,12 +395,12 @@ V["brk_last_k"] = str(ks[-1])
 wcsv("table_break_search.csv", ["first_year_of_shift", "shift_thousands_a_year", "t"], [[k, r(T[k][1]), r(T[k][0], 2)] for k in ks])
 assert all(T[k][0] < 0 for k in range(2014, 2020))
 V["brk_p1"] = f(100 * sum(1 for s_ in sups if s_ >= abs(T[kbest][0])) / len(sups), 1)
-V["brk_t2"] = f(abs(T[kbest][0]), 2)
+V["brk_t2"] = f(T[kbest][0], 2)
 V["brk_crit2"] = f(sups[int(0.95 * len(sups))], 2)
 assert abs(T[kbest][0]) < sups[int(0.95 * len(sups))]
 # the same with errors that persist from year to year (AR(1), rho = the residual autocorrelation)
-_, _, resn, _ = fit(H)
-rho_ = ac1(resn)
+_, _, resn0, _ = fit(B0)
+rho_ = ac1(resn0)
 random.seed(56)
 sups2 = []
 for i in range(2000):
@@ -412,6 +420,17 @@ V["ss_step"] = f(bss[2], 0, True)
 V["ss_step_t"] = f(bss[2] / sss[2], 1)
 V["ss_slope"] = f(100 * bss[3], 1, True)
 V["ss_slope_t"] = f(bss[3] / sss[3], 1)
+# joint test: step and extra slope from 2016 both zero (F, independent errors)
+_, _, res_u, _ = ols([years[y]["samp"] for y in H], [[1.0, years[y]["dF"], 1.0 if y >= 2016 else 0.0, years[y]["dF"] if y >= 2016 else 0.0] for y in H])
+_, _, res_r, _ = ols([years[y]["samp"] for y in H], [[1.0, years[y]["dF"]] for y in H])
+ssu, ssr = sum(e * e for e in res_u), sum(e * e for e in res_r)
+Fj = ((ssr - ssu) / 2) / (ssu / (len(H) - 4))
+V["joint_F"] = f(Fj, 2)
+# p-value of F(2, n-4) by simulation-free formula: F(2, d) upper tail = (1 + 2F/d)^(-d/2)
+dfd = len(H) - 4
+V["joint_p"] = f(100 * (1 + 2 * Fj / dfd) ** (-dfd / 2), 1)
+V["post_a"] = f(bss[0] + bss[2], 0, True)
+V["post_b"] = f(100 * (bss[1] + bss[3]), 1)
 def r2(X):
     yy = [years[y]["samp"] for y in H]
     _, _, res_, _ = ols(yy, X)
@@ -472,7 +491,7 @@ def mstats(lo, hi):
     v = [rv(m) for m in ms]
     return len(ms), st.mean(v), 100.0 * sum(1 for x in v if x < 0) / len(v)
 periods = [("Apr 1985 to Dec 1999", "1985-04", "1999-12", "1985\u201399"), ("2000 to 2015", "2000-01", "2015-12", "2000\u201315"),
-           ("2016 to Feb 2020", "2016-01", "2020-02", "2016\u2013Feb 2020"), ("Apr 2022 to Aug 2026", "2022-04", "2026-08", "Apr 2022\u2013Aug 2026")]
+           ("2016 to Feb 2020", "2016-01", "2020-02", "2016\u2013Feb 2020"), ("Jan 2023 to Aug 2026", "2023-01", "2026-08", "2023\u2013Aug 2026")]
 prow = []
 for lab, lo, hi, short in periods:
     n, mu, dn = mstats(lo, hi)
@@ -490,17 +509,21 @@ def hac_mean(ms, L=6):
     return bb[0], bb[0] / ss[0]
 P2 = [m for m in MM if "2000-01" <= m <= "2015-12"]
 P3 = [m for m in MM if "2016-01" <= m <= "2020-02"]
-P4 = [m for m in MM if "2022-04" <= m]
+P4 = [m for m in MM if "2023-01" <= m]
+P22 = [m for m in MM if "2022-04" <= m <= "2022-12"]
+mu22, t22 = hac_mean(P22, 3)
+V["p22_t"] = f(t22, 1)
 mu4, t4 = hac_mean(P4)
 V["p4_t"] = f(t4, 1)
 dd = P2 + P3
 bd, sd_ = nw([rv(m) for m in dd], [[1.0, 1.0 if m >= "2016-01" else 0.0] for m in dd])
 V["p3_diff_t"] = f(bd[1] / sd_[1], 1)
 dd = P2 + P4
-bd4, sd4 = nw([rv(m) for m in dd], [[1.0, 1.0 if m >= "2022-04" else 0.0] for m in dd])
+bd4, sd4 = nw([rv(m) for m in dd], [[1.0, 1.0 if m >= "2023-01" else 0.0] for m in dd])
 V["p4_diff"] = f(bd4[1], 1, True)
 V["p4_diff_t"] = f(bd4[1] / sd4[1], 1)
 V["p4_diff_abs"] = f(abs(r(prow[3][3], 1) - r(prow[1][3], 1)), 1)
+V["p22_mean"] = f(st.mean(rv(m) for m in P22), 1, True)
 V["p4_mean_abs"] = f(abs(prow[3][3]), 1)
 V["p2_mean_abs"] = f(abs(prow[1][3]), 1)
 bn3, sn3 = nw([rv(m) for m in MS_all], [[1.0, third[m]] for m in MS_all])
@@ -520,8 +543,49 @@ V["n_specs_all"] = str(len(rob))
 assert all(float(row[2].replace("\u2212", "-")) > 0 for row in rob)
 V["trail_t"] = f(btr[1] / str_[1], 1)
 V["trail_n"] = f(len(TR))
+TRA = [m for m in MS_all if all(prevn(m, i) in third for i in range(2, 14))]
+trail_a = {m: st.mean(rv(prevn(m, i)) for i in range(2, 14)) for m in TRA}
+bta, sta = nw([rv(m) for m in TRA], [[1.0, trail_a[m]] for m in TRA])
+V["trail_all_b"] = f(bta[1], 2)
+V["trail_all_t"] = f(bta[1] / sta[1], 1)
+V["trail_all_n"] = f(len(TRA))
 # monthly sd since April 2022
 V["p4_sd"] = f(st.stdev(rv(m) for m in P4))
+# by calendar year, 2000 to 2026 (2020: January-February; 2021 none; 2022: April-December; 2026: January-August)
+cy = []
+for y in range(2000, 2027):
+    ms = [m for m in MM if m[:4] == str(y)]
+    if not ms:
+        continue
+    lab = str(y) + (" (Jan\u2013Feb)" if y == 2020 else " (Apr\u2013Dec)" if y == 2022 else " (Jan\u2013Aug)" if y == 2026 else "")
+    cy.append([y, lab, len(ms), r(st.mean(rv(m) for m in ms), 1), r(100.0 * sum(1 for m in ms if rv(m) < 0) / len(ms))])
+wcsv("chart_calendar_years.csv", ["year", "label", "months", "mean_two_revisions_per_month", "percent_revised_down"], cy)
+CY = {row[0]: row for row in cy}
+p2row = prow[1]
+wcsv("chart_lead_calendar.csv", ["label", "short", "months", "mean_two_revisions_per_month", "percent_revised_down"],
+     [["2000\u201315 average", "2000\u201315 avg", p2row[2], p2row[3], p2row[4]]] +
+     [[row[1], str(row[0]) + ("*" if row[0] in (2020, 2022, 2026) else ""), row[2], row[3], row[4]] for row in cy if row[0] >= 2016])
+for y in (2022, 2023, 2024, 2025, 2026):
+    V["cy%d" % y] = f(CY[y][3], 1, True)
+    V["cy%d_down" % y] = f(CY[y][4])
+    V["cy%d_n" % y] = str(CY[y][2])
+assert CY[2025][4] == 100
+V["cy2026_abs"] = f(abs(CY[2026][3]), 1)
+V["cy2024_abs0"] = f(abs(CY[2024][3]))
+V["cy2025_abs0"] = f(abs(CY[2025][3]))
+assert r(abs(CY[2024][3])) == 20 and r(abs(CY[2025][3])) == 56 and all(CY[y][3] < 0 for y in (2023, 2024, 2025))
+# trailing-average guide out of sample: from 2000, slope fitted on months before each month
+oe = on = 0.0
+k = 0
+for m in [q for q in TR if q >= "2000-01"]:
+    past = [q for q in TR if q < prevn(m, 2)]
+    bb, _, _, _ = ols([rv(q) for q in past], [[1.0, trail[q]] for q in past]) if k % 12 == 0 else (bb, 0, 0, 0)
+    k += 1
+    oe += (rv(m) - (bb[0] + bb[1] * trail[m])) ** 2
+    on += (rv(m) - st.mean(rv(q) for q in past)) ** 2
+V["trail_oos_rmse"] = f(math.sqrt(oe / k), 1)
+V["trail_oos_naive"] = f(math.sqrt(on / k), 1)
+V["trail_oos_n"] = str(k)
 
 # ---------------------------------------------------------------- 7. the test: September 2026 to August 2027 (twelve months)
 def win(y):  # September of y-1 to August of y
@@ -556,6 +620,23 @@ V["w_shift23_se"] = f(st.stdev(residw[y] for y in WR if y >= 2023) / 2)
 gap = r(abs(sh23)) / 2
 V["w_line23"] = f(gap)
 V["w_err23"] = f(100 * ncdf(-gap / sdw))
+resw0 = [residw[y] for y in WB]
+rw = ac1(resw0)
+V["w_rho"] = f(rw, 2)
+last = residw[2026]
+V["w_last"] = f(last, 0, True)
+mu_c = rw * last
+sd_c = sdw * math.sqrt(1 - rw ** 2)
+V["w_err_ar"] = f(100 * ncdf((-gap - mu_c) / sd_c))
+V["w_ok_ar"] = f(100 - r(100 * ncdf((-gap - mu_c) / sd_c)))
+# the steeper-reaction reading (old intercept, slope fitted to the windows since 2016) falls below the line when pace falls by more than:
+bBw = sum((W[y]["samp"] - bw[0]) * W[y]["dF"] for y in WR) / sum(W[y]["dF"] ** 2 for y in WR)
+V["w_B_slope"] = f(100 * bBw, 1)
+thr = gap / (bBw - bw[1])
+V["w_sep_thr"] = f(r(thr, -1))
+V["w_line0"] = f(r(bw[0]) - gap, 0, True)
+V["w_a_r"] = f(r(bw[0]))
+V["w_line0_m"] = f((r(bw[0]) - gap) / 12, 1, True)
 V["w_ok23"] = f(100 - r(100 * ncdf(-gap / sdw)))
 V["w_line_gap"] = f(abs(shW) / 2)
 V["w_pass_old"] = f(100 * ncdf(-(abs(shW) / 2) / sdw))     # chance an old-pattern year falls below the line
