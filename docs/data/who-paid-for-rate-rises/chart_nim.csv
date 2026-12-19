@@ -1,0 +1,5 @@
+group_phase,short,customer_margin_change_pp,reported_nim_change_pp
+"Variable-rate, rises","Variable, rises",2.34,1.78
+"Variable-rate, cuts and pause","Variable, cuts",-1.04,-0.85
+"Fixed-rate, rises","Fixed, rises",0.06,0.24
+"Fixed-rate, cuts and pause","Fixed, cuts",0.42,-0.01

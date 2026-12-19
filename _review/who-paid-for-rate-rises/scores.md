@@ -177,3 +177,17 @@ Mismatches: the error table's "Undecided 4%" for 2022–26 was the remainder (4.
 Main points: the fixed-rate group sits on the cross-country line in the cuts (common fall of about 0.22 in every country), so it is not an exception and the causal "deposits became less profitable" reading was unsupported; the ECB-rate split is near an identity and the wrong benchmark; the pooled +0.25 rests on 2023 (0.13 without it); the error table's +0.36 is optimistic (pooled +0.25 gives 7%/81%); structural deposit hedges have the opposite sign to the one implied; figures from the new models were in no downloadable file; the strip reply's three years were selective (use 2004–14 pooled); cuts-phase chart missing.
 
 v13: every error-table cell computed on its own, with a pooled-panel row; 13 of 18; z removed ("less than two standard errors of the difference"); caption "since 2014"; fixed-rate group described as on the line with a common fall; ECB-rate split removed; 2023 dependence stated (0.13 without it, also in table_panel.csv); hedge signs stated; table_nim_fits.csv and table_deposit_control.csv added; strip reply on 2004–14 pooled slopes; monthly euro-flow chart replaced by a group chart of reported against customer margins in both phases; key-rates file note in SOURCES.md.
+
+## Revision round 5 (v13, run 50): average 8.10, MET THE BAR, published
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 7.9 |
+| Finance professional | 7.8 |
+| Sceptical economist | 7.8 |
+| Fact-checker | 9.1 |
+| Designer | 7.9 |
+
+No reviewer found a figure that disagrees with the data (the fact-checker redid about 130, the others 20–60 each). Wording points from the fact-checker: "about one time in four" for 28%; the 0.01 differences between group figures and the average of the country bars (disclosed in the method; now also in the chart caption); unsourced qualitative claims (hedge sizes by country, business abroad by group, TLTRO holders, levy countries, central-bank profits); "firms, whose loans mostly float" without its euro-area basis.
+Main points for the next improvement: report the rises' intercept (+0.40) beside the cuts' (−0.22) (done in the published corrections); error rates ignore year-to-year variation in the true slope (about 0.15; pooled row would be about 14%/12%/74%); the pass condition partly re-tests the loan leg (pre-register the deposit slope below half the loan slope); without Malta the standard error is 0.21; asset-side swaps and covered-bond funding as the leading explanation for the fixed-rate group's flat reported margin; the €132bn is gross of TLTRO terms; Belgium's state note (September 2023) and Italy's retail bonds as deposit shocks; bank concentration as a deposit-market rival; the dek and several paragraphs are too dense; yearly chart title relies on standard errors not drawn; country chart title picks Lithuania.
+
+Published: v13 with round-5 corrections only (wording; no new analysis): the fitted intercepts named in the strip, short answer and body with both phases (+0.40 and −0.22, already in values); "a little more than one time in four"; unsourced country lists removed or marked as assumptions; the euro-area floating share of new loans to firms (86%, already in values) for "mostly float"; "gross of their other dealings with the ECB" on the €132bn; the taxpayer inference removed; the group-rounding note in the country chart's caption; intercept rows added to table_nim_fits.csv.

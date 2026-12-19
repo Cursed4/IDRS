@@ -20,6 +20,10 @@ Writes, in docs/data/who-paid-for-rate-rises/ (long format: series, country, per
   raw_ecb_dfr.csv         ECB deposit facility rate, the dates on which it changed (dataset FM, daily series).
   raw_ecb_ilm.csv         Eurosystem weekly financial statement (ILM): deposit facility and current accounts of credit
                           institutions, EUR millions, weekly.
+  raw_ecb_sup_nim.csv     ECB supervisory banking statistics (SUP, I2120): net interest margin of all supervised
+                          institutions by country, per cent, quarterly from 2020 Q2 (year to date, annualised by the
+                          ECB; banking groups at their highest level of consolidation in the SSM, business abroad
+                          included). B01 is the SSM total.
 
 Python standard library and curl. Run from the repository root:
 
@@ -71,6 +75,7 @@ VOL = [("vol_nfc_total", "M.U2.B.A2A.A.B.A.2240.EUR.N"), ("vol_nfc_float", "M.U2
        ("vol_house_total", "M.U2.B.A2C.A.B.A.2250.EUR.N"), ("vol_house_float", "M.U2.B.A2C.F.B.A.2250.EUR.N")]
 RAI = [("variable_share_new", "M.{cc}.SVLHPHH.EUR.MIR.Z")]
 DFR = "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=1999-01-01"
+SUP = [("nim_all_supervised", "Q.{cc}.W0._Z.I2120._T.ALL._Z._Z._Z.PCT.C")]
 ILM = [("deposit_facility", "W.U2.C.L020200.U2.EUR"), ("current_accounts", "W.U2.C.L020100.U2.EUR")]
 
 
@@ -125,6 +130,8 @@ def main(only):
         write("raw_ecb_dfr.csv", rows)
     if not only or "--ilm" in only:
         write("raw_ecb_ilm.csv", pull("ILM", ILM, "2003-01", cc=""))
+    if not only or "--sup" in only:
+        write("raw_ecb_sup_nim.csv", pull("SUP", SUP, "2020-Q1", cc="+".join(EA19 + ["B01"])))
 
 
 if __name__ == "__main__":

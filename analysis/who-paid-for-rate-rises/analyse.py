@@ -1019,17 +1019,32 @@ SPLITS = [("all", "All years, 2004–2026", lambda r: True, False),
           ("p3", "2022–2026", lambda r: r["y"] >= 2022, False),
           ("p3fe", "2022–2026, with country effects", lambda r: r["y"] >= 2022, True)]
 trows = []
+RAWFIT = {}
 for key, label, f, fe in SPLITS:
     rows_ = [r for r in prow if f(r)]
     res = fit(rows_, fe)
+    RAWFIT[key] = res
     line = [label, str(len(rows_))]
+    # The margin is the loan rate less the deposit rate, so its slope is the loan slope less the deposit slope
+    # (exactly, in OLS on the same regressors); it is shown as the difference of the two rounded slopes.
+    shown = {d_: round(res[d_][0][0], 2) for d_ in ("dl", "dd")}
+    shown["dm"] = round(shown["dl"] - shown["dd"], 2)
+    assert abs(shown["dm"] - res["dm"][0][0]) < 0.0101
     for dep in ("dl", "dd", "dm"):
         b_, s_ = res[dep]
-        put(f"sp_{key}_{dep}", fmt(b_[0], 2, True)); put(f"sp_{key}_{dep}_se", fmt(s_[0], 2))
-        line += [f"{b_[0]:.2f}", f"{s_[0]:.2f}"]
+        put(f"sp_{key}_{dep}", fmt(shown[dep], 2, True)); put(f"sp_{key}_{dep}_se", fmt(s_[0], 2))
+        line += [f"{shown[dep]:.2f}", f"{s_[0]:.2f}"]
     put(f"sp_{key}_n", str(len(rows_)))
     trows.append(line)
     print("SPLIT", line)
+for key, label, f in (("no23", "2022–2026 without 2023", lambda r: r["y"] >= 2022 and r["y"] != 2023),):
+    rows_ = [r for r in prow if f(r)]
+    res = fit(rows_, False)
+    l2, d2 = round(res["dl"][0][0], 2) + 0.0, round(res["dd"][0][0], 2) + 0.0
+    put(f"sp_{key}_dl", fmt(l2, 2, True)); put(f"sp_{key}_dd", fmt(d2, 2, True))
+    put(f"sp_{key}_dm", fmt(round(l2 - d2, 2), 2, True)); put(f"sp_{key}_dm_se", fmt(res["dm"][1][0], 2))
+    trows.append([label, str(len(rows_)), f"{l2:.2f}", f"{res['dl'][1][0]:.2f}", f"{d2:.2f}", f"{res['dd'][1][0]:.2f}",
+                  f"{round(l2 - d2, 2):.2f}", f"{res['dm'][1][0]:.2f}"])
 write_csv("table_panel.csv", ["sample", "country_years", "loan_rate_per_point_of_gap", "se", "deposit_rate_per_point_of_gap",
                               "se", "margin_per_point_of_gap", "se"], trows)
 for key in ("p2", "p3", "all"):
@@ -1066,9 +1081,12 @@ for y, rs in sorted(byp.items()):
     bl_, sl_, _, _ = ols([r["dl"] for r in rs], X_)
     bd_, sd_, _, _ = ols([r["dd"] for r in rs], X_)
     bm2, sm2, _, _ = ols([r["dm"] for r in rs], X_)
-    yrows.append([str(y), str(len(rs)), f"{bl_[1]:.2f}", f"{bd_[1]:.2f}", f"{bm2[1]:.2f}", f"{sm2[1]:.2f}"])
+    l2, d2 = round(bl_[1], 2), round(bd_[1], 2)
+    m2 = round(l2 - d2, 2)  # margin slope shown as loan slope less deposit slope (both rounded)
+    assert abs(m2 - bm2[1]) < 0.0101 and (m2 > 0) == (bm2[1] > 0)
+    yrows.append([str(y), str(len(rs)), f"{l2:.2f}", f"{d2:.2f}", f"{m2:.2f}", f"{sm2[1]:.2f}"])
     if y >= 2022:
-        put(f"yr{y}_dl", fmt(bl_[1], 2, True)); put(f"yr{y}_dd", fmt(bd_[1], 2, True)); put(f"yr{y}_dm", fmt(bm2[1], 2, True))
+        put(f"yr{y}_dl", fmt(l2, 2, True)); put(f"yr{y}_dd", fmt(d2, 2, True)); put(f"yr{y}_dm", fmt(m2, 2, True))
 write_csv("table_yearly.csv", ["year_to_october", "countries", "loan_rate_slope", "deposit_rate_slope", "margin_slope",
                                "margin_slope_se"], yrows)
 
@@ -1084,14 +1102,20 @@ put("pcy_run_n", str(sum(1 for r in yrows if int(r[0]) >= int(first_run))))
 # Country effects within 2022-2026
 res_ = fit([r for r in prow if r["y"] >= 2022], True)
 for dep in ("dl", "dd", "dm"):
-    put(f"sp_p3fe_{dep}", fmt(res_[dep][0][0], 2, True)); put(f"sp_p3fe_{dep}_se", fmt(res_[dep][1][0], 2))
+    put(f"sp_p3fe_{dep}_se", fmt(res_[dep][1][0], 2))
+put("sp_p3fe_dl", fmt(round(res_["dl"][0][0], 2), 2, True)); put("sp_p3fe_dd", fmt(round(res_["dd"][0][0], 2), 2, True))
+put("sp_p3fe_dm", fmt(round(round(res_["dl"][0][0], 2) - round(res_["dd"][0][0], 2), 2), 2, True))
 mx = max(yrows[-10:], key=lambda r: float(r[3]) / float(r[2]) if float(r[2]) > 0.1 else -9)
 put("dep_share_max", f"{100 * float(mx[3]) / float(mx[2]):.0f}"); put("dep_share_max_year", mx[0])
 ses = [float(r[5]) for r in yrows]
 put("yr_se_min", fmt(min(ses), 2)); put("yr_se_max", fmt(max(ses), 2))
 put("sd_eff_g_abs", fmt(abs(bm_[0] * sg_), 2))
 # Difference between periods in the deposit slope (independent samples)
-z_ = (num(V["sp_p1_dd"]) - num(V["sp_p3_dd"])) / (num(V["sp_p1_dd_se"]) ** 2 + num(V["sp_p3_dd_se"]) ** 2) ** 0.5
+# From the unrounded estimates (1.4); the rounded figures shown give 1.6. Both are below 2, which is all the text says.
+_a, _b = RAWFIT["p1"]["dd"], RAWFIT["p3"]["dd"]
+z_ = (_a[0][0] - _b[0][0]) / (_a[1][0] ** 2 + _b[1][0] ** 2) ** 0.5
+z_shown = (num(V["sp_p1_dd"]) - num(V["sp_p3_dd"])) / (num(V["sp_p1_dd_se"]) ** 2 + num(V["sp_p3_dd_se"]) ** 2) ** 0.5
+assert z_ < 2 and z_shown < 2
 put("z_dd_p1p3", fmt(z_, 1))
 z2 = (num(V["sp_p1_dd"]) - num(V["sp_p2_dd"])) / (num(V["sp_p1_dd_se"]) ** 2 + num(V["sp_p2_dd_se"]) ** 2) ** 0.5
 put("z_dd_p1p2", fmt(z2, 1))
@@ -1138,6 +1162,284 @@ assert (cm[2] - cm[1]) < int(V["acct_netc_12"])
 put("acct_bank_total01", str((acct[1][2] - acct[0][2]) + (acct[1][3] - acct[0][3])))
 put("ca_p0", fmt(mean([v for w, v in ILMW["current_accounts"].items() if week_month(w) == P0]) / 1e6, 2))
 print("constant mix", cm)
+
+# ---------------------------------------------------------------- v9: does the customer margin reach reported income?
+# ECB supervisory banking statistics (SUP, I2120): net interest margin of all supervised institutions by country,
+# year to date and annualised by the ECB; the second-quarter figure covers January to June. Compared with the
+# customer margin (all customer business, and households) averaged over the same six months, from MIR and BSI.
+NIM = load("raw_ecb_sup_nim.csv")
+NIMY = (2022, 2024, 2026)
+
+
+def h1_margin(c, y, which):
+    # Monthly margins from rates rounded to two decimals, summed in hundredths and averaged with half-up
+    # rounding (decimal arithmetic), so a reader averaging the shown monthly figures gets the same answer.
+    from decimal import Decimal, ROUND_HALF_UP
+    cents = 0
+    for mo in range(1, 7):
+        lr, dr = rates(c, f"{y}-{mo:02d}", which)
+        cents += int(round(round(lr, 2) * 100)) - int(round(round(dr, 2) * 100))
+    return float((Decimal(cents) / Decimal(600)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+nrows, NM = [], {}
+for c in sorted(COUNTRIES, key=lambda c: -VAR[c]):
+    n3 = [NIM[("nim_all_supervised", c)].get(f"{y}-Q2") for y in NIMY]
+    if n3[0] is None or n3[1] is None:
+        continue
+    a3 = [h1_margin(c, y, "all") for y in NIMY]
+    h3 = [h1_margin(c, y, "hh") for y in NIMY]
+    d = dict(n01=round(n3[1] - n3[0], 2), n12=None if n3[2] is None else round(n3[2] - n3[1], 2), a01=round(a3[1] - a3[0], 2),
+             a12=round(a3[2] - a3[1], 2), h01=round(h3[1] - h3[0], 2), h12=round(h3[2] - h3[1], 2))
+    NM[c] = d
+    nrows.append([NAMES[c], c, f"{VAR[c]:.0f}", "variable" if c in HI else "fixed" if c in LO else "between"]
+                 + ["" if x is None else f"{x:.2f}" for x in n3] + [f"{x:.2f}" for x in a3] + [f"{x:.2f}" for x in h3]
+                 + ["" if d[k] is None else f"{d[k]:.2f}" for k in ("n01", "n12", "a01", "a12")])
+write_csv("table_nim.csv", ["country", "code", "variable_share_pct", "group",
+                            "nim_h1_2022", "nim_h1_2024", "nim_h1_2026",
+                            "customer_margin_h1_2022", "customer_margin_h1_2024", "customer_margin_h1_2026",
+                            "household_margin_h1_2022", "household_margin_h1_2024", "household_margin_h1_2026",
+                            "nim_change_rises", "nim_change_cuts", "customer_margin_change_rises",
+                            "customer_margin_change_cuts"], nrows)
+NCP = {"01": list(NM), "12": [c for c in NM if NM[c]["n12"] is not None]}
+for ph in ("01", "12"):
+    put(f"nim_n{ph}", str(len(NCP[ph])))
+put("nim_missing12", ", ".join(NAMES[c] for c in NM if NM[c]["n12"] is None))
+put("nim_missing", lst([c for c in COUNTRIES if c not in NM]) if any(c not in NM for c in COUNTRIES) else "none")
+
+
+def slope_corr(x, y):
+    mx, my = mean(x), mean(y)
+    sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    sxx = sum((a - mx) ** 2 for a in x); syy = sum((b - my) ** 2 for b in y)
+    return sxy / sxx, sxy / (sxx * syy) ** 0.5, my - sxy / sxx * mx
+
+
+def ranks(v):
+    o = sorted(range(len(v)), key=lambda i: v[i]); r_ = [0.0] * len(v)
+    i = 0
+    while i < len(o):
+        j = i
+        while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r_[o[k]] = (i + j) / 2
+        i = j + 1
+    return r_
+
+
+for ph in ("01", "12"):
+    NC = NCP[ph]
+    x = [NM[c]["a" + ph] for c in NC]; y = [NM[c]["n" + ph] for c in NC]
+    b_, r_, a_ = slope_corr(x, y)
+    put(f"nim_b{ph}", fmt(b_, 2)); put(f"nim_r{ph}", fmt(r_, 2)); put(f"nim_a{ph}", fmt(a_, 2, True))
+    put(f"nim_a{ph}_abs", fmt(abs(a_), 2))
+    put(f"nim_rho{ph}", fmt(slope_corr(ranks(x), ranks(y))[1], 2))
+    loo = [slope_corr([NM[c]["a" + ph] for c in NC if c != o], [NM[c]["n" + ph] for c in NC if c != o])[0] for o in NC]
+    put(f"nim_b{ph}_min", fmt(min(loo), 2)); put(f"nim_b{ph}_max", fmt(max(loo), 2))
+    nb = [c for c in NC if c not in ("EE", "LV", "LT")]
+    put(f"nim_b{ph}_nobaltic", fmt(slope_corr([NM[c]["a" + ph] for c in nb], [NM[c]["n" + ph] for c in nb])[0], 2))
+    hx = [NM[c]["h" + ph] for c in NC]
+    put(f"nim_rh{ph}", fmt(slope_corr(hx, y)[1], 2))
+    print("NIM", ph, round(b_, 3), round(r_, 3), round(a_, 3), min(loo), max(loo))
+# Country chart for the rises: customer margin change against reported margin change, ordered by the former
+rc = sorted(NCP["01"], key=lambda c: -NM[c]["a01"])
+write_csv("chart_nim_countries.csv", ["country", "short", "customer_margin_change_rises_pp", "reported_nim_change_rises_pp"],
+          [[NAMES[c], c, f"{NM[c]['a01']:.2f}", f"{NM[c]['n01']:.2f}"] for c in rc])
+top_a = rc[0]; top_n = max(NCP["01"], key=lambda c: NM[c]["n01"])
+put("nim_top_c", NAMES[top_a]); assert top_a == top_n
+bot_a = rc[-1]; put("nim_bot_c", NAMES[bot_a])
+put("nim_bot_n", fmt(NM[bot_a]["n01"], 2, True)); put("nim_bot_a", fmt(NM[bot_a]["a01"], 2, True))
+put("nim_top_n", fmt(NM[top_a]["n01"], 2, True)); put("nim_top_a", fmt(NM[top_a]["a01"], 2, True))
+# How many of the countries with customer change below the median had reported change below the median?
+# Euro area as a whole: customer margin (U2 aggregate rates) against the SSM total reported margin (B01)
+ua = [h1_margin("U2", y, "all") for y in NIMY]
+nb = [NIM[("nim_all_supervised", "B01")][f"{y}-Q2"] for y in NIMY]
+put("ea_cm_h1_22", fmt(ua[0], 2)); put("ea_cm_h1_24", fmt(ua[1], 2)); put("ea_cm_h1_26", fmt(ua[2], 2))
+put("ea_cm_d01", fmt(round(ua[1] - ua[0], 2), 2, True)); put("ea_cm_d12", fmt(round(ua[2] - ua[1], 2), 2, True))
+put("ssm_nim_d01", fmt(round(nb[1] - nb[0], 2), 2, True)); put("ssm_nim_d12", fmt(round(nb[2] - nb[1], 2), 2, True))
+put("ssm_nim_d12_abs", fmt(abs(round(nb[2] - nb[1], 2)), 2))
+assert ua[2] > ua[1] and nb[2] < nb[1]
+# Without Finland (its banks' figures are dominated by a group whose lending is mostly outside the euro area)
+for ph in ("01", "12"):
+    nf = [c for c in NCP[ph] if c != "FI"]
+    put(f"nim_b{ph}_nofi", fmt(slope_corr([NM[c]["a" + ph] for c in nf], [NM[c]["n" + ph] for c in nf])[0], 2))
+# With controls: the variable-rate share, and household deposits over household loans at the start of the phase
+for ph, m0 in (("01", P0), ("12", P1)):
+    NC = NCP[ph]
+    y_ = [NM[c]["n" + ph] for c in NC]
+    b1, se1, _, _ = ols(y_, [[NM[c]["a" + ph] for c in NC], [VAR[c] / 100 for c in NC]])
+    b2, se2, _, _ = ols(y_, [[NM[c]["a" + ph] for c in NC], [VAR[c] / 100 for c in NC], [(sum(S[(k, c)][m0] for k in ('dep_hh_overnight', 'dep_hh_agreed', 'dep_hh_notice')) / S[('loan_hh_total', c)][m0]) for c in NC]])
+    put(f"nimc_b{ph}", fmt(b1[1], 2)); put(f"nimc_b{ph}_se", fmt(se1[1], 2))
+    put(f"nimc2_b{ph}", fmt(b2[1], 2)); put(f"nimc2_b{ph}_se", fmt(se2[1], 2))
+    put(f"nimc2_dlr{ph}", fmt(b2[3], 2, True)); put(f"nimc2_dlr{ph}_se", fmt(se2[3], 2))
+    nf = [c for c in NC if c not in ("FI", "LU")]
+    put(f"nim_b{ph}_nofilu", fmt(slope_corr([NM[c]["a" + ph] for c in nf], [NM[c]["n" + ph] for c in nf])[0], 2))
+    print("NIMC", ph, [round(x, 3) for x in b1], [round(x, 3) for x in se1], [round(x, 3) for x in b2], [round(x, 3) for x in se2])
+# Group averages (shown figures), both measures, both phases
+crow = []
+for g, lab in ((HI, "Variable-rate"), (LO, "Fixed-rate")):
+    for ph, phl in (("01", "rises"), ("12", "cuts and pause")):
+        gc = [c for c in g if c in NCP[ph]]
+        put(f"nim_gn_{'hi' if g is HI else 'lo'}{ph}", str(len(gc)))
+        a_ = round(mean([NM[c]["a" + ph] for c in gc]), 2); n_ = round(mean([NM[c]["n" + ph] for c in gc]), 2)
+        tag = ("hi" if g is HI else "lo") + ph
+        put(f"nim_g_{tag}", fmt(n_, 2, True)); put(f"cm_g_{tag}", fmt(a_, 2, True))
+        put(f"nim_g_{tag}_abs", fmt(abs(n_), 2)); put(f"cm_g_{tag}_abs", fmt(abs(a_), 2))
+        crow.append([f"{lab}, {phl}", f"{lab.split('-')[0]}, {'rises' if ph == '01' else 'cuts'}", f"{a_:.2f}", f"{n_:.2f}"])
+write_csv("chart_nim.csv", ["group_phase", "short", "customer_margin_change_pp", "reported_nim_change_pp"], crow)
+put("nim_ssm_22", fmt(NIM[("nim_all_supervised", "B01")]["2022-Q2"], 2))
+put("nim_ssm_24", fmt(NIM[("nim_all_supervised", "B01")]["2024-Q2"], 2))
+put("nim_ssm_26", fmt(NIM[("nim_all_supervised", "B01")]["2026-Q2"], 2))
+put("nim_last_q", max(p for p in NIM[("nim_all_supervised", "B01")]))
+for c in ("FR", "DE", "NL", "BE", "SK"):
+    put(f"nim12_{c}", fmt(NM[c]["n12"], 2, True)); put(f"cm12_{c}", fmt(NM[c]["a12"], 2, True))
+
+# ---------------------------------------------------------------- v9: deposit-market control
+# Household deposits relative to household loans at the start of each year (BSI stocks): a bank system with
+# deposits to spare need not bid for them. Added to the 2022-2026 and all-years panels.
+def dep_ratio(c, mo):
+    return sum(S[(k, c)][mo] for k in ("dep_hh_overnight", "dep_hh_agreed", "dep_hh_notice")) / S[("loan_hh_total", c)][mo]
+
+
+for r in prow:
+    r["dlr"] = dep_ratio(r["c"], f"{r['y'] - 1}-10")
+
+
+def fit_dlr(rows):
+    def dmn(key):
+        by = defaultdict(list)
+        for r in rows:
+            by[r["y"]].append(r[key])
+        mu = {y: mean(v) for y, v in by.items()}
+        return [r[key] - mu[r["y"]] for r in rows]
+    X = [dmn("g"), dmn("mg"), dmn("x"), dmn("xp"), dmn("dlr")]
+    return {dep: ols_cluster(dmn(dep), X, [r["c"] for r in rows]) for dep in ("dl", "dd", "dm")}
+
+
+for key, f in (("p3", lambda r: r["y"] >= 2022), ("all", lambda r: True)):
+    res = fit_dlr([r for r in prow if f(r)])
+    l2, d2 = round(res["dl"][0][0], 2), round(res["dd"][0][0], 2)
+    put(f"dlr_{key}_dl", fmt(l2, 2, True)); put(f"dlr_{key}_dd", fmt(d2, 2, True))
+    put(f"dlr_{key}_dm", fmt(round(l2 - d2, 2), 2, True)); put(f"dlr_{key}_dm_se", fmt(res["dm"][1][0], 2))
+    put(f"dlr_{key}_coef_dd", fmt(res["dd"][0][4], 2, True)); put(f"dlr_{key}_coef_dd_se", fmt(res["dd"][1][4], 2))
+    put(f"dlr_{key}_coef_dl", fmt(res["dl"][0][4], 2, True)); put(f"dlr_{key}_coef_dl_se", fmt(res["dl"][1][4], 2))
+    print("DLR", key, [round(b, 3) for b in res["dm"][0]], [round(b, 3) for b in res["dm"][1]],
+          "dd", [round(b, 3) for b in res["dd"][0]])
+
+# ---------------------------------------------------------------- v9: yearly margin slopes (chart) and the test's error rates
+write_csv("chart_yearly.csv", ["year_to_october", "margin_slope"], [[r[0], r[4]] for r in yrows])
+# The chart darkens the years at 0.10 or more (charts.json "highlight"); check the list there still matches.
+_hl = [i for i, r in enumerate(yrows) if float(r[4]) >= 0.10]
+_cj = json.load(open(os.path.join(ROOT, "content", "analyses", SLUG, "charts.json")))
+assert [c for c in _cj["charts"] if c["id"] == "yearly"][0]["highlight"] == _hl, _hl
+put("yr_first", yrows[0][0])
+# A single year's slope has a standard error of about the median of 2022-2026's; under a normal approximation:
+import statistics as _st
+# The 2027 slope's standard error depends on the October 2026 design: the gap is closely tied to the variable
+# share, so only the part of the gap the controls do not explain identifies the slope. Expected standard error =
+# median residual standard deviation of the yearly regressions 2022-2026 x sqrt(the gap's diagonal element of
+# (X'X)^-1) for the October 2026 cross-section (constant, gap, starting margin, variable share).
+sig = []
+for y, rs in sorted(byp.items()):
+    if y >= 2022:
+        _, _, _, e_ = ols([r["dm"] for r in rs], [[r["g"] for r in rs], [r["mg"] for r in rs], [r["v"] for r in rs]])
+        sig.append((sum(x * x for x in e_) / (len(rs) - 4)) ** 0.5)
+Xd = [[1.0, mgap(c, LAST), hhm(c, LAST), VAR[c] / 100] for c in COUNTRIES]
+XtXd = [[sum(r[i] * r[j] for r in Xd) for j in range(4)] for i in range(4)]
+inv_gg = solve(XtXd, [0.0, 1.0, 0.0, 0.0])[1]
+se_rec = _st.median(sig) * inv_gg ** 0.5
+# Share of the October 2026 gap's variance explained by the two controls
+_bg, _, r2_g, _ = ols([mgap(c, LAST) for c in COUNTRIES], [[hhm(c, LAST) for c in COUNTRIES], [VAR[c] / 100 for c in COUNTRIES]])
+put("test_r2_gap", f"{100 * r2_g:.0f}")
+put("test_se_hist", fmt(_st.median([float(r[5]) for r in yrows if int(r[0]) >= 2022]), 2))
+print("TEST se", round(se_rec, 3), "sigma", [round(x, 3) for x in sig], "r2 gap", round(r2_g, 3))
+from math import erf as _erf
+
+
+def _phi(z):
+    return 0.5 * (1 + _erf(z / 2 ** 0.5))
+
+
+b_true = num(V["sp_p3_dm"])
+put("test_se", fmt(se_rec, 2))
+put("test_p_fail_true", f"{100 * _phi(-b_true / se_rec):.0f}")  # chance the test fails although the claim holds
+put("test_p_fail_null", "50")  # chance it fails if the true slope is zero
+assert abs(_phi(0) - 0.5) < 1e-12
+put("test_p_pass_null", f"{100 * (1 - _phi(0.10 / se_rec)):.0f}")  # chance a zero slope still reaches 0.10
+put("test_p_pass_true", f"{100 * (1 - _phi((0.10 - b_true) / se_rec)):.0f}")
+b_low = num(V["sp_p2_dm"])  # 2015-2021 pooled margin slope
+put("test_b_low", fmt(b_low, 2, True))
+put("test_p_fail_low", f"{100 * _phi(-b_low / se_rec):.0f}"); put("test_p_pass_low", f"{100 * (1 - _phi((0.10 - b_low) / se_rec)):.0f}")
+# Record of the three outcomes in past years (shown slopes)
+ms = [(int(r[0]), float(r[4])) for r in yrows]
+put("rec_below0", str(sum(m <= 0 for _, m in ms))); put("rec_mid", str(sum(0 < m < 0.10 for _, m in ms)))
+put("rec_above", str(sum(m >= 0.10 for _, m in ms)))
+put("rec_above_since", str(sum(m >= 0.10 for y, m in ms if y >= 2014))); put("rec_n_since", str(sum(y >= 2014 for y, _ in ms)))
+
+# Downloadable record of the reported-margin fits and of the deposit-ratio control
+frows = []
+for ph, lab in (("01", "rises (H1 2022 to H1 2024)"), ("12", "cuts and pause (H1 2024 to H1 2026)")):
+    frows += [[lab, "customer margin only", V[f"nim_n{ph}"], V[f"nim_b{ph}"], "", V[f"nim_r{ph}"]],
+              [lab, "customer margin only: intercept", V[f"nim_n{ph}"], V[f"nim_a{ph}"].replace("−", "-").lstrip("+"), "", ""],
+              [lab, "with variable-rate share", V[f"nim_n{ph}"], V[f"nimc_b{ph}"], V[f"nimc_b{ph}_se"], ""],
+              [lab, "with variable-rate share and household deposits over loans", V[f"nim_n{ph}"], V[f"nimc2_b{ph}"],
+               V[f"nimc2_b{ph}_se"], ""],
+              [lab, "coefficient on deposits over loans (same model)", V[f"nim_n{ph}"], V[f"nimc2_dlr{ph}"].replace("−", "-").lstrip("+"),
+               V[f"nimc2_dlr{ph}_se"], ""],
+              [lab, "customer margin only, leaving out one country: lowest", "", V[f"nim_b{ph}_min"], "", ""],
+              [lab, "customer margin only, leaving out one country: highest", "", V[f"nim_b{ph}_max"], "", ""],
+              [lab, "customer margin only, without Finland and Luxembourg", "", V[f"nim_b{ph}_nofilu"], "", ""],
+              [lab, "customer margin only, without Estonia, Latvia and Lithuania", "", V[f"nim_b{ph}_nobaltic"], "", ""]]
+write_csv("table_nim_fits.csv", ["phase", "specification", "countries", "slope_or_coefficient", "se", "correlation"], frows)
+write_csv("table_deposit_control.csv", ["sample", "loan_rate_per_point_of_gap", "deposit_rate_per_point_of_gap",
+                                        "margin_per_point_of_gap", "margin_se", "deposit_ratio_coef_loan_rate", "se",
+                                        "deposit_ratio_coef_deposit_rate", "se"],
+          [["2022–2026", V["dlr_p3_dl"].replace("−", "-").lstrip("+"), V["dlr_p3_dd"].replace("−", "-").lstrip("+"),
+            V["dlr_p3_dm"].replace("−", "-").lstrip("+"), V["dlr_p3_dm_se"], V["dlr_p3_coef_dl"].replace("−", "-").lstrip("+"),
+            V["dlr_p3_coef_dl_se"], V["dlr_p3_coef_dd"].replace("−", "-").lstrip("+"), V["dlr_p3_coef_dd_se"]]])
+# ---------------------------------------------------------------- v11 additions
+# Countries whose household margin moved in opposite directions in the two phases
+put("hh_flip_n", str(sum((hch[c][0] > 0) != (hch[c][1] > 0) for c in COUNTRIES)))
+put("hh_flip_match_n", str(sum(((hch[c][0] > 0 > hch[c][1]) and VAR[c] >= 50) or ((hch[c][0] < 0 < hch[c][1]) and VAR[c] < 50)
+                               for c in COUNTRIES)))
+put("hh_both_up", lst([c for c in COUNTRIES if hch[c][0] > 0 and hch[c][1] > 0]))
+# Fixed-rate group, households, cuts and pause: loan rate over the ECB rate, and the ECB rate over the deposit rate
+put("lo_loanleg_d12", fmt(round(num(V["lo_hh_loanleg_p2"]) - num(V["lo_hh_loanleg_p1"]), 2), 2, True))
+put("lo_depleg_d12", fmt(round(num(V["lo_hh_depleg_p2"]) - num(V["lo_hh_depleg_p1"]), 2), 2, True))
+put("lo_depleg_d12_abs", fmt(abs(round(num(V["lo_hh_depleg_p2"]) - num(V["lo_hh_depleg_p1"]), 2)), 2))
+# Error rates under the test's own specification: average of the yearly margin slopes in each period
+# Computed from the figures shown: the slopes rounded to two decimals and the standard error as displayed (0.17).
+ys = {int(r[0]): float(r[4]) for r in yrows}
+se_disp = round(se_rec, 2)
+# Each cell is rounded on its own (rows need not sum to 100).
+for key, lo_, hi_ in (("a", 2022, 2026), ("p", None, None), ("b", 2015, 2021), ("z", None, None)):
+    if key == "p":
+        bb = num(V["sp_p3_dm"])  # pooled panel slope, 2022-2026, as shown
+    elif key == "z":
+        bb = 0.0
+    else:
+        bb = round(mean([ys[y] for y in range(lo_, hi_ + 1)]), 2)
+    f_, p_ = 100 * _phi(-bb / se_disp), 100 * (1 - _phi((0.10 - bb) / se_disp))
+    u_ = 100 * (_phi((0.10 - bb) / se_disp) - _phi(-bb / se_disp))
+    put(f"test_m{key}", fmt(bb, 2, True) if key != "z" else "0")
+    put(f"test_m{key}_fail", f"{f_:.0f}"); put(f"test_m{key}_pass", f"{p_:.0f}"); put(f"test_m{key}_und", f"{u_:.0f}")
+# Support readings in which loan rates did not rise with the gap (no repricing for deposits to lag)
+yl = {int(r[0]): float(r[2]) for r in yrows}
+put("rec_above_rep", str(sum(1 for y in ys if ys[y] >= 0.10 and yl[y] > 0)))
+put("rec_above_norep", ", ".join(str(y) for y in sorted(ys) if ys[y] >= 0.10 and yl[y] <= 0))
+# Which countries identify the 2027 slope: residuals of the October 2026 gap on the two controls
+gres = {c: e for c, e in zip(COUNTRIES, ols([mgap(c, LAST) for c in COUNTRIES],
+                                            [[hhm(c, LAST) for c in COUNTRIES], [VAR[c] / 100 for c in COUNTRIES]])[3])}
+top = sorted(COUNTRIES, key=lambda c: -abs(gres[c]))[:4]
+put("test_id4", lst(top))
+put("test_id4_share", f"{100 * sum(gres[c] ** 2 for c in top) / sum(e ** 2 for e in gres.values()):.0f}")
+print("ID", [(c, round(gres[c], 2)) for c in top])
+# Years since 2014 at least two standard errors above zero (shown figures)
+put("yr_t2_since", str(sum(1 for r in yrows if int(r[0]) >= 2014 and float(r[4]) >= 2 * float(r[5]))))
+put("yr_t2_list", ", ".join(r[0] for r in yrows if int(r[0]) >= 2014 and float(r[4]) >= 2 * float(r[5])))
+for y in (2006, 2009, 2011):
+    put(f"yr{y}_dd", [fmt(float(r[3]), 2) for r in yrows if r[0] == str(y)][0])
 
 # The ECB's latest change from its key-rates page (raw_ecb_key_rates_page.csv, written by
 # analysis/variable-rate-mortgages/fetch_key_rates.py): a change announced but not yet in force is not in the FM file.
