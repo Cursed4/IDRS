@@ -165,3 +165,8 @@
 - Raised by Turkish Airlines: did Turkish real wages in general jump in 2022–25, or only at firms that earn in dollars? TurkStat's labour cost index or the official minimum wage (if free and primary) against airline, bank and exporter pay per employee from listed companies' statements.
 - Raised by Turkish Airlines: what happened to air-cargo yields after 2022? Turkish Airlines' cargo revenue per seat-km fell about 40 log points from 2022 to 2025 while passenger revenue per seat-km rose; IATA or company cargo yields, if free.
 - Raised by Turkish Airlines: does Pegasus, with the same currency and labour market, show the same pay-share rise? Its IFRS statements on KAP (check access first).
+
+## Added by run 48 (19 December 2026)
+- Why did the ECB raise rates again in late 2026 when euro-area food and energy prices had stopped falling? (needs HICP components and the ECB's own projections; overlaps the rate pieces, so frame it as their extension if taken)
+- Do the euro area's newly raised rates reach variable-rate borrowers faster than in 2022? (a natural improvement for the mortgage piece once ECB MIR data for early 2027 arrive)
+- How much of a drug maker's sales growth is price and how much volume? A cross-company look at Novo Nordisk, Eli Lilly and others' reported figures (an improvement to the Novo piece, not a new topic)

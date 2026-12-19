@@ -515,3 +515,19 @@ Site opinions: all five reviewers in both rounds called the numbers unusually re
 - Designers (rounds 3, 5, 6, 7): bar-chart value labels fall back to whole numbers at 320px and drop category labels; tables whose numeric column is followed by a text column run together ("0.22)Pay held"): put numeric columns last or add left padding to text columns after numeric ones.
 - Designers (rounds 5, 7, 8): a three-line headline at 46px is hard to parse; company cards whose stat notes end ", FY2025" wrap to three lines and fall out of line with the cards beside them.
 - Several reviewers in every round: pages are getting dense with log points and regression notation for the stated readers; a one-line gloss of log points and real exchange rates near the strip would help (site-wide partial, not a redesign).
+
+## Site-wide check, run 48 (19 December 2026): items asked for by more than one reviewer
+- **Last x-axis tick uneven (designers and economists, runs 41–45): done.** Regular ticks are evenly spaced from the first year; the series' end is named at its last point in ink with its month or quarter, with a short tick, and regular ticks that would touch it are left out.
+- **Phone time axes show too few years (run 43): partly done.** Band edges that fall on whole years are named when there is room; bands that start mid-year still get no label.
+- **Line charts squashed at 768–1024px (run 43 designers): done.** Plots keep at least 200px (190 on phones); notes above make the chart taller.
+- **Phone legends: done.** Each series is drawn as in the chart (colour, dash, end marker), and the list follows the order the lines end, top first. Bar-chart keys keep their squares.
+- **Band figure colour (run 44): done.** `figS` names the series; otherwise a series whose name contains `figLabel`; `figInk` still works.
+- **Straight quotes and hyphen minus signs (runs 39–44): done** in all page text except the footer (the fixed AI line must stay unchanged).
+- **Tied periods read as a run (dollar and who-paid fact-checkers): done.** Non-consecutive ties now read "in 8 periods, the first … and the last …".
+- **Three widths down a page (720, 828, 884; runs 39, 42, 46): done.** Body figures, tables, notes and the data list are now 828px, the lead figure's width; text stays 720.
+- **Phone tables hide the middle year (Novo and Turkish Airlines designers): done.** At every width a table wider than its box scrolls inside the box with its first column fixed; no year is hidden.
+- **h3 directly above a chart title (runs 41, 45): done.** Such a subhead is set as a small sans heading with space above the chart's rule.
+- **Company-card figures past the card edge at 1024px (run 40): done** (two columns at 981–1240px with three cards).
+- **Rail "Recently revised" notes capitalised: done** (lower case after the date, as in the reference).
+- **Still open:** group dividers and group labels on long bar charts (mortgages and who-paid designers every round; a new chart feature: `groups` with start index, label and optional average); one encoding per concept across a page (use the existing `style` key per series when a piece is next revised); interval whiskers on estimate bars; long chart subtitles (a writing rule); density of statistics in prose (a writing rule).
+- **Fact-checkers' site opinions (run 48):** all seven found the data trail complete (every linked CSV present and described); the recurring weak spots are present-tense sentences that age within weeks and figures typed into charts.json rather than computed.

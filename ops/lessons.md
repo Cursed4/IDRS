@@ -296,3 +296,10 @@
 - **Do not pick the base year that flatters the claim**: 2022 was the low point of the real lira and of pay's share; from 2019 the lira's part has the opposite sign. Show the long base beside the short one from round 1.
 - **Slice with care in piece.md edits**: `s.index(...)` on text that also appears in the front matter (the strip quotes the body) cut the file once; edit the body only (split at the closing `---`).
 - `tools/review_shots.js` failed at 390px on v9 ("Clipped area is either empty or outside the resulting image") even after re-measuring the height; v9's phone slices were not made. Fix before the next panel round (try `clip` without `fullPage`, or scroll and take viewport shots).
+
+## Run 48 (site-wide check, 19 December 2026)
+- **Inline SVG inside a chart figure breaks the chart script** unless it selects the chart's own SVG: `fig.querySelector(":scope > svg")` (and `figure.chart > svg` in tools). Any new legend or icon SVG must be checked against every `querySelector("svg")`.
+- **A rate announced but not yet in force is not in the ECB's daily FM series.** Quote it from the ECB key-rates page, saved by `analysis/variable-rate-mortgages/fetch_key_rates.py <slug>` as `raw_ecb_key_rates_page.csv`, and write "has since announced … from <date>".
+- **Fact-checkers find present-tense drift, not wrong numbers**: on seven published pieces none disagreed with its data, but each had one sentence that had aged (a heading in the present tense, a "now", a central-bank rate). Date such sentences to the data's end when writing them.
+- **Never type a number into charts.json**: Novo's chart note carried a hand-typed "about DKK 0.2bn" with no data file. Use `{{v:…}}` from values.json for every figure in titles, subtitles and band notes.
+- `typo()` in build.py converts quotes and minus signs in page text; write pieces with plain quotes if easier, but the footer is excluded on purpose.
