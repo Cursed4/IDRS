@@ -512,7 +512,7 @@ def own_ctl(R, col, ctl):
 with open(os.path.join(DATA, "table_robustness.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["period", "own_us2y_control", "se", "own_gap_control", "se", "own_without_crisis_weeks", "se",
-                "own_advanced_basket", "se"])
+                "own_advanced_basket", "se", "own_without_sep_dec_2008", "se", "own_without_feb_apr_2020", "se"])
     for k, _ in P4:
         key = k.replace("-", "_")
         g, gs = own_ctl(SEL[k], "yenbroad", "dgap")
@@ -520,7 +520,12 @@ with open(os.path.join(DATA, "table_robustness.csv"), "w", newline="") as fh:
         put(f"{key}_own_gapctl", f(g, 2, True))
         put(f"{key}_own_nocrisis", f(x, 2, True))
         o, oa = OWN[(k, "yenbroad")], OWN[(k, "yenafe")]
-        w.writerow([k, w4(o["own"]), w4(o["own_se"]), w4(g), w4(gs), w4(x), w4(xs), w4(oa["own"]), w4(oa["own_se"])])
+        x8 = own_split([r for r in SEL[k] if "yenbroad" in r and not (D0(2008, 9, 1) <= r["week"] <= D0(2008, 12, 31))],
+                       "yenbroad") if k == "2008-12" else None
+        x20 = own_split([r for r in SEL[k] if "yenbroad" in r and not (D0(2020, 2, 1) <= r["week"] <= D0(2020, 4, 30))],
+                        "yenbroad") if k == "2020-22" else None
+        w.writerow([k, w4(o["own"]), w4(o["own_se"]), w4(g), w4(gs), w4(x), w4(xs), w4(oa["own"]), w4(oa["own_se"]),
+                    w4(x8 and x8["own"]), w4(x8 and x8["own_se"]), w4(x20 and x20["own"]), w4(x20 and x20["own_se"])])
 
 put("own_keep_2023_26", f(100 * d("2023_26_yenbroad_own") / d("2013_19_yenbroad_own"), 0))
 put("own_keep_2008_12", f(100 * d("2023_26_yenbroad_own") / d("2008_12_yenbroad_own"), 0))
@@ -618,6 +623,37 @@ for k in ("2013-19", "2020-26"):
     b, s_ = ols([r["yenbroad"] for r in R], [[1, r["dvix"], r["dus2"]] for r in R])
     put(f"{k.replace('-', '_')}_yenbroad_vix_own", f(10 * b[1], 2, True))
 
+# two steps (October 2016 and January 2020) and the gap, weeks from 2010
+B16 = D0(2016, 10, 1)
+b, s_ = ols([r["yenbroad"] for r in R10], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"],
+                                             FL(r) * (r["week"] >= B16), FL(r) * POST(r)] for r in R10])
+put("two_step16", f(-FALL * b[5], 2, True))
+put("two_step16_se", f(FALL * s_[5], 2))
+put("two_step20", f(-FALL * b[6], 2, True))
+put("two_step20_se", f(FALL * s_[6], 2))
+put("two_step_gap", f(-FALL * b[4], 2, True))
+put("two_step_gap_se", f(FALL * s_[4], 2))
+o1 = own_split([r for r in R10 if D0(2013, 1, 1) <= r["week"] < B16], "yenbroad")
+o2 = own_split([r for r in R10 if B16 <= r["week"] <= D0(2019, 12, 31)], "yenbroad")
+put("own_13_16", f(o1["own"], 2, True))
+put("own_13_16_se", f(o1["own_se"], 2))
+put("own_16_19", f(o2["own"], 2, True))
+put("own_16_19_se", f(o2["own_se"], 2))
+# the gap alone from 2010 (like for like with the step regression)
+b, s_ = ols([r["yenbroad"] for r in R10], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"]] for r in R10])
+put("gap10_only", f(-FALL * b[4], 2, True))
+put("gap10_only_se", f(FALL * s_[4], 2))
+# 2020-21 without February to April 2020
+o = own_split([r for r in rows if D0(2020, 1, 1) <= r["week"] <= D0(2021, 12, 31) and "yenbroad" in r
+               and not (D0(2020, 2, 1) <= r["week"] <= D0(2020, 4, 30))], "yenbroad")
+put("y2020x_own", f(o["own"], 2, True))
+put("y2020x_own_se", f(o["own_se"], 2))
+# kinds against 2013-19
+put("kind13_change", f(d("2023_26_yenbroad_ratefall") - d("2013_19_yenbroad_ratefall"), 2, True))
+put("kind13_change_se", f(math.sqrt(d("2023_26_yenbroad_ratefall_se") ** 2 + d("2013_19_yenbroad_ratefall_se") ** 2), 2))
+put("objection_part", f(-d("2013_19_within_gap") * d("gap_rise_1319_2326"), 2))
+put("kind13_keep", f(100 * d("2023_26_yenbroad_ratefall") / d("2013_19_yenbroad_ratefall"), 0))
+
 put("gap_low_part", f(-d("step10_gap_low") * d("gap_rise_1319_2326"), 2))
 put("gap_low_share", f(100 * d("gap_low_part") / d("own_fall_1319_2326"), 0))
 # AFE basket: change and z from displayed figures
@@ -630,9 +666,9 @@ put("afe_change_z", f(d("afe_change") / d("afe_change_se"), 1))
 for k in ("2008-12", "2013-19", "2020-22", "2023-26", "2020-26"):
     o = OWN[(k, "yenbroad")]
     key = k.replace("-", "_")
-    put(f"{key}_own3", f(o["own"], 3, True))
-    put(f"{key}_via3", f(o["via"], 3, True))
-    put(f"{key}_tot3", f(o["total"], 3, True))
+    put(f"{key}_own4", f(o["own"], 4, True))
+    put(f"{key}_via4", f(o["via"], 4, True))
+    put(f"{key}_tot4", f(o["total"], 4, True))
 
 # two-year blocks of the own gain with their average gap (for the carry comparison)
 with open(os.path.join(DATA, "table_two_year.csv"), "w", newline="") as fh:
@@ -703,16 +739,16 @@ put("own_line", f(line, 2))
 Phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
 
-def boot(k, draws=2000, block=8, seed=49):
+def boot(k, draws=2000, block=8, seed=49, length=156):
     R = [r for r in SEL[k] if "yenbroad" in r]
     rng = random.Random(seed)
     out = []
     for _ in range(draws):
         sample = []
-        while len(sample) < 104:
+        while len(sample) < length:
             i = rng.randrange(0, len(R) - block + 1)
             sample.extend(R[i:i + block])
-        sample = sample[:104]
+        sample = sample[:length]
         try:
             out.append(own_split(sample, "yenbroad")["own"])
         except ZeroDivisionError:
@@ -724,6 +760,12 @@ bs_now, bs_old = boot("2020-26"), boot("2013-19")
 put("own_false_alarm", f(100 * sum(x >= line for x in bs_now) / len(bs_now), 0))
 put("own_power", f(100 * sum(x >= line for x in bs_old) / len(bs_old), 0))
 bs_now23 = boot("2023-26")
+# how often have actual 156-week windows since 2020 been at or above the line?
+win = [own_split(rows[i - 155:i + 1], "yenbroad")["own"] for i in range(len(rows))
+       if i >= 155 and rows[i - 155]["week"] >= D0(2020, 1, 1)]
+put("own_windows_since2020", str(len(win)))
+put("own_windows_above", f(100 * sum(x >= line for x in win) / len(win), 0))
+put("own_windows_max", f(max(win), 2, True))
 put("own_false_alarm23", f(100 * sum(x >= line for x in bs_now23) / len(bs_now23), 0))
 m = sum(bs_now) / len(bs_now)
 put("own_test_se", f(math.sqrt(sum((x - m) ** 2 for x in bs_now) / (len(bs_now) - 1)), 2))

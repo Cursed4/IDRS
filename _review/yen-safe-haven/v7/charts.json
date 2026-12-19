@@ -1,0 +1,173 @@
+{
+  "lead": "twoyear",
+  "charts": [
+    {
+      "id": "twoyear",
+      "type": "bar",
+      "title": "Net of US yields, the yen's own gain in a US sell-off week dropped from {{v:y2016_own1}}% in 2016–17 to {{v:y2018_own1}}% in 2018–19 and has stayed below 1% since",
+      "sub": "The yen's change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, with that week's move in the US 2-year Treasury yield held constant, per cent. Two-year blocks; the last runs from January 2024 to {{v:end_week_short}}. On phones, blocks are labelled by their first year.",
+      "source": "Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yield, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
+      "alt": "Bar chart of the yen's own sell-off gain against a broad basket, net of US yields, in two-year blocks from 2008–09 to 2024–26: above 1.2% in every block to 2016–17, below 0.8% in every block since.",
+      "file": "chart_two_year.csv",
+      "x": "years",
+      "series": [
+        {
+          "col": "own_gain_net_of_us_yields_pct",
+          "name": "Own gain, net of US yields"
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "suffix": "%",
+        "plus": true
+      },
+      "highlight": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "xm": "short"
+    },
+    {
+      "id": "parts",
+      "type": "bar",
+      "title": "Net of US yields, the yen's sell-off gain against the basket fell from {{v:2013_19_yenbroad_own1}}% in 2013–19 to {{v:2020_22_yenbroad_own1}}% in 2020–22 and {{v:2023_26_yenbroad_own1}}% since 2023",
+      "sub": "The yen's change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, per cent, split into the part that comes through that week's move in the US 2-year Treasury yield and the rest. 2023–26 runs to {{v:end_week_short}}.",
+      "source": "Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yield, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
+      "alt": "Bar chart of the yen's gain against a broad basket in a week when US stocks fall 5%, split into the part net of US yields and the part through US yields, in four periods from 2008 to 2026.",
+      "file": "chart_parts.csv",
+      "x": "period",
+      "series": [
+        {
+          "col": "own_gain_net_of_us_yields_pct",
+          "name": "Net of US yields"
+        },
+        {
+          "col": "gain_through_us_yields_pct",
+          "name": "Through US yields"
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "suffix": "%",
+        "plus": true
+      }
+    },
+    {
+      "id": "yields",
+      "type": "bar",
+      "title": "A US sell-off brought a fall of {{v:2008_12_yfall_abs}} to {{v:2023_26_yfall_abs}} basis points in the US 2-year yield, except in 2020–22, when it barely moved ({{v:2020_22_yfall}})",
+      "sub": "Change in the US 2-year Treasury yield in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, basis points.",
+      "source": "Federal Reserve Board H.15 2-year yield (DGS2) and Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
+      "alt": "Bar chart of the change in the US two-year yield in a week when US stocks fall 5%, in four periods from 2008 to 2026.",
+      "file": "chart_yields.csv",
+      "x": "period",
+      "series": [
+        {
+          "col": "us2y_change_bp_in_selloff_week",
+          "name": "US 2-year yield"
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "suffix": "",
+        "plus": true
+      },
+      "highlight": 2
+    },
+    {
+      "id": "flows",
+      "type": "bar",
+      "title": "Japanese investors pulled back more in sell-off weeks since 2020 than in 2015–19, but within the margin of error",
+      "sub": "Japanese residents' net purchases of foreign equity and long-term debt securities, billion yen a week, estimated for a week in which the Nasdaq Composite is flat and for one in which it falls {{v:fall}}%. February 2015 to December 2019 and January 2020 to {{v:end_week_short}}.",
+      "source": "Japan Ministry of Finance, International Transactions in Securities (weekly, designated major investors); Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
+      "alt": "Bar chart of Japanese residents' weekly net purchases of foreign securities in a flat week and in a week when US stocks fall 5%, in 2015 to 2019 and since 2020.",
+      "file": "chart_flows.csv",
+      "x": "period",
+      "series": [
+        {
+          "col": "flat_week_bn",
+          "name": "Flat week"
+        },
+        {
+          "col": "week_with_fall_bn",
+          "name": "Week with a 5% fall"
+        }
+      ],
+      "yfmt": {
+        "dec": 0,
+        "suffix": "",
+        "plus": true
+      }
+    }
+  ],
+  "spark": {
+    "file": "chart_two_year.csv",
+    "x": "years",
+    "col": "own_gain_net_of_us_yields_pct",
+    "name": "Yen's own sell-off gain, net of US yields, %",
+    "fmt": {
+      "dec": 1,
+      "suffix": "%",
+      "plus": true
+    }
+  },
+  "datasets": [
+    {
+      "file": "weekly_changes.csv",
+      "label": "Weekly changes: yen, franc, euro, baskets, Nasdaq, VIX, yields, Japanese flows",
+      "note": "{{v:n_weeks}} weeks, 1990 to 2026, CSV"
+    },
+    {
+      "file": "chart_two_year.csv",
+      "label": "The yen's own sell-off gain by two-year block",
+      "note": "9 blocks, 2008 to 2026, CSV"
+    },
+    {
+      "file": "table_two_year.csv",
+      "label": "Two-year blocks with standard errors and the average rate gap",
+      "note": "9 blocks, CSV"
+    },
+    {
+      "file": "chart_parts.csv",
+      "label": "The yen's sell-off gain, net of and through US yields",
+      "note": "4 periods, CSV"
+    },
+    {
+      "file": "table_parts.csv",
+      "label": "Both parts for three yardsticks, with standard errors",
+      "note": "8 periods, CSV"
+    },
+    {
+      "file": "table_robustness.csv",
+      "label": "The own gain with other controls, without crisis weeks and on the advanced-economy basket",
+      "note": "4 periods, CSV"
+    },
+    {
+      "file": "chart_rolling_own.csv",
+      "label": "Rolling three-year sell-off gain against the basket, all and net of yields",
+      "note": "weekly, 2009 to 2026, CSV"
+    },
+    {
+      "file": "chart_yields.csv",
+      "label": "US 2-year yield in a sell-off week",
+      "note": "4 periods, CSV"
+    },
+    {
+      "file": "table_periods.csv",
+      "label": "Every pooled sell-off gain by period, with standard errors",
+      "note": "13 periods, CSV"
+    },
+    {
+      "file": "chart_flows.csv",
+      "label": "Japanese net purchases of foreign securities in sell-offs",
+      "note": "2 periods, CSV"
+    },
+    {
+      "file": "table_episodes.csv",
+      "label": "The ten largest weekly Nasdaq falls since 2008, and 2 August 2024",
+      "note": "11 weeks, CSV"
+    }
+  ]
+}
