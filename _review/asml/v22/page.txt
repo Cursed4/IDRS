@@ -1,0 +1,382 @@
+Company deep dive  Semiconductors
+
+ASML: South Korea took the growth of early 2026
+
+South Korea supplied 77% of the rise in ASML’s first-half sales outside China, while sales to China fell. The forecast here: in the second half of 2026 South Korea again supplies more than half the rise, and memory chips keep close to half of machine sales.
+
+IDRS research, directed by Ege Ozat. Published 17 Dec 2026, revised 19 Dec.
+
+South Korea supplied 77% of the rise in ASML’s first-half sales outside China, as sales to China fell €829m
+
+Change in net sales by the place of the customer’s factory, first half of 2026 against first half of 2025, € million. Elsewhere: outside Taiwan, South Korea and China.
+
+−€1,000m
+€0m
+€1,000m
+€2,000m
+€3,000m
+€2,672m
+South Korea
+€753m
+Taiwan
+−€829m
+China
+€65m
+Elsewhere
+Source: ASML Statutory Interim Report 2026, net sales by region (PDF page 19). Each bar is the difference of two rounded figures: they add to €2,661m, the exact total is €2,660m. Fetched 17 Dec 2026.
+Download the data (CSV)
+Claim
+
+In the second half of 2026, as in the first, South Korea supplies more than half the rise in ASML’s sales outside China, and memory chips keep close to half of its machine sales.
+
+Evidence
+
+South Korea supplied €2,672m of the €3,489m first-half rise outside China (77%). Memory took 49.8% of machine sales, against 41.8% at best in 2023–⁠25.
+
+Strongest objection
+
+A swing back to Taiwan and logic. Taiwan supplied 78% of FY2025’s rise outside China; logic’s first-half system count went from 157 to 180.
+
+Reply: The first half went the other way: Taiwan took 22% of that rise; logic’s machine sales fell €715m. The tests are set to catch a swing.
+
+What would disprove it
+
+ASML’s FY2026 reports (January to March 2027) showing, for the second half, South Korea under 48% of the rise in sales outside China, or memory at 41.8% of machine sales or less. Holds above 52% and 48.3%; between, undecided.
+
+What it sells and to whom
+
+ASML, based in Veldhoven in the Netherlands, makes lithography machines: the tools that project the pattern of a circuit on to a silicon wafer, layer by layer. The shorter the wavelength of the light, the finer the pattern. Its machines come in five classes, from the newest to the oldest:
+
+EUV (extreme ultraviolet), for the finest layers of the most advanced chips. ASML’s annual report says it is currently the world’s only manufacturer of EUV lithography systems. It counted 48 as sold in FY2025, 4 of them the newest version, which it calls High NA.
+ArF immersion, the most capable of the older deep-ultraviolet (DUV) family: 193-nanometre light passed through water.
+ArF dry, KrF and i-line, at 193, 248 and 365 nanometres, for coarser layers and simpler chips.
+
+It also sells machines that measure and inspect wafers, and services and upgrades installed machines.
+
+Its customers make logic chips, which compute, and memory chips, which store data. ASML does not name them, but in FY2025 the largest took 23.9% of net sales and the two largest 38.0%. By the place of the customer’s factory, China took 29.1%, Taiwan 25.5% and South Korea 25.0%; this page calls every other place “elsewhere” (the United States, Japan, Singapore, the rest of Asia, Europe, the Middle East and Africa). In October 2025 ASML said it expected its sales in China to fall significantly in 2026, which it put down to lower demand from Chinese customers, so the page measures growth outside China, where a fall in China cannot move the shares.
+
+How it makes money
+
+Three-quarters of sales are machines (“net system sales” in ASML’s accounts). The rest, 25.1% in FY2025, is servicing and upgrades to installed machines, called service and upgrades here. By the cost of sales the 2025 report gives for each line, gross margin was 53.5% on machines and 50.9% on service and upgrades, up from 52.2% and 48.2% in FY2024.
+
+Customers pay ahead: part of the price of a machine comes in before ASML books the sale, and amounts received or invoiced in advance sit on the balance sheet as contract liabilities. That can lift cash above profit and make it lumpy: free cash flow, €40,433m over FY21 to FY25, came to 111% of net income.
+
+Within machines, the money is at the top. By ASML’s own percentages EUV was 48% of machine sales in FY2025 and ArF immersion 42%, together 90%; the two were 87% in the first half of 2026.
+
+EUV and ArF immersion were 90% of ASML’s machine sales in FY2025; rivals reported selling neither in their latest year
+
+Share of ASML’s FY2025 machine sales by class of machine, in per cent, from newest (EUV) to oldest (i-line). Under each class: the number of machines of that class its rivals reported selling (Canon in 2025 and Nikon in its year to March 2026, together). Measuring and inspection machines are the other 3%.
+
+0%
+20%
+40%
+60%
+48%
+EUV
+no rival reports one
+42%
+ArF immersion
+Nikon: 0 sold
+2%
+ArF dry
+rivals: 3 sold
+4%
+KrF
+rivals: 50 sold
+1%
+i-line
+rivals: 208 sold
+Source: ASML press conference presentation, 28 Jan 2026, page 25; Canon FY2025 results presentation, lithography units table; Nikon financial and business data, year to March 2026, section 6. Fetched 17 Dec 2026.
+Download the data (CSV)
+Five years of financials
+
+Fiscal years end on 31 December. The figures follow US GAAP, the American accounting rules under which ASML reports.
+
+€ million	FY21	FY22	FY23	FY24	FY25
+Income (US GAAP)
+Machine sales	13,653	15,430	21,939	21,769	24,474
+Service and upgrades	4,958	5,743	5,620	6,494	8,193
+Total net sales	18,611	21,173	27,559	28,263	32,667
+Gross margin, %	52.7	50.5	51.3	51.3	52.8
+R&D costs	2,547	3,254	3,981	4,304	4,699
+Operating income	6,750	6,501	9,042	9,022	11,301
+Operating margin, %	36.3	30.7	32.8	31.9	34.6
+Net income	5,883	5,624	7,839	7,572	9,609
+Return on equity, %	49.0	59.3	70.4	47.4	50.5
+Earnings per share, €	14.36	14.14	19.91	19.25	24.73
+Machines and orders (ASML’s measures)
+Lithography machines sold	309	345	449	418	327
+Net bookings	26,240	30,674	20,041	18,899	28,035
+Cash
+Cash from operations	10,847	8,487	5,443	11,166	12,659
+Capital spending	940	1,319	2,196	2,083	1,631
+Free cash flow	9,907	7,168	3,247	9,083	11,028
+
+Gross margin: sales less the cost of what was sold, as a share of sales. Operating margin: what is left after research, selling and administrative costs as well. Net bookings: orders taken in the year. Return on equity: net income over the average of the opening and closing equity. Earnings per share are basic. Rows are rounded separately; free cash flow is the difference of the two rows above it as shown, and is not a US GAAP measure; capital spending includes intangible assets. FY21 operating income includes a gain on the sale of subsidiaries.
+
+Net sales rose 76% in four years, from €18,611m in FY21, and rose every year. Gross margin stayed between 50.5% and 52.8%. ASML’s report puts the FY2025 rise in gross margin down to a richer mix of standard EUV machines and to higher sales and margins in service and upgrades, partly offset by High NA machines.
+
+2026 so far. In the first nine months service and upgrades grew 41% and machines 26%. ASML says upgrades that raise the output of installed machines lifted the third quarter’s gross margin of 57.5% above its guidance; that quarter’s net income also includes a €509.7m gain on equity investments. ASML expects €44bn to €45bn of sales for the year (it began the year expecting €34bn to €39bn), with a fourth-quarter gross margin of about 57%. These are forecasts, not results.
+
+First nine months	2025	2026
+Net sales, €m	22,949	29,755
+Gross margin, %	53.1	55.0
+Operating margin, %	34.3	39.6
+Service and upgrades, €m	6,059	8,538
+
+Margins. ASML began 2026 expecting a gross margin of 51% to 53% for the year, raised that to 54% to 56% in July and to about 56% in October. Over the nine months research, selling and administrative costs rose 6% (€4,319m to €4,594m) while sales rose 30%, so the operating margin rose further than the gross margin.
+
+Cash and orders. Operating cash flow was −⁠⁠€483m in the first half, when contract liabilities due within a year fell from €16,006m to €13,858m (interim balance sheet, EU-IFRS), and €11,798m in the third quarter, when those due after more than a year rose from €3.6bn to €9.3bn. ASML’s 2026 releases give no bookings or backlog figure (the order book was €38.8bn at the end of 2025), so the long-dated prepayments are the nearest sign of orders, alongside ASML’s statement that its planned supply for 2027 and 2028 will not fully meet demand.
+
+Receivables rose from €3.0bn at the end of 2025 to €9.3bn at 27 September; in the first halves of 2024 and 2025 ASML had sold €370.2m and €1,469.5m of receivables through factoring, and in the first half of 2026 none.
+
+Balance sheet and payouts. Over nine months free cash flow was €10,060m and ASML paid out €8,525m, €6,148m of it in buy-backs under a programme of up to €12bn to run to the end of 2028. At 27 September it held €12,735m of cash and short-term investments against €1,963m of long-term debt. The third-quarter statements do not show debt due within a year; taking the €1,735m of 28 June (interim balance sheet, EU-IFRS) less the €1,000m repaid in the quarter gives an estimate of €735m, and net cash of about €10,037m.
+
+At the close on 18 December 2026 the shares traded at €1,322.60 on Euronext Amsterdam: roughly €507bn, an approximation using the 383.1 million average shares of the third quarter. Nothing on this page is advice to buy or sell anything.
+
+Position against competitors
+
+ASML’s report says it competes primarily with Canon and Nikon, in DUV machines. Each publishes how many lithography machines it sells.
+
+Machines sold	ASML 2025	Canon 2025	Nikon to Mar 2026	ASML share
+EUV	48	n/r	n/r	100%
+ArF immersion	131	n/r	0	100%
+ArF dry	16	n/r	3	84%
+KrF	78	46	4	61%
+i-line	54	188	20	21%
+All	327	234	27	56%
+
+“n/r”: the maker’s table has no such class. Nikon’s year runs from April 2025 to March 2026. Counts for ASML and Nikon include used and refurbished machines.
+
+Neither rival reports an EUV machine. Nikon, the only one that reports immersion machines, sold 11 and 3 in the two years to March 2025 and none in the eighteen months from April 2025 to September 2026. In November it still forecast 3 for the year to March 2027, but a year earlier it had forecast 3 for the year to March 2026, cut that to 0 in November 2025 and sold none: a small presence at most.
+
+In the older classes the rivals compete in earnest: ASML sold 148 of the 409 ArF dry, KrF and i-line machines the three reported (36%), and by ASML’s whole-percentage shares its sales of KrF and i-line machines roughly halved from FY2023 to FY2025, while its count of KrF machines fell from 184 to 78 and the rivals’ from 60 to 50.
+
+2026 so far. Canon reports each quarter and Nikon each quarter of its April-to-March year, so the three makers can be compared on the same months: January to June.
+
+Machines sold, Jan–Jun	ASML	Canon	Nikon	ASML %
+ArF immersion	56 → 40	n/r	2 → 0	97% → 100%
+ArF dry	7 → 13	n/r	1 → 4	88% → 76%
+KrF	38 → 65	24 → 27	2 → 5	59% → 67%
+i‑line	27 → 20	83 → 65	13 → 11	22% → 21%
+KrF + i‑line	65 → 85	107 → 92	15 → 16	35% → 44%
+
+Machines sold in January to June, 2025 → 2026. Nikon’s months are regrouped from its quarterly reports, and its i-line row is its class “i-line, etc.” “n/r”: Canon’s table has no such class, so ASML’s share there is of ASML and Nikon only. Counts are units, not value; ASML’s and Nikon’s include used and refurbished machines, and Canon’s table does not say. Download the data (CSV).
+
+ASML’s share of KrF and i-line machines was 44% in the first half of 2026, against 35% a year earlier. Two things made it: ASML sold 27 more KrF machines (the rivals 6 more), and Canon sold fewer i-line machines; with Canon’s i-line count held at its level of January to June 2025, the share would be 40%.
+
+On counts this small, one half-year proves little: Fisher’s exact test, which asks how often chance alone would split the machines this differently, gives p = 0.07 for KrF and i-line together and p = 0.40 for KrF alone. In ArF dry, with 1 and 4 machines from Nikon, the fall in ASML’s share means little either way. So the first half of 2026 shows no gain by the rivals in KrF and i-line, not a win for ASML.
+
+These classes are a small part of ASML’s business: KrF and i-line machines brought in €886m in the first half of 2026, 6.9% of its machine sales (€654m and 5.8% a year earlier).
+
+Canon expects more, not less. Its projection for 2026 KrF machines moved from 71 in January to 69, 70 and then 66 in October, still 43% above the 46 it sold in 2025. After 41 in the first nine months (31 a year earlier), it needs 25 in the fourth quarter, against 15 in the fourth quarter of 2025.
+
+Canon ties this to memory: it said in January that orders for its lithography machines for memory device manufacturing were rising, and in July that its lithography revenue growth was driven by memory-related demand. If so, the memory build-out described below is reaching ASML’s rivals too, in the older classes.
+
+ASML’s report also mentions unnamed new competitors, some driven by an ambition of self-sufficiency; no Chinese maker’s counts are among the sources used.
+
+What could break it
+
+Its markets falling together. ASML’s quarterly presentations give machine sales by the place they are shipped to, in whole percentages read from charts.
+
+In two years China’s share of ASML’s machine sales fell from 49% to 14%; South Korea’s rose from 28% to 43%
+
+Share of ASML’s machine sales by the place they are shipped to, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The United States, not drawn, was the largest once, with 28% in the fourth quarter of 2024.
+
+0%
+10%
+20%
+30%
+40%
+50%
+Q1
+2024
+Q2
+Q3
+Q4
+Q1
+2025
+Q2
+Q3
+Q4
+Q1
+2026
+Q2
+49%
+28%
+South Korea
+43%
+Taiwan
+30%
+China
+14%
+Source: ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide “Net system sales breakdown” (pages in the data file). Fetched 17 Dec 2026.
+Download the data (CSV)
+
+The largest destination changed five times in ten quarters, once to the United States. In none of the nine quarter-to-quarter changes did machine sales to Taiwan, South Korea and China all fall. That is weak comfort: if the three moved independently, each falling as often as it did, a run of nine with no joint fall would happen about 46% of the time, so the record does not show that the markets offset each other.
+
+Export rules. ASML needs licences to export EUV machines and certain immersion machines, and American rules restrict what it may sell or service for some Chinese chipmakers. China took 24.1% of first-half sales in 2025 and 15.9% in 2026.
+
+Memory turning down. If the hypothesis below holds, the 2026 boom rests on memory makers, and memory’s share of ASML’s machine sales has ranged from 22.5% to 49.8% across the seven half-years since 2023: a boom led by one end use can reverse as quickly. ASML attributes demand for both logic and memory to AI, so the two could also fall together.
+
+One supplier. ASML names Carl Zeiss SMT as its sole supplier of optical parts and says that supplier’s capacity limits how many machines ASML can build.
+
+The view
+
+In EUV and immersion no rival reported selling a machine in its latest year (Canon’s table has no immersion class), so the exposure is to a few places, end uses and buyers rather than to competitors. The forecast is descriptive: the boom of 2026 goes to South Korea and to memory. The reason offered is a hypothesis; the tests check the forecast, not the reason.
+
+Where the first half’s growth went
+
+ASML’s interim reports give first-half sales by the place of the customer’s factory, exactly.
+
+First half, €m	2023	2024	2025	2026
+Taiwan	5,169	1,503	4,362	5,115
+South Korea	3,696	2,955	4,414	7,086
+China	2,107	4,799	3,712	2,883
+Elsewhere	2,677	2,276	2,945	3,010
+Total	13,649	11,533	15,433	18,093
+South Korea, % of sales outside China	32.0	43.9	37.7	46.6
+
+Rows are rounded separately, so a column may differ from its total by 1.
+
+Against the first half of 2025, sales outside China rose €3,489m: South Korea supplied €2,672m (77%), Taiwan 22% and elsewhere 2%. The starting point matters: from the first half of 2024, South Korea supplied 49%, and in FY2025 on FY2024 it supplied 34% against Taiwan’s 78%. A measure with no base says the same in milder form: South Korea’s share of first-half sales outside China was 32.0%, 43.9%, 37.7% and 46.6% from 2023 to 2026. The third quarter (€4,146m more than a year earlier) has no figure by place in the documents used.
+
+Memory, South Korea and logic in the first half
+
+In the first half of 2026, against a year earlier, machines for memory chips brought in €2.2bn more and machines shipped to South Korea about €2.3bn more; logic’s sales fell €715m, though its count of systems (measuring and inspection machines included) rose from 157 to 180. Memory’s 49.8% of machine sales was the highest of the seven half-years since 2023.
+
+South Korea’s share of ASML’s machine sales has mostly moved with memory chips’ share
+
+Share of ASML’s machine sales shipped to South Korea, and share sold for making memory chips, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The two moved in opposite directions in 2 of the nine changes.
+
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+Q1
+2024
+Q2
+Q3
+Q4
+Q1
+2025
+Q2
+Q3
+Q4
+Q1
+2026
+Q2
+51%
+Memory chips
+49%
+South Korea
+43%
+Source: ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide “Net system sales breakdown” (pages in the data file). Fetched 17 Dec 2026.
+Download the data (CSV)
+
+Hypothesis: South Korea’s memory makers are buying ASML’s machines for AI-related memory chips, and that build-out is ASML’s 2026 boom. ASML’s 2025 report says investment in high-bandwidth memory and DDR5, two kinds of memory chip, “to support AI-related applications” remains a key growth driver in the memory market.
+
+The two shares moved together, but the splits overlap: if South Korea’s buyers are mostly memory makers, they would. No document used gives memory sales by place, so the link is an inference.
+
+Three other accounts fit parts of the record; they are discussed, not tested. A broad base, ASML’s own view: AI demand is reaching more customers. That is about customers, not places; the FY2026 annual report will give the two largest customers’ share of sales (30.5% in FY2024, 38.0% in FY2025), and a fall below 38.0% would mean the boom is Korean but not narrow.
+
+Rationing: ASML sold 29 standard EUV machines in the first half, a rate of 58 a year against stated capacity of about 65; if scarce machines are allocated, sales show who was allocated one, not who wants one. The forecast is about sales either way. Upgrades: service and upgrades supplied €2,479m of the €6,806m rise in nine-month sales (36%); test 2 counts machines only, so an upgrade boom cannot pass it.
+
+The two tests
+
+Each test asks one question about the second half of 2026. Both come from ASML’s FY2026 reports: the results in late January 2027 give machine sales by end use for the year (less the first half, the second half), and the annual report, by March 2027, gives sales by place.
+
+Second half of 2026	Fails	Holds
+1. South Korea’s part of the rise in sales outside China	below 48%	above 52%
+2. Memory’s share of machine sales	41.8% or less	above 48.3%
+
+Test 1 compares the second half of 2026 with the second half of 2025. The bands between the columns are several times the rounding of the shares ASML prints.
+
+Test 1 asks whether South Korea again supplied most of the new money outside China. Growth spread evenly across places, at the mix of the second half of 2025, gives 33% and fails.
+Test 2 asks whether memory stayed above its best half-year before 2026 (41.8%, the first half of 2024) by more than China’s fall alone could explain. A return to memory’s ten-quarter average share (39.6%) fails.
+
+Rules, set now. The forecast holds only if both tests hold, and fails if either fails; anything else is undecided. Test 1 is void, and the forecast undecided, if second-half sales outside China rise by less than €3bn.
+
+How the lines were set, and what could mislead
+
+Test 1 in euros. At the middle of ASML’s guidance, with China keeping its first-half share, second-half sales outside China come to about €22.2bn, against €11.4bn a year earlier. Holding test 1 then means more than about €9.3bn of second-half sales to South Korea: below its first-half share of sales outside China, though far above the second half of 2025. Read from the first half to the second, that lets South Korea take under a third of the rise ((€9.3bn − €7.1bn) ÷ (€22.2bn − €15.2bn) = 31%), so a pass says the second half resembled the first against a year earlier, not that South Korea’s lead widened.
+
+Lumps. One year-end delivery can move test 1. A delivery of about €4.3bn to South Korea on top of growth spread evenly, which would take sales above guidance, would lift it over its line. That is not far-fetched: in the first half, 7 more EUV machines than a year earlier brought in €2,030m more.
+
+Test 2’s upper line. ASML’s machine sales to China fell by about €2,951m from the second half of 2025 to the first half of 2026. If that fall was all logic, it lifts memory’s share on second-half machine sales of about €18,960m (the third quarter, and the fourth as the full-year guidance at its middle less nine months, split as in the third): 41.8% × (€18,960m + €2,951m) ÷ €18,960m = 48.3%.
+
+What could mislead. China sits inside test 2, and the documents do not say what China buys. If sales outside China grow evenly at the end-use mix of the second half of 2025, with China’s held at their first-half level, memory gets at most 46.7% (if China bought only logic): undecided. If the whole mix of the first half of 2026 carries over instead, memory stays at 49.8% and test 2 holds.
+
+So test 2 turns on whether memory keeps its first-half lead; and if China bought only logic and its second-half machine sales fell below about €1.5bn, test 2 would pass with nothing outside China changing.
+
+Outside China, the first half of 2026 was memory’s highest share of the five half-years since 2024 only if more than 29.3% of China’s machine purchases were for memory (taking the same fraction in every half-year) (table by assumption). Test 1 counts service and upgrades, which are spread more evenly (by an estimate, South Korea took about 32% of first-half service outside China, against 46.6% of all sales), which tilts it against the claim. Neither test ties memory to South Korea.
+
+Each statistic on its own record:
+
+Half-year	South Korea, % of the rise outside China	Memory, % of machine sales
+H1 2023	–	22.5
+H2 2023	–	31.7
+H1 2024	fall	41.8
+H2 2024	–	37.8
+H1 2025	29	36.9
+H2 2025	–	32.3
+H1 2026	77	49.8
+
+South Korea: part of the rise in sales outside China on a year earlier, as in test 1. “Fall”: sales outside China fell (by €4.8bn in the first half of 2024). A dash: no China figure for that half-year’s base, or a rise too small to divide (€0.1bn in the second half of 2025).
+
+Limits
+Machine sales by place are whole percentages read from charts; a place with no label is taken as nil. Shares built from them are good to about a point.
+Whole years of all sales by place come from shares printed to one decimal, and a second half is a whole year less a first half. The reports used give no China share for FY2023.
+The quarterly record is ten quarters; no presentation for 2023 or for the third quarter of 2026 was found. South Korea’s monthly customs imports of lithography machines on UN Comtrade stop at December 2025.
+End use and place are separate splits: no document used gives memory sales by place.
+The gap between five years of free cash flow and net income is not split into its causes here.
+Sources
+ASML Holding N.V., results press releases and “Financial statements US GAAP”, Q4 2023 to Q3 2026, from Euronext’s regulated-news archive.
+ASML, Statutory Interim Reports 2026, 2025 and 2024 (first-half net sales by region, machine sales by class and by end use).
+ASML, quarterly investor presentations, slide “Net system sales breakdown”: Q2 2024, Q3 2024, Q4 2024, Q1 2025, Q2 2025, Q3 2025, Q1 2026 and Q2 2026 (machine sales by ship-to location, by class and by end use, each quarter).
+ASML, press conference presentation, fourth-quarter and full-year results 2025, 28 January 2026 (five-year table, sales by end use, machine sales by class and region).
+ASML, Tax Reports 2024 and 2025 (sales by country, used as a cross-check).
+ASML, Annual Report 2025 (US GAAP), strategic report and financial performance sections (customer and regional shares, cost of sales by line, export rules, suppliers, competitors); Annual Report 2024, strategic report section.
+Canon Inc., results presentation material, FY2022 to FY2025 (machines sold).
+Canon Inc., quarterly results presentation material, first to third quarters of 2025 and of 2026 (machines sold each quarter and the full-year projection).
+Nikon Corporation, Consolidated Financial and Business Data, years ended March 2022 to March 2026, and the quarterly editions for the third quarters ended December 2024 and December 2025 and the first halves ended September 2025 and September 2026.
+Euronext Amsterdam, ASML Holding: daily closing prices.
+
+Every file, with page references and the date fetched, is on the data page. Documents were fetched on 17 December 2026; Canon’s and Nikon’s quarterly documents and the share price on 19 December 2026.
+
+Revision history
+19 December 2026 (revision): rivals compared on the same months, January to June 2025 and 2026, from Canon’s and Nikon’s quarterly documents (new table): no gain by the rivals in KrF and i-line on counts too small to show more, and Canon’s memory-led 2026 projection; Nikon’s immersion sales checked against its November report (none since March 2025; it forecasts 3 again, as it did a year earlier before cutting that forecast to 0); what test 2 turns on stated; share price and market value updated to 18 December. Where the tests stand: no reading yet. ASML’s third-quarter release gives no sales by place or end use, and the presentation that does was not reachable from the sources used, so both tests wait for the FY2026 reports.
+17 December 2026: first published, under the owner’s 20-round review rule: no version reached the panel’s bar (an average of 9.0 from five reviewers, none below 8.0) in twenty rounds, and this is the version with the highest average, 8.1 (8.12). Wording and figure corrections from the last two rounds were applied before publishing; no new material was added.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Where has ASML’s 2026 growth gone?
+Who competes with ASML?
+Recently revised
+Did profits or wages drive euro-area inflation?
+19 December, first published
+Nubank: lending more to its own customers, and a fall in Brazilian arrears that came mostly from write-offs
+19 December, first published
+Who paid for the euro area’s rate rises: borrowers, savers or banks?
+19 December, reported bank margins by country from ECB supervisory data; a deposit-market control; the 2027 test with stated error rates
+Data for this company
+First-half sales by region
+2023 to 2026, € million, CSV
+Chart data: change in first-half sales by place
+2025 to 2026, € million, CSV
+All 41 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of the change in ASML’s first-half net sales from 2025 to 2026 by place: South Korea up 2,672 million euros, Taiwan up 753 million, China down 829 million, elsewhere up 65 million. South Korea’s rise is 77 per cent of the 3,489 million euros by which sales outside China rose (the rounded bars add to 3,490). Change in net sales: South Korea €2,672m; Taiwan €753m; China −€829m; Elsewhere €65m.
+Bar chart of the share of ASML’s fiscal 2025 machine sales that came from each of five classes of lithography machine, labelled with the number of machines of that class that Canon and Nikon reported selling. Share of ASML’s machine sales: EUV, no rival reports one 48%; ArF immersion, Nikon: 0 sold 42%; ArF dry, rivals: 3 sold 2%; KrF, rivals: 50 sold 4%; i-line, rivals: 208 sold 1%.
+Line chart of the share of ASML’s quarterly machine sales shipped to Taiwan, to South Korea and to China, from the first quarter of 2024 to the second quarter of 2026. China’s share falls from 49 per cent in the second quarter of 2024 to 14 per cent two years later; South Korea’s rises from 28 to 43 per cent. Taiwan: 6% in 2024-Q1, 30% in 2026-Q2; lowest 6% in 2024-Q1, highest 35% in 2025-Q2. South Korea: 19% in 2024-Q1, 43% in 2026-Q2; lowest 15% in 2024-Q3, highest 45% in 2026-Q1. China: 49% in 2024-Q1, 14% in 2026-Q2; lowest 14% in 2026-Q2, highest 49% in 2024-Q1 and 2024-Q2.
+Line chart of two quarterly shares of ASML’s machine sales from the first quarter of 2024 to the second quarter of 2026: South Korea’s share, between 15 and 45 per cent, and memory chips’ share, between 30 and 51 per cent. Both are at their highest in the first quarter of 2026: South Korea 45 per cent, memory chips 51 per cent. In the second quarter of 2026 they are 43 and 49 per cent. Memory’s share was 14 to 21 points above South Korea’s in 2024, 2 to 17 points in 2025 and 6 points in both quarters of 2026. Memory chips: 37% in 2024-Q1, 49% in 2026-Q2; lowest 30% in 2025-Q4, highest 51% in 2026-Q1. South Korea: 19% in 2024-Q1, 43% in 2026-Q2; lowest 15% in 2024-Q3, highest 45% in 2026-Q1.

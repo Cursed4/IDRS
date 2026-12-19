@@ -470,3 +470,49 @@ Main points:
 - **Designer (7.8).** The strip's objection and reply use the page's shorthand. The "2026 so far" block is five paragraphs. The class chart has three slivers (plot ASML's share of units instead). Figure and table widths are inconsistent at 1440. Five-year table row labels wrap at 390.
 
 **Outcome: the 20-round rule.** No version reached the bar in twenty rounds. The best average is v18 (8.12), so v18 is published, with figure and wording corrections only (applied in run 18; listed in notes.md, "Published under the 20-round rule").
+
+# First improvement (run 54, 19 December 2026): rounds counted afresh under the eight-round rule
+
+v21: Canon's and Nikon's quarterly documents put the three makers on the same months (January to June 2025 and 2026) in "Position against competitors"; Nikon's immersion sentence checked against its November 2026 report; a sentence on test 2's likely result; share price to 18 December.
+
+## Revision round 1 (v21, run 54): average 8.12, blocked (a false statement of fact)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 8.2 |
+| Finance professional | 8.4 |
+| Sceptical economist | 7.6 |
+| Fact-checker | 8.2 |
+| Designer | 8.2 |
+
+No number on the page disagrees with the data (all five redid the new table, Nikon's regrouping included). Blocking: "The documents used do not say which chips these machines make" is false: Canon's FY2025 speech ties its 71-KrF projection to memory device manufacturing, and its Q2 2026 deck says lithography revenue growth was driven by memory-related demand (fact-checker). SOURCES.md described a Canon paraphrase that is not on the page.
+Main points: "test 2 likely undecided" rests on growth at the second half of 2025's mix, unstated; at the first half of 2026's mix test 2 passes (tutor, finance, economist, fact-checker). "Won back" over-reads small counts (Fisher p about 0.07 for KrF and i-line, 0.40 for KrF) and mixes a half-year with full years; about 4 of the 9 points come from Canon's i-line falling; "older classes" includes ArF dry, where ASML's share fell (economist). Nikon forecast 3 immersion machines for the year to March 2026 too, then cut it to 0 and sold none (finance, economist). Canon's 2026 KrF projection is 43% above its 2025 count and implies a record fourth quarter: "cut" frames it the wrong way (tutor, economist). Units are not value: KrF and i-line were 6.9% of ASML's first-half machine sales (tutor, finance). Table order, header, non-breaking hyphen, CSV link label, Canon's used-machine basis not disclosed (designer, finance).
+
+v22: Canon's memory statements attributed; Nikon's forecast history; Fisher's exact test on the counts; value share of KrF and i-line; Canon's projection path; test 2's two mixes stated; table reordered (newest class first), subtotal in bold, CSV link.
+
+## Revision round 2 (v22, run 54): average 8.24, blocked (a date, a stale count, a one-class generalisation)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 8.2 |
+| Finance professional | 8.3 |
+| Sceptical economist | 7.8 |
+| Fact-checker | 8.5 |
+| Designer | 8.4 |
+
+No number disagrees with the data (the fact-checker redid 60). Blocking: "a year earlier it had forecast 3 … cut that to 0 in November 2025" (the 3 is dated 7 August 2025; by November 2025 it was 0; found by all five); SOURCES.md says fetch.py writes five raw files, three from PDFs (now seven, five); "Canon expects more, not less" holds for KrF only (221 machines in all projected for 2026 against 234 sold in 2025; i-line 155 against 188).
+Main points: Canon's i-line fall has its own reasons (packaging steppers, power devices for cars as EV demand slowed): the combined KrF and i-line share mixes markets, so lead with KrF; "reaching ASML's rivals too" ties Canon's memory demand to South Korea without evidence (could be China); Fisher assumes independent machines, orders are lumpy, and give the direction (two-sided 0.074, one-sided 0.040); test 2 can pass through China's fall alone: add an open, dated condition; "nothing outside China changing" means at the mix of the second half of 2025 with machine sales of €18,960m; Canon's speech summary missing from the page's sources; header wraps on phones and the year order is only in the note; back-to-back brackets; "All" row adds EUV to i-line units.
+
+v23: Nikon's forecast dated (August 2025); Canon read whole (more KrF, fewer in all: 221 against 234); KrF led, combined share qualified (Canon's own reasons for fewer i-line machines; 40% with its i-line held); Fisher two- and one-sided with the lumpy-orders caveat; a dated condition on a pass of test 2 through China's fall; "All" row and used-machine notes; SOURCES.md count of script-written files.
+
+## Revision round 3 (v23, run 54): average 8.28, MET THE BAR (none below 7.0; no figure on the page wrong)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 8.2 |
+| Finance professional | 8.3 |
+| Sceptical economist | 8.0 |
+| Fact-checker | 8.7 |
+| Designer | 8.2 |
+
+The fact-checker redid about 60 figures (every table cell, both Fisher p-values, Canon's projections and statements, Nikon's forecasts, the test lines, the market value) and found none wrong on the page. Wording points: the new condition says the memory hypothesis is "below" (it is above; designer); SOURCES.md gives pages 11 and 25 for two Canon statements that sit on one page each, and "next fiscal year" for the April-to-June term; a Canon sentence repeated in the note and the text; the €1.5bn line is approximate (about €1.52bn; whole-percentage shares make the second-half China figure good to about €0.4bn).
+Main points for the next improvement (not applied: new analysis): the pooled KrF and i-line share rises mostly through the mix of classes (KrF from 34% to 50% of pooled units; class shares fixed give 40.8%), so drop the pooled row or show the mix split (economist); a matching condition for a fail driven by China's recovery (economist); ASML's own i-line packaging tool (XT:260) in the i-line comparison and revenue per KrF machine, €13.0m to €11.9m (finance); the Q3 2026 breakdown slide when reachable; a subheading for the January-to-June comparison and shorter competitor section (designer, tutor); "test 1 is a change, test 2 a level" sentence (tutor).
+
+Published: v23 with round-3 corrections only (wording; no new analysis): "above" for the hypothesis; the fold-out's long test-2 sentence split; the condition's line called approximate with how it will be measured; the one-sided p-value dropped (chosen after the direction was seen); ASML's own fall in i-line machines stated beside Canon's; the repeated Canon sentence cut from the table note; Nikon's August 2026 forecast also 3; SOURCES.md page references and the fiscal-year wording; the 17 December revision-history entry says the reviewers were AI reviewers.

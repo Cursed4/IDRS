@@ -14,6 +14,9 @@ disproof_short: ASML's FY2026 reports showing, for the second half of 2026, Sout
 questions: Where has ASML's 2026 growth gone? | Who competes with ASML?
 status: published
 published: 2026-12-17
+revised: 2026-12-19
+run: 54
+revised_note: the rivals compared on the same months of 2025 and 2026, from Canon's and Nikon's quarterly reports
 ---
 
 ## What it sells and to whom
@@ -68,9 +71,29 @@ ASML's report says it competes primarily with Canon and Nikon, in DUV machines. 
 
 {{v:table_units}}
 
-^ "n/r": the maker's table has no such class. Nikon's year runs from April 2025 to March 2026. Counts for ASML and Nikon include used and refurbished machines.
+^ "n/r": the maker's table has no such class, so ASML's share there is of the makers that report it. Nikon's year runs from April 2025 to March 2026. Counts for ASML and Nikon include used and refurbished machines; Canon's table does not say. The "All" row counts machines of every class alike, from EUV to i-line. [Download the data (CSV)](../../data/asml/chart_units_2025.csv).
 
-Neither rival reports an EUV machine. Nikon, the only one that reports immersion machines, sold {{v:nikon_arfi_23}} and {{v:nikon_arfi_24}} in the two years to March 2025, none in its latest year, and forecasts {{v:nikon_arfi_forecast}} for the year to March 2027: a small presence, not none. In the older classes the rivals compete in earnest: ASML sold {{v:asml_old_units}} of the {{v:all_old_units}} ArF dry, KrF and i-line machines the three reported ({{v:asml_old_share}}%), and by ASML's whole-percentage shares its sales of KrF and i-line machines roughly halved from FY2023 to FY2025, while its count of KrF machines fell from {{v:u_krf_23}} to {{v:u_krf_25}} and the rivals' from {{v:rivals_krf_23}} to {{v:rivals_krf_25}}.
+Neither rival reports an EUV machine. Nikon, the only one that reports immersion machines, sold {{v:nikon_arfi_23}} and {{v:nikon_arfi_24}} in the two years to March 2025 and none in the eighteen months from April 2025 to September 2026. In August and again in November 2026 it forecast {{v:nikon_arfi_forecast}} for the year to March 2027; in August 2025 it had forecast {{v:nikon_imm_fc_aug25}} for the year to March 2026, cut that to {{v:nikon_imm_fc_nov25}} in November 2025 and sold none. A small presence at most.
+
+In the older classes the rivals compete in earnest: ASML sold {{v:asml_old_units}} of the {{v:all_old_units}} ArF dry, KrF and i-line machines the three reported ({{v:asml_old_share}}%), and by ASML's whole-percentage shares its sales of KrF and i-line machines roughly halved from FY2023 to FY2025, while its count of KrF machines fell from {{v:u_krf_23}} to {{v:u_krf_25}} and the rivals' from {{v:rivals_krf_23}} to {{v:rivals_krf_25}}.
+
+**2026 so far.** Canon reports each quarter and Nikon each quarter of its April-to-March year, so the three makers can be compared on the same months: January to June 2025 and 2026 (each cell reads 2025 → 2026).
+
+{{v:table_units_h1}}
+
+^ Machines sold in January to June. Nikon's months are regrouped from its quarterly reports, and its i-line row is the class it calls "i-line, etc."; "n/r": Canon's table has no such class, so ASML's share there is of ASML and Nikon only. Counts are units, not value; ASML's and Nikon's include used and refurbished machines, and Canon's table does not say. [Download the data (CSV)](../../data/asml/table_units_first_halves.csv).
+
+In KrF ASML sold {{v:h54_asml_krf_rise}} more than a year earlier and the two rivals {{v:h54_rivals_krf_rise}} more, so its share went from {{v:h54_krf_share_25}}% to {{v:h54_krf_share_26}}%. In i-line it kept about a fifth.
+
+The combined KrF and i-line share rose further, from {{v:h54_old_share_25}}% to {{v:h54_old_share_26}}%, but part of that is Canon selling fewer i-line machines (ASML sold fewer too: {{v:h54_asml_iline_26}} against {{v:h54_asml_iline_25}}) for its own reasons: in January it expected fewer sales of i-line machines for power chips in cars as electric-vehicle demand slowed, and it said its 2025 sales were driven largely by tools for chip packaging and for memory, so the fall in its i-line count need not be ASML's gain. With Canon's i-line count held at its level of January to June 2025, the combined share would be {{v:h54_old_share_26_iline_held}}%.
+
+The counts are small. Fisher's exact test, which asks how often chance alone would split the machines this differently, gives p = {{v:fisher_krf}} for KrF and p = {{v:fisher_old}} for KrF and i-line together (both two-sided). It treats each machine as a separate draw, while machines are bought in lumpy orders from a few customers, so the true uncertainty is larger. In ArF dry, with {{v:h54_nikon_arfdry_25}} and {{v:h54_nikon_arfdry_26}} machines from Nikon, the fall in ASML's share means little either way. The rivals did not gain ground in KrF in the first half of 2026; the counts are too small to show that ASML did.
+
+These classes are a small part of ASML's business: KrF and i-line machines brought in €{{v:h54_old_eur_2026}}m in the first half of 2026, {{v:h54_old_value_share_2026}}% of its machine sales (€{{v:h54_old_eur_2025}}m and {{v:h54_old_value_share_2025}}% a year earlier).
+
+Canon expects more KrF machines but fewer in all. Its October projection for 2026 is {{v:canon_proj_krf_oct}} KrF machines, {{v:canon_proj_krf_rise_pct}}% above the {{v:canon_krf_25_actual}} it sold in 2025, and {{v:canon_proj_total_oct}} machines in all against {{v:canon_total_25_actual}} ({{v:canon_proj_iline_oct}} i-line against {{v:canon_iline_25_actual}}). The KrF projection has moved from {{v:canon_proj_krf_jan}} in January to {{v:canon_proj_krf_apr}}, {{v:canon_proj_krf_jul}} and {{v:canon_proj_krf_oct}}. After {{v:canon_9m_krf_26}} in the first nine months ({{v:canon_9m_krf_25}} a year earlier), it needs {{v:canon_q4_krf_implied}} in the fourth quarter, against {{v:canon_q4_krf_25}} in the fourth quarter of 2025.
+
+Canon ties its KrF growth to memory: it said in January that orders for its lithography machines for memory device manufacturing were rising, and in July that its lithography revenue growth was driven by memory-related demand. It does not say where; its statements fit memory demand wider than South Korea, which these sources cannot separate.
 
 ASML's report also mentions unnamed new competitors, some driven by an ambition of self-sufficiency; no Chinese maker's counts are among the sources used.
 
@@ -127,7 +150,7 @@ Each test asks one question about the second half of 2026. Both come from ASML's
 - **Test 1** asks whether South Korea again supplied most of the new money outside China. Growth spread evenly across places, at the mix of the second half of 2025, gives {{v:kp_instep}}% and fails.
 - **Test 2** asks whether memory stayed above its best half-year before 2026 ({{v:test_m_level}}%, the {{v:test_m_level_half}}) by more than China's fall alone could explain. A return to memory's ten-quarter average share ({{v:mem_share_avg_q}}%) fails.
 
-**Rules, set now.** The forecast holds only if both tests hold, and fails if either fails; anything else is undecided. Test 1 is void, and the forecast undecided, if second-half sales outside China rise by less than €{{v:test_k_floor_bn}}bn.
+**Rules, set now.** The forecast holds only if both tests hold, and fails if either fails; anything else is undecided. Test 1 is void, and the forecast undecided, if second-half sales outside China rise by less than €{{v:test_k_floor_bn}}bn. Added 19 December 2026, without changing either line: if ASML's second-half machine sales to China, by its full-year percentages less the first half, are below about €{{v:t2_china_pass_bn}}bn, a pass of test 2 will be reported as a pass caused by China's fall; because ASML's shares by place are whole percentages, a figure within about €{{v:t2_china_band_bn}}bn of that line (one percentage point of the year's machine sales) will be reported as possibly so. Such a pass says nothing for the hypothesis about memory above.
 
 +++ How the lines were set, and what could mislead
 
@@ -137,9 +160,11 @@ Each test asks one question about the second half of 2026. Both come from ASML's
 
 **Test 2's upper line.** ASML's machine sales to China fell by about €{{v:china_sys_fall_m}}m from the second half of 2025 to the first half of 2026. If that fall was all logic, it lifts memory's share on second-half machine sales of about €{{v:h2_sys_26_m}}m (the third quarter, and the fourth as the full-year guidance at its middle less nine months, split as in the third): {{v:test_m_level}}% × (€{{v:h2_sys_26_m}}m + €{{v:china_sys_fall_m}}m) ÷ €{{v:h2_sys_26_m}}m = {{v:test_m_hi}}%.
 
-**What could mislead.** China sits inside test 2, and the documents do not say what China buys. With sales outside China growing evenly and China's held at their first-half level, memory gets at most {{v:t2_instep_exchina}}% (if China bought only logic), which is undecided; but if China bought only logic and its second-half machine sales fell below about €{{v:t2_china_pass_bn}}bn, test 2 would pass with nothing outside China changing.
+**What could mislead.** China sits inside test 2, and the documents do not say what China buys. If sales outside China grow evenly at the end-use mix of the second half of 2025, with China's held at their first-half level, memory gets at most {{v:t2_instep_exchina}}% (if China bought only logic): undecided. If the whole mix of the first half of 2026 carries over instead, memory stays at {{v:msh_h1_2026}}% and test 2 holds.
 
-Outside China, the first half of 2026 was memory's highest share of the five half-years since 2024 only if more than {{v:t2_cross_f}}% of China's machine purchases were for memory (taking the same fraction in every half-year) ([table by assumption](../../data/asml/table_memory_outside_china.csv)). Test 1 counts service and upgrades, which are spread more evenly (by an estimate, South Korea took about {{v:service_korea_share_exc_26}}% of first-half service outside China, against {{v:h1_26_korea_share_exc}}% of all sales), which tilts it against the claim. Neither test ties memory to South Korea.
+So test 2 turns mainly on whether memory keeps its first-half share. There is one exception. If China bought only logic and its second-half machine sales fell below about €{{v:t2_china_pass_bn}}bn, test 2 would pass even with sales outside China at the end-use mix of the second half of 2025 (second-half machine sales of about €{{v:h2_sys_26_m}}m).
+
+Outside China, the first half of 2026 was memory's highest share of the five half-years since 2024 only if more than {{v:t2_cross_f}}% of China's machine purchases were for memory (taking the same fraction in every half-year; see the [table of assumptions](../../data/asml/table_memory_outside_china.csv)). Test 1 counts service and upgrades, which are spread more evenly (by an estimate, South Korea took about {{v:service_korea_share_exc_26}}% of first-half service outside China, against {{v:h1_26_korea_share_exc}}% of all sales), which tilts it against the claim. Neither test ties memory to South Korea.
 
 Each statistic on its own record:
 
@@ -166,11 +191,14 @@ Each statistic on its own record:
 - ASML, Tax Reports [2024](https://ourbrand.asml.com/m/44f4524a27c502a9/original/2024-Tax-Report.pdf) and [2025](https://ourbrand.asml.com/m/642da1f825f36c01/original/asml-2025-tax-report.pdf) (sales by country, used as a cross-check).
 - ASML, Annual Report 2025 (US GAAP), [strategic report](https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf) and [financial performance](https://ourbrand.asml.com/m/419103cb23dfeaa4/original/asml-2025-annual-report-financial-performance-section.pdf) sections (customer and regional shares, cost of sales by line, export rules, suppliers, competitors); Annual Report 2024, [strategic report](https://ourbrand.asml.com/m/5f0bf644f7e26c9a/original/2024-Strategic-report-section.pdf) section.
 - Canon Inc., [results presentation material](https://global.canon/en/ir/library/results.html), FY2022 to FY2025 (machines sold).
-- Nikon Corporation, [Consolidated Financial and Business Data](https://www.nikon.com/company/ir/ir_library/result/), years ended March 2022 to March 2026.
+- Canon Inc., [FY2025 presentation material and speech summary](https://global.canon/en/ir/conference/pdf/conf2025e-note.pdf), 29 January 2026 (its 2026 outlook for KrF and i-line machines).
+- Canon Inc., [quarterly results presentation material](https://global.canon/en/ir/library/results.html), first to third quarters of 2025 and of 2026 (machines sold each quarter and the full-year projection).
+- Nikon Corporation, [Consolidated Financial and Business Data](https://www.nikon.com/company/ir/ir_library/result/), years ended March 2022 to March 2026, and the quarterly editions for the third quarters ended December 2024 and December 2025 and the first halves ended September 2025 and September 2026.
 - Euronext Amsterdam, [ASML Holding](https://live.euronext.com/en/product/equities/NL0010273215-XAMS): daily closing prices.
 
-Every file, with page references and the date fetched, is on the [data page](../../data/#asml). All documents were fetched on 17 December 2026.
+Every file, with page references and the date fetched, is on the [data page](../../data/#asml). Documents were fetched on 17 December 2026; Canon's and Nikon's quarterly documents and the share price on 19 December 2026.
 
 ## Revision history
 
-- 17 December 2026: first published, under the owner's 20-round review rule: no version reached the panel's bar (an average of 9.0 from five reviewers, none below 8.0) in twenty rounds, and this is the version with the highest average, 8.1 (8.12). Wording and figure corrections from the last two rounds were applied before publishing; no new material was added.
+- 19 December 2026 (revision): rivals compared on the same months, January to June 2025 and 2026, from Canon's and Nikon's quarterly documents (new table): no gain by the rivals in KrF, on counts too small to show more, and Canon's 2026 projection (more KrF, fewer in all) with its statements on memory; Nikon's immersion sales checked against its November report (none since March 2025; it forecasts 3 again, as it did in August 2025 before cutting that forecast to 0); what test 2 turns on stated, and a dated condition on a pass through China's fall; share price and market value updated to 18 December. Where the tests stand: no reading yet. ASML's third-quarter release gives no sales by place or end use, and the presentation that does was not reachable from the sources used, so both tests wait for the FY2026 reports.
+- 17 December 2026: first published, under the owner's 20-round review rule: no version reached the bar (an average of 9.0 from five AI reviewers, none below 8.0) in twenty rounds, and this is the version with the highest average, 8.1 (8.12). Wording and figure corrections from the last two rounds were applied before publishing; no new material was added.

@@ -347,3 +347,12 @@
 - **A sentence giving yearly values next to a multi-year total must add up** (+0.14, +0.11, −0.64 beside −0.28 at different weights blocked round 7): give the sum of the shown values, then the other total with its weights named.
 - **Each country's own yardstick: print its slope**; a wrong-signed slope (Spain −0.04) makes its miss meaningless.
 - build.py now fills {{v:key}} in chart label `text`; a label far from its point needs saying in the subtitle instead.
+
+## ASML improvement (run 54)
+- **Canon and Nikon quarterly documents serve the shell**: Canon `global.canon/en/ir/conference/pdf/conf<YYYY>q<1-3>e.pdf` (table "Lithography Equipment (Units)": the quarter, the full-year projection, and from Q3 the previous projection; the speech summary `conf<YYYY>e-note.pdf` gives reasons); Nikon `.../ir_library/result/pdf/<FY end year>/<yy>_<2q|3q|4q>f_d_e.pdf` (section 6; the 2qf files print the forecasts of August and November, the 3qf files April–December). Calendar halves: January–March = year to March less April–December; April–June = April–September less July–September. `fetch.py --offline` rebuilds the files from the cache.
+- **investor.asml.com/static-files/<uuid>** (where the Q3 2026 deck sits) answers 403 to the shell: not worked around. The Q3 release and statements have no split by place or end use.
+- **Read a rival's outlook whole** (round 2): "expects more" for one class while the total projection falls is a mismatch; quote the total beside the class. Date every forecast you cite ("a year earlier" for an August forecast was blocking).
+- **Before saying a document is silent, grep the cached PDFs** (round 1): "the documents used do not say which chips" was false; Canon's speech summary said memory.
+- **A pooled share across classes moves with the mix of classes**: decompose (class shares fixed) before reading a pooled share as competition; do not add a one-sided p-value chosen after the direction is seen.
+- **`build.py --help` builds into docs/** (there is no help flag): revert docs/ at once if run by mistake. For a preview without drafts: `build.py --out _preview --check` and a copy of `tools/snapshot.sh` without `--drafts` with ROOT set.
+- Three rounds were enough for an improvement that added one comparison: 8.12, 8.24, 8.28; every block was a sentence, not a number.

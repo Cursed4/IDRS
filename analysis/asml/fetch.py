@@ -14,6 +14,8 @@ Written by this script (docs/data/asml/):
   raw_asml_share_price.csv      daily closing prices from Euronext Amsterdam
   raw_asml_shares_admitted.csv  shares admitted to trading, from Euronext
   raw_nikon_units.csv           Nikon's semiconductor lithography unit sales, parsed from its business data sheets
+  raw_canon_quarterly_units.csv Canon's quarterly KrF and i-line units and full-year projections (run 54)
+  raw_nikon_quarterly_units.csv Nikon's units by technology at each quarterly report (run 54)
 
 Typed by hand from the same documents, because the figures sit in chart images or in sentences
 (checked by sums in analyse.py, see docs/data/asml/SOURCES.md):
@@ -76,6 +78,12 @@ SOURCES = {
 NIKON = "https://www.nikon.com/content/dam/web-assets/nikoncom/company/local/global/en/ir/ir_library/result/pdf/{y}/{yy}_4qf_d_e.pdf"
 for _y in (2022, 2023, 2024, 2025, 2026):
     SOURCES[f"nikon_data_{_y}.pdf"] = NIKON.format(y=_y, yy=str(_y)[2:])
+for _q, _y in (("q1", 2025), ("q2", 2025), ("q3", 2025), ("q1", 2026), ("q2", 2026), ("q3", 2026)):
+    SOURCES[f"canon_conf{_y}{_q}e.pdf"] = f"https://global.canon/en/ir/conference/pdf/conf{_y}{_q}e.pdf"
+NIKON_Q = "https://www.nikon.com/content/dam/web-assets/nikoncom/company/local/global/en/ir/ir_library/result/pdf/{y}/{f}.pdf"
+NIKON_QFILES = (("2025", "25_3qf_d_e"), ("2026", "26_2qf_d_e"), ("2026", "26_3qf_d_e"), ("2027", "27_2qf_d_e"))
+for _y, _f in NIKON_QFILES:
+    SOURCES[f"nikon_{_f}.pdf"] = NIKON_Q.format(y=_y, f=_f)
 PRICE_URL = (EURONEXT + "/en/ajax/AwlHistoricalPrice/getFullDownloadAjax/NL0010273215-XAMS"
              "?format=csv&decimal_separator=.&date_form=d/m/Y&startdate={a}&enddate={b}")
 
@@ -339,6 +347,74 @@ def fetch_nikon():
     print("raw_nikon_units.csv:", [(r[1], r[-1]) for r in out])
 
 
+def fetch_rivals_quarterly():
+    """Canon's quarterly lithography units (semiconductor KrF and i-line, the quarter and the full-year projection)
+    from its quarterly results presentations, and Nikon's semiconductor units by technology from its quarterly
+    Consolidated Financial and Business Data (run 54). Every cell is parsed from the text, nothing typed."""
+    out = []
+    for y in (2025, 2026):
+        for q in ("q1", "q2", "q3"):
+            name = f"canon_conf{y}{q}e.pdf"
+            pdf = os.path.join(CACHE, name)
+            curl(SOURCES[name], pdf)
+            txt = "\n".join(pages(pdf))
+            sec = txt.split("Lithography Equipment (Units)", 1)[1].splitlines()[:16]
+            got = {}
+            for key, pat in (("krf", r"KrF\s+(\d+)\s+(\d+)(?:\s+(\d+))?\s*$"), ("i_line", r"i-line\s+(\d+)\s+(\d+)(?:\s+(\d+))?\s*$")):
+                for l in sec:
+                    m = re.search(pat, l)
+                    if m:
+                        got[key] = (int(m.group(1)), int(m.group(2)), int(m.group(3)) if m.group(3) else "")
+                        break
+            if len(got) != 2:
+                raise SystemExit(f"Canon units not parsed: {name} {got}")
+            for key in ("krf", "i_line"):
+                qn, proj, prev = got[key]
+                out.append(["Canon", f"{y}{q.upper()}", key, qn, proj, prev, f"Canon {y} {q.upper()} results presentation material ({name[6:]})"])
+    # Canon's fourth quarter and full year 2025 come from the FY2025 presentation (already in SOURCES)
+    txt = "\n".join(pages(os.path.join(CACHE, "canon_conf2025e.pdf")))
+    sec = txt.split("Lithography Equipment (Units)", 1)[1].splitlines()[:16]
+    for key, pat in (("krf", r"KrF\s+(\d+)\s+(\d+)\s+(\d+)\s*$"), ("i_line", r"i-line\s+(\d+)\s+(\d+)\s+(\d+)\s*$")):
+        m = next(re.search(pat, l) for l in sec if re.search(pat, l))
+        out.append(["Canon", "2025Q4", key, int(m.group(1)), int(m.group(3)), "", "Canon FY2025 results presentation material (conf2025e.pdf); projection is for FY2026; full year 2025: " + m.group(2)])
+    with open(os.path.join(OUT, "raw_canon_quarterly_units.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["maker", "quarter", "class", "units_in_quarter", "full_year_projection_this_document", "full_year_projection_previous_document", "document"])
+        w.writerows(out)
+    print("raw_canon_quarterly_units.csv:", len(out), "rows")
+    # Nikon: cumulative units in its fiscal year (April to March) at each report date
+    nk = []
+    for _y, fname in NIKON_QFILES:
+        pdf = os.path.join(CACHE, f"nikon_{fname}.pdf")
+        curl(SOURCES[f"nikon_{fname}.pdf"], pdf)
+        txt = "\n".join(pages(pdf))
+        sec = txt.split("Unit Sales of Nikon Semiconductor Lithography Systems by Technology", 1)[1].splitlines()[1:6]
+        fy_end = int(_y)                                       # fiscal year ending March of this year
+        for key, pat in (("i_line", r"i-line,? etc\.?"), ("krf", r"KrF"), ("arf_dry", r"ArF(?! imm)"), ("arf_immersion", r"ArF imm\.")):
+            l = next(l for l in sec if re.search(pat, l))
+            n = [int(x) for x in re.findall(r"\b\d+\b", l[l.index(re.search(pat, l).group(0)) + len(re.search(pat, l).group(0)):])]
+            if fname.endswith("3qf_d_e"):
+                # columns: prior year 1st half, 3rd quarter, 3 quarters, total | this year 1st half, 3rd quarter, 3 quarters, forecast, forecast
+                assert len(n) == 9, (fname, key, n)
+                nk.append(["Nikon", f"year to March {fy_end}", "April to December", key, n[6], fname])
+                nk.append(["Nikon", f"year to March {fy_end - 1}", "April to March", key, n[3], fname])
+            else:
+                # columns: prior year 2nd quarter, 1st half, total | this year 2nd quarter, 1st half, forecast(s)
+                assert len(n) >= 6, (fname, key, n)
+                nk.append(["Nikon", f"year to March {fy_end}", "April to September", key, n[4], fname])
+                nk.append(["Nikon", f"year to March {fy_end}", "July to September", key, n[3], fname])
+                nk.append(["Nikon", f"year to March {fy_end - 1}", "April to March", key, n[2], fname])
+                dates = {"26_2qf_d_e": ("7 August 2025", "6 November 2025"), "27_2qf_d_e": ("6 August 2026", "5 November 2026")}[fname]
+                assert len(n) == 7, (fname, key, n)
+                nk.append(["Nikon", f"year to March {fy_end}", f"forecast of {dates[0]}", key, n[5], fname])
+                nk.append(["Nikon", f"year to March {fy_end}", f"forecast of {dates[1]}", key, n[6], fname])
+    with open(os.path.join(OUT, "raw_nikon_quarterly_units.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["maker", "fiscal_year", "months", "class", "units", "document"])
+        w.writerows(nk)
+    print("raw_nikon_quarterly_units.csv:", len(nk), "rows")
+
+
 if __name__ == "__main__":
     os.makedirs(CACHE, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
@@ -349,3 +425,4 @@ if __name__ == "__main__":
     fetch_price()
     fetch_shares()
     fetch_nikon()
+    fetch_rivals_quarterly()

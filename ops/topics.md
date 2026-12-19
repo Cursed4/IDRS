@@ -146,7 +146,7 @@
 - 2026-12-18 company: Novo Nordisk (`novo-nordisk`), published under the owner's eight-round rule with v6 (panel average 7.86, the highest-scoring version whose round found no figure mismatch; bar 8.0 not reached in eight rounds).
 - 2026-12-18 company: Maersk (`maersk`), published under the owner's eight-round rule with v6 (panel average 7.90, the highest-scoring version whose round found no figure mismatch; bar 8.0 not reached in eight rounds).
 - 2026-12-18 analysis: Is China now making what it used to import? (`world-trade`), published under the owner's 20-round rule with v20 (panel average 8.02; bar 9.0 not reached in twenty rounds).
-- 2026-12-17 company: ASML (`asml`), published under the owner's 20-round rule with v18 (panel average 8.12; bar 9.0 not reached in twenty rounds).
+- 2026-12-17 company: ASML (`asml`), published under the owner's 20-round rule with v18 (panel average 8.12; bar 9.0 not reached in twenty rounds). **Revised 2026-12-19 in run 54** (first improvement; revision round 3 at 8.28): Canon, Nikon and ASML on the same months (January to June 2025 and 2026); no gain by the rivals in KrF; Canon's memory-led KrF projection; a dated condition on test 2.
 - 2026-12-16 analysis: When the dollar strengthens, why do emerging-market currencies fall together? (`dollar-and-em-currencies`) Substantially revised 2026-12-17.
 - 2026-12-17 analysis: Why did food prices stay high after energy prices fell? (`food-prices-after-energy`) Two figures corrected in the last digit on 17 December (site-wide check, run 10). Revised and republished 19 December 2026 (runs 44–45, panel round 6 at 8.16).
 
@@ -206,3 +206,9 @@
 - Raised by it: did pay catch up with prices by 2025? Compensation per employee (D1/SAL_DC) against the value-added deflator by country and industry, 2019–2025 (nama_10_a64, nama_10_a64_e; deflator from nama_10_a64 CLV if served).
 - Raised by it: do job-retention schemes show up as subsidies on production or as social benefits? D39 against D62 by country, 2019–2022 (Eurostat government finance statistics, gov_10a_main / nasa_10_nf_tr), to settle how much of 2020–22's profit path is accounting.
 
+
+## Added by run 54 (19 December 2026)
+- Done: improvement of the ASML deep dive (see Published).
+- Raised by it: is the memory build-out reaching every equipment maker at once? Canon ties its 2026 KrF growth to memory, ASML's memory share hit 49.8%; Canon's and Nikon's quarterly units, Tokyo Electron's and Lam's sales by end use if their sites answer (tel.com answered on 17 December), against South Korea's and China's shares of each.
+- Raised by it: does Canon's fall in i-line machines track electric-vehicle demand? Canon blames slower EV demand for fewer i-line tools for power chips; its quarterly i-line units (2025–26) against EV sales or power-semiconductor production from official statistics (needs a free source for EV registrations, e.g. Eurostat or ACEA if published openly).
+- Raised by it: do equipment makers' forecasts carry information? Nikon forecast 3 immersion machines for the year to March 2026 and sold none; Canon's KrF projection moved 71, 69, 70, 66 in 2026. A record of every forecast against the outcome from the two makers' quarterly documents, 2022–2026.

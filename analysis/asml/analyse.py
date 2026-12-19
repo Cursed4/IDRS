@@ -2363,6 +2363,133 @@ assert v["g10_exc_rise_m"] == "3,489" and v["g10_gains_m"] == "3,490"
 for _k, _place in (("g10_korea_gross_pct", "South Korea"), ("g10_taiwan_gross_pct", "Taiwan"), ("g10_rest_gross_pct", "Elsewhere")):
     assert v[_k] == f"{100 * G10[_place] / (_exc[3] - _exc[2]):.0f}", _k                     # shares unchanged on 3,489
 
+# ------------------------------------------------------------------ run 54 (first improvement): the rivals in the first
+# half of 2026, on calendar halves (January to June) for all three makers, from Canon's quarterly presentations and
+# Nikon's quarterly business data (raw_canon_quarterly_units.csv, raw_nikon_quarterly_units.csv; parsed, not typed)
+CQ = {(r["quarter"], r["class"]): r for r in rows("raw_canon_quarterly_units.csv")}
+cq = lambda q, c: int(CQ[(q, c)]["units_in_quarter"])
+for c in ("krf", "i_line"):                                        # Canon's quarters add to its published full year 2025
+    assert sum(cq(f"2025Q{i}", c) for i in (1, 2, 3, 4)) == canon["2025"][c], c
+NQ = {(r["fiscal_year"], r["months"], r["class"]): int(r["units"]) for r in rows("raw_nikon_quarterly_units.csv")}
+for fy in ("2025", "2026"):                                        # Nikon's quarterly files agree with its full-year files
+    for c in ("i_line", "krf", "arf_dry", "arf_immersion"):
+        assert NQ[(f"year to March {fy}", "April to March", c)] == nikon[str(int(fy) - 1)][c], (fy, c)
+def nikon_h1(y, c):
+    """Nikon's units in January to June of calendar year y: January-March is the year to March y less April-December,
+    April-June is April-September less July-September of the year to March y+1."""
+    jan_mar = NQ[(f"year to March {y}", "April to March", c)] - NQ[(f"year to March {y}", "April to December", c)]
+    apr_jun = NQ[(f"year to March {y + 1}", "April to September", c)] - NQ[(f"year to March {y + 1}", "July to September", c)]
+    assert jan_mar >= 0 and apr_jun >= 0
+    return jan_mar + apr_jun
+HM = {(r["half_year"], r["item"]): int(r["units"]) for r in rows("raw_asml_halfyear_mix.csv") if r["group"] == "technology"}
+CLS54 = [("ArF immersion", "ArF immersion", "arf_immersion"), ("ArF dry", "ArF dry", "arf_dry"), ("KrF", "KrF", "krf"), ("i-line", "I-line", "i_line")]
+H54 = {}
+for lab, akey, key in CLS54:
+    for y in (2025, 2026):
+        a = HM[(f"{y}H1", akey)]
+        c = (cq(f"{y}Q1", key) + cq(f"{y}Q2", key)) if key in ("krf", "i_line") else None
+        n = nikon_h1(y, key)
+        H54[(lab, y)] = (a, c, n)
+share54 = lambda a, c, n: 100 * a / (a + (c or 0) + n)
+tbl54 = "| Machines sold | ASML | Canon | Nikon | ASML share, % |\n|---|---:|---:|---:|---:|\n"
+csv54 = []
+for lab, akey, key in CLS54:
+    (a5, c5, n5), (a6, c6, n6) = H54[(lab, 2025)], H54[(lab, 2026)]
+    cc = "n/r" if c5 is None else f"{c5} → {c6}"
+    tbl54 += f"| {lab.replace('-', '\u2011')} | {a5} → {a6} | {cc} | {n5} → {n6} | {share54(a5, c5, n5):.0f} → {share54(a6, c6, n6):.0f} |\n"
+    csv54 += [[lab, y, *H54[(lab, y)][:1], "" if H54[(lab, y)][1] is None else H54[(lab, y)][1], H54[(lab, y)][2],
+               f"{share54(*H54[(lab, y)]):.1f}"] for y in (2025, 2026)]
+# KrF and i-line together
+old54 = {y: [sum(H54[(lab, y)][i] for lab in ("KrF", "i-line")) for i in range(3)] for y in (2025, 2026)}
+for y in (2025, 2026):
+    csv54.append(["KrF and i-line", y, *old54[y], f"{share54(*old54[y]):.1f}"])
+a5, c5, n5 = old54[2025]; a6, c6, n6 = old54[2026]
+tbl54 += f"| **KrF + i\u2011line** | {a5} → {a6} | {c5} → {c6} | {n5} → {n6} | {share54(a5, c5, n5):.0f} → {share54(a6, c6, n6):.0f} |"
+v["table_units_h1"] = tbl54
+write_csv("table_units_first_halves.csv", ["class", "year_january_to_june", "asml_units", "canon_units", "nikon_units", "asml_share_pct"], csv54)
+k5, k6 = H54[("KrF", 2025)], H54[("KrF", 2026)]
+i5, i6 = H54[("i-line", 2025)], H54[("i-line", 2026)]
+v["h54_asml_krf_25"], v["h54_asml_krf_26"] = str(k5[0]), str(k6[0])
+v["h54_canon_krf_25"], v["h54_canon_krf_26"] = str(k5[1]), str(k6[1])
+v["h54_nikon_krf_25"], v["h54_nikon_krf_26"] = str(k5[2]), str(k6[2])
+v["h54_krf_share_25"], v["h54_krf_share_26"] = f"{share54(*k5):.0f}", f"{share54(*k6):.0f}"
+v["h54_old_share_25"], v["h54_old_share_26"] = f"{share54(*old54[2025]):.0f}", f"{share54(*old54[2026]):.0f}"
+v["h54_asml_iline_25"], v["h54_asml_iline_26"] = str(i5[0]), str(i6[0])
+v["h54_canon_iline_25"], v["h54_canon_iline_26"] = str(i5[1]), str(i6[1])
+v["h54_iline_share_25"], v["h54_iline_share_26"] = f"{share54(*i5):.0f}", f"{share54(*i6):.0f}"
+v["h54_asml_krf_rise"] = str(k6[0] - k5[0])
+v["h54_rivals_krf_rise"] = str((k6[1] + k6[2]) - (k5[1] + k5[2]))
+assert k6[0] - k5[0] > 3 * ((k6[1] + k6[2]) - (k5[1] + k5[2]))     # "far more than the rivals' rise"
+# the full-year shares quoted earlier on the page (KrF and i-line together, FY2023 and FY2025) for the comparison
+# Canon's projection for 2026, document by document
+proj = [("January", cq("2025Q4", "krf") and int(CQ[("2025Q4", "krf")]["full_year_projection_this_document"]), int(CQ[("2025Q4", "i_line")]["full_year_projection_this_document"]))]
+for q, mon in (("2026Q1", "April"), ("2026Q2", "July"), ("2026Q3", "October")):
+    proj.append((mon, int(CQ[(q, "krf")]["full_year_projection_this_document"]), int(CQ[(q, "i_line")]["full_year_projection_this_document"])))
+v["canon_proj_krf_jan"], v["canon_proj_krf_oct"] = str(proj[0][1]), str(proj[-1][1])
+v["canon_proj_iline_jan"], v["canon_proj_iline_oct"] = str(proj[0][2]), str(proj[-1][2])
+v["canon_proj_krf_max"] = str(max(p[1] for p in proj))
+assert proj[-1][1] == min(p[1] for p in proj)                       # October's KrF projection is the lowest of the four
+v["canon_9m_krf_26"] = str(sum(cq(f"2026Q{i}", "krf") for i in (1, 2, 3)))
+v["canon_9m_krf_25"] = str(sum(cq(f"2025Q{i}", "krf") for i in (1, 2, 3)))
+v["canon_q4_krf_implied"] = str(proj[-1][1] - int(v["canon_9m_krf_26"]))
+v["canon_q4_krf_25"] = str(cq("2025Q4", "krf"))
+v["h54_nikon_arfdry_25"], v["h54_nikon_arfdry_26"] = str(H54[("ArF dry", 2025)][2]), str(H54[("ArF dry", 2026)][2])
+assert share54(*H54[("ArF dry", 2026)]) < share54(*H54[("ArF dry", 2025)])       # "its share fell"
+assert all(18 <= round(share54(*H54[("i-line", y)])) <= 22 for y in (2025, 2026))  # "about a fifth"
+assert int(v["old_share_25"]) < int(v["h54_old_share_26"]) < int(v["old_share_23"])   # "sits between the two"
+assert abs(int(v["h54_old_share_25"]) - int(v["old_share_25"])) <= 1                 # "close to the full year"
+# round 1 of the improvement: the rivals' side of the same numbers, value shares, and how much the counts can say
+v["nikon_imm_fc_aug25"] = str(NQ[("year to March 2026", "forecast of 7 August 2025", "arf_immersion")])
+v["nikon_imm_fc_nov25"] = str(NQ[("year to March 2026", "forecast of 6 November 2025", "arf_immersion")])
+assert v["nikon_imm_fc_aug25"] == "3" and v["nikon_imm_fc_nov25"] == "0" and nikon["2025"]["arf_immersion"] == 0
+v["canon_proj_krf_apr"], v["canon_proj_krf_jul"] = str(proj[1][1]), str(proj[2][1])
+v["canon_krf_25_actual"] = str(int(canon["2025"]["krf"]))
+v["canon_proj_krf_rise_pct"] = f"{100 * (proj[-1][1] / canon['2025']['krf'] - 1):.0f}"
+# KrF and i-line share with Canon's i-line held at its 2025 first-half count: how much of the rise is Canon's i-line fall
+_a6, _c6, _n6 = old54[2026]
+v["h54_old_share_26_iline_held"] = f"{100 * _a6 / (_a6 + _c6 - H54[('i-line', 2026)][1] + H54[('i-line', 2025)][1] + _n6):.0f}"
+# Fisher's exact test (two-sided) on ASML's count against the rivals' count, 2025 against 2026
+from math import comb
+def fisher2(a, b, c, d):
+    n1, n2, k = a + b, c + d, a + c
+    pr = lambda x: comb(n1, x) * comb(n2, k - x) / comb(n1 + n2, k)
+    p0 = pr(a)
+    return sum(pr(x) for x in range(max(0, k - n2), min(k, n1) + 1) if pr(x) <= p0 * (1 + 1e-9))
+_k5, _k6 = H54[("KrF", 2025)], H54[("KrF", 2026)]
+v["fisher_krf"] = f"{fisher2(_k5[0], _k5[1] + _k5[2], _k6[0], _k6[1] + _k6[2]):.2f}"
+_o5, _o6 = old54[2025], old54[2026]
+v["fisher_old"] = f"{fisher2(_o5[0], _o5[1] + _o5[2], _o6[0], _o6[1] + _o6[2]):.2f}"
+# value: KrF and i-line in ASML's machine sales, first halves (interim report, € million)
+HMV = {(r["half_year"], r["item"]): float(r["net_system_sales_eur_m"]) for r in rows("raw_asml_halfyear_mix.csv") if r["group"] == "technology"}
+for y in (2025, 2026):
+    old_eur = HMV[(f"{y}H1", "KrF")] + HMV[(f"{y}H1", "I-line")]
+    v[f"h54_old_eur_{y}"] = n0(old_eur)
+    v[f"h54_old_value_share_{y}"] = f1(100 * old_eur / HMV[(f"{y}H1", "Total")])
+v["h54_krf_avg_eur_m_26"] = f1(HMV[("2026H1", "KrF")] / H54[("KrF", 2026)][0])
+# round 3: one percentage point of the year's machine sales (first half exact plus the second half as used in test 2),
+# the precision of a second-half China figure built from ASML's whole-percentage shares by place
+_fy_sys = HMV[("2026H1", "Total")] + float(v["h2_sys_26_m"].replace(",", ""))
+v["t2_china_band_bn"] = f1(0.01 * _fy_sys / 1000)
+# round 2: Canon's whole projection, not only KrF
+v["canon_proj_total_oct"] = str(proj[-1][1] + proj[-1][2])
+v["canon_total_25_actual"] = str(int(canon["2025"]["total"]))
+v["canon_iline_25_actual"] = str(int(canon["2025"]["i_line"]))
+assert proj[-1][1] + proj[-1][2] < canon["2025"]["total"] and proj[-1][2] < canon["2025"]["i_line"]   # "fewer in all", "fewer i-line"
+# one-sided Fisher p for the combined classes, so the direction is stated
+def fisher1(a, b, c, d):
+    n1, n2, k = a + b, c + d, a + c
+    pr = lambda x: comb(n1, x) * comb(n2, k - x) / comb(n1 + n2, k)
+    return sum(pr(x) for x in range(max(0, k - n2), a + 1))          # ASML's 2025 count this low or lower
+v["fisher_old_one"] = f"{fisher1(_o5[0], _o5[1] + _o5[2], _o6[0], _o6[1] + _o6[2]):.2f}"
+# Nikon's immersion machines: none in the eighteen months from April 2025 to September 2026, forecast unchanged
+nk_imm = NQ[("year to March 2026", "April to March", "arf_immersion")] + NQ[("year to March 2027", "April to September", "arf_immersion")]
+assert nk_imm == 0
+assert nikon_h1(2025, "arf_immersion") > 0                           # its last ones came in January to March 2025
+v["nikon_imm_jan_mar_25"] = str(NQ[("year to March 2025", "April to March", "arf_immersion")] - NQ[("year to March 2025", "April to December", "arf_immersion")])
+v["nikon_arfi_forecast_nov"] = str(NQ[("year to March 2027", "forecast of 5 November 2026", "arf_immersion")])
+assert v["nikon_arfi_forecast_nov"] == v["nikon_arfi_forecast"]
+assert NQ[("year to March 2027", "forecast of 6 August 2026", "arf_immersion")] == int(v["nikon_arfi_forecast"])   # "in August and again in November 2026"
+
 os.makedirs(PIECE, exist_ok=True)
 with open(os.path.join(PIECE, "values.json"), "w", encoding="utf-8") as f:
     json.dump(v, f, indent=1, sort_keys=True, ensure_ascii=False)
