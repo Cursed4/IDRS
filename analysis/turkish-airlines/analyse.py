@@ -69,6 +69,12 @@ def ols(x, y):
 # ------------------------------------------------------------------ inputs
 Y = {int(x["year"]): {k: (int(val) if val.lstrip("-").isdigit() else val) for k, val in x.items()}
      for x in csv.DictReader(open(os.path.join(DATA, "raw_year_end_reports.csv")))}
+# latest statements rule (as for operating cash flow): a headcount restated in the next year's statements replaces the first figure
+RESTATED_EMP = {}
+for y in Y:
+    q = Y[y].get("restated_avg_employees_next_report")
+    if isinstance(q, int) and q != Y[y]["avg_employees"]:
+        RESTATED_EMP[y] = (Y[y]["avg_employees"], q); Y[y]["avg_employees"] = q
 N = {x["period"]: {k: (int(val) if val.lstrip("-").isdigit() else val) for k, val in x.items()}
      for x in csv.DictReader(open(os.path.join(DATA, "raw_nine_months.csv")))}
 M = {x["month"]: x for x in csv.DictReader(open(os.path.join(DATA, "macro_monthly.csv")))}
@@ -448,8 +454,10 @@ put("np_chg_25", 100 * (hf("PROFIT FOR THE PERIOD", "2025") / hf("PROFIT FOR THE
 put("marg_chg_25", r(share[2025]["margin"]) - r(share[2024]["margin"]), 1, True)
 put("pers_chg_25", r(share[2025]["personnel"]) - r(share[2024]["personnel"]), 1, True)
 
+FACT = {}
 for x in csv.DictReader(open(os.path.join(DATA, "facts_investor_presentation.csv"))):
-    v["fact_" + x["item"]] = f"{int(x['value']):,}"
+    FACT[x["item"]] = float(x["value"])
+    v["fact_" + x["item"]] = x["value"] if "." in x["value"] else s(int(x["value"]), 0)
 put("pax_2025", HF[("Income Statements", "Passengers Carried (million)", "2025")], 1)
 put("pay_fall_2020", 100 * (pay[2020] / pay[2019] - 1), 0)
 put("emp_chg_2223", 100 * (Y[2023]["avg_employees"] / Y[2022]["avg_employees"] - 1), 0)
@@ -602,7 +610,7 @@ put("ar_b", arb, 2); put("ar_se", arse, 2)
 # lead chart: previous year's real change of the lira against this year's change in real lira pay
 lead = [[str(y), r(dR[y - 1], 3), r(dreal[y], 3)] for y in PRE] + [[str(y), r(dR[y - 1], 3), r(dreal[y], 3)] for y in (2023, 2024, 2025)] + \
        [["9M 2026", r(dR[2025], 3), r(d9real, 3)]]
-write_csv("chart_lead.csv", ["period", "lira_real_change_previous_year_logpts", "real_lira_pay_per_employee_change_logpts"], lead)
+write_csv("chart_lag.csv", ["period", "lira_real_change_previous_year_logpts", "real_lira_pay_per_employee_change_logpts"], lead)
 put("n_fall_up", sum(1 for y in PRE if dreal[y] > 0), 0)
 # "rose most after the steepest real falls": the three largest real-pay rises of 2013-19 follow the three largest lagged falls
 assert set(sorted(PRE, key=lambda y: -dreal[y])[:3]) == set(sorted(PRE, key=lambda y: dR[y - 1])[:3]) == {2016, 2018, 2019}
@@ -622,6 +630,72 @@ put("ebitdar_2025", HF[("Income Statements", "EBITDAR (EBITDA + Aircraft Rent Ad
 for q, tag in (("9M'25", "9m25"), ("9M'26", "9m26"), ("2025", "2025"), ("2022", "2022")):
     put(f"ebitdar_m_{tag}", 100 * HF[("Income Statements", "EBITDAR (EBITDA + Aircraft Rent Adjustment)", q)] / hf("Sales Revenue", q), 1)
 
+
+# ------------------------------------------------------------------ v4: same-year link with its interval; pay share split; rivals to the lag
+T8 = 2.306  # Student t, 8 degrees of freedom, two-sided 95%
+put("real_ci_lo", rb - T8 * rse, 2); put("real_ci_hi", rb + T8 * rse, 2)
+put("dollar_link_max", -(rb - T8 * rse), 2)
+put("dollar_link_max_pct", -100 * (rb - T8 * rse), 0)
+# pay as a share of revenue = (dollar pay per head) x (staff per seat-km) / (revenue per seat-km); dollar pay per head = real rate x US prices x real lira pay
+def share_split(y0, y1):
+    rv = lambda y: Y[y]["revenue"] / ask_all[y]
+    parts = [lg(R[y1], R[y0]), lg(PUS[y1], PUS[y0]), lg(real[y1], real[y0]),
+             lg(Y[y1]["avg_employees"] / ask_all[y1], Y[y0]["avg_employees"] / ask_all[y0]), -lg(rv(y1), rv(y0))]
+    tot = lg(share[y1]["personnel"], share[y0]["personnel"])
+    assert abs(sum(parts) - tot) < 1e-9
+    return parts, tot
+ask_all = {y: float(ASK[y]["ask_bn_months_available"]) for y in (2019, 2022, 2025)}
+sp1, st1 = share_split(2019, 2022); sp2, st2 = share_split(2022, 2025)
+names_sp = ["The lira's real rate against the dollar", "US prices", "Real lira pay per employee", "Staff per seat-kilometre", "Revenue per seat-kilometre (a fall raises the share)"]
+short_sp = ["Lira, real", "US prices", "Real lira pay", "Staff per seat-km", "Revenue per seat-km"]
+tsp = ["| Log points | 2019 to 2022 | 2022 to 2025 |", "|---|---:|---:|"]
+for i, nm in enumerate(names_sp):
+    tsp.append(f"| {nm} | {s(sp1[i], 1, True)} | {s(sp2[i], 1, True)} |")
+tsp.append(f"| **Pay as a share of revenue** | **{s(st1, 1, True)}** | **{s(st2, 1, True)}** |")
+v["table_split"] = "\n".join(tsp)
+write_csv("chart_lead.csv", ["part", "short", "logpts_2022_to_2025"], [[nm, sh, r(x, 3)] for nm, sh, x in zip(names_sp, short_sp, sp2)])
+for i, k in enumerate(("fx", "us", "real", "staff", "rev")):
+    put(f"sp_{k}", sp2[i], 1, True); put(f"sp1_{k}", sp1[i], 1, True)
+put("sp_tot", st2, 1, True); put("sp1_tot", st1, 1, True)
+put("sp_fx_share", 100 * r(sp2[0]) / r(st2), 0); put("sp_staff_share", 100 * r(sp2[3]) / r(st2), 0)
+put("sp_real_share", 100 * r(sp2[2]) / r(st2), 0)
+assert sorted(range(5), key=lambda i: -sp2[i])[:2] == [0, 3]  # the lira and staffing are the two largest parts
+put("pers_2019", share[2019]["personnel"], 1)
+# the lag: control for pay indexed in January to last December's inflation
+def pidd(y):
+    return lg(float(M[f"{y}-12"]["cpi_turkey"]), float(M[f"{y - 1}-12"]["cpi_turkey"]))
+idx = {y: pidd(y - 1) - pi_tr(y) for y in range(2012, 2027) if f"{y}-12" in M or y < 2026}
+(_, ci1, ci2), (_, cie1, cie2), _, _ = olsm([[1, idx[y], dR[y - 1]] for y in PRE], ys_)
+put("ix_idx", ci1, 2); put("ix_idx_se", cie1, 2); put("ix_lag", ci2, 2); put("ix_lag_se", cie2, 2)
+(_, io1), (_, ioe1), _, _ = olsm([[1, idx[y]] for y in PRE], ys_)
+put("ix_only", io1, 2); put("ix_only_se", ioe1, 2)
+put("ix_sum_after", sum(r(idx[y]) for y in (2024, 2025)), 1, True)
+# profit-sharing: real lira pay on last year's net operating margin, 2013-19
+(pa_, pb_), (_, pbe_), _, _ = olsm([[1, share[y - 1]["margin"]] for y in PRE], ys_)
+put("ps_b", pb_, 2); put("ps_se", pbe_, 2)
+ps_pred = [pa_ + pb_ * share[2023]["margin"], pa_ + pb_ * share[2024]["margin"], pa_ + pb_ * share[2025]["margin"]]
+put("ps_sum", sum(r(q) for q in ps_pred), 1, True)
+# separate slopes after lagged falls and lagged rises, ten non-pandemic years
+(_, fb, rb2), (_, fbe, rbe), _, _ = olsm([[1, min(dR[y - 1], 0), max(dR[y - 1], 0)] for y in fit_years], [dreal[y] for y in fit_years])
+put("split_fall", fb, 2); put("split_fall_se", fbe, 2); put("split_rise", rb2, 2); put("split_rise_se", rbe, 2)
+# the 2026 test: half way between the ten-year mean (no response) and full dollar pay (real lira pay falls by the real rise plus US prices)
+put("t26_mid", (r(rmean) + r(-(d9r + d9u))) / 2, 1, True)
+put("t26_mid_abs", -(r(rmean) + r(-(d9r + d9u))) / 2, 1)
+put("t26_sds", (r(rmean) - r(-(d9r + d9u))) / 2 / r(rsdv), 1)  # each forecast's distance from the line, in ordinary-year sds
+put("sep_needed", 4 * r(rsdv) - r(rmean) - r(d9u), 0)  # real rise needed for each forecast to sit two sds from the line
+# lira exposure in the company's terms (9M 2026)
+put("try_cost_bn", FACT["expenses_in_try_pct_9m2026"] / 100 * N["9M 2026"]["total_operating_expenses"] / 1000, 1)
+put("try_rev_bn", FACT["revenue_in_try_pct_9m2026"] / 100 * N["9M 2026"]["revenue"] / 1000, 1)
+put("try_short_bn", r(FACT["expenses_in_try_pct_9m2026"] / 100 * N["9M 2026"]["total_operating_expenses"] / 1000) - r(FACT["revenue_in_try_pct_9m2026"] / 100 * N["9M 2026"]["revenue"] / 1000), 1)
+put("pay_of_try_cost", 100 * N["9M 2026"]["personnel"] / (FACT["expenses_in_try_pct_9m2026"] / 100 * N["9M 2026"]["total_operating_expenses"]), 0)
+for k in ("lease_obligations_2025_usd_m", "lease_obligations_30sep2026_usd_m", "bank_borrowings_2025_usd_m", "cash_and_st_investments_2025_usd_m"):
+    put(k.replace("_usd_m", "_bn"), FACT[k] / 1000, 1)
+v["icd_9m"] = s(FACT["inflation_currency_difference_9m2026_usd_m"], 0); v["icd_3q"] = s(FACT["inflation_currency_difference_3q2026_usd_m"], 0)
+v["restated_2018"] = f"{RESTATED_EMP[2018][1]:,}"; v["first_2018"] = f"{RESTATED_EMP[2018][0]:,}"
+
+# unsigned copies for sentences that say "rose"
+for k in ("real_mean", "pand_act", "d9_real", "d9_rer", "dreal_2023"):
+    assert v[k].startswith("+"); v[k + "_n"] = v[k][1:]
 # ------------------------------------------------------------------ sparkline
 write_csv("chart_spark.csv", ["year", "pay_pct_of_revenue"], [[y, r(share[y]["personnel"], 2)] for y in YEARS])
 

@@ -4,26 +4,26 @@
   {
    "id": "lead",
    "type": "bar",
-   "title": "Before 2020 real lira pay rose most after the lira's steepest real falls; after its real rises of 2023 to 2025 it still rose, by {{v:act_sum_abs}} log points in all",
-   "sub": "Log points. For each period: the change in the lira's real exchange rate against the dollar in the year before (up means a dearer lira), and the change in real lira pay per employee (personnel expenses per average employee in lira, deflated by Turkish consumer prices). Yearly averages, 2013 to 2019 and 2023 to 2025; 9M 2026 is the first nine months on a year earlier, set against 2025's real change. 2020 to 2022 left out (pandemic pay agreements; in the table below).",
-   "source": "Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 and interim statements to 30 September 2026 (personnel expenses, average employees); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
-   "alt": "Paired bar chart for 2013 to 2019, 2023, 2024, 2025 and the first nine months of 2026. In 2013 to 2019 the lira's real change the year before was negative in every year, from {{v:xs_max}} to {{v:xs_min}}, and real lira pay rose most in 2016, 2018 and 2019 ({{v:dreal_2016}}, {{v:dreal_2018}}, {{v:dreal_2019}}), the years after the three steepest real falls. In 2023 real pay rose {{v:dreal_2023}} after a real fall of {{v:o_x_2023}} in 2022. After real rises of {{v:o_x_2024}} in 2023, {{v:o_x_2025}} in 2024 and {{v:o_x_m2026}} in 2025, real lira pay changed {{v:o_a_2024}} in 2024, {{v:o_a_2025}} in 2025 and {{v:o_a_m2026}} in the first nine months of 2026, {{v:act_sum}} in all.",
+   "title": "Pay rose from {{v:pers_2022}}% to {{v:pers_2025}}% of revenue in 2022–25: the lira's real rise and more staff per seat-kilometre each account for about a third",
+   "sub": "Contributions to the change in pay as a share of revenue, fiscal 2022 to 2025, log points (they add to {{v:sp_tot}}). Pay's share = dollar pay per employee × staff per seat-kilometre ÷ revenue per seat-kilometre; dollar pay per employee = the lira's real rate against the dollar × US prices × real lira pay (lira pay deflated by Turkish consumer prices).",
+   "source": "Turkish Airlines, consolidated US$ IFRS financial statements for 2022 and 2025 (personnel expenses, revenue, average employees) and traffic workbooks (seat-kilometres); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
+   "alt": "Bar chart of contributions to the {{v:sp_tot}} log-point rise in pay as a share of Turkish Airlines' revenue from 2022 to 2025: the lira's real rate {{v:sp_fx}}, more staff per seat-kilometre {{v:sp_staff}}, real lira pay {{v:sp_real}}, US prices {{v:sp_us}}, lower revenue per seat-kilometre {{v:sp_rev}}.",
    "file": "chart_lead.csv",
-   "x": "period",
+   "x": "part",
+   "xm": "short",
    "series": [
     {
-     "col": "lira_real_change_previous_year_logpts",
-     "name": "Lira, real, year before"
-    },
-    {
-     "col": "real_lira_pay_per_employee_change_logpts",
-     "name": "Real lira pay"
+     "col": "logpts_2022_to_2025",
+     "name": "2022 to 2025"
     }
    ],
    "yfmt": {
     "dec": 1,
     "plus": true
-   }
+   },
+   "highlight": [
+    0
+   ]
   },
   {
    "id": "shares",
@@ -80,6 +80,30 @@
    }
   },
   {
+   "id": "lag",
+   "type": "bar",
+   "title": "Before 2020 real lira pay rose most after the lira's steepest real falls; after its real rises the three changes since 2024 add to {{v:act_sum}} where that pattern predicted {{v:pred_sum}}",
+   "sub": "Log points, labels rounded to whole numbers. For each period: the change in the lira's real exchange rate against the dollar in the year before (up means a dearer lira), and the change in real lira pay per employee. Yearly averages, 2013 to 2019 and 2023 to 2025; 9M 2026 is the first nine months on a year earlier, set against 2025's real change. 2020 to 2022 are left out (pandemic years, in the tables).",
+   "source": "Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 and interim statements to 30 September 2026 (personnel expenses, average employees); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
+   "alt": "Paired bar chart for 2013 to 2019, 2023, 2024, 2025 and the first nine months of 2026. In 2013 to 2019 the lira's real change the year before was negative every year, from {{v:xs_max}} to {{v:xs_min}}; real lira pay rose most in 2016, 2018 and 2019 ({{v:dreal_2016}}, {{v:dreal_2018}}, {{v:dreal_2019}}), after the three steepest real falls. In 2023 real lira pay rose {{v:dreal_2023_n}} after a real fall of {{v:o_x_2023}}. After real rises of {{v:o_x_2024}}, {{v:o_x_2025}} and {{v:o_x_m2026}}, it changed {{v:o_a_2024}} in 2024, {{v:o_a_2025}} in 2025 and {{v:o_a_m2026}} in the first nine months of 2026; the pattern fitted on 2013 to 2019 predicted {{v:o_p_2024}}, {{v:o_p_2025}} and {{v:o_p_m2026}}.",
+   "file": "chart_lag.csv",
+   "x": "period",
+   "series": [
+    {
+     "col": "lira_real_change_previous_year_logpts",
+     "name": "Lira, real, year before"
+    },
+    {
+     "col": "real_lira_pay_per_employee_change_logpts",
+     "name": "Real lira pay"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "plus": true
+   }
+  },
+  {
    "id": "peers",
    "type": "bar",
    "title": "On the company's own comparison, its cost per seat-km excluding fuel rose {{v:thy_cask_chg}}% from 2019, within the peers' {{v:peer_chg_min}}% to {{v:peer_chg_max}}%, and is still the lowest",
@@ -130,9 +154,14 @@
    "note": "CSV"
   },
   {
-   "file": "chart_lead.csv",
-   "label": "Lead chart: the lira's real change and real lira pay",
+   "file": "chart_lag.csv",
+   "label": "The lira's real change and real lira pay",
    "note": "2013 to 9M 2026, CSV"
+  },
+  {
+   "file": "chart_lead.csv",
+   "label": "Lead chart: why pay's share of revenue rose",
+   "note": "2022 to 2025, CSV"
   },
   {
    "file": "chart_shares.csv",

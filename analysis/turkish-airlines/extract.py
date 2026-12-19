@@ -92,11 +92,12 @@ for f, years in REPORTS.items():
     for k, y in enumerate(years):
         if y in own and k > 0:
             own[y]["restated_personnel_next_report"] = pers[k]
+            own[y]["restated_avg_employees_next_report"] = emp[k]
             continue
         if y not in own:
             own[y] = dict(year=y, revenue=rev[k], fuel=fuel[k], personnel=pers[k], total_operating_expenses=total[k],
                           avg_employees=emp[k], source=f"{f} (expenses by nature, text line {line}; revenue from the statement of profit or loss)")
-fields = ["year", "revenue", "fuel", "personnel", "total_operating_expenses", "avg_employees", "restated_personnel_next_report", "source"]
+fields = ["year", "revenue", "fuel", "personnel", "total_operating_expenses", "avg_employees", "restated_personnel_next_report", "restated_avg_employees_next_report", "source"]
 with open(os.path.join(OUT, "raw_year_end_reports.csv"), "w", newline="") as fh:
     w = csv.DictWriter(fh, fields, lineterminator="\n"); w.writeheader()
     for y in sorted(own):
@@ -227,6 +228,26 @@ facts = [
     ("ajet_active_aircraft_9m2026", 103, "AJet slide: number of active aircraft, 9M'26"),
 ]
 assert 144 + 395 == 539 and 539 + 28 == 567
+# typed from further pages of the same presentation (PDF page numbers of ir-presentation-3q26.pdf); each value is checked to appear on its page
+_irp = os.path.join(C, "ir-presentation-3q26.txt")
+if not os.path.exists(_irp):
+    subprocess.run(["pdftotext", "-layout", os.path.join(C, "ir-presentation-3q26.pdf"), _irp], check=True)
+IRP = open(_irp, encoding="utf-8").read().split("\f")
+more = [
+    ("expenses_in_try_pct_9m2026", "33.9", 25, "PDF page 25, 'Currency Exposure (9M'26)', Expenses by Currency: TRY"),
+    ("expenses_in_usd_pct_9m2026", "53.4", 25, "PDF page 25, Expenses by Currency: USD"),
+    ("revenue_in_try_pct_9m2026", "10.7", 25, "PDF page 25, Revenue by Currency: TRY"),
+    ("inflation_currency_difference_9m2026_usd_m", "-425", 6, "PDF page 6, profit from main operations bridge 9M'25 to 9M'26: 'Inflation-Currency Difference' (footnote 2: TL and USD currency rates adjusted by inflation)"),
+    ("inflation_currency_difference_3q2026_usd_m", "-140", 6, "PDF page 6, the same bridge for 3Q'25 to 3Q'26"),
+    ("lease_obligations_2025_usd_m", "14,886", 32, "PDF page 32, balance sheet, Lease Obligations, 2025"),
+    ("lease_obligations_30sep2026_usd_m", "16,319", 32, "PDF page 32, Lease Obligations, 30.09.2026"),
+    ("bank_borrowings_2025_usd_m", "2,918", 32, "PDF page 32, Bank Borrowings, 2025"),
+    ("cash_and_st_investments_2025_usd_m", "6,273", 32, "PDF page 32, Cash and Cash Eqv. & Short-Term Financial Investments, 2025"),
+]
+for item, val, pg, where in more:
+    assert val in IRP[pg - 1] or val.replace(".", "") in IRP[pg - 1], (item, val)
+    facts.append((item, int(val.replace(",", "")) if "." not in val else val, where))
+assert "Inflation-Currency Difference" in IRP[5] and "Expenses by Currency" in IRP[24] and "Lease Obligations" in IRP[31]
 with open(os.path.join(OUT, "facts_investor_presentation.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["item", "value", "where"])
