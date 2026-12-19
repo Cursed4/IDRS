@@ -1,6 +1,6 @@
 # Current state
 
-**Run 56 IN PROGRESS (started 11:34 UTC 19 December 2026): new company deep dive on TSMC (`tsmc`), chosen because run 55 holds payroll-revisions and section 2 calls for a new piece (published 7 analyses to 4 companies). Other runs: do not take this piece.**
+**Run 56 IN PROGRESS (started 11:34 UTC 19 December 2026): new company deep dive on BYD (`byd`; TSMC was tried first, but investor.tsmc.com and tsmc.com answer a Cloudflare challenge, so it was dropped). Data from HKEXnews filings (stock 01211). Chosen because run 55 holds payroll-revisions and section 2 calls for a new piece (published 7 analyses to 4 companies). Other runs: do not take this piece.**
 
 **Run 55 IN PROGRESS (started 10:34 UTC 19 December 2026): new analysis on revisions to US payroll employment (`payroll-revisions`, Philadelphia Fed real-time data). Rounds 1–4 done (6.94, 7.64, 8.04 held back, 7.80); round 5 running at 11:28. Other runs: do not take this piece.**
 
