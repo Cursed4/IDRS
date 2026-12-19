@@ -329,3 +329,11 @@
 - **Never count rows that include aggregates**: assert that "All"/"Other" rows are excluded before counting (run 51 printed "15 conglomerates" for 14).
 - **Print the table a derived change is computed from**: point changes built from quarterly shares the page did not show blocked round 4. Either print the quarterly table or compute from unrounded values.
 - **A table of rounded source figures must add up as shown**: show the published units (R$ thousand) or an "other adjustments" row, or a reader's sum differs by 0.1.
+
+## Run 52 (profits-or-wages, rounds 1–5)
+- **Bracket a margin claim with two mechanical benchmarks before round 1**: constant margin on sales (fixed markup over all costs) and constant split of value added. Most of what looks like a pattern in margins against input prices is the arithmetic of the second (round 5 economist). Report actual against both.
+- **Production subsidies (D39) move operating surplus by tenths of a point of output** in 2020–22 and dominate energy's margin (EA20 energy −7.40% → +0.45% of its output, 2019–22). Show every margin before and after other taxes less subsidies on production from round 1.
+- **Do not print a level next to two rounded levels that imply a different value** (depreciation 9.51 beside gross 21.67 and net 12.17: readers get 9.50). Either show only the parts or only the level.
+- **A count stated as a law ("never in a year of rising import prices") must hold at every cut-off a reader can try**; give the cut-off in the sentence (2001 and 2004 broke it at 0.07% and 1.74%).
+- **Eurostat's EA20 P7 includes trade between member countries** (44% of GDP); do not call it extra-euro-area imports or set it beside intermediate inputs.
+- **Write table_values.csv from the keys the page uses**, not from everything the script computes, or stale keys from earlier versions get published.

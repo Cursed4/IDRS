@@ -860,7 +860,6 @@ V["hist_2015"] = fmt(rnd(dict((y, ch) for y, ch, _ in hist)[2015], 2), 2, plus=T
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 # every value on the page, for readers of the data page
-write("table_values.csv", ["key", "value"], [[k, v] for k, v in sorted(V.items())])
 
 # ---------------------------------------------------------------- 16. v5: margins against import-price direction
 rise2 = [(y, ch) for y, ch, imp in hist if imp is not None and imp >= 2.0]
@@ -883,8 +882,70 @@ V["p_false_alarm_pct"] = fmt(100 * 0.5 * math.erfc((0.15 - _pred) / _s / math.sq
 V["net_2023"] = fmt(rnd(sum(AN[("EA20", s_, "B2A3N")]["2023"] for s_ in SECTIONS) / sum(acc("EA20", s_, 2023)["P1"] for s_ in SECTIONS) * 100, 2), 2)
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
-write("table_values.csv", ["key", "value"], [[k, v] for k, v in sorted(V.items())])
 V["imp_2015_abs"] = V["imp_2015"].lstrip("\u2212")
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
-write("table_values.csv", ["key", "value"], [[k, v] for k, v in sorted(V.items())])
+
+# ---------------------------------------------------------------- 17. v6: the constant-split benchmark, year by year
+def null_change(y, pre=False):
+    """Change in the margin on sales (previous-year weights) if every section kept last year's split of value
+    added between profits and the rest: margin = last year's profit share of value added x this year's value
+    added / output."""
+    W = sum(acc("EA20", s, y - 1)["P1"] for s in SECTIONS)
+    t = 0.0
+    for s in SECTIONS:
+        a0, a1 = acc("EA20", s, y - 1), acc("EA20", s, y)
+        p0 = a0["PI"] + (a0["TX"] if pre else 0.0)
+        t += a0["P1"] / W * (p0 / a0["VA"] * a1["VA"] / a1["P1"] * 100 - p0 / a0["P1"] * 100)
+    return t
+
+
+rows, RES = [], {}
+for y, ch, imp in hist:
+    nl = null_change(y)
+    RES[y] = ch - nl
+    pre_act = wchange(y - 1, y, wy=y - 1, pre=True)
+    pre_res = pre_act - null_change(y, pre=True)
+    rows.append([y, f"{ch:.2f}", f"{nl:.2f}", f"{RES[y]:.2f}", f"{pre_res:.2f}", "" if imp is None else f"{imp:.2f}"])
+    if y in (2021, 2022, 2023, 2024, 2025, 2015, 2009):
+        V[f"nl_{y}"] = fmt(rnd(nl, 2), 2, plus=True)
+        V[f"res_{y}"] = fmt(rnd(RES[y], 2), 2, plus=True)
+        V[f"pres_{y}"] = fmt(rnd(pre_res, 2), 2, plus=True)
+write("table_constant_split.csv", ["year", "margin_change_pp", "constant_split_benchmark_pp", "actual_less_benchmark_pp",
+                          "actual_less_benchmark_before_subsidies_pp", "import_deflator_change_pct"], rows)
+yrs = sorted(RES)
+mres = sum(RES.values()) / len(RES)
+V["res_sd"] = fmt((sum((v - mres) ** 2 for v in RES.values()) / (len(RES) - 1)) ** 0.5, 2)
+T5 = 0.30
+V["t5"] = fmt(T5, 2)
+V["t5_n"] = str(sum(1 for v in RES.values() if v >= T5))
+V["t5_years"] = ", ".join(str(y) for y in yrs if RES[y] >= T5)
+V["res_max_year"] = str(max(RES, key=RES.get))
+V["res_min_year"] = str(min(RES, key=RES.get))
+V["res_2425"] = fmt(rnd(RES[2024] + RES[2025], 2), 2, plus=True)
+V["res_2125"] = fmt(rnd(sum(RES[y] for y in range(2021, 2026)), 2), 2, plus=True)
+bR, seR, nR = ols([RES[y] for y, _, imp in hist], [(imp,) for y, _, imp in hist])
+V["resreg_b10"] = fmt(bR[1] * 10, 2, plus=True)
+V["resreg_se10"] = fmt(seR[1] * 10, 2)
+sel = [(y, imp) for y, _, imp in hist if y not in (2021, 2022, 2023)]
+bR2, seR2, _ = ols([RES[y] for y, _ in sel], [(imp,) for _, imp in sel])
+V["resreg_ex_b10"] = fmt(bR2[1] * 10, 2, plus=True)
+V["resreg_ex_se10"] = fmt(seR2[1] * 10, 2)
+V["resreg_pred_2026"] = fmt(rnd(bR[0] + bR[1] * imp26, 2), 2, plus=True)
+_s5 = math.sqrt(sum((RES[y] - (bR[0] + bR[1] * imp)) ** 2 for y, _, imp in hist) / (nR - 2))
+V["resreg_s"] = fmt(_s5, 2)
+V["p5_false_alarm_pct"] = fmt(100 * 0.5 * math.erfc((T5 - (bR[0] + bR[1] * imp26)) / _s5 / math.sqrt(2)), 0)
+# 2023 by industry group
+c23m = wchange(2022, 2023, ("D", "L", "O", "P", "Q", "T"), wy=2022)
+V["mkt_noD_22_23"] = fmt(rnd(c23m, 2), 2, plus=True)
+c23 = within("EA20", 2022, 2023, wy=2022)
+V["noDL_22_23"] = fmt(rnd(sum(c23.values()) - c23["D"] - c23["L"], 2), 2, plus=True)
+V["va_out_2019"] = fmt(rnd(100 - SH[2019]["inputs"], 2), 2)
+V["d_taxes_2019_2022_abs"] = V["d_taxes_2019_2022"].lstrip("+\u2212")
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+# every value on the page (only keys the page uses), for readers of the data page
+import re as _re
+_src = open(os.path.join(ROOT, "content", "analyses", SLUG, "piece.md")).read() + open(os.path.join(ROOT, "content", "analyses", SLUG, "charts.json")).read()
+_used = set(_re.findall(r"\{\{v:([a-z0-9_]+)\}\}", _src))
+write("table_values.csv", ["key", "value"], [[k, V[k]] for k in sorted(_used) if k in V])

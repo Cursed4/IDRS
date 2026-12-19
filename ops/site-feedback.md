@@ -556,3 +556,12 @@ Asked for by more than one reviewer (for the next site-wide check, within the ap
 - Footer "author's" uses a straight apostrophe while the page uses curly ones (designers, rounds 2–5).
 - Grouped bars whose title states a share (growth split) should show the share on the bars (designers, rounds 1, 4, 5).
 Opinions: reviewers called the site's provenance (saved files, scripts, rounding rule, dated disproof tests) unusually strong; its weak point is testing rival explanations with the same rigour as the arithmetic.
+
+## Run 52 (profits-or-wages panel, rounds 1–5, 19 December 2026)
+Asked for by more than one reviewer (for the next site-wide check, within the approved design):
+- **Reference lines on bar charts** (designers rounds 3–5): a dashed rule at a stated threshold (a test line) with a label; `ybase` works only for line charts.
+- **Markers on line series that share a solid style** (designers rounds 4–5): labour and profits drawn as solid lines are told apart only by colour (contrast about 1.5:1) where they cross; markers on annual points, or a lighter weight for one series.
+- **Label the values a title quotes at the point they occur** (designers rounds 2–5), not only the end values; end labels of a different year next to a title's figures invite misreading ("Inputs +0.63" beside "profits' 0.63").
+- **Wide tables on phones** (designers rounds 1–5, again): long headers wrap into tall cells and push the last column off-screen.
+- Footer "author's" straight apostrophe (designers rounds 4–5); left unchanged on purpose (the line is fixed).
+Opinions: all fact-checkers found every derived file reproducible from the raw downloads (1,000+ cells checked in rounds 3–5) and called the data trail unusually strong; analysts' recurring point is that pages should test claims against a hard mechanical null and state both error rates of the disproof test.

@@ -4,6 +4,7 @@
 (none)
 
 ## In progress
+- Did profits or wages drive euro-area inflation? (`profits-or-wages`), run 52: rounds 1–5 used (7.38, 7.50, 7.62, 7.56, 7.70); v6 next (constant-split benchmark), see the piece's notes.md.
 - Is the yen still a safe haven? (`yen-safe-haven`), run 49: all eight rounds used (7.14, 7.38, 7.34, 7.52, 7.84, 8.18, 8.02, 7.98); every round found a derived-figure, label or wording mismatch; publishing waits for Ege (`ops/log.md`, run 49).
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
@@ -191,3 +192,10 @@
 - Raised by Nubank: how much of Brazil's 2025–26 rise in household arrears is the Selic and how much is the new accounting rules? SGS arrears series against IF.data by bank, with the March 2025 start of the prudential-conglomerate reporting.
 - Raised by Nubank: is Brazilian card credit concentrating in two lenders? IF.data card balances by conglomerate each quarter (Itaú 20.3%, Nubank 15.8% in September 2026) and the Herfindahl index over time.
 - Access (run 51): Nubank's documents come from its investor site's MZ file manager (POST `api.mziq.com/mzfilemanager/company/<id>/filter/categories/year/meta`) and nubank.com.br/transparencia/relatorios-financeiros (Pillar 3 annexes); IF.data OData answers (prudential conglomerates from March 2025). Mercado Pago and PicPay are in IF.data, so a Mercado Libre piece could use the central bank's figures for its Brazilian credit book even though its investor site refuses the shell.
+
+## Added by run 52 (19 December 2026)
+- In progress: analysis **Did profits or wages drive euro-area inflation?** (`profits-or-wages`), rounds 1–5 used.
+- Raised by it: did euro-area wages lag because of contract timing? ECB negotiated wage indicator against compensation per employee and HICP, 2021–2026 (ECB Data Portal), by country.
+- Raised by it: do production subsidies hide or create profits? Other subsidies on production (D39) by industry and country, 2019–2025 (nama_10_a64 D29X39 and, if served, D39 alone), against energy-support schemes named in official sources.
+- Raised by it: the non-financial corporations' profit share and investment rate (Eurostat quarterly sector accounts, nasq_10_nf_tr) since 2019: a measure without mixed income or imputed rent, quarterly, for the 2026 test months before the annual accounts.
+- Access (run 52): Eurostat SDMX 2.1 CSV (`/api/dissemination/sdmx/2.1/data/<flow>/<key>?format=SDMX-CSV`) answers for nama_10_a64 (dimension order freq.unit.nace_r2.na_item.geo), nama_10_a64_e (freq.unit.nace_r2.na_item.geo), namq_10_a10 (freq.unit.s_adj.nace_r2.na_item.geo) and namq_10_a10_e (freq.unit.nace_r2.s_adj.na_item.geo). B2A3G is not an item of nama_10_a64 (use B1G − D1 − D29X39); B2A3N is.
