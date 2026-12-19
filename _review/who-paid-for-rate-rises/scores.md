@@ -115,3 +115,23 @@ Main points: test still a sign test (suggested: deposit slope below half the loa
 
 ## Outcome under the owner's eight-round rule (ops/NOTES-FROM-EGE.md, 18 December 2026)
 No round reached the bar (8.0 average, none below 7.0). Rounds whose reviewers found no figure disagreeing with the data: round 4 (v4, 7.70) and round 5 (v5, 7.54, economist 6.3). Highest-scoring of these: **v4, 7.70**. Published v4 in run 43 with corrections of wording only, all from round 4's own points and using only figures already in v4's values (all 92 reproduce unchanged from the current script): "up to 18 countries"; "was associated with"; the reply softened ("predicts little … the gap predicts more"); the wrong sentence on year constants replaced by the round-4 economist's correction (rate rises work against the prediction); the €183bn comparison removed and the reserves caveat corrected in direction; France "fell most in the fixed-rate group"; "one year in seven by chance" replaced by the past count and "weak test"; sign wording of the deposit and loan legs; "savers and firms"; the hypothesis marked as a prediction. v8 holds the better-tested text for the first improvement.
+
+# Revision (run 50, 19 December 2026), started from v8
+
+The revision's rounds are counted afresh under the owner's eight-round rule for an improvement (as the food revision did in runs 44–45). Bar: average 8.0 or more, none below 7.0, and no figure that disagrees with the data.
+
+v9: reported net interest margins by country (ECB supervisory statistics, SUP I2120, all supervised institutions, first halves of 2022, 2024, 2026) against the customer margin averaged over the same months: slopes 0.54 (rises, 18 countries, correlation 0.78) and 0.51 (cuts and pause, 17, 0.81); household deposits over loans added to the panel (gap slope 0.25 unchanged; the ratio lowers deposit rates, −0.10, se 0.04); yearly slopes charted; test with an undecided band (0 to 0.10) and error rates (6% false fail at the pooled 0.25; 50% fail with no effect); margin slopes shown as loan slope less deposit slope, both rounded (fixes round 8's 0.19 − 0.08 mismatch); z from unrounded estimates (1.4), stated as "less than two standard errors"; Austria and Italy noted; reserves swing in the standfirst.
+
+## Revision round 1 (v9, run 50): average 7.88, blocked (one figure from tie-rounding)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 7.9 |
+| Finance professional | 7.4 |
+| Sceptical economist | 7.1 |
+| Fact-checker | 9.2 |
+| Designer | 7.8 |
+
+Mismatch (fact-checker): the cuts' leave-one-out maximum 0.56 should be 0.55; six-month averages that end in an exact half were rounded by binary accident (Austria rises 1.03 against 1.04, Belgium cuts 0.40 against 0.41, Slovakia cuts 0.26 against 0.27 in table_nim.csv). About 120 other figures confirmed.
+Main points: the reported-margin link is largely between groups (allowing for the variable share: rises 0.23, se 0.16; cuts 0.41, se 0.18); deposits over loans add in the rises (Malta); in total and in the fixed-rate group reported margins fell or stayed flat in the cuts while the customer margin widened (SSM total −0.08 against euro-area customer +0.17), so "did not hide it" overstated; structural deposit hedges unnamed; consolidation abroad: Finland and Luxembourg; TLTRO in the H1 2022 baseline; the group-bar chart's title contradicted by two of its four pairs (chart by country asked for); yearly chart title overstates the small positive years, needs the 0 and 0.10 lines; the test's standard error should come from the October 2026 design (gap tied to the variable share, R² 72%), and its error rates assume 2022–26 carries over; strip reply garbled; subheads sitting on charts look like captions; revision-history entry self-contradictory; robustness range should include the June 2025 ending (+0.45).
+
+v10: reported-margin section rewritten (controls for the variable share and deposits over loans; without Finland and Luxembourg; SSM total against the euro-area customer margin; the fixed-rate group's reported margin did not follow; TLTRO baseline; structural hedges in the objection); claim no longer says reported margins follow; country chart for the rises replaces the group bars; yearly chart retitled ("by 0.10 or more in only 8 of 13") with supportive years dark; test standard error from the October 2026 design (0.17) with rates under the 2022–26 and 2015–21 slopes; half-up decimal rounding of six-month averages; strip reply rewritten; subheads given a lead sentence; revision history and download dates corrected; robustness range from +0.45.
