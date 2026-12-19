@@ -722,8 +722,8 @@ for i, nm in enumerate(names_sp):
     tsp.append(f"| {nm} | {s(sp1[i], 1, True)} | {s(sp2[i], 1, True)} |")
 tsp.append(f"| **Pay as a share of revenue** | **{s(st1, 1, True)}** | **{s(st2, 1, True)}** |")
 v["table_split5"] = "\n".join(tsp)
-names4c = ["The lira's real rate against the dollar", "Real lira pay per employee", "Staff per seat-kilometre", "Lower real revenue per seat-kilometre", "Pay as a share of revenue"]
-short4c = ["Lira, real", "Real lira pay", "Staff per seat-km", "Lower real revenue", "Pay's share"]
+names4c = ["The lira's real rate against the dollar", "Real lira pay per employee", "Staff per seat-kilometre", "Real revenue per seat-kilometre (sign reversed)", "Pay as a share of revenue"]
+short4c = ["Lira, real", "Real lira pay", "Staff per seat-km", "Real revenue (reversed)", "Pay's share"]
 write_csv("chart_lead.csv", ["part", "short", "logpts_2019_to_2022", "logpts_2022_to_2025"],
           [[nm, sh, r(a_, 3), r(b_, 3)] for nm, sh, a_, b_ in zip(names4c, short4c, q1 + [sum(q1)], q2 + [sum(q2)])])
 for i, k in enumerate(("fx", "us", "real", "staff", "rev")):
@@ -736,7 +736,9 @@ put("pers_2019", share[2019]["personnel"], 1)
 # the lag: control for pay indexed in January to last December's inflation
 def pidd(y):
     return lg(float(M[f"{y}-12"]["cpi_turkey"]), float(M[f"{y - 1}-12"]["cpi_turkey"]))
-idx = {y: pidd(y - 1) - pi_tr(y) for y in range(2012, 2027) if f"{y}-12" in M or y < 2026}
+def pi_cm(y):  # yearly-average Turkish inflation over the months common to all three series, as everywhere on the page
+    return lg(mavg("cpi_turkey", y, common(y))[0], mavg("cpi_turkey", y - 1, common(y - 1))[0])
+idx = {y: pidd(y - 1) - pi_cm(y) for y in range(2013, 2026)}
 (_, ci1, ci2), (_, cie1, cie2), _, _ = olsm([[1, idx[y], dR[y - 1]] for y in PRE], ys_)
 put("ix_idx", ci1, 2); put("ix_idx_se", cie1, 2); put("ix_lag", ci2, 2); put("ix_lag_se", cie2, 2)
 (_, io1), (_, ioe1), _, _ = olsm([[1, idx[y]] for y in PRE], ys_)
@@ -825,15 +827,25 @@ assert dRd[2025] is not None
 put("dd_same", dd1, 2); put("dd_same_se", dde1, 2)
 (_, dl1), (_, dle1), _, _ = olsm([[1, dRd[y - 1]] for y in PRE], [dreal[y] for y in PRE])
 put("dd_lag", dl1, 2); put("dd_lag_se", dle1, 2)
-tt = ["| Test | Years | Slope (standard error) | Reading |", "|---|---|---:|---|",
-      f"| Real lira pay on the lira's real change, same year | 2013–19, 2023–25 | {v['real_b']} ({v['real_se']}; robust {v['real_se_hc3']}) | Pay held in dollars (−1) ruled out |",
-      f"| The same, December-to-December real rates | 2013–19, 2023–25 | {v['dd_same']} ({v['dd_same_se']}) | The same |",
-      f"| The same, with January indexation to last year's inflation as a control | 2013–19, 2023–25 | {v['ix_c_b']} ({v['ix_c_se']}) | A partial dollar link of up to {v['ix_c_link_max']}% not ruled out |",
-      f"| The same, with 2022 | 2013–19, 2022–25 | {v['s_w22']} ({v['s_w22_se']}) | Pay held in dollars not ruled out |",
-      f"| The same, every year | 2013–25 | {v['s_all']} ({v['s_all_se']}) | Uninformative |",
-      f"| Real lira pay on the previous year's real change, yearly averages | 2013–19 | {v['p_b']} ({v['p_se']}) | A catch-up after real falls |",
-      f"| The same, December-to-December | 2013–19 | {v['dd_lag']} ({v['dd_lag_se']}) | No catch-up |"]
-v["table_tests"] = "\n".join(tt)
+
+# 2022 back in, with last year's change as well (eleven years)
+w22 = fit_years + [2022]
+(_, k1, k2), (_, ke1, ke2), _, _ = olsm([[1, dR[y], dR[y - 1]] for y in w22], [dreal[y] for y in w22])
+put("w22j_same", k1, 2); put("w22j_same_se", ke1, 2); put("w22j_lag", k2, 2); put("w22j_lag_se", ke2, 2)
+put("rpk_9m_disp", lg(r(float(v["rask_9m26"]), 2), r(float(v["rask_9m25"]), 2)), 1, True)
+# unrestricted: lira pay per employee growth on the change in lira per dollar and Turkish inflation (common months)
+dlira = {y: ch[y][0] + dE_c(y) for y in fit_years}  # dollar pay change + lira per dollar change
+(_, u1, u2), (_, ue1, ue2), _, _ = olsm([[1, dE_c(y), pi_cm(y)] for y in fit_years], [dlira[y] for y in fit_years])
+put("u_dollar", u1, 2); put("u_dollar_se", ue1, 2); put("u_infl", u2, 2); put("u_infl_se", ue2, 2)
+put("u_dollar_hi", u1 + T7 * ue1, 2); put("u_dollar_hi_pct", 100 * (u1 + T7 * ue1), 0)
+put("u_pass", 100 * (1 - u1), 0); put("u_pass_lo", 100 - r(100 * (u1 + T7 * ue1), 0), 0)
+put("pay10_9m_bn", N["9M 2026"]["personnel"] * 0.1 / 1000, 2)
+# the page's own nine-month check: real rise times the net lira short, against the company's inflation-currency charge
+put("icd_rough_bn", r(float(v["d9_rer"].replace("+", ""))) / 100 * float(v["try_short_bn"]), 2)
+put("us_in_rrev", q2[3] - (-lg(Y[2025]["revenue"] / ask_all[2025], Y[2022]["revenue"] / ask_all[2022])), 1)
+put("nom_rpk_2225", -lg(Y[2025]["revenue"] / ask_all[2025], Y[2022]["revenue"] / ask_all[2022]), 1, True)
+put("nom_rpk_2225_n", -lg(Y[2025]["revenue"] / ask_all[2025], Y[2022]["revenue"] / ask_all[2022]), 1)
+assert r(q2[3]) == r(r(-lg(Y[2025]["revenue"] / ask_all[2025], Y[2022]["revenue"] / ask_all[2022])) + r(lg(PUS[2025], PUS[2022])))
 # 2025 cash after leases, interest and dividends
 CF = {x["item"]: int(x["usd_m_2025"]) for x in csv.DictReader(open(os.path.join(DATA, "raw_cash_flow_2025_items.csv")))}
 after = OCF["2025"] - capex[-1] + CF["lease_payments"] + CF["interest_paid"] + CF["dividends_paid"]
@@ -844,6 +856,18 @@ q23 = share_split4(2023, 2025)
 for i, k in enumerate(("fx", "real", "staff", "rrev")):
     put(f"q23_{k}", q23[i], 1, True)
 put("q23_tot", sum(q23), 1, True)
+# the table of tests (built last, from final values)
+tt = ["| Test | Reading | Slope (s.e.) |", "|---|---|---:|",
+      f"| Same year | Pay held in dollars (−1) ruled out | {v['real_b']} ({v['real_se']}) |",
+      f"| Same year, robust errors | The same | {v['real_b']} ({v['real_se_hc3']}) |",
+      f"| Same year, December rates | The same | {v['dd_same']} ({v['dd_same_se']}) |",
+      f"| Same year, plus indexation | A dollar link up to {v['ix_c_link_max']}% not ruled out | {v['ix_c_b']} ({v['ix_c_se']}) |",
+      f"| Lira pay on lira per dollar | A dollar link up to {v['u_dollar_hi_pct']}% not ruled out | {v['u_dollar']} ({v['u_dollar_se']}) |",
+      f"| Same year, with 2022 | Pay held in dollars not ruled out | {v['s_w22']} ({v['s_w22_se']}) |",
+      f"| Same year, every year | Uninformative | {v['s_all']} ({v['s_all_se']}) |",
+      f"| Year before, 2013–19 | A catch-up after real falls | {v['p_b']} ({v['p_se']}) |",
+      f"| Year before, December rates | No catch-up | {v['dd_lag']} ({v['dd_lag_se']}) |"]
+v["table_tests"] = "\n".join(tt)
 # ------------------------------------------------------------------ sparkline
 write_csv("chart_spark.csv", ["year", "pay_pct_of_revenue"], [[y, r(share[y]["personnel"], 2)] for y in YEARS])
 
@@ -854,7 +878,7 @@ company = {
     "sector": "Airline, Türkiye",
     "stats": [
         {"label": "Revenue", "value": f"${v['rev_2025']}bn", "note": f"{v['rev_chg_25']}% y/y, FY2025"},
-        {"label": "Net income", "value": f"${v['np_2025']}bn", "note": f"{v['np_chg_25']}% y/y, FY2025"},
+        {"label": "Profit", "value": f"${v['np_2025']}bn", "note": f"{v['np_chg_25']}% y/y, FY2025"},
         {"label": "Net op. margin", "value": f"{v['margin_2025']}%", "note": f"{v['marg_chg_25']} pts y/y, FY2025"},
         {"label": "Market value", "value": f"${v['mcap_usdbn']}bn", "note": f"at {v['mcap_date']}"},
     ],

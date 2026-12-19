@@ -4,8 +4,8 @@
   {
    "id": "lead",
    "type": "bar",
-   "title": "Real lira pay rose in both periods; the lira's real fall hid it until 2022, and its rise since added {{v:q_fx}} log points to pay's share of revenue",
-   "sub": "An exact split, not a finding about causes: contributions to the change in pay as a share of revenue, log points, fiscal 2019 to 2022 and 2022 to 2025; the parts are rounded and can differ from the total by 0.1. Pay's share = the lira's real rate × real lira pay × staff per seat-kilometre ÷ real revenue per seat-kilometre (revenue divided by US prices); a fall in real revenue per seat-kilometre counts as a rise.",
+   "title": "In an exact split of pay's share of revenue, real lira pay rose in both periods, while the lira's part was {{v:q1_fx}} in 2019–22 and {{v:q_fx}} in 2022–25",
+   "sub": "An exact split, not a finding about causes. Contributions to the change in pay as a share of revenue, log points, fiscal 2019 to 2022 and 2022 to 2025; parts are rounded and can differ from the total by 0.1. Real revenue per seat-kilometre has its sign reversed: a fall counts as a rise in pay's share.",
    "source": "Turkish Airlines, consolidated US$ IFRS financial statements for 2019, 2022 and 2025 (personnel expenses, revenue, average employees) and traffic workbooks (seat-kilometres); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.",
    "alt": "Paired bar chart of the contributions to the change in pay's share of Turkish Airlines' revenue, 2019 to 2022 and 2022 to 2025: the lira's real rate, real lira pay, staff per seat-kilometre and lower real revenue per seat-kilometre, with the total.",
    "file": "chart_lead.csv",
