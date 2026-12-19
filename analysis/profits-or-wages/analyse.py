@@ -963,10 +963,36 @@ GROW = {y: _gdp_growth(y) for y in PRE}
 IMP = {y: imp for y, _, imp in hist}
 YRS = sorted(PRE)
 bg, seg, ng = ols([PRE[y] for y in YRS], [(IMP[y], GROW[y]) for y in YRS])
-FIT = {y: bg[0] + bg[1] * IMP[y] + bg[2] * GROW[y] for y in YRS}
-sg = math.sqrt(sum((PRE[y] - FIT[y]) ** 2 for y in YRS) / (ng - 3))
+_FIT_IN = {y: bg[0] + bg[1] * IMP[y] + bg[2] * GROW[y] for y in YRS}
+V["g_s_in"] = fmt(math.sqrt(sum((PRE[y] - _FIT_IN[y]) ** 2 for y in YRS) / (ng - 3)), 2)
+V["g_in_pred_2022"] = fmt(rnd(_FIT_IN[2022], 2), 2, plus=True)
+V["g_in_imp_2022"] = fmt(rnd(bg[1] * IMP[2022], 2), 2, plus=True)
+V["g_in_imp_2022_ci"] = fmt(rnd(1.96 * seg[1] * IMP[2022], 2), 2)
+V["g_in_imp_2022_hi"] = fmt(rnd(bg[1] * IMP[2022] + 1.96 * seg[1] * IMP[2022], 2), 2, plus=True)
 bi, sei, _ = ols([PRE[y] for y in YRS], [(IMP[y],) for y in YRS])
 EXY = [y for y in YRS if y not in (2020, 2021, 2022, 2023)]
+# v7 yardstick: real GDP growth only, fitted on the 22 years outside 2020-23, so the episode does not shape its
+# own prediction; the import-price change is left out of the prediction because it is what the rival says matters
+by, sey, ny = ols([PRE[y] for y in EXY], [(GROW[y],) for y in EXY])
+FIT = {y: by[0] + by[1] * GROW[y] for y in YRS}
+sg = math.sqrt(sum((PRE[y] - FIT[y]) ** 2 for y in EXY) / (ny - 2))
+V["y_b"], V["y_se"], V["y_const"], V["y_n"] = fmt(by[1], 2, plus=True), fmt(sey[1], 2), fmt(by[0], 2, plus=True), str(ny)
+_r = [PRE[y] - FIT[y] for y in EXY]
+V["y_ac"] = fmt(sum(a * b for a, b in zip(_r[1:], _r[:-1])) / sum(a * a for a in _r), 2)
+V["y_max_fit_miss"] = fmt(rnd(max(abs(v) for v in _r), 2), 2)
+V["y_max_fit_miss_year"] = str(EXY[max(range(len(_r)), key=lambda i: abs(_r[i]))])
+V["y_max_pos_fit"] = fmt(rnd(max(_r), 2), 2, plus=True)
+V["y_max_pos_fit_year"] = str(EXY[max(range(len(_r)), key=lambda i: _r[i])])
+# robustness: growth measured fourth quarter on fourth quarter
+_Q4 = {y: (CLV("B1GQ")[f"{y}-Q4"] / CLV("B1GQ")[f"{y - 1}-Q4"] - 1) * 100 for y in YRS}
+b4_, se4_, n4_ = ols([PRE[y] for y in EXY], [(_Q4[y],) for y in EXY])
+V["q4_gr_2022"] = fmt(rnd(_Q4[2022], 2), 2)
+V["q4_pred_2022"] = fmt(rnd(b4_[0] + b4_[1] * _Q4[2022], 2), 2, plus=True)
+V["q4_u_2022"] = fmt(rnd(rnd(PRE[2022], 2) - rnd(b4_[0] + b4_[1] * _Q4[2022], 2), 2), 2, plus=True)
+V["q4_b"], V["q4_se"] = fmt(b4_[1], 2, plus=True), fmt(se4_[1], 2)
+_bxi, _, _ = ols([PRE[y] for y in EXY], [(GROW[y], IMP[y]) for y in EXY])
+V["yi_pred_2022"] = fmt(rnd(_bxi[0] + _bxi[1] * GROW[2022] + _bxi[2] * IMP[2022], 2), 2, plus=True)
+V["yi_u_2022"] = fmt(rnd(rnd(PRE[2022], 2) - rnd(_bxi[0] + _bxi[1] * GROW[2022] + _bxi[2] * IMP[2022], 2), 2), 2, plus=True)
 bx, sex, nx = ols([PRE[y] for y in EXY], [(IMP[y], GROW[y]) for y in EXY])
 bh_, seh_, _ = ols([RES[y] for y in YRS], [(IMP[y], GROW[y]) for y in YRS])
 V["g_n"], V["g_first"], V["g_ex_n"] = str(ng), str(YRS[0]), str(nx)
@@ -994,7 +1020,7 @@ for y in YRS:
                  f"{rnd(IMP[y], 2):.2f}", "" if y < 2020 else f"{CUM[y][0]:.2f}", "" if y < 2020 else f"{CUM[y][1]:.2f}",
                  "" if y < 2020 else f"{CUM[y][2]:.2f}"])
 write("table_split_cycle.csv", ["year", "profit_share_change_before_subsidies_pp_of_output",
-                                "predicted_from_growth_and_import_prices_pp", "unexplained_pp",
+                                "predicted_from_growth_pp_fitted_outside_2020_23", "unexplained_pp",
                                 "profit_share_change_after_subsidies_pp_of_output", "real_gdp_growth_pct",
                                 "import_deflator_change_pct", "cumulative_since_2019_before_subsidies_pp",
                                 "cumulative_since_2019_predicted_pp", "cumulative_since_2019_after_subsidies_pp"], rows)
@@ -1020,7 +1046,7 @@ _other = [k for k in _rank if k not in (2021, 2022, 2023)]
 V["two_next"] = fmt(two[_other[0]], 2, plus=True)
 V["two_next_years"] = f"{_other[0] - 1}\u2013{str(_other[0])[2:]}"
 V["two_u_2122"] = fmt(rnd(rP[2021] - rF[2021] + rP[2022] - rF[2022], 2), 2, plus=True)
-V["u_sd_n_2022"] = fmt(rnd(rP[2022] - rF[2022], 2) / sg, 1)
+V["u_sd_n_2022"] = fmt(rnd(rP[2022] - rF[2022], 2) / rnd(sg, 2), 1)
 V["n_u_ge_021"] = str(sum(1 for y in YRS if rnd(rP[y] - rF[y], 2) >= rnd(rP[2022] - rF[2022], 2)))
 V["u_max_year"] = str(max(YRS, key=lambda y: rP[y] - rF[y]))
 _u22 = rnd(rP[2022] - rF[2022], 2)
@@ -1037,16 +1063,16 @@ V["u_max"] = fmt(rnd(max(rP[y] - rF[y] for y in YRS), 2), 2, plus=True)
 # 2026: first three quarters
 g26 = _gdp_growth(2026, 3)
 V["gr_2026_ytd"] = fmt(rnd(g26, 2), 2)
-p26 = bg[0] + bg[1] * imp26 + bg[2] * g26
+p26 = by[0] + by[1] * g26
 V["g_pred_2026"] = fmt(rnd(p26, 2), 2, plus=True)
-T6 = 0.30
+T6 = 0.20
 V["t6"] = fmt(T6, 2)
 V["t6_fa_pct"] = fmt(100 * 0.5 * math.erfc((T6 - p26) / sg / math.sqrt(2)), 0)
-_m2122 = (rP[2021] + rP[2022]) / 2
-V["m2122"] = fmt(rnd(_m2122, 3), 3, plus=True)
+_m2122 = p26 + rnd(rP[2022] - rF[2022], 2)
+V["m2122"] = fmt(rnd(_m2122, 2), 2, plus=True)
 V["t6_power_pct"] = fmt(100 * 0.5 * math.erfc((T6 - _m2122) / sg / math.sqrt(2)), 0)
 V["t6_n_hist"] = str(sum(1 for y in YRS if rP[y] >= T6))
-V["t6_years_hist"] = ", ".join(str(y) for y in YRS if rP[y] >= T6)
+V["t6_years_hist"] = " and ".join(", ".join(str(y) for y in YRS if rP[y] >= T6).rsplit(", ", 1))
 V["t6_n_hist_u"] = str(sum(1 for y in YRS if rnd(rP[y] - rF[y], 2) >= T6))
 # quarterly: profits' share of factor income (gross operating surplus and mixed income over itself plus pay)
 rows = []
@@ -1062,6 +1088,86 @@ V["qs_d_19_26"] = fmt(float(V["qs_2026"]) - float(V["qs_2019"]), 2, plus=True)
 V["qs_d_25_26"] = fmt(float(V["qs_2026"]) - float(V["qs_2025"]), 2, plus=True)
 V["eur_bn_two_2122"] = f"{rnd(float(V['eur_bn_per_point_2022'].replace(',', '')) * two[2022], 0):,.0f}"
 V["eur_bn_cu_2022"] = f"{rnd(float(V['eur_bn_per_point_2022'].replace(',', '')) * rnd(CUM[2022][0] - CUM[2022][1], 2), 0):,.0f}"
+with open(OUT, "w") as f:
+    json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
+# ---------------------------------------------------------------- 19. v7: five countries, same measure
+def pre_gain(geo, y):
+    """Within-industry change in profits' share of value added before production subsidies (value added less
+    pay), in points of output, at last year's output weights; sections with all items in both years."""
+    secs = []
+    for s_ in SECTIONS:
+        try:
+            a0, a1 = acc(geo, s_, y - 1), acc(geo, s_, y)
+        except KeyError:
+            continue
+        if a0["VA"] > 0 and a1["P1"] > 0:
+            secs.append((a0, a1))
+    W = sum(a0["P1"] for a0, _ in secs)
+    return sum(a0["P1"] / W * ((a1["VA"] - a1["D1"]) / a1["P1"] - (a0["VA"] - a0["D1"]) / a0["VA"] * a1["VA"] / a1["P1"])
+               for a0, a1 in secs) * 100
+
+
+def cgrowth(geo, y):
+    c = lambda q: Q[(geo, "CLV20_MEUR", "B1GQ")][q]
+    return (sum(c(f"{y}-Q{k}") for k in range(1, 5)) / sum(c(f"{y - 1}-Q{k}") for k in range(1, 5)) - 1) * 100
+
+
+CG = {}
+rows = []
+for geo in COUNTRIES:
+    for y in range(2000, LAST + 1):
+        try:
+            CG[(geo, y)] = (pre_gain(geo, y), cgrowth(geo, y))
+        except KeyError:
+            pass
+for geo in COUNTRIES:
+    vals = {y: rnd(CG[(geo, y)][0], 2) for y in range(2020, 2026)}
+    cum22 = rnd(vals[2020] + vals[2021] + vals[2022], 2)
+    cum25 = rnd(sum(vals.values()), 2)
+    rows.append([geo] + [f"{vals[y]:.2f}" for y in range(2020, 2026)] + [f"{cum22:.2f}", f"{cum25:.2f}"]
+                + [f"{rnd(CG[(geo, y)][1], 2):.2f}" for y in (2021, 2022)])
+    for y in (2021, 2022):
+        V[f"cp_{geo}_{y}"] = fmt(vals[y], 2, plus=True)
+        V[f"cg_{geo}_{y}"] = fmt(rnd(CG[(geo, y)][1], 1), 1)
+    V[f"cc22_{geo}"] = fmt(cum22, 2, plus=True)
+    V[f"cc25_{geo}"] = fmt(cum25, 2, plus=True)
+write("table_countries_split.csv", ["geo"] + [f"gain_{y}_pp" for y in range(2020, 2026)]
+      + ["since_2019_at_2022_pp", "since_2019_at_2025_pp", "real_gdp_growth_2021_pct", "real_gdp_growth_2022_pct"], rows)
+# panel of the five countries, 2000-2025: country effects; then country and year effects
+_C5 = COUNTRIES[1:]
+_obs = [(g_, y) for g_ in _C5 for y in range(2000, LAST + 1) if (g_, y) in CG]
+_yrs = sorted(set(y for _, y in _obs))
+def _dm(withyears):
+    X = []
+    for g_, y in _obs:
+        r = [CG[(g_, y)][1]] + [1.0 if g_ == c else 0.0 for c in _C5[1:]]
+        if withyears:
+            r += [1.0 if y == t else 0.0 for t in _yrs[1:]]
+        X.append(r)
+    return ols([CG[o][0] for o in _obs], X)
+_b1, _s1, _n1 = _dm(False)
+_b2, _s2, _n2 = _dm(True)
+V["pn_n"] = str(_n1)
+V["pn_b_c"], V["pn_se_c"] = fmt(_b1[1], 2, plus=True), fmt(_s1[1], 2)
+V["pn_b_cy"], V["pn_se_cy"] = fmt(_b2[1], 2, plus=True), fmt(_s2[1], 2)
+V["pt_to_va_2022"] = fmt(100 / (100 - SH[2022]["inputs"]), 1)
+V["cp_2022_va"] = fmt(rnd(CUM[2022][0] * 100 / (100 - SH[2022]["inputs"]), 1), 1, plus=True)
+V["u_2022_va"] = fmt(rnd(rnd(rP[2022] - rF[2022], 2) * 100 / (100 - SH[2022]["inputs"]), 1), 1, plus=True)
+V["eur_bn_u_2022"] = f"{rnd(float(V['eur_bn_per_point_2022'].replace(',', '')) * rnd(rP[2022] - rF[2022], 2), 0):,.0f}"
+V["eur_bn_cp_2022"] = f"{rnd(float(V['eur_bn_per_point_2022'].replace(',', '')) * CUM[2022][0], 0):,.0f}"
+V["sd6"] = fmt(rnd(sg * math.sqrt(6), 2), 2)
+# the import-only reading (sellers' inflation) for 2026 and its chance of crossing the line
+_si = math.sqrt(sum((PRE[y] - bi[0] - bi[1] * IMP[y]) ** 2 for y in YRS) / (len(YRS) - 2))
+V["i_pred_2026"] = fmt(rnd(bi[0] + bi[1] * imp26, 2), 2, plus=True)
+V["i_power_pct"] = fmt(100 * 0.5 * math.erfc((T6 - (bi[0] + bi[1] * imp26)) / _si / math.sqrt(2)), 0)
+V["n_fit_ge_u22"] = str(sum(1 for y in EXY if abs(PRE[y] - FIT[y]) >= rnd(rP[2022] - rF[2022], 2)))
+for _y in (2023, 2024, 2025):
+    V[f"p_{_y}_abs"] = V[f"p_{_y}"].lstrip("+\u2212")
+for _y in (2020, 2021):
+    V[f"hist_{_y}"] = fmt(rnd(dict((y, ch) for y, ch, _ in hist)[_y], 2), 2, plus=True)
+for _k in ("labour", "profits"):
+    V[f"a_{_k}_2023"] = fmt(rnd(ANN[2023][_k], 2), 2)
+V["taxes_swing_1920"] = fmt(rnd(float(V["taxes_2019"]) - float(V["taxes_2020"].replace("\u2212", "-")), 2), 2)
 with open(OUT, "w") as f:
     json.dump(dict(sorted(V.items())), f, indent=1, ensure_ascii=False)
 # every value on the page (only keys the page uses), for readers of the data page

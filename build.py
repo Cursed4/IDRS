@@ -198,6 +198,8 @@ def chart_spec(piece, c):
     for k in ("yfmt", "ybase", "ymin", "ymax", "highlight", "labels"):
         if k in c:
             spec[k] = c[k]
+    if c.get("labels"):  # a label's own text may quote a computed value
+        spec["labels"] = [{k: (piece.fill(v) if isinstance(v, str) else v) for k, v in l.items()} for l in c["labels"]]
     if c.get("bands"):
         spec["bands"] = [{k: (piece.fill(v) if isinstance(v, str) else v) for k, v in b.items()} for b in c["bands"]]
     return spec
