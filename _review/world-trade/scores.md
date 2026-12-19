@@ -468,3 +468,25 @@ Main points:
 - **Tutor: cars are consumer goods** while medicines are left out for that reason; show the test without cars (constant −13.8 without cars).
 - **Designer:** a chart for the test; bars grouped by family with one-decimal labels; heading for the assembly test; denser paragraph to cut; disproof phrasing ("fall by less than 3.9%").
 - **Fact-checker:** "since 2021 both have fallen" (displays rose); 8541 label should name solar cells; stale comments and docstring in analyse.py.
+
+## Revision round 2 (19 December 2026, run 57, v22)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.2 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.6 |
+| Fact-checker | 8.7 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.98** |
+
+Below the bar (7.98; none below 7.0). Fact-checker (90+ figures, eight live Comtrade values incl. partner 156): every figure matches the data. **Designer: the test table is not reproducible from the line as printed** (−15.7 + 1.44 × 6 = −7.1, page −7.0, from unrounded coefficients): a derived-figure mismatch, fixed in v23 (table computed from the printed line). Fact-checker: the strip's −44.5%/−48.6% and the history's 12.2%/4.7% are from rounded levels not shown beside them.
+
+v22 took re-imports (partner 156) out of every import value: the group's dollar fall became 4.7% ($633bn → $603bn; 12.2% with re-imports), mostly cars; electrical gear from abroad flat; the share of factory value added still falls 44–49%. Test reframed as a shortfall.
+
+Main points:
+- **Tutor, finance, economist, fact-checker: the claim's range (11.0 to 22.3) mixes intercepts from fits with different slopes**; at the fitted slope 1.44 the shortfall is 14.8/16.8 on alternate spans and 14.4 on spans ending by 2019 (tutor). Economist: the intercept's interval is wide; elasticity-1 version gives 11.4.
+- **Economist: the test is judged on the MUV only, and the post-2019 fall at constant prices is mostly the deflator** (−17.9% MUV, −3.7% on China's export prices 2019–25). On export prices the line is −12.0 + 1.28x and 2023–25 already falls below half the shortfall (5.4 against 6.0): report the verdict on both deflators.
+- **Finance: test the price rival** (relative price in the span regression: shortfall 14.0 instead of 15.7, price coefficient −0.34); second yardstick (imports over fixed investment, 14.7% → 8.2%); composition rival (value-added growth in sectors that never used these imports); chips' exclusion more prominent.
+- **Tutor: the latest spans move towards failure** (shortfall 25.6, 19.9, 10.9); the relative-price rival is muddled (cheaper Chinese goods is substitution; the rival is a passing price advantage or a wrong deflator); disproof box too technical; one objection only.
+- **Designer:** headings inconsistent; families not shown in the parts chart; horizontal groups chart on desktop; lead-chart labels collide at 320; prose repeats figures (the page text about 4,100 words); the rail lists two of four chart files.
