@@ -1,0 +1,263 @@
+{
+ "lead": "lead",
+ "charts": [
+  {
+   "id": "lead",
+   "type": "line",
+   "title": "Banks’ margin on households widened during the rises where mortgages float ({{v:rob_hh_hi01}} points), and during the cuts and pause where they are fixed ({{v:rob_hh_lo12}})",
+   "sub": "Average rate on banks’ outstanding loans to households less the average rate on household deposits, percentage points, simple average of each group’s countries, monthly, January 2019 to {{v:last_month}}. Shaded: the rises (June 2022 to May 2024) and the cuts and pause (May 2024 to May 2026).",
+   "source": "ECB, MFI interest rate statistics (MIR), balance sheet items (BSI) and risk assessment indicators (RAI: SVLHPHH); IDRS calculations. Read 18 Dec 2026. Variable-rate countries: {{v:hi_names}}; fixed-rate: {{v:lo_names}}.",
+   "alt": "Line chart of banks’ margin on household business in fixed-rate and variable-rate euro countries, January 2019 to {{v:last_month}}.",
+   "file": "chart_lead_households.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "fixed_rate_countries_households",
+     "name": "Fixed-rate countries"
+    },
+    {
+     "col": "variable_rate_countries_households",
+     "name": "Variable-rate countries"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": ""
+   },
+   "bands": [
+    {
+     "from": "2022-06",
+     "to": "2024-05",
+     "figLabel": "variable-rate group",
+     "figShort": "variable",
+     "fig": "{{v:rob_hh_hi01}} pts",
+     "label": "Rises (June 2022 to May 2024)",
+     "labelShort": "Rises"
+    },
+    {
+     "from": "2024-05",
+     "to": "2026-05",
+     "figLabel": "fixed-rate group",
+     "figShort": "fixed",
+     "fig": "{{v:rob_hh_lo12}} pts",
+     "label": "Cuts and pause (May 2024 to May 2026)",
+     "labelShort": "Cuts",
+     "figInk": true
+    }
+   ]
+  },
+  {
+   "id": "countries",
+   "type": "bar",
+   "title": "The household margin widened during the rises in all {{v:hi_n_w}} variable-rate countries and narrowed after; it widened during the cuts and pause in all {{v:lo_n_w}} fixed-rate ones",
+   "sub": "Change in banks’ margin on household business (household loan rate less household deposit rate, each rounded to two decimals), percentage points: during the rises (June 2022 to May 2024) and the cuts and pause (May 2024 to May 2026). Countries ordered by the share of variable-rate loans in new mortgages, series start to 2021, in brackets. Variable-rate group: Finland to Estonia; fixed-rate group: the Netherlands to France; seven countries lie between.",
+   "source": "ECB, MIR, BSI and RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Bar chart of the change in banks’ margin on household business in 18 euro countries during the rises and the cuts.",
+   "file": "chart_countries_households.csv",
+   "x": "country",
+   "xm": "short",
+   "series": [
+    {
+     "col": "change_rises_pp",
+     "name": "During the rises"
+    },
+    {
+     "col": "change_cuts_pp",
+     "name": "During the cuts and pause"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   }
+  },
+  {
+   "id": "nim",
+   "type": "bar",
+   "title": "During the rises, reported bank margins rose most where customer margins rose most: {{v:nim_top_a}} and {{v:nim_top_n}} points in {{v:nim_top_c}}",
+   "sub": "Change between the first halves of 2022 and 2024, percentage points: banks’ margin on all customer business (loan rate less deposit rate, average of January to June) and the reported net interest margin of all supervised banks (first half, annualised by the ECB). Countries ordered by the change in the customer margin. Across them, each point of customer margin went with {{v:nim_b01}} of a point of reported margin.",
+   "source": "ECB, supervisory banking statistics (SUP, I2120), MIR and BSI; IDRS calculations. Read 19 Dec 2026.",
+   "alt": "Bar chart of the change in the customer margin and in the reported net interest margin in 18 euro countries during the rises.",
+   "file": "chart_nim_countries.csv",
+   "x": "country",
+   "xm": "short",
+   "series": [
+    {
+     "col": "customer_margin_change_rises_pp",
+     "name": "Customer margin"
+    },
+    {
+     "col": "reported_nim_change_rises_pp",
+     "name": "Reported net interest margin"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   }
+  },
+  {
+   "id": "yearly",
+   "type": "bar",
+   "title": "Since {{v:pcy_pos_since}} the slope has been positive every year, 0.10 or more in {{v:rec_above_since}} of {{v:rec_n_since}}, and clearly above zero in only {{v:yr_t2_since}}",
+   "sub": "Cross-country slope of each year’s change in the household margin on the gap between new and existing mortgage rates at the start of the year, allowing for the starting margin and the variable-rate share; percentage points per point of gap, years to October, {{v:yr_first}} to 2026; 10 to 18 countries a year. Dark bars: 0.10 or more, the level the 2027 test counts as support. Clearly above zero since {{v:pcy_pos_since}}: at least two standard errors ({{v:yr_t2_list}}; 2019 only just). Single years’ standard errors are {{v:yr_se_min}} to {{v:yr_se_max}} (in the yearly table).",
+   "source": "ECB, MIR, BSI and RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Bar chart of the yearly cross-country slope of the household margin’s change on the mortgage gap, 2006 to 2026.",
+   "file": "chart_yearly.csv",
+   "x": "year_to_october",
+   "series": [
+    {
+     "col": "margin_slope",
+     "name": "Margin slope"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   },
+   "highlight": [
+    1,
+    4,
+    8,
+    9,
+    13,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "nimgroup",
+   "type": "bar",
+   "title": "Where mortgages float, reported margins rose and fell with customer margins; where they are fixed, reported margins stayed flat in the cuts while customer margins widened",
+   "sub": "Change in banks’ margin on all customer business (average of January to June) and in the reported net interest margin of all supervised banks (first half, annualised), percentage points, simple average of each group’s countries: rises (first half of 2022 to first half of 2024) and cuts and pause (to first half of 2026). Variable-rate group without Cyprus in the cuts (no 2026 figure).",
+   "source": "ECB, supervisory banking statistics (SUP, I2120), MIR and BSI; IDRS calculations. Read 19 Dec 2026.",
+   "alt": "Bar chart comparing the change in banks’ customer margin with the change in their reported net interest margin for the variable-rate and fixed-rate groups in the rises and the cuts.",
+   "file": "chart_nim.csv",
+   "x": "group_phase",
+   "xm": "short",
+   "series": [
+    {
+     "col": "customer_margin_change_pp",
+     "name": "Customer margin"
+    },
+    {
+     "col": "reported_nim_change_pp",
+     "name": "Reported net interest margin"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   }
+  }
+ ],
+ "spark": {
+  "file": "chart_lead_households.csv",
+  "x": "month",
+  "col": "fixed_rate_countries_households",
+  "name": "Margin on households, fixed-rate countries, pts",
+  "fmt": {
+   "dec": 2,
+   "suffix": ""
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_lead_households.csv",
+   "label": "Banks’ margin on households by group (and on firms, fixed-rate group)",
+   "note": "monthly, 2019 to 2026, CSV"
+  },
+  {
+   "file": "table_nim.csv",
+   "label": "Reported net interest margin and customer margin by country, first halves of 2022, 2024 and 2026",
+   "note": "18 countries, CSV"
+  },
+  {
+   "file": "chart_nim_countries.csv",
+   "label": "Change in the customer margin and the reported net interest margin by country, rises",
+   "note": "18 countries, CSV"
+  },
+  {
+   "file": "table_nim_fits.csv",
+   "label": "Reported against customer margin: slopes with and without controls, and leaving countries out",
+   "note": "two phases, CSV"
+  },
+  {
+   "file": "table_deposit_control.csv",
+   "label": "Panel with household deposits over loans as a control, 2022–2026",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_yearly.csv",
+   "label": "Year by year: the margin slope on the mortgage gap (chart data)",
+   "note": "2006 to 2026, CSV"
+  },
+  {
+   "file": "raw_ecb_sup_nim.csv",
+   "label": "Raw: ECB supervisory net interest margin by country (SUP)",
+   "note": "quarterly, 2020 to 2026, CSV"
+  },
+  {
+   "file": "table_test_2027.csv",
+   "label": "The 2027 test: mortgage gap and household margin by country, October 2026",
+   "note": "18 countries, CSV"
+  },
+  {
+   "file": "table_panel.csv",
+   "label": "Panel: loan rate, deposit rate and margin per point of mortgage gap, by period",
+   "note": "up to 18 countries, 2004 to 2026, CSV"
+  },
+  {
+   "file": "table_yearly.csv",
+   "label": "Year by year: loan-rate, deposit-rate and margin slopes on the mortgage gap",
+   "note": "2006 to 2026, CSV"
+  },
+  {
+   "file": "chart_lead_spread.csv",
+   "label": "Banks’ customer margin by group and for the euro area",
+   "note": "monthly, 2019 to 2026, CSV"
+  },
+  {
+   "file": "chart_countries_households.csv",
+   "label": "Change in the household margin by country, rises and cuts",
+   "note": "18 countries, CSV"
+  },
+  {
+   "file": "table_account.csv",
+   "label": "Euro account: interest charged, paid, kept and paid by the Eurosystem",
+   "note": "four dates, CSV"
+  },
+  {
+   "file": "table_countries.csv",
+   "label": "Every country: variable share, margin at four dates, changes, deposits over loans",
+   "note": "18 countries, CSV"
+  },
+  {
+   "file": "table_robustness.csv",
+   "label": "The group changes under other measures, weights and dates",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_flows.csv",
+   "label": "Euro-area interest on customer loans and deposits, € billion a year",
+   "note": "monthly, 2019 to 2026, CSV"
+  },
+  {
+   "file": "raw_ecb_mir_rates.csv",
+   "label": "Raw: ECB interest rates by country (MIR)",
+   "note": "monthly, 2003 to 2026, CSV"
+  },
+  {
+   "file": "raw_ecb_bsi_stocks.csv",
+   "label": "Raw: ECB loan and deposit stocks by country (BSI)",
+   "note": "monthly, 2003 to 2026, CSV"
+  }
+ ]
+}

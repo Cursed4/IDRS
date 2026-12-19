@@ -163,3 +163,17 @@ Met the bar on scores (8.02, none below 7.0) but the tutor found a figure mismat
 Main points: the 2027 test is identified mainly by Malta, Germany, Slovakia and Luxembourg (70% of the gap's residual variation), not by the fixed-rate group; a support reading without loan repricing (2015, 2025) shows no mechanism; error rates too favourable (2024–26 average 0.23; year-to-year variation; t distribution); the reported-margin link is mainly between groups; "the reason shows" overstates an identity; the ECB rate is the wrong benchmark for long fixed mortgages (swap rates; new data); "margin" read by analysts as net interest margin; wholesale funding costs absent; cuts-phase group chart; dashed 0.10 line and standard errors on the yearly chart (shared chart code); country chart group dividers.
 
 v12: error rates computed from the displayed standard error, with an undecided column and a 2024–26 row; the test's identifying countries named, a leave-Malta-out reading and a repricing condition committed (8 supportive years on that rule); deposit-ratio sentence corrected; model-consistent slope beside +0.47; "consistent with" for the ECB-rate split, with the benchmark caveat; the reported-margin link qualified as mainly between groups; the "slope near a half" sentence replaced; short answer opens with the €191bn/€140bn/€51bn split; taxpayer inference softened; "mostly followed"; "2019 only just"; revision-history labels.
+
+## Revision round 4 (v12, run 50): average 7.96, blocked (one table cell and one count)
+| Reviewer | Score |
+|---|---:|
+| Admissions tutor | 7.8 |
+| Finance professional | 7.6 |
+| Sceptical economist | 7.5 |
+| Fact-checker | 9.3 |
+| Designer | 7.6 |
+
+Mismatches: the error table's "Undecided 4%" for 2022–26 was the remainder (4.6% computed, so 5%; found by four reviewers); "in 15 of 18 … which way depended on its mortgages" is 13 (Malta and Luxembourg flip against type); "z = 1.4 from the unrounded estimates" cannot be redone from the figures shown (1.6); the yearly caption's list of years two standard errors above zero omitted 2010 (the list is since 2014).
+Main points: the fixed-rate group sits on the cross-country line in the cuts (common fall of about 0.22 in every country), so it is not an exception and the causal "deposits became less profitable" reading was unsupported; the ECB-rate split is near an identity and the wrong benchmark; the pooled +0.25 rests on 2023 (0.13 without it); the error table's +0.36 is optimistic (pooled +0.25 gives 7%/81%); structural deposit hedges have the opposite sign to the one implied; figures from the new models were in no downloadable file; the strip reply's three years were selective (use 2004–14 pooled); cuts-phase chart missing.
+
+v13: every error-table cell computed on its own, with a pooled-panel row; 13 of 18; z removed ("less than two standard errors of the difference"); caption "since 2014"; fixed-rate group described as on the line with a common fall; ECB-rate split removed; 2023 dependence stated (0.13 without it, also in table_panel.csv); hedge signs stated; table_nim_fits.csv and table_deposit_control.csv added; strip reply on 2004–14 pooled slopes; monthly euro-flow chart replaced by a group chart of reported against customer margins in both phases; key-rates file note in SOURCES.md.

@@ -1,0 +1,17 @@
+phase,specification,countries,slope_or_coefficient,se,correlation
+rises (H1 2022 to H1 2024),customer margin only,18,0.54,,0.78
+rises (H1 2022 to H1 2024),with variable-rate share,18,0.23,0.16,
+rises (H1 2022 to H1 2024),with variable-rate share and household deposits over loans,18,0.24,0.14,
+rises (H1 2022 to H1 2024),coefficient on deposits over loans (same model),18,0.47,0.21,
+rises (H1 2022 to H1 2024),"customer margin only, leaving out one country: lowest",,0.47,,
+rises (H1 2022 to H1 2024),"customer margin only, leaving out one country: highest",,0.59,,
+rises (H1 2022 to H1 2024),"customer margin only, without Finland and Luxembourg",,0.62,,
+rises (H1 2022 to H1 2024),"customer margin only, without Estonia, Latvia and Lithuania",,0.40,,
+cuts and pause (H1 2024 to H1 2026),customer margin only,17,0.51,,0.81
+cuts and pause (H1 2024 to H1 2026),with variable-rate share,17,0.41,0.18,
+cuts and pause (H1 2024 to H1 2026),with variable-rate share and household deposits over loans,17,0.41,0.19,
+cuts and pause (H1 2024 to H1 2026),coefficient on deposits over loans (same model),17,-0.02,0.17,
+cuts and pause (H1 2024 to H1 2026),"customer margin only, leaving out one country: lowest",,0.43,,
+cuts and pause (H1 2024 to H1 2026),"customer margin only, leaving out one country: highest",,0.55,,
+cuts and pause (H1 2024 to H1 2026),"customer margin only, without Finland and Luxembourg",,0.59,,
+cuts and pause (H1 2024 to H1 2026),"customer margin only, without Estonia, Latvia and Lithuania",,0.31,,
