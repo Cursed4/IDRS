@@ -52,3 +52,12 @@ Tutor 8.4, finance 8.2, economist 7.8, fact-checker 8.3, designer 8.2. No figure
 - Designer: headline "about half" names no base; parts title clause "near zero only in 2020–22" not visible at one decimal; strip reply jargon.
 - Run 49 response (v7): corrections only to the points above: two-step regression and the October 2016 timing; objection stated at full size with the within-period reply; test over 2027–29 (156 weeks; 9–13% false alarm, 79% power, 14% of actual post-2019 windows above the line); AFE 2020–26 level printed; the Sep–Dec 2008 and Feb–Apr 2020 exclusions added to table_robustness.csv; four-decimal note; kinds on 2013–19 with both halves; headline "two-fifths to a half".
 
+## Round 7 (v7, run 49): 8.02, met the bar on scores (none below 7.0) but blocked by figure mismatches (hard rule)
+Tutor 8.3, finance 7.6, economist 7.6, fact-checker 8.4, designer 8.2.
+- Mismatches: the gap's interval "−0.17 … 0.40, about 67%" was computed from rounded inputs the page does not print (from the data −0.18, 0.42, 70%); the "Dollar" column is minus the basket's change against the dollar, not the dollar index's own change (+1.22 vs +1.26 in 2008–12); screen-reader text "above 1.2%" where 2010–11 is 1.22; analyse.py comment still said 104 weeks / 2027–28.
+- Economist: "the case most favourable to the gap" is wrong (gap alone: 70% of the fall since 2023 at its point estimate); the gap and a late-2016 shift cannot be fully separated; the break date is imprecise (90% of simulated dates Jan 2016–Oct 2018); with 26-week blocks the false alarm is up to 20%; add a test for the gap half; whiskers on the lead chart.
+- Finance: leaving out Aug 2015–Feb 2016 moves 2013–19 own to +0.83 (gap to 2020–26 1.2 se); headline range should be two-fifths to two-thirds; the 2013–19 base straddles the break; name the events at the break date; the sign of the carry prediction.
+- Tutor: compare Jan 2013–Sep 2016 with Oct 2016–19 and 2020–26; flows base 2015–19 unexplained; readability of "slope on falls" and standard errors.
+- Designer: lead chart cannot show the October 2016 date; year ranges break across lines in chart titles; strip density; flows title.
+- Run 49 response (v8, last round): every derived figure printed with its inputs; dollar column from the index's own change; gap share given as a range across specifications; break dated as a range of nearly equal fits; three-period comparison around the break; flows on 2013–19; test error rates across block lengths; table_tests.csv; unused derived files removed.
+

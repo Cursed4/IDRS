@@ -60,7 +60,7 @@
 - Raised by the dollar piece's revision: what is the second currency factor? Risk appetite, commodities or China? (The Australian dollar against the euro, yen and pound explains 32% of an emerging-market basket's variance with no US dollar in it.) Extend the piece rather than start a new one unless a China series makes it a distinct question.
 - Raised by the dollar piece's revision: the real and the rand have become less explicable (unexplained share of their variance 41% before 2020, 62% since). What moves them now?
 - Raised by the dollar piece: do commodity exporters' currencies still follow commodity prices? (IMF commodity indices on FRED; real, rand and others.)
-- Raised by the dollar piece: is the yen still a safe haven? (In October 2008 it rose 6.4% against the dollar while the emerging-market basket fell 9.4%.)
+- (Taken up in run 49: is the yen still a safe haven? `yen-safe-haven`, see In progress / Published.) Raised by the dollar piece: is the yen still a safe haven? (In October 2008 it rose 6.4% against the dollar while the emerging-market basket fell 9.4%.)
 - Raised by the food piece: do falls in costs pass through less than rises ("rockets and feathers")? Since 2020 a 10% commodity rise moved US grocery prices 2.88% and a 10% fall 1.20% (t 1.6). Better as an extension of the food piece when more months are in.
 - Raised by the food piece: who kept the money in 2021 to 2022, food makers or their suppliers? (Factory-gate food prices rose 29.4 log points, of which commodities explain 9.4.) Needs margin data from company reports or national accounts.
 - Raised by the ASML piece: how did export controls move the chip-equipment trade? (UN Comtrade or Eurostat Comext, HS 8486, Netherlands and Japan exports to China, Taiwan, South Korea; China took 29%, 41% and 33% of ASML's system sales in FY2023 to FY2025.)
@@ -170,3 +170,10 @@
 - Why did the ECB raise rates again in late 2026 when euro-area food and energy prices had stopped falling? (needs HICP components and the ECB's own projections; overlaps the rate pieces, so frame it as their extension if taken)
 - Do the euro area's newly raised rates reach variable-rate borrowers faster than in 2022? (a natural improvement for the mortgage piece once ECB MIR data for early 2027 arrive)
 - How much of a drug maker's sales growth is price and how much volume? A cross-company look at Novo Nordisk, Eli Lilly and others' reported figures (an improvement to the Novo piece, not a new topic)
+
+## Added by run 49 (19 December 2026)
+- Analysis **Is the yen still a safe haven?** (`yen-safe-haven`), run 49: drafted from weekly ALFRED, Cboe and Ministry of Finance data; panel rounds 1–7 (see `_review/yen-safe-haven/scores.md`).
+- Raised by the yen piece: did the Bank of Japan's yield-curve control (from September 2016) change the yen's behaviour in sell-offs? A break search on the yen's own sell-off gain fits October 2016 best. Needs the BoJ's policy dates from its own site and, ideally, Japanese 10-year yields (MoF file already saved).
+- Raised by the yen piece: is the Swiss franc's haven role fading in the same way? The same split (net of US yields, against a basket) for the franc; DEXSZUS and the baskets are already on file.
+- Raised by the yen piece: do sell-offs with rising US yields (rate scares) now make up half of all US sell-off weeks, and which currencies gain in them? The yields-up/yields-down split is in `docs/data/yen-safe-haven/table_kinds.csv`.
+- Access: CFTC's historical Commitments of Traders files (cftc.gov/files/dea/history/) refuse the shell (403); ALFRED returns no data for SP500.

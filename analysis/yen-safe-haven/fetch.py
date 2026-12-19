@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the raw series for "Is the yen still a safe haven?" (slug yen-safe-haven).
 
-Writes docs/data/yen-safe-haven/raw_*.csv exactly as each source serves the values:
+Writes docs/data/yen-safe-haven/raw_*.csv with the values each source serves (dates rewritten as YYYY-MM-DD, days with no value left out from single-series files, thousands separators removed and only the needed columns kept from the Ministry of Finance tables):
   raw_DEXJPUS.csv, raw_DEXSZUS.csv, raw_DEXUSEU.csv  Federal Reserve Board H.10 noon buying rates (via ALFRED)
   raw_NASDAQCOM.csv                                   Nasdaq Composite index, daily close (via ALFRED)
   raw_DTWEXBGS.csv, raw_DTWEXAFEGS.csv                Federal Reserve Board H.10 nominal broad and advanced-foreign-economies
