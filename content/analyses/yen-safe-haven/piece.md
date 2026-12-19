@@ -4,10 +4,10 @@ topic: Currencies
 standfirst: Still, but a weaker one, and not because of interest rates. Set aside what US yields do in a sell-off, and the yen's own gain when US stocks fall has shrunk to about a quarter of its 2008–12 size. The wider gap between US and Japanese rates does not explain the decline.
 summary: Net of the move in US yields, the yen gained {{v:2008_12_yenbroad_own}}% against a broad basket in a week when US stocks fell 5% in 2008–12, {{v:2013_19_yenbroad_own}}% in 2013–19 and {{v:2023_26_yenbroad_own}}% since 2023. The wider US–Japan rate gap does not account for the fall.
 description: Weekly data from 1990 to 2026 on the yen against the dollar and two Federal Reserve currency baskets, US stocks, US and Japanese yields and Japanese investors' foreign purchases. The yen's own sell-off gain, net of US yields, has declined since 2008–12, and not with the rate gap.
-claim: The yen's own gain in US sell-offs, net of what US yields do, has fallen steadily since 2008–12 and is now about half its 2013–19 size. The wider US–Japan rate gap does not explain the fall.
+claim: The yen's own gain in US sell-offs, net of what US yields do, has been lower in each period after 2008–12, and since 2023 is about half its 2013–19 size. The wider US–Japan rate gap does not explain the fall.
 evidence: Against a broad basket, in a week when the Nasdaq falls 5%, net of the US 2-year yield's move: **{{v:2008_12_yenbroad_own}}%** in 2008–12, **{{v:2013_19_yenbroad_own}}%** in 2013–19, {{v:2020_22_yenbroad_own}}% in 2020–22, **{{v:2023_26_yenbroad_own}}%** since 2023. With a time trend allowed, each point of rate gap changes it by {{v:own_gap_with_trend}} ({{v:own_gap_with_trend_se}}).
 objection: The rate gap and time rose together, so the trend may stand in for the gap; and the fall since 2013–19, {{v:own_change_abs}} points, is under two standard errors ({{v:own_change_se}}).
-reply: In 2020–22 the gap ({{v:2020_22_gap_avg}} points) was no wider than in 2013–19 ({{v:2013_19_gap_avg}}), yet the own gain had already fallen to {{v:2020_22_yenbroad_own}}%. The advanced-economy basket shows the same fall.
+reply: In 2020–22 the gap ({{v:2020_22_gap_avg}} points) was barely wider than in 2013–19 ({{v:2013_19_gap_avg}}), yet the own gain had already fallen to {{v:2020_22_yenbroad_own}}%. The advanced-economy basket shows the same fall.
 disproof: The yen's own sell-off gain against the broad basket over 2027–28 at {{v:own_line}}% or more, half way back to its 2013–19 size. If it is still {{v:2023_26_yenbroad_own}}%, the test fires about {{v:own_false_alarm}}% of the time; if back at {{v:2013_19_yenbroad_own}}%, about {{v:own_power}}%.
 disproof_short: The yen's own sell-off gain against a broad basket, net of US yields, at {{v:own_line}}% or more over 2027–28 (since 2023: {{v:2023_26_yenbroad_own}}%).
 questions: Does the yen still rise when stock markets fall? | Is the wider US–Japan rate gap why the yen stopped being a haven?
@@ -94,7 +94,7 @@ The single weeks are mixed. The large yen rises since 2020 (the weeks to 28 Febr
 
 ## The argument
 
-What the data show: net of what US yields do, the yen's gain in a US sell-off has fallen from one period to the next since 2008–12, against both baskets. The part that comes through US yields was steady except in 2020–22. The dollar's own strength in 2020–22 made the yen's fall against the dollar look sudden, but the decline shows without the dollar.
+What the data show: net of what US yields do, the yen's gain in a US sell-off has been lower in each period after 2008–12, against both baskets, with its low in 2020–22. The part that comes through US yields was steady except in 2020–22. The dollar's own strength in 2020–22 made the yen's fall against the dollar look sudden, but the decline shows without the dollar.
 
 The rival explanation, the carry trade, says the yen stopped being a haven because the US–Japan rate gap widened. Taken alone, a wider gap does go with a smaller own gain: {{v:own_gap_only}} points per point of gap ({{v:own_gap_only_se}}) across weeks since 2008. But the gap and time rose together. With a steady trend in the regression as well, the gap's effect is {{v:own_gap_with_trend}} ({{v:own_gap_with_trend_se}}) and the trend is {{v:own_trend}} points a year ({{v:own_trend_se}}).
 

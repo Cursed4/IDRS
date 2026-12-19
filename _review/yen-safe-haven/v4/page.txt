@@ -33,7 +33,7 @@ Source: Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yie
 Download the data (CSV)
 Claim
 
-The yen’s own gain in US sell-offs, net of what US yields do, has fallen steadily since 2008–⁠12 and is now about half its 2013–⁠19 size. The wider US–Japan rate gap does not explain the fall.
+The yen’s own gain in US sell-offs, net of what US yields do, has been lower in each period after 2008–⁠12, and since 2023 is about half its 2013–⁠19 size. The wider US–Japan rate gap does not explain the fall.
 
 Evidence
 
@@ -43,7 +43,7 @@ Strongest objection
 
 The rate gap and time rose together, so the trend may stand in for the gap; and the fall since 2013–⁠19, 0.60 points, is under two standard errors (0.32).
 
-Reply: In 2020–⁠22 the gap (1.33 points) was no wider than in 2013–⁠19 (1.24), yet the own gain had already fallen to +0.37%. The advanced-economy basket shows the same fall.
+Reply: In 2020–⁠22 the gap (1.33 points) was barely wider than in 2013–⁠19 (1.24), yet the own gain had already fallen to +0.37%. The advanced-economy basket shows the same fall.
 
 What would disprove it
 
@@ -181,7 +181,7 @@ The single weeks are mixed. The large yen rises since 2020 (the weeks to 28 Febr
 
 The argument
 
-What the data show: net of what US yields do, the yen’s gain in a US sell-off has fallen from one period to the next since 2008–⁠12, against both baskets. The part that comes through US yields was steady except in 2020–⁠22. The dollar’s own strength in 2020–⁠22 made the yen’s fall against the dollar look sudden, but the decline shows without the dollar.
+What the data show: net of what US yields do, the yen’s gain in a US sell-off has been lower in each period after 2008–⁠12, against both baskets, with its low in 2020–⁠22. The part that comes through US yields was steady except in 2020–⁠22. The dollar’s own strength in 2020–⁠22 made the yen’s fall against the dollar look sudden, but the decline shows without the dollar.
 
 The rival explanation, the carry trade, says the yen stopped being a haven because the US–Japan rate gap widened. Taken alone, a wider gap does go with a smaller own gain: −⁠0.33 points per point of gap (0.12) across weeks since 2008. But the gap and time rose together. With a steady trend in the regression as well, the gap’s effect is +0.08 (0.12) and the trend is −⁠0.13 points a year (0.04).
 
