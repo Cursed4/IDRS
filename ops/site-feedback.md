@@ -587,3 +587,10 @@ Opinions: all fifteen reviewers called the data trail unusually strong (fact-che
 - **Chart titles must state what the bars encode** (designer): counts in a title over a bar chart of means was marked down; recurring.
 - **Strip jargon** ("s.e.", "rule", "lean") before it is defined (designer); disproof cells should state an outcome, not a probability.
 Opinions: all five called the data trail unusually strong (2,214 of 2,214 estimates reproduced; 284,578 vintage cells matched); the economist and finance reviewer said the site's discipline is "well above the usual standard" but that the first draft read more into the data than it showed.
+
+## Run 55 (payroll-revisions, rounds 2–6)
+- **Density** (designers rounds 3–6, tutors): statistics in prose (t, p, simulated bars) lose an admissions reader; fold-outs help only if used consistently. Recurring site-wide.
+- **Two fits with the same name** confuse (a years-to-March fit and a window fit both called "the 1985–2015 pattern"): name each fit by its sample.
+- **Charts on phones**: uneven year ticks on long line charts and y-floors that differ from desktop (designers rounds 2, 4–6); band labels drift to different heights. Candidate shared fix for the site-wide check (run 58).
+- **Part-year bars** drawn like full years mislead (designers rounds 5–6); mark or omit them.
+Opinions: every reviewer in rounds 2–6 called the data trail exceptionally strong (fact-checkers matched 284,578–560,976 raw cells and every table; economists reproduced values.json byte for byte); the recurring criticism is that the prose claims slightly more than the tests support until pushed.

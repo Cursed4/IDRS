@@ -140,6 +140,7 @@
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-19 analysis: Have the first US jobs figures started running too high? (`payroll-revisions`), run 55, published at round 6 (panel average 8.24, none below 7.0).
 - 2026-12-19 analysis: Did profits or wages drive euro-area inflation? (`profits-or-wages`), runs 52–53, published under the owner's eight-round rule with v8 (average 7.72, the highest of eight rounds; fact-checker found no figure that disagrees with the data), round-8 corrections only: profits' share of value added rose in 2022 by more than growth explains and was back at its 2019 level by 2025. Open issues in its notes.md.
 - 2026-12-19 company: Nubank (`nubank`), run 51, panel round 5 at 8.10 (v5 with round-5 corrections): the 2026 fall in its Brazilian arrears came mostly from larger write-offs (Pillar 3 CR2), not fewer bad loans.
 - 2026-12-18 analysis: Who paid for the euro area's rate rises: borrowers, savers or banks? (`who-paid-for-rate-rises`), published under the owner's eight-round rule (v4, 7.70); **revised 2026-12-19 in run 50** (v13, revision panel 8.10: reported net interest margins by country from ECB supervisory statistics, a deposit-market control, the 2027 test with error rates).
@@ -212,3 +213,10 @@
 - Raised by it: is the memory build-out reaching every equipment maker at once? Canon ties its 2026 KrF growth to memory, ASML's memory share hit 49.8%; Canon's and Nikon's quarterly units, Tokyo Electron's and Lam's sales by end use if their sites answer (tel.com answered on 17 December), against South Korea's and China's shares of each.
 - Raised by it: does Canon's fall in i-line machines track electric-vehicle demand? Canon blames slower EV demand for fewer i-line tools for power chips; its quarterly i-line units (2025–26) against EV sales or power-semiconductor production from official statistics (needs a free source for EV registrations, e.g. Eurostat or ACEA if published openly).
 - Raised by it: do equipment makers' forecasts carry information? Nikon forecast 3 immersion machines for the year to March 2026 and sold none; Canon's KrF projection moved 71, 69, 70, 66 in 2026. A record of every forecast against the outcome from the two makers' quarterly documents, 2022–2026.
+
+## Added by run 55 (19 December 2026)
+- Done: are the first US jobs figures too high? Published as `payroll-revisions` (see Published).
+- Raised by it: did the 2003 changes to the payroll survey (NAICS, probability sample, birth-death model, concurrent seasonal adjustment) change how first estimates are revised? Starting the break search in 1990 makes 2003 the best break (t −4.01). Extend the piece, with a BLS source for the dates (bls.gov refuses the shell: find another official copy).
+- Raised by it: are revisions to other first estimates (GDP, retail sales, industrial production) also negative since 2023? Philadelphia Fed real-time files for ROUTPUT and others; a cross-series test of a common cause (response rates) against payroll-specific ones (birth-death).
+- Raised by it: does the household survey agree with the payroll revisions? Unrevised CPS employment against first and final payroll changes, 2016–2026 (CPS is on ALFRED/BLS; check access).
+

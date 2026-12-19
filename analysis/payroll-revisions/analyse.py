@@ -293,6 +293,7 @@ V["r2_share"] = f(100 * b2[1] / b[1])
 bs, ses, _, _ = ols([years[y]["samp"] for y in H], [[1.0, years[y]["F"], years[y - 1]["F"]] for y in H])
 V["split_now"] = f(100 * bs[1], 1, True)
 V["split_prev"] = f(100 * bs[2], 1, True)
+V["split_prev_t"] = f(bs[2] / ses[2], 1)
 
 # bins by the change in pace
 bins = [("Slowed by over 500,000", lambda d: d < -500), ("Within 500,000", lambda d: -500 <= d <= 500), ("Sped up by over 500,000", lambda d: d > 500)]
@@ -353,7 +354,7 @@ V["b03_b"] = f(100 * b03[1], 1)
 V["b03_sd"] = f(sd03)
 res03 = {y: years[y]["samp"] - (b03[0] + b03[1] * years[y]["dF"]) for y in H}
 V["b03_2023"] = f(res03[2023], 0, True)
-V["b03_mean23_abs"] = f(abs(st.mean(r(res03[y]) for y in (2023, 2024, 2025, 2026))))
+V["b03_mean23_abs"] = f(abs(st.mean(res03[y] for y in (2023, 2024, 2025, 2026))))
 V["b03_below"] = str(sum(1 for y in (2016, 2017, 2018, 2019, 2023, 2024, 2025, 2026) if res03[y] < 0))
 V["s2008"] = f(years[2008]["samp"], 0, True)
 V["s2009"] = f(years[2009]["samp"], 0, True)

@@ -1,0 +1,11 @@
+sample,years,slope_per_100k,se,t
+Years to March from 1967,57,6.3,2.5,2.6
+From 1975,49,6.5,2.4,2.7
+From 1985,39,12.9,3.0,4.4
+From 1995,29,16.3,3.2,5.1
+"From 1985, no recession years",34,13.0,4.0,3.2
+"From 1985, without 2009",38,9.0,3.2,2.8
+"From 1985, without months revised in a benchmark release",39,11.6,2.2,5.2
+Calendar years from 1985,39,8.4,3.2,2.6
+"From 1985, with a time trend",39,12.6,2.9,4.4
+"From 1985, pandemic years included",42,9.8,1.7,5.6

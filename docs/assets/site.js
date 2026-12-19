@@ -113,7 +113,7 @@
     var xs = spec.x.map(tnum), n = xs.length, x0 = xs[0], x1 = xs[n - 1];
     /* a dozen points or fewer (years, half-years, quarters): every point is marked, and with a label column
        ("xl") every point is named on the axis: "H1 2024" prints H1 under each point and the year once below */
-    var pm = n <= 12, xl = pm && spec.xl ? spec.xl.map(function (s) { var t = String(s), k = t.indexOf(" "); return k < 0 ? [t, ""] : [t.slice(0, k), t.slice(k + 1)]; }) : null;
+    var pm = n <= 12 || !!spec.marks, xl = n <= 12 && spec.xl ? spec.xl.map(function (s) { var t = String(s), k = t.indexOf(" "); return k < 0 ? [t, ""] : [t.slice(0, k), t.slice(k + 1)]; }) : null;
     var two = xl && xl.some(function (p) { return p[1]; });
     if (two) { B += 16; H += 16; }
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);

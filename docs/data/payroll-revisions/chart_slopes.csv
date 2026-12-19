@@ -1,0 +1,10 @@
+sample,short,slope_per_100k
+Years to March from 1967,From 1967,6.3
+From 1975,From 1975,6.5
+From 1985,From 1985,12.9
+From 1995,From 1995,16.3
+"From 1985, no recession years",No recessions,13.0
+"From 1985, without 2009",No 2009,9.0
+"From 1985, without months revised in a benchmark release",No benchmark months,11.6
+Calendar years from 1985,Calendar years,8.4
+"From 1985, with a time trend",With a trend,12.6

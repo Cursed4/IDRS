@@ -356,3 +356,15 @@
 - **A pooled share across classes moves with the mix of classes**: decompose (class shares fixed) before reading a pooled share as competition; do not add a one-sided p-value chosen after the direction is seen.
 - **`build.py --help` builds into docs/** (there is no help flag): revert docs/ at once if run by mistake. For a preview without drafts: `build.py --out _preview --check` and a copy of `tools/snapshot.sh` without `--drafts` with ROOT set.
 - Three rounds were enough for an improvement that added one comparison: 8.12, 8.24, 8.28; every block was a sentence, not a number.
+
+## Run 55 (payroll revisions, six rounds, published at 8.24)
+- **Philadelphia Fed Real-Time Data Set serves the shell** (`philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/<var>MvMd.xlsx`, plus `<var>_level_first_second_third.xlsx`). The workbooks' document properties break openpyxl: read the sheet XML with zipfile (`analysis/payroll-revisions/fetch.py`). **A vintage identical to the one before is not a release** (October 2025, shutdown): skip it, or every later "second/third estimate" shifts.
+- fred.stlouisfed.org/graph/fredgraph.csv answered 403 on 19 December 2026; alfred.stlouisfed.org (alfredgraph.csv with vintage_date) still answered. bls.gov and nber.org: 403.
+- **Fold-outs need blank lines** around the "+++ Summary" and closing "+++" lines, or the markers print as text (cost a designer 1.5 points). Check `grep -c "<details"` in the built page before a round.
+- **Entities are escaped**: write a real U+00A0, never `&nbsp;`, in piece.md (it printed literally).
+- **Bar charts with more than about 12 categories turn into tall horizontal charts on desktop**: keep a lead bar chart to about 11 bars (put the long series in a data file).
+- **Exclusion statements are figures**: "left out of every figure" was false because one year's pace used an excluded year as its base. Say exactly what is left out of what.
+- **A figure's description is checked like the figure**: −29.1 "per release" was a per-reference-month average (−29.8 per release); a held-back round. Compute the quantity the sentence names.
+- **Break dates chosen after looking**: simulate the sup-t bar (independent and AR(1) errors) and report both; reviewers will not accept "since 2016" or "since 2023" without it, and the start of the search sample can move the best break (1990 start → 2003).
+- **A level shift and a steeper reaction to slowdowns are collinear when the recent years are all slowdowns**: report step plus slope jointly, and design the test so that a non-slowdown year separates them.
+- Six rounds was the cost of a draft that overclaimed; three of them went on dating and "news vs noise" wording. Start the next piece with the descriptive fact as the claim and the structural reading as a labelled hypothesis.
