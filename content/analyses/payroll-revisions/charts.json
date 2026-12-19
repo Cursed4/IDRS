@@ -4,8 +4,8 @@
   {
    "id": "calyears",
    "type": "bar",
-   "title": "The first two revisions to US payroll growth went from +{{v:p2_mean_abs}} thousand jobs a month in 2000–15 to cuts of {{v:cy2024_abs0}} to {{v:cy2025_abs0}} thousand in 2023–25, and {{v:cy2026_abs}} in January–August 2026",
-   "sub": "Third estimate less first estimate of the monthly change in nonfarm payrolls, thousands of jobs, seasonally adjusted, average per month: 2000–15, then each calendar year. March 2020 to March 2022 left out (* part years: 2020 January–February, 2022 April–December, 2026 January–August).",
+   "title": "The first two revisions to US payroll growth went from +{{v:p2_mean_abs}} thousand jobs a month in 2000–15 to cuts of {{v:cy2024_abs0}} to {{v:cy2025_abs0}} thousand in 2023–25, and a cut of {{v:cy2026_abs}} in January–August 2026",
+   "sub": "Third estimate less first estimate of the monthly change in nonfarm payrolls, thousands of jobs, seasonally adjusted, average per month: 2000–15, then each calendar year. March 2020 to March 2022 left out; part years show their months (on phones, marked *).",
    "source": "Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY, vintages December 1964 to November 2026); data from the US Bureau of Labor Statistics; IDRS calculations. Read 19 Dec 2026.",
    "alt": "Bar chart of the average monthly first two revisions to US payroll growth in 2000–15 and in each calendar year from 2016 to 2026.",
    "file": "chart_lead_calendar.csv",
@@ -22,22 +22,27 @@
     "suffix": "",
     "plus": true
    },
-   "ybase": 0
+   "ybase": 0,
+   "highlight": [
+    7,
+    8,
+    9
+   ]
   },
   {
    "id": "years",
    "type": "line",
    "marks": true,
-   "title": "Allowing for the pace of hiring, all four years to March 2023–26 came in below the 1985–2015 pattern",
-   "sub": "First two revisions summed over each year to March, less the 1985–2015 pattern for that year’s change in pace (zero = on the pattern). Thousands of jobs, 1985 to 2026; 2020–22 left out. Shaded: runs below the pattern.",
+   "title": "Allowing for the pace of hiring, all four years to March 2023–26 came in below the 1985–2015 relation",
+   "sub": "First two revisions summed over each year to March, less the 1985–2015 relation for that year’s change in pace (zero = on the relation). Thousands of jobs, 1985 to 2026; 2020–22 left out. Shaded: periods discussed in the text, with their average gap.",
    "source": "Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists (EMPLOY); IDRS calculations. Read 19 Dec 2026.",
    "alt": "Line chart, one point a year, of the first two revisions to US payroll growth less their 1985–2015 pattern, years to March 1985 to 2026, with 2020 to 2022 left out.",
    "file": "chart_lead.csv",
    "x": "year_to_march",
    "series": [
     {
-     "col": "two_monthly_revisions_less_1985_2015_rule",
-     "name": "Above (+) or below (−) the pattern"
+     "col": "first_two_revisions_less_1985_2015_pattern",
+     "name": "Gap"
     }
    ],
    "yfmt": {
@@ -50,30 +55,29 @@
     {
      "from": "1985",
      "to": "1989",
-     "label": "1985–89: {{v:res8589_abs}} below",
-     "labelShort": "1985–89"
+     "label": "−{{v:res8589_abs}}",
+     "labelShort": "−{{v:res8589_abs}}"
     },
     {
      "from": "2016",
      "to": "2019",
-     "label": "2016–19: {{v:r1619_mean_abs}} below",
-     "labelShort": "2016–19"
+     "label": "−{{v:r1619_mean_abs}}",
+     "labelShort": "−{{v:r1619_mean_abs}}"
     },
     {
      "from": "2023",
      "to": "2026",
-     "label": "2023–26: {{v:r23_mean_abs}} below",
-     "labelShort": "2023–26"
+     "label": "−{{v:r23_mean_abs}}",
+     "labelShort": "−{{v:r23_mean_abs}}"
     }
-   ],
-   "ymin": -750
+   ]
   }
  ],
  "spark": {
   "file": "chart_lead.csv",
   "x": "year_to_march",
-  "col": "two_monthly_revisions_less_1985_2015_rule",
-  "name": "First two revisions less their 1985–2015 pattern, thousands a year",
+  "col": "first_two_revisions_less_1985_2015_pattern",
+  "name": "First two revisions less their 1985–2015 relation, thousands a year",
   "fmt": {
    "dec": 0,
    "suffix": "",
@@ -98,7 +102,7 @@
   },
   {
    "file": "chart_lead.csv",
-   "label": "First two revisions less the 1985–2015 pattern, by year to March",
+   "label": "First two revisions less the 1985–2015 relation, by year to March",
    "note": "annual, 1985 to 2026, CSV"
   },
   {
@@ -133,12 +137,12 @@
   },
   {
    "file": "table_break_search.csv",
-   "label": "Step in the pattern from each start year, 1990 to 2023",
+   "label": "Step in the relation from each start year, 1990 to 2023",
    "note": "CSV"
   },
   {
    "file": "table_test_window.csv",
-   "label": "September-to-August windows: pace, revisions and the 1985–2015 pattern",
+   "label": "September-to-August windows: pace, revisions and the 1985–2015 relation",
    "note": "1985 to 2026, CSV"
   },
   {

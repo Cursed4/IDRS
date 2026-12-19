@@ -317,6 +317,17 @@ slow_pre = [y for y in H if y <= 2015 and years[y]["dF"] < -500]
 V["slow_pre_n"] = str(len(slow_pre))
 V["slow_pre_pos"] = str(sum(1 for y in slow_pre if years[y]["samp"] > 0))
 V["slow_pre_mean"] = f(st.mean(years[y]["samp"] for y in slow_pre), 0, True)
+slow67 = [y for y in YS if y <= 2015 and y not in PAN and years[y]["dF"] < -500]
+V["slow67_n"] = str(len(slow67))
+V["slow67_pos"] = str(sum(1 for y in slow67 if years[y]["samp"] > 0))
+V["first_year_slope"] = str(YS[0])
+comp = [y for y in slow_pre if -1500 <= years[y]["dF"] <= -800]
+V["comp_years"] = ", ".join(str(y) for y in comp)
+V["comp_n"] = str(len(comp))
+V["comp_pos"] = str(sum(1 for y in comp if years[y]["samp"] > 0))
+print("comparable slowdowns", [(y, round(years[y]["dF"]), round(years[y]["samp"])) for y in comp])
+rank = sorted([y for y in H if y <= 2026], key=lambda y: years[y]["dF"])
+V["rank2023"] = str(rank.index(2023) + 1)
 V["slow_pre_med"] = f(st.median(years[y]["samp"] for y in slow_pre), 0, True)
 V["slow_pre_no09"] = f(st.mean(years[y]["samp"] for y in slow_pre if y != 2009), 0, True)
 V["slow_pre_dF"] = f(st.mean(years[y]["dF"] for y in slow_pre))
@@ -362,7 +373,7 @@ V["pre_longest_run"] = str(best)
 lead = []
 for y in range(1985, 2027):
     lead.append([y, None if y in PAN else r(resid[y])])
-wcsv("chart_lead.csv", ["year_to_march", "two_monthly_revisions_less_1985_2015_rule"], lead)
+wcsv("chart_lead.csv", ["year_to_march", "first_two_revisions_less_1985_2015_pattern"], lead)
 V["lead_2026"] = f(resid[2026], 0, True)
 V["r2325_min_abs"] = f(min(abs(resid[y]) for y in (2023, 2024, 2025)))
 V["r2024_abs"] = f(abs(resid[2024]))
@@ -428,6 +439,23 @@ Fj = ((ssr - ssu) / 2) / (ssu / (len(H) - 4))
 V["joint_F"] = f(Fj, 2)
 # p-value of F(2, n-4) by simulation-free formula: F(2, d) upper tail = (1 + 2F/d)^(-d/2)
 dfd = len(H) - 4
+def joint_F(yv_):
+    _, _, ru, _ = ols([yv_[y] for y in H], [[1.0, years[y]["dF"], 1.0 if y >= 2016 else 0.0, years[y]["dF"] if y >= 2016 else 0.0] for y in H])
+    _, _, rr, _ = ols([yv_[y] for y in H], [[1.0, years[y]["dF"]] for y in H])
+    a_, b_ = sum(e * e for e in ru), sum(e * e for e in rr)
+    return ((b_ - a_) / 2) / (a_ / (len(H) - 4))
+for lab, rho_j, seed in (("lo", ac1(resn0), 57), ("hi", ac1(res_r), 58)):
+    random.seed(seed)
+    cnt = 0
+    for i in range(2000):
+        e = random.gauss(0, sdn) / math.sqrt(1 - rho_j ** 2)
+        ysim = {}
+        for y in H:
+            e = rho_j * e + random.gauss(0, sdn)
+            ysim[y] = bn[0] + bn[1] * years[y]["dF"] + e
+        cnt += joint_F(ysim) >= Fj
+    V["joint_p_ar_" + lab] = f(100 * cnt / 2000, 1)
+    V["joint_rho_" + lab] = f(rho_j, 2)
 V["joint_p"] = f(100 * (1 + 2 * Fj / dfd) ** (-dfd / 2), 1)
 V["post_a"] = f(bss[0] + bss[2], 0, True)
 V["post_b"] = f(100 * (bss[1] + bss[3]), 1)
@@ -551,6 +579,31 @@ V["trail_all_t"] = f(bta[1] / sta[1], 1)
 V["trail_all_n"] = f(len(TRA))
 # monthly sd since April 2022
 V["p4_sd"] = f(st.stdev(rv(m) for m in P4))
+# 2026 so far and April-December 2022 against 2000-15; shift dated from April 2022 instead
+P26 = [m for m in MM if m >= "2026-01"]
+dd = P2 + P26
+b26, s26 = nw([rv(m) for m in dd], [[1.0, 1.0 if m >= "2026-01" else 0.0] for m in dd])
+V["p26_diff_t"] = f(b26[1] / s26[1], 1)
+V["p26_median"] = f(st.median(rv(m) for m in P26), 1, True)
+dd = P2 + P22
+b22, s22 = nw([rv(m) for m in dd], [[1.0, 1.0 if m >= "2022-04" else 0.0] for m in dd])
+V["p22_diff_t"] = f(b22[1] / s22[1], 1)
+PA = [m for m in MM if m >= "2022-04"]
+dd = P2 + PA
+bA, sA = nw([rv(m) for m in dd], [[1.0, 1.0 if m >= "2022-04" else 0.0] for m in dd])
+V["pA_diff_t"] = f(bA[1] / sA[1], 1)
+# benchmark months out (November and December), monthly
+nb = lambda ms: [m for m in ms if int(m[5:]) not in (11, 12)]
+V["nb_p4"] = f(st.mean(rv(m) for m in nb(P4)), 1, True)
+V["nb_p2"] = f(st.mean(rv(m) for m in nb(P2)), 1, True)
+# net revision seen in each release since 2023: the second estimate of the previous month less its first,
+# plus the third estimate of the month before that less its second
+rel = []
+for m in P4:
+    a, b_ = prevn(m, 1), prevn(m, 2)
+    if a in second and b_ in third and b_ in second and not PANM(a) and not PANM(b_):
+        rel.append((second[a] - first[a]) + (third[b_] - second[b_]))
+V["rel_mean"] = f(st.mean(rel), 1, True)
 # by calendar year, 2000 to 2026 (2020: January-February; 2021 none; 2022: April-December; 2026: January-August)
 cy = []
 for y in range(2000, 2027):
@@ -628,6 +681,8 @@ V["w_last"] = f(last, 0, True)
 mu_c = rw * last
 sd_c = sdw * math.sqrt(1 - rw ** 2)
 V["w_err_ar"] = f(100 * ncdf((-gap - mu_c) / sd_c))
+mu_s = rw * (last - (-r(abs(sh23))))  # deviation of the last window from the shifted pattern, carried forward
+V["w_err_ar_shift"] = f(100 * (1 - ncdf((-gap + r(abs(sh23)) - mu_s) / sd_c)))
 V["w_ok_ar"] = f(100 - r(100 * ncdf((-gap - mu_c) / sd_c)))
 # the steeper-reaction reading (old intercept, slope fitted to the windows since 2016) falls below the line when pace falls by more than:
 bBw = sum((W[y]["samp"] - bw[0]) * W[y]["dF"] for y in WR) / sum(W[y]["dF"] ** 2 for y in WR)
@@ -648,7 +703,7 @@ V["sep26_first"] = f(first["2026-09"])
 V["oct26_first"] = f(first["2026-10"])
 V["sep26_rev2"] = f(second["2026-09"] - first["2026-09"], 0, True)
 V["sep26_second"] = f(second["2026-09"])
-wcsv("table_test_window.csv", ["window_ending_august", "first_estimates_less_year_before", "two_monthly_revisions", "less_1985_2015_rule"],
+wcsv("table_test_window.csv", ["window_ending_august", "first_estimates_less_year_before", "two_monthly_revisions", "less_1985_2015_pattern"],
      [[y, r(W[y]["dF"]), r(W[y]["samp"]), r(residw[y])] for y in sorted(residw)])
 
 # ---------------------------------------------------------------- 8. out of sample (pace rule against the past average)
@@ -676,7 +731,7 @@ for y in (2016, 2017, 2018, 2019, 2023, 2024, 2025, 2026):
         V["%s%d" % (k, y)] = f(val, 0, True)
     V["F%d" % y] = f(d["F"])
     V["T%d" % y] = f(d["T3"])
-wcsv("table_recent_years.csv", ["year_to_march", "two_monthly_revisions", "less_1985_2015_rule", "change_in_first_estimate_pace",
+wcsv("table_recent_years.csv", ["year_to_march", "two_monthly_revisions", "less_1985_2015_pattern", "change_in_first_estimate_pace",
                                 "first_estimates", "third_estimates"], rt)
 V["L2025"] = f(years[2025]["L"])
 V["lat2025"] = f(years[2025]["later"], 0, True)
