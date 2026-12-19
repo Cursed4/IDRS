@@ -14,7 +14,7 @@ const fs = require('fs');
     await pg.waitForTimeout(400);
     const info = await pg.evaluate(() => ({
       h: document.documentElement.scrollHeight, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-      lead: Math.round((document.querySelector('figure.chart svg') || document.body).getBoundingClientRect().bottom + window.scrollY) }));
+      lead: Math.round((document.querySelector('figure.chart > svg') || document.body).getBoundingClientRect().bottom + window.scrollY) }));
     // fold-out blocks: screenshots show them as a reader first sees them (closed); the text and one extra shot show them open
     if (w === 1440) {
       const t = await pg.evaluate(() => { document.querySelectorAll('details').forEach(d => d.open = true); return document.querySelector('main').innerText + '\n\n[CHART DESCRIPTIONS FOR SCREEN READERS]\n' +

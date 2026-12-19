@@ -222,14 +222,29 @@ def describe(piece, c, spec):
                     return f"in {ts[0]}"
                 if len(ts) <= 3:   # name each period ("in 2012 and 2022")
                     return "in " + ", ".join(ts[:-1]) + " and " + ts[-1]
-                return f"in {len(ts)} periods from {ts[0]} to {ts[-1]}"
+                ix = [i for i, (x, w) in enumerate(pts) if fmt_num(w, f) == fmt_num(v, f)]
+                if ix[-1] - ix[0] == len(ix) - 1:   # a run of consecutive periods
+                    return f"in {len(ts)} periods from {ts[0]} to {ts[-1]}"
+                return f"in {len(ts)} periods, the first {ts[0]} and the last {ts[-1]}"   # not a run: say so
             parts.append(f"{s['name']}: {fmt_num(pts[0][1], f)} in {pts[0][0]}, {fmt_num(pts[-1][1], f)} in {pts[-1][0]}; "
                          f"lowest {fmt_num(lo[1], f)} {when(lo[1])}, highest {fmt_num(hi[1], f)} {when(hi[1])}.")
     return " ".join(parts)
 
 
-KEY_CLASS = ["sq", "", "dash", "dash"]
 KEY_COLOR = ["#14213D", "#7A1F2B", "#8E5560", "#55636B"]   # style 3: slate-blue line (#7A869F), slate text for contrast
+# the phone legend draws each line series as it is drawn in the chart: its colour, dash and end marker
+KEY_LINE = [("#14213D", "", "square"), ("#7A1F2B", "", "circle"), ("#8E5560", "4 3", "diamond"), ("#7A869F", "4 3", "triangle")]
+
+
+def key_glyph(st):
+    c, dash, mk = KEY_LINE[st % len(KEY_LINE)]
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    m = {"square": f'<rect x="19" y="2" width="7" height="7" fill="{c}"/>',
+         "circle": f'<circle cx="22.5" cy="5.5" r="3.6" fill="{c}"/>',
+         "diamond": f'<path d="M22.5 1L27 5.5L22.5 10L18 5.5Z" fill="{c}"/>',
+         "triangle": f'<path d="M22.5 1L27 9.5L18 9.5Z" fill="{c}"/>'}[mk]
+    return (f'<svg class="kg" width="28" height="11" viewBox="0 0 28 11" aria-hidden="true">'
+            f'<line x1="0" x2="20" y1="5.5" y2="5.5" stroke="{c}" stroke-width="2.5"{d}/>{m}</svg>')
 
 
 def figure_html(piece, c, root, level="h2", extra_class=""):
@@ -241,10 +256,10 @@ def figure_html(piece, c, root, level="h2", extra_class=""):
         key = "".join(f'<span class="sq" style="color:{colors[i % 2]}"><em>{esc(s["name"])}</em></span>' for i, s in enumerate(spec["series"]))
     elif spec["type"] != "bar":
         for i, s in enumerate(spec["series"]):
-            st = s.get("style", i % 3)
+            st = s.get("style", i % 4)
             last = next((v for v in reversed(s["values"]) if v is not None), None)
             val = f' <b>{esc(fmt_num(last, spec.get("yfmt")))}</b>' if last is not None else ""
-            key += f'<span class="{KEY_CLASS[st]}" style="color:{KEY_COLOR[st]}">{esc(s["name"])}{val}</span>'
+            key += f'<span class="g" style="color:{KEY_COLOR[st]}">{key_glyph(st)}{esc(s["name"])}{val}</span>'
     data_json = json.dumps(spec, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     hcls = "" if level == "h2" else ' class="ct"'
     return (
@@ -414,6 +429,8 @@ def rail(root, pieces, piece=None, questions=None, compact=False):
         for p in recent:
             d = p.last_change
             note = p.m("revised_note") if p.revised else "first published"
+            if len(note) > 1 and note[0].isupper() and note[1].islower():   # it follows a date: "18 December, month-end rates…", as in the reference
+                note = note[0].lower() + note[1:]
             items += (f'      <li><a href="{root}{p.url}">{esc(p.m("title"))}</a>'
                       f'<time datetime="{d.isoformat()}">{fmt_date_long(d)}, {esc(note)}</time></li>\n')
         rv = f'  <div class="side">\n    <h2>Recently revised</h2>\n    <ol>\n{items}    </ol>\n  </div>'
@@ -433,7 +450,28 @@ def rail(root, pieces, piece=None, questions=None, compact=False):
     return out
 
 
+_SKIP = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<code\b.*?</code>|<pre\b.*?</pre>|<[^>]+>)", re.S)
+
+
+def _typo_text(t):
+    t = t.replace("&#x27;", "'").replace("&quot;", '"')
+    t = re.sub(r"(?<![\w’'\"])'(?=\w)", "‘", t)          # an opening single quote: after a space, a bracket or the start
+    t = t.replace("'", "’")                                # every other one is an apostrophe or a closing quote
+    t = re.sub(r'(?<![\w.,;:!?)’%”])"', "“", t)           # an opening double quote
+    t = t.replace('"', "”")
+    t = re.sub(r"(?<![\w.\-/−–])-(?=\d)", MINUS + "\u2060", t)       # a hyphen before a number is a minus sign ("(-0.34)", " -3%")
+    return t
+
+
+def typo(doc):
+    """Curly quotes and apostrophes, and true minus signs, in the text of a page (never inside tags, scripts or code).
+    The pieces are written with curly quotes; text from front matter, tables and values.json often is not."""
+    parts = _SKIP.split(doc)
+    return "".join(p if i % 2 else _typo_text(p) for i, p in enumerate(parts))
+
+
 def page(out, rel, title, description, main, current=None):
+    main = typo(main)   # the footer, with its fixed line on AI tools, is left exactly as written
     depth = rel.count("/")
     root = "../" * depth
     home = root or "./"

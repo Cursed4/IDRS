@@ -44,10 +44,12 @@ figure{margin:0}
 .key span::before{content:"";display:inline-block;width:18px;height:0;margin-right:6px;vertical-align:middle;border-top:3px solid currentColor}
 .key span.dash::before{border-top-style:dashed}
 .key span.sq::before{width:8px;border-top-width:8px}
+.key span.g::before{display:none}
+.key .kg{display:inline-block;width:28px;height:11px;overflow:visible;vertical-align:middle;margin:-2px 6px 0 0}
 .key b{font-weight:500}
 .key em{font-style:normal;color:var(--ink)}
 .chart .sub{font-family:var(--sans);font-size:14px;color:var(--slate);margin:0 0 10px}
-.chart svg{display:block;width:100%;overflow:visible}
+.chart>svg{display:block;width:100%;overflow:visible}
 .chart svg text{font-family:var(--sans);font-size:13px;fill:var(--slate)}
 .chart svg .fig{font-family:var(--serif);font-weight:500;fill:var(--oxblood)}
 figcaption{font-family:var(--sans);font-size:13px;color:var(--slate);padding:4px 0 0;border-top:1px solid var(--rule);margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:4px 16px;flex-wrap:wrap}
@@ -161,6 +163,8 @@ aside{padding:0}
 .lead>.dl{margin-bottom:8px}
 .prose h2{font-weight:500;font-size:28px;line-height:1.2;margin:44px 0 10px;letter-spacing:-.005em}
 .prose h3{font-weight:500;font-size:22px;line-height:1.25;margin:30px 0 6px}
+/* a subhead that sits directly on a chart (whose own title is larger) is set as a small sans heading, clear of the chart's rule */
+.prose:has(+ .body-fig)>h3:last-child{font-family:var(--sans);font-size:14px;font-weight:500;line-height:1.4;color:var(--slate);margin:34px 0 12px}
 .prose p,.prose ul,.prose ol{margin:0 0 16px}
 .prose ul,.prose ol{padding-left:22px}
 .prose li{margin:0 0 6px}
@@ -168,7 +172,7 @@ aside{padding:0}
 .prose a:hover{text-decoration-color:var(--ink)}
 .prose strong{font-weight:600}
 .prose .hyp{border-left:2px solid var(--oxblood);padding-left:16px;color:var(--soft)}
-.body-fig{max-width:884px;margin:28px 0}
+.body-fig{max-width:828px;margin:28px 0}
 /* fold-out block for derivations ("+++ Summary" in piece.md): closed by default, the summary is a 40px tap target */
 details.more{max-width:720px;margin:8px 0 24px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 details.more>summary{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink);min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none}
@@ -178,10 +182,11 @@ details.more[open]>summary::before{content:"\2212"}
 details.more>summary:focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
 details.more>.prose{margin-top:8px}
 details.more>.prose:last-child{margin-bottom:8px}
-.tbl{overflow-x:auto;margin:0 0 18px;max-width:884px}
+.tbl{overflow-x:auto;margin:0 0 18px;max-width:828px}
+.tbl:focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
 .tbl.narrow{max-width:720px}
 .tbl.narrow+.tnote{max-width:720px}
-.tnote{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--slate);max-width:884px;margin:-8px 0 22px}
+.tnote{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--slate);max-width:828px;margin:-8px 0 22px}
 table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:500;color:var(--slate);border-bottom-color:var(--ink)}
@@ -190,7 +195,7 @@ td.n{white-space:nowrap}
 .tbl.more::after{content:"Scroll sideways for more columns";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
 tr.grp th{padding-top:20px;border-bottom-color:var(--rule);color:var(--oxblood);font-weight:500}
 .rev{font-family:var(--sans);font-size:14px;color:var(--soft)}
-.dl{list-style:none;margin:0;padding:0;max-width:884px}
+.dl{list-style:none;margin:0;padding:0;max-width:828px}
 .dl li{padding:12px 0;border-bottom:1px solid var(--rule)}
 .dl a{font-size:18px;display:inline-block;padding:8px 0;text-underline-offset:3px;text-decoration-thickness:1px}
 .dl span{display:block;font-family:var(--sans);font-size:13px;color:var(--slate)}
@@ -218,6 +223,8 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
 }
 @media (max-width:400px){.bar nav{gap:2px}.bar-in{gap:10px}}
 @media (max-width:460px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* three cards side by side leave each about 330px at 981-1240px: a value with its unit ("€498bn") would pass the card edge, so the figures take two columns there too */
+@media (min-width:981px) and (max-width:1240px){.cos:not(.one):not(.two) .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media (max-width:360px){.bar-in{padding:0 12px;gap:6px}.bar nav{gap:0}.bar nav a{padding:11px 5px}}
 @media (max-width:700px){
@@ -245,8 +252,7 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
   td.n,th.n{padding-left:12px}
 }
 @media (max-width:360px){th,td{padding:8px 3px 8px 0}td.n,th.n{padding-left:8px}}
-/* a table of five or more years does not fit a 320px screen: leave out the middle year there (texts quote the first, second and last) and say so */
-@media (max-width:360px){
-  .tbl.years th:nth-child(4):not([colspan]),.tbl.years td:nth-child(4){display:none}
-  .tbl.years::after{content:"The middle year is left out on a screen this narrow. The data file has every year.";display:block;position:sticky;left:0;font-family:var(--sans);font-size:13px;color:var(--slate);padding-top:6px}
-}
+/* a table wider than its box scrolls inside the box (the page never does); its first column stays in place, so
+   every row keeps its label and no year is left out */
+.tbl.more th:first-child,.tbl.more td:first-child{position:sticky;left:0;background:var(--paper);z-index:1;box-shadow:inset -1px 0 0 var(--rule)}
+.tbl.more tr.grp th{box-shadow:none}

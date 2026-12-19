@@ -22,7 +22,8 @@
     var d = f.dec == null ? 1 : f.dec;
     var s = Math.abs(v).toFixed(d);
     if (f.thousands) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    return (v < 0 ? "−" : (f.plus && v > 0 ? "+" : "")) + (f.prefix || "") + s + (f.suffix || "");
+    var z = +s.replace(/,/g, "") === 0;   /* a value that rounds to zero carries no sign ("0", not "−0") */
+    return (v < 0 && !z ? "−" : (f.plus && v > 0 && !z ? "+" : "")) + (f.prefix || "") + s + (f.suffix || "");
   }
   /* "2018", "2018-03", "2018-03-15", "2018-Q2" -> decimal year; otherwise null */
   function tnum(s) {
@@ -33,6 +34,15 @@
     if (m[2]) return y + (m[2] - 1) / 4;
     if (m[3]) return y + (m[3] - 1) / 12 + (m[4] ? (m[4] - 1) / 365 : 0);
     return y;
+  }
+  var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+  /* the name of a series' last period for the axis: "2025", "Oct 2026", "Q3 2026" */
+  function xEnd(s) {
+    var m = /^(\d{4})(?:-(?:Q([1-4])|(\d{2})))?/.exec(String(s));
+    if (!m) return String(s);
+    if (m[2]) return "Q" + m[2] + " " + m[1];
+    if (m[3]) return MON[+m[3] - 1] + " " + m[1];
+    return m[1];
   }
   function niceStep(span, target) {
     var raw = span / target, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), r = raw / p;
@@ -131,8 +141,13 @@
       nb.lift = lift; rows.push(nb);
       noteTop = Math.max(noteTop, lift + nb.h);
     });
-    var grow = Math.max(0, noteTop + (m ? 12 : 10) - T);
-    if (grow) { T += grow; if (m) H += grow; svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.height = H + "px"; }
+    var grow = Math.max(0, noteTop + (m ? 18 : 16) - T);
+    if (grow) T += grow;
+    /* the plot keeps a usable height at every width: notes above it and a second axis line make the chart taller,
+       never the plot shorter (beside the rail at 768-1024px it had fallen to about 110px) */
+    var minPlot = m ? 190 : 200;
+    if (H - T - B < minPlot) H = T + B + minPlot;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.height = H + "px";
     (spec.bands || []).forEach(function (b) {
       var a = X(tnum(b.from)), z = X(tnum(b.to));
       svg.appendChild(el("rect", { x: a, y: T, width: Math.max(1, z - a), height: H - T - B, fill: BAND }));
@@ -140,8 +155,13 @@
     });
     notes.forEach(function (nb) {
       if (!nb.lines.length) return;
-      var fc = nb.b.figInk ? INK : OX;      // figInk: the band's figure belongs to the ink (first) series
-      var y = T - 8 - nb.lift;
+      /* the band's figure takes the colour of the series it describes: "figS" names it by index; otherwise a series
+         whose name contains the figure's label ("grocery prices" in "US grocery prices"); "figInk" is the older form */
+      var fs = nb.b.figS, fl = String(nb.b.figLabel || "").toLowerCase();
+      if (fs == null && fl) spec.series.forEach(function (s, i) { if (fs == null && s.name.toLowerCase().indexOf(fl) >= 0) fs = i; });
+      var fst = fs != null && spec.series[fs] ? STYLES[spec.series[fs].style != null ? spec.series[fs].style : fs % STYLES.length] : null;
+      var fc = fst ? (fst.text || fst.color) : (nb.b.figInk ? INK : OX);
+      var y = T - 14 - nb.lift;   /* clear of the top axis label */
       for (var i = nb.lines.length - 1; i >= 0; i--) {
         var ln = nb.lines[i], t = el("text", { x: nb.cx, y: y, "text-anchor": "middle" });
         if (ln.fig) {
@@ -172,15 +192,28 @@
         prev = p[1];
       });
     } else {
-      /* the first and last whole years are always named (the base and the end of the period); regular ticks
-         that would touch either are left out */
-      /* ticks are evenly spaced: on round years when the first year is one (2000, 2005, 2010), otherwise counted
-         from the first year (2003, 2008, 2013), so no gap differs from the step except the last one */
-      var yrs = [ys], gapX = textW(svg, "2000") + 10;
-      for (var yv = ys + ystep; yv <= ye; yv += ystep)
-        if (X(yv) - X(ys) >= gapX && X(ye) - X(yv) >= gapX && yv - ys >= ystep * 0.6 && ye - yv >= ystep * 0.6) yrs.push(yv);
-      if (ye !== ys) yrs.push(ye);
+      /* regular ticks are evenly spaced, every gap the same: on round years when the first year is one
+         (2000, 2005, 2010), otherwise counted from the first year (2003, 2008, 2013). The end of the series is not
+         a regular tick: it is named at the last point, in ink, with its month or quarter ("Oct 2026", "Q3 2026"),
+         and a short tick marks it, so an end that does not fall on the step does not read as an uneven gap.
+         Regular ticks that would touch the end label are left out. On phones, band edges that fall on whole years
+         are named when there is room (readers asked where the shaded periods begin and end). */
+      var gapX = textW(svg, "2000") + 10, endT = xEnd(spec.x[n - 1]), endW = textW(svg, endT, "font-weight:500");
+      var endX = Math.min(X(x1), W - endW / 2 - 1);   /* never past the chart's right edge */
+      var room = function (xv, w) { return endX - endW / 2 - (xv + w / 2) >= 10; };
+      var yrs = [];
+      for (var yv = ys; yv <= ye; yv += ystep) if (room(X(yv), gapX - 10) && (yv === ys || X(yv) - X(ys) >= gapX)) yrs.push(yv);
+      if (m) (spec.bands || []).forEach(function (b) {
+        [b.from, b.to].forEach(function (e) {
+          var t = tnum(e); if (t == null || t !== Math.round(t) || t <= x0 || t >= x1 || yrs.indexOf(t) >= 0) return;
+          if (room(X(t), gapX - 10) && yrs.every(function (q) { return Math.abs(X(q) - X(t)) >= gapX; })) yrs.push(t);
+        });
+      });
       yrs.forEach(function (yv) { svg.appendChild(el("text", { x: X(yv), y: H - 8, "text-anchor": "middle" }, yv)); });
+      if (n > 1) {
+        svg.appendChild(el("line", { x1: X(x1), x2: X(x1), y1: H - B, y2: H - B + 5, stroke: INK, "stroke-width": 1 }));
+        svg.appendChild(el("text", { x: endX, y: H - 8, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, endT));
+      }
     }
 
     var ends = [];
@@ -219,7 +252,17 @@
         svg.appendChild(el("text", { x: e.x + 12, y: e.y + 17, style: "fill:" + e.color + ";font-size:17px;font-weight:500" }, e.val));
       });
     }
-    if (key) key.classList.toggle("on", m);
+    if (key) {
+      key.classList.toggle("on", m);
+      /* on phones the legend lists the series in the order their lines end, top first */
+      if (!key._orig) key._orig = Array.prototype.slice.call(key.children);
+      var order = key._orig.slice();
+      if (m && order.length === spec.series.length) {
+        var endY = spec.series.map(function (s) { var k = lastIdx(s.values); return k < 0 ? 1e9 : Y(s.values[k]); });
+        order = order.map(function (c, i) { return [c, endY[i], i]; }).sort(function (a, b) { return a[1] - b[1] || a[2] - b[2]; }).map(function (q) { return q[0]; });
+      }
+      order.forEach(function (c) { key.appendChild(c); });
+    }
   }
 
   function drawBar(svg, spec, key, W) {
@@ -382,7 +425,7 @@
   function initCharts() {
     var figs = document.querySelectorAll("figure.chart[data-chart]"), all = [];
     Array.prototype.forEach.call(figs, function (fig) {
-      var src = fig.querySelector("script[type='application/json']"), svg = fig.querySelector("svg"), key = fig.querySelector(".key");
+      var src = fig.querySelector("script[type='application/json']"), svg = fig.querySelector(":scope > svg"), key = fig.querySelector(".key");
       if (!src || !svg) return;
       var spec;
       try { spec = JSON.parse(src.textContent); } catch (e) { return; }
