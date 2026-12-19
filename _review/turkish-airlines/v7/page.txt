@@ -1,0 +1,343 @@
+Company deep dive  Airlines
+
+Turkish Airlines: real pay rises, hidden by a cheap lira until 2022, and more staff since took pay to 23.1% of revenue
+
+Turkish Airlines earns mostly in foreign currencies and pays most of its staff in lira. Their lira pay does not follow the dollar within the year, so the lira's real value decides when real pay rises show up in dollars. From 2019 to 2022 a falling lira hid large real rises; as it recovered, and as staff numbers grew, pay went from 11.6% of revenue in 2022 (15.6% in 2019) to 23.1% in 2025.
+
+IDRS research, directed by Ege Ozat. Published 19 Dec 2026.
+
+Real lira pay rose in both periods; the lira's real fall hid it until 2022, and its rise since added +22.4 log points to pay's share of revenue
+
+An exact split, not a finding about causes: contributions to the change in pay as a share of revenue, log points, fiscal 2019 to 2022 and 2022 to 2025; the parts are rounded and can differ from the total by 0.1. Pay's share = the lira's real rate × real lira pay × staff per seat-kilometre ÷ real revenue per seat-kilometre (revenue divided by US prices); a fall in real revenue per seat-kilometre counts as a rise.
+
+2019 to 2022
+2022 to 2025
+
+−50
+0
+50
+100
+−36.7
++22.4
+The lira's real rate
+against the dollar
++24.3
++11.1
+Real lira pay per
+employee
+−4.9
++22.0
+Staff per
+seat-kilometre
+−12.4
++13.0
+Lower real revenue
+per seat-kilometre
+−29.7
++68.6
+Pay as a share of
+revenue
+Source: Turkish Airlines, consolidated US$ IFRS financial statements for 2019, 2022 and 2025 (personnel expenses, revenue, average employees) and traffic workbooks (seat-kilometres); IMF exchange rates and consumer prices. Fetched 19 Dec 2026.
+Download the data (CSV)
+Claim
+
+Within the year Turkish Airlines' lira pay does not follow the dollar, so most of a real rise in the lira passes into its dollar staff costs; since 2022 that has put its staff's real pay rises into its costs.
+
+Evidence
+
+Over ten ordinary years real lira pay per employee moved 0.05 per point of the lira's real change that year (standard error 0.14), where pay held in dollars gives −⁠1. From 2019 to 2025 real lira pay added +35.4 log points to pay's share of revenue.
+
+Strongest objection
+
+Ten years cannot rule out a partial dollar link of up to 56%, and with 2022 in the fit, pay held in dollars cannot be ruled out.
+
+Reply: Fair. The claim needs 2020–⁠22 treated as exceptional: pandemic pay agreements, then a catch-up.
+
+What would disprove it
+
+The claim fails if, refitted with each new year's accounts, with and without the indexation control, the slope's 95% interval lies wholly below −⁠0.5: less than half of a real rise in the lira reaching dollar staff costs within the year.
+
+What it sells and to whom
+
+Türk Hava Yolları (Turkish Airlines) is Türkiye's flag carrier, listed on Borsa Istanbul since 1990. It sells seats and cargo space on a network built around its Istanbul hub: at 30 September 2026 it flew to 236 destinations in 126 countries with 567 aircraft, 28 of them freighters. In 2025 it carried 92.6 million passengers, 35.7 million (39%) of them changing planes in Istanbul between two foreign points. Its customers are travellers, the agencies that sell to them, and shippers through Turkish Cargo. AJet, its wholly owned low-cost airline, had 103 aircraft in service in September 2026.
+
+Its accounts are kept in US dollars, its functional currency, because most of its sales and many of its costs (fuel, aircraft, leases) are in dollars or other foreign currencies. Most of its staff are paid in lira.
+
+How it makes money
+
+In 2025 passengers brought in 82.2% of its $24.1bn of revenue, cargo 14.1%, maintenance for other airlines 2.8% and other sales 1.0%. About 91% of passenger and cargo revenue came from international flights.
+
+Passenger and cargo revenue, 2025	US$ million	Share
+Europe	6,671	28.8%
+Asia and Far East	6,191	26.7%
+America	4,622	19.9%
+Domestic	1,983	8.6%
+Africa	1,908	8.2%
+Middle East	1,815	7.8%
+Total	23,190	100.0%
+
+US$ million, fiscal 2025, passenger and cargo revenue by region, from the company's historical-financials workbook (note 19). The company recalculated the regional split for 2025 and 2026, so earlier years are not comparable. Shares computed here.
+
+Operating expenses (cost of sales, marketing and administration) were $22.5bn in 2025; fuel was 25.2% of revenue and pay 23.1%, the two largest lines. This page's margin is revenue less those expenses, which the company calls net operating profit. Its IFRS operating profit before investment activities is higher: it adds other operating income ($0.76bn in 2025, $0.38bn of it credits from aircraft and engine makers) less other operating expenses. Both leave out investment income ($1.4bn in 2025, mostly interest on financial investments).
+
+Five years of financials
+US$ million	2021	2022	2023	2024	2025
+Revenue	10,686	18,426	20,942	22,669	24,096
+Operating expenses	9,411	15,710	18,269	20,749	22,544
+of which fuel	2,756	6,467	6,232	6,163	6,074
+of which pay	1,298	2,140	3,256	4,708	5,556
+Net operating profit	1,275	2,716	2,673	1,920	1,552
+Net operating margin	11.9%	14.7%	12.8%	8.5%	6.4%
+Operating profit before investment activities	1,414	2,779	2,859	2,413	2,223
+EBITDAR (company's measure)	n/a	5,377	6,077	5,744	5,709
+EBITDAR margin	n/a	29.2%	29.0%	25.3%	23.7%
+Profit for the year	959	2,725	6,021	3,425	2,908
+Operating cash flow	3,703	6,011	5,184	4,484	4,302
+Net capital spending	n/a	1,148	1,423	2,034	1,833
+Net debt, year end	n/a	8,549	7,292	5,699	8,298
+
+US$ million, fiscal years ending 31 December, IFRS. Each year's revenue and costs from its own statements; operating profit before investment activities for 2021 from the 2022 statements; operating cash flow from the latest statements reporting each year (2024 was restated from 3,840 to 4,484 in the 2025 statements); EBITDAR, net capital spending and net debt are the company's own measures from its historical-financials workbook. Margins computed here. 2023 profit includes deferred tax income of $2.4bn, which contains a one-off gain of $3.0bn from the inflation adjustment of tax values.
+
+US$ million	9M 2025	9M 2026
+Revenue	17,820	21,420
+Operating expenses	16,567	21,014
+of which fuel	4,431	6,929
+of which pay	4,161	4,992
+Net operating profit	1,253	406
+Net operating margin	7.0%	1.9%
+Operating profit before investment activities	1,689	808
+EBITDAR (company's measure)	4,255	3,778
+Profit for the period	2,025	1,713
+Operating cash flow	3,200	2,803
+Net debt, period end	6,843	9,739
+
+First nine months of each year, from the interim statements to 30 September 2026 and the historical-financials workbook.
+
+The net operating margin peaked at 14.7% in 2022 and fell in each year after, to 6.4% in 2025 and 1.9% in the first nine months of 2026; the EBITDAR margin went from 23.9% to 17.6% between the two nine-month periods. Operating cash flow of $4.3bn in 2025 covered net capital spending of $1.8bn, but not that plus lease payments ($2.09bn), interest paid ($0.31bn) and dividends ($0.22bn): together they leave −⁠0.15bn, before $1.42bn of interest received on the group's cash and investments.
+
+Net debt rose from $5.7bn to $8.3bn: most new aircraft arrive on leases and loans, which add debt rather than spend cash (gross capital spending including leased aircraft was $5.95bn). Net debt was $9.7bn at 30 September 2026, 2.2 times the last twelve months' EBITDA, both on the company's measures.
+
+The 2025 margin is not low by the airline's own history: from 2012 to 2019 it ran from −⁠3.6% (a loss in 2016) to 9.1%. What changed is where the costs sit.
+
+Pay rose to 23.1% of revenue in 2025, the most since at least 2012, as fuel fell to 25.2%
+
+Personnel and fuel expenses as a share of revenue, and the operating margin (revenue less operating expenses, as a share of revenue), per cent, fiscal years 2012 to 2025.
+
+−10%
+0%
+10%
+20%
+30%
+40%
+2012
+2014
+2016
+2018
+2020
+2022
+2025
+Fuel
+25.2%
+Pay
+23.1%
+Margin
+6.4%
+Source: Turkish Airlines, consolidated US$ IFRS financial statements 2014 to 2025 (2012 and 2013 from the 2014 statements). Fetched 19 Dec 2026.
+Download the data (CSV)
+
+Pay was 13.8% to 19.0% of revenue from 2012 to 2019 and 11.6% in 2022; in 2025 it was 23.1%, the highest of the fourteen years from 2012 used here. Fuel's share fell from 35.1% to 25.2% before rising again in 2026.
+
+% of revenue	2022	2025	9M 2025	9M 2026
+Pay	11.6	23.1	23.4	23.3
+Fuel	35.1	25.2	24.9	32.3
+Other costs	38.5	45.3	44.8	42.5
+Net operating margin	14.7	6.4	7.0	1.9
+
+Per cent of revenue; a column can add to 99.9 or 100.1 because each share is rounded. The changes in the chart below are computed from these rounded shares, so pay, fuel and other costs can differ from the margin change by 0.1.
+
+From 2022 to 2025 pay took +11.5 points of revenue and cheaper fuel offset 9.9; in the first nine months of 2026 fuel took +7.4
+
+Change in each cost as a share of revenue, and in the net operating margin, percentage points, computed from the rounded shares in the table above: fiscal 2022 to 2025, and the first nine months of 2025 to those of 2026. A cost share that rises lowers the margin.
+
+2022 to 2025
+9M 2025 to 9M 2026
+
+−10
+0
+10
+20
++11.5
+−0.1
+Pay
+−9.9
++7.4
+Fuel
++6.8
+−2.3
+Other costs
+−8.3
+−5.1
+Net operating margin
+Source: Turkish Airlines, consolidated US$ IFRS financial statements for 2022 and 2025 and interim statements to 30 September 2026 (expenses by nature). Fetched 19 Dec 2026.
+Download the data (CSV)
+
+In the first nine months of 2026 total revenue per seat-kilometre (this page's measure, not the company's unit revenue) rose 15%, from 8.77 to 10.09 US cents, but operating cost per seat-kilometre rose 21%, from 8.15 to 9.90. Pay's share of revenue held steady (23.4% to 23.3%): dollar pay per employee rose +15.1 log points, but revenue per seat-kilometre rose +14.1 and staff per seat-kilometre changed −⁠1.2.
+
+Why pay rose: real pay, staffing and the lira
+
+Pay as a share of revenue is pay per employee in dollars, times staff per seat-kilometre, divided by revenue per seat-kilometre. Pay per employee in dollars (the employer's cost, including social charges) is the lira wage divided by the exchange rate. Putting revenue in real terms too (divided by US prices), the change in pay's share splits exactly into four parts: the lira's real exchange rate against the dollar (Turkish over US consumer prices, divided by lira per dollar), pay in lira after Turkish inflation ("real lira pay"), staff per seat-kilometre, and real revenue per seat-kilometre. Changes are in log points (100 times the natural log of the ratio; 10 log points is about 10.5%), so the parts add up.
+
+Log points	2019 to 2022	2022 to 2025	2019 to 2025
+The lira's real rate against the dollar	−⁠36.7	+22.4	−⁠14.3
+Real lira pay per employee	+24.3	+11.1	+35.4
+Staff per seat-kilometre	−⁠4.9	+22.0	+17.1
+Lower real revenue per seat-kilometre	−⁠12.4	+13.0	+0.6
+Pay as a share of revenue	−⁠29.7	+68.6	+38.9
+
+Log points; parts may differ from the total by 0.1 because each is rounded. Yearly averages of IMF monthly lira-per-dollar rates and consumer prices (for 2025, the eleven months for which the IMF file has a US value); staff are average employees; seat-kilometres from the traffic workbooks. The split between the lira's real rate and real lira pay rests on Turkish consumer prices as the deflator.
+
+Real lira pay rose in both periods, +35.4 log points from 2019 to 2025 (2025 is 142 against 100 in 2019). From 2019 to 2022 the lira's real fall more than hid it in dollars. From 2022 to 2025 the lira recovered 61% of that fall, and most of the real pay rises of both periods reached the airline's dollar costs.
+
+Staffing added about a third of the rise since 2022; 14.2 of its +22.0 came in 2023, when average staff rose 29.4 log points against 15.2 more seat-kilometres. That was the year the group took the staff of THY Destek Hizmetleri, until then employed through a contractor, onto its own payroll (March 2023): part of the "more staff" is probably cost moved from other lines into pay, though the statements do not give their number or pay.
+
+Within the year, real lira pay does not follow the dollar. If staff were paid in dollars, real lira pay would fall one for one when the lira rose in real terms (a slope of −⁠1). The yearly record:
+
+Year	Lira, real	US prices	Real lira pay	Dollar pay
+2013	−⁠0.1	+1.5	+1.3	+2.7
+2014	−⁠7.1	+1.6	−⁠1.9	−⁠7.4
+2015	−⁠14.5	+0.1	+2.6	−⁠11.7
+2016	−⁠4.2	+1.3	+3.9	+0.9
+2017	−⁠10.4	+2.1	−⁠0.7	−⁠9.0
+2018	−⁠15.3	+2.4	+5.3	−⁠7.6
+2019	−⁠3.8	+1.8	+5.2	+3.2
+2020*	−⁠10.8	+1.2	−⁠56.4	−⁠65.9
+2021*	−⁠10.0	+4.6	+25.1	+19.7
+2022*	−⁠15.9	+7.7	+55.6	+47.4
+2023	+3.0	+4.0	+5.5	+12.5
+2024	+10.8	+2.9	+8.2	+21.9
+2025	+8.6	+2.6	−⁠2.6	+8.7
+
+Yearly changes in log points. Dollar pay = lira, real + US prices + real lira pay; a row may differ by 0.1 because each figure is rounded. The 2018 headcount is the restated 33,347 of the 2019 statements (first reported as 33,034), the same latest-statements rule as for operating cash flow. * Pandemic years.
+
+In the ten ordinary years (2013–⁠19 and 2023–⁠25), real lira pay per employee rose 2.7 log points a year on average and barely moved with the lira's real change. The tests, with their limits:
+
+Test	Years	Slope (standard error)	Reading
+Real lira pay on the lira's real change, same year	2013–⁠19, 2023–⁠25	0.05 (0.14; robust 0.22)	Pay held in dollars (−⁠1) ruled out
+The same, December-to-December real rates	2013–⁠19, 2023–⁠25	0.05 (0.13)	The same
+The same, with January indexation to last year's inflation as a control	2013–⁠19, 2023–⁠25	−⁠0.01 (0.23)	A partial dollar link of up to 56% not ruled out
+The same, with 2022	2013–⁠19, 2022–⁠25	−⁠0.65 (0.54)	Pay held in dollars not ruled out
+The same, every year	2013–⁠25	−⁠0.33 (0.81)	Uninformative
+Real lira pay on the previous year's real change, yearly averages	2013–⁠19	−⁠0.39 (0.10)	A catch-up after real falls
+The same, December-to-December	2013–⁠19	−⁠0.03 (0.14)	No catch-up
+
+Least-squares slopes; standard errors in brackets ("robust": heteroskedasticity-consistent, HC3). January indexation: last December-on-December Turkish inflation less this year's average inflation. The last two rows use the previous year's real change.
+
+Every same-year test except the two that put 2022 back in rules out pay held in dollars: on the central estimate all of a real rise in the lira lands on dollar staff costs in the year it happens, and at the low end of the widest interval 44% of it (73% without the control). The 2020 statements record pandemic pay agreements with the unions valid to the end of 2021, and in 2022 real lira pay changed +55.6 log points while the lira's real rate changed −⁠15.9; the claim rests on treating those years as exceptional.
+
+A subtler rule, lira pay reset each January by the previous year's fall of the lira against the dollar, would pass a slope test, but not its levels: it predicts +14.3 for 2016, +13.9 for 2019, +19.5 for 2023 and −⁠10.0 for 2024 against the table's +3.9, +5.2, +5.5 and +8.2, and its root-mean-square miss is 8.7 log points a year against 3.4 for a constant 2.7 a year.
+
+The hypothesis here: pay rounds at Turkish Airlines are set against Turkish inflation, through collective agreements and adjustments during the year, not against the exchange rate. The company's own account fits: in 2026 it described a "mid-year inflation adjustment" to salaries, and salary adjustments for the second half that followed higher-than-expected inflation. A pay bill set that way makes the airline's dollar costs a bet on the lira's real value.
+
+In the first nine months of 2026, which no fit used, the lira rose 7.2 in real terms (Turkish prices +27.3, US prices +3.3, lira per dollar +16.8); real lira pay per employee rose 4.6, where pay held in dollars would have given −⁠10.5.
+
+What this page does not settle. Why real pay rose 35.4 log points from 2019 to 2025 is open. Measured with yearly averages, real lira pay before 2020 rose the year after real falls of the lira; measured December to December, that link vanishes, so the page does not rely on it. The 2020–⁠22 catch-up, profit-sharing and a general rise in Turkish real pay after 2022 all fit, and the page has no economy-wide wage series to test the last.
+
+The THY Destek transfer cuts the other way in the split above: if those staff earn less than the average, it raised staff per seat-kilometre and held down real pay per employee in 2023, so it overstates staffing and understates real pay. From 2023 to 2025, after the transfer, the lira's real rise gave +19.4 of pay's +39.4 rise in share.
+
+Position against competitors
+
+Since 2019 Turkish Airlines has grown faster than any of the five large network airlines its investor presentation compares it with, and its unit costs excluding fuel are still the lowest of the six.
+
+On the company's own comparison, its unit cost excluding fuel rose 38% from 2019, within the peers' 25% to 53%, and is still the lowest
+
+Operating cost excluding fuel per available seat-kilometre, US cents: 2019 and the twelve months to September 2026 (IAG and Air France-KLM: to June 2026). Compiled by Turkish Airlines from the airlines' reports; not recomputed here.
+
+2019
+Latest 12 months
+
+0
+5
+10
+15
+4.7
+6.5
+Turkish Airlines
+(+38%)
+5.4
+7.3
+IAG (+35%)
+6.5
+8.2
+United (+26%)
+6.9
+8.6
+AF-KLM (+25%)
+7.2
+11.0
+Delta (+53%)
+9.5
+12.1
+Lufthansa Group
+(+27%)
+Source: Turkish Airlines, investor presentation 3Q 2026, slide 16. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+On that comparison, compiled by the company, its cost per seat-kilometre excluding fuel rose from 4.7 US cents in 2019 to 6.5 in the twelve months to September 2026, up 38%, inside the others' range of 25% to 53%. It did so while flying 50% more seat-kilometres than in 2019, with 69% more staff on the slide's count; growth on that scale should spread fixed costs and lower unit costs, so matching the others' rise is weaker than it looks. The others pay mostly in dollars, euros and pounds; the slide cannot say how much of each rise is currency.
+
+What could break it
+The lira. In the first nine months of 2026, 33.9% of the group's expenses were in lira (about $7.1bn) against 10.7% of revenue (about $2.3bn), on the company's own split: a net short position of about $4.8bn over nine months. Its profit bridge shows a charge of $425m in those nine months for what it calls the inflation-currency difference, and the chairman said inflation also raised the cost of ground handling, maintenance and catering, which sit outside pay. If all lira costs behaved like pay, a 10% real rise in the lira would cost about $0.48bn over nine months, net of lira revenue.
+The lira, in pay. Pay alone: a 10% real rise adds about 10% to dollar pay per employee in the year, at most $556m at 2025's pay bill (2.3 points of revenue), since staff abroad are paid locally. The treasury holds the other side once: a 10% rise of the lira against the dollar adds $548m to pre-tax profit through its net lira assets at the end of 2025 (note 34), a revaluation rather than a yearly flow. The company expects inflation and the lira's fall to run in parallel in 2027, which would leave the real rate about flat.
+Fuel. Fuel was 32.3% of revenue in the first nine months of 2026, against 24.9% a year earlier. The company said market prices were 54% higher in the third quarter and that it was about 50% hedged for 2026 and 15% to 20% for 2027 (the presentation shows 12% for 2027); it expects an EBITDAR margin of 5% to 10% in the fourth quarter (the chief financial officer; the chairman later said around 6% to 10%).
+Its own pay measures. The chairman said early retirement, changes to working hours and overtime pay, and a new crew pay schedule should improve the cost base by around $300m from 2027, about 5.4% of the 2025 pay bill; a wider efficiency programme is expected to bring $300m to $350m a year in 2027 and 2028.
+Debt and deliveries. Most new aircraft arrive on leases and loans. Net debt at the end of 2025 depends on the definition: $15.5bn in the statements' own capital note (borrowings and leases less cash and time deposits; $9.9bn a year earlier), $11.5bn from the presentation's balance sheet (lease obligations $14.9bn and bank borrowings $2.9bn less $6.3bn of cash and short-term investments), and $8.3bn in the company's workbook, which also deducts financial investments, short-term pre-delivery payment receivables and restricted cash. Against the workbook's 2025 EBITDA of $5.06bn (it shows the same figure for 2024), the statements' measure is 3.1 times, the workbook's 1.6.
+War and routes. It suspended flights to 11 countries in the Middle East in 2026; capacity to the region was down close to 30% in the nine months.
+The view
+
+Turkish Airlines' low costs rested in part on a currency that kept getting cheaper in real terms, while the lira pay of its staff tracked Turkish prices. From 2019 to 2022 its staff's real pay rose sharply and the lira's real fall absorbed it; since 2022 the lira has recovered part of that fall, and most of the real rises have reached the airline's dollar costs. Together with a larger payroll per seat, partly from bringing contracted staff in-house, it took pay from about an eighth of revenue to close to a quarter. Cheaper fuel hid it until 2025; in 2026 fuel cost per seat-kilometre rose faster than revenue per seat-kilometre.
+
+The split of pay's rise into the lira, real pay and staffing is arithmetic, not a finding about causes. What the data establish is the first-year rule: the lira decides when real pay rises reach dollar costs. Why real pay rose so much after 2019 is not settled.
+
+The test
+
+The claim is a standing rule, checkable in each year's annual statements (published about three months after the year ends). Each year, take personnel expenses per average employee in dollars, convert them to real lira pay with the IMF's lira-per-dollar rate and Turkish consumer prices, add the year's change to the table above, and refit the same-year slope, with and without the indexation control. If its 95% interval lies wholly below −⁠0.5, less than half of a real rise reaches dollar staff costs in the year, and the claim fails. With ten years the intervals run from −⁠0.27 to 0.37 and from −⁠0.56 to 0.53.
+
+One year with a large real move can shift the slope a lot. The first reading is 2026 (statements due about March 2027): in the first nine months the lira rose 7.2 in real terms and real lira pay rose 4.6, which points the other way. The company expects a flat real rate in 2027, which would say little.
+
+Sources
+Turkish Airlines, consolidated financial statements in US dollars (IFRS), years ended 31 December 2014 to 2025, and interim statements to 30 September 2026: financial results. Expenses by nature, revenue, average employees, cash flow, the 2020 going-concern note, the 2023 note on THY Destek, note 34 (currency sensitivity).
+Turkish Airlines, historical financials summary workbook 2022 to 3Q 2026, traffic workbooks 2022 to November 2026, investor presentation and earnings call transcript for 3Q 2026: presentations, traffic.
+IMF, exchange rates (lira per US dollar, monthly average) and consumer price indices for Türkiye and the United States: IMF data.
+Borsa Istanbul, equity market daily bulletin, 18 December 2026: daily bulletins; Central Bank of the Republic of Türkiye, indicative exchange rates of 18 December 2026: rates.
+Data and method: data for this piece.
+Revision history
+19 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why has Turkish Airlines' margin fallen since 2022?
+How does the lira affect Turkish Airlines' costs?
+Recently revised
+Why did food prices stay high after energy prices fell?
+19 December, data to November 2026; 36 models of the commodity share; pay and core prices as yardsticks; pass-through labelled in log points
+Who paid for the euro area’s rate rises: borrowers, savers or banks?
+18 December, first published
+Do remittances cushion a country when its currency falls?
+18 December, first published
+Data for this company
+Revenue, fuel, pay and staff, 2012 to 2025
+From the company's US$ statements, CSV
+Yearly changes: real rate, US prices, real lira pay, dollar pay
+2013 to 2025, CSV
+All 26 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Paired bar chart of the contributions to the change in pay's share of Turkish Airlines' revenue, 2019 to 2022 and 2022 to 2025: the lira's real rate, real lira pay, staff per seat-kilometre and lower real revenue per seat-kilometre, with the total. 2019 to 2022: The lira's real rate against the dollar −36.7; Real lira pay per employee +24.3; Staff per seat-kilometre −4.9; Lower real revenue per seat-kilometre −12.4; Pay as a share of revenue −29.7. 2022 to 2025: The lira's real rate against the dollar +22.4; Real lira pay per employee +11.1; Staff per seat-kilometre +22.0; Lower real revenue per seat-kilometre +13.0; Pay as a share of revenue +68.6.
+Line chart of pay, fuel and the operating margin as shares of Turkish Airlines' revenue, 2012 to 2025. Pay is between 13.8% and 19.0% in 2012 to 2019, 11.6% in 2022 and 23.1% in 2025. Fuel is 35.1% in 2022 and 25.2% in 2025. The margin is 14.7% in 2022 and 6.4% in 2025. Pay: 16.7% in 2012, 23.1% in 2025; lowest 11.6% in 2022, highest 23.1% in 2025. Fuel: 35.1% in 2012, 25.2% in 2025; lowest 24.3% in 2020, highest 35.1% in 2012 and 2022. Margin: 7.5% in 2012, 6.4% in 2025; lowest −7.9% in 2020, highest 14.7% in 2022.
+Bar chart of changes in cost shares of revenue. From 2022 to 2025: pay +11.5 points, fuel −9.9, other costs +6.8, operating margin −8.3. From the first nine months of 2025 to those of 2026: pay −0.1, fuel +7.4, other costs −2.3, margin −5.1. 2022 to 2025: Pay +11.5; Fuel −9.9; Other costs +6.8; Net operating margin −8.3. 9M 2025 to 9M 2026: Pay −0.1; Fuel +7.4; Other costs −2.3; Net operating margin −5.1.
+Bar chart of ex-fuel cost per seat-kilometre in US cents, 2019 and latest twelve months: Turkish Airlines 4.7 and 6.5; IAG 5.4 and 7.3; United 6.5 and 8.2; Air France-KLM 6.9 and 8.6; Delta 7.2 and 11.0; Lufthansa Group 9.5 and 12.1. 2019: Turkish Airlines (+38%) 4.7; IAG (+35%) 5.4; United (+26%) 6.5; AF-KLM (+25%) 6.9; Delta (+53%) 7.2; Lufthansa Group (+27%) 9.5. Latest 12 months: Turkish Airlines (+38%) 6.5; IAG (+35%) 7.3; United (+26%) 8.2; AF-KLM (+25%) 8.6; Delta (+53%) 11.0; Lufthansa Group (+27%) 12.1.

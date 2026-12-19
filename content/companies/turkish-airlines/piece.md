@@ -1,16 +1,16 @@
 ---
-title: Turkish Airlines: real pay rises and more staff, hidden by a cheap lira until 2022, took pay to 23.1% of revenue
+title: Turkish Airlines: real pay rises, hidden by a cheap lira until 2022, and more staff since took pay to 23.1% of revenue
 short_title: Turkish Airlines
 topic: Airlines
-standfirst: Turkish Airlines earns mostly in foreign currencies and pays most of its staff in lira. Within the year their lira pay follows Turkish prices, not the dollar, so the lira's real value decides when real pay rises show up in dollars. From 2019 to 2022 a falling lira hid large real rises; as it recovered, pay went from 11.6% of revenue in 2022 (15.6% in 2019) to 23.1% in 2025.
-summary: Türkiye's flag carrier, built around connecting flights through Istanbul. Real pay rises and more staff, hidden by a falling lira until 2022, took pay from {{v:pers_2022}}% of revenue to {{v:pers_2025}}% as the lira recovered.
-description: Turkish Airlines from its own US dollar statements: what it sells, five years of figures, and why pay went from {{v:pers_2022}}% to {{v:pers_2025}}% of revenue in 2022–25: real pay rises and more staff, and lira pay that ignores the exchange rate within the year, so a falling lira hid them until 2022. With the lagged response, rivals, debt on three definitions, peers and a standing test.
-claim: Within the year Turkish Airlines' lira pay follows Turkish prices, not the dollar, so its staff's real pay rises reach its dollar costs whenever the lira holds its real value; since 2022, as the lira recovered, pay went from 11.6% to 23.1% of revenue.
-evidence: Over ten ordinary years real lira pay per employee moved **{{v:real_b}}** per point of real change in the lira that year (standard error {{v:real_se}}); pay held in dollars gives −1. From 2019 to 2025 real lira pay added **{{v:q3_real}} log points** to pay's share, staffing {{v:q3_staff}} and the lira, net, {{v:q3_fx}}.
-objection: Over two years the lira matters: about {{v:j_rev_pct}}% of a real move is reversed in real pay the next year, and with 2022 in the fit, pay held in dollars cannot be ruled out.
-reply: Fair. The claim treats 2020–22 as exceptional, and about {{v:j_keep_pct}}% of a real move still stays in dollar costs a year on.
-disproof: The claim fails if, after a real rise in the lira of {{v:t6_need}} log points or more, real lira pay per employee falls half way to pay held in dollars (2026 line: **{{v:t6_line}}**; nine months: {{v:d9_real}}).
-disproof_short: After a real rise in the lira of {{v:t6_need}} log points or more, real lira pay per employee falling half way to pay held in dollars (2026 line: {{v:t6_line}} log points).
+standfirst: Turkish Airlines earns mostly in foreign currencies and pays most of its staff in lira. Their lira pay does not follow the dollar within the year, so the lira's real value decides when real pay rises show up in dollars. From 2019 to 2022 a falling lira hid large real rises; as it recovered, and as staff numbers grew, pay went from 11.6% of revenue in 2022 (15.6% in 2019) to 23.1% in 2025.
+summary: Türkiye's flag carrier, built around connecting flights through Istanbul. Real pay rises hidden by a falling lira until 2022, and more staff since, took pay from {{v:pers_2022}}% of revenue to {{v:pers_2025}}% as the lira recovered.
+description: Turkish Airlines from its own US dollar statements: what it sells, five years of figures, and why pay went from {{v:pers_2022}}% to {{v:pers_2025}}% of revenue in 2022–25: lira pay that does not follow the dollar within the year, real pay rises that a falling lira hid until 2022, and more staff. With the tests and their limits, debt on three definitions, peers and a standing test.
+claim: Within the year Turkish Airlines' lira pay does not follow the dollar, so most of a real rise in the lira passes into its dollar staff costs; since 2022 that has put its staff's real pay rises into its costs.
+evidence: Over ten ordinary years real lira pay per employee moved **{{v:real_b}}** per point of the lira's real change that year (standard error {{v:real_se}}), where pay held in dollars gives −1. From 2019 to 2025 real lira pay added **{{v:q3_real}} log points** to pay's share of revenue.
+objection: Ten years cannot rule out a partial dollar link of up to {{v:ix_c_link_max}}%, and with 2022 in the fit, pay held in dollars cannot be ruled out.
+reply: Fair. The claim needs 2020–22 treated as exceptional: pandemic pay agreements, then a catch-up.
+disproof: The claim fails if, refitted with each new year's accounts, with and without the indexation control, the slope's 95% interval lies wholly below **−0.5**: less than half of a real rise in the lira reaching dollar staff costs within the year.
+disproof_short: Refitted with each new year's accounts, the slope of real lira pay on the lira's real change lying wholly below −0.5 (95% interval).
 questions: Why has Turkish Airlines' margin fallen since 2022? | How does the lira affect Turkish Airlines' costs?
 status: draft
 published: 2026-12-19
@@ -31,19 +31,21 @@ In 2025 passengers brought in {{v:mix_passenger}}% of its ${{v:rev_2025}}bn of r
 
 ^ US$ million, fiscal 2025, passenger and cargo revenue by region, from the company's historical-financials workbook (note 19). The company recalculated the regional split for 2025 and 2026, so earlier years are not comparable. Shares computed here.
 
-Operating expenses (cost of sales, marketing and administration) were ${{v:opex_2025}}bn in 2025; fuel was {{v:fuel_2025}}% of revenue and pay {{v:pers_2025}}%, the two largest lines. This page's margin is revenue less those expenses, which the company calls net operating profit. Its IFRS operating profit before investment activities is higher: it adds other operating income (${{v:other_op_inc_2025}}bn in 2025, ${{v:mfr_credits_2025}}bn of it credits from aircraft and engine makers) less other operating expenses. Both leave out investment income (${{v:inv_income_2025}}bn in 2025, mostly interest on the group's cash).
+Operating expenses (cost of sales, marketing and administration) were ${{v:opex_2025}}bn in 2025; fuel was {{v:fuel_2025}}% of revenue and pay {{v:pers_2025}}%, the two largest lines. This page's margin is revenue less those expenses, which the company calls net operating profit. Its IFRS operating profit before investment activities is higher: it adds other operating income (${{v:other_op_inc_2025}}bn in 2025, ${{v:mfr_credits_2025}}bn of it credits from aircraft and engine makers) less other operating expenses. Both leave out investment income (${{v:inv_income_2025}}bn in 2025, mostly interest on financial investments).
 
 ## Five years of financials
 
 {{v:table_financials}}
 
-^ US$ million, fiscal years ending 31 December, IFRS. Each year's revenue and costs from its own statements; operating profit before investment activities for 2021 from the 2022 statements; operating cash flow from the latest statements reporting each year (2024 was restated from {{v:ocf24_first}} to {{v:ocf24_latest}} in the 2025 statements); EBITDAR, net capital spending and net debt are the company's own measures from its historical-financials workbook. Margins computed here. 2023 profit includes deferred tax income of ${{v:deftax_2023}}bn, after a one-off gain of ${{v:inflation_tax_2023}}bn from the inflation adjustment of tax values.
+^ US$ million, fiscal years ending 31 December, IFRS. Each year's revenue and costs from its own statements; operating profit before investment activities for 2021 from the 2022 statements; operating cash flow from the latest statements reporting each year (2024 was restated from {{v:ocf24_first}} to {{v:ocf24_latest}} in the 2025 statements); EBITDAR, net capital spending and net debt are the company's own measures from its historical-financials workbook. Margins computed here. 2023 profit includes deferred tax income of ${{v:deftax_2023}}bn, which contains a one-off gain of ${{v:inflation_tax_2023}}bn from the inflation adjustment of tax values.
 
 {{v:table_nine}}
 
 ^ First nine months of each year, from the interim statements to 30 September 2026 and the historical-financials workbook.
 
-The net operating margin peaked at {{v:margin_2022}}% in 2022 and fell in each year after, to {{v:margin_2025}}% in 2025 and {{v:margin_9m26}}% in the first nine months of 2026; the EBITDAR margin went from {{v:ebitdar_m_9m25}}% to {{v:ebitdar_m_9m26}}% between the two nine-month periods. Operating cash flow of ${{v:ocf_2025}}bn in 2025 covered net capital spending of ${{v:capex_net_2025}}bn, yet net debt rose from ${{v:nd_2024}}bn to ${{v:nd_2025}}bn: most new aircraft arrive on leases and loans, which add debt rather than spend cash (gross capital spending including leased aircraft was ${{v:gcapex_2025}}bn). Net debt was ${{v:nd_9m26}}bn at 30 September 2026, {{v:nd_ebitda_9m26}} times the last twelve months' EBITDA, both on the company's measures.
+The net operating margin peaked at {{v:margin_2022}}% in 2022 and fell in each year after, to {{v:margin_2025}}% in 2025 and {{v:margin_9m26}}% in the first nine months of 2026; the EBITDAR margin went from {{v:ebitdar_m_9m25}}% to {{v:ebitdar_m_9m26}}% between the two nine-month periods. Operating cash flow of ${{v:ocf_2025}}bn in 2025 covered net capital spending of ${{v:capex_net_2025}}bn, but not that plus lease payments (${{v:lease_pay_bn}}bn), interest paid (${{v:int_paid_bn}}bn) and dividends (${{v:div_bn}}bn): together they leave {{v:cf_after_bn}}bn, before ${{v:int_rec_bn}}bn of interest received on the group's cash and investments.
+
+Net debt rose from ${{v:nd_2024}}bn to ${{v:nd_2025}}bn: most new aircraft arrive on leases and loans, which add debt rather than spend cash (gross capital spending including leased aircraft was ${{v:gcapex_2025}}bn). Net debt was ${{v:nd_9m26}}bn at 30 September 2026, {{v:nd_ebitda_9m26}} times the last twelve months' EBITDA, both on the company's measures.
 
 The 2025 margin is not low by the airline's own history: from 2012 to 2019 it ran from {{v:marg_pre_min}}% (a loss in {{v:marg_pre_min_year}}) to {{v:marg_pre_max}}%. What changed is where the costs sit.
 
@@ -71,39 +73,29 @@ Real lira pay rose in both periods, {{v:q3_real}} log points from 2019 to 2025 (
 
 Staffing added about a third of the rise since 2022; {{v:spk_23_n}} of its {{v:q_staff}} came in 2023, when average staff rose {{v:emp_lp_23}} log points against {{v:ask_lp_23}} more seat-kilometres. That was the year the group took the staff of THY Destek Hizmetleri, until then employed through a contractor, onto its own payroll (March 2023): part of the "more staff" is probably cost moved from other lines into pay, though the statements do not give their number or pay.
 
-**Within the year, real lira pay ignores the currency.** If staff were paid in dollars, real lira pay would fall one for one when the lira rose in real terms (a slope of −1). It does not:
+**Within the year, real lira pay does not follow the dollar.** If staff were paid in dollars, real lira pay would fall one for one when the lira rose in real terms (a slope of −1). The yearly record:
 
 {{v:table_rule}}
 
-^ Yearly changes in log points. Dollar pay = lira, real + US prices + real lira pay; a row may differ by 0.1 because each figure is rounded. The 2018 headcount is the restated {{v:restated_2018}} of the 2019 statements (first reported as {{v:first_2018}}), the same latest-statements rule as for operating cash flow. * Pandemic years, left out of the fits; with them the slope is meaningless (see the lag below).
+^ Yearly changes in log points. Dollar pay = lira, real + US prices + real lira pay; a row may differ by 0.1 because each figure is rounded. The 2018 headcount is the restated {{v:restated_2018}} of the 2019 statements (first reported as {{v:first_2018}}), the same latest-statements rule as for operating cash flow. * Pandemic years.
 
-In the ten ordinary years (2013–19 and 2023–25), real lira pay per employee rose {{v:real_mean_n}} log points a year on average, and its slope on the same year's real change was {{v:real_b}} (standard error {{v:real_se}}; 95% interval {{v:real_ci_lo}} to {{v:real_ci_hi}}). Pay held in dollars is ruled out, and so is any offset towards dollar pay larger than about {{v:dollar_link_max_pct}}%.
+In the ten ordinary years (2013–19 and 2023–25), real lira pay per employee rose {{v:real_mean_n}} log points a year on average and barely moved with the lira's real change. The tests, with their limits:
 
-That holds only with 2020–22 left out: add 2022 and the slope is {{v:s_w22}} ({{v:s_w22_se}}); with all thirteen years, {{v:s_all}} ({{v:s_all_se}}), and −1 is inside both intervals. The 2020 statements record pandemic pay agreements with the unions valid to the end of 2021, and 2022 is the catch-up that followed; the claim rests on treating those years as exceptional.
+{{v:table_tests}}
 
-A subtler rule, lira pay reset each January by the previous year's fall of the lira against the dollar, would pass that slope test, but not its levels: it predicts {{v:ld_2016}} for 2016, {{v:ld_2019}} for 2019, {{v:ld_2023}} for 2023 and {{v:ld_2024}} for 2024 against the table's {{v:dreal_2016}}, {{v:dreal_2019}}, {{v:dreal_2023}} and {{v:dreal_2024}}, and its root-mean-square miss is {{v:ld_rmse}} log points a year against {{v:nr_rmse}} for no response at all (average misses {{v:ld_mae}} and {{v:nr_mae}}).
+^ Least-squares slopes; standard errors in brackets ("robust": heteroskedasticity-consistent, HC3). January indexation: last December-on-December Turkish inflation less this year's average inflation. The last two rows use the previous year's real change.
 
-In the first nine months of 2026, which no fit used, the lira rose {{v:d9_rer_n}} in real terms (Turkish prices +{{v:cpi_tr_9m}}, US prices {{v:d9_us}}, lira per dollar +{{v:fx_9m}}); real lira pay per employee rose {{v:d9_real_n}}, where pay held in dollars would have given {{v:d9_rival}} and the January-reset rule {{v:ld_m2026}}.
+Every same-year test except the two that put 2022 back in rules out pay held in dollars: on the central estimate all of a real rise in the lira lands on dollar staff costs in the year it happens, and at the low end of the widest interval {{v:ix_c_pass_lo}}% of it ({{v:plain_pass_lo}}% without the control). The 2020 statements record pandemic pay agreements with the unions valid to the end of 2021, and in 2022 real lira pay changed {{v:dreal_2022}} log points while the lira's real rate changed {{v:drer_2022}}; the claim rests on treating those years as exceptional.
 
-**Over more than a year: a catch-up after falls, no clawback yet after rises.** Before 2020 the currency mattered with a lag: against the previous year's real change, real lira pay's slope in 2013–19 is {{v:p_b}} ({{v:p_se}}), with a constant of {{v:p_a}}. After a 10-point real fall the pattern gives {{v:p_10}} the next year. The three largest rises in real lira pay, in 2016, 2018 and 2019, followed the three steepest real falls. Every lag in that sample is a fall, so it says nothing about rises.
+A subtler rule, lira pay reset each January by the previous year's fall of the lira against the dollar, would pass a slope test, but not its levels: it predicts {{v:ld_2016}} for 2016, {{v:ld_2019}} for 2019, {{v:ld_2023}} for 2023 and {{v:ld_2024}} for 2024 against the table's {{v:dreal_2016}}, {{v:dreal_2019}}, {{v:dreal_2023}} and {{v:dreal_2024}}, and its root-mean-square miss is {{v:ld_rmse}} log points a year against {{v:nr_rmse}} for a constant {{v:real_mean_n}} a year.
 
-On the ten ordinary years, with this year's and last year's change together, the slopes are {{v:j_same}} ({{v:j_same_se}}) and {{v:j_lag}} ({{v:j_lag_se}}): about {{v:j_rev_pct}}% of a real move is reversed the next year, in either direction if the response is symmetric. The chart and table below apply the 2013–19 pattern to the years it did not see.
+> The hypothesis here: pay rounds at Turkish Airlines are set against Turkish inflation, through collective agreements and adjustments during the year, not against the exchange rate. The company's own account fits: in 2026 it described a "mid-year inflation adjustment" to salaries, and salary adjustments for the second half that followed higher-than-expected inflation. A pay bill set that way makes the airline's dollar costs a bet on the lira's real value.
 
-{{chart:lag}}
+In the first nine months of 2026, which no fit used, the lira rose {{v:d9_rer_n}} in real terms (Turkish prices +{{v:cpi_tr_9m}}, US prices {{v:d9_us}}, lira per dollar +{{v:fx_9m}}); real lira pay per employee rose {{v:d9_real_n}}, where pay held in dollars would have given {{v:d9_rival}}.
 
-{{v:table_out}}
+**What this page does not settle.** Why real pay rose {{v:q3_real_n}} log points from 2019 to 2025 is open. Measured with yearly averages, real lira pay before 2020 rose the year after real falls of the lira; measured December to December, that link vanishes, so the page does not rely on it. The 2020–22 catch-up, profit-sharing and a general rise in Turkish real pay after 2022 all fit, and the page has no economy-wide wage series to test the last.
 
-^ Log points. Pattern: {{v:p_a}} plus {{v:p_b}} times the lira's real change the year before, fitted on 2013–19, computed from the figures as printed. 9M 2026 uses the full-year 2025 change; the nine-month change to September 2025 ({{v:d9R25}}) gives {{v:o_p_m2026_9m}}. * Pandemic years.
-
-The pattern fits 2023, after 2022's real fall. After the real rises it misses upward each time; the three changes from 2024 to September 2026 add to {{v:act_sum}} against {{v:pred_sum}}. Most of that is 2024; 2025's fall of {{v:o_a_2025}} was a partial clawback. In 2020–22 real lira pay rose {{v:pand_act_n}} against the pattern's {{v:pand_pred}}, a catch-up this page does not explain.
-
-Why there has been no clawback is an open question. Three explanations fit:
-
-- **Indexation to past inflation.** The company described a "mid-year inflation adjustment" in 2026, with salary adjustments following higher-than-expected inflation. A January rise matching the previous December's inflation is not distinguishable from zero in 2013–19 (slope {{v:ix_only}}, standard error {{v:ix_only_se}}), and with it in the fit the lag slope stays at {{v:ix_lag}} ({{v:ix_lag_se}}). Mid-year adjustments, which the data cannot date, are not tested.
-- **Profit-sharing.** Real lira pay on last year's net operating margin gives a slope of {{v:ps_b}} ({{v:ps_se}}) in 2013–19, not distinguishable from zero, yet it predicts {{v:ps_sum}} for 2024, 2025 and the whole of 2026 against {{v:act_sum}} for 2024, 2025 and the first nine months of 2026.
-- **A ratchet** (the hypothesis this page favours): staff whose skills sell abroad (pilots, engineers) are brought back up after a real fall, and nothing forces real pay down after a rise.
-
-With separate slopes for lagged falls and rises over the ten years, the two are {{v:split_fall}} ({{v:split_fall_se}}) and {{v:split_rise}} ({{v:split_rise_se}}). The rise slope rests on two years, 2024 and 2025, so these explanations cannot yet be told apart, or told from a general rise in Turkish real pay after 2022, which this page has no data to test.
+The THY Destek transfer cuts the other way in the split above: if those staff earn less than the average, it raised staff per seat-kilometre and held down real pay per employee in 2023, so it overstates staffing and understates real pay. From 2023 to 2025, after the transfer, the lira's real rise gave {{v:q23_fx}} of pay's {{v:q23_tot}} rise in share.
 
 ## Position against competitors
 
@@ -124,15 +116,15 @@ On that comparison, compiled by the company, its cost per seat-kilometre excludi
 
 ## The view
 
-Turkish Airlines' low costs rested in part on a currency that kept getting cheaper in real terms, while the lira pay of its staff tracked Turkish prices. From 2019 to 2022 its staff's real pay rose sharply and the lira's real fall absorbed it; since 2022 the lira has recovered part of that fall, and the same pay rule has turned the real rises into dollar costs. Together with a larger payroll per seat, partly from bringing contracted staff in-house, it took pay from about an eighth of revenue to close to a quarter. Cheaper fuel hid it until 2025; in 2026 fuel cost per seat-kilometre rose faster than revenue per seat-kilometre.
+Turkish Airlines' low costs rested in part on a currency that kept getting cheaper in real terms, while the lira pay of its staff tracked Turkish prices. From 2019 to 2022 its staff's real pay rose sharply and the lira's real fall absorbed it; since 2022 the lira has recovered part of that fall, and most of the real rises have reached the airline's dollar costs. Together with a larger payroll per seat, partly from bringing contracted staff in-house, it took pay from about an eighth of revenue to close to a quarter. Cheaper fuel hid it until 2025; in 2026 fuel cost per seat-kilometre rose faster than revenue per seat-kilometre.
 
-What the data establish is the first-year rule: the lira decides when real pay rises reach dollar costs. Why real pay rose so much after 2019, and why the pre-2020 catch-up has not run in reverse, is not settled; this page's preferred answer (a ratchet) is one of three that fit.
+The split of pay's rise into the lira, real pay and staffing is arithmetic, not a finding about causes. What the data establish is the first-year rule: the lira decides when real pay rises reach dollar costs. Why real pay rose so much after 2019 is not settled.
 
 ## The test
 
-The claim is a standing rule, checkable in each year's annual statements (published about three months after the year ends). Take personnel expenses per average employee in dollars, convert them to real lira pay with the IMF's lira-per-dollar rate and Turkish consumer prices, and take the change on the year before. The claim's forecast is the ten-year fit: {{v:j_a}} plus {{v:j_same}} times this year's real change of the lira, plus {{v:j_lag}} times last year's. Pay held in dollars forecasts minus this year's real change, less US inflation. The claim fails if real lira pay lands beyond the half-way line between the two.
+The claim is a standing rule, checkable in each year's annual statements (published about three months after the year ends). Each year, take personnel expenses per average employee in dollars, convert them to real lira pay with the IMF's lira-per-dollar rate and Turkish consumer prices, add the year's change to the table above, and refit the same-year slope, with and without the indexation control. If its 95% interval lies wholly below −0.5, less than half of a real rise reaches dollar staff costs in the year, and the claim fails. With ten years the intervals run from {{v:real_ci_lo}} to {{v:real_ci_hi}} and from {{v:ix_c_lo}} to {{v:ix_c_hi}}.
 
-The rule only bites after real rises. After a fall the two forecasts nearly merge, because pay held in dollars then predicts a real gain. With the fit's yearly error ({{v:j_sd}} log points) and US inflation of about 3%, each forecast sits two errors from the line only when the lira rises about {{v:t6_need}} log points or more in real terms, two years running. 2026 falls just short: on the nine months' figures the claim forecasts {{v:t6_claim}}, pay held in dollars {{v:d9_rival}}, the line is {{v:t6_line}} and the outturn so far {{v:d9_real}}. It is a check rather than a test, and the company expects a flat real rate in 2027.
+One year with a large real move can shift the slope a lot. The first reading is 2026 (statements due about March 2027): in the first nine months the lira rose {{v:d9_rer_n}} in real terms and real lira pay rose {{v:d9_real_n}}, which points the other way. The company expects a flat real rate in 2027, which would say little.
 
 ## Sources
 

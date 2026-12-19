@@ -380,3 +380,25 @@ with open(os.path.join(OUT, "raw_net_debt_statements.csv"), "w", newline="") as 
         w.writerow([d, x, "total debts (bank borrowings and other financial liabilities) plus lease liabilities, less cash, cash equivalents and time deposits over three months",
                     "final-31_12_2025-usd-ifrs-rapor_mzasiz.pdf, note on capital risk management"])
 print("statements net debt", nd25, nd24)
+
+# ---- 2025 financing items from the statement of cash flows (2025 statements)
+L = text("final-31_12_2025-usd-ifrs-rapor_mzasiz.pdf")
+cf0 = next(i for i, l in enumerate(L) if l.startswith("Net Cash From Operating Activities"))
+want = {"Payments of Lease Liabilities": "lease_payments", "Dividend Paid to Shareholders": "dividends_paid", "Interest Paid": "interest_paid",
+        "Interest Received": "interest_received"}
+got = {}
+for l in L[cf0:cf0 + 40]:
+    for lab, key in want.items():
+        if l.strip().startswith(lab):
+            toks = [t for t in l.split(lab, 1)[1].split() if re.fullmatch(r"\(?[\d][\d,]*\)?|-", t)]
+            n = 0 if toks[-2] == "-" else num(toks[-2])  # 2025 column (the last two are 2025, 2024)
+            got.setdefault(key, []).append(n)
+assert got["lease_payments"] == [-2087] and got["dividends_paid"] == [-223] and got["interest_paid"] == [-306] and got["interest_received"] == [886, 529], got
+with open(os.path.join(OUT, "raw_cash_flow_2025_items.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["item", "usd_m_2025", "source"])
+    for key, vals in got.items():
+        for j, x in enumerate(vals):
+            w.writerow([key + ("" if len(vals) == 1 else ("_investing" if j == 0 else "_financing")), x,
+                        "final-31_12_2025-usd-ifrs-rapor_mzasiz.pdf, consolidated statement of cash flows"])
+print("cash flow items", got)

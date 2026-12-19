@@ -695,8 +695,12 @@ put("j_keep_pct", 100 * (1 + r(j2, 2)), 0)
 # rival: lira pay reset each January by last year's rise in lira per dollar (dollar pay at last year's rate); real change = dE(t-1) - inflation(t)
 def dE(y, months=range(1, 13)):
     return lg(mavg("try_per_usd_avg", y, months)[0], mavg("try_per_usd_avg", y - 1, months)[0])
-lagd = {y: dE(y - 1) - pi_tr(y) for y in fit_years}
-lagd["9M 2026"] = lg(mavg("try_per_usd_avg", 2025, common(2025))[0], mavg("try_per_usd_avg", 2024, common(2024))[0]) - pi_tr(2026, range(1, 10))
+def dE_c(y):  # lira per dollar over the months common to all three series, as everywhere on the page
+    return lg(mavg("try_per_usd_avg", y, common(y))[0], mavg("try_per_usd_avg", y - 1, common(y - 1))[0])
+def pi_c(y):
+    return lg(mavg("cpi_turkey", y, common(y))[0], mavg("cpi_turkey", y - 1, common(y - 1))[0])
+lagd = {y: dE_c(y - 1) - pi_c(y) for y in fit_years}
+lagd["9M 2026"] = dE_c(2025) - pi_tr(2026, range(1, 10))
 for k in (2016, 2019, 2023, 2024, "9M 2026"):
     put(f"ld_{str(k).replace('9M ', 'm')}", lagd[k], 1, True)
 put("ld_rmse", math.sqrt(st.mean((dreal[y] - lagd[y]) ** 2 for y in fit_years)), 1)
@@ -764,7 +768,7 @@ v["icd_9m"] = s(FACT["inflation_currency_difference_9m2026_usd_m"], 0); v["icd_9
 v["restated_2018"] = f"{RESTATED_EMP[2018][1]:,}"; v["first_2018"] = f"{RESTATED_EMP[2018][0]:,}"
 
 # unsigned copies for sentences that say "rose"
-for k in ("real_mean", "pand_act", "d9_real", "d9_rer", "dreal_2023"):
+for k in ("real_mean", "pand_act", "d9_real", "d9_rer", "dreal_2023", "q3_real"):
     assert v[k].startswith("+"); v[k + "_n"] = v[k][1:]
 # net debt as the statements define it; ten-percent move on the nine-month lira short
 NDS = {x["date"]: int(x["net_debt_usd_m"]) for x in csv.DictReader(open(os.path.join(DATA, "raw_net_debt_statements.csv")))}
@@ -793,6 +797,53 @@ put("t6_need", (4 * r(jsd) - r(ja, 2) - 3.0) / (r(j1, 2) + 1 + r(j2, 2)), 1)
 for tag, ys in (("w22", fit_years + [2022]), ("all", YEARS[1:])):
     (_, bb_), (_, ee_), _, _ = olsm([[1, dR[y]] for y in ys], [dreal[y] for y in ys])
     put(f"s_{tag}", bb_, 2); put(f"s_{tag}_se", ee_, 2)
+# v7 checks: robust standard error, January indexation as a control, December-to-December timing
+def hc3_slope(xv, yv):
+    n = len(xv); mx = st.mean(xv); my = st.mean(yv); sxx = sum((q - mx) ** 2 for q in xv)
+    b_ = sum((q - mx) * (w - my) for q, w in zip(xv, yv)) / sxx; a_ = my - b_ * mx
+    hs = [1 / n + (q - mx) ** 2 / sxx for q in xv]
+    e_ = [w - a_ - b_ * q for q, w in zip(xv, yv)]
+    var = sum(((q - mx) ** 2) * (ei ** 2) / (1 - h) ** 2 for q, ei, h in zip(xv, e_, hs)) / sxx ** 2
+    return b_, math.sqrt(var)
+bh, seh = hc3_slope([dR[y] for y in fit_years], [dreal[y] for y in fit_years])
+put("real_se_hc3", seh, 2)
+put("real_ci_lo_hc3", bh - T8 * seh, 2); put("real_ci_hi_hc3", bh + T8 * seh, 2)
+(_, ci_r, ci_i), (_, cie_r, cie_i), _, _ = olsm([[1, dR[y], idx[y]] for y in fit_years], [dreal[y] for y in fit_years])
+T7 = 2.365  # Student t, 7 degrees of freedom
+put("ix_c_b", ci_r, 2); put("ix_c_se", cie_r, 2); put("ix_c_lo", ci_r - T7 * cie_r, 2); put("ix_c_hi", ci_r + T7 * cie_r, 2)
+put("ix_c_idx", ci_i, 2); put("ix_c_idx_se", cie_i, 2)
+put("ix_c_pass_lo", 100 * (1 + ci_r - T7 * cie_r), 0); put("ix_c_link_max", -100 * (ci_r - T7 * cie_r), 0)
+put("plain_pass_lo", 100 * (1 + rb - T8 * rse), 0)
+# December-to-December real rate changes
+def rer_m(y, m):
+    q = M[f"{y}-{m:02d}"]
+    return float(q["cpi_turkey"]) / float(q["cpi_us"]) / float(q["try_per_usd_avg"])
+dRd = {y: lg(rer_m(y, 12), rer_m(y - 1, 12)) for y in range(2012, 2025)}
+dRd[2025] = lg(rer_m(2025, 12), rer_m(2024, 12)) if M["2025-12"]["cpi_us"] else None
+assert dRd[2025] is not None
+(_, dd1), (_, dde1), _, _ = olsm([[1, dRd[y]] for y in fit_years], [dreal[y] for y in fit_years])
+put("dd_same", dd1, 2); put("dd_same_se", dde1, 2)
+(_, dl1), (_, dle1), _, _ = olsm([[1, dRd[y - 1]] for y in PRE], [dreal[y] for y in PRE])
+put("dd_lag", dl1, 2); put("dd_lag_se", dle1, 2)
+tt = ["| Test | Years | Slope (standard error) | Reading |", "|---|---|---:|---|",
+      f"| Real lira pay on the lira's real change, same year | 2013–19, 2023–25 | {v['real_b']} ({v['real_se']}; robust {v['real_se_hc3']}) | Pay held in dollars (−1) ruled out |",
+      f"| The same, December-to-December real rates | 2013–19, 2023–25 | {v['dd_same']} ({v['dd_same_se']}) | The same |",
+      f"| The same, with January indexation to last year's inflation as a control | 2013–19, 2023–25 | {v['ix_c_b']} ({v['ix_c_se']}) | A partial dollar link of up to {v['ix_c_link_max']}% not ruled out |",
+      f"| The same, with 2022 | 2013–19, 2022–25 | {v['s_w22']} ({v['s_w22_se']}) | Pay held in dollars not ruled out |",
+      f"| The same, every year | 2013–25 | {v['s_all']} ({v['s_all_se']}) | Uninformative |",
+      f"| Real lira pay on the previous year's real change, yearly averages | 2013–19 | {v['p_b']} ({v['p_se']}) | A catch-up after real falls |",
+      f"| The same, December-to-December | 2013–19 | {v['dd_lag']} ({v['dd_lag_se']}) | No catch-up |"]
+v["table_tests"] = "\n".join(tt)
+# 2025 cash after leases, interest and dividends
+CF = {x["item"]: int(x["usd_m_2025"]) for x in csv.DictReader(open(os.path.join(DATA, "raw_cash_flow_2025_items.csv")))}
+after = OCF["2025"] - capex[-1] + CF["lease_payments"] + CF["interest_paid"] + CF["dividends_paid"]
+put("cf_after_bn", after / 1000, 2, True); put("lease_pay_bn", -CF["lease_payments"] / 1000, 2); put("int_paid_bn", -CF["interest_paid"] / 1000, 2)
+put("div_bn", -CF["dividends_paid"] / 1000, 2); put("int_rec_bn", (CF["interest_received_investing"] + CF["interest_received_financing"]) / 1000, 2)
+# split 2023 to 2025 (after the transfer)
+q23 = share_split4(2023, 2025)
+for i, k in enumerate(("fx", "real", "staff", "rrev")):
+    put(f"q23_{k}", q23[i], 1, True)
+put("q23_tot", sum(q23), 1, True)
 # ------------------------------------------------------------------ sparkline
 write_csv("chart_spark.csv", ["year", "pay_pct_of_revenue"], [[y, r(share[y]["personnel"], 2)] for y in YEARS])
 
