@@ -1,11 +1,60 @@
 {
-  "lead": "rolling",
+  "lead": "kinds",
   "charts": [
+    {
+      "id": "kinds",
+      "type": "bar",
+      "title": "The yen gains in US sell-offs that bring lower US yields, and not in those that bring higher ones",
+      "sub": "The yen's change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, per cent: in weeks when the US 2-year Treasury yield fell and in weeks when it rose. 2015–19 runs from February 2015; 2023–26 to {{v:end_week_short}}.",
+      "source": "Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yield, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
+      "alt": "Bar chart of the yen's gain against a broad basket in a week when US stocks fall 5%, split by whether the US 2-year yield fell or rose that week, in four periods.",
+      "file": "chart_kinds.csv",
+      "x": "period",
+      "series": [
+        {
+          "col": "yen_vs_basket_when_us2y_falls_pct",
+          "name": "US yield falls"
+        },
+        {
+          "col": "yen_vs_basket_when_us2y_rises_pct",
+          "name": "US yield rises"
+        }
+      ],
+      "yfmt": {
+        "dec": 1,
+        "suffix": "%",
+        "plus": true
+      }
+    },
+    {
+      "id": "mix",
+      "type": "bar",
+      "title": "Since 2020 half of the weeks in which US stocks fell also saw US yields rise, against a third in 2008–19",
+      "sub": "Share of weeks with a fall in the Nasdaq Composite in which the US 2-year Treasury yield rose, per cent.",
+      "source": "Federal Reserve Board H.15 2-year yield and Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
+      "alt": "Bar chart of the share of falling-stock weeks in which the US two-year yield rose, in four periods.",
+      "file": "chart_mix.csv",
+      "x": "period",
+      "series": [
+        {
+          "col": "share_of_nasdaq_down_weeks_with_us2y_up_pct",
+          "name": "Share of falling-stock weeks"
+        }
+      ],
+      "yfmt": {
+        "dec": 0,
+        "suffix": "%"
+      },
+      "highlight": [
+        2,
+        3
+      ]
+    },
     {
       "id": "rolling",
       "type": "line",
-      "title": "The yen's gain in US sell-offs has shrunk against other currencies, not only against the dollar",
-      "sub": "The yen's change against the US dollar, a broad basket of currencies and the euro in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a week in which it is flat, per cent; estimated over rolling three-year (156-week) windows dated by the window's last week. Weekly, {{v:roll_first}} (basket from {{v:roll_first_broad}}, euro from {{v:roll_first_euro}}) to {{v:end_week_short}}.",
+      "title": "Averaged over all sell-offs, the yen's gain fell after 2019 against the dollar and against other currencies, and has partly come back",
+      "sub": "The yen's change against the US dollar, a broad basket of currencies and the euro in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, per cent; all sell-off weeks, estimated over rolling three-year (156-week) windows dated by the window's last week. Weekly, {{v:roll_first}} (basket from {{v:roll_first_broad}}, euro from {{v:roll_first_euro}}) to {{v:end_week_short}}.",
       "source": "Federal Reserve Board H.10 rates and broad dollar index, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
       "alt": "Line chart of the yen's gain in a week when US stocks fall 5%, against the dollar, a broad basket and the euro, over rolling three-year windows from 1993 to 2026. All three lines are lower in windows ending since 2023 than in most windows ending 2009 to 2019.",
       "file": "chart_rolling.csv",
@@ -30,53 +79,6 @@
         "plus": true
       },
       "ybase": 0
-    },
-    {
-      "id": "split",
-      "type": "bar",
-      "title": "Against a broad basket the yen gains {{v:2020_26_yenbroad}}% in a sell-off week since 2020, against {{v:2015_19_yenbroad}}% in 2015–19 and {{v:2008_19_yenbroad}}% in 2008–19; the dollar's own gain was lowest in 2015–19",
-      "sub": "Change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, per cent: the yen's, and the US dollar's own. The yen's change against the dollar is roughly the first less the second. 2015–19 runs from February 2015; 2020–26 to {{v:end_week_short}}.",
-      "source": "Federal Reserve Board H.10 rates and nominal broad dollar index (DTWEXBGS), Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
-      "alt": "Bar chart of the yen's and the dollar's gain against a broad basket of currencies in a week when US stocks fall 5%, in four periods.",
-      "file": "chart_split.csv",
-      "x": "period",
-      "series": [
-        {
-          "col": "yen_vs_broad_basket_pct",
-          "name": "Yen"
-        },
-        {
-          "col": "dollar_vs_broad_basket_pct",
-          "name": "US dollar"
-        }
-      ],
-      "yfmt": {
-        "dec": 2,
-        "suffix": "%",
-        "plus": true
-      }
-    },
-    {
-      "id": "rates",
-      "type": "bar",
-      "title": "Since 2020 a US sell-off narrows the US–Japan rate gap by less, and in 2022–24 it widened it",
-      "sub": "Change in the US 2-year Treasury yield less Japan's 2-year government bond yield in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, basis points.",
-      "source": "Federal Reserve Board H.15 (DGS2) and Nasdaq Composite via ALFRED; Japan Ministry of Finance JGB yields; IDRS calculations. Fetched 19 Dec 2026.",
-      "alt": "Bar chart of the change in the US–Japan two-year rate gap in a week when US stocks fall 5%, in six periods since 2008: negative in all but 2022 to 2024.",
-      "file": "chart_rates.csv",
-      "x": "period",
-      "xm": "short",
-      "series": [
-        {
-          "col": "gap_change_bp",
-          "name": "Change in the rate gap"
-        }
-      ],
-      "yfmt": {
-        "dec": 1,
-        "suffix": "",
-        "plus": true
-      }
     },
     {
       "id": "flows",
@@ -107,8 +109,8 @@
   "spark": {
     "file": "chart_rolling.csv",
     "x": "week",
-    "col": "yen_vs_usd_pct",
-    "name": "Yen's gain on the dollar when US stocks fall 5% in a week, %",
+    "col": "yen_vs_broad_basket_pct",
+    "name": "Yen's gain on a broad basket when US stocks fall 5% in a week, %",
     "fmt": {
       "dec": 1,
       "suffix": "%",
@@ -122,6 +124,21 @@
       "note": "{{v:n_weeks}} weeks, 1990 to 2026, CSV"
     },
     {
+      "file": "chart_kinds.csv",
+      "label": "The yen in sell-offs with falling and rising US yields",
+      "note": "4 periods, CSV"
+    },
+    {
+      "file": "table_kinds.csv",
+      "label": "Both kinds of sell-off: yen, basket and dollar, with standard errors",
+      "note": "7 periods, CSV"
+    },
+    {
+      "file": "chart_mix.csv",
+      "label": "Share of falling-stock weeks with rising US yields",
+      "note": "4 periods, CSV"
+    },
+    {
       "file": "chart_rolling.csv",
       "label": "Rolling three-year sell-off responses of the yen",
       "note": "weekly, 1993 to 2026, CSV"
@@ -130,16 +147,6 @@
       "file": "table_periods.csv",
       "label": "Sell-off responses by period, every currency measure, with standard errors",
       "note": "11 periods, CSV"
-    },
-    {
-      "file": "chart_split.csv",
-      "label": "The yen and the dollar against the broad basket in sell-offs",
-      "note": "4 periods, CSV"
-    },
-    {
-      "file": "chart_rates.csv",
-      "label": "Rate gap in sell-offs by period",
-      "note": "6 periods, CSV"
     },
     {
       "file": "chart_flows.csv",

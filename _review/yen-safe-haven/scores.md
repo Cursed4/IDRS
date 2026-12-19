@@ -9,3 +9,13 @@ Tutor 7.3, finance 6.9, economist 6.3, fact-checker 7.6, designer 7.6. No number
 - Fact-check mismatches (blocking): April 2025 "US yields rose" (the US 2-year fell 21bp; Japan's fell more); rate chart title "Only in 2022–24" (1990–99 +4.2bp); the S&P 500 reason not in any script; SOURCES "days with no value left out" (JGB file keeps 361 "-"); "broad index starts only in 2006" unsupported.
 - Designer: rate chart highlights 2025–26 not 2022–24 and lacks 2015–19; table header "Rate gap" holds changes; first person ("My reading", "What I infer"); lead title a string of ranges; strip reply too long.
 
+## Round 2 (v2, run 49): 7.38, blocked (economist below 7.0; wording mismatches)
+Tutor 7.4, finance 7.6, economist 6.7, fact-checker 7.9, designer 7.3. No printed number disagreed with the data.
+- All analytical reviewers: "at most about a third" holds only for the broad basket; against the advanced-economy basket (already downloaded) the dollar takes about half on the 2010s bases (52–54%). "Now" overstates: the three years to Dec 2026 give +0.93 against the basket, close to the window ending Dec 2019 (+1.00); the loss is concentrated in 2020–22/24.
+- Economist: the disproof line 1.3 has low power (only 62% of 2009–19 two-year windows reach it); the direct/rate split is accounting, not cause; flows "explain none" too strong (cannot tell); the week to 4 Apr 2025 widened the gap. Horse race: the carry level barely moves the post-2020 drop.
+- Finance: report AFE beside broad; intervention weeks and policy events; 2022 rate-driven sell-offs are a different kind; the noon/close timing does not move the result.
+- Tutor: carry estimates reported selectively (since 2008 with Δgap −0.11, se 0.11); "earned the name in 2008" contradicted by 1990s data; SD of the weekly level, not changes; euro-erosion sentence rests on one peak.
+- Fact-check mismatches: rate chart title "narrows by less" against its 2020–21 bar (−8.1); "+88 billion in a sell-off week" is the difference from a flat week (level +299); 4 Apr 2025 Japan 2y −26.5 printed −26 (half-even rounding); docstring still said 10%; "2013–19 were the exception" backed by a 2015–19 figure.
+- Designer: split-chart bars rounded to whole numbers on phones; split-chart title wrong ("lowest in 2015–19": 2013–19 is lower); rate chart highlight unexplained.
+- Run 49 response (v3): a test suggested by the reviewers' points on rate-driven sell-offs: split sell-off weeks by whether the US 2-year yield rose or fell. Yen vs basket in falling-yield sell-offs +1.75 (2015–19), +1.17 (2023–26); in rising-yield ones −0.51 and −0.02; rising-yield share of falling-stock weeks 32% (2008–19) → 50% (2020–26). Claim rebuilt on that; AFE shown; all wording mismatches fixed.
+
