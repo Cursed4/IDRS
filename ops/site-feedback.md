@@ -548,3 +548,11 @@ Site-level opinions from the reviewers of the yen piece:
 - **Tables placed in the body run to the figure width (828px) while the euro-account table is text width (720px)** (designers rounds 3 and 4).
 - **Density**: every reviewer in every round said the page is now hard for the admissions-tutor reader: dek over 60 words, paragraphs carrying eight to twelve figures. The house budgets (strip 150 words, paragraphs 120) are being exceeded by revisions that answer panels by adding qualifications.
 - Site opinions: all fact-checkers (9.1–9.3 in rounds 3–5) found no figure that disagrees with the data; reviewers called the sourcing and pre-registration unusually strong and the prose too dense.
+
+## Run 51 (Nubank panel, rounds 1–5, 19 December 2026)
+Asked for by more than one reviewer (for the next site-wide check, within the approved design):
+- Wide tables on phones hide the right-hand columns, usually the ones the argument uses (latest year, change, share): designers in rounds 1–5. Consider showing the last columns first on narrow screens, or a sticky last column, in the shared table code.
+- Quarterly line charts label only years and the last point; readers want every quarter named when an argument turns on one quarter (designers, rounds 2–4; tutor round 5). Consider quarter labels when a series has eight points or fewer.
+- Footer "author's" uses a straight apostrophe while the page uses curly ones (designers, rounds 2–5).
+- Grouped bars whose title states a share (growth split) should show the share on the bars (designers, rounds 1, 4, 5).
+Opinions: reviewers called the site's provenance (saved files, scripts, rounding rule, dated disproof tests) unusually strong; its weak point is testing rival explanations with the same rigour as the arithmetic.
