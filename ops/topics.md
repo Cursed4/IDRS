@@ -140,6 +140,7 @@
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-18 analysis: Who paid for the euro area's rate rises: borrowers, savers or banks? (`who-paid-for-rate-rises`), published under the owner's eight-round rule (v4, 7.70); **revised 2026-12-19 in run 50** (v13, revision panel 8.10: reported net interest margins by country from ECB supervisory statistics, a deposit-market control, the 2027 test with error rates).
 - 2026-12-18 company: Novo Nordisk (`novo-nordisk`), published under the owner's eight-round rule with v6 (panel average 7.86, the highest-scoring version whose round found no figure mismatch; bar 8.0 not reached in eight rounds).
 - 2026-12-18 company: Maersk (`maersk`), published under the owner's eight-round rule with v6 (panel average 7.90, the highest-scoring version whose round found no figure mismatch; bar 8.0 not reached in eight rounds).
 - 2026-12-18 analysis: Is China now making what it used to import? (`world-trade`), published under the owner's 20-round rule with v20 (panel average 8.02; bar 9.0 not reached in twenty rounds).
@@ -178,3 +179,8 @@
 - Raised by the yen piece: is the Swiss franc's haven role fading in the same way? The same split (net of US yields, against a basket) for the franc; DEXSZUS and the baskets are already on file.
 - Raised by the yen piece: do sell-offs with rising US yields (rate scares) now make up half of all US sell-off weeks, and which currencies gain in them? The yields-up/yields-down split is in `docs/data/yen-safe-haven/table_kinds.csv`.
 - Access: CFTC's historical Commitments of Traders files (cftc.gov/files/dea/history/) refuse the shell (403); ALFRED returns no data for SP500.
+
+## Added by run 50 (19 December 2026)
+- Raised by the who-paid revision: do European banks' reported net interest margins follow customer margins once the ECB's rate is netted out? A loan margin and a deposit margin against swap rates (ECB yield-curve dataset, YC) and reserve income over interest-earning assets (SUP), by country, 2020–2026; would separate customer pricing from treasury and hedging.
+- Raised by the who-paid revision: does concentration in deposit markets explain why deposit rates lag? ECB structural financial indicators (share of the five largest banks, Herfindahl index, if free) against country deposit betas, 2004–2026; the rival the panel could only gauge by deposits over loans.
+- Raised by the who-paid revision: how much did the Eurosystem's own terms (TLTRO conditions, the end of minimum-reserve remuneration) move between banks and central banks in 2022–24? ILM longer-term refinancing operations and the ECB's decisions (primary sources) against the €132bn deposit-facility swing.

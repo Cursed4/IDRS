@@ -539,3 +539,12 @@ Site-level opinions from the reviewers of the yen piece:
 - Asked by two designers: the footer's fixed line uses a straight apostrophe in "author's" while the body uses curly ones. Left as is on purpose (the prompt requires the line unchanged).
 - Asked by one designer: screen-reader descriptions use ISO dates ("2009-01-02") and say "periods" for weeks or windows. Worth a shared fix: format dates as "2 Jan 2009" and say "weeks"/"windows" for x values that are weeks.
 - Fact-checkers and analysts (all rounds): the data trail is complete and every figure reproduced; the weak spots are prose that runs ahead of the numbers and derived figures that cannot be rebuilt from what is printed.
+
+## Run 50 (who-paid revision, rounds 1–5, 19 December 2026)
+- **Reference lines and error bars on bar charts** (designer in all five rounds, economist and tutor in three): the yearly-slope chart's title counts years at 0.10 or more and at two standard errors, but the shared bar chart can draw neither a threshold line nor whiskers. A dashed reference line (`"refs": [{"y": 0.10, "label": "…"}]`) and optional whiskers from a standard-error column would let titles be checked on the chart. Also a three-tone highlight (negative / middle / above threshold).
+- **Group dividers in long country bar charts** (designer rounds 2, 3; tutor): a thin rule and a small label between groups ("Variable-rate", "Between", "Fixed-rate").
+- **A scatter chart type** (designer round 1, finance rounds 2 and 3, economist round 4): cross-country slope claims are shown as paired bars, which make the outliers look like contradictions of the title.
+- **Paired bar value labels touch at 320–390px** (designers rounds 3–5): labels for two close bars overlap by a couple of pixels.
+- **Tables placed in the body run to the figure width (828px) while the euro-account table is text width (720px)** (designers rounds 3 and 4).
+- **Density**: every reviewer in every round said the page is now hard for the admissions-tutor reader: dek over 60 words, paragraphs carrying eight to twelve figures. The house budgets (strip 150 words, paragraphs 120) are being exceeded by revisions that answer panels by adding qualifications.
+- Site opinions: all fact-checkers (9.1–9.3 in rounds 3–5) found no figure that disagrees with the data; reviewers called the sourcing and pre-registration unusually strong and the prose too dense.
