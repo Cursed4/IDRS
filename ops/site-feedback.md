@@ -531,3 +531,11 @@ Site opinions: all five reviewers in both rounds called the numbers unusually re
 - **Rail "Recently revised" notes capitalised: done** (lower case after the date, as in the reference).
 - **Still open:** group dividers and group labels on long bar charts (mortgages and who-paid designers every round; a new chart feature: `groups` with start index, label and optional average); one encoding per concept across a page (use the existing `style` key per series when a piece is next revised); interval whiskers on estimate bars; long chart subtitles (a writing rule); density of statistics in prose (a writing rule).
 - **Fact-checkers' site opinions (run 48):** all seven found the data trail complete (every linked CSV present and described); the recurring weak spots are present-tense sentences that age within weeks and figures typed into charts.json rather than computed.
+
+## Run 49 (yen safe-haven panel, rounds 1–7, 19 December 2026)
+Site-level opinions from the reviewers of the yen piece:
+- Asked by several designers: the right rail is longer than the lead chart at 1440px, leaving 140–230px of empty space before the argument strip (all rounds). Fixed layout; noted again.
+- Asked by two designers: numeric-only category labels on phone bar charts ("08–09", "10–11") are not staggered when they collide (site.js staggers only labels with letters). Worth a shared fix at the next site-wide check: stagger any colliding category labels.
+- Asked by two designers: the footer's fixed line uses a straight apostrophe in "author's" while the body uses curly ones. Left as is on purpose (the prompt requires the line unchanged).
+- Asked by one designer: screen-reader descriptions use ISO dates ("2009-01-02") and say "periods" for weeks or windows. Worth a shared fix: format dates as "2 Jan 2009" and say "weeks"/"windows" for x values that are weeks.
+- Fact-checkers and analysts (all rounds): the data trail is complete and every figure reproduced; the weak spots are prose that runs ahead of the numbers and derived figures that cannot be rebuilt from what is printed.

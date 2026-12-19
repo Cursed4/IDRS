@@ -117,6 +117,7 @@ for b in weeks:
             # other currencies' gain against the dollar = minus the dollar index's change
             r[k] = 100 * (W[k][a] / W[k][b] - 1)
     if "broad" in r:
+        r["usd"] = 100 * (W["broad"][b] / W["broad"][a] - 1)   # the dollar index's own change (dollar up = +)
         r["yenbroad"] = 100 * ((1 + r["yen"] / 100) / (1 + r["broad"] / 100) - 1)   # yen against the broad basket
     if "afe" in r:
         r["yenafe"] = 100 * ((1 + r["yen"] / 100) / (1 + r["afe"] / 100) - 1)       # yen against the AFE basket
@@ -207,7 +208,7 @@ put("end_week_short", END.strftime("%-d %b %Y"))
 put("n_weeks", str(len(rows)))
 put("fall", f"{FALL:.0f}")
 
-COLS = ["yen", "chf", "eur", "yeneur", "broad", "afe", "yenbroad", "yenafe"]
+COLS = ["yen", "chf", "eur", "yeneur", "broad", "afe", "yenbroad", "yenafe", "usd"]
 MIN_WEEKS = 150     # a currency column is reported for a period only with this many weeks of data
 table = []
 for k in [p[0] for p in PERIODS] + ["2020-21x"]:
@@ -273,7 +274,7 @@ with open(os.path.join(DATA, "chart_split.csv"), "w", newline="") as fh:
         # the dollar's own gain against the basket in a sell-off = minus the basket's gain against the dollar
         w.writerow([lab, w4(T[k]["yenbroad"]), w4(-T[k]["broad"])])
 for k in ("2008-19", "2008-12", "2013-19", "2015-19", "2020-26", "2020-22", "2023-26", "2025-26"):
-    put(f"{k.replace('-', '_')}_dollar", f(-T[k]["broad"], 2, True))
+    put(f"{k.replace('-', '_')}_dollar", f(T[k]["usd"], 2, True))
     put(f"{k.replace('-', '_')}_dollar_afe", f(-T[k]["afe"], 2, True))
 d = lambda k: float(V[k])
 for base in ("2008_19", "2013_19", "2015_19"):
@@ -317,10 +318,9 @@ for k in KIND_P:
     R = SEL[k]
     key = k.replace("-", "_")
     out = {}
-    for col in ("yen", "yenbroad", "broad"):
+    for col in ("yen", "yenbroad", "usd"):
         fa, fas, ri, ris = resp_kind(R, col)
-        if col == "broad":      # report the dollar's own gain: minus the basket's
-            fa, ri = -fa, -ri
+        if col == "usd":        # the dollar index's own change
             col = "dollar"
         out[col] = (fa, fas, ri, ris)
         put(f"{key}_{col}_ratefall", f(fa, 2, True))
@@ -654,6 +654,47 @@ put("kind13_change_se", f(math.sqrt(d("2023_26_yenbroad_ratefall_se") ** 2 + d("
 put("objection_part", f(-d("2013_19_within_gap") * d("gap_rise_1319_2326"), 2))
 put("kind13_keep", f(100 * d("2023_26_yenbroad_ratefall") / d("2013_19_yenbroad_ratefall"), 0))
 
+# --- v8: the rate gap's share of the fall since 2023 under several specifications, each from printed inputs
+b, s_ = ols([r["yenbroad"] for r in R10], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"],
+                                             FL(r) * POST(r)] for r in R10])
+put("g3_step10", f(-FALL * b[4], 3, True))
+put("g3_step10_se", f(FALL * s_[4], 3))
+put("g3_step10_low", f(d("g3_step10") - 1.96 * d("g3_step10_se"), 2, True))
+put("g3_step10_low_part", f(-d("g3_step10_low") * d("gap_rise_1319_2326"), 2))
+put("g3_step10_low_share", f(100 * d("g3_step10_low_part") / d("own_fall_1319_2326"), 0))
+put("g3_alone_part", f(-d("gap10_only") * d("gap_rise_1319_2326"), 2))
+put("g3_alone_share", f(100 * d("g3_alone_part") / d("own_fall_1319_2326"), 0))
+# two steps without 2020-21
+Rx = [r for r in R10 if not (2020 <= r["week"].year <= 2021)]
+b, s_ = ols([r["yenbroad"] for r in Rx], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"],
+                                           FL(r) * (r["week"] >= B16), FL(r) * POST(r)] for r in Rx])
+put("two_step_gap_x2021", f(-FALL * b[4], 2, True))
+put("two_step_gap_x2021_se", f(FALL * s_[4], 2))
+# break dates whose fit is within 2 units of the best
+near = []
+for yy in range(2014, 2023):
+    for mm in range(1, 13):
+        rss_, _ = rss_at(R10, D0(yy, mm, 1))
+        if rss_ <= best[0] + 2:
+            near.append(D0(yy, mm, 1))
+put("break_near_first", min(near).strftime("%B %Y"))
+put("break_near_last", max(near).strftime("%B %Y"))
+put("break_near_n", str(len(near)))
+# the 2013-19 base without August 2015 to February 2016 (renminbi devaluation and oil sell-off)
+o = own_split([r for r in SEL["2013-19"] if "yenbroad" in r and not (D0(2015, 8, 1) <= r["week"] <= D0(2016, 2, 29))],
+              "yenbroad")
+put("own1319x", f(o["own"], 2, True))
+put("own1319x_se", f(o["own_se"], 2))
+put("own1319x_change", f(d("2020_26_yenbroad_own") - d("own1319x"), 2, True))
+put("own1319x_change_se", f(math.sqrt(d("own1319x_se") ** 2 + d("2020_26_yenbroad_own_se") ** 2), 2))
+put("own1319x_z", f(d("own1319x_change") / d("own1319x_change_se"), 1))
+# Oct 2016 onwards as one period
+o = own_split([r for r in R10 if r["week"] >= B16], "yenbroad")
+put("own_16_26", f(o["own"], 2, True))
+put("own_16_26_se", f(o["own_se"], 2))
+put("keep_16", f(100 * d("own_16_26") / d("own_13_16"), 0))
+put("keep_2020_vs_1316", f(100 * d("2020_26_yenbroad_own") / d("own_13_16"), 0))
+
 put("gap_low_part", f(-d("step10_gap_low") * d("gap_rise_1319_2326"), 2))
 put("gap_low_share", f(100 * d("gap_low_part") / d("own_fall_1319_2326"), 0))
 # AFE basket: change and z from displayed figures
@@ -700,6 +741,9 @@ X = [[1, max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"]] + [FL(r) * (PER(r) 
 b, s_ = ols([r["yenbroad"] for r in R4], X)
 put("within_gap", f(-FALL * b[3], 2, True))
 put("within_gap_se", f(FALL * s_[3], 2))
+put("g3_within_low", f(d("within_gap") - 1.96 * d("within_gap_se"), 2, True))
+put("g3_within_low_part", f(-d("g3_within_low") * d("gap_rise_1319_2326"), 2))
+put("g3_within_low_share", f(100 * d("g3_within_low_part") / d("own_fall_1319_2326"), 0))
 # the US-Japan gap's change as the yield control: change from 2013-19 to 2023-26
 put("own_gapctl_change", f(d("2023_26_own_gapctl") - d("2013_19_own_gapctl"), 2, True))
 put("own_gapctl_keep", f(100 * d("2023_26_own_gapctl") / d("2013_19_own_gapctl"), 0))
@@ -730,9 +774,9 @@ put("rown_pre_min_own", f(min(x[2] for x in pre9), 1, True))
 put("rown_pre_max_own", f(max(x[2] for x in pre9), 1, True))
 put("rown_pre_share_above_post_max", f(100 * sum(x[2] > max(y[2] for y in post) for x in pre9) / len(pre9), 0))
 
-# the test: the own part over 2027-28 (104 weeks), line half way between 2020-26 and 2013-19. Its error rates are
-# found by block bootstrap (8-week blocks, 2,000 draws, fixed seed): 104-week samples drawn from 2020-26 weeks (the
-# own gain stays at its 2020-26 level) and from 2013-19 weeks (it returns to its 2013-19 level).
+# the test: the own part over 2027-29 (156 weeks), line half way between 2020-26 and 2013-19. Its error rates are
+# found by block bootstrap (8- and 26-week blocks, 2,000 draws, fixed seed): 156-week samples drawn from 2020-26 or
+# 2023-26 weeks (the own gain stays at its recent level) and from 2013-19 weeks (it returns to its 2013-19 level).
 import random
 line = (d("2020_26_yenbroad_own") + d("2013_19_yenbroad_own")) / 2
 put("own_line", f(line, 2))
@@ -760,6 +804,11 @@ bs_now, bs_old = boot("2020-26"), boot("2013-19")
 put("own_false_alarm", f(100 * sum(x >= line for x in bs_now) / len(bs_now), 0))
 put("own_power", f(100 * sum(x >= line for x in bs_old) / len(bs_old), 0))
 bs_now23 = boot("2023-26")
+fa26 = [100 * sum(x >= line for x in boot(k, block=26)) / 2000 for k in ("2020-26", "2023-26")]
+pw26 = 100 * sum(x >= line for x in boot("2013-19", block=26)) / 2000
+put("own_false_alarm26_low", f(min(fa26), 0))
+put("own_false_alarm26_high", f(max(fa26), 0))
+put("own_power26", f(pw26, 0))
 # how often have actual 156-week windows since 2020 been at or above the line?
 win = [own_split(rows[i - 155:i + 1], "yenbroad")["own"] for i in range(len(rows))
        if i >= 155 and rows[i - 155]["week"] >= D0(2020, 1, 1)]
@@ -793,7 +842,7 @@ for base in ("2008_19", "2015_19"):
 
 # ---------------------------------------------------------------- flows (repatriation rival)
 flow_rows = []
-for k in ("2008-12", "2008-19", "2015-19", "2020-26"):
+for k in ("2008-12", "2008-19", "2013-19", "2015-19", "2020-26"):
     R = [dict(r, fl=r["flow"]) for r in SEL[k] if r["flow"] is not None]
     v, se, n = resp(R, "fl")
     c, cs = flat(R, "fl")
@@ -804,13 +853,13 @@ for k in ("2008-12", "2008-19", "2015-19", "2020-26"):
     put(f"flow_{key}_in_fall", f(float(f(c, 0)) + float(f(v, 0)), 0, True))
     put(f"flow_{key}_n", str(n))
     flow_rows.append((k, c, c + v))
-put("flow_diff", f(d("flow_2020_26_selloff") - d("flow_2015_19_selloff"), 0, True))
-put("flow_diff_se", f(math.sqrt(d("flow_2020_26_selloff_se") ** 2 + d("flow_2015_19_selloff_se") ** 2), 0))
+put("flow_diff", f(d("flow_2020_26_selloff") - d("flow_2013_19_selloff"), 0, True))
+put("flow_diff_se", f(math.sqrt(d("flow_2020_26_selloff_se") ** 2 + d("flow_2013_19_selloff_se") ** 2), 0))
 with open(os.path.join(DATA, "chart_flows.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["period", "flat_week_bn", "week_with_fall_bn"])
     for k, c, x in flow_rows:
-        if k in ("2015-19", "2020-26"):
+        if k in ("2013-19", "2020-26"):
             w.writerow([k.replace("-", "–"), f"{c:.2f}", f"{x:.2f}"])
 put("flow_first_week", (min(FLOWS) - dt.timedelta(days=5)).strftime("%-d %B %Y"))
 
@@ -869,6 +918,47 @@ put("ycc_jgb2_sd", f(math.sqrt(sum((x - m) ** 2 for x in ycc) / (len(ycc) - 1)),
 with open(os.path.join(DATA, "raw_MOF_IIP.csv")) as fh:
     iip = {r["end_of_year"]: r for r in csv.DictReader(fh)}
 put("iip_net_2025_trn", f(float(iip["2025"]["net_position_bn_yen"]) / 1000, 1))
+
+# files computed along the way but not used on the page are not published
+for name in ("chart_split.csv", "chart_kinds.csv", "chart_mix.csv", "chart_rates.csv", "chart_rolling.csv",
+             "chart_rolling_own.csv"):
+    if os.path.exists(os.path.join(DATA, name)):
+        os.remove(os.path.join(DATA, name))
+# the page's test results in one file
+with open(os.path.join(DATA, "table_tests.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["test", "estimate", "standard_error", "note"])
+    rowsT = [
+        ("own gain, Jan 2013 to Sep 2016", "own_13_16", "own_13_16_se", "broad basket, net of US 2-year yield"),
+        ("own gain, Oct 2016 to Dec 2019", "own_16_19", "own_16_19_se", ""),
+        ("own gain, Oct 2016 to Dec 2026", "own_16_26", "own_16_26_se", ""),
+        ("own gain, 2013-19 without Aug 2015 to Feb 2016", "own1319x", "own1319x_se", ""),
+        ("own gain, 2020-21 without Feb to Apr 2020", "y2020x_own", "y2020x_own_se", ""),
+        ("own gain, 2008-12 without Sep to Dec 2008", "2008_12_x08_own", "2008_12_x08_own_se", ""),
+        ("step at Oct 2016 (two-step regression from 2010)", "two_step16", "two_step16_se", "with gap and Jan 2020 step"),
+        ("step at Jan 2020 (two-step regression from 2010)", "two_step20", "two_step20_se", ""),
+        ("rate gap, per point (two-step regression from 2010)", "two_step_gap", "two_step_gap_se", ""),
+        ("rate gap, per point (two-step, without 2020-21)", "two_step_gap_x2021", "two_step_gap_x2021_se", ""),
+        ("step at Jan 2020 (one-step regression from 2010)", "step10", "step10_se", "with gap"),
+        ("rate gap, per point (one-step regression from 2010)", "g3_step10", "g3_step10_se", ""),
+        ("rate gap alone, per point (from 2010)", "gap10_only", "gap10_only_se", ""),
+        ("rate gap, per point, within 2013-19", "2013_19_within_gap", "2013_19_within_gap_se", ""),
+        ("rate gap, per point, separate slopes by period", "within_gap", "within_gap_se", "2008-12, 2013-19, 2020-22, 2023-26"),
+        ("VIX version, 2013-19, net of US yields", "2013_19_yenbroad_vix_own", None, "per 10-point VIX rise"),
+        ("VIX version, 2020-26, net of US yields", "2020_26_yenbroad_vix_own", None, ""),
+    ]
+    for name, k, se, note in rowsT:
+        w.writerow([name, V[k], "" if se is None else V[se], note])
+    w.writerow(["break search: best month", V["break_best"], "", f"RSS {V['break_best_rss']}; Jan 2020 {V['break_2020_rss']}"])
+    w.writerow(["break search: months within 2 RSS units of the best", f"{V['break_near_first']} to {V['break_near_last']}",
+                "", f"{V['break_near_n']} months"])
+    w.writerow(["test line (2027-29 own gain)", V["own_line"], "", "halfway between 2020-26 and 2013-19"])
+    w.writerow(["false alarm, 8-week blocks", f"{V['own_false_alarm']}% to {V['own_false_alarm23']}%", "",
+                "resampling 2020-26 and 2023-26"])
+    w.writerow(["false alarm, 26-week blocks", f"{V['own_false_alarm26_low']}% to {V['own_false_alarm26_high']}%", "", ""])
+    w.writerow(["power, 8-week and 26-week blocks", f"{V['own_power']}% and {V['own_power26']}%", "", "resampling 2013-19"])
+    w.writerow(["actual 156-week windows since 2020 at or above the line", f"{V['own_windows_above']}%", "",
+                f"{V['own_windows_since2020']} windows; highest {V['own_windows_max']}"])
 
 for k in list(V):
     if V[k][:1] in "+-" and not k.endswith("_abs"):

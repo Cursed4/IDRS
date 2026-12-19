@@ -5,9 +5,9 @@
       "id": "twoyear",
       "type": "bar",
       "title": "Net of US yields, the yen's own gain in a US sell-off week dropped from {{v:y2016_own1}}% in 2016–17 to {{v:y2018_own1}}% in 2018–19 and has stayed below 1% since",
-      "sub": "The yen's change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, with that week's move in the US 2-year Treasury yield held constant, per cent. Two-year blocks; the last runs from January 2024 to {{v:end_week_short}}. On phones, blocks are labelled by their first year.",
+      "sub": "The yen's change against the Federal Reserve's broad basket of currencies in a week in which the Nasdaq Composite falls {{v:fall}}%, relative to a flat week, with that week's move in the US 2-year Treasury yield held constant, per cent. Two-year blocks; the last runs from January 2024 to {{v:end_week_short}}. A search over break dates puts the drop in October 2016, inside the 2016–17 block ({{v:own_13_16}}% before, {{v:own_16_19}}% from then to 2019). On phones, blocks are labelled by their first year.",
       "source": "Federal Reserve Board H.10 rates and broad dollar index, H.15 2-year yield, Nasdaq Composite, all via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
-      "alt": "Bar chart of the yen's own sell-off gain against a broad basket, net of US yields, in two-year blocks from 2008–09 to 2024–26: above 1.2% in every block to 2016–17, below 0.8% in every block since.",
+      "alt": "Bar chart of the yen's own sell-off gain against a broad basket, net of US yields, in two-year blocks from 2008–09 to 2024–26: 1.2% or more in every block to 2016–17, below 0.8% in every block since.",
       "file": "chart_two_year.csv",
       "x": "years",
       "series": [
@@ -79,8 +79,8 @@
     {
       "id": "flows",
       "type": "bar",
-      "title": "Japanese investors pulled back more in sell-off weeks since 2020 than in 2015–19, but within the margin of error",
-      "sub": "Japanese residents' net purchases of foreign equity and long-term debt securities, billion yen a week, estimated for a week in which the Nasdaq Composite is flat and for one in which it falls {{v:fall}}%. February 2015 to December 2019 and January 2020 to {{v:end_week_short}}.",
+      "title": "Japanese investors' foreign purchases in sell-off weeks: no change since 2013–19 that the data can distinguish from noise",
+      "sub": "Japanese residents' net purchases of foreign equity and long-term debt securities, billion yen a week, estimated for a week in which the Nasdaq Composite is flat and for one in which it falls {{v:fall}}%. 2013 to 2019 and January 2020 to {{v:end_week_short}}.",
       "source": "Japan Ministry of Finance, International Transactions in Securities (weekly, designated major investors); Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.",
       "alt": "Bar chart of Japanese residents' weekly net purchases of foreign securities in a flat week and in a week when US stocks fall 5%, in 2015 to 2019 and since 2020.",
       "file": "chart_flows.csv",
@@ -145,11 +145,6 @@
       "note": "4 periods, CSV"
     },
     {
-      "file": "chart_rolling_own.csv",
-      "label": "Rolling three-year sell-off gain against the basket, all and net of yields",
-      "note": "weekly, 2009 to 2026, CSV"
-    },
-    {
       "file": "chart_yields.csv",
       "label": "US 2-year yield in a sell-off week",
       "note": "4 periods, CSV"
@@ -168,6 +163,11 @@
       "file": "table_episodes.csv",
       "label": "The ten largest weekly Nasdaq falls since 2008, and 2 August 2024",
       "note": "11 weeks, CSV"
+    },
+    {
+      "file": "table_tests.csv",
+      "label": "Test results: sub-periods, step and gap regressions, break search, the disproof test",
+      "note": "CSV"
     }
   ]
 }
