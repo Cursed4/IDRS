@@ -1,0 +1,241 @@
+Analysis  Currencies
+
+Is the yen still a safe haven?
+
+Since 2020 the yen has stopped gaining on the dollar when US stocks fall. So has the Swiss franc, and Japanese investors still pull back from foreign securities in sell-offs as much as before. The change looks like the dollar’s, not Japan’s.
+
+IDRS research, directed by Ege Ozat. Published 19 Dec 2026.
+
+In three-year windows ending 2008–19 the yen gained 0.6% to 3.1% on the dollar per 10% weekly fall in US stocks; in those ending since 2023, −⁠1.1% to +0.5%
+
+Average weekly gain of the yen and the Swiss franc against the US dollar in a week in which the Nasdaq Composite falls 10%, per cent, estimated over rolling three-year (156-week) windows and dated by the window’s last week. Weekly, January 1993 to 11 Dec 2026.
+
+Franc held at 1.20 per euro
+−2%
+−1%
+0%
+1%
+2%
+3%
+4%
+1993
+1998
+2003
+2008
+2013
+2018
+2023
+Dec 2026
+Yen
++0.4%
+Swiss franc
+0.0%
+Source: Federal Reserve Board H.10 rates and Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.
+Download the data (CSV)
+Claim
+
+The yen no longer gains on the dollar when US stocks fall, but the change since 2020 is mostly in the dollar, not in Japan. The Swiss franc lost its gain as well, and the dollar now also rises against the euro in sell-offs.
+
+Evidence
+
+In a week when the Nasdaq falls 10%, the yen gained +1.80% on the dollar in 2015–⁠19 and −⁠0.38% since 2020; the franc +0.87% and −⁠0.81%; the euro +0.49% and −⁠1.01%. Against the euro the yen still gains +0.63%.
+
+Strongest objection
+
+The yen and the franc are both low-interest currencies, and US rates have risen far above theirs. A wide rate gap could stop any low-yielder from rising in a sell-off, with no change in the dollar.
+
+Reply: Each point of US–Japan gap lowers the yen’s sell-off gain by 0.18 points, so the gap’s 0.96-point rise accounts for 0.17 of the 2.18-point fall; and in 2020–⁠21, with the gap at 0.47 points, the gain had already gone.
+
+What would disprove it
+
+Over 2027–⁠28, the franc and the euro returning to their 2015–⁠19 sell-off gains against the dollar (+0.87% and +0.49% or more per 10% Nasdaq fall) while the yen’s stays below +0.5%: the change would then be Japan’s.
+
+The short answer
+
+For most of the 2010s the yen was the textbook safe haven: in a week when US stocks fell, it rose against the dollar. From February 2015 to December 2019 it gained +1.80% on average in a week in which the Nasdaq Composite fell 10%. Since January 2020 the same figure is −⁠0.38%. In every three-year window ending since January 2023 the yen’s sell-off gain has been between −⁠1.1% and +0.5%; in the windows ending from 2008 to 2019 it was above 1% 89% of the time.
+
+So, measured against the dollar, the yen is no longer a haven. But the usual explanations for that are about Japan: that its rates are too low, that its investors no longer bring money home in a crisis. The data point the other way. The Swiss franc, the other classic haven, lost its sell-off gain against the dollar too, from +0.87% to −⁠0.81%. The euro, which is no haven, used to gain a little on the dollar in sell-offs (+0.49% in 2015–⁠19) and now loses (−⁠1.01%). Against the euro the yen still gains, +0.63% per 10% fall. And Japanese investors cut their purchases of foreign securities in sell-off weeks by as much as before, or more.
+
+My reading, which is a hypothesis: what changed is mostly the dollar, which now holds its value in US sell-offs against nearly everything, rather than the yen.
+
+Background
+
+A safe-haven currency is one that gains value when riskier assets lose it. The yen earned the name in the 2008 crisis: in the week to 24 October 2008 the Nasdaq fell 9.3% and the yen rose 9.5% against the dollar. Three explanations are usually given. Japan’s residents own far more abroad than foreigners own in Japan (¥561.8 trillion more at the end of 2025, on the Ministry of Finance’s count), so in a crisis they can sell foreign assets and buy yen to bring the money home. Investors who borrowed cheaply in yen to buy higher-yielding assets (the carry trade) buy yen back when they cut risk. And sell-offs used to bring expectations of US rate cuts, which narrow the gap between US and Japanese rates and so lift the yen.
+
+The yen has since fallen far: from 115.17 yen per dollar at the end of 2021 to 161.33 in the week to 11 December 2026, a 28.6% fall in its dollar value. A fall over years says nothing by itself about a haven, which is about what happens in the bad weeks. This piece looks at the bad weeks.
+
+Data and method
+
+All series are weekly, from January 1990 to the week to 11 December 2026, taking each series’ last value in a week ending on Friday (1925 weeks).
+
+Exchange rates: the Federal Reserve Board’s H.10 noon buying rates in New York for the yen, the Swiss franc and the euro against the US dollar (FRED codes DEXJPUS, DEXSZUS, DEXUSEU, from ALFRED, the St. Louis Fed’s archive). The yen against the euro is computed from the first and third.
+US stocks: the Nasdaq Composite (NASDAQCOM, via ALFRED), used because ALFRED returned no data for the S&P 500 on 19 December 2026. The Cboe VIX index, from Cboe’s own file, is used as a check.
+Rates: the US 2-year Treasury yield (H.15, DGS2) less Japan’s 2-year government bond yield from the Ministry of Finance’s yield-curve file.
+Flows: the Ministry of Finance’s weekly report of Japanese residents’ net purchases of foreign equity and long-term debt securities, from the major financial institutions that must report (from the week of 2 January 2005).
+
+The measure throughout is a currency’s sell-off gain: its average per-cent change against the dollar in a week when the Nasdaq falls 10%, from a regression of weekly changes on the Nasdaq’s weekly change (minus ten times the slope), with robust standard errors. A positive number means the currency rises in a sell-off. The main comparison is February 2015 to December 2019 against January 2020 to December 2026, because the Swiss National Bank held the franc at 1.20 per euro from September 2011 to January 2015, which tied the franc to the euro.
+
+Findings
+Against the dollar the yen, the franc and the euro all do 1.50 to 2.18 points worse in sell-offs than in 2015–19; against the euro the yen does 0.67 worse
+
+Average weekly gain of each currency in a week in which the Nasdaq Composite falls 10%, per cent. February 2015 to December 2019 (254 weeks) and January 2020 to 11 Dec 2026 (363 weeks).
+
+2015–19
+2020–26
+
+−2%
+−1%
+0%
+1%
+2%
++1.80%
+−0.38%
+Yen against the dollar
++0.87%
+−0.81%
+Franc against the dollar
++0.49%
+−1.01%
+Euro against the dollar
++1.30%
++0.63%
+Yen against the euro
+Source: Federal Reserve Board H.10 rates and Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+The yen’s sell-off gain against the dollar has gone. It fell from +1.80% (standard error 0.34) to −⁠0.38% (0.28); the difference is 4.9 standard errors. Using the VIX instead of stocks gives the same answer: the yen’s average gain in a week when the VIX rises 10 points fell from +1.47% to +0.23%.
+
+The franc lost about as much, and the euro turned from a small gain to a loss. The franc went from +0.87% to −⁠0.81% (3.9 standard errors), a fall of 1.68 points against the yen’s 2.18. The euro’s went from +0.49% to −⁠1.01%, 1.50 points lower. Measured against the euro rather than the dollar, the yen’s sell-off gain fell only 0.67 points, from +1.30% to +0.63%, and is still positive. Most of what the yen lost against the dollar, the euro lost too.
+
+Only in 2022–24 did US sell-offs widen the US–Japan rate gap instead of narrowing it
+
+Average weekly change in the US 2-year Treasury yield less Japan’s 2-year government bond yield in a week in which the Nasdaq Composite falls 10%, basis points.
+
+−20
+−10
+0
+10
+20
+−11.4
+2008–12
+−9.8
+2013–19
+−6.4
+2020–21
++10.3
+2022–24
+−5.6
+2025–26
+Source: Federal Reserve Board H.15 (DGS2) and Nasdaq Composite via ALFRED; Japan Ministry of Finance JGB yields; IDRS calculations. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+The rate gap explains part of the old haven, and moved the wrong way in 2022–⁠24. In 2015–⁠19 a 10% stock fall came with a fall of 10.2 basis points in the US–Japan 2-year gap, and the yen rose about 8.1% for each point the gap narrowed, so +0.83 of the yen’s +1.80% came through rates. In 2022–⁠24, when sell-offs came with rising US yields, a 10% fall came with a rise of 10.3 basis points in the gap, and the rate channel subtracted 0.55 points. In 2025–⁠26 the gap narrowed in sell-offs again (−⁠5.6 basis points per 10% fall), but the yen gained only +0.28% (0.43).
+
+In a week when US stocks fall 10%, Japanese investors buy 555 billion yen less of foreign securities than in an average week, against 497 billion in 2015–19
+
+Japanese residents’ net purchases of foreign equity and long-term debt securities, billion yen a week: the average week, and the average in a week in which the Nasdaq Composite falls 10% less the average week. February 2015 to December 2019 and January 2020 to 11 Dec 2026.
+
+Average week
+Change in a 10% fall week
+
+−750
+−500
+−250
+0
+250
+500
++391
+−497
+2015–19
++80
+−555
+2020–26
+Source: Japan Ministry of Finance, International Transactions in Securities (weekly, designated major investors); Nasdaq Composite via ALFRED; IDRS calculations. Fetched 19 Dec 2026.
+Download the data (CSV)
+
+Japanese investors still pull back from foreign securities in sell-offs. In 2015–⁠19, net purchases of foreign securities in a week when the Nasdaq fell 10% were 497 billion yen below the average week (standard error 248). Since 2020 they are 555 billion below (165). What did change is the average week: net purchases fell from 391 billion yen to 80 billion.
+
+The largest sell-offs. The ten worst weeks for the Nasdaq since 2008 show the same shift, less cleanly. The yen rose in all 5 before 2020 and in 3 of the 5 since; the two falls came in March 2020, when investors sold almost everything for dollars.
+
+Week to	Nasdaq	Yen/$	Franc/$	Yen/€	Rate gap, bp
+3 Oct 2008	−⁠10.8%	+0.3%	−⁠3.6%	+5.9%	−⁠43
+10 Oct 2008	−⁠15.3%	+6.4%	+0.7%	+9.1%	−⁠10
+24 Oct 2008	−⁠9.3%	+9.5%	−⁠1.6%	+16.6%	0
+21 Nov 2008	−⁠8.7%	+1.3%	−⁠3.0%	+2.9%	−⁠14
+21 Dec 2018	−⁠8.4%	+2.0%	+0.6%	+1.1%	−⁠11
+28 Feb 2020	−⁠10.5%	+3.3%	+1.1%	+2.0%	−⁠39
+13 Mar 2020	−⁠8.2%	−⁠1.7%	−⁠1.8%	+0.5%	−⁠8
+20 Mar 2020	−⁠12.6%	−⁠3.7%	−⁠3.3%	−⁠0.3%	−⁠16
+4 Apr 2025	−⁠10.0%	+3.0%	+3.1%	+1.2%	+6
+20 Nov 2026	−⁠10.0%	+0.7%	−⁠0.1%	+1.2%	−⁠19
+
+Weekly per-cent changes; the rate gap is the US less the Japanese 2-year yield.
+
+The argument
+
+What the data show: since 2020 the yen does not rise against the dollar in a US sell-off, on average; the franc does not either; the euro falls more than it did; and the yen still rises against the euro, by about half as much as in 2015–⁠19.
+
+What I infer, as a hypothesis: the change is mostly on the dollar’s side. If something about Japan had broken the yen’s haven role, the franc should have kept its own, the euro’s behaviour should not have changed, and the yen should have lost as much against the euro as against the dollar. None of the three holds. On the dollar’s side, the rate channel accounts for the worst of it, 2022–⁠24, when sell-offs came with higher US yields rather than lower. It does not account for 2020–⁠21 or for 2025–⁠26, so the rest of the dollar’s new strength in sell-offs has no explanation in these data.
+
+The rival explanations put the change in Japan. The first is repatriation: Japanese investors no longer sell foreign assets in a crisis. The flows rule it out in its simple form: the drop in their net purchases in a sell-off week is as large since 2020 as it was in 2015–⁠19. The second is the carry trade: with US rates far above Japan’s, the yen has become a currency people borrow in, not one they hold. Taken across 1990 to 2026, the yen’s sell-off gain does fall as the gap widens, by 0.18 points per point of gap (0.07), but the gap’s rise between the two periods, 0.96 points, accounts for 0.17 of the 2.18-point fall, about 8%.
+
+Objections and replies
+
+“Both havens are low-interest currencies. US rates rose above both, so the gap explains both.” The gap’s measured effect is too small to do it, as above. And the timing is wrong: in 2020–⁠21 the US–Japan gap averaged 0.47 points, below 2015–⁠19’s 1.64, and the yen’s sell-off gain was already −⁠0.44% (0.56), or +0.05% leaving out February to April 2020.
+
+“2020–⁠26 is one long event: the pandemic and then the inflation shock.” Partly true, which is why the hypothesis is stated with its gap. The split by sub-period shows the yen’s gain near zero or below in each of 2020–⁠21 (−⁠0.44%), 2022–⁠24 (−⁠0.73%) and 2025–⁠26 (+0.28%), three different kinds of sell-off. The standard errors in each are wide (0.56, 0.41 and 0.43).
+
+“The yen still jumps in a real crisis: look at April 2025.” It rose +3.0% against the dollar in the week to 4 Apr 2025, but the franc rose as much (+3.1%), and against the euro the yen gained only +1.2%: that week the dollar itself fell, and US yields rose while stocks fell (the gap widened 6 basis points). One week does not overturn the averages, and it fits a dollar-side story as well as a Japanese one.
+
+“A tech-heavy index is the wrong measure of risk.” The VIX, which measures expected swings in the broader S&P 500, gives the same fall in the yen’s gain (+1.47% to +0.23% per 10 points).
+
+Limits
+Weekly regressions average over calm and stressed weeks. A haven may matter most in the few worst weeks, and only 5 of the ten worst weeks since 2008 fall after 2019.
+The H.10 rates are noon New York rates, the stock and VIX data are closing values; within a week the timing difference is small but not nil.
+“Mostly the dollar” rests on comparing the yen with two other currencies. A broad dollar index against many currencies would be a stronger test; the Fed’s daily broad index starts only in 2006.
+The flows cover reporting institutions only, are net figures, and do not show hedging: an investor who keeps foreign bonds but sells dollars forward buys yen without appearing as a seller.
+The rate split uses 2-year yields; expected policy rates over a shorter horizon might show a larger rate channel.
+None of this is a statement about where the yen will go.
+Sources
+Board of Governors of the Federal Reserve System, H.10 Foreign Exchange Rates and H.15 Selected Interest Rates, via the Federal Reserve Bank of St. Louis’s archive ALFRED: DEXJPUS, DEXSZUS, DEXUSEU, DGS2.
+Nasdaq Composite index, NASDAQCOM, via ALFRED.
+Cboe Global Markets, VIX index daily history.
+Ministry of Finance, Japan, JGB interest rates, historical and current-month files.
+Ministry of Finance, Japan, International Transactions in Securities, weekly, based on reports from designated major investors.
+Ministry of Finance, Japan, International Investment Position of Japan (End of 2025).
+Swiss National Bank, minimum exchange rate of CHF 1.20 per euro, 6 September 2011 to 15 January 2015: speech by Thomas Jordan, 24 April 2015.
+
+All data files and the script that computes every figure are on the data page and in analysis/yen-safe-haven/.
+
+Revision history
+19 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Does the yen still rise when stock markets fall?
+Did Japanese investors stop bringing money home in a crisis?
+Recently revised
+Turkish Airlines: since 2019 real pay rises and more staff have taken pay to 23.1% of revenue; a cheap lira hid the pay rises until 2022
+19 December, first published
+Why did food prices stay high after energy prices fell?
+19 December, data to November 2026; 36 models of the commodity share; pay and core prices as yardsticks; pass-through labelled in log points
+Who paid for the euro area’s rate rises: borrowers, savers or banks?
+18 December, first published
+Data for this analysis
+Weekly changes: yen, franc, euro, Nasdaq, VIX, rate gap, Japanese flows
+1925 weeks, 1990 to 2026, CSV
+Rolling three-year sell-off responses, yen and franc
+weekly, 1993 to 2026, CSV
+All 16 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of the yen’s and the Swiss franc’s average gain against the dollar in a week when US stocks fall 10%, over rolling three-year windows from 1993 to 2026. Yen: 0.0% in 1993-01-01, +0.4% in 2026-12-11; lowest −1.1% in 2023-02-24 and 2023-03-03, highest +3.1% in 2008-10-31 and 2008-11-07. Swiss franc: +1.3% in 1993-01-01, 0.0% in 2026-12-11; lowest −1.8% in 2014-08-29, highest +2.2% in 4 periods, the first 2017-10-20 and the last 2017-12-01.
+Bar chart comparing four currency measures’ average gain in a week when US stocks fall 10%, in 2015 to 2019 and since 2020. 2015–19: Yen against the dollar +1.80%; Franc against the dollar +0.87%; Euro against the dollar +0.49%; Yen against the euro +1.30%. 2020–26: Yen against the dollar −0.38%; Franc against the dollar −0.81%; Euro against the dollar −1.01%; Yen against the euro +0.63%.
+Bar chart of the change in the US–Japan two-year rate gap in a week when US stocks fall 10%, in five periods: negative in all but 2022 to 2024. Change in the rate gap: 2008–12 −11.4; 2013–19 −9.8; 2020–21 −6.4; 2022–24 +10.3; 2025–26 −5.6.
+Bar chart of Japanese residents’ weekly net purchases of foreign securities, on average and in a week when US stocks fall 10%, in 2015 to 2019 and since 2020. Average week: 2015–19 +391; 2020–26 +80. Change in a 10% fall week: 2015–19 −497; 2020–26 −555.
