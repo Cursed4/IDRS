@@ -15,7 +15,7 @@ Design.
                               so a positive number is a yen gain;
     Swiss franc against the dollar, likewise from CHF per USD; the euro against the dollar from USD per EUR;
     the yen against the euro from JPY per EUR (= JPY per USD x USD per EUR);
-    US stocks: the Nasdaq Composite's per cent change (the only broad US index FRED carries back to 1990).
+    US stocks: the Nasdaq Composite's per cent change (daily history in ALFRED's file back to 1971).
 - "Sell-off gain": minus 5 times the OLS slope on the Nasdaq's falls (min(change, 0)) in a regression of the
   currency's weekly change on the Nasdaq's falls and rises (max(change, 0)) as separate regressors, i.e. the
   currency's change in a week in which US stocks fall 5%, relative to a flat week. Standard errors are
@@ -27,6 +27,9 @@ Design.
   the second term is the part that comes through the rate gap (all with the falls-only slopes).
 - Flows: Japan's Ministry of Finance weekly report of residents' net acquisition of foreign equity and
   long-term debt ("subtotal"), 100 million yen, for the week Sunday to Saturday; matched to the Friday in it.
+- Own part (the page's main measure): the same split with the week's change in the US 2-year yield in place of
+  the gap: the slope on falls with the yield change held constant is the yen's own gain; the rest comes through
+  US yields. Also two kinds of sell-off (yield up / yield down), kept in the data files only.
 - Periods: 1990-99, 2000-07, 2008-19 (with 2008-12, 2013-19, 2015-19), 2020-26 to the latest common week
   (with 2020-22, 2023-26, 2020-21, 2022-24, 2025-26). The Swiss National Bank held a floor of CHF 1.20 per euro from 6 September 2011 to
   15 January 2015, so franc comparisons also use 2015-19 (from February 2015), which excludes it.
@@ -269,7 +272,7 @@ with open(os.path.join(DATA, "chart_split.csv"), "w", newline="") as fh:
     for k, lab in BASES:
         # the dollar's own gain against the basket in a sell-off = minus the basket's gain against the dollar
         w.writerow([lab, w4(T[k]["yenbroad"]), w4(-T[k]["broad"])])
-for k in ("2008-19", "2013-19", "2015-19", "2020-26", "2020-22", "2023-26", "2025-26"):
+for k in ("2008-19", "2008-12", "2013-19", "2015-19", "2020-26", "2020-22", "2023-26", "2025-26"):
     put(f"{k.replace('-', '_')}_dollar", f(-T[k]["broad"], 2, True))
     put(f"{k.replace('-', '_')}_dollar_afe", f(-T[k]["afe"], 2, True))
 d = lambda k: float(V[k])
@@ -335,13 +338,15 @@ for k in KIND_P:
 with open(os.path.join(DATA, "chart_kinds.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["period", "yen_vs_basket_when_us2y_falls_pct", "yen_vs_basket_when_us2y_rises_pct"])
-    for k, out, _ in kind_rows[:4]:
-        w.writerow([k.replace("-", "–"), w4(out["yenbroad"][0]), w4(out["yenbroad"][2])])
+    order = {k: (out, sh) for k, out, sh in kind_rows}
+    for k, lab in (("2015-19", "2015–19"), ("2020-22", "2020–22"), ("2023-26", "2023–26"), ("2008-19", "2008–19, all")):
+        out = order[k][0]
+        w.writerow([lab, w4(out["yenbroad"][0]), w4(out["yenbroad"][2])])
 with open(os.path.join(DATA, "chart_mix.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["period", "share_of_nasdaq_down_weeks_with_us2y_up_pct"])
-    for k, _, sh in kind_rows[:4]:
-        w.writerow([k.replace("-", "–"), f"{sh:.2f}"])
+    for k, lab in (("2008-19", "2008–19"), ("2015-19", "2015–19"), ("2020-22", "2020–22"), ("2023-26", "2023–26")):
+        w.writerow([lab, f"{order[k][1]:.2f}"])
 with open(os.path.join(DATA, "table_kinds.csv"), "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["period", "measure", "gain_when_us2y_falls", "se", "gain_when_us2y_rises", "se",
@@ -350,6 +355,28 @@ with open(os.path.join(DATA, "table_kinds.csv"), "w", newline="") as fh:
         for col in ("yen", "yenbroad", "dollar"):
             w.writerow([k, {"yen": "yen vs dollar", "yenbroad": "yen vs broad basket",
                             "dollar": "dollar vs broad basket"}[col]] + [w4(x) for x in out[col]] + [f"{sh:.2f}"])
+# how much of the fall in the pooled gain does the mix account for? Apply 2015-19's behaviour in each kind
+# (its intercept and three slopes) to the later weeks and re-estimate the pooled sell-off gain on that.
+def with_base_behaviour(base, target, col):
+    B = [r for r in SEL[base] if r.get(col) is not None]
+    b, _ = ols([r[col] for r in B], [[1, min(r["stk"], 0.0) * (r["dus2"] > 0), min(r["stk"], 0.0) * (r["dus2"] <= 0),
+                                      max(r["stk"], 0.0)] for r in B])
+    T_ = [dict(r, pred=b[0] + b[1] * min(r["stk"], 0.0) * (r["dus2"] > 0) + b[2] * min(r["stk"], 0.0) * (r["dus2"] <= 0)
+               + b[3] * max(r["stk"], 0.0)) for r in SEL[target] if r.get(col) is not None]
+    return resp(T_, "pred")[0]
+
+
+for tgt in ("2020-26", "2023-26"):
+    tk = tgt.replace("-", "_")
+    for col in ("yenbroad", "yen"):
+        cf = with_base_behaviour("2015-19", tgt, col)
+        put(f"mix_cf_{tk}_{col}", f(cf, 2, True))
+        tot = d(f"2015_19_{col}") - d(f"{tk}_{col}")
+        mix = d(f"2015_19_{col}") - float(f(cf, 2))
+        put(f"mix_part_{tk}_{col}", f(mix, 2))
+        put(f"mix_total_{tk}_{col}", f(tot, 2))
+        put(f"mix_share_{tk}_{col}", f(100 * float(f(mix, 2)) / float(f(tot, 2)), 0))
+
 put("kind_line", f(d("2015_19_yenbroad_ratefall") / 2, 2))
 put("kind_change", f(d("2023_26_yenbroad_ratefall") - d("2015_19_yenbroad_ratefall"), 2, True))
 put("kind_change_se", f(math.sqrt(d("2023_26_yenbroad_ratefall_se") ** 2 + d("2015_19_yenbroad_ratefall_se") ** 2), 2))
@@ -421,6 +448,115 @@ put("roll_peak_yeneur", f(pk[2], 1, True))
 put("roll_peak_yeneur_week", pk[0].strftime("%B %Y"))
 put("roll_post_first", post[0][0].strftime("%-d %b %Y"))
 
+# ---------------------------------------------------------------- the yen's own gain, net of US yields (v4)
+# Add the week's change in the US 2-year yield to the sell-off regression. The yen's sell-off gain then splits
+# exactly (OLS algebra) into its own part (the slope on falls with the yield change held constant) and the part
+# that comes through US yields (the yen's slope on the yield change times the yield change's slope on falls).
+def own_split(R, col):
+    R = [r for r in R if r.get(col) is not None]
+    b, s_ = ols([r[col] for r in R], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0), r["dus2"]] for r in R])
+    g, gs = ols([r["dus2"] for r in R], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0)] for r in R])
+    total = resp(R, col)[0]
+    own, via = -FALL * b[1], -FALL * b[3] * g[1]
+    assert abs(own + via - total) < 1e-9
+    return dict(total=total, own=own, own_se=FALL * s_[1], via=via, per100=100 * b[3], per100_se=100 * s_[3],
+                yfall=-FALL * g[1], yfall_se=FALL * gs[1], n=len(R))
+
+
+P4 = [("2008-12", "2008–12"), ("2013-19", "2013–19"), ("2020-22", "2020–22"), ("2023-26", "2023–26")]
+OWN = {}
+for k in ["2008-12", "2013-19", "2015-19", "2020-22", "2023-26", "2008-19", "2020-26", "2022-24"]:
+    key = k.replace("-", "_")
+    for col in ("yenbroad", "yenafe", "yen"):
+        o = own_split(SEL[k], col)
+        OWN[(k, col)] = o
+        put(f"{key}_{col}_own", f(o["own"], 2, True))
+        put(f"{key}_{col}_own_se", f(o["own_se"], 2))
+        put(f"{key}_{col}_via", f(o["via"], 2, True))
+        put(f"{key}_{col}_per100", f(o["per100"], 1, True))
+    put(f"{key}_yfall", f(OWN[(k, "yenbroad")]["yfall"], 1, True))
+    put(f"{key}_yfall_se", f(OWN[(k, "yenbroad")]["yfall_se"], 1))
+with open(os.path.join(DATA, "chart_parts.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["period", "own_gain_net_of_us_yields_pct", "gain_through_us_yields_pct"])
+    for k, lab in P4:
+        w.writerow([lab, w4(OWN[(k, "yenbroad")]["own"]), w4(OWN[(k, "yenbroad")]["via"])])
+with open(os.path.join(DATA, "chart_yields.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["period", "us2y_change_bp_in_selloff_week"])
+    for k, lab in P4:
+        w.writerow([lab, f"{OWN[(k, 'yenbroad')]['yfall']:.3f}"])
+with open(os.path.join(DATA, "table_parts.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["period", "measure", "total", "own_net_of_us_yields", "se", "through_us_yields",
+                "change_pct_per_100bp_us2y", "se", "us2y_change_bp_in_selloff_week", "se", "weeks"])
+    for k in ["2008-12", "2013-19", "2015-19", "2020-22", "2023-26", "2008-19", "2020-26", "2022-24"]:
+        for col in ("yenbroad", "yenafe", "yen"):
+            o = OWN[(k, col)]
+            w.writerow([k, {"yenbroad": "yen vs broad basket", "yenafe": "yen vs advanced-economy basket",
+                            "yen": "yen vs dollar"}[col]] + [w4(o[x]) for x in
+                       ("total", "own", "own_se", "via", "per100", "per100_se", "yfall", "yfall_se")] + [o["n"]])
+put("own_keep_2023_26", f(100 * d("2023_26_yenbroad_own") / d("2013_19_yenbroad_own"), 0))
+put("own_keep_2008_12", f(100 * d("2023_26_yenbroad_own") / d("2008_12_yenbroad_own"), 0))
+a, sa = d("2013_19_yenbroad_own"), d("2013_19_yenbroad_own_se")
+b2, sb = d("2023_26_yenbroad_own"), d("2023_26_yenbroad_own_se")
+put("own_change", f(b2 - a, 2, True))
+put("own_change_se", f(math.sqrt(sa ** 2 + sb ** 2), 2))
+put("own_ci_low", f(d("own_change") - 1.96 * d("own_change_se"), 1, True))
+put("own_ci_high", f(d("own_change") + 1.96 * d("own_change_se"), 1, True))
+put("own_change_z", f((b2 - a) / math.sqrt(sa ** 2 + sb ** 2), 1))
+for k, _ in P4:
+    put(f"{k.replace('-', '_')}_gap_avg", f(sum(r["gap"] for r in SEL[k]) / len(SEL[k]), 2))
+
+# trend against the rate gap, weeks since 2008, yen against the broad basket, US yield change held constant
+R08 = [r for r in rows if r["week"] >= D0(2008, 1, 1) and "yenbroad" in r]
+yrs = lambda r: (r["week"] - D0(2008, 1, 1)).days / 365.25
+b, s_ = ols([r["yenbroad"] for r in R08], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0), r["dus2"],
+                                             min(r["stk"], 0.0) * r["gaplag"]] for r in R08])
+put("own_gap_only", f(-FALL * b[4], 2, True))
+put("own_gap_only_se", f(FALL * s_[4], 2))
+b, s_ = ols([r["yenbroad"] for r in R08], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0), r["dus2"],
+                                             min(r["stk"], 0.0) * r["gaplag"], min(r["stk"], 0.0) * yrs(r)] for r in R08])
+put("own_gap_with_trend", f(-FALL * b[4], 2, True))
+put("own_gap_with_trend_se", f(FALL * s_[4], 2))
+put("own_trend", f(-FALL * b[5], 2, True))
+put("own_trend_se", f(FALL * s_[5], 2))
+
+# rolling three-year windows of the yen against the broad basket: total and own part
+rown = []
+for i in range(155, len(rows)):
+    R = rows[i - 155:i + 1]
+    if not all("yenbroad" in r for r in R):
+        continue
+    o = own_split(R, "yenbroad")
+    rown.append((R[-1]["week"], o["total"], o["own"]))
+with open(os.path.join(DATA, "chart_rolling_own.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["week", "yen_vs_basket_all_pct", "yen_vs_basket_net_of_us_yields_pct"])
+    for wk, t, o in rown:
+        w.writerow([wk.isoformat(), f"{t:.4f}", f"{o:.4f}"])
+put("rown_first", rown[0][0].strftime("%B %Y"))
+put("rown_last_own", f(rown[-1][2], 1, True))
+put("rown_last_total", f(rown[-1][1], 1, True))
+put("rown_max_own", f(max(x[2] for x in rown), 1, True))
+put("rown_max_own_week", max(rown, key=lambda x: x[2])[0].strftime("%B %Y"))
+post = [x for x in rown if x[0] >= D0(2023, 1, 1)]
+put("rown_post_max_own", f(max(x[2] for x in post), 1, True))
+put("rown_post_min_own", f(min(x[2] for x in post), 1, True))
+pre9 = [x for x in rown if x[0] <= D0(2019, 12, 31)]
+put("rown_pre_min_own", f(min(x[2] for x in pre9), 1, True))
+put("rown_pre_max_own", f(max(x[2] for x in pre9), 1, True))
+put("rown_pre_share_above_post_max", f(100 * sum(x[2] > max(y[2] for y in post) for x in pre9) / len(pre9), 0))
+
+# the test: the own part over 2027-28 (104 weeks), line half way between 2023-26 and 2013-19
+line = (d("2023_26_yenbroad_own") + d("2013_19_yenbroad_own")) / 2
+put("own_line", f(line, 2))
+se2 = d("2023_26_yenbroad_own_se") * math.sqrt(OWN[("2023-26", "yenbroad")]["n"] / 104)
+put("own_test_se", f(se2, 2))
+Phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
+put("own_false_alarm", f(100 * (1 - Phi((float(V["own_line"]) - d("2023_26_yenbroad_own")) / float(V["own_test_se"]))), 0))
+put("own_power", f(100 * (1 - Phi((float(V["own_line"]) - d("2013_19_yenbroad_own")) / float(V["own_test_se"]))), 0))
+
 # ---------------------------------------------------------------- the rate-gap level (carry rival)
 def carry(R, with_dgap):
     X = [[1, min(r["stk"], 0.0), max(r["stk"], 0.0), min(r["stk"], 0.0) * r["gaplag"]]
@@ -480,7 +616,7 @@ with open(os.path.join(DATA, "table_episodes.csv"), "w", newline="") as fh:
                     f"{100 * (W['jgb2'][r['week']] - W['jgb2'][a]):.1f}", f"{r['dgap']:.2f}", r in eps])
 for i, r in enumerate(eps_all, 1):
     a = r["week"] - dt.timedelta(days=7)
-    put(f"ep{i}_week", r["week"].strftime("%-d %b %y"))
+    put(f"ep{i}_week", r["week"].strftime("%-d %b %y").replace(" ", "\u00a0"))
     for nm, val, dd in (("stk", r["stk"], 1), ("yen", r["yen"], 1), ("yenbroad", r["yenbroad"], 1),
                         ("yeneur", r["yeneur"], 1), ("dgap", r["dgap"], 0),
                         ("dus2", 100 * (W["us2"][r["week"]] - W["us2"][a]), 0),

@@ -19,3 +19,11 @@ Tutor 7.4, finance 7.6, economist 6.7, fact-checker 7.9, designer 7.3. No printe
 - Designer: split-chart bars rounded to whole numbers on phones; split-chart title wrong ("lowest in 2015–19": 2013–19 is lower); rate chart highlight unexplained.
 - Run 49 response (v3): a test suggested by the reviewers' points on rate-driven sell-offs: split sell-off weeks by whether the US 2-year yield rose or fell. Yen vs basket in falling-yield sell-offs +1.75 (2015–19), +1.17 (2023–26); in rising-yield ones −0.51 and −0.02; rising-yield share of falling-stock weeks 32% (2008–19) → 50% (2020–26). Claim rebuilt on that; AFE shown; all wording mismatches fixed.
 
+## Round 3 (v3, run 49): 7.34, blocked (economist below 7.0; statements contradicted by the page's own 2008–19 figures)
+Tutor 7.4, finance 7.0, economist 6.4, fact-checker 8.3, designer 7.6. No printed number disagreed with the data.
+- All four analytical reviewers: "did not before 2020 either" is false for 2008–19 (+2.04, 2008–12 +2.55) and the lead chart's first pair shows it. "Mainly because" (the mix) is not shown: shift-share 27–60% against 2015–19 depending on order and weights, about 0–9% against 2008–19. The yes/no split on the same week's yield is fragile at the cut-off (±5bp flips 2015–19 rising-yield to +0.73); only 2 of 16 big 2015–19 falls were rising-yield weeks.
+- Economist and finance (decisive): with the US 2-year change as a continuous control, the yen's own gain against the basket falls 1.18 → 0.55 (2015–19 → 2023–26), z ≈ 1.9: the decay rival is stronger than the page admits. The disproof line already fired in 11% of two-year windows since 2023.
+- Fact-check: "sharper among falls of 3% or more" false for 2023–26 (40% vs 52%); the week to 13 Mar 2020 had an unchanged yield; carry since-2008 without Δgap (−0.18) left out; SOURCES rows for table_periods incomplete.
+- Designer: lead chart's first pair contradicts the title and overlapping periods sit side by side; tables hide cited columns on phones; euro and basket lines close in colour.
+- Run 49 response (v4): the claim rebuilt on the continuous split (own gain net of US yields vs through yields) on non-overlapping periods 2008–12, 2013–19, 2020–22, 2023–26; carry tested on the basket with a trend (gap +0.08, se 0.12; trend −0.13 a year, se 0.04); disproof on the own part with stated false-alarm and power.
+
