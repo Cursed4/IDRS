@@ -496,6 +496,30 @@ with open(os.path.join(DATA, "table_parts.csv"), "w", newline="") as fh:
             w.writerow([k, {"yenbroad": "yen vs broad basket", "yenafe": "yen vs advanced-economy basket",
                             "yen": "yen vs dollar"}[col]] + [w4(o[x]) for x in
                        ("total", "own", "own_se", "via", "per100", "per100_se", "yfall", "yfall_se")] + [o["n"]])
+# robustness: the US-Japan gap's change as the control instead of the US yield; and leaving out the crisis weeks
+# (September 2008 to March 2009, February to April 2020)
+CRISIS = lambda w: D0(2008, 9, 1) <= w <= D0(2009, 3, 31) or D0(2020, 2, 1) <= w <= D0(2020, 4, 30)
+
+
+def own_ctl(R, col, ctl):
+    R = [r for r in R if r.get(col) is not None]
+    b, s_ = ols([r[col] for r in R], [[1, min(r["stk"], 0.0), max(r["stk"], 0.0), r[ctl]] for r in R])
+    return -FALL * b[1], FALL * s_[1]
+
+
+with open(os.path.join(DATA, "table_robustness.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["period", "own_us2y_control", "se", "own_gap_control", "se", "own_without_crisis_weeks", "se",
+                "own_advanced_basket", "se"])
+    for k, _ in P4:
+        key = k.replace("-", "_")
+        g, gs = own_ctl(SEL[k], "yenbroad", "dgap")
+        x, xs = own_ctl([r for r in SEL[k] if not CRISIS(r["week"])], "yenbroad", "dus2")
+        put(f"{key}_own_gapctl", f(g, 2, True))
+        put(f"{key}_own_nocrisis", f(x, 2, True))
+        o, oa = OWN[(k, "yenbroad")], OWN[(k, "yenafe")]
+        w.writerow([k, w4(o["own"]), w4(o["own_se"]), w4(g), w4(gs), w4(x), w4(xs), w4(oa["own"]), w4(oa["own_se"])])
+
 put("own_keep_2023_26", f(100 * d("2023_26_yenbroad_own") / d("2013_19_yenbroad_own"), 0))
 put("own_keep_2008_12", f(100 * d("2023_26_yenbroad_own") / d("2008_12_yenbroad_own"), 0))
 a, sa = d("2013_19_yenbroad_own"), d("2013_19_yenbroad_own_se")
@@ -521,6 +545,70 @@ put("own_gap_with_trend", f(-FALL * b[4], 2, True))
 put("own_gap_with_trend_se", f(FALL * s_[4], 2))
 put("own_trend", f(-FALL * b[5], 2, True))
 put("own_trend_se", f(FALL * s_[5], 2))
+
+# a step after 2019 against the rate gap, in one regression on weeks since 2008
+POST = lambda r: 1.0 if r["week"] >= D0(2020, 1, 1) else 0.0
+FL = lambda r: min(r["stk"], 0.0)
+b, s_ = ols([r["yenbroad"] for r in R08], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"],
+                                             FL(r) * POST(r)] for r in R08])
+put("step_gap", f(-FALL * b[4], 2, True))
+put("step_gap_se", f(FALL * s_[4], 2))
+put("step", f(-FALL * b[5], 2, True))
+put("step_se", f(FALL * s_[5], 2))
+put("step_gap_low", f(-FALL * b[4] - 1.96 * FALL * s_[4], 2, True))
+for k in ("2013-19", "2020-22", "2023-26", "2020-26"):
+    R = [r for r in SEL[k] if "yenbroad" in r]
+    b, s_ = ols([r["yenbroad"] for r in R], [[1, FL(r), max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"]] for r in R])
+    put(f"{k.replace('-', '_')}_within_gap", f(-FALL * b[4], 2, True))
+    put(f"{k.replace('-', '_')}_within_gap_se", f(FALL * s_[4], 2))
+    wts = [FL(r) ** 2 for r in R]
+    put(f"{k.replace('-', '_')}_gap_fallweighted", f(sum(w_ * r["gaplag"] for w_, r in zip(wts, R)) / sum(wts), 2))
+    v, vs, _ = resp_sym(R, "yenbroad", "dvix")
+    put(f"{k.replace('-', '_')}_yenbroad_vix", f(v, 2, True))
+    put(f"{k.replace('-', '_')}_yenbroad_vix_se", f(vs, 2))
+x = [r for r in SEL["2008-12"] if "yenbroad" in r and not (D0(2008, 9, 1) <= r["week"] <= D0(2008, 12, 31))]
+o = own_split(x, "yenbroad")
+put("2008_12_x08_own", f(o["own"], 2, True))
+put("2008_12_x08_own_se", f(o["own_se"], 2))
+a, sa = d("2013_19_yenbroad_own"), d("2013_19_yenbroad_own_se")
+b2, sb = d("2020_26_yenbroad_own"), d("2020_26_yenbroad_own_se")
+put("own_change_2026", f(b2 - a, 2, True))
+put("own_change_2026_se", f(math.sqrt(sa ** 2 + sb ** 2), 2))
+put("own_change_2026_z", f((b2 - a) / math.sqrt(sa ** 2 + sb ** 2), 1))
+put("own_keep_2020_26", f(100 * b2 / a, 0))
+
+# two-year blocks of the own gain with their average gap (for the carry comparison)
+with open(os.path.join(DATA, "table_two_year.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["years", "own_gain_net_of_us_yields_pct", "se", "average_gap_pct_points", "weeks"])
+    two = []
+    for y0 in range(2008, 2025, 2):
+        y1 = 2026 if y0 == 2024 else y0 + 1      # the last block runs to the latest week
+        R = [r for r in rows if y0 <= r["week"].year <= y1 and "yenbroad" in r]
+        o = own_split(R, "yenbroad")
+        g = sum(r["gap"] for r in R) / len(R)
+        lab = f"{y0}–{str(y1)[2:]}"
+        two.append((lab, o["own"]))
+        w.writerow([lab, w4(o["own"]), w4(o["own_se"]), w4(g), len(R)])
+        put(f"y{y0}_own", f(o["own"], 2, True))
+        put(f"y{y0}_own_se", f(o["own_se"], 2))
+        put(f"y{y0}_gap", f(g, 2))
+with open(os.path.join(DATA, "chart_two_year.csv"), "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(["years", "short", "own_gain_net_of_us_yields_pct"])
+    for lab, v in two:
+        w.writerow([lab, lab[2:], w4(v)])
+# the gap within periods: separate fall slopes for each of the four periods plus one gap interaction
+PER = lambda r: next(i for i, (k, _) in enumerate(P4) if dict(PERIODS)[k](r["week"])) if any(
+    dict(PERIODS)[k](r["week"]) for k, _ in P4) else None
+R4 = [r for r in R08 if PER(r) is not None]
+X = [[1, max(r["stk"], 0.0), r["dus2"], FL(r) * r["gaplag"]] + [FL(r) * (PER(r) == i) for i in range(4)] for r in R4]
+b, s_ = ols([r["yenbroad"] for r in R4], X)
+put("within_gap", f(-FALL * b[3], 2, True))
+put("within_gap_se", f(FALL * s_[3], 2))
+# the US-Japan gap's change as the yield control: change from 2013-19 to 2023-26
+put("own_gapctl_change", f(d("2023_26_own_gapctl") - d("2013_19_own_gapctl"), 2, True))
+put("own_gapctl_keep", f(100 * d("2023_26_own_gapctl") / d("2013_19_own_gapctl"), 0))
 
 # rolling three-year windows of the yen against the broad basket: total and own part
 rown = []
@@ -548,14 +636,37 @@ put("rown_pre_min_own", f(min(x[2] for x in pre9), 1, True))
 put("rown_pre_max_own", f(max(x[2] for x in pre9), 1, True))
 put("rown_pre_share_above_post_max", f(100 * sum(x[2] > max(y[2] for y in post) for x in pre9) / len(pre9), 0))
 
-# the test: the own part over 2027-28 (104 weeks), line half way between 2023-26 and 2013-19
-line = (d("2023_26_yenbroad_own") + d("2013_19_yenbroad_own")) / 2
+# the test: the own part over 2027-28 (104 weeks), line half way between 2020-26 and 2013-19. Its error rates are
+# found by block bootstrap (8-week blocks, 2,000 draws, fixed seed): 104-week samples drawn from 2020-26 weeks (the
+# own gain stays at its 2020-26 level) and from 2013-19 weeks (it returns to its 2013-19 level).
+import random
+line = (d("2020_26_yenbroad_own") + d("2013_19_yenbroad_own")) / 2
 put("own_line", f(line, 2))
-se2 = d("2023_26_yenbroad_own_se") * math.sqrt(OWN[("2023-26", "yenbroad")]["n"] / 104)
-put("own_test_se", f(se2, 2))
 Phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
-put("own_false_alarm", f(100 * (1 - Phi((float(V["own_line"]) - d("2023_26_yenbroad_own")) / float(V["own_test_se"]))), 0))
-put("own_power", f(100 * (1 - Phi((float(V["own_line"]) - d("2013_19_yenbroad_own")) / float(V["own_test_se"]))), 0))
+
+
+def boot(k, draws=2000, block=8, seed=49):
+    R = [r for r in SEL[k] if "yenbroad" in r]
+    rng = random.Random(seed)
+    out = []
+    for _ in range(draws):
+        sample = []
+        while len(sample) < 104:
+            i = rng.randrange(0, len(R) - block + 1)
+            sample.extend(R[i:i + block])
+        sample = sample[:104]
+        try:
+            out.append(own_split(sample, "yenbroad")["own"])
+        except ZeroDivisionError:
+            pass
+    return out
+
+
+bs_now, bs_old = boot("2020-26"), boot("2013-19")
+put("own_false_alarm", f(100 * sum(x >= line for x in bs_now) / len(bs_now), 0))
+put("own_power", f(100 * sum(x >= line for x in bs_old) / len(bs_old), 0))
+m = sum(bs_now) / len(bs_now)
+put("own_test_se", f(math.sqrt(sum((x - m) ** 2 for x in bs_now) / (len(bs_now) - 1)), 2))
 
 # ---------------------------------------------------------------- the rate-gap level (carry rival)
 def carry(R, with_dgap):

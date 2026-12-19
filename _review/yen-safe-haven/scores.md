@@ -27,3 +27,12 @@ Tutor 7.4, finance 7.0, economist 6.4, fact-checker 8.3, designer 7.6. No printe
 - Designer: lead chart's first pair contradicts the title and overlapping periods sit side by side; tables hide cited columns on phones; euro and basket lines close in colour.
 - Run 49 response (v4): the claim rebuilt on the continuous split (own gain net of US yields vs through yields) on non-overlapping periods 2008–12, 2013–19, 2020–22, 2023–26; carry tested on the basket with a trend (gap +0.08, se 0.12; trend −0.13 a year, se 0.04); disproof on the own part with stated false-alarm and power.
 
+## Round 4 (v4, run 49): 7.52, blocked (economist below 7.0; prose contradicted by the page's own table)
+Tutor 7.6, finance 7.4, economist 6.7, fact-checker 7.8, designer 8.1. No number disagreed with the data.
+- All analytical reviewers: "about a quarter of its 2008–12 size" rests on the Lehman weeks (without Sep–Dec 2008 the 2008–12 own gain is 1.17, the same as 2013–19); "a slow, steady decline" and "fallen period by period" are false (0.37 → 0.55); the pattern is a step around 2018–20. "Not because of interest rates" contradicts the page's own through-yields part.
+- Economist: two-year blocks 2.64, 1.22, 1.70, 1.59, 1.65, 0.73, 0.18, 0.48, 0.78; a post-2020 step is −1.31 (0.37); the carry case: 2018–19 (gap 2.41, own 0.73) fits it, 2020–21 (gap 0.47, own 0.18) does not; within-period gap −0.02 (0.11); the test's normal-approximation error rates too kind (bootstrap 16–20% / 73%).
+- Finance: the gap's interval allows up to ~60% of the fall; fall-weighted gap 1.41 vs 1.81.
+- Fact-check mismatches: "fallen period by period"; "both baskets show the same order"; table 0.55 + 0.35 ≠ 0.89 (rounding, no note); yields chart title "lower in every period except 2020–22" against its −1.3 bar; "+0.35" missing %.
+- Designer: yields and flows titles; table hides the gap column on phones; caption below table.
+- Run 49 response (v5): claim restated as a step around 2018–20 against 2013–19 (own 1.15 → 0.45 since 2020, z 2.4); lead chart is the two-year blocks; step and gap in one regression (step −1.31, se 0.37; gap −0.07, se 0.09); the 2018–19 and 2020–21 blocks cited both ways; bootstrap error rates (12% / 72%); all wording mismatches fixed; table note on rounding and non-additivity.
+
