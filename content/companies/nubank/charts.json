@@ -38,7 +38,7 @@
   {
    "id": "gap",
    "type": "bar",
-   "title": "In the same quarter the gap between Nubank's own books and the central bank's figures for them widened by R${{v:gap_jump_total}}bn",
+   "title": "Between March and June 2026 the gap between Nubank's own card book and the central bank's figure for it widened by R${{v:gap_card_jump}}bn",
    "sub": "Nubank's group IFRS card receivables and loans, converted at the quarter-end rate, less the central bank's figures for its Brazilian household card and loan books, R$ billion, each quarter end. From March to June 2026: cards +R${{v:gap_card_jump}}bn, loans +R${{v:gap_loan_jump}}bn. The group figures include Mexico, Colombia and small-business loans, so a steady gap is expected; a jump is not.",
    "source": "Nu Holdings, Historical Data workbook 3Q26 (credit operations; period-end BRL/USD); Banco Central do Brasil, IF.data, report 11, prudential conglomerates; differences computed here from balances rounded to R$0.1bn. Fetched 19 Dec 2026.",
    "alt": "Bar chart of the gap between Nubank's group books and the central bank's Brazilian household books. Cards: {{v:gap_card_25q1}} billion reais in March 2025, {{v:gap_card_26q1}} in March 2026, {{v:gap_card_26q2}} in June 2026 and {{v:gap_card_26q3}} in September 2026. Loans: {{v:gap_loan_26q1}} in March 2026 and {{v:gap_loan_26q2}} in June 2026.",
@@ -64,8 +64,8 @@
   {
    "id": "loans",
    "type": "line",
-   "title": "Nubank's overdue share of personal loans fell {{v:np_step_pts}} points in the same quarter, though it stays above other banks'",
-   "sub": "Household personal loans not linked to payroll, balances overdue 15 days or more, per cent of balances, at each quarter end, March 2025 to September 2026. Brazil only, prudential conglomerates; other banks exclude Nubank.",
+   "title": "Nubank's overdue share of personal loans fell {{v:np_step_pts}} points between March and June 2026, though it stays above other banks'",
+   "sub": "Household personal loans not linked to payroll, balances overdue 15 days or more, per cent of balances, at each quarter end, March 2025 to September 2026. Brazil only, prudential conglomerates; other banks are all conglomerates except Nubank.",
    "source": "Banco Central do Brasil, IF.data, report 11 (household credit by type and days overdue), prudential conglomerates; shares computed here. Fetched 19 Dec 2026.",
    "alt": "Line chart of the share of personal-loan balances (not linked to payroll) overdue 15 days or more. Nubank: {{v:np_pct_25q1}} per cent in March 2025, {{v:np_pct_26q1}} in March 2026, {{v:np_pct_26q2}} in June 2026, {{v:np_pct_26q3}} in September 2026. Other banks: {{v:op_pct_25q1}}, {{v:op_pct_26q1}}, {{v:op_pct_26q2}}, {{v:op_pct_26q3}}.",
    "file": "chart_overdue_quarterly.csv",

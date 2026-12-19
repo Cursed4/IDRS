@@ -192,6 +192,7 @@ RELEASE_FACTS = [  # (key, regular expression on the release text with spaces re
     ("new_markets_efficiency_bps", r"withinNu'scommitmentofupto(\d+)bpsineachof2026and2027", "Nu US and Nu Global: most they may add to the efficiency ratio, basis points, in each of 2026 and 2027"),
     ("efficiency_ratio_pct", r"Theefficiencyratiowas([\d.]+)%", "Efficiency ratio, Q3 2026, %"),
     ("nu_us_launch_september_day", r"NuUSlaunchedonSeptember(\d+)", "Day in September 2026 on which Nu US (US accounts) launched"),
+    ("nu_global_live_october_day", r"NuGlobal,astablecoin-basedmulti-currencyaccount,wentliveonOctober(\d+)", "Day in October 2026 on which Nu Global, a stablecoin-based multi-currency account, went live"),
 ]
 FS2_URL = "https://api.mziq.com/mzfilemanager/v2/d/59a081d2-0d63-4bb5-b786-4c07ae26bc74/b4d27ecb-504c-b153-475c-fdc1609e2aa9?origin=2"
 FS2_FACTS = [  # (key, regular expression on the text with spaces removed, what it is)
