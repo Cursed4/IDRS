@@ -1,0 +1,10 @@
+version,larger_borrowers,others,median_or_mean_larger_nov_2026,median_or_mean_others_nov_2026,gap_nov_2026,months_at_or_below_zero_oct_2024_to_nov_2026,which_months
+The seven against the twelve (medians),7,12,0.847,0.492,0.355,0,
+Group averages instead of medians,7,12,0.939,0.526,0.413,2,2026-04 2026-05
+Without France,6,12,0.847,0.492,0.355,0,
+Without France and Belgium,5,12,0.847,0.492,0.355,2,2026-04 2026-05
+Without the four bordering Russia,3,12,1.047,0.492,0.555,0,
+Ten members with debt above €200bn,3,7,1.047,0.446,0.601,0,
+Line at 3.5% of GDP,9,10,0.847,0.492,0.355,2,2026-03 2026-04
+Line at 4.5% of GDP,3,16,1.047,0.562,0.485,0,
+Line at 5.0% of GDP,2,17,1.282,0.587,0.695,2,2024-10 2024-11

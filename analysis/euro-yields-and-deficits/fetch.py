@@ -5,13 +5,14 @@ Writes, in docs/data/euro-yields-and-deficits/ (long format):
   raw_ecb_irs.csv        ECB, long-term interest rates for convergence purposes (dataset IRS): 10-year government
                          bond yields, per cent a year, monthly averages, by euro-area member (key
                          IRS.M.<cc>.L.L40.CI.0000.EUR.N.Z). Columns: country, month, yield.
-  raw_ecb_dfr.csv        ECB deposit facility rate (FM.D.U2.EUR.4F.KR.DFR.LEV), the dates on which it changed.
+  raw_ecb_dfr.csv        ECB deposit facility rate (FM.D.U2.EUR.4F.KR.DFR.LEV), the dates on which it changed, from January 2014.
   raw_eurostat_edp.csv   Eurostat gov_10dd_edpt1 (excessive deficit procedure notification of October 2026):
                          general government net lending (B9) and gross debt (GD), per cent of GDP, 2007-2025.
                          Columns: country, item, year, value (Eurostat codes: EL is Greece).
   raw_ameco_forecasts.csv European Commission AMECO database, Autumn 2026 vintage (published November 2026; the
                          archive copies of older vintages answered with a bot check on 20 December 2026 and are not used). General government net lending under the excessive
-                         deficit procedure (UBLGE) and gross debt (UDGG), per cent of GDP, 2022-2028.
+                         deficit procedure (UBLGE) and gross debt (UDGG), per cent of GDP, and gross debt in EUR billion
+                         (UDGG_EUR_BN, AMECO unit "Mrd ECU/EUR"), 2022-2028.
                          Columns: vintage, country, item, year, value.
 
 The AMECO zips are kept in analysis/euro-yields-and-deficits/_cache/ (not committed).
@@ -68,7 +69,7 @@ def main():
     rows = ecb("IRS", "M." + "+".join(EA) + ".L.L40.CI.0000.EUR.N.Z", "2007-01")
     write("raw_ecb_irs.csv", ["country", "month", "yield"],
           sorted((r["REF_AREA"], r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows if r["OBS_VALUE"]))
-    rows = ecb("FM", "D.U2.EUR.4F.KR.DFR.LEV", "2019-01-01")
+    rows = ecb("FM", "D.U2.EUR.4F.KR.DFR.LEV", "2014-01-01")
     out, last = [], None
     for r in sorted(rows, key=lambda r: r["TIME_PERIOD"]):
         if r["OBS_VALUE"] and r["OBS_VALUE"] != last:
@@ -96,14 +97,17 @@ def main():
                     cells = [c.strip() for c in line.split(";")]
                     code = cells[0]
                     parts = code.split(".")
-                    if len(parts) != 6 or parts[3] != "319" or parts[5] not in ("UBLGE", "UDGG"):
+                    if len(parts) != 6 or parts[5] not in ("UBLGE", "UDGG"):
                         continue
+                    if not (parts[3] == "319" or (parts[3] == "99" and parts[5] == "UDGG")):
+                        continue
+                    item = parts[5] if parts[3] == "319" else "UDGG_EUR_BN"
                     cc = {v: k for k, v in ISO3.items()}.get(parts[0])
                     if not cc:
                         continue
                     for i, h in enumerate(head):
                         if h.isdigit() and 2022 <= int(h) <= 2028 and i < len(cells) and cells[i] not in ("", "NA"):
-                            out.append((vintage, cc, parts[5], h, cells[i]))
+                            out.append((vintage, cc, item, h, cells[i]))
     write("raw_ameco_forecasts.csv", ["vintage", "country", "item", "year", "value"], sorted(set(out)))
 
 

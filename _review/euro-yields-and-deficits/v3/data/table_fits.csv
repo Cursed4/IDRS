@@ -1,0 +1,8 @@
+sample,members,constant,per_point_of_starting_spread,per_point_of_deficit,robust_se_deficit,t_robust
+"From 2019, Commission forecast",17,0.0733,0.3895,0.1224,0.0444,2.75
+"From 2019, actual 2025 deficit",17,0.1916,0.3820,0.1060,0.0373,2.84
+"From 2019, forecast, without France",16,0.0802,0.3944,0.1020,0.0360,2.83
+"From 2019, forecast, Germany added",18,0.0141,0.4352,0.1190,0.0443,2.68
+"From 2019, forecast, ten largest debtors",10,-0.1192,0.4183,0.1596,0.0618,2.58
+"From spring 2024, forecast",19,0.0977,0.5349,0.0683,0.0419,1.63
+"From spring 2024, actual 2025 deficit",19,0.1629,0.5595,0.0498,0.0390,1.28
