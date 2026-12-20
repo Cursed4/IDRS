@@ -1,0 +1,18 @@
+{
+ "TOTAL": "Total",
+ "CP0451": "Electricity (ND)",
+ "CP0452": "Gas (ND)",
+ "CP0722": "Fuels and lubricants for personal transport equipment (ND)",
+ "CP0733": "Passenger transport by air (S)",
+ "CP074": "Transport services for goods",
+ "FOOD": "Food including alcohol and tobacco",
+ "FOOD_P": "Processed food including alcohol and tobacco",
+ "FOOD_NP": "Unprocessed food",
+ "IGD_NNRG": "Non-energy industrial goods",
+ "NRG": "Energy",
+ "ELC_GAS": "Electricity, gas, solid fuels and heat energy",
+ "FUEL": "Liquid fuels and fuels for personal transport equipment",
+ "SERV": "Services (overall index excluding goods)",
+ "SERV_TRA": "Services related to transport",
+ "TOT_X_NRG_FOOD": "Overall index excluding energy, food, alcohol and tobacco"
+}

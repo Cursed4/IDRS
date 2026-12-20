@@ -6,7 +6,7 @@ files there, plus content/analyses/energy-spike-euro-prices/values.json for the 
 
 Method (all rates are 12-month changes of monthly indices, in per cent):
   1. Same months, two episodes: the change in each 12-month rate from February to October, 2021 and 2026,
-     computed from the rates rounded to two decimals (as in chart_pipeline.csv). For 2021, shop prices are at
+     computed from the unrounded rates (shown to three decimals in chart_pipeline.csv). For 2021, shop prices are at
      constant tax rates (Eurostat prc_hicp_cind), because Germany's VAT cut of July-December 2020 lifts official
      12-month rates for July-December 2021.
   2. Yardsticks for January-June 2027 = a no-new-pressure path + a factory push.
@@ -19,7 +19,7 @@ Method (all rates are 12-month changes of monthly indices, in per cent):
      Other lags, two other factory-price measures and a second no-pressure path are in table_yardsticks.csv.
   3. The test line is the midpoint of the two yardsticks' averages, each rounded to two decimals, rounded to one.
   4. Backtests apply the same slopes and push rule from other start months on the constant-tax index; their
-     no-pressure path takes each month's change as the average of that month one and two years before the start.
+     no-pressure path takes each month's change as the average of the same month one and two years earlier.
 
 Python standard library only. Run from the repository root:
 
@@ -317,19 +317,20 @@ for reg in REGS:
             grid.append(g)
 
 main = next(g for g in grid if g["reg"] == "P_MIG_ING" and g["k"] == 9 and g["norm"] == "2024-25")
-# averages as a reader would redo them from the displayed path (2 dp), slopes (3 dp) and rise (2 dp)
-_p0, _rise = r(sum(paths0["2024-25"]) / 6, 2), r(main["rise"], 2)
-pre_avg = r(_p0 + r(main["fits"]["pre"]["b"], 3) * _rise, 2)
-epi_avg = r(_p0 + r(main["fits"]["epi"]["b"], 3) * _rise, 2)
-assert abs(pre_avg - main["avg"]["pre"]) < 0.02 and abs(epi_avg - main["avg"]["epi"]) < 0.02
+# averages as shown in the CSVs (unrounded), and as a reader redoes them from the displayed path (3 dp),
+# slopes (4 dp) and rise (2 dp): the two must agree at two decimals
+pre_avg, epi_avg = r(main["avg"]["pre"], 2), r(main["avg"]["epi"], 2)
+_p0, _rise = r(sum(paths0["2024-25"]) / 6, 3), r(main["rise"], 2)
+assert r(_p0 + r(main["fits"]["pre"]["b"], 4) * _rise, 2) == pre_avg
+assert r(_p0 + r(main["fits"]["epi"]["b"], 4) * _rise, 2) == epi_avg
 line = r((pre_avg + epi_avg) / 2, 1)
 avg0 = sum(paths0["2024-25"]) / 6
 V["pre_avg"], V["epi_avg"], V["line"] = f(pre_avg, 2), f(epi_avg, 2), f(line)
 V["epi_minus_line"] = f(epi_avg - line, 2)
-V["path0_avg"] = f(avg0, 2)
+V["path0_avg"] = f(avg0, 3)
 V["path0_jan"], V["path0_jun"] = f(paths0["2024-25"][0]), f(paths0["2024-25"][-1])
-V["path0_25"] = f(sum(paths0["2025"]) / 6)
-V["pre_b"], V["epi_b"] = f(main["fits"]["pre"]["b"], 3), f(main["fits"]["epi"]["b"], 3)
+V["path0_25"] = f(sum(paths0["2025"]) / 6, 2)
+V["pre_b"], V["epi_b"] = f(main["fits"]["pre"]["b"], 4), f(main["fits"]["epi"]["b"], 4)
 V["pre_s"], V["epi_s"] = f(main["fits"]["pre"]["s"], 2), f(main["fits"]["epi"]["s"], 2)
 V["pre_r2"], V["epi_r2"] = f(main["fits"]["pre"]["r2"], 2), f(main["fits"]["epi"]["r2"], 2)
 V["pre_n"], V["epi_n"] = str(main["fits"]["pre"]["n"]), str(main["fits"]["epi"]["n"])
@@ -396,6 +397,7 @@ V["tr_ratio_21"] = f(_tr[(2021, "P_MIG_ING")] / _tr[(2021, "P_MIG_NRG")], 2)
 V["tr_ratio_26"] = f(_tr[(2026, "P_MIG_ING")] / _tr[(2026, "P_MIG_NRG")], 2)
 _rel = [float(V["tr_ratio_26"]) / float(V["tr_ratio_21"])] + [r(v[5], 2) / r(v[2], 2) for _, _, v in rob]
 V["rel_min"], V["rel_max"] = f(100 * min(_rel), 0), f(100 * max(_rel), 0)
+V["nrg_feb26_vs_low"] = f(100 * (S["P_MIG_NRG"]["2026-02"] / S["P_MIG_NRG"]["2025-05"] - 1))
 V["lv_nrg_pre21"] = f(100 * (S["P_MIG_NRG"]["2021-02"] / S["P_MIG_NRG"]["2020-05"] - 1))
 assert min(S["P_MIG_NRG"][t] for t in months("2020-01", "2021-02")) == S["P_MIG_NRG"]["2020-05"]
 assert all(p < line for p in main["paths"]["pre"]) and all(p > line for p in main["paths"]["epi"])
@@ -470,6 +472,7 @@ sep = [g for g in comp if r(g["avg"]["pre"], 2) < line <= r(g["avg"]["epi"], 2)]
 V["grid_n"], V["grid_sep"] = str(len(comp)), str(len(sep))
 V["grid_up_n"] = str(sum(1 for g in comp if g["reg"] != "P_MIG_COG_X_FOOD"))
 V["grid_cog_n"] = str(sum(1 for g in comp if g["reg"] == "P_MIG_COG_X_FOOD"))
+V["grid_onl"] = str(sum(1 for g in sep if r(g["avg"]["epi"], 2) == line))
 V["grid_close"] = str(sum(1 for g in sep if r(g["avg"]["epi"], 2) - line < 0.1 or line - r(g["avg"]["pre"], 2) < 0.1))
 main_norm = [g for g in comp if g["norm"] == "2024-25" and g["reg"] != "P_MIG_COG_X_FOOD"]
 V["grid_main_n"] = str(len(main_norm))
@@ -545,10 +548,7 @@ write("table_yardsticks.csv", ["factory_price_measure", "lag_months", "no_new_pr
 tbl = ["| Lag (months) | Pre-2020 pace | 2021–23 pace |", "|---:|---:|---:|"]
 for g in grid:
     if g["reg"] == "P_MIG_ING" and g["norm"] == "2024-25" and g["full"]:
-        if g["k"] == 9:
-            tp, te = pre_avg, epi_avg
-        else:
-            tp, te = g["avg"]["pre"], g["avg"]["epi"]
+        tp, te = g["avg"]["pre"], g["avg"]["epi"]
         tbl.append(f"| {g['k']} | {f(tp, 2)}% | {f(te, 2)}% |")
 V["table_yardsticks"] = "\n".join(tbl)
 write("table_months_check.csv", ["months", "energy_ppi_rise_2021", "intermediate_rise_2021", "ratio_2021",
@@ -557,8 +557,8 @@ write("table_months_check.csv", ["months", "energy_ppi_rise_2021", "intermediate
        + [f"{x:.2f}" if i % 3 != 2 else f"{x:.3f}" for i, x in enumerate(v)] for a_, b_, v in rob])
 V["fetched"] = "20 Dec 2026"
 
-HL = json.load(open(os.path.join(DATA, "labels_hicp.json")))
-PL = json.load(open(os.path.join(DATA, "labels_ppi.json")))
+HL = json.load(open(os.path.join(ROOT, "analysis", SLUG, "labels_hicp.json")))
+PL = json.load(open(os.path.join(ROOT, "analysis", SLUG, "labels_ppi.json")))
 src = f"""# Sources for "Has the 2026 energy spike spread to other euro-area prices?"
 
 All files read on {V["fetched"]} by `analysis/{SLUG}/fetch.py`; derived files written by `analysis/{SLUG}/analyse.py`.
@@ -583,12 +583,11 @@ Rates are 12-month changes of monthly indices, in per cent; changes in rates are
 - `raw_ecb_usd.csv`: European Central Bank, euro reference rate, US dollars per euro, monthly average
   (EXR.M.USD.EUR.SP00.A). https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A
   Commodity prices in euros are the dollar price divided by this rate, month by month.
-- `labels_hicp.json`, `labels_ppi.json`: Eurostat's labels for the codes above, as served with the data.
 
 ## Derived files
 
 - `chart_pipeline.csv`: each stage's 12-month rate in February and October of 2021 and 2026, and the change
-  between them (from the rates as shown, to two decimals). For 2021, shop prices (goods, processed food, services)
+  between them (from the unrounded rates; the rates are shown to three decimals). For 2021, shop prices (goods, processed food, services)
   are at constant tax rates; producer prices have no tax.
 - `table_inputs.csv`: the same for energy and commodity inputs (producer prices of energy, of electricity and
   gas supply (D35) and of refined petroleum products (C19); Brent, EU gas, metals and food commodities in euros;

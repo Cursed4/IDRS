@@ -4,10 +4,10 @@ topic: Inflation
 standfirst: Only a little so far. Core inflation is where it was in February and food inflation has fallen. At the factory, intermediate-goods inflation has risen half as much as in the same months of 2021, which suggests less is on its way to the shops.
 summary: From February to October 2026 euro-area producer energy inflation rose about as much as in the same months of 2021, but intermediate-goods inflation rose {{v:ing_26d}} points against {{v:ing_21d}}; core inflation was unchanged by November.
 description: Euro-area consumer and producer prices in the 2026 energy spike against the same months of 2021: energy, intermediate goods, consumer goods, food and services, with two yardsticks for goods prices in shops in the first half of 2027 and a test.
-claim: Inflation of non-energy industrial goods (goods other than food and energy) in euro-area shops will average below {{v:line}}% in the first half of 2027: the 2026 factory-cost rise will pass on at no more than about half the pace of 2021–23.
+claim: Inflation of non-energy industrial goods (goods other than food, alcohol, tobacco and energy) in euro-area shops will average below {{v:line}}% in the first half of 2027: the 2026 factory-cost rise will pass on at no more than about half the pace of 2021–23.
 evidence: February to October, producer energy inflation rose **{{v:nrg_ppi_26d}} points** in 2026 and **{{v:nrg_ppi_21d}}** in 2021; intermediate goods **{{v:ing_26d}}** against **{{v:ing_21d}}**. On factory prices already published, goods inflation in shops would average **{{v:pre_avg}}%** in January–June 2027 at the pre-2020 pace and **{{v:epi_avg}}%** at the 2021–23 pace.
 objection: Shops may now reprice faster than before: goods inflation rose more from February to October 2026 than in 2021 ({{v:neig_26d}} points against {{v:neig_21d}}) on half the factory push.
-reply: Both yardsticks start from the November price level, which includes that rise, and the test catches faster repricing of factory costs. At the stage nearest the shops, factory prices of consumer goods rose {{v:cog_26d}} points against {{v:cog_21d}}.
+reply: Both yardsticks start from the November price level, and 2026’s July and August rises stay in the 12-month rate through June 2027. Faster repricing of factory costs would show as a fail.
 disproof: Non-energy industrial goods inflation in the euro area averages **{{v:line}}% or more** from January to June 2027 (Eurostat; final June figure in July 2027).
 disproof_short: Euro-area inflation of non-energy industrial goods averages {{v:line}}% or more in January–June 2027.
 questions: Why did shop prices rise so much in 2022? | How fast do factory prices reach the shops?
@@ -36,7 +36,7 @@ Consumer prices are Eurostat’s harmonised index (HICP) for the euro area, to {
 
 Germany cut its VAT rates from 1 July to 31 December 2020 (the standard rate from 19% to 16%), which lifts official 12-month rates for July to December 2021. For 2021, shop prices are therefore shown at constant tax rates (Eurostat’s series, which stops in December 2025). For 2026 they are official figures.
 
-The two episodes are compared over the same months, February to October. In both years producer energy inflation was low or negative in February and high by October. In price levels the starts differ: in 2021 producer energy prices had already risen {{v:lv_nrg_pre21}}% from their low in May 2020; in 2026 they began rising in March.
+The two episodes are compared over the same months, February to October. In both years producer energy inflation was low or negative in February and high by October. In price levels the starts differ: in 2021 producer energy prices had already risen {{v:lv_nrg_pre21}}% from their low in May 2020; in 2026 they were {{v:nrg_feb26_vs_low}}% above their May 2025 low by February and jumped in March.
 
 For January–June 2027 each **yardstick** has two parts.
 
@@ -49,7 +49,7 @@ For January–June 2027 each **yardstick** has two parts.
 
 The energy input was of similar size in points of 12-month inflation, though smaller in price levels (see the note under the table) and made up differently: oil products rose more in 2026, electricity and gas supply less ({{v:c19_26d}} and {{v:d35_26d}} points, against {{v:c19_21d}} and {{v:d35_21d}}). At the stage nearest the shops, factory prices of consumer goods other than food rose {{v:cog_26d}} points against {{v:cog_21d}}.
 
-The intermediate-goods gap holds whichever months are compared. Per point of rise in energy inflation, intermediate-goods inflation rose {{v:rob_min_26}}–{{v:rob_max_26}} points in 2026 against {{v:rob_min_21}}–{{v:rob_max_21}} in 2021. It narrows if energy is taken three months earlier ({{v:lag3_26}} against {{v:lag3_21}}), because measured from November to July energy inflation rose less in 2026. Either way, less has reached the factory.
+The intermediate-goods gap is there in every window of months tried. Per point of rise in energy inflation, intermediate-goods inflation rose {{v:rob_min_26}}–{{v:rob_max_26}} points in 2026 against {{v:rob_min_21}}–{{v:rob_max_21}} in 2021. It narrows if energy is taken three months earlier ({{v:lag3_26}} against {{v:lag3_21}}), because measured from November to July energy inflation rose less in 2026. Either way, less has reached the factory.
 
 {{v:table_months}}
 
@@ -83,7 +83,7 @@ The rival reading is that 2026 is 2021 again, only earlier in the story. A plain
 
 **“A fail could happen on noise.”** Seldom. Starting from each month from March 2006 to June 2019, the outcome beat the pre-2020 yardstick by {{v:margin}} points or more in {{v:ff_n}} of {{v:ff_of}} cases, in {{v:ff_ep}} separate episodes. The slope was fitted over the same years.
 
-**“The test depends on choices.”** Partly. Of {{v:grid_n}} versions (three factory-price measures, lags of eight to twelve months, two no-pressure paths), {{v:grid_sep}} separate the paces at {{v:line}}%: {{v:grid_sep}} of the {{v:grid_up_n}} with intermediate-goods or energy prices, none of the {{v:grid_cog_n}} with factory prices of consumer goods. In {{v:grid_close}} of the {{v:grid_sep}}, one pace is within 0.1 point of the line. With factory prices of consumer goods both paces stay at or below {{v:cog_max}}%: at the last stage before the shops, little is coming either way.
+**“The test depends on choices.”** Partly. Of {{v:grid_n}} versions (three factory-price measures, lags of eight to twelve months, two no-pressure paths), {{v:grid_sep}} separate the paces at {{v:line}}%: {{v:grid_sep}} of the {{v:grid_up_n}} with intermediate-goods or energy prices, none of the {{v:grid_cog_n}} with factory prices of consumer goods. In {{v:grid_close}} of the {{v:grid_sep}}, one pace is within 0.1 point of the line, and {{v:grid_onl}} separates only because a result of exactly {{v:line}}% counts as a fail. With factory prices of consumer goods both paces stay at or below {{v:cog_max}}%: at the last stage before the shops, little is coming either way.
 
 **“Taxes could move the result.”** The outcome is the official index. A change in VAT or excise on goods in a large member during the window would void the test.
 

@@ -1,0 +1,12 @@
+{
+ "B-E36": "Industry (except construction, sewerage, waste management and remediation activities)",
+ "MIG_ING": "MIG - intermediate goods",
+ "MIG_NRG": "MIG - energy",
+ "MIG_CAG": "MIG - capital goods",
+ "MIG_COG_X_FOOD": "MIG - consumer goods (except food, beverages and tobacco)",
+ "MIG_DCOG": "MIG - durable consumer goods",
+ "MIG_NDCOG": "MIG - non-durable consumer goods",
+ "C10": "Manufacture of food products",
+ "C19": "Manufacture of coke and refined petroleum products",
+ "D35": "Electricity, gas, steam and air conditioning supply"
+}

@@ -30,6 +30,7 @@ import subprocess
 SLUG = "energy-spike-euro-prices"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "docs", "data", SLUG)
+HERE = os.path.dirname(os.path.abspath(__file__))   # Eurostat's code labels are kept beside the scripts
 
 HICP = ["TOTAL", "NRG", "ELC_GAS", "FUEL", "FOOD", "FOOD_P", "FOOD_NP", "IGD_NNRG", "SERV", "SERV_TRA",
         "TOT_X_NRG_FOOD", "CP0451", "CP0452", "CP0722", "CP0733", "CP074"]
@@ -77,7 +78,7 @@ def main():
     url = base + "prc_hicp_minr?format=JSON&lang=en&geo=EA&unit=I25&" + "&".join("coicop18=" + c for c in HICP)
     rows, lab = jsonstat(get(url), "coicop18")
     write("raw_hicp_ea.csv", ["code", "month", "index"], rows)
-    with open(os.path.join(DATA, "labels_hicp.json"), "w") as f:
+    with open(os.path.join(HERE, "labels_hicp.json"), "w") as f:
         json.dump(lab, f, indent=1)
     url = (base + "prc_hicp_cind?format=JSON&lang=en&geo=EA&unit=I15&"
            + "&".join("coicop=" + c for c in CT))
@@ -87,7 +88,7 @@ def main():
            + "&".join("nace_r2=" + c for c in PPI))
     rows, lab = jsonstat(get(url), "nace_r2")
     write("raw_ppi_ea20.csv", ["code", "month", "index"], rows)
-    with open(os.path.join(DATA, "labels_ppi.json"), "w") as f:
+    with open(os.path.join(HERE, "labels_ppi.json"), "w") as f:
         json.dump(lab, f, indent=1)
     url = ("https://api.imf.org/external/sdmx/2.1/data/IMF.RES,PCPS/G001." + "+".join(PCPS)
            + ".USD+INDEX.M?startPeriod=1996-01&detail=dataonly")
