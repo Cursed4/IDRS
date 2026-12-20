@@ -254,3 +254,8 @@
 - Raised by the energy-spike piece: do euro-area import prices of consumer goods (Eurostat sts_inpi_m) and the euro's 2026 fall (1.182 to 1.106 dollars, February–November) explain the rise in non-energy industrial goods inflation from 0.47% to 1.15% that factory prices do not? A rival leg for the piece's July 2027 test.
 - Raised by the energy-spike piece: why did intermediate goods respond less in 2026? In 2021 metals in euros were already 38% up on the year in February and demand was reopening; a fit of intermediate-goods inflation on energy and metals together (IMF PMETA on file) would size the 2021 surplus.
 - Raised by the energy-spike piece: did the 2026 change of consumer classification (ECOICOP 2) shift the seasonal pattern of goods prices? February 2026 rose 0.71% against 0.36–0.41% in 2024–25 and March fell short; country HICPs at the new classification could show it.
+
+## Raised by run 61 (variable-rate-mortgages revision)
+- Did the shift of Portuguese and Spanish new mortgages to fixed rates after 2022 change how fast the 2026 ECB rises reached borrowers? (ECB RAI and MIR, on file)
+- Where does a cash-flow squeeze show first: new lending, transactions or arrears? (ECB MIR new-business volumes; EBA/ECB NPL data)
+- Do Finnish housing-company loans change the picture of Finland's mortgage exposure? (Bank of Finland statistics)
