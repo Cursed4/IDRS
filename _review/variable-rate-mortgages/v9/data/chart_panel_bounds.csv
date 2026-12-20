@@ -1,0 +1,13 @@
+group,version,short,estimate_pp_per_pp,se,countries,largest_drag_left_open_pp
+"2016–25, 18 countries",Main: prices over the next year,Main,0.69,0.55,18,1.5
+"2016–25, 18 countries",With GDP growth over the year before,GDP control,0.73,0.57,18,1.6
+"2016–25, 18 countries",With a trend for each country,Trends,0.34,0.53,18,2.6
+"2016–25, 18 countries",Prices over the same year,Same year,0.87,0.83,18,2.9
+"2016–25, 18 countries",From 2021 Q3 only,From 2021,0.31,0.59,18,3.1
+Other samples,Starting in 2011,From 2011,0.18,0.61,18,3.6
+Other samples,Without the Baltic states,No Baltics,0.77,0.87,15,3.6
+Other samples,13 countries at least half variable,13 countries,0.11,0.76,13,5.1
+Other samples,"The same 13, from 2021 Q3","13, from 2021",-0.31,0.58,13,5.2
+Other samples,The six variable-rate countries alone,Variable six,0.38,1.11,6,8.1
+2006–15,2006 Q1 to 2015 Q4,2006–15,-0.26,0.63,16,5.3
+2006–15,2006–15 with GDP growth,"2006–15, GDP",-1.09,0.88,16,9.7
