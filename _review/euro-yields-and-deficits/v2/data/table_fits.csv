@@ -1,0 +1,7 @@
+sample,members,constant,per_point_of_starting_spread,per_point_of_forecast_deficit,se_forecast,t_forecast,per_point_of_debt,se_debt
+"Starting from 2019, all members then in the euro",17,0.0733,0.3895,0.1224,0.0310,3.95,,
+"Starting from 2019, without France",16,0.0802,0.3944,0.1020,0.0259,3.94,,
+"Starting from 2019, without the four bordering Russia",14,0.0864,0.3778,0.1208,0.0329,3.68,,
+"Starting from 2019, with 2025 debt added",17,0.1010,0.4476,0.1327,0.0399,3.33,-0.00135,0.00312
+"Starting from spring 2024, all 19",19,0.0977,0.5349,0.0683,0.0336,2.03,,
+"Starting from spring 2024, without France",18,0.0117,0.6784,0.0416,0.0287,1.45,,

@@ -5,9 +5,6 @@ Writes, in docs/data/euro-yields-and-deficits/ (long format):
   raw_ecb_irs.csv        ECB, long-term interest rates for convergence purposes (dataset IRS): 10-year government
                          bond yields, per cent a year, monthly averages, by euro-area member (key
                          IRS.M.<cc>.L.L40.CI.0000.EUR.N.Z). Columns: country, month, yield.
-  raw_ecb_yc.csv         ECB euro-area yield curve (dataset YC), AAA-rated central-government bonds (4F.G_N_A,
-                         Svensson model, spot rates SR_2Y, SR_5Y, SR_10Y), per cent, business days.
-                         Columns: date, maturity, rate.
   raw_ecb_dfr.csv        ECB deposit facility rate (FM.D.U2.EUR.4F.KR.DFR.LEV), the dates on which it changed.
   raw_eurostat_edp.csv   Eurostat gov_10dd_edpt1 (excessive deficit procedure notification of October 2026):
                          general government net lending (B9) and gross debt (GD), per cent of GDP, 2007-2025.
@@ -71,9 +68,6 @@ def main():
     rows = ecb("IRS", "M." + "+".join(EA) + ".L.L40.CI.0000.EUR.N.Z", "2007-01")
     write("raw_ecb_irs.csv", ["country", "month", "yield"],
           sorted((r["REF_AREA"], r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows if r["OBS_VALUE"]))
-    rows = ecb("YC", "B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_5Y+SR_10Y", "2021-01-01")
-    write("raw_ecb_yc.csv", ["date", "maturity", "rate"],
-          sorted((r["TIME_PERIOD"], r["KEY"].rsplit(".", 1)[1], r["OBS_VALUE"]) for r in rows if r["OBS_VALUE"]))
     rows = ecb("FM", "D.U2.EUR.4F.KR.DFR.LEV", "2019-01-01")
     out, last = [], None
     for r in sorted(rows, key=lambda r: r["TIME_PERIOD"]):

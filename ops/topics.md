@@ -4,6 +4,7 @@
 (none)
 
 ## In progress
+- Are bond markets judging euro-area governments by their deficits? (`euro-yields-and-deficits`), started run 60 (20 December 2026): ECB convergence yields, Eurostat EDP, AMECO Autumn 2026. Panel rounds in `_review/euro-yields-and-deficits/scores.md`.
 - Is the yen still a safe haven? (`yen-safe-haven`), run 49: all eight rounds used (7.14, 7.38, 7.34, 7.52, 7.84, 8.18, 8.02, 7.98); every round found a derived-figure, label or wording mismatch; publishing waits for Ege (`ops/log.md`, run 49).
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
@@ -238,3 +239,10 @@
 - Raised by the check: is ASML's 2026 sales mix shifting back to China? A checker read a larger China share in the Q3 2026 deck (SEC EDGAR) than in Q2 (not yet verified); the ASML improvement should add it first.
 - Raised by the check: are first estimates of US payrolls revised down in the months the test window covers? September 2026's third estimate is out at BLS; the Philadelphia Fed's December vintage will carry it (payroll-revisions, no new piece).
 
+
+## Added by run 60 (20 December 2026)
+- In progress: **Are bond markets judging euro-area governments by their deficits?** (`euro-yields-and-deficits`).
+- Raised by it: has the euro-area "price of debt" collapsed? The cross-member slope of ten-year spreads on debt fell from about 33 bp per 10 points of GDP in 2017 to 0.5–3 bp in 2024–26 (exploration in run 60); monthly, it rose to about 11 in mid-2022 and fell after late 2022. Dating against the ECB's June–July 2022 decisions (TPI) needs the ECB's own press releases as sources.
+- Raised by it: why France and not Belgium? Both have forecast deficits of 5.5% of GDP for 2026–28 and debts above 100%; France's spread rose 54% from spring 2024 to summer 2026, Belgium's not at all. Debt maturity, holders (ECB Government finance statistics) and market size may separate them.
+- Raised by it: why did the AAA ten-year yield rise 0.89 points from spring 2024 to autumn 2026 while the two-year rose 0.14? A decomposition with the ECB's yield curve (forwards) and the ECB Survey of Monetary Analysts' rate expectations (if served as data).
+- Access (run 60): the Commission's AMECO archive (economy-finance.ec.europa.eu/document/download/...) answers with a bot check (429); the current AMECO bulk file at ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip downloads. ECB IRS (convergence yields) serves all members from 2007; Eurostat gov_10dd_edpt1 needs five key positions (A.PC_GDP.S13.B9+GD.).

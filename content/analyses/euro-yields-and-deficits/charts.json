@@ -1,72 +1,62 @@
 {
- "lead": "spreads",
+ "lead": "groups",
  "charts": [
   {
-   "id": "spreads",
+   "id": "groups",
    "type": "line",
-   "title": "France’s spread over Germany rose while the other members’ fell, then all rose together in the autumn of 2026",
-   "sub": "Ten-year government bond yield less Germany’s, percentage points, monthly averages, January 2023 to November 2026. Median of the 17 members other than France and Italy (Germany and Bulgaria not included). Shaded: the three windows compared.",
-   "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); IDRS calculations. Read 20 Dec 2026.",
-   "alt": "Line chart of the ten-year spreads over Germany of France, Italy and the median of the other 17 euro-area members, monthly, January 2023 to November 2026.",
+   "title": "Since October 2024 the seven members set to borrow most have paid more to borrow than the other twelve",
+   "sub": "Median ten-year spread over Germany in each group, percentage points, monthly, January 2023 to November 2026. The seven: Commission forecast deficit of 4.0% of GDP a year or more in 2026–28 (Belgium, Estonia, Finland, France, Latvia, Lithuania, Slovakia).",
+   "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); European Commission, AMECO, Autumn 2026; IDRS calculations. Read 20 Dec 2026.",
+   "alt": "Line chart of the median ten-year spread over Germany of seven euro-area members with large forecast deficits and of the twelve others, monthly, January 2023 to November 2026; the two lines cross in October 2024.",
    "file": "chart_lead.csv",
    "x": "month",
    "series": [
-    {"col": "france", "name": "France"},
-    {"col": "italy", "name": "Italy"},
-    {"col": "median_other_17", "name": "Median of other 17"}
+    {"col": "median_spread_seven", "name": "The seven"},
+    {"col": "median_spread_twelve", "name": "The twelve"}
    ],
-   "yfmt": {"dec": 2, "suffix": ""},
-   "bands": [
-    {"from": "2024-03", "to": "2024-05", "label": "Spring 2024"},
-    {"from": "2026-06", "to": "2026-08", "label": "Summer 2026"},
-    {"from": "2026-10", "to": "2026-11", "label": "Autumn"}
-   ]
+   "yfmt": {"dec": 2, "suffix": ""}
   },
   {
-   "id": "phases",
+   "id": "yearly",
    "type": "bar",
-   "title": "{{v:n_fell1}} of {{v:n_members}} spreads fell from spring 2024 to summer 2026 (median {{v:med_p1}}%) and {{v:n_rose2}} rose in the autumn (median +{{v:med_p2}}%)",
-   "sub": "Change in each member’s ten-year spread over Germany, per cent of the spread at the start: March–May 2024 to June–August 2026, and June–August 2026 to October–November 2026. Computed from the spreads in the table below. Sorted by the first change.",
-   "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); IDRS calculations. Read 20 Dec 2026.",
-   "alt": "Bar chart of the percentage change in the ten-year spread over Germany of 19 euro-area members, in two phases: spring 2024 to summer 2026, and summer to autumn 2026.",
-   "file": "chart_phases.csv",
+   "title": "In October–November of every year from 2009 to 2023 the seven paid less than the twelve",
+   "sub": "Median ten-year yield of the seven less that of the twelve, percentage points, average of October and November each year. Members count only from the year they adopted the euro (four of the seven in 2009, all from 2015). Dark: 2024–26.",
+   "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); European Commission, AMECO, Autumn 2026; IDRS calculations. Read 20 Dec 2026.",
+   "alt": "Bar chart of the gap between the median ten-year yields of the seven large forecast borrowers and the twelve other euro-area members, October–November of each year from 2009 to 2026.",
+   "file": "chart_yearly.csv",
+   "x": "year",
+   "series": [{"col": "gap_oct_nov", "name": "Gap"}],
+   "yfmt": {"dec": 2, "suffix": "", "plus": true},
+   "ybase": 0,
+   "highlight": [15, 16, 17]
+  },
+  {
+   "id": "members",
+   "type": "bar",
+   "title": "From spring 2024 to autumn 2026 only three spreads rose, all of them among the seven: {{v:seven_rose_names}}",
+   "sub": "Change in each member’s ten-year spread over Germany, percentage points, March–May 2024 to October–November 2026. Sorted by the Commission’s forecast deficit for 2026–28, shown in brackets (per cent of GDP a year; negative: a surplus).",
+   "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); European Commission, AMECO, Autumn 2026; IDRS calculations. Read 20 Dec 2026.",
+   "alt": "Bar chart of the change in ten-year spread over Germany of 19 euro-area members from spring 2024 to autumn 2026, sorted by forecast deficit.",
+   "file": "chart_members.csv",
    "x": "country",
    "xm": "short",
-   "series": [
-    {"col": "spring24_to_summer26", "name": "Spring 2024 to summer 2026"},
-    {"col": "summer26_to_autumn26", "name": "Summer to autumn 2026"}
-   ],
-   "yfmt": {"dec": 0, "suffix": "%", "plus": true},
-   "ybase": 0
-  },
-  {
-   "id": "curve",
-   "type": "line",
-   "title": "The ECB’s deposit rate is {{v:dfr_cut_now}} points below spring 2024, yet the ten-year AAA yield is {{v:aaa10_chg}} points higher",
-   "sub": "Per cent a year, monthly, January 2023 to November 2026. Deposit facility rate at the end of each month; two- and ten-year spot yields on the ECB’s curve for AAA-rated euro-area central-government bonds, monthly averages of business days.",
-   "source": "European Central Bank, key interest rates (FM) and euro-area yield curves (YC); IDRS calculations. Read 20 Dec 2026.",
-   "alt": "Line chart of the ECB deposit facility rate and the two- and ten-year AAA euro-area government bond yields, monthly, January 2023 to November 2026.",
-   "file": "chart_curve.csv",
-   "x": "month",
-   "series": [
-    {"col": "aaa_10y", "name": "10-year AAA yield"},
-    {"col": "deposit_rate", "name": "Deposit rate"},
-    {"col": "aaa_2y", "name": "2-year AAA yield"}
-   ],
-   "yfmt": {"dec": 2, "suffix": "%"}
+   "series": [{"col": "change_spring24_autumn26", "name": "Change"}],
+   "yfmt": {"dec": 2, "suffix": "", "plus": true},
+   "ybase": 0,
+   "groups": [
+    {"start": 0, "label": "The seven (forecast deficit 4% or more)"},
+    {"start": 7, "label": "The twelve"}
+   ]
   }
  ],
- "spark": {"file": "chart_lead.csv", "x": "month", "col": "france", "name": "France’s ten-year spread over Germany, points", "fmt": {"dec": 2}},
+ "spark": {"file": "chart_lead.csv", "x": "month", "col": "gap", "name": "Median spread of the seven less the twelve, points", "fmt": {"dec": 2}},
  "datasets": [
-  {"file": "table_members.csv", "label": "Spreads, deficits and debt by member", "note": "19 members, CSV"},
-  {"file": "chart_lead.csv", "label": "Spreads over Germany, monthly", "note": "2023 to 2026, CSV"},
-  {"file": "chart_phases.csv", "label": "Change in spreads by phase", "note": "19 members, CSV"},
-  {"file": "table_fits.csv", "label": "Fits on deficits and debt", "note": "with standard errors, CSV"},
-  {"file": "table_history.csv", "label": "Yearly fits since 2008", "note": "18 years, CSV"},
-  {"file": "table_yield_changes.csv", "label": "Yield changes against the median", "note": "20 members, CSV"},
-  {"file": "chart_curve.csv", "label": "Deposit rate and AAA yields", "note": "2023 to 2026, CSV"},
+  {"file": "table_members.csv", "label": "Spreads, forecasts and debt by member", "note": "19 members, CSV"},
+  {"file": "chart_lead.csv", "label": "Median spreads of the two groups, monthly", "note": "2023 to 2026, CSV"},
+  {"file": "chart_yearly.csv", "label": "Yearly gap and rank correlation", "note": "2009 to 2026, CSV"},
+  {"file": "chart_members.csv", "label": "Change in spreads by member", "note": "19 members, CSV"},
+  {"file": "table_fits.csv", "label": "Fits on the forecast deficit", "note": "with standard errors, CSV"},
   {"file": "raw_ecb_irs.csv", "label": "Ten-year yields (raw)", "note": "2007 to 2026, CSV"},
-  {"file": "raw_ecb_yc.csv", "label": "AAA yield curve (raw)", "note": "daily, CSV"},
   {"file": "raw_ecb_dfr.csv", "label": "Deposit rate changes (raw)", "note": "CSV"},
   {"file": "raw_eurostat_edp.csv", "label": "Deficits and debt, Eurostat (raw)", "note": "2007 to 2025, CSV"},
   {"file": "raw_ameco_forecasts.csv", "label": "Commission forecasts, AMECO (raw)", "note": "2022 to 2028, CSV"}

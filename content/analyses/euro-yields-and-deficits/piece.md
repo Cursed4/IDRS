@@ -1,16 +1,16 @@
 ---
 title: Are bond markets judging euro-area governments by their deficits?
 topic: Bond markets
-standfirst: Only weakly. Since spring 2024 the extra yield members pay over Germany has fallen and risen as a block, and how much each government is set to borrow explains little of who moved most. France is the exception.
-summary: From spring 2024 to summer 2026, {{v:n_fell1}} of {{v:n_members}} euro-area spreads over Germany fell (median {{v:med_p1}}%), and {{v:n_rose2}} rose in the autumn 2026 sell-off (median +{{v:med_p2}}%); the Commission’s deficit forecasts explain {{v:fit_p1_fdef_all_r2}}% and {{v:fit_p2_fdef_all_r2}}% of the differences.
-description: Ten-year yields of the 19 euro-area members other than Germany against the European Commission’s Autumn 2026 deficit forecasts, spring 2024 to November 2026, with the 2008–2025 record and a test on the year to October–November 2027.
-claim: Since spring 2024 the bond market has moved euro-area borrowing costs as a block and has barely re-ranked governments by their deficits, France aside. Over the year to October–November 2027, deficit forecasts will again explain less than a third of the differences between members.
-evidence: Spreads over Germany fell for **{{v:n_fell1}} of {{v:n_members}}** members from spring 2024 to summer 2026 (median {{v:med_p1}}%) and rose for **{{v:n_rose2}}** in the autumn sell-off (median +{{v:med_p2}}%). Forecast deficits explain **{{v:fit_p1_fdef_all_r2}}%** and **{{v:fit_p2_fdef_all_r2}}%** of the differences; {{v:fit_p1_fdef_nofr_r2}}% and {{v:fit_p2_fdef_nofr_r2}}% without France.
-objection: A common swing is itself fiscal pricing: spreads already reflect each government’s finances.
-reply: True of levels, so changes are measured in per cent of each spread. In 2009–10 deficits explained {{v:hist_0910_r2}}% of a year’s changes; since 2024, at most {{v:max_r2_fdef}}%.
-disproof: Autumn 2026 deficit forecasts explain more than a third of members’ percentage spread changes from October–November 2026 to October–November 2027, with a slope above {{v:line_b}}% a point of GDP. On actual deficits, {{v:hist_hits}} of the {{v:hist_n}} years since 2008 did.
-disproof_short: Deficit forecasts explain more than a third of members’ spread changes from October–November 2026 to October–November 2027.
-questions: Why does France now pay more than Italy to borrow? | Did euro-area yields rise while the ECB cut?
+standfirst: Increasingly, yes. From 2009 to 2023 the members now expected to borrow most paid less than the rest. Since October 2024 they have paid more, and the old crisis premia of the south do not explain the switch.
+summary: The {{v:n_seven}} euro-area members the Commission expects to run deficits of 4% of GDP or more in 2026–28 paid less to borrow than the other {{v:n_twelve}} in every year from 2009 to 2023; since October 2024 they have paid more ({{v:gap_wau26_abs}} points more in October–November 2026).
+description: Ten-year yields of the 19 euro-area members other than Germany, 2009 to November 2026, against the European Commission’s Autumn 2026 deficit forecasts: a reversal since 2024, tested against fading crisis premia, debt, France and the members bordering Russia, with a test for October–November 2027.
+claim: The euro-area bond market has re-sorted governments by how much they are set to borrow, and the change will last: in October–November 2027 the seven members expected to run the largest deficits will still pay more to borrow than the other twelve.
+evidence: The seven’s median ten-year yield was below the twelve’s in October–November of **every year from 2009 to 2023** and has been above in **every month since October 2024**: by **{{v:gap_wau26_abs}} points** in October–November 2026. Given each member’s 2019 spread, a point of forecast deficit adds **{{v:fit_19_b}} points** (t {{v:fit_19_t}}).
+objection: The seven are mostly the old core and the Baltic states; the switch may be the south’s crisis premia fading, not deficits being priced.
+reply: The fit holds the 2019 spread fixed, and survives without France ({{v:fit_19_nofr_b}}) and without the four members bordering Russia ({{v:fit_19_nofront_b}}). Debt adds nothing once the forecast is in.
+disproof: In October–November 2027 the seven’s median ten-year yield is at or below the twelve’s: on all 19, without France, or without the four bordering Russia.
+disproof_short: In October–November 2027 the seven largest forecast borrowers no longer pay more to borrow than the other twelve.
+questions: Why does France now pay more than Italy to borrow? | Which euro-area governments pay most to borrow?
 status: draft
 published: 2026-12-20
 run: 60
@@ -18,72 +18,72 @@ run: 60
 
 ## The short answer
 
-Not much. Every euro-area government pays some extra yield over Germany to borrow for ten years. Between spring 2024 and summer 2026 that spread fell for {{v:n_fell1}} of the {{v:n_members}} members, by a median {{v:med_p1_abs}}%. In the sell-off of autumn 2026 it rose for {{v:n_rose2}}, by a median {{v:med_p2}}%. Members with big deficits mostly moved with the rest: of the {{v:n_big}} that the European Commission expects to borrow 4% of GDP a year or more in 2026–28, {{v:n_big_fell}} saw their spreads fall, by {{v:fell1_min_big}}% to {{v:fell1_max_big}}% against a median of {{v:med_p1_abs}}%.
+Increasingly, yes. Split the euro area’s members by how much the European Commission expects them to borrow in 2026–28. Seven ({{v:seven_names}}) are forecast to run deficits of {{v:seven_fc_min}}% to {{v:seven_fc_max}}% of GDP a year; the other twelve, at most {{v:twelve_fc_max}}%. In October–November of every year from 2009 to 2023 the seven paid less to borrow for ten years than the twelve, by {{v:hist_gap_max_abs}} to {{v:hist_gap_min_abs}} points. Since October 2024 they have paid more in every month, by {{v:gap_wau26_abs}} points in October–November 2026.
 
-The Commission’s deficit forecasts explain {{v:fit_p1_fdef_all_r2}}% of the differences between members in the first phase and {{v:fit_p2_fdef_all_r2}}% in the second. France carries much of even that. Its spread rose {{v:FR_p1_abs}}% in the first phase when the line fitted on the other members predicts {{v:fr_pred_p1}}%, and since December 2025 France has at times paid more than Italy, for the first time in data back to 2007.
+The switch is not just the south’s old crisis premia fading. Holding each member’s 2019 spread over Germany fixed, every point of forecast deficit came with {{v:fit_19_b}} points more on its autumn 2026 spread. France matters, but it is not the whole story: without it the figure is {{v:fit_19_nofr_b}}.
 
 ## Background
 
-The euro-area members share one central bank and one policy rate, so differences in their borrowing costs come from the market’s view of each government, from the size and liquidity of its bond market, and from the euro-wide appetite for risk. The question here is how much of the movement since 2024 reflects a judgement on public finances.
+All euro-area governments borrow in the same currency under one central bank, so the gap between their bond yields is the market’s price for lending to one government rather than another. For a decade after the debt crisis that price followed the crisis: from 2013 to 2022 the five members with the highest average spreads were Greece, Cyprus, Italy, Portugal and Spain. Since 2024 the European Central Bank has cut its deposit rate {{v:n_cuts}} times, from {{v:dfr_from}}% to {{v:dfr_low}}% by June 2025, then raised it to {{v:dfr_now}}% in June and September 2026.
 
-Spring 2024 is the natural starting point: the European Central Bank cut its deposit rate for the first time on 12 June 2024 and made {{v:n_cuts}} cuts in all, from {{v:dfr_spring24}}% to {{v:dfr_low}}% by June 2025, before raising it to {{v:dfr_now}}% in two steps in June and September 2026. Over the same span the ten-year yield of every member rose, by {{v:min_yield_chg}} ({{v:min_yield_name}}) to {{v:max_yield_chg}} points; Germany’s rose {{v:DE_yield_chg}} points, more than all but {{v:n_above_DE_chg}} of the others. The rise sat at the long end: on the ECB’s curve for AAA-rated government bonds, the ten-year yield rose {{v:aaa10_chg}} points and the two-year {{v:aaa2_chg}}.
-
-{{chart:curve}}
+Over the same years most countries of the south ran smaller deficits or surpluses, and several in the north and east ran larger ones. The question is whether the market has noticed.
 
 ## Data and method
 
-Ten-year yields are the ECB’s long-term interest rates for convergence purposes, monthly averages for each member, from January 2007 to November 2026. A member’s **spread** is its yield less Germany’s. Three windows are compared: **spring 2024** (March–May, the three months before the first cut), **summer 2026** (June–August, before the sell-off) and **autumn 2026** (October–November, the latest months). Changes are in per cent of each member’s own spread, so that a market-wide move that scales every spread up or down by the same proportion counts as no re-ranking at all.
+Yields are the ECB’s ten-year government bond yields used for the euro’s convergence criteria, monthly averages, January 2007 to November 2026. A **spread** is a member’s yield less Germany’s. The 19 members are those other than Germany that used the euro throughout 2023–26 (Bulgaria, a member since 2026, is left out); in earlier years a member counts only from the year it adopted the euro.
 
-The fiscal measures are the Commission’s Autumn 2026 forecast of each government’s deficit, averaged over 2026–28 (AMECO, November 2026), and gross debt at the end of 2025 (Eurostat’s October 2026 notification). The forecasts stand in for what investors expected; the Commission’s earlier vintages could not be downloaded. The 19 members are those, other than Germany, that used the euro throughout 2024–26; Bulgaria, a member since 2026, is left out. Each fit is a straight line across the 19 members, and its R² is the share of the differences between members that the line accounts for.
+Members are grouped by the Commission’s Autumn 2026 forecast of each government’s deficit, averaged over 2026–28 (AMECO, November 2026). The groups are fixed by today’s forecast and followed back in time: the question is whether the members now expected to borrow most have moved from the cheap end of the market to the dear end. The **gap** is the median yield of the seven less the median of the twelve. Germany’s yield cancels out of it, and a move that lifts or lowers every yield together leaves it unchanged.
 
 ## Findings
 
-The lead chart shows the pattern: the median spread of the members other than France and Italy fell from {{v:med17_s0}} to {{v:med17_s1}} points and rose back to {{v:med17_s2}}; Italy’s followed it down and up, while France’s rose throughout, from {{v:FR_s0}} to {{v:FR_s1}} and then {{v:FR_s2}} points. (The chart’s end labels are November’s monthly figures; the text uses window averages.)
+The lead chart shows the crossing. In spring 2024 (March–May) the seven’s median spread was {{v:gap_wsp24_abs}} points below the twelve’s; it crossed in October 2024 and has stayed above since, by as little as {{v:gap_min_since}} points in {{v:gap_min_since_month}}. In November 2026 the medians were {{v:lead_seven_nov}} and {{v:lead_twelve_nov}} points.
 
-{{chart:phases}}
+{{chart:yearly}}
 
-The bar chart gives each member’s two changes. In the first phase, three members broke from the pack: France ({{v:FR_p1}}%), Lithuania ({{v:LT_p1}}%) and Belgium (no change). All three are among the larger borrowers in the Commission’s forecast. But so are Estonia, Finland, Latvia and Slovakia, whose spreads fell by between {{v:fell1_min_big}}% and {{v:fell1_max_big}}%, while Greece, the most indebted member and forecast to run a surplus, fell by less than the median ({{v:GR_p1}}%).
+The yearly record puts this in context. The gap was negative in October–November of every year from 2009 to 2023, deepest in {{v:hist_gap_min_year}} ({{v:hist_gap_min}} points), when the debt crisis lifted yields in the south. The rank correlation between members’ yields and their forecast deficits, which ignores the size of the gaps, tells the same story: from {{v:hist_rc_min}} to {{v:hist_rc_max}} in 2009–23, then {{v:rc_2024}} in 2024, {{v:rc_2025}} in 2025 and {{v:rc_2026}} in 2026.
 
-{{v:table_fits}}
+{{chart:members}}
 
-^ Straight-line fits across members. Change in each member’s spread over Germany, per cent, on the measure shown. Slope: percentage points of change per point of GDP. The Baltic states’ ten-year markets are small, so they are also left out in turn. Full results, with standard errors: data file table_fits.csv.
-
-In the autumn sell-off the tilt was towards debt rather than deficits: Italy’s spread rose {{v:IT_p2}}%, Belgium’s {{v:BE_p2}}% and France’s {{v:FR_p2}}%, and debt explains {{v:fit_p2_debt_all_r2}}% of the differences ({{v:fit_p2_debt_nobal_r2}}% without the Baltic states). Even here, the members moved together more than apart: {{v:n_rose2}} of {{v:n_members}} spreads rose, and only {{v:not_rose2}} did not.
+Member by member, only three spreads rose between spring 2024 and autumn 2026, all of them among the seven: France ({{v:FR_chg}} points), Lithuania ({{v:LT_chg}}) and Belgium ({{v:BE_chg}}). Every one of the twelve fell. The other four of the seven ({{v:seven_fell_names}}) fell too, and the seven’s median change was {{v:med_chg_seven}} points against {{v:med_chg_twelve}} for the twelve.
 
 {{v:table_members}}
 
-^ Spreads over Germany, percentage points, average of each window’s monthly figures. Deficit forecast: European Commission, Autumn 2026, average of 2026–28, per cent of GDP. Debt: Eurostat, end-2025, per cent of GDP. Sorted by the deficit forecast.
+^ Ten-year spread over Germany, percentage points, average of each window’s monthly figures: 2019 (the year), spring 2024 (March–May), autumn 2026 (October–November). Estonia has no yield for 2019 and Croatia had not yet adopted the euro. Forecast deficit: European Commission, Autumn 2026, average of 2026–28, per cent of GDP a year (negative: a surplus). Debt: Eurostat, end-2025, per cent of GDP.
 
 ## The argument
 
-What the data show: since spring 2024 the euro-area spreads have moved mostly as one, and the differences between members line up only loosely with what the Commission expects them to borrow. Two-thirds or more of the differences are left unexplained in every fit in the table, and without France the deficit forecasts never explain more than {{v:fit_p1_fdef_nofr_r2}}%.
+What the data show: the members expected to borrow most have moved from paying less than the rest to paying more, and the move began in 2024. What they do not show is why.
 
-> The hypothesis here is that, outside a crisis, euro-area spreads are driven by one euro-wide appetite for sovereign risk, applied to a ranking of governments that changes slowly, and that new fiscal information moves a member only when it is large and persistent and the market doubts it will be corrected. France, with a forecast deficit of {{v:FR_fdef}}% and debt of {{v:FR_debt}}% of GDP, is the case where it did. This is an inference from the pattern, not something the data prove: why France and not Belgium, with almost the same figures, is not answered here.
+> The hypothesis here is that the market has started to price where governments’ finances are going rather than where the debt crisis left them. Much of the south now runs smaller deficits or surpluses, while France, Belgium, Finland and the Baltic states borrow more. Higher interest rates since 2022 have made each new deficit dearer to finance, which may be why the market cares again.
 
-The main rival is that the market does price fiscal news, and the forecasts used here are a poor measure of it. That rival predicts a clear slope on any reasonable fiscal measure; the slope on forecast deficits is positive but weak (t {{v:fit_p1_fdef_all_t}} in the first phase, {{v:fit_p1_fdef_nofr_t}} without France), and on debt it is weaker still in the first phase (R² {{v:fit_p1_debt_all_r2}}%, {{v:fit_p1_debt_nobal_r2}}% without the Baltic states).
+The main rival is that nothing new is being priced: the south’s premia from the crisis are simply wearing off, and the seven happen to be the members that never had them. If so, a member’s spread today should depend on where it started, not on its deficit. The table tests this by putting both in one straight-line fit across members: the autumn 2026 spread on the starting spread and the forecast deficit.
 
-The record since 2008 shows what re-ranking looks like. For each year from October–November to October–November, the script fits percentage spread changes on that year’s actual deficits. Only one year, 2009–10, when the debt crisis began, shows a fit with an R² above a third and a slope above {{v:line_b}}% a point ({{v:hist_0910_r2}}%, {{v:hist_0910_b}}% a point). In the latest year, October–November 2025 to October–November 2026, the R² was {{v:hist_last_r2}}%.
+{{v:table_fits}}
+
+^ Ordinary least squares across members: autumn 2026 spread on the member’s spread at the start (2019 or spring 2024) and its forecast deficit; one row adds 2025 debt. The figure is the change in the autumn 2026 spread, in percentage points, for one point of GDP more forecast deficit. The 2019 rows leave out Estonia (no yield) and Croatia (not yet in the euro). All coefficients and standard errors: data file table_fits.csv.
+
+From 2019 the forecast deficit carries weight in every sample. With 2025 debt added, debt adds {{v:fit_19_debt_debt}} points per 10 points of GDP (t {{v:fit_19_debt_debt_t}}). From spring 2024 the link is weaker ({{v:fit_sp24_b}}, t {{v:fit_sp24_t}}; {{v:fit_sp24_nofr_b}} without France): part of the re-sorting had already happened by then, as the rank correlation of {{v:rc_wsp24}} in spring 2024, up from {{v:rc_w19}} in 2019, shows.
 
 ## Objections and replies
 
-**Spreads are measured against Germany, whose own borrowing plans moved its yield.** Germany’s forecast deficit for 2026–28 is {{v:DE_fdef}}% of GDP and its yield rose more than most. Measured instead against the median member’s change in yield, with Germany included, each point of forecast deficit came with {{v:pts_b}} basis points more on the ten-year yield from spring 2024 to autumn 2026 (t {{v:pts_t}}, R² {{v:pts_r2}}%) and {{v:pts_nofr_b}} without France (t {{v:pts_nofr_t}}, R² {{v:pts_nofr_r2}}%). The answer does not depend on the benchmark.
+**The forecasts were made after the yields moved.** The Commission’s November 2026 forecasts include each government’s interest bill, which rises with its yields, so causation runs both ways to some extent. But interest costs adjust slowly as debt is refinanced, and the two largest of the seven were already large borrowers in 2025 itself: Eurostat puts France’s deficit at {{v:FR_def25}}% of GDP and Belgium’s at {{v:BE_def25}}%, against surpluses in Greece ({{v:GR_def25_abs}}%), Portugal ({{v:PT_def25_abs}}%) and Cyprus ({{v:CY_def25_abs}}%).
 
-**Nineteen members are too few to find a modest effect.** Partly true: a slope of a few per cent a point could exist and be missed. The claim is about size, not existence: whatever the true slope, the differences it would explain are small next to the common moves.
+**It is all France.** France’s spread rose most, and since December 2025 France has at times paid more than Italy, in {{v:fr_above_it_n}} months, for the first time in data back to 2007 (in November 2026, {{v:FR_nov}} against {{v:IT_nov}} points over Germany). Without France the gap in autumn 2026 is still {{v:gap_au26_nofr}} points; without France and Belgium, {{v:gap_au26_nofrbe}}.
 
-**The forecasts were made after the moves.** The Commission’s November 2026 forecasts include the cost of higher yields, which pushes forecast deficits up most where yields rose most. That would make the fit look stronger, not weaker.
+**The Baltic states and Finland border Russia; their yields may price that, not deficits.** Without the four, the gap in autumn 2026 is {{v:gap_au26_nofront}} points and the fit gives {{v:fit_19_nofront_b}}.
 
-**The test uses forecasts, the record uses actual deficits.** Yes; the Commission’s older forecasts could not be downloaded. Actual deficits are what forecasts aim at, so the record shows how often re-ranking of this size occurred, not exactly how the test would have scored.
+**The test only checks that nothing changes.** It checks that the re-sorting lasts, which is the claim. The seven paying less again is what happened in every year from 2009 to 2023, and what the rival expects once the south’s premia stop falling.
 
 ## Limits
 
-Percentage changes are noisy where spreads are small: the Netherlands’ spread fell from {{v:NL_s0}} to {{v:NL_s1}} points, which is {{v:NL_p1}}%. The fits weight every member equally, whatever the size of its debt. Nothing here measures political events, ratings or the ECB’s purchases and backstop, any of which could lie behind France’s premium or the common moves. The windows are averages of monthly yields, so moves within a month are not seen.
+Nineteen members are few, and the small Baltic bond markets trade thinly. The groups are set by one forecast, and members near the 4% line (Slovenia at {{v:SI_fc}}%, Estonia at {{v:EE_fc}}%) could fall either side of it. Nothing here measures ratings, politics or the ECB’s bond holdings, any of which could lie behind France’s rise. Yields are monthly averages, so moves within a month are not seen.
 
 ## Sources
 
-- European Central Bank, Data Portal: long-term interest rates for convergence purposes (IRS), euro-area yield curve for AAA-rated government bonds (YC), deposit facility rate (FM). Read 20 December 2026.
+- European Central Bank, Data Portal: long-term interest rates for convergence purposes (IRS) and the deposit facility rate (FM). Read 20 December 2026.
 - Eurostat, government deficit and debt (gov_10dd_edpt1), October 2026 notification. Read 20 December 2026.
-- European Commission, AMECO database, Autumn 2026 vintage (net lending under the excessive deficit procedure, UBLGE; gross debt, UDGG). Read 20 December 2026.
-- European Central Bank, [Which countries use the euro](https://www.ecb.europa.eu/euro/intro/html/index.en.html) (Bulgaria from 2026). Read 20 December 2026.
+- European Commission, AMECO database, Autumn 2026 (net lending under the excessive deficit procedure, UBLGE; gross debt, UDGG). Read 20 December 2026.
+- European Central Bank, [Which countries use the euro](https://www.ecb.europa.eu/euro/intro/html/index.en.html) (the year each member adopted the euro). Read 20 December 2026.
 - Data and the script for every figure: [data page](../../data/#euro-yields-and-deficits), `analysis/euro-yields-and-deficits/`.
 
 ## Revision history
