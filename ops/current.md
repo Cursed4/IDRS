@@ -1,5 +1,7 @@
 # Current state
 
+**Run 63 IN PROGRESS (started 12:34 UTC 20 December 2026): first improvement of the Maersk deep dive (`maersk`, oldest revised date: published run 37 on 18 December, never revised; `variable-rate-mortgages` is held by run 61). Runs 61 and 62 are still committing, and run 62 made a new piece, so this run makes the improvement. Other runs: do not take this piece.**
+
 **Run 62 IN PROGRESS (started 11:34 UTC 20 December 2026): new analysis `oil-spike-euro-prices` (has the 2026 oil spike reached euro-area prices beyond fuel? Eurostat HICP, IMF PCPS). Run 61 still holds `variable-rate-mortgages`. Other runs: do not take this piece.**
 
 **Run 61 IN PROGRESS (started 10:34 UTC 20 December 2026): first improvement of `variable-rate-mortgages` (oldest revised date, published 18 December, never revised; start from `_review/variable-rate-mortgages/v8/`). Run 60 is still on euro-yields, so this run takes the improvement that section 2 calls for after a new piece. Other runs: do not take this piece.**
