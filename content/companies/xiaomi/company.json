@@ -1,0 +1,57 @@
+{
+ "sector": "Phones, home devices, internet services and electric cars, China",
+ "stats": [
+  {
+   "label": "Revenue",
+   "value": "RMB 457bn",
+   "note": "FY25, +25.0% y/y"
+  },
+  {
+   "label": "Net income",
+   "value": "RMB 41.6bn",
+   "note": "FY25, profit for the year, +76.3% y/y"
+  },
+  {
+   "label": "Op. margin",
+   "value": "10.5%",
+   "note": "FY25, +3.8 pts y/y"
+  },
+  {
+   "label": "Market value",
+   "value": "HK$623bn",
+   "note": "18 Dec 2026, class A and B shares at the class B price"
+  }
+ ],
+ "revenue": {
+  "labels": [
+   "FY21",
+   "FY25"
+  ],
+  "values": [
+   328.0,
+   280.0,
+   271.0,
+   366.0,
+   457.0
+  ],
+  "range": "RMB 328bn to RMB 457bn"
+ },
+ "mix": [
+  {
+   "name": "phones",
+   "pct": 41
+  },
+  {
+   "name": "IoT, home",
+   "pct": 27
+  },
+  {
+   "name": "cars, AI",
+   "pct": 23
+  },
+  {
+   "name": "internet, other",
+   "pct": 9
+  }
+ ]
+}
