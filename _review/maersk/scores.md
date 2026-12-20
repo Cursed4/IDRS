@@ -73,3 +73,15 @@ Tutor 7.8, finance 8.1, economist 7.6, designer 7.6, fact-checker 8.7: **average
 
 ## Outcome
 All eight rounds used. Published **v6** (round 6, 7.90), the highest-scoring version whose round found no figure that disagrees with the data, with caption, label and wording corrections from round 6's reports only (see the piece's notes.md).
+
+# First revision (run 63, 20 December 2026)
+
+Owner's rule as above; revision rounds counted afresh (as for world-trade and who-paid). Started from v8 (the stronger unpublished draft) with its round-8 mismatch fixed.
+
+## Revision round 1 (run 63): v9, average 7.58
+Tutor 8.1, finance 7.6, economist 6.4, fact-checker 8.4, designer 7.4. Fact-checker: no figure disagrees with the data (record table, strip, new section, five-year table, test figures all recomputed).
+- All four others: the new claim ("the 2026 surge has barely stretched Maersk's own fleet: a market price") rests on capacity per loaded container, which is mostly inverted volume (economist: correlation −0.93 with volume growth); the comparison was with 2022, not the same stage of the Covid spell (Q3 2021 +5.0%, like Q3 2026's +3.0%); the base year 2025 was a detour year (in levels Q3 2026 is 6.1% above Q3 2023); falling fuel per container fits congestion too. The claim's mechanism half had no disproof test.
+- Finance: supply against demand is the real case and is not in the strip; credit view thin (capex step-up against cash flow, dividend policy); SOURCES.md's cost-of-capital definition stale ($263/$320 against $240/$290 on the page). Tutor: evidence box weak (one of two); say what the hypothesis adds over the AR(1); reply leaves half the SCFI gap; Terminals ex-reversal ambiguous.
+- Designer: revision history and fetch dates; the h3 renders as a stray label; chart bands are the profit spells, not the years the text compares; long test items; unverifiable "$300 to $500".
+- Fact-checker: network-cost causes include higher Suez canal fees (interim report pp. 10-11).
+- v10: claim back to the fade, with supply (world fleet +5.1% against demand about 4%) and the AR(1) in the strip; the fleet section rebuilt on fuel per TEU of capacity (volume-neutral; rises in 2024, falls in 2022, 2025 and 2026: not a second detour, otherwise not identified), capacity per container demoted with its −0.93 correlation and the level against Q3 2023; the section now says the 2026 pattern looks more like the Covid congestion, which weakens the Red Sea lean; test says plainly it cannot separate the hypothesis from reversion; H2 2027 reading; gains on sale excluded; after-peak range computed ($200 to $1,000); dividend policy and capex against operating cash flow; revision history; SOURCES fixes.
