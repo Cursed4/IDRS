@@ -5,9 +5,9 @@ Writes, in docs/data/euro-yields-and-deficits/ (long format):
   raw_ecb_irs.csv        ECB, long-term interest rates for convergence purposes (dataset IRS): 10-year government
                          bond yields, per cent a year, monthly averages, by euro-area member (key
                          IRS.M.<cc>.L.L40.CI.0000.EUR.N.Z). Columns: country, month, yield.
-  raw_ecb_dfr.csv        ECB deposit facility rate (FM.D.U2.EUR.4F.KR.DFR.LEV), the dates on which it changed, from January 2014.
   raw_eurostat_edp.csv   Eurostat gov_10dd_edpt1 (excessive deficit procedure notification of October 2026):
-                         general government net lending (B9) and gross debt (GD), per cent of GDP, 2007-2025.
+                         general government net lending (B9), gross debt (GD) and interest payable (D41PAY),
+                         per cent of GDP, 2007-2025.
                          Columns: country, item, year, value (Eurostat codes: EL is Greece).
   raw_ameco_forecasts.csv European Commission AMECO database, Autumn 2026 vintage (published November 2026; the
                          archive copies of older vintages answered with a bot check on 20 December 2026 and are not used). General government net lending under the excessive
@@ -69,14 +69,7 @@ def main():
     rows = ecb("IRS", "M." + "+".join(EA) + ".L.L40.CI.0000.EUR.N.Z", "2007-01")
     write("raw_ecb_irs.csv", ["country", "month", "yield"],
           sorted((r["REF_AREA"], r["TIME_PERIOD"], r["OBS_VALUE"]) for r in rows if r["OBS_VALUE"]))
-    rows = ecb("FM", "D.U2.EUR.4F.KR.DFR.LEV", "2014-01-01")
-    out, last = [], None
-    for r in sorted(rows, key=lambda r: r["TIME_PERIOD"]):
-        if r["OBS_VALUE"] and r["OBS_VALUE"] != last:
-            out.append((r["TIME_PERIOD"], r["OBS_VALUE"]))
-            last = r["OBS_VALUE"]
-    write("raw_ecb_dfr.csv", ["date_from", "rate"], out)
-    url = ("https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10dd_edpt1/A.PC_GDP.S13.B9+GD."
+    url = ("https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10dd_edpt1/A.PC_GDP.S13.B9+GD+D41PAY."
            "?format=SDMX-CSV&startPeriod=2007")
     rows = list(csv.DictReader(io.StringIO(get(url).decode("utf-8"))))
     write("raw_eurostat_edp.csv", ["country", "item", "year", "value"],

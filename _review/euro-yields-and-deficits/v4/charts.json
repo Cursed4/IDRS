@@ -1,0 +1,49 @@
+{
+ "lead": "yearly",
+ "charts": [
+  {
+   "id": "yearly",
+   "type": "line",
+   "title": "Among the ten largest euro-area borrowers, spreads have ranked more closely with debt than with deficits in every year since 2011",
+   "sub": "Rank correlation across the ten members with government debt above €200bn between their ten-year spread over Germany (October–November average) and their debt, deficit and deficit before interest at the end of the year before, 2009–2026. +1: same order in every pair. Dashed: the test line, 0.60.",
+   "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government deficit and debt (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.",
+   "alt": "Line chart of the yearly rank correlation of the ten largest euro-area borrowers' ten-year spreads with their debt, their deficit and their deficit before interest, 2009 to 2026.",
+   "file": "chart_yearly.csv",
+   "x": "year",
+   "series": [
+    {"col": "rank_corr_spread_debt", "name": "Debt"},
+    {"col": "rank_corr_spread_deficit", "name": "Deficit"},
+    {"col": "rank_corr_spread_primary_deficit", "name": "Before interest"}
+   ],
+   "yfmt": {"dec": 2, "suffix": ""},
+   "ybase": 0,
+   "refs": [{"y": 0.6, "label": "Test line 0.60"}]
+  },
+  {
+   "id": "ten",
+   "type": "bar",
+   "title": "In autumn 2026 the ten’s spreads still follow their debt, except France, which pays most, and Greece, which pays less than its debt would suggest",
+   "sub": "Ten-year spread over Germany, percentage points, October–November 2026 average. Members sorted by government debt at the end of 2025, shown in brackets (per cent of GDP).",
+   "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government debt (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.",
+   "alt": "Bar chart of the ten-year spreads over Germany of the ten largest euro-area borrowers in October–November 2026, sorted by their 2025 debt ratio.",
+   "file": "chart_ten.csv",
+   "x": "country",
+   "xm": "short",
+   "series": [{"col": "spread_autumn_2026", "name": "Spread"}],
+   "yfmt": {"dec": 2, "suffix": ""},
+   "ybase": 0,
+   "highlight": [0, 2]
+  }
+ ],
+ "spark": {"file": "chart_yearly.csv", "x": "year", "col": "rank_corr_spread_debt", "name": "Rank correlation of spreads with debt, the ten", "fmt": {"dec": 2}},
+ "datasets": [
+  {"file": "chart_yearly.csv", "label": "Spreads against debt and deficits, each year", "note": "2009 to 2026, CSV"},
+  {"file": "table_ten.csv", "label": "The ten in autumn 2026", "note": "10 members, CSV"},
+  {"file": "table_robustness.csv", "label": "Robustness by period", "note": "CSV"},
+  {"file": "table_yearly_all_versions.csv", "label": "Every year, every version", "note": "the ten and all 19, CSV"},
+  {"file": "chart_ten.csv", "label": "Spreads sorted by debt", "note": "10 members, CSV"},
+  {"file": "raw_ecb_irs.csv", "label": "Ten-year yields (raw)", "note": "2007 to 2026, CSV"},
+  {"file": "raw_eurostat_edp.csv", "label": "Deficit, debt and interest, Eurostat (raw)", "note": "2007 to 2025, CSV"},
+  {"file": "raw_ameco_forecasts.csv", "label": "Debt in euros and forecasts, AMECO (raw)", "note": "2022 to 2028, CSV"}
+ ]
+}

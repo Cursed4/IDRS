@@ -1,0 +1,186 @@
+Analysis  Bond markets
+
+Are bond markets judging euro-area governments by their deficits?
+
+Mostly not. Among the large euro-area borrowers, spreads have followed debt, not deficits, in every year since 2011, and they still do. France, which now pays the most of the ten with only the third-highest debt, is the exception.
+
+IDRS research, directed by Ege Ozat. Published 20 Dec 2026.
+
+Among the ten largest euro-area borrowers, spreads have ranked more closely with debt than with deficits in every year since 2011
+
+Rank correlation across the ten members with government debt above €200bn between their ten-year spread over Germany (October–November average) and their debt, deficit and deficit before interest at the end of the year before, 2009–2026. +1: same order in every pair. Dashed: the test line, 0.60.
+
+−0.5
+0.0
+0.5
+1.0
+2009
+2011
+2013
+2015
+2017
+2019
+2021
+2023
+2026
+Debt
+0.90
+Deficit
+0.41
+Before interest
+0.19
+Test line 0.60
+Source: European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government deficit and debt (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+Claim
+
+Among the euro area’s large borrowers, the bond market ranks governments by their debt, not their deficits, and will still do so in October–November 2027. France is the exception.
+
+Evidence
+
+For the ten members with debt above €200bn, the rank correlation of spreads with debt was 0.77 to 0.94 in every year from 2011 to 2026, above that with deficits every year. In 2026: 0.90 for debt, 0.41 for deficits, 0.19 for deficits before interest.
+
+Strongest objection
+
+France and Belgium, with the largest deficits, have seen the largest rises: the market is starting to judge deficits.
+
+Reply: Holding debt fixed, deficits add to the ranking in October–November of 2024–⁠26 (0.52 to 0.68) but not on whole-year averages (−⁠0.04 to 0.52), and the debt ranking has not weakened.
+
+What would disprove it
+
+In October–November 2027 the ten’s spreads rank with their 2026 debt (Eurostat, April 2027) at below 0.60, or less closely than with their 2026 deficits. That happened in 2009 and 2010, and in no year since.
+
+The short answer
+
+Mostly not. Take the ten euro-area members whose governments owe more than €200bn (France, Italy, Spain, Belgium, the Netherlands, Austria, Greece, Portugal, Finland and Ireland). In every year from 2011 to 2026, the order of their ten-year borrowing costs over Germany followed the order of their debt more closely than the order of their deficits. The rank correlation with debt was 0.77 to 0.94, where 1 would mean the same order exactly; in 2026 it was 0.90, against 0.41 for deficits and 0.19 for deficits before interest.
+
+France is the exception. It now pays the most of the ten, though its debt is the third-highest, and since December 2025 it has at times paid more than Italy, in 7 months: the first in data back to 2007. Greece breaks the order the other way, paying fourth-most with the highest debt and a surplus.
+
+Background
+
+All euro-area governments borrow in the same currency under one central bank, so the extra yield one pays over Germany is the market’s price for its risk. Two measures of public finances compete for the explanation. Debt is the stock: what a government owes, relative to its economy. The deficit is the flow: how much it adds each year. The question here is which of the two the market’s ranking of governments follows.
+
+Data and method
+
+Yields are the ECB’s ten-year government bond yields used for the euro’s convergence criteria, monthly averages, 2007 to November 2026. A spread is a member’s yield less Germany’s; a year’s spread is its October–November average, with whole-year averages as a check. Debt, deficit and interest are Eurostat’s figures for the year before, as now published (October 2026 notification); the deficit before interest is the deficit less interest paid.
+
+The main sample is the ten members whose government debt was above €200bn at the end of 2025 (AMECO, Autumn 2026). All ten used the euro throughout. The other nine members have far smaller government debts, and four of them adopted the euro after 2009; they are shown as a check. The measure is the rank correlation (Spearman’s) across members, which asks only whether the order matches, so a single large spread such as Greece’s in 2012 does not dominate it. A partial correlation holds debt fixed and asks whether deficits add anything.
+
+Findings
+
+The lead chart shows the pattern. In 2009 and 2010, as the debt crisis began, deficits ordered spreads better than debt did (0.82 and 0.84, against 0.42 and 0.49). From 2011 debt took over and has stayed ahead every year. Deficits mattered more in some years than others (2017–⁠23: 0.21 to 0.79), and deficits before interest, which strip out the higher interest bills that high spreads themselves cause, matter least of all.
+
+In autumn 2026 the ten’s spreads still follow their debt, except France, which pays most, and Greece, which pays less than its debt would suggest
+
+Ten-year spread over Germany, percentage points, October–November 2026 average. Members sorted by government debt at the end of 2025, shown in brackets (per cent of GDP).
+
+Greece (145%)
+0.95
+Italy (137%)
+1.23
+France (116%)
+1.50
+Belgium (108%)
+1.01
+Spain (101%)
+0.62
+Portugal (89%)
+0.47
+Finland (88%)
+0.40
+Austria (81%)
+0.27
+Netherlands (45%)
+0.11
+Ireland (35%)
+0.14
+Source: European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government debt (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+
+In autumn 2026, 8 of the ten sit within one place of where their debt would put them. The two that do not are France and Greece.
+
+Member	Debt 2025	Deficit 2025	Primary deficit 2025	Spread 2019	Spread autumn 2026	Rank by debt	Rank by spread
+Greece	145.4	−⁠2.0	−⁠5.1	2.84	0.95	1	4
+Italy	136.7	3.1	−⁠0.7	2.20	1.23	2	2
+France	115.7	5.1	2.9	0.38	1.50	3	1
+Belgium	108.1	5.2	2.9	0.45	1.01	4	3
+Spain	100.5	2.4	0.0	0.91	0.62	5	5
+Portugal	89.2	−⁠0.7	−⁠2.7	1.01	0.47	6	6
+Finland	88.4	3.8	2.2	0.32	0.40	7	7
+Austria	80.7	4.1	2.5	0.32	0.27	8	8
+Netherlands	44.7	1.6	0.9	0.18	0.11	9	10
+Ireland	34.8	−⁠1.8	−⁠2.3	0.58	0.14	10	9
+
+Debt and deficits: Eurostat, 2025, per cent of GDP (negative deficit: a surplus). Spreads over Germany, percentage points: 2019 average and October–November 2026 average. Ranks from 1 (highest).
+
+The table below repeats the yearly measure in three ways. With whole-year averages the picture is the same from 2012; in 2011 deficits rank slightly ahead (0.72 against 0.70). Across all 19 members it is weaker: spreads follow debt less closely (0.17 to 0.75 since 2011), and in 2026 debt ranks them only a little better than deficits do (0.44 and 0.35).
+
+Members and months	Years	Debt	Deficit	Primary deficit	Deficit, debt held
+The ten, October–November	2011–⁠16	0.77 to 0.93	0.66 to 0.78	0.13 to 0.49	0.41 to 0.77
+The ten, October–November	2017–⁠23	0.78 to 0.94	0.21 to 0.79	−⁠0.43 to 0.48	−⁠0.16 to 0.21
+The ten, October–November	2024–⁠26	0.90 to 0.94	0.35 to 0.73	0.10 to 0.53	0.52 to 0.68
+The ten, whole year	2011–⁠16	0.70 to 0.95	0.72 to 0.81	0.13 to 0.65	0.33 to 0.84
+The ten, whole year	2017–⁠23	0.78 to 0.89	0.20 to 0.74	−⁠0.47 to 0.44	−⁠0.17 to 0.10
+The ten, whole year	2024–⁠26	0.94 to 0.96	0.16 to 0.59	−⁠0.08 to 0.32	−⁠0.04 to 0.52
+All 19, October–November	2011–⁠16	0.53 to 0.75	0.57 to 0.77	0.07 to 0.62	0.24 to 0.69
+All 19, October–November	2017–⁠23	0.27 to 0.74	0.04 to 0.54	−⁠0.32 to 0.37	−⁠0.25 to 0.48
+All 19, October–November	2024–⁠26	0.17 to 0.45	0.35 to 0.60	0.10 to 0.56	0.21 to 0.59
+
+Rank correlation of spreads with each measure of the year before, lowest to highest over the years shown. “Deficit, debt held”: partial rank correlation of spreads with deficits holding debt fixed. Every year and version: table_yearly_all_versions.csv.
+
+The argument
+
+What the data show: the market’s ranking of the large euro-area borrowers has followed their debt since 2011, through the calm of 2017–⁠20, the pandemic and the rate rises, and it still does. Deficits, and especially deficits before interest, track the ranking less well.
+
+The hypothesis here is that investors treat the debt ratio as the slow-moving measure of whether a government can pay, and a single year’s deficit as noise around it, unless the deficit is large, lasting and seen as hard to cut. France, with a deficit of 5.1% of GDP in 2025 and a spread that rose from 0.38 points in 2019 to 1.50 in autumn 2026, may be that case. Belgium, with almost the same deficit (5.2%) and lower debt, pays less than France and sits close to its debt rank, so a deficit alone does not explain France.
+
+The main rival is that the market has started to judge deficits: the members with the largest deficits, France and Belgium, saw the largest rises. Held against debt, deficits do add something in October–November of 2024–⁠26 (0.52 to 0.68), after adding little in 2017–⁠23 (−⁠0.16 to 0.21). But on whole-year averages the same measure is −⁠0.04 to 0.52, and the debt ranking has not weakened. The rival is not ruled out; the test is built to catch it.
+
+Objections and replies
+
+Ten members are too few. A rank correlation of ten is noisy, which is why the claim is about sixteen years, not one, and why the test line sits well below every year since 2011. Leaving out any one member, the lowest debt correlation since 2011 is 0.69.
+
+Debt and spreads feed each other. Higher spreads raise interest bills and, over time, debt. That would strengthen the link with debt over time, so the link is not proof of a judgement. For the deficit the same loop is faster, through the interest bill, which is why the deficit before interest is shown.
+
+The test only checks that nothing changes. It checks that the order still follows debt, which is the claim. It would have failed in 2009 and 2010, when deficits took over, and it fails if they take over again.
+
+Limits
+
+The sample is ten members, chosen by the size of their debt today. Nothing here measures ratings, politics, the ECB’s bond holdings or market liquidity, any of which could lie behind France’s position. The deficits are the figures as now published, not the first estimates investors saw at the time.
+
+Sources
+European Central Bank, Data Portal: long-term interest rates for convergence purposes (IRS). Read 20 December 2026.
+Eurostat, government deficit and debt (gov_10dd_edpt1): net lending, gross debt and interest payable, October 2026 notification. Read 20 December 2026.
+European Commission, AMECO database, Autumn 2026 (gross debt in euros, UDGG). Read 20 December 2026.
+European Central Bank, Which countries use the euro (the year each member adopted the euro). Read 20 December 2026.
+Data and the script for every figure: data page, analysis/euro-yields-and-deficits/.
+Revision history
+20 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why does France now pay more than Italy to borrow?
+Which euro-area governments pay most to borrow?
+Recently revised
+Is China now making what it used to import?
+20 December, imports net of re-imports, chemicals in tonnes, the share on four pairs of deflators, and a new forward test against investment and all imports
+BYD: the gross margin of its car business abroad has stayed above 27% since late 2024
+19 December, first published
+Have the first US jobs figures started running too high?
+19 December, first published
+Data for this analysis
+Spreads against debt and deficits, each year
+2009 to 2026, CSV
+The ten in autumn 2026
+10 members, CSV
+All 8 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of the yearly rank correlation of the ten largest euro-area borrowers’ ten-year spreads with their debt, their deficit and their deficit before interest, 2009 to 2026. Debt: 0.42 in 2009, 0.90 in 2026; lowest 0.42 in 2009, highest 0.94 in 2017, 2024 and 2025. Deficit: 0.82 in 2009, 0.41 in 2026; lowest 0.21 in 2018, highest 0.84 in 2010. Before interest: 0.65 in 2009, 0.19 in 2026; lowest −0.43 in 2017, highest 0.65 in 2009 and 2010. Dashed reference line at 0.60: Test line 0.60.
+Bar chart of the ten-year spreads over Germany of the ten largest euro-area borrowers in October–November 2026, sorted by their 2025 debt ratio. Spread: Greece (145%) 0.95; Italy (137%) 1.23; France (116%) 1.50; Belgium (108%) 1.01; Spain (101%) 0.62; Portugal (89%) 0.47; Finland (88%) 0.40; Austria (81%) 0.27; Netherlands (45%) 0.11; Ireland (35%) 0.14.

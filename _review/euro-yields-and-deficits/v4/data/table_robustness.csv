@@ -1,0 +1,10 @@
+members_and_months,years,rank_corr_debt_min_to_max,rank_corr_deficit_min_to_max,rank_corr_primary_deficit_min_to_max,partial_deficit_given_debt_min_to_max
+"The ten, October–November",2011-2016,0.77 to 0.93,0.66 to 0.78,0.13 to 0.49,0.41 to 0.77
+"The ten, October–November",2017-2023,0.78 to 0.94,0.21 to 0.79,-0.43 to 0.48,-0.16 to 0.21
+"The ten, October–November",2024-2026,0.90 to 0.94,0.35 to 0.73,0.10 to 0.53,0.52 to 0.68
+"The ten, whole year",2011-2016,0.70 to 0.95,0.72 to 0.81,0.13 to 0.65,0.33 to 0.84
+"The ten, whole year",2017-2023,0.78 to 0.89,0.20 to 0.74,-0.47 to 0.44,-0.17 to 0.10
+"The ten, whole year",2024-2026,0.94 to 0.96,0.16 to 0.59,-0.08 to 0.32,-0.04 to 0.52
+"All 19, October–November",2011-2016,0.53 to 0.75,0.57 to 0.77,0.07 to 0.62,0.24 to 0.69
+"All 19, October–November",2017-2023,0.27 to 0.74,0.04 to 0.54,-0.32 to 0.37,-0.25 to 0.48
+"All 19, October–November",2024-2026,0.17 to 0.45,0.35 to 0.60,0.10 to 0.56,0.21 to 0.59
