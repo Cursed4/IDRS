@@ -5,9 +5,9 @@
    "id": "changes",
    "type": "bar",
    "title": "Since 2019, spreads have tended to rise more, or fall less, where governments borrowed more before paying interest",
-   "sub": "The ten largest euro-area borrowers other than Germany: rank correlation between each member’s change in ten-year spread over Germany (October–November to October–November) and its deficit before interest the year before, 2011–2026; and the same holding fixed each member’s starting spread and its usual share of market-wide moves. Above zero: larger deficits went with larger rises or smaller falls.",
+   "sub": "The ten largest euro-area borrowers other than Germany: rank correlation between each member’s change in ten-year spread over Germany (October–November to October–November) and its deficit before interest the year before, 2011–2026; and the same holding each member’s starting spread fixed. Above zero: larger deficits went with larger rises or smaller falls.",
    "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government deficit, debt and interest (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.",
-   "alt": "Bar chart, two bars a year, of the rank correlation between the one-year change in ten-year spreads of the ten largest euro-area borrowers other than Germany and their previous-year deficits before interest, plain and holding starting spreads and market-wide moves fixed, 2011 to 2026.",
+   "alt": "Bar chart, two bars a year, of the rank correlation between the one-year change in ten-year spreads of the ten largest euro-area borrowers other than Germany and their previous-year deficits before interest, plain and holding starting spreads fixed, 2011 to 2026.",
    "file": "chart_changes.csv",
    "x": "year",
    "series": [
@@ -16,8 +16,8 @@
      "name": "Plain"
     },
     {
-     "col": "partial_given_starting_spread_and_market_wide_move",
-     "name": "Start and market move held"
+     "col": "partial_with_deficit_before_interest_given_starting_spread",
+     "name": "Starting spread held"
     }
    ],
    "yfmt": {

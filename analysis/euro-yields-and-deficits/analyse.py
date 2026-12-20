@@ -321,7 +321,7 @@ for _ in range(2000):
     br.append(r1); be.append(r0); bd.append(r1 - r0)
 br.sort(); be.sort()
 lo, hi = int(0.025 * len(br)), int(0.975 * len(br)) - 1
-put("pool_lo", q(br[lo], 0)); put("pool_hi", q(br[hi], 0))
+put("pool_lo", q(br[lo], 1)); put("pool_hi", q(br[hi], 1))
 put("pool_early_lo", q(be[lo], 0)); put("pool_early_hi", q(be[hi], 0))
 put("pool_diff_nonpos", q(Decimal(sum(1 for d in bd if d <= 0)) / len(bd) * 100, 0))
 # market terms: France against Italy
@@ -366,21 +366,92 @@ def partial2(x, y, z1, z2):
     return st.correlation(resid(rx), resid(ry))
 
 
-P2 = {}
+P2 = {}   # not used on the page since v8: in ranks, beta x the year's mean change is a fixed ordering by beta
+# proper adjustment: subtract each member's beta x the ten's mean change from its change, then rank against deficits
+ADJ, ADJP = {}, {}
 for t in CY:
-    ch = [spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov")) for c in TEN]
-    P2[t] = partial2([primary(c, t - 1) for c in TEN], ch, [spread(c, months(t - 1, "octnov")) for c in TEN],
-                     [BETA[c] * float(avgchg[t]) for c in TEN])
-put("p2_recent_pos", str(sum(1 for t in recent if P2[t] > 0)))
-put("p2_early_nonpos", str(sum(1 for t in early if P2[t] <= 0)))
-put("p2_recent_min", q(min(P2[t] for t in recent)))
-put("p2_recent_max", q(max(P2[t] for t in recent)))
-assert all(P2[t] > 0 for t in recent)
+    adj = [float(spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov"))) - BETA[c] * float(avgchg[t]) for c in TEN]
+    pr = [primary(c, t - 1) for c in TEN]
+    ADJ[t] = spearman(pr, adj)
+    ADJP[t] = partial(pr, adj, [spread(c, months(t - 1, "octnov")) for c in TEN])
+put("adj_recent_pos", str(sum(1 for t in recent if ADJ[t] > 0)))
+put("adjp_recent_pos", str(sum(1 for t in recent if ADJP[t] > 0)))
+put("adj_early_pos", str(sum(1 for t in early if ADJ[t] > 0)))
+# the test: both the plain and the starting-spread partial above zero
+both = {t: C[t]["prim"] > 0 and C[t]["pprim"] > 0 for t in CY}
+assert all(both[t] for t in recent)
+put("both_early_pos", str(sum(1 for t in early if both[t])))
+put("both_early_fail", str(sum(1 for t in early if not both[t])))
+# within-bloc relabelling: deficit records reassigned only within the south (ES, GR, IE, IT, PT) and the rest
+SOUTH = ["ES", "GR", "IE", "IT", "PT"]
+si = [TEN.index(c) for c in SOUTH]
+ni = [i for i in range(10) if i not in si]
+wb = wt = 0
+for p1 in itertools.permutations(si):
+    for p2 in itertools.permutations(ni):
+        perm = list(range(10))
+        for a_, b_ in zip(si, p1):
+            perm[a_] = b_
+        for a_, b_ in zip(ni, p2):
+            perm[a_] = b_
+        wt += 1
+        wb += all(pos(t, perm) for t in recent)
+put("perm_bloc", q(Decimal(wb) / wt * 100, 1))
+put("perm_bloc_n", f"{wt:,}")
+
+
+def pooled_fe_nostart(years, members):
+    rows_ = [(t, c, float(spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov"))), float(primary(c, t - 1)))
+             for t in years for c in members]
+    Yv = [r_[2] for r_ in rows_]
+    Xv = [r_[3] for r_ in rows_]
+    for _ in range(50):
+        for g in (0, 1):
+            by = defaultdict(list)
+            for i, r_ in enumerate(rows_):
+                by[r_[g]].append(i)
+            for idx in by.values():
+                my = sum(Yv[i] for i in idx) / len(idx)
+                mx = sum(Xv[i] for i in idx) / len(idx)
+                for i in idx:
+                    Yv[i] -= my
+                    Xv[i] -= mx
+    return sum(x * y for x, y in zip(Xv, Yv)) / sum(x * x for x in Xv) * 100
+
+
+put("pool_fe_nostart", q(pooled_fe_nostart(recent, TEN), 1))
+
+
+def within_r2(years, members, with_start):
+    rows_ = [(t, float(spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov"))), float(primary(c, t - 1)),
+              float(spread(c, months(t - 1, "octnov")))) for t in years for c in members]
+    by = defaultdict(list)
+    for r_ in rows_:
+        by[r_[0]].append(r_)
+    dm = []
+    for rs in by.values():
+        m = [st.mean(r_[i] for r_ in rs) for i in (1, 2, 3)]
+        dm += [(r_[1] - m[0], r_[2] - m[1], r_[3] - m[2]) for r_ in rs]
+    tss = sum(y * y for y, _, _ in dm)
+    if not with_start:
+        b = sum(x * y for y, x, _ in dm) / sum(x * x for _, x, _ in dm)
+        rss = sum((y - b * x) ** 2 for y, x, _ in dm)
+    else:
+        sxx = sum(x * x for _, x, _ in dm); szz = sum(z * z for _, _, z in dm); sxz = sum(x * z for _, x, z in dm)
+        sxy = sum(x * y for y, x, _ in dm); szy = sum(z * y for y, _, z in dm)
+        det = sxx * szz - sxz * sxz
+        bx = (szz * sxy - sxz * szy) / det; bz = (sxx * szy - sxz * sxy) / det
+        rss = sum((y - bx * x - bz * z) ** 2 for y, x, z in dm)
+    return 1 - rss / tss
+
+
+put("r2_def", q(within_r2(recent, TEN, False) * 100, 0))
+put("r2_both", q(within_r2(recent, TEN, True) * 100, 0))
+put("fr_be_gap", q(spread("FR", AUT) - spread("BE", AUT)))
 write("chart_changes.csv", ["year", "members", "rank_corr_change_with_deficit_before_interest", "rank_corr_change_with_debt",
                             "partial_with_deficit_before_interest_given_starting_spread",
-                            "partial_given_starting_spread_and_market_wide_move", "beta_note"],
-      [(t, C[t]["n"], q(C[t]["prim"], 6), q(C[t]["debt"], 4), q(C[t]["pprim"], 6), q(P2[t], 6),
-        "betas: " + " ".join(f"{c}={BETA[c]:.3f}" for c in TEN) if t == 2026 else "") for t in CY])
+                            "rank_corr_after_subtracting_beta_times_mean_change"],
+      [(t, C[t]["n"], q(C[t]["prim"], 6), q(C[t]["debt"], 4), q(C[t]["pprim"], 6), q(ADJ[t], 4)) for t in CY])
 
 
 # ---------------------------------------------------------------- robustness: counts across versions
@@ -426,7 +497,7 @@ VERS = [("Main: the ten, Oct–Nov", levels_count(TEN), changes_count(TEN), chan
         ("Eight, debt above €250bn", levels_count(sizes(250)), changes_count(sizes(250)), changes_count(sizes(250), key="pprim")),
         ("Seven, debt above €300bn", levels_count(sizes(300)), changes_count(sizes(300)), changes_count(sizes(300), key="pprim")),
         ("All members of the time", levels_count(MEMBERS), changes_count(MEMBERS), changes_count(MEMBERS, key="pprim"))]
-rt = ["| Version | Levels (of 16) | Changes (of 8) | Start held (of 8) |", "|---|---:|---:|---:|"]
+rt = ["| Version | Levels (of\u00a016) | Changes (of\u00a08) | Starting spread held (of\u00a08) |", "|---|---:|---:|---:|"]
 rcsv = []
 for lab, lv, cg, cp in VERS:
     lvs = f"{lv} (same)" if lab.startswith("Headline") else str(lv)
@@ -473,7 +544,7 @@ for r in rows:
 put("table_ten", "\n".join(tbl))
 write("table_ten.csv", ["country", "debt_2025", "deficit_before_interest_2025", "deficit_2025", "spread_2019", "spread_autumn_2026",
                         "change_since_2019", "rank_by_debt", "rank_by_spread"],
-      [(NAMES[r[0]], r[1], r[2], q(deficit(r[0], 2025), 1), q(spread(r[0], W19)), r[3], r[4], rank_dt[r[0]], rank_sp[r[0]]) for r in rows])
+      [(NAMES[r[0]], r[1], r[2], q(deficit(r[0], 2025), 1), q(spread(r[0], W19)), r[3], "0.00" if Decimal(r[4]) == 0 else r[4], rank_dt[r[0]], rank_sp[r[0]]) for r in rows])
 assert rank_sp["FR"] == 1 and rank_dt["FR"] == 3 and rank_dt["GR"] == 1 and rank_sp["GR"] == 4 and rank_sp["IT"] == 2
 off = {c: rank_sp[c] - rank_dt[c] for c in TEN}
 assert max(abs(v) for c, v in off.items() if c not in ("FR", "GR")) <= 1, off
