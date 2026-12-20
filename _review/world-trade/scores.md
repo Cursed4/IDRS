@@ -577,3 +577,25 @@ Main points:
 - **Designer:** kicker against h3 subheads; share-chart shading means a different thing from the lead chart's; labels on lines at 320; "21.6%" stands for two lines; density of the short answer; the 18 December revision line reads as internal process.
 
 v27: "all starting before 2020"; "about half"; claim narrowed (cars and processed chemicals; fewer imported machines per unit of output); a verdict rule for a split between deflators (open, not a fail) and the record on it (4 fail, 5 supported, 2 open); the gap's earlier and later averages; the all-goods volume control in the strip and the test; a table of the share on four pairs of deflators (falls 36.8% to 48.6%) replacing the bracketed alternatives; the s.e. scaled to six readings; estimated weights in the caption, Limits and Sources; share-chart shading dropped and labels moved; the 18 December line shortened.
+
+## Revision round 7 (20 December 2026, run 58, v27)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.0 |
+| Finance professional | 7.8 |
+| Sceptical academic economist | 7.6 |
+| Fact-checker | 8.2 |
+| Editorial and visual designer | 8.1 |
+| **Average** | **7.94** |
+
+Below the bar. Fact-checker: **no figure disagrees with the data** (about 120 recomputed; live Comtrade and WDI). But four statements did not match the page's own data or sources, counted here as mismatches to be safe (as in rounds 15, 18 and revision round 6), so v27 is not a fallback candidate: "taken out of every import figure" (tonnes and car numbers include re-imports); "read on 18 and 19 December" (the chemical tonnes were read on 20 December); "far more of the feedstocks" (cyclic hydrocarbons +5%); "the share halved" (44.5%). Also: "a 95% interval includes zero" holds only with t on 4 degrees of freedom, which the page did not say (designer, fact-checker).
+
+Main points:
+- **Economist, finance: the test has little power against "this group behaves like all imports"** (gap 4.4; pass chance about 43%); a difference against the all-goods volume index averages 7.1 (spread 4.9). The pre-2019 fall depends on the years (price level: 10.8% from 2015; to 2018 8.4%).
+- **Economist: chemical products rose to 2019 and fell after it**, except headings 2917 and 2926; 2917 is all polycarboxylic acids, and its weights are estimates (value −89%).
+- **Tutor:** "fell 15.2% to 23.6%" reads as a rise; the reply should not end on a concession; one fail is weak evidence; the 2005 fall equals the headline fall (44.5%) by coincidence.
+- **Finance:** "they fell 27% to 33%" is the share, not the imports; cars belong in the evidence; name what was not substituted.
+- **Designer:** lead-chart 2019 labels collide at 768 and 390; the shares table's main column is off-screen on phones; floating "21.6% (two lines)"; prose density (fold the free-slope section).
+
+v28: wording fixed ("by between", "their share", "nearly halved", "ethylene, propylene and methanol", "every import value in dollars", read 18 to 20 December, the interval for the constant −34.0 to +2.6 with t on 4 degrees of freedom); end-year and start-year checks on the pre-2019 fall; polycarboxylic acids and nitriles in dollars, and the timing of the plastics; cars in the evidence; the reply ends on the no-cars range; the pass chance under an all-goods null; free-slope section folded; shares table with the 2013–25 column first and short row labels; lead-chart and share-chart labels cleared.
