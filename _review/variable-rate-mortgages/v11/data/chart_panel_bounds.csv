@@ -1,0 +1,13 @@
+group,version,short,estimate_pp_per_pp,wild_bootstrap_95_low,wild_bootstrap_95_high,wild_bootstrap_p,countries,scale_pp,largest_drag_left_open_pp
+Exposure set in advance,Variable share × change in deposit rate,Exposure,1.28,-0.15,2.43,0.07,18,2.88,0.4
+Exposure set in advance,"The same, with GDP growth",Exposure + GDP,1.39,-0.11,2.57,0.06,18,2.88,0.3
+Exposure set in advance,"The same, six plus five countries","Exposure, 11",1.25,-0.25,2.53,0.08,11,2.88,0.7
+Rate on existing loans,"All 18 countries, 2016–25",Main,0.69,-0.53,1.91,0.23,18,2.69,1.4
+Rate on existing loans,With GDP growth,+ GDP,0.73,-0.57,1.97,0.22,18,2.69,1.5
+Rate on existing loans,With growth of mortgage lending,+ lending,0.76,-0.51,2.07,0.22,18,2.69,1.4
+Rate on existing loans,Six variable plus five fixed,Six plus five,0.95,-0.45,2.16,0.15,11,2.69,1.2
+Rate on existing loans,From 2021 Q3 only,From 2021,0.31,-1.11,1.56,0.62,18,2.69,3.0
+Rate on existing loans,Starting in 2011,From 2011,0.18,-1.16,1.53,0.77,18,2.69,3.1
+Rate on existing loans,Without the Baltic states,No Baltics,0.77,-0.99,3.25,0.40,15,2.69,2.7
+Rate on existing loans,2006 to 2015,2006–15,-0.26,-1.72,1.02,0.69,16,2.69,4.6
+Rate on existing loans,"2006 to 2015, with GDP growth",2006–15 + GDP,-1.09,-3.34,0.64,0.24,16,2.69,9.0
