@@ -256,7 +256,7 @@ WINDOWS = {"pre": ("2004-01", "2019-12"), "epi": ("2021-01", "2023-12")}
 REGS = {"P_MIG_ING": "Intermediate goods, producer prices", "P_MIG_NRG": "Energy, producer prices",
         "P_MIG_COG_X_FOOD": "Consumer goods other than food, producer prices"}
 BASE = ["2026-09", "2026-10", "2026-11"]   # the latest three months: the push counts factory prices after these
-NORMS = {"2024-25": [2024, 2025], "2025": [2025]}   # 2023 is left out: goods inflation was still 4-6% then
+NORMS = {"2024-25": [2024, 2025], "2025": [2025]}   # 2023 is left out: goods inflation was still 2.5-6.8% then
 
 
 def mm(s_, t):
@@ -486,7 +486,7 @@ V["sep_kmin"], V["sep_kmax"] = str(min(g["k"] for g in sep)), str(max(g["k"] for
 V["sep_ing_k12"] = str(sum(1 for g in sep if g["k"] == 12))
 assert all(g["k"] <= 12 for g in sep)
 # lag 9 gives the closest 2021-23 fit among the lags whose months are all published (8-12)
-_r2 = {g["k"]: g["fits"]["epi"]["r2"] for g in comp if g["reg"] == "P_MIG_ING"}
+_r2 = {k: fit("P_MIG_ING", k, "epi")["r2"] for k in range(1, 17)}
 assert max(_r2, key=_r2.get) == 9, _r2
 # the months of 2026 with goods-price rises more than 0.2 points above the 2024-25 average for the month
 _ex = [m for m in range(1, 12)
