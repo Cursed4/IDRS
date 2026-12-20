@@ -271,6 +271,7 @@
       var st = STYLES[s.style != null ? s.style : i % STYLES.length], d = "", pen = false;
       s.values.forEach(function (val, j) {
         if (val == null) { pen = false; return; }
+        if (pen && s.step && s.values[j - 1] != null) d += "L" + X(xs[j]).toFixed(1) + " " + Y(s.values[j - 1]).toFixed(1) + " ";
         d += (pen ? "L" : "M") + X(xs[j]).toFixed(1) + " " + Y(val).toFixed(1) + " "; pen = true;
       });
       var p = { d: d, fill: "none", stroke: st.color, "stroke-width": st.w, "stroke-linejoin": "round" };

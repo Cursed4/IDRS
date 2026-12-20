@@ -189,6 +189,8 @@ def chart_spec(piece, c):
         item = {"name": s["name"], "values": [num(r[s["col"]]) for r in rows]}
         if "style" in s:
             item["style"] = s["style"]
+        if s.get("step"):  # drawn as steps: a change of level shows as a vertical rise at the new point, not a ramp
+            item["step"] = True
         if "fmt" in s:  # a series' own number format for its labels (two decimals for a share beside a premium)
             item["fmt"] = s["fmt"]
         spec["series"].append(item)
