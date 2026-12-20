@@ -80,7 +80,7 @@ Month by month, the averages turn in 2022–23: a shift from April 2022, the fir
 
 +++
 
-The test is the twelve months from September 2026 to August 2027. None of them has a third estimate in the bank’s files yet, though September’s first two estimates are there ({{v:sep26_first}} and then {{v:sep26_second}} thousand). Fitted on the same September-to-August windows of 1985–2015, the relation is {{v:w_a}} thousand plus {{v:w_b}} per 100,000 change in pace (typical miss {{v:w_sd}}). The four windows since 2023 all fell below it, by {{v:w_shift23_abs}} thousand on average (the first of them measured against a year that included pandemic months).
+The test is the twelve months from September 2026 to August 2027. None of them has a third estimate in the bank’s files yet, though September’s first two estimates are there ({{v:sep26_first}} and then {{v:sep26_second}} thousand). The Bureau of Labor Statistics published September’s third estimate on 4 December 2026, after the bank’s November vintage; the test will read it from the bank’s December file, so this page does not yet count it. Fitted on the same September-to-August windows of 1985–2015, the relation is {{v:w_a}} thousand plus {{v:w_b}} per 100,000 change in pace (typical miss {{v:w_sd}}). The four windows since 2023 all fell below it, by {{v:w_shift23_abs}} thousand on average (the first of them measured against a year that included pandemic months).
 
 The test line sits halfway, {{v:w_line23}} thousand below the relation: {{v:w_line0}} thousand over the twelve months, about {{v:w_line0_m}} a month, if the pace is unchanged. Below the line, the shortfall has persisted; above it, the claim fails. The answer comes with August 2027’s third estimate.
 
@@ -109,8 +109,10 @@ The test is weak. If nothing had changed since 2015, revisions would fall below 
 
 - Federal Reserve Bank of Philadelphia, [Real-Time Data Set for Macroeconomists: nonfarm payroll employment (EMPLOY)](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/employ), monthly vintages and first-, second- and third-release values; data from the US Bureau of Labor Statistics, Current Employment Statistics.
 - Federal Reserve Bank of St Louis, ALFRED, [USREC](https://alfred.stlouisfed.org/series?seid=USREC): recession months from the NBER’s business-cycle dates, vintage 1 December 2026.
+- US Bureau of Labor Statistics, [The Employment Situation, November 2026](https://www.bls.gov/news.release/empsit.nr0.htm), released 4 December 2026, read 20 December 2026 (its release date only; no figure on this page comes from it).
 - Every file, series code and calculation: [data sources for this piece](../../data/payroll-revisions/SOURCES.md).
 
 ## Revision history
 
+- 20 December 2026: a sentence added to say that the Bureau of Labor Statistics published September 2026’s third estimate on 4 December, after the vintage this page uses; it is not yet counted in the test. No figure changed.
 - 19 December 2026: first published (review round 6 of the owner’s eight; five AI reviewers averaged 8.24, none below 7.0; round-6 corrections only).

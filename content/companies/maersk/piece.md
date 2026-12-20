@@ -130,4 +130,4 @@ Every file, with page references and the date fetched, is on the [data page](../
 
 ## Revision history
 
-- 18 December 2026: first published, under the owner's eight-round review rule. No version reached the panel's bar (an average of 8.0 from five reviewers, none below 7.0) in eight rounds; this is version 6, average 7.90, the highest-scoring version whose round found no figure that disagrees with the data. Caption, label and wording corrections from that round were made before publishing; no new material was added.
+- 18 December 2026: first published, under the owner's eight-round review rule. No version reached the panel's bar (an average of 8.0 from five AI reviewers, none below 7.0) in eight rounds; this is version 6, average 7.90, the highest-scoring version whose round found no figure that disagrees with the data. Caption, label and wording corrections from that round were made before publishing; no new material was added.

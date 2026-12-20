@@ -129,4 +129,4 @@ The test is 2026. Growth in the first three quarters was {{v:gr_2026_ytd}}% and 
 
 ## Revision history
 
-- 19 December 2026: first published (panel round 8, published under the owner’s eight-round rule with round-8 corrections).
+- 19 December 2026: first published after eight rounds of review by a panel of five AI reviewers, under the owner’s eight-round rule, with corrections from the eighth round.

@@ -70,7 +70,21 @@
     "dec": 2,
     "suffix": "",
     "plus": true
-   }
+   },
+   "groups": [
+    {
+     "start": 0,
+     "label": "Variable-rate group ({{v:hi_cut}}% or more)"
+    },
+    {
+     "start": 6,
+     "label": "Between the groups"
+    },
+    {
+     "start": 13,
+     "label": "Fixed-rate group ({{v:lo_cut}}% or less)"
+    }
+   ]
   },
   {
    "id": "nim",
@@ -102,7 +116,7 @@
    "id": "yearly",
    "type": "bar",
    "title": "Since {{v:pcy_pos_since}} the slope has been positive every year, 0.10 or more in {{v:rec_above_since}} of {{v:rec_n_since}}, and clearly above zero in only {{v:yr_t2_since}}",
-   "sub": "Cross-country slope of each year’s change in the household margin on the gap between new and existing mortgage rates at the start of the year, allowing for the starting margin and the variable-rate share; percentage points per point of gap, years to October, {{v:yr_first}} to 2026; 10 to 18 countries a year. Dark bars: 0.10 or more, the level the 2027 test counts as support. Clearly above zero since {{v:pcy_pos_since}}: at least two standard errors ({{v:yr_t2_list}}; 2019 only just). Single years’ standard errors are {{v:yr_se_min}} to {{v:yr_se_max}} (in the yearly table).",
+   "sub": "Cross-country slope of each year’s change in the household margin on the gap between new and existing mortgage rates at the start of the year, allowing for the starting margin and the variable-rate share; percentage points per point of gap, years to October, {{v:yr_first}} to 2026; 10 to 18 countries a year. Dark bars: 0.10 or more (dashed line), the level the 2027 test counts as support. Clearly above zero since {{v:pcy_pos_since}}: at least two standard errors ({{v:yr_t2_list}}; 2019 only just). Single years’ standard errors are {{v:yr_se_min}} to {{v:yr_se_max}} (in the yearly table).",
    "source": "ECB, MIR, BSI and RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of the yearly cross-country slope of the household margin’s change on the mortgage gap, 2006 to 2026.",
    "file": "chart_yearly.csv",
@@ -129,6 +143,12 @@
     18,
     19,
     20
+   ],
+   "refs": [
+    {
+     "y": 0.1,
+     "label": "0.10, the 2027 test’s level"
+    }
    ]
   },
   {

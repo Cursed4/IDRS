@@ -143,4 +143,4 @@ The test is the second half of 2026. A margin abroad below {{v:h2_line_abroad}}%
 
 ## Revision history
 
-- 19 December 2026: first published (run 56). Eight rounds of review by five AI reviewers each; the eighth averaged 8.14 with none below 7.0 and no figure that disagrees with the filings, and this version carries that round's wording corrections only. The claim changed during review, from the share of car gross profit booked abroad to whether the gross margin abroad holds, as reviewers showed what the split by place can and cannot show.
+- 19 December 2026: first published. Eight rounds of review by five AI reviewers each; the eighth averaged 8.14 with none below 7.0 and no figure that disagrees with the filings, and this version carries that round's wording corrections only. The claim changed during review, from the share of car gross profit booked abroad to whether the gross margin abroad holds, as reviewers showed what the split by place can and cannot show.

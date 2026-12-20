@@ -29,13 +29,18 @@
     "dec": 1,
     "suffix": "%"
    },
-   "ybase": 27
+   "refs": [
+    {
+     "y": 27,
+     "label": "27%, the claim’s floor"
+    }
+   ]
   },
   {
    "id": "share",
    "type": "line",
    "title": "The car business abroad supplied {{v:share_o_h12026}}% of BYD's car gross profit in the first half of 2026, up from {{v:share_o_h12025}}% a year earlier",
-   "sub": "Gross profit of the car business abroad, per cent of the segment's gross profit at home and abroad, computed from the rounded gross profits in the table below, each half-year, H1 2024 to H1 2026. The emphasised line is 50%.",
+   "sub": "Gross profit of the car business abroad, per cent of the segment's gross profit at home and abroad, computed from the rounded gross profits in the table below, each half-year, H1 2024 to H1 2026. Dashed line: 50%.",
    "source": "BYD Company Limited, annual reports 2024 and 2025 and interim reports 2024 to 2026, notes on the disaggregation of revenue and cost; shares computed here. Fetched 19 Dec 2026.",
    "alt": "Line chart of the share of BYD's car gross profit earned abroad, by half-year: {{v:share_o_h12024}} per cent in the first half of 2024, {{v:share_o_h22024}} in the second half, {{v:share_o_h12025}} and {{v:share_o_h22025}} in 2025, and {{v:share_o_h12026}} in the first half of 2026, the first half-year above 50 per cent.",
    "file": "chart_abroad_share.csv",
@@ -51,9 +56,14 @@
     "dec": 1,
     "suffix": "%"
    },
-   "ybase": 50,
    "ymin": 0,
-   "ymax": 70
+   "ymax": 70,
+   "refs": [
+    {
+     "y": 50,
+     "label": "50%"
+    }
+   ]
   },
   {
    "id": "units",

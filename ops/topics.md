@@ -232,3 +232,9 @@
 - Raised by world-trade (run 58): is China moving up the petrochemical chain? Imports of ethylene and propylene (+145% in tonnes) and methanol (+60%) rose while terephthalic acid (−88%), nitriles and most plastics fell; polyethylene is the exception. Comtrade tonnes by heading and partner, China's exports of the same products, and a chemicals unit-value index.
 - Raised by world-trade (run 58): did the 2018–19 tariffs move China's imports of US cars, chemicals and aircraft? The 2017–19 span shows the largest pre-2020 gap against investment; Comtrade by partner (US, Japan, Germany, Korea) would separate tariffs from substitution.
 - Raised by world-trade (run 58): which export price index for China? The WDI export unit value index jumps 9.2% in 2020 while export value over export volume rises 0.8%; the two give opposite readings of recent spans. A short methods note, possibly with partners' import prices from China.
+
+## Added by run 59 (20 December 2026, site-wide check)
+- Raised by the check: how fast do obesity drugs reach patients after US approval? Novo's Glemway (CagriSema, approved 17 December 2026, launch early January 2027) against Wegovy's 2021 launch, from Novo's quarterly prescriptions and sales; fits the Novo deep dive's next improvement rather than a new piece.
+- Raised by the check: is ASML's 2026 sales mix shifting back to China? A checker read a larger China share in the Q3 2026 deck (SEC EDGAR) than in Q2 (not yet verified); the ASML improvement should add it first.
+- Raised by the check: are first estimates of US payrolls revised down in the months the test window covers? September 2026's third estimate is out at BLS; the Philadelphia Fed's December vintage will carry it (payroll-revisions, no new piece).
+

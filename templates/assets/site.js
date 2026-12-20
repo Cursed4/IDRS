@@ -74,6 +74,50 @@
     for (var v = lo; v <= hi + step / 2; v += step) w = Math.max(w, textW(svg, fmt(v, tf)));
     return w;
   }
+  /* a reference line ("refs": [{"y": 0.1, "label": "…"}]) is drawn the same way on every chart: slate, dashed,
+     its label just above it at the left of the plot, on a paper-coloured halo so a bar or line under it stays legible */
+  function refsRange(spec, lo, hi) {
+    (spec.refs || []).forEach(function (r) { if (r.y < lo) lo = r.y; if (r.y > hi) hi = r.y; });
+    return [lo, hi];
+  }
+  function drawRefsH(svg, spec, x0, x1, Y, under) {
+    if (!(spec.refs || []).length) return;
+    /* what the label must not touch: every text and bar already drawn, and points along every drawn series */
+    var obs = [];
+    Array.prototype.forEach.call(svg.querySelectorAll("text, rect"), function (e) {
+      if (e.getAttribute("fill") === BAND) return;
+      try { var b = e.getBBox(); obs.push([b.x, b.y, b.x + b.width, b.y + b.height]); } catch (err) { }
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll("path, polyline"), function (e) {
+      if (!(parseFloat(e.getAttribute("stroke-width")) >= 1.5) || !e.getTotalLength) return;
+      var len = e.getTotalLength();
+      for (var d = 0; d <= len; d += 3) { var q = e.getPointAtLength(d); obs.push([q.x - 2, q.y - 2, q.x + 2, q.y + 2]); }
+    });
+    spec.refs.forEach(function (r) {
+      var y = Y(r.y);
+      /* on a line chart the dashed line runs under the series; on a bar chart over the bars */
+      var ln = el("line", { x1: x0, x2: x1, y1: y, y2: y, stroke: SLATE, "stroke-width": 1.25, "stroke-dasharray": "5 4" }), first = under && svg.querySelector("path[fill='none']");
+      if (first) svg.insertBefore(ln, first); else svg.appendChild(ln);
+      if (!r.label) return;
+      /* left to right, above the line first, then below it; the first spot that touches nothing wins. If the full
+         label touches something everywhere, the value alone is tried; failing that, the spot that touches least */
+      var best = null;
+      [r.label, fmt(r.y, Object.assign({}, spec.yfmt, { plus: false }))].some(function (txt) {
+        var w = textW(svg, txt, "font-weight:500");
+        [[-6, y - 19, y - 3], [15, y + 3, y + 19]].some(function (pos) {
+          for (var x = x0 + 6; x + w <= x1 - 2; x += 6) {
+            var hits = 0;
+            obs.forEach(function (o) { if (o[0] < x + w + 3 && o[2] > x - 3 && o[1] < pos[2] && o[3] > pos[1]) hits++; });
+            if (!best || hits < best.hits) best = { x: x, dy: pos[0], hits: hits, t: txt };
+            if (!hits) return true;
+          }
+          return false;
+        });
+        return best && !best.hits;
+      });
+      if (best) svg.appendChild(el("text", { x: best.x, y: y + best.dy, "text-anchor": "start", style: "fill:" + SLATE + ";font-weight:500;paint-order:stroke;stroke:#FBFCF9;stroke-width:4px;stroke-linejoin:round" }, best.t));
+    });
+  }
   function clear(svg) {
     while (svg.lastChild && svg.lastChild.nodeName !== "desc" && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild);
   }
@@ -121,6 +165,7 @@
     var lo = Infinity, hi = -Infinity;
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
     if (spec.ybase != null) { lo = Math.min(lo, spec.ybase); hi = Math.max(hi, spec.ybase); }
+    var rr = refsRange(spec, lo, hi); lo = rr[0]; hi = rr[1];
     var step = niceStep(hi - lo || 1, m ? 4 : 5);
     lo = spec.ymin != null ? spec.ymin : Math.floor(lo / step) * step;
     hi = spec.ymax != null ? spec.ymax : Math.ceil(hi / step) * step;
@@ -257,6 +302,7 @@
         svg.appendChild(el("text", { x: e.x + 12, y: e.y + 17, style: "fill:" + e.color + ";font-size:17px;font-weight:500" }, e.val));
       });
     }
+    drawRefsH(svg, spec, L, W - R, Y, true);
     if (key) {
       key.classList.toggle("on", m);
       /* on phones the legend lists the series in the order their lines end, top first */
@@ -277,6 +323,7 @@
     /* the scale comes first: the left margin is sized to the widest axis label */
     var lo = 0, hi = 0;
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
+    var rr = refsRange(spec, lo, hi); lo = rr[0]; hi = rr[1];
     var step = niceStep(hi - lo || 1, 4);
     lo = spec.ymin != null ? spec.ymin : Math.floor(lo / step) * step; hi = spec.ymax != null ? spec.ymax : Math.ceil(hi / step) * step;
     var tf = { dec: stepDec(step), prefix: (spec.yfmt || {}).prefix, suffix: (spec.yfmt || {}).suffix, thousands: true };
@@ -314,6 +361,20 @@
         stagger = 16 * maxLines; B += stagger; H += stagger;
       }
     }
+    /* short labels (years, codes) that would touch on a phone are set on two rows, alternately */
+    var every = (m && spec.xm) ? 1 : Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 58))), stag2 = false;
+    if (!words && m && labs.some(function (x) { return textW(svg, String(x)) > (W - L - R) / n * every - 6; })) { stag2 = true; B += 16; H += 16; }
+    /* groups ("groups": [{"start": 0, "label": "…"}]): a thin rule between groups and each group's name above
+       its bars, wrapped to the group's width */
+    var groups = (spec.groups || []).map(function (g, i, a) { return { start: g.start, end: i + 1 < a.length ? a[i + 1].start : n, label: g.label }; });
+    var gLines = 0;
+    groups.forEach(function (g) {
+      var room = (W - L - R) / n * (g.end - g.start) - 8, out = [], cur = "";
+      String(g.label).split(" ").forEach(function (w) { var t = cur ? cur + " " + w : w; if (cur && textW(svg, t, "font-weight:500") > room) { out.push(cur); cur = w; } else cur = t; });
+      if (cur) out.push(cur);
+      g.lines = out; gLines = Math.max(gLines, out.length);
+    });
+    if (gLines) { T += 4 + 16 * gLines; H += 4 + 16 * gLines; }
     var PH = H - T - B;   /* height of the plot; H may still grow to make room under negative bars */
     var Y = function (v) { return T + (hi - v) * PH / (hi - lo || 1); };
     for (var v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step / 1e6; v += step) {
@@ -322,7 +383,6 @@
       svg.appendChild(el("text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end" }, fmt(v, tf)));
     }
     var slot = (W - L - R) / n, gw = Math.min(slot * (S > 1 ? (m ? 0.9 : 0.84) : 0.72), 90 * S), bw = gw / S;
-    var every = (m && spec.xm) ? 1 : Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 58)));
     /* value labels are measured as the browser sets them. One series: a label may be as wide as its slot; if the
        full label (with unit) would touch its neighbours, drop the unit and keep the decimals (the line under the
        title gives the unit). Several series: each label must sit within its own bar with a gap to the next;
@@ -338,7 +398,8 @@
       if (widest(lf) > slot - 4) labelVals = false;
     } else if (widest(lf) > bw - 4) {
       if (widest(bare) <= bw - 4) lf = bare;
-      else if (widest({ dec: 0, thousands: true }) <= bw - 1) lf = { dec: 0, thousands: true };
+      /* whole numbers only when no value is below 10 in size: 0.63 must never be printed as 1 */
+      else if (spec.series.every(function (s) { return s.values.every(function (v) { return v == null || v === 0 || Math.abs(v) >= 10; }); }) && widest({ dec: 0, thousands: true }) <= bw - 1) lf = { dec: 0, thousands: true };
       else labelVals = false;
     }
     /* a label under a negative bar must not run into the category labels: add the room it needs */
@@ -362,8 +423,14 @@
           var second = wrapped[j].firstPart != null && k >= wrapped[j].firstPart;
           svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: T + PH + pad + 20 + 16 * k + (j % 2 ? stagger : 0), "text-anchor": "middle", style: second ? "fill:" + INK + ";font-weight:500" : null }, ln));
         });
-      } else if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8, "text-anchor": "middle" }, labs[j]));
+      } else if ((j % every === 0 && (n - 1 - j >= every * 0.6 || j === n - 1)) || j === n - 1) svg.appendChild(el("text", { x: L + slot * j + slot / 2, y: H - 8 - (stag2 && Math.round(j / every) % 2 === 0 ? 16 : 0), "text-anchor": "middle" }, labs[j]));
     });
+    groups.forEach(function (g, i) {
+      var gx = L + slot * g.start;
+      if (i > 0) svg.appendChild(el("line", { x1: gx, x2: gx, y1: T - 34 - 16 * (gLines - 1), y2: T + PH + pad, stroke: SLATE, "stroke-width": 0.75 }));
+      g.lines.forEach(function (ln, k) { svg.appendChild(el("text", { x: gx + (i > 0 ? 6 : 0), y: T - 22 - 16 * (gLines - 1 - k), "text-anchor": "start", style: "fill:" + SLATE + ";font-weight:500" }, ln)); });
+    });
+    drawRefsH(svg, spec, L, W - R, Y);
     if (key) key.classList.toggle("on", S > 1);
   }
 
@@ -375,6 +442,7 @@
     var n = spec.x.length, S = spec.series.length, lf = spec.yfmt || {};
     var lo = 0, hi = 0;
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); });
+    var rr = refsRange(spec, lo, hi); lo = rr[0]; hi = rr[1];
     var negW = 0, posW = 0, VS = "font-weight:500";
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v == null) return; var w = textW(svg, fmt(v, lf), VS); if (v < 0) negW = Math.max(negW, w); else posW = Math.max(posW, w); }); });
     var P0 = lo < 0 ? Math.ceil(negW) + 8 : 0, P1 = W - Math.ceil(posW) - 8;
@@ -388,8 +456,15 @@
       if (cur) out.push(cur);
       return out;
     };
-    var y = 0, items = [];
+    var y = (spec.refs || []).length ? 20 : 0, items = [], gstart = {};
+    (spec.groups || []).forEach(function (g) { gstart[g.start] = g.label; });
     spec.x.forEach(function (lab, j) {
+      /* a group's name opens its rows, under a rule that separates it from the group before */
+      if (gstart[j] != null) {
+        if (j > 0) { y += 6; items.push(["grule", y]); y += 4; }
+        fit(gstart[j], VS).forEach(function (t) { y += 17; items.push(["group", t, y]); });
+        y += 2;
+      }
       var p = String(lab).split("|"), first = p[0], second = p.length > 1 ? p.slice(1).join(" ") : null;
       var lines = fit(first, null).map(function (t) { return { t: t }; });
       if (second) {
@@ -410,7 +485,18 @@
     var H = Math.ceil(y);
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.style.height = H + "px";
+    /* reference lines run down the whole chart at their value, named at the top */
+    (spec.refs || []).forEach(function (r) {
+      var rx = X(r.y);
+      svg.appendChild(el("line", { x1: rx, x2: rx, y1: 16, y2: H, stroke: SLATE, "stroke-width": 1.25, "stroke-dasharray": "5 4" }));
+      if (r.label) {
+        var right = rx + 4 + textW(svg, r.label, VS) <= W;
+        svg.appendChild(el("text", { x: right ? rx + 4 : rx - 4, y: 12, "text-anchor": right ? "start" : "end", style: "fill:" + SLATE + ";" + VS }, r.label));
+      }
+    });
     items.forEach(function (it) {
+      if (it[0] === "grule") { svg.appendChild(el("line", { x1: 0, x2: W, y1: it[1], y2: it[1], stroke: SLATE, "stroke-width": 0.75 })); return; }
+      if (it[0] === "group") { svg.appendChild(el("text", { x: 0, y: it[2], style: "fill:" + SLATE + ";" + VS + ";text-transform:none" }, it[1])); return; }
       if (it[0] === "zero") { svg.appendChild(el("line", { x1: X(0), x2: X(0), y1: it[1], y2: it[2], stroke: INK, "stroke-width": 1 })); return; }
       if (it[0] === "label") {
         var t = el("text", { x: 0, y: it[2], style: it[1].dark ? "fill:" + INK + ";" + VS : null }, it[1].t);
@@ -523,7 +609,14 @@
   /* a table wider than its box scrolls sideways; say so under it */
   function initTables() {
     var boxes = document.querySelectorAll(".tbl");
-    function mark() { Array.prototype.forEach.call(boxes, function (b) { b.classList.toggle("more", b.scrollWidth > b.clientWidth + 1); }); }
+    function mark() {
+      Array.prototype.forEach.call(boxes, function (b) {
+        var more = b.scrollWidth > b.clientWidth + 1, pin = false, hr = b.querySelector("thead tr");
+        b.classList.toggle("more", more);
+        if (more && hr && hr.cells.length >= 3) pin = hr.cells[0].getBoundingClientRect().width + hr.cells[hr.cells.length - 1].getBoundingClientRect().width <= b.clientWidth * 0.6;
+        b.classList.toggle("pin", pin);
+      });
+    }
     mark(); window.addEventListener("resize", mark);
   }
 

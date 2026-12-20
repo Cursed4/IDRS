@@ -108,6 +108,20 @@
    "highlight": [
     9,
     10
+   ],
+   "groups": [
+    {
+     "start": 0,
+     "label": "Chemicals"
+    },
+    {
+     "start": 3,
+     "label": "Electrical goods, machines and instruments"
+    },
+    {
+     "start": 9,
+     "label": "Vehicles"
+    }
    ]
   },
   {

@@ -26,3 +26,6 @@ Started and published in run 40 (18 December 2026). Company deep dive, reviewed 
 - Lilly's filings refuse the shell (403); no direct peer figures.
 - Market value uses the buy-back average price, not a close (api.nasdaq.com does not connect).
 - Dated follow-ups: FY2026 report and Annual Report 2026 (about 4 February 2027): people reached, obesity growth at CER, the 2027 guidance and the effect of the list-price cut; Q2 2027 report (early August 2027): interim reading; Q3 2027 report (early November 2027); Annual Report 2027 (early 2028): the test.
+
+## Site-wide check (run 59, 20 December 2026)
+- CagriSema approved by the FDA on 17 December 2026 as Glemway (company announcement No 74/2026); US launch expected early January 2027. The Pipeline sentence was corrected live. At the next improvement: whether the launch changes the "what could break it" list and the price-per-patient-year argument (Glemway's list price, if published).

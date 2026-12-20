@@ -203,6 +203,12 @@ def chart_spec(piece, c):
         spec["labels"] = [{k: (piece.fill(v) if isinstance(v, str) else v) for k, v in l.items()} for l in c["labels"]]
     if c.get("bands"):
         spec["bands"] = [{k: (piece.fill(v) if isinstance(v, str) else v) for k, v in b.items()} for b in c["bands"]]
+    if c.get("refs"):  # reference lines: "y" is a number or a {{v:key}} from values.json; the label may quote values
+        def refy(y):
+            return y if isinstance(y, (int, float)) else float(piece.fill(y).replace(MINUS, "-").replace("+", "").replace(",", "").rstrip("%"))
+        spec["refs"] = [{"y": refy(r["y"]), "label": piece.fill(r.get("label", ""))} for r in c["refs"]]
+    if c.get("groups"):  # bar charts: [{"start": index of the group's first bar, "label": name}]
+        spec["groups"] = [{"start": int(g["start"]), "label": piece.fill(g["label"])} for g in c["groups"]]
     return spec
 
 
@@ -217,6 +223,10 @@ def describe(piece, c, spec):
             continue
         lo, hi = min(pts, key=lambda p: p[1]), max(pts, key=lambda p: p[1])
         if spec["type"] == "bar":
+            if spec.get("groups") and s is spec["series"][0]:
+                gs = spec["groups"]
+                parts.append("Bars in " + str(len(gs)) + " groups: " + "; ".join(
+                    f"{g['label']}, {xs[g['start']].split('|')[0]} to {xs[(gs[i + 1]['start'] if i + 1 < len(gs) else len(xs)) - 1].split('|')[0]}" for i, g in enumerate(gs)) + ".")
             parts.append(f"{s['name']}: " + "; ".join(f"{x.replace('|', ', ')} {fmt_num(v, f)}" for x, v in pts[:30]) + ("." if len(pts) <= 30 else f"; and {len(pts) - 30} more in the data file."))
         else:
             def when(v):
@@ -232,6 +242,8 @@ def describe(piece, c, spec):
                 return f"in {len(ts)} periods, the first {ts[0]} and the last {ts[-1]}"   # not a run: say so
             parts.append(f"{s['name']}: {fmt_num(pts[0][1], f)} in {pts[0][0]}, {fmt_num(pts[-1][1], f)} in {pts[-1][0]}; "
                          f"lowest {fmt_num(lo[1], f)} {when(lo[1])}, highest {fmt_num(hi[1], f)} {when(hi[1])}.")
+    for r in spec.get("refs") or []:
+        parts.append(f"Dashed reference line at {fmt_num(r['y'], f)}" + (f": {r['label']}." if r.get("label") else "."))
     return " ".join(parts)
 
 

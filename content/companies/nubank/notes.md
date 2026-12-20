@@ -32,3 +32,6 @@ Started and published in run 51 (19 December 2026). Company deep dive from the o
 
 ## Review scores
 See `_review/nubank/scores.md`.
+
+## Site-wide check (run 59, 20 December 2026)
+- Newer central-bank months exist for the "credit cycle" paragraph (SGS 21129 card arrears, 21114 personal-loan arrears, 4189 effective Selic): a checker read October 2026 card arrears 10.08%, personal loans 11.48%, Selic 13.65% (not verified here, not on the page). The page works on September quarter-ends, so it stands; refresh these at the next improvement. Investor Day 6-K (8 Dec 2026) has no new results; a US$2.0bn buy-back was announced the same day.

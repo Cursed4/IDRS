@@ -164,7 +164,7 @@ aside{padding:0}
 .prose h2{font-weight:500;font-size:28px;line-height:1.2;margin:44px 0 10px;letter-spacing:-.005em}
 .prose h3{font-weight:500;font-size:22px;line-height:1.25;margin:30px 0 6px}
 /* a subhead that sits directly on a chart (whose own title is larger) is set as a small sans heading, clear of the chart's rule */
-.prose:has(+ .body-fig)>h3:last-child{font-family:var(--sans);font-size:14px;font-weight:500;line-height:1.4;color:var(--slate);margin:34px 0 12px}
+.prose:has(+ .body-fig)>h3:last-child,.prose:has(+ .tbl)>h3:last-child{font-family:var(--sans);font-size:14px;font-weight:500;line-height:1.4;color:var(--slate);margin:34px 0 12px}
 .prose p,.prose ul,.prose ol{margin:0 0 16px}
 .prose ul,.prose ol{padding-left:22px}
 .prose li{margin:0 0 6px}
@@ -186,7 +186,7 @@ details.more>.prose:last-child{margin-bottom:8px}
 .tbl:focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
 .tbl.narrow{max-width:720px}
 .tbl.narrow+.tnote{max-width:720px}
-.tnote{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--slate);max-width:828px;margin:-8px 0 22px}
+.tnote{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--slate);max-width:720px;margin:-8px 0 22px}
 table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:500;color:var(--slate);border-bottom-color:var(--ink)}
@@ -256,3 +256,7 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
    every row keeps its label and no year is left out */
 .tbl.more th:first-child,.tbl.more td:first-child{position:sticky;left:0;background:var(--paper);z-index:1;box-shadow:inset -1px 0 0 var(--rule)}
 .tbl.more tr.grp th{box-shadow:none}
+/* when the first and last columns together take no more than 60% of the box, the last column (usually the latest
+   year, the change or the share the text argues from) stays in place too, at the right edge */
+.tbl.pin th:last-child,.tbl.pin td:last-child{position:sticky;right:0;background:var(--paper);z-index:1;box-shadow:inset 1px 0 0 var(--rule)}
+.tbl.pin tr.grp th{right:auto;box-shadow:none}

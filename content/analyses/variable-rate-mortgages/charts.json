@@ -63,7 +63,21 @@
    "yfmt": {
     "dec": 2,
     "suffix": ""
-   }
+   },
+   "groups": [
+    {
+     "start": 0,
+     "label": "Variable-rate group ({{v:hi_cut}}% or more)"
+    },
+    {
+     "start": 6,
+     "label": "Between the groups"
+    },
+    {
+     "start": 13,
+     "label": "Fixed-rate group ({{v:lo_cut}}% or less)"
+    }
+   ]
   },
   {
    "id": "prices",
@@ -98,7 +112,21 @@
     "dec": 1,
     "suffix": "%",
     "plus": true
-   }
+   },
+   "groups": [
+    {
+     "start": 0,
+     "label": "Variable-rate group ({{v:hi_cut}}% or more)"
+    },
+    {
+     "start": 6,
+     "label": "Between the groups"
+    },
+    {
+     "start": 13,
+     "label": "Fixed-rate group ({{v:lo_cut}}% or less)"
+    }
+   ]
   },
   {
    "id": "dsr",

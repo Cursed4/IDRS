@@ -97,7 +97,7 @@ Novo's main competitor is Eli Lilly, whose tirzepatide (sold as Mounjaro and Zep
 - **US prices.** Cash prices, the Medicare Bridge programme (Part D coverage from 1 July 2026), the agreement with the US government on most-favoured-nation pricing and insurers' rebates push the US price down; from 1 January 2027 Novo cuts Wegovy's US list price by about {{v:list_cut}}%, to USD {{v:list_usd}}.
 - **Patents.** Novo expects the full-year effect of 2026's patent expiries to show in 2027.
 - **Competition.** Lilly gains share in diabetes and obesity; its pill competes with Wegovy's.
-- **Pipeline.** Novo booked DKK {{v:imp_9m_26}}bn of large impairments in the first nine months of 2026, mainly on research assets; the total includes {{v:imp_mfg_9m_26}}bn for "manufacturing network rightsizing". Its next large launch, CagriSema, depends on approval.
+- **Pipeline.** Novo booked DKK {{v:imp_9m_26}}bn of large impairments in the first nine months of 2026, mainly on research assets; the total includes {{v:imp_mfg_9m_26}}bn for "manufacturing network rightsizing". Its next large launch is CagriSema: the US Food and Drug Administration approved it for weight loss on 17 December 2026, under the name Glemway, and Novo expects it in US pharmacies in early January 2027, so its sales are not yet in any report used here.
 - **Plants.** One of the former Catalent sites received an "Official Action Indicated" status and a warning letter from the US regulator, Novo's 2025 report says.
 
 ## The view
@@ -106,6 +106,7 @@ Novo is still very profitable, but it paid for capacity before the sales arrived
 
 ## Sources
 
+- Novo Nordisk, [Company announcement No 74/2026: FDA approves Novo’s Glemway (CagriSema)](https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643), 17 December 2026, read 20 December 2026 (the approval and launch timing only; no figure on this page comes from it).
 - Novo Nordisk, Annual Reports 2023, 2024 and 2025: five-year overview; return on invested capital and net operating assets; notes on property, plant and equipment, gross-to-net sales and the acquisition of the fill-finish sites; patients reached and their accounting policy. [novonordisk.com, financial results](https://www.novonordisk.com/investors/financial-results.html)
 - Novo Nordisk, financial workbooks for Q4 2021, Q4 2023, Q4 2025 and Q1 to Q3 2026; investor presentations for the full year 2025 (February 2026), Q1 2026 and Q3 2026; financial reports (company announcements) for 2025 and Q1 to Q3 2026, with the quarterly counts of people reached, as distributed by GlobeNewswire and Ritzau.
 - Novo Nordisk, company announcement "Share repurchase programme", 14 December 2026 (share price for the market value on the home page), as distributed by [Ritzau](https://via.ritzau.dk/pressemeddelelse/15348489/novo-nordisk-as?publisherId=90446).
@@ -113,5 +114,6 @@ Novo is still very profitable, but it paid for capacity before the sales arrived
 
 ## Revision history
 
+- 20 December 2026: correction of a sentence that had gone out of date: CagriSema no longer “depends on approval”; the FDA approved it on 17 December 2026 (Novo Nordisk company announcement No 74/2026). No figure changed.
 - 19 December 2026: correction after an AI recomputation of the page’s figures found none that disagrees with the data: the lead chart’s note gave “about DKK 0.2bn” for the obesity part of the Q2 2025 provision reversal, a figure that is in none of the data files; it now gives the reversal’s total across all products (DKK {{v:prov_q2_25}}bn), which is.
-- 18 December 2026: first published. No version reached the review panel's bar in the eight rounds allowed; this is version 6 (panel average 7.86), the highest-scoring version whose fact-check found no figure that disagrees with the data, with wording and label corrections from its review.
+- 18 December 2026: first published. No version reached the bar of its panel of five AI reviewers in the eight rounds allowed; this is version 6 (panel average 7.86), the highest-scoring version whose fact-check found no figure that disagrees with the data, with wording and label corrections from its review.
