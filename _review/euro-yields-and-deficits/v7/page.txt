@@ -1,0 +1,200 @@
+Analysis  Bond markets
+
+Are bond markets judging euro-area governments by their deficits?
+
+Only at the margin. Among the large euro-area borrowers, debt ranks closely with spreads over Germany. Since 2019, spreads have tended to rise more, or fall less, where governments borrowed more before paying interest, but the link is modest and leans on France.
+
+IDRS research, directed by Ege Ozat. Published 20 Dec 2026.
+
+Since 2019, spreads have tended to rise more, or fall less, where governments borrowed more before paying interest
+
+The ten largest euro-area borrowers other than Germany: rank correlation between each member’s change in ten-year spread over Germany (October–November to October–November) and its deficit before interest the year before, 2011–2026; and the same holding fixed each member’s starting spread and its usual share of market-wide moves. Above zero: larger deficits went with larger rises or smaller falls.
+
+Plain
+Start and market move held
+
+−1.0
+−0.5
+0.0
+0.5
+1.0
+2011
+2013
+2015
+2017
+2019
+2021
+2023
+2026
+Source: European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government deficit, debt and interest (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+Claim
+
+Among the large euro-area borrowers, debt ranks closely with spreads, and since 2019 the moves have gone with deficits before interest. That second link will hold again in the year to October–November 2027.
+
+Evidence
+
+For the ten members other than Germany with debt above €200bn, spreads ranked with debt at 0.77 to 0.94 every year since 2011. Since 2019 their yearly changes have gone with deficits before interest in every year, by about 3.8 basis points per point of GDP.
+
+Strongest objection
+
+It is France, and luck: modest yearly links on ten members, from a start year chosen after looking.
+
+Reply: Partly. Without France the yearly link since 2023 is near zero; reassigning the deficit records to members at random gives a run of eight positive years in 2.9% of draws.
+
+What would disprove it
+
+Holding starting spreads and each member’s usual share of market-wide moves fixed, the change from October–November 2026 to 2027 ranks at zero or below with 2026 deficits before interest (Eurostat, April 2027). It has not since 2019; it did in 3 of 8 years in 2011–⁠18.
+
+The short answer
+
+Only at the margin. Take the ten euro-area members other than Germany whose governments owe more than €200bn (France, Italy, Spain, Belgium, the Netherlands, Austria, Greece, Portugal, Finland and Ireland). In every year since 2011 the order of their ten-year borrowing costs over Germany has ranked closely with the order of their debt (rank correlation 0.77 to 0.94), more closely than with the order of their deficits.
+
+What deficits have gone with is the direction. From October–November 2019 to October–November 2026, the members that borrowed more before paying interest saw their spreads rise more, or fall less: the change ranks 0.95 with the 2025 deficit before interest (0.64 with 2018’s, known at the start). Year by year the link is modest, about 3.8 basis points of spread for each point of GDP, and since 2023 it rests on France.
+
+France, with the third-highest debt of the ten relative to GDP but a deficit before interest of 2.9% of GDP in 2025, now pays the most. It first paid more than Italy, which ran a surplus before interest of 0.7% of GDP, in December 2025, for the first time in data back to 2007, and has done so in every month since August 2026, by 0.31 points in November.
+
+At 3.8 basis points a point, France’s gap over Italy in deficits before interest (3.6 points) is worth about 14 basis points a year; in the year to autumn 2026 France’s spread rose 27 basis points more than Italy’s.
+
+Background
+
+All euro-area governments borrow in the same currency under one central bank, so the extra yield one pays over Germany is the market’s price for its risk. Two measures of public finances compete. Debt is the stock: what a government owes, relative to its economy. The deficit is the flow: what it adds each year. The deficit before interest (the primary deficit) leaves out interest payments, which depend partly on the spread itself, and shows whether a government is adding to its debt through its own spending and taxes.
+
+Data and method
+
+Yields are the ECB’s ten-year government bond yields used for the euro’s convergence criteria, monthly averages, 2007 to November 2026. A spread is a member’s yield less Germany’s; a year’s spread is its October–November average. Debt is Eurostat’s figure at the end of the year before; deficits and interest are for that year, as now published (October 2026 notification).
+
+The main sample is the ten: the members other than Germany, the benchmark, whose government debt was above €200bn at the end of 2025 (AMECO, Autumn 2026). All ten used the euro throughout. The other nine members have far smaller debts, and four of them adopted the euro after 2009; they are a check.
+
+The measure is the rank correlation (Spearman’s, ties averaged) across members, which asks only whether two orderings match. For levels, it compares each year’s spreads with debt and with the deficit. For changes, it compares each member’s change in spread over the year with its deficit before interest the year before, and the partial version holds fixed each member’s starting spread and its usual share of market-wide moves (its average response to the ten’s mean change, 2011–⁠26), so that old premia fading, or a general widening that hits some members harder, do not count. A pooled fit across all members and years, with the starting spread and a separate constant for each year, gives the size in basis points.
+
+Findings
+
+The lead chart shows the yearly changes. From 2011 to 2018 the link between a year’s change in spread and the deficit before interest went either way: positive in 3 years of 8. From 2019 it has been positive every year, 0.13 to 0.49, and so has the partial version (0.34 to 0.77), which was positive in 2011–⁠18 too in all but 3 years.
+
+These are modest figures: with ten members no single year’s correlation is far from chance, and the eight years are not independent, because the members with deficits before interest were much the same each year. Reassigning the members’ deficit records to members at random, each record kept intact, gives eight positive years from 2019 in 1.1% of all 3,628,800 assignments; a run of eight anywhere in 2011–⁠26, which allows for the start year being picked after looking, comes up in 2.9% of 20,000 draws.
+
+The pooled fit puts the size at about 3.8 basis points of extra spread change a year for each point of GDP of deficit before interest in 2019–⁠26 (resampling members, roughly 1 to 5); 3.4 without France, 2.8 with debt added, and 7.8 with a separate constant for each member, which uses only changes within each country.
+
+The size has not been stable: 1.3 in 2011–⁠14, 11.0 in 2015–⁠18, 7.0 in 2019–⁠22 and 2.4 in 2023–⁠26. The 2011–⁠18 figure (1.8, range roughly −⁠5 to 24) cannot be told apart from 2019–⁠26: what changed in 2019 is that the sign became steady, not the size.
+
+Over the whole span from October–November 2019 to 2026 the change ranks 0.95 with the 2025 deficit before interest (0.93 without France, 0.91 holding the 2019 spread) and −⁠0.07 with debt. But year by year, without France, the link for 2023–⁠26 is −⁠0.07, −⁠0.02, 0.10, 0.03, and in 2026 the year’s change ranked more closely with debt (0.89) than with deficits.
+
+The level of spreads has followed debt more closely than deficits in every year since 2011
+
+The same ten members: rank correlation between each member’s ten-year spread over Germany (October–November average) and its debt at the end of the year before, or its headline deficit (including interest) during the year before, 2009–2026. +1: same order in every pair.
+
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+2009
+2011
+2013
+2015
+2017
+2019
+2021
+2023
+2026
+Debt
+0.90
+Headline deficit
+0.41
+Source: European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government deficit and debt (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+
+The levels tell a different story. In 2009 and 2010, as the debt crisis began, deficits ordered spreads better than debt did (0.82 and 0.84, against 0.42 and 0.49). From 2011 debt has stayed ahead every year, at 0.77 to 0.94; in 2026, 0.90 against 0.41. In autumn 2026, eight of the ten sit within one place of their rank by debt; the two that do not are France (first by spread, third by debt) and Greece (fourth by spread, first by debt).
+
+Member	Debt, % of GDP	Deficit before interest, % of GDP	Spread, points	Change since 2019, points
+Greece	145.4	−⁠5.1	0.95	−⁠0.81
+Italy	136.7	−⁠0.7	1.23	−⁠0.31
+France	115.7	2.9	1.50	+1.18
+Belgium	108.1	2.9	1.01	+0.70
+Spain	100.5	0.0	0.62	−⁠0.08
+Portugal	89.2	−⁠2.7	0.47	−⁠0.20
+Finland	88.4	2.2	0.40	+0.14
+Austria	80.7	2.5	0.27	0.00
+Netherlands	44.7	0.9	0.11	−⁠0.05
+Ireland	34.8	−⁠2.3	0.14	−⁠0.32
+
+Sorted by debt. Debt and deficit before interest: Eurostat, 2025, per cent of GDP (negative: a surplus before interest). Spreads in percentage points. Spread over Germany: October–November 2026 average, and its change from October–November 2019.
+
+The table below repeats the counts under other choices. Among the large borrowers the levels result survives almost every version. The changes are more fragile: with the headline deficit, which includes interest, they are positive in 5 of 8 years, and without France and Greece in 4. Holding the starting spread fixed, they stay positive in at least 6 of 8 in every version. Across all members of the time both results are weaker: levels follow debt ahead of deficits in only 7 of 16 years.
+
+Version	Levels (of 16)	Changes (of 8)	Start held (of 8)
+Main: the ten, Oct–Nov	16	8	8
+Whole-year averages	15	8	8
+Three-year average deficits	15	6	7
+Headline deficit, not before interest	16 (same)	5	8
+Pearson, not rank, correlation	15	8	8
+Without France	16	6	8
+Without France and Greece	16	4	7
+Twelve, debt above €50bn	13	8	8
+Eight, debt above €250bn	15	8	7
+Seven, debt above €300bn	15	7	7
+All members of the time	7	6	6
+One member left out (lowest to highest)	14 to 16	6 to 8	7 to 8
+
+Levels: years from 2011 to 2026 in which spreads rank more closely with debt than with the deficit. Changes: years from 2019 to 2026 in which the one-year change in spread ranks positively with the previous year’s deficit (before interest unless stated). Starting spread held: the same, holding each member’s spread at the start of the year fixed. Whole year: January–December, January–November for 2026. Size cut-offs use government debt in euros at the end of 2025, Germany excluded; members count from the year they adopted the euro (Croatia from 2023).
+
+The argument
+
+What the data show: among the large borrowers, debt has matched the order of spreads since 2011, and since 2019 the moves have gone, modestly, with deficits before interest. The second finding is eight years old, about 3.8 basis points per point of GDP, and in its latest years mostly a French one.
+
+The hypothesis here is that the market sets the level of a government’s premium by what it owes, and adjusts it by whether the government is adding to the debt through its own spending and taxes. A government running a surplus before interest, as Greece, Portugal, Ireland and Italy did in 2025, is seen as paying its way even with high debt; one running a deficit before interest, as France and Belgium did, is adding to it.
+
+If deficits were fully priced when published, spreads would not drift with them year after year. A steady drift is more likely to mean that something not measured here, such as politics or ratings, moves with deficits; that the market learns slowly is possible but untested. Why the link appeared in 2019 is not tested.
+
+The main rival is that nothing is being judged: the south’s premia from the debt crisis are wearing off, and it is the south that now runs surpluses. If so, the moves should depend on where spreads started, not on deficits. Holding each year’s starting spread and each member’s share of market-wide moves fixed, the link stays positive in every year since 2019, and with a separate constant for each member it is larger, so neither fading old premia nor members’ lasting differences explain it by themselves.
+
+Objections and replies
+
+Spreads and deficits feed each other. Higher spreads raise interest bills and so the deficit. The deficit before interest leaves that out, and the change is set against the year before.
+
+The test barely separates the claim from chance. A pass is weak evidence: the partial was positive in most years before 2019 as well. The test is built so that a failure would count against the claim, while a pass only extends the run.
+
+Greece’s and Ireland’s debt ratios mislead. Much of Greece’s debt is long-dated official lending, and Ireland’s GDP is inflated by multinationals’ accounts. Leaving out any one member, the levels still follow debt ahead of deficits in at least 14 of 16 years.
+
+Limits
+
+The sample is ten members, chosen by the size of their debt today, and the results are weaker across all members. Nothing here measures ratings, politics, the ECB’s bond holdings, market liquidity or any scarcity premium in German bonds, any of which could lie behind France’s rise. The deficits are the figures as now published, not the first estimates investors saw at the time.
+
+Sources
+European Central Bank, Data Portal: long-term interest rates for convergence purposes (IRS). Read 20 December 2026.
+Eurostat, government deficit and debt (gov_10dd_edpt1): net lending, gross debt and interest payable, October 2026 notification. Read 20 December 2026.
+European Commission, AMECO database, Autumn 2026 (gross debt in euros, UDGG). Read 20 December 2026.
+European Central Bank, Which countries use the euro (the year each member adopted the euro). Read 20 December 2026.
+Data and the script for every figure: data page, analysis/euro-yields-and-deficits/.
+Revision history
+20 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why does France now pay more than Italy to borrow?
+Which euro-area governments pay most to borrow?
+Recently revised
+Is China now making what it used to import?
+20 December, imports net of re-imports, chemicals in tonnes, the share on four pairs of deflators, and a new forward test against investment and all imports
+BYD: the gross margin of its car business abroad has stayed above 27% since late 2024
+19 December, first published
+Have the first US jobs figures started running too high?
+19 December, first published
+Data for this analysis
+Changes in spreads against deficits, each year
+2011 to 2026, CSV
+The ten in autumn 2026
+10 members, CSV
+All 8 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart, two bars a year, of the rank correlation between the one-year change in ten-year spreads of the ten largest euro-area borrowers other than Germany and their previous-year deficits before interest, plain and holding starting spreads and market-wide moves fixed, 2011 to 2026. Plain: 2011 +0.26; 2012 −0.03; 2013 −0.44; 2014 +0.17; 2015 −0.07; 2016 0.00; 2017 +0.83; 2018 −0.08; 2019 +0.25; 2020 +0.49; 2021 +0.35; 2022 +0.40; 2023 +0.13; 2024 +0.21; 2025 +0.35; 2026 +0.29. Start and market move held: 2011 −0.27; 2012 +0.49; 2013 −0.77; 2014 +0.29; 2015 −0.06; 2016 +0.11; 2017 +0.64; 2018 +0.23; 2019 +0.36; 2020 +0.59; 2021 +0.77; 2022 +0.34; 2023 +0.48; 2024 +0.58; 2025 +0.42; 2026 +0.66.
+Line chart of the yearly rank correlation of the ten largest euro-area borrowers’ (other than Germany) ten-year spreads with their debt and with their headline deficit, 2009 to 2026. Debt: 0.42 in 2009, 0.90 in 2026; lowest 0.42 in 2009, highest 0.94 in 2017, 2024 and 2025. Headline deficit: 0.82 in 2009, 0.41 in 2026; lowest 0.21 in 2018, highest 0.84 in 2010.

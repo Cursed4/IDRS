@@ -223,53 +223,164 @@ put("chg_debt_2026", q(C[2026]["debt"]))
 put("partial_early_pos", str(sum(1 for t in early if C[t]["pprim"] > 0)))
 put("partial_early_nonpos", str(sum(1 for t in early if C[t]["pprim"] <= 0)))
 put("partial_2026", q(C[2026]["pprim"]))
-# relabelling: permute which member carries which deficit path (same permutation every year), 20,000 draws
+# relabelling: which member carries which deficit record, the same assignment in every year (all 10! assignments)
+import itertools
 import random
+
+
+def rank_vec(v):
+    return ranks([float(x) for x in v])
+
+
+YRS_ALL = CY
+RK = {t: (rank_vec([spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov")) for c in TEN]),
+          rank_vec([primary(c, t - 1) for c in TEN])) for t in YRS_ALL}
+MEANR = 5.5
+
+
+def pos(t, perm):
+    a_, b_ = RK[t]
+    return sum((a_[i] - MEANR) * (b_[perm[i]] - MEANR) for i in range(10)) > 1e-9
+
+
+hits = total = 0
+for perm in itertools.permutations(range(10)):
+    total += 1
+    if all(pos(t, perm) for t in recent):
+        hits += 1
+put("perm_p", q(Decimal(hits) / total * 100, 1))
+put("perm_n", f"{total:,}")
 rng = random.Random(20261220)
-base = {t: ([spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov")) for c in TEN],
-            [primary(c, t - 1) for c in TEN]) for t in recent}
-hits = 0
+anyrun = 0
 D = 20000
 for _ in range(D):
     perm = list(range(10))
     rng.shuffle(perm)
-    if all(spearman([base[t][1][perm[i]] for i in range(10)], base[t][0]) > 0 for t in recent):
-        hits += 1
-put("perm_p", q(Decimal(hits) / D * 100, 1))
-put("perm_draws", "20,000")
+    run = best = 0
+    for t in YRS_ALL:
+        run = run + 1 if pos(t, perm) else 0
+        best = max(best, run)
+    anyrun += best >= 8
+put("perm_any", q(Decimal(anyrun) / D * 100, 1))
 
 
-# pooled slope: change in spread on the starting spread and last year's deficit before interest, with year effects
-def pooled(years, members):
-    rows_ = [(t, c, float(spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov"))),
-              float(spread(c, months(t - 1, "octnov"))), float(primary(c, t - 1))) for t in years for c in members]
-    by = defaultdict(list)
-    for r_ in rows_:
-        by[r_[0]].append(r_)
-    dm = []
-    for t, rs in by.items():
-        my, m1, m2 = (st.mean(r_[i] for r_ in rs) for i in (2, 3, 4))
-        dm += [(r_[2] - my, r_[3] - m1, r_[4] - m2) for r_ in rs]
-    sxx = sum(a_ * a_ for _, a_, _ in dm); szz = sum(z * z for _, _, z in dm); sxz = sum(a_ * z for _, a_, z in dm)
-    sxy = sum(a_ * y_ for y_, a_, _ in dm); szy = sum(z * y_ for y_, _, z in dm)
-    det = sxx * szz - sxz * sxz
-    return (sxx * szy - sxz * sxy) / det * 100            # basis points of spread per point of GDP
+# pooled fits: change in spread on the starting spread and last year's deficit before interest, year constants
+def pooled(years, members, extra=None, country_fe=False):
+    rows_ = []
+    for t in years:
+        for c in members:
+            x = [float(spread(c, months(t - 1, "octnov"))), float(primary(c, t - 1))]
+            if extra == "debt":
+                x.append(float(debt(c, t - 1)))
+            rows_.append((t, c, float(spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov"))), x))
+    groups = [lambda r_: r_[0]] + ([lambda r_: r_[1]] if country_fe else [])
+    Yv = [r_[2] for r_ in rows_]
+    Xv = [list(r_[3]) for r_ in rows_]
+    for _ in range(50 if country_fe else 1):           # alternating projections removes both sets of constants
+        for g in groups:
+            by = defaultdict(list)
+            for i, r_ in enumerate(rows_):
+                by[g(r_)].append(i)
+            for idx in by.values():
+                my = sum(Yv[i] for i in idx) / len(idx)
+                for i in idx:
+                    Yv[i] -= my
+                for j in range(len(Xv[0])):
+                    mx = sum(Xv[i][j] for i in idx) / len(idx)
+                    for i in idx:
+                        Xv[i][j] -= mx
+    k = len(Xv[0])
+    XtX = [[sum(Xv[i][a_] * Xv[i][b_] for i in range(len(Yv))) for b_ in range(k)] for a_ in range(k)]
+    XtY = [sum(Xv[i][a_] * Yv[i] for i in range(len(Yv))) for a_ in range(k)]
+    A = [row[:] + [XtY[i]] for i, row in enumerate(XtX)]
+    for i in range(k):
+        pv = A[i][i]
+        A[i] = [v / pv for v in A[i]]
+        for j in range(k):
+            if j != i:
+                f = A[j][i]
+                A[j] = [x - f * y for x, y in zip(A[j], A[i])]
+    return A[1][-1] * 100            # basis points of spread per point of GDP of deficit before interest
 
 
 put("pool_recent", q(pooled(recent, TEN), 1))
 put("pool_early", q(pooled(early, TEN), 1))
 put("pool_recent_nofr", q(pooled(recent, nofr), 1))
+put("pool_recent_debt", q(pooled(recent, TEN, extra="debt"), 1))
+put("pool_recent_fe", q(pooled(recent, TEN, country_fe=True), 1))
+for a_, b_ in ((2011, 2014), (2015, 2018), (2019, 2022), (2023, 2026)):
+    put(f"pool_{a_}_{b_}", q(pooled(list(range(a_, b_ + 1)), TEN), 1))
 rngb = random.Random(7)
-boot = []
+br, be, bd = [], [], []
 for _ in range(2000):
     smp = [TEN[rngb.randrange(10)] for _ in range(10)]
     try:
-        boot.append(pooled(recent, smp))
+        r1, r0 = pooled(recent, smp), pooled(early, smp)
     except ZeroDivisionError:
-        pass
-boot.sort()
-put("pool_lo", q(boot[int(0.025 * len(boot))], 1))
-put("pool_hi", q(boot[int(0.975 * len(boot)) - 1], 1))
+        continue
+    br.append(r1); be.append(r0); bd.append(r1 - r0)
+br.sort(); be.sort()
+lo, hi = int(0.025 * len(br)), int(0.975 * len(br)) - 1
+put("pool_lo", q(br[lo], 0)); put("pool_hi", q(br[hi], 0))
+put("pool_early_lo", q(be[lo], 0)); put("pool_early_hi", q(be[hi], 0))
+put("pool_diff_nonpos", q(Decimal(sum(1 for d in bd if d <= 0)) / len(bd) * 100, 0))
+# market terms: France against Italy
+gapfi = primary("FR", 2025) - primary("IT", 2025)
+put("fr_it_prim_gap", q(gapfi, 1))
+put("fr_it_bp", q(Decimal(q(gapfi, 1)) * Decimal(V["pool_recent"]), 0))
+chg26 = {c: spread(c, months(2026, "octnov")) - spread(c, months(2025, "octnov")) for c in ("FR", "IT")}
+put("fr_it_2026", q((chg26["FR"] - chg26["IT"]) * 100, 0))
+# the long change against the 2018 deficit before interest (known at the start)
+put("long_prim_2018", q(spearman([primary(c, 2018) for c in TEN], lch)))
+
+
+# each member's sensitivity to market-wide moves (beta), 2011-2026, and the partial holding it fixed as well
+avgchg = {t: sum(spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov")) for c in TEN) / 10 for t in CY}
+BETA = {}
+for c in TEN:
+    xs = [float(avgchg[t]) for t in CY]
+    ys = [float(spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov"))) for t in CY]
+    mx, my = st.mean(xs), st.mean(ys)
+    BETA[c] = sum((a_ - mx) * (b_ - my) for a_, b_ in zip(xs, ys)) / sum((a_ - mx) ** 2 for a_ in xs)
+
+
+def partial2(x, y, z1, z2):
+    """Rank partial correlation of x and y holding z1 and z2 fixed (residuals of ranks on the two controls)."""
+    rx, ry, r1, r2 = ranks([float(v) for v in x]), ranks([float(v) for v in y]), ranks([float(v) for v in z1]), ranks([float(v) for v in z2])
+
+    def resid(v):
+        n = len(v)
+        M = [[1.0, r1[i], r2[i]] for i in range(n)]
+        XtX = [[sum(M[i][a_] * M[i][b_] for i in range(n)) for b_ in range(3)] for a_ in range(3)]
+        XtY = [sum(M[i][a_] * v[i] for i in range(n)) for a_ in range(3)]
+        A = [row[:] + [XtY[i]] for i, row in enumerate(XtX)]
+        for i in range(3):
+            pv = A[i][i]
+            A[i] = [w / pv for w in A[i]]
+            for j in range(3):
+                if j != i:
+                    f = A[j][i]
+                    A[j] = [p_ - f * q_ for p_, q_ in zip(A[j], A[i])]
+        b = [A[i][-1] for i in range(3)]
+        return [v[i] - sum(b[j] * M[i][j] for j in range(3)) for i in range(n)]
+    return st.correlation(resid(rx), resid(ry))
+
+
+P2 = {}
+for t in CY:
+    ch = [spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov")) for c in TEN]
+    P2[t] = partial2([primary(c, t - 1) for c in TEN], ch, [spread(c, months(t - 1, "octnov")) for c in TEN],
+                     [BETA[c] * float(avgchg[t]) for c in TEN])
+put("p2_recent_pos", str(sum(1 for t in recent if P2[t] > 0)))
+put("p2_early_nonpos", str(sum(1 for t in early if P2[t] <= 0)))
+put("p2_recent_min", q(min(P2[t] for t in recent)))
+put("p2_recent_max", q(max(P2[t] for t in recent)))
+assert all(P2[t] > 0 for t in recent)
+write("chart_changes.csv", ["year", "members", "rank_corr_change_with_deficit_before_interest", "rank_corr_change_with_debt",
+                            "partial_with_deficit_before_interest_given_starting_spread",
+                            "partial_given_starting_spread_and_market_wide_move", "beta_note"],
+      [(t, C[t]["n"], q(C[t]["prim"], 6), q(C[t]["debt"], 4), q(C[t]["pprim"], 6), q(P2[t], 6),
+        "betas: " + " ".join(f"{c}={BETA[c]:.3f}" for c in TEN) if t == 2026 else "") for t in CY])
 
 
 # ---------------------------------------------------------------- robustness: counts across versions
@@ -304,7 +415,7 @@ def levels_count_pearson(group):
 
 
 assert len(sizes(50)) == 12 and len(sizes(250)) == 8 and len(sizes(300)) == 7
-VERS = [("The ten, October–November (main)", levels_count(TEN), changes_count(TEN), changes_count(TEN, key="pprim")),
+VERS = [("Main: the ten, Oct–Nov", levels_count(TEN), changes_count(TEN), changes_count(TEN, key="pprim")),
         ("Whole-year averages", levels_count(TEN, "year"), changes_count(TEN, "year"), changes_count(TEN, "year", key="pprim")),
         ("Three-year average deficits", levels_count(TEN, avg5=True), changes_count(TEN, measure="prim3"), changes_count(TEN, measure="prim3", key="pprim")),
         ("Headline deficit, not before interest", levels_count(TEN), changes_count(TEN, measure="def"), changes_count(TEN, measure="def", key="pprim")),
@@ -315,10 +426,10 @@ VERS = [("The ten, October–November (main)", levels_count(TEN), changes_count(
         ("Eight, debt above €250bn", levels_count(sizes(250)), changes_count(sizes(250)), changes_count(sizes(250), key="pprim")),
         ("Seven, debt above €300bn", levels_count(sizes(300)), changes_count(sizes(300)), changes_count(sizes(300), key="pprim")),
         ("All members of the time", levels_count(MEMBERS), changes_count(MEMBERS), changes_count(MEMBERS, key="pprim"))]
-rt = ["| Version | Levels: debt ahead (of 16) | Changes: positive (of 8) | Starting spread held (of 8) |", "|---|---:|---:|---:|"]
+rt = ["| Version | Levels (of 16) | Changes (of 8) | Start held (of 8) |", "|---|---:|---:|---:|"]
 rcsv = []
 for lab, lv, cg, cp in VERS:
-    lvs = "same" if lab.startswith("Headline") else str(lv)
+    lvs = f"{lv} (same)" if lab.startswith("Headline") else str(lv)
     rt.append(f"| {lab} | {lvs} | {cg} | {cp} |")
     rcsv.append((lab, lvs, cg, cp))
 loo_l = [levels_count(TEN, drop=(c,)) for c in TEN]
@@ -357,7 +468,8 @@ rank_sp = {r[0]: i + 1 for i, r in enumerate(sorted(rows, key=lambda r: -Decimal
 rank_dt = {r[0]: i + 1 for i, r in enumerate(rows)}
 tbl = ["| Member | Debt, % of GDP | Deficit before interest, % of GDP | Spread, points | Change since 2019, points |", "|---|---:|---:|---:|---:|"]
 for r in rows:
-    tbl.append(f"| {NAMES[r[0]]} | {r[1]} | {r[2].replace('-', '−')} | {r[3]} | {('+' if Decimal(r[4]) > 0 else '') + r[4].replace('-', '−')} |")
+    chs = "0.00" if Decimal(r[4]) == 0 else ('+' if Decimal(r[4]) > 0 else '') + r[4].replace('-', '−')
+    tbl.append(f"| {NAMES[r[0]]} | {r[1]} | {r[2].replace('-', '−')} | {r[3]} | {chs} |")
 put("table_ten", "\n".join(tbl))
 write("table_ten.csv", ["country", "debt_2025", "deficit_before_interest_2025", "deficit_2025", "spread_2019", "spread_autumn_2026",
                         "change_since_2019", "rank_by_debt", "rank_by_spread"],
@@ -382,6 +494,8 @@ fr_it = [m for m in sorted(Y["FR"]) if Y["FR"][m] > Y["IT"][m]]
 assert fr_it[0] == "2025-12" and all(m >= "2025-12" for m in fr_it)
 put("fr_above_it_n", "seven")
 assert len(fr_it) == 7
+assert all(m in fr_it for m in ("2026-08", "2026-09", "2026-10", "2026-11"))
+put("FR_IT_nov", q(Y["FR"]["2026-11"] - Y["IT"]["2026-11"]))
 
 with open(os.path.join(OUT, "values.json"), "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)

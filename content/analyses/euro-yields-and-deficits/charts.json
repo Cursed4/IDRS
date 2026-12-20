@@ -5,42 +5,103 @@
    "id": "changes",
    "type": "bar",
    "title": "Since 2019, spreads have tended to rise more, or fall less, where governments borrowed more before paying interest",
-   "sub": "The ten largest euro-area borrowers after Germany: rank correlation between each member’s change in ten-year spread over Germany (October–November on October–November) and its deficit before interest the year before, 2011–2026. Above zero: larger deficits went with larger rises or smaller falls. Dark: 2019–26.",
+   "sub": "The ten largest euro-area borrowers other than Germany: rank correlation between each member’s change in ten-year spread over Germany (October–November to October–November) and its deficit before interest the year before, 2011–2026; and the same holding fixed each member’s starting spread and its usual share of market-wide moves. Above zero: larger deficits went with larger rises or smaller falls.",
    "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government deficit, debt and interest (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.",
-   "alt": "Bar chart of the yearly rank correlation between the ten largest euro-area borrowers' (after Germany) one-year changes in ten-year spreads and their previous-year deficits before interest, 2011 to 2026.",
+   "alt": "Bar chart, two bars a year, of the rank correlation between the one-year change in ten-year spreads of the ten largest euro-area borrowers other than Germany and their previous-year deficits before interest, plain and holding starting spreads and market-wide moves fixed, 2011 to 2026.",
    "file": "chart_changes.csv",
    "x": "year",
-   "series": [{"col": "rank_corr_change_with_deficit_before_interest", "name": "Rank correlation"}],
-   "yfmt": {"dec": 2, "suffix": "", "plus": true},
-   "ybase": 0,
-   "highlight": [8, 9, 10, 11, 12, 13, 14, 15]
+   "series": [
+    {
+     "col": "rank_corr_change_with_deficit_before_interest",
+     "name": "Plain"
+    },
+    {
+     "col": "partial_given_starting_spread_and_market_wide_move",
+     "name": "Start and market move held"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0
   },
   {
    "id": "levels",
    "type": "line",
    "title": "The level of spreads has followed debt more closely than deficits in every year since 2011",
-   "sub": "The same ten members: rank correlation between each member’s ten-year spread over Germany (October–November average) and its debt at the end of the year before, or its deficit during the year before, 2009–2026. +1: same order in every pair.",
+   "sub": "The same ten members: rank correlation between each member’s ten-year spread over Germany (October–November average) and its debt at the end of the year before, or its headline deficit (including interest) during the year before, 2009–2026. +1: same order in every pair.",
    "source": "European Central Bank, long-term interest rates for convergence purposes (IRS); Eurostat, government deficit and debt (gov_10dd_edpt1); IDRS calculations. Read 20 Dec 2026.",
-   "alt": "Line chart of the yearly rank correlation of the ten largest euro-area borrowers' (after Germany) ten-year spreads with their debt and with their deficit, 2009 to 2026.",
+   "alt": "Line chart of the yearly rank correlation of the ten largest euro-area borrowers' (other than Germany) ten-year spreads with their debt and with their headline deficit, 2009 to 2026.",
    "file": "chart_yearly.csv",
    "x": "year",
    "series": [
-    {"col": "rank_corr_spread_debt", "name": "Debt"},
-    {"col": "rank_corr_spread_deficit", "name": "Deficit"}
+    {
+     "col": "rank_corr_spread_debt",
+     "name": "Debt"
+    },
+    {
+     "col": "rank_corr_spread_deficit",
+     "name": "Headline deficit"
+    }
    ],
-   "yfmt": {"dec": 2, "suffix": ""},
+   "yfmt": {
+    "dec": 2,
+    "suffix": ""
+   },
    "ybase": 0
   }
  ],
- "spark": {"file": "chart_changes.csv", "x": "year", "col": "rank_corr_change_with_deficit_before_interest", "name": "Spread changes against deficits before interest, rank correlation", "fmt": {"dec": 2}},
+ "spark": {
+  "file": "chart_changes.csv",
+  "x": "year",
+  "col": "rank_corr_change_with_deficit_before_interest",
+  "name": "Spread changes against deficits before interest, rank correlation",
+  "fmt": {
+   "dec": 2
+  }
+ },
  "datasets": [
-  {"file": "chart_changes.csv", "label": "Changes in spreads against deficits, each year", "note": "2011 to 2026, CSV"},
-  {"file": "table_ten.csv", "label": "The ten in autumn 2026", "note": "10 members, CSV"},
-  {"file": "chart_yearly.csv", "label": "Levels of spreads against debt and deficits", "note": "2009 to 2026, CSV"},
-  {"file": "table_robustness.csv", "label": "Robustness across versions", "note": "CSV"},
-  {"file": "table_yearly_all_versions.csv", "label": "Every year, every version (levels)", "note": "the ten and all members, CSV"},
-  {"file": "raw_ecb_irs.csv", "label": "Ten-year yields (raw)", "note": "2007 to 2026, CSV"},
-  {"file": "raw_eurostat_edp.csv", "label": "Deficit, debt and interest, Eurostat (raw)", "note": "2007 to 2025, CSV"},
-  {"file": "raw_ameco_forecasts.csv", "label": "Debt in euros, AMECO (raw)", "note": "2022 to 2028, CSV"}
+  {
+   "file": "chart_changes.csv",
+   "label": "Changes in spreads against deficits, each year",
+   "note": "2011 to 2026, CSV"
+  },
+  {
+   "file": "table_ten.csv",
+   "label": "The ten in autumn 2026",
+   "note": "10 members, CSV"
+  },
+  {
+   "file": "chart_yearly.csv",
+   "label": "Levels of spreads against debt and deficits",
+   "note": "2009 to 2026, CSV"
+  },
+  {
+   "file": "table_robustness.csv",
+   "label": "Robustness across versions",
+   "note": "CSV"
+  },
+  {
+   "file": "table_yearly_all_versions.csv",
+   "label": "Every year, every version (levels)",
+   "note": "the ten and all members, CSV"
+  },
+  {
+   "file": "raw_ecb_irs.csv",
+   "label": "Ten-year yields (raw)",
+   "note": "2007 to 2026, CSV"
+  },
+  {
+   "file": "raw_eurostat_edp.csv",
+   "label": "Deficit, debt and interest, Eurostat (raw)",
+   "note": "2007 to 2025, CSV"
+  },
+  {
+   "file": "raw_ameco_forecasts.csv",
+   "label": "Debt in euros, AMECO (raw)",
+   "note": "2022 to 2028, CSV"
+  }
  ]
 }
