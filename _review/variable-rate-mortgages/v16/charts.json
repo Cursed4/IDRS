@@ -1,0 +1,311 @@
+{
+ "lead": "lead",
+ "charts": [
+  {
+   "id": "lead",
+   "type": "line",
+   "title": "Between December 2021 and December 2023 the rate on existing mortgages rose {{v:hi_rise}} points in the six variable-rate countries and {{v:lo_rise}} in the five fixed-rate ones",
+   "sub": "Average rate on outstanding bank mortgages to households, per cent a year, simple average of each group’s countries, and the ECB’s deposit rate at each month’s end (raised from −0.5% to 4.0% between July 2022 and September 2023). Monthly, January 2021 to October 2026.",
+   "source": "ECB, MFI interest rate statistics (MIR: A22, outstanding amounts), risk assessment indicators (RAI: SVLHPHH) and key interest rates (FM: DFR); IDRS calculations. Read 18 Dec 2026. Variable-rate countries ({{v:hi_cut}}% or more of new mortgages at variable rates, from each series’ start to 2021): {{v:hi_names}}; fixed-rate ({{v:lo_cut}}% or less): {{v:lo_names}}.",
+   "alt": "Line chart of the average rate on existing mortgages in variable-rate and fixed-rate euro countries and the ECB deposit rate, January 2021 to October 2026.",
+   "file": "chart_lead_rates.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "variable_rate_countries",
+     "name": "Variable-rate countries"
+    },
+    {
+     "col": "fixed_rate_countries",
+     "name": "Fixed-rate countries"
+    },
+    {
+     "col": "ecb_deposit_rate",
+     "name": "ECB deposit rate"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "%"
+   },
+   "bands": [
+    {
+     "from": "2021-12",
+     "to": "2023-12",
+     "figLabel": "variable",
+     "figShort": "variable",
+     "fig": "+{{v:hi_rise}}, fixed +{{v:lo_rise}} pts",
+     "label": "December 2021 to December 2023",
+     "labelShort": "Dec 2021 to Dec 2023"
+    }
+   ]
+  },
+  {
+   "id": "rates",
+   "type": "bar",
+   "title": "Where mortgages float, existing borrowers’ rates rose about as much as new loans’; where they are fixed, they barely moved",
+   "sub": "Change in the average interest rate on bank mortgages to households, December 2021 to December 2023, percentage points: on all outstanding loans, and on new loans. Countries ordered by the share of variable-rate loans in new mortgages, from each series’ start (2003 for most) to 2021, in brackets. Variable-rate group: Finland to Estonia (existing loans +{{v:stock_rise_hi_min}} to +{{v:stock_rise_hi_max}}); fixed-rate group: the Netherlands to France (+{{v:stock_rise_lo_min}} to +{{v:stock_rise_lo_max}}).",
+   "source": "ECB, MFI interest rate statistics (MIR: A22 outstanding, A2C new business) and risk assessment indicators (RAI: SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Bar chart of the rise in rates on existing and on new mortgages in 18 euro countries, December 2021 to December 2023.",
+   "file": "chart_rates_by_country.csv",
+   "x": "country",
+   "xm": "short",
+   "series": [
+    {
+     "col": "existing_loans_pp",
+     "name": "Existing loans"
+    },
+    {
+     "col": "new_loans_pp",
+     "name": "New loans"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": ""
+   },
+   "groups": [
+    {
+     "start": 0,
+     "label": "Variable-rate group ({{v:hi_cut}}% or more)"
+    },
+    {
+     "start": 6,
+     "label": "Between the groups"
+    },
+    {
+     "start": 13,
+     "label": "Fixed-rate group ({{v:lo_cut}}% or less)"
+    }
+   ]
+  },
+  {
+   "id": "prices",
+   "type": "bar",
+   "title": "Real house prices fell {{v:hp_lo_abs}}% on average in the fixed-rate countries and rose {{v:hp_hi}}% in the variable-rate ones",
+   "sub": "Change in house prices deflated by consumer prices, 2022 Q2 to 2024 Q4, per cent. Countries ordered by the share of variable-rate loans in new mortgages, from each series’ start (2003 for most) to 2021, in brackets; dark: the six variable-rate countries (top, average +{{v:hp_hi}}%) and the five fixed-rate ones (bottom, average {{v:hp_lo}}%); grey: the seven between.",
+   "source": "Eurostat, house price index (prc_hpi_q, all dwellings) and harmonised consumer prices (prc_hicp_minr, all items); ECB, RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Bar chart of the change in real house prices in 18 euro countries from the second quarter of 2022 to the fourth quarter of 2024.",
+   "file": "chart_house_prices_by_country.csv",
+   "x": "country",
+   "xm": "short",
+   "series": [
+    {
+     "col": "real_house_prices_pct",
+     "name": "Real house prices"
+    }
+   ],
+   "highlight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%",
+    "plus": true
+   },
+   "groups": [
+    {
+     "start": 0,
+     "label": "Variable-rate group ({{v:hi_cut}}% or more)"
+    },
+    {
+     "start": 6,
+     "label": "Between the groups"
+    },
+    {
+     "start": 13,
+     "label": "Fixed-rate group ({{v:lo_cut}}% or less)"
+    }
+   ]
+  },
+  {
+   "id": "bounds",
+   "type": "bar",
+   "horizontal": true,
+   "title": "No version finds a significant slowdown: the main one rules out more than {{v:w_ex_drag}} points a year, the widest leaves open {{v:all_max}}",
+   "sub": "Largest slowdown in real house-price growth over the next year that each version’s 95% range leaves open, at the largest yearly gap between the two groups: {{v:exgap}} in exposure ({{v:shgap}} points of variable share × the deposit rate’s {{v:ddfr}}-point rise in the year to {{v:ddfr_q}}, quarterly averages; {{v:exgap_e}} on Euribor) and {{v:gap4}} points in existing-loan rates ({{v:gap4_q}}). Slowdown = −(lower end of the range) × gap, percentage points; wild cluster bootstrap by country. 18 countries to 2025 Q2 unless stated. Last two bars, for scale: the new-loan rate’s link with prices times the {{v:gap4}}-point gap.",
+   "source": "ECB, MIR (A22, A2C), RAI (SVLHPHH), BSI, FM (deposit rate, DFR; Euribor 12-month); Eurostat, prc_hpi_q, prc_hicp_minr and namq_10_gdp; IDRS calculations. Read 18 and 20 Dec 2026.",
+   "alt": "Horizontal bar chart of the largest slowdown in house-price growth left open by sixteen versions of the country-quarter panel, with two bars for scale from the new-loan rate's link with prices.",
+   "file": "chart_panel_bounds.csv",
+   "x": "version",
+   "xm": "short",
+   "series": [
+    {
+     "col": "largest_drag_left_open_pp",
+     "name": "Largest drag left open"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": " pts"
+   },
+   "highlight": [
+    0
+   ],
+   "groups": [
+    {
+     "start": 0,
+     "label": "Exposure fixed in advance"
+    },
+    {
+     "start": 13,
+     "label": "Rate on existing loans"
+    },
+    {
+     "start": 16,
+     "label": "For scale: the new-loan rate’s link"
+    }
+   ]
+  },
+  {
+   "id": "dsr",
+   "type": "line",
+   "title": "Finland’s households spent {{v:dsr0_FI}}% of income on debt service at the end of 2021 and {{v:dsrpk_FI}}% at the 2023–24 peak; Germany’s has not risen above its end-2021 {{v:dsr0_DE}}% since",
+   "sub": "Debt service ratio of households and non-profit institutions serving households: interest and principal repayments as a share of disposable income, per cent, as estimated by the BIS from total household debt, income and average interest rates. Quarterly, 2019 Q1 to {{v:dsr_last_q}}.",
+   "source": "BIS, debt service ratios (WS_DSR, households and NPISHs); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart of the household debt service ratio in Finland, Portugal and Germany since 2019.",
+   "file": "chart_debt_service.csv",
+   "x": "quarter",
+   "series": [
+    {
+     "col": "finland",
+     "name": "Finland"
+    },
+    {
+     "col": "portugal",
+     "name": "Portugal"
+    },
+    {
+     "col": "germany",
+     "name": "Germany"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   }
+  }
+ ],
+ "spark": {
+  "file": "chart_lead_rates.csv",
+  "x": "month",
+  "col": "variable_rate_countries",
+  "name": "Rate on existing mortgages, variable-rate countries, %",
+  "fmt": {
+   "dec": 2,
+   "suffix": "%"
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_lead_rates.csv",
+   "label": "Rates on existing mortgages by group, and the ECB deposit rate",
+   "note": "monthly, 2021 to 2026, CSV"
+  },
+  {
+   "file": "table_countries.csv",
+   "label": "Every country: variable share, rates, house prices, spending, lending",
+   "note": "18 countries, CSV"
+  },
+  {
+   "file": "chart_rates_by_country.csv",
+   "label": "Rise in rates on existing and new mortgages, by country",
+   "note": "Dec 2021 to Dec 2023, CSV"
+  },
+  {
+   "file": "table_panel.csv",
+   "label": "Within-country panel: house-price growth and changes in mortgage rates",
+   "note": "18 countries, 2016 to 2025, CSV"
+  },
+  {
+   "file": "chart_panel_bounds.csv",
+   "label": "Panel versions: estimate, bootstrap range and the drag each leaves open",
+   "note": "16 versions and 2 for scale, CSV"
+  },
+  {
+   "file": "table_exposure_grid.csv",
+   "label": "Exposure fixed in advance: start date × timing × GDP control",
+   "note": "16 versions, CSV"
+  },
+  {
+   "file": "chart_house_prices_by_country.csv",
+   "label": "Change in real house prices, by country",
+   "note": "2022 Q2 to 2024 Q4, CSV"
+  },
+  {
+   "file": "table_house_prices_groups.csv",
+   "label": "Real house prices, variable-rate and fixed-rate groups",
+   "note": "quarterly, 2021 to 2026, CSV"
+  },
+  {
+   "file": "chart_debt_service.csv",
+   "label": "Household debt service ratios, Finland, Portugal, Germany",
+   "note": "quarterly, 2019 to 2026, CSV"
+  },
+  {
+   "file": "table_test_windows.csv",
+   "label": "Four-quarter gaps in real house prices between the groups",
+   "note": "2008 to 2026, CSV"
+  },
+  {
+   "file": "raw_ecb_mir_rates.csv",
+   "label": "Mortgage rates by country, existing and new loans (ECB MIR)",
+   "note": "monthly from 2003, CSV"
+  },
+  {
+   "file": "raw_ecb_variable_share.csv",
+   "label": "Share of variable-rate loans in new mortgages (ECB RAI)",
+   "note": "monthly from 2003, CSV"
+  },
+  {
+   "file": "raw_ecb_housing_loans.csv",
+   "label": "Mortgage lending, stock and growth (ECB BSI)",
+   "note": "monthly from 2003, CSV"
+  },
+  {
+   "file": "raw_ecb_dfr.csv",
+   "label": "ECB deposit facility rate, dates of change",
+   "note": "1999 to 2026, CSV"
+  },
+  {
+   "file": "raw_bis_dsr.csv",
+   "label": "Household debt service ratios (BIS)",
+   "note": "quarterly, eight countries, CSV"
+  },
+  {
+   "file": "raw_eurostat_hpi.csv",
+   "label": "House price indices (Eurostat)",
+   "note": "quarterly from 2005, CSV"
+  },
+  {
+   "file": "raw_eurostat_hicp.csv",
+   "label": "Consumer price indices (Eurostat)",
+   "note": "monthly from 2005, CSV"
+  },
+  {
+   "file": "raw_eurostat_consumption.csv",
+   "label": "Household spending, chain-linked volumes (Eurostat)",
+   "note": "quarterly from 2015, CSV"
+  },
+  {
+   "file": "raw_eurostat_gdp.csv",
+   "label": "Real GDP, chain-linked volumes (Eurostat)",
+   "note": "quarterly from 2005, CSV"
+  },
+  {
+   "file": "raw_ecb_euribor.csv",
+   "label": "Euribor, 6-month and 12-month (ECB FM)",
+   "note": "monthly from 2003, CSV"
+  }
+ ]
+}

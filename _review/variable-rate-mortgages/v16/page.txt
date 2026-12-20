@@ -1,0 +1,405 @@
+Analysis  Monetary policy
+
+Do countries with variable-rate mortgages feel rate rises faster?
+
+In interest bills, yes: where mortgages float, the ECB’s 2022–⁠23 rises reached borrowers within months; where they are fixed, the rise is still arriving. In house prices, no clear sign of it, though a slowdown of several points a year cannot be excluded.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026, revised 20 Dec.
+
+Between December 2021 and December 2023 the rate on existing mortgages rose 3.59 points in the six variable-rate countries and 0.31 in the five fixed-rate ones
+
+Average rate on outstanding bank mortgages to households, per cent a year, simple average of each group’s countries, and the ECB’s deposit rate at each month’s end (raised from −0.5% to 4.0% between July 2022 and September 2023). Monthly, January 2021 to October 2026.
+
+December 2021 to December 2023
+variable+3.59, fixed +0.31 pts
+−2%
+0%
+2%
+4%
+6%
+2021
+2022
+2023
+2024
+2025
+2026
+Oct 2026
+Variable-rate countries
+3.96%
+Fixed-rate countries
+2.63%
+ECB deposit rate
+2.50%
+Source: ECB, MFI interest rate statistics (MIR: A22, outstanding amounts), risk assessment indicators (RAI: SVLHPHH) and key interest rates (FM: DFR); IDRS calculations. Read 18 Dec 2026. Variable-rate countries (85% or more of new mortgages at variable rates, from each series’ start to 2021): Finland, Latvia, Lithuania, Portugal, Cyprus and Estonia; fixed-rate (25% or less): Netherlands, Belgium, Germany, Slovakia and France.
+Download the data (CSV)
+Claim
+
+The type of mortgage set how fast the ECB’s rises reached existing borrowers’ interest bills; house prices show no clear sign that it set how far they fell, though a slowdown of several points a year cannot be excluded.
+
+Evidence
+
+Existing-loan rates rose 3.59 points where most mortgages float and 0.31 where most are fixed (December 2021 to December 2023). Real house prices, 2022 Q2 to 2024 Q4, rose 2.3% on average in the first group and fell 8.1% in the second, though Finland fell 16.7%. Comparing all 18 countries by how exposed they were to the ECB’s rises, no version finds house prices growing significantly more slowly where more loans float, and most find them growing faster.
+
+Strongest objection
+
+Countries with more variable loans were growing faster for reasons GDP does not capture, and that hid a slowdown. Up to 2023 Q4, their house prices grew significantly faster after the rises, which no effect of the loans can explain.
+
+Reply: Agreed that something pushes the estimates up, so the claim stops at “no clear sign”. The main comparison rules out a slowdown above 0.5 points a year; the least favourable version leaves open 10.6.
+
+What would disprove it
+
+When house prices for mid-2028 are out (about October 2028), the same comparison on the eight new quarters alone shows house prices growing about 2.0 points a year more slowly where most loans float than where they are fixed, for a rise like 2022–⁠23’s (an estimate below −⁠0.7).
+
+The short answer
+
+In interest bills, yes. The European Central Bank raised its deposit rate from −⁠0.5% to 4.0% between July 2022 and September 2023, the same for every country using the euro. In the six countries where most mortgages carry variable rates (Finland, Latvia, Lithuania, Portugal, Cyprus and Estonia), the average rate on existing mortgages rose 3.59 points from December 2021 to December 2023, and half of that had arrived by February 2023. In the five where most are fixed (Netherlands, Belgium, Germany, Slovakia and France) it rose 0.31 points. Most variable loans reset on 12-month Euribor, which rose 4.18 points over the same two years (−⁠0.50% to 3.68%): the variable-rate group’s borrowers saw about 86% of that rise, or 80% of the deposit rate’s. Malta’s variable loans barely moved, for reasons these data do not show.
+
+In house prices, no clear sign of it. Adjusted for consumer prices, they fell 8.1% on average in the fixed-rate group between the second quarter of 2022 and the end of 2024 and rose 2.3% in the variable-rate group, though Finland, the most variable of all, fell 16.7%; that comparison is confounded by growth. A panel of countries and quarters, measuring each country’s exposure in advance as its share of variable loans times the change in the ECB’s rate, finds no version in which prices grew significantly more slowly where loans float, and most in which they grew faster. The main version rules out a slowdown of more than 0.5 points a year; the least favourable leaves open 10.6. Something, perhaps growth that GDP misses, seems to push all of them up.
+
+Background
+
+A rise in interest rates reaches housing in two ways. Households that already have a mortgage pay more if their rate can change: the cash-flow channel. And buyers can borrow less for the same monthly payment. Mortgage type matters for both, but far more for the first: new variable loans follow short-term market rates and new fixed ones longer-term rates, and both rose in 2022–⁠23, whereas the rate on existing fixed loans hardly moves.
+
+The euro area offers a useful comparison: one policy rate, very different mortgage markets. In Finland, on average 96% of each month’s new mortgages from 2003 to 2021 were at variable rates (floating, or fixed for at most a year); in France 11%. The rises of 2022–⁠23, 4.5 points in fourteen months, were the largest since the euro began.
+
+Data and method
+Mortgage type. The ECB’s share of variable-rate loans in new lending for house purchase, averaged from the start of each country’s series to December 2021. Most series start in 2003; Slovenia’s in 2007, Cyprus’s and Malta’s in 2008, Slovakia’s in 2009, Estonia’s in 2011, Latvia’s in 2014 and Lithuania’s in 2015; some have gaps (listed in the sources file). Countries at 85% or more form the variable-rate group (six), those at 25% or less the fixed-rate group (five); seven lie between, including Malta at 80%.
+Mortgage rates. The ECB’s average rates on all outstanding bank mortgages to households (what existing borrowers are charged) and on new ones, monthly to October 2026. Changes run from December 2021, when the euro-area rate on new mortgages (1.32%) was within 0.02 points of its low, to December 2023.
+House prices. Eurostat’s house price index for all dwellings over the quarterly consumer price index.
+Spending, debt service and growth. Eurostat’s household consumption and GDP at constant prices; the BIS debt service ratio, published for eight of the countries.
+
+Group figures are simple averages. Weighted by each country’s stock of mortgages in December 2021 the gaps widen: existing-loan rates +3.58 and +0.19 points, real house prices −⁠0.6% and −⁠12.5% (Finland and Portugal hold 86% of the variable-rate group’s stock). Greece is left out because the ECB has not published its rate on outstanding mortgages since April 2021; Croatia because it joined the euro in 2023. The ECB, BIS and price series were downloaded on 18 December 2026 and GDP on 20 December; files and script are on the data page.
+
+Findings
+Interest bills rose within months where loans float
+
+The lead chart shows the two groups; the shaded months are the two years over which the changes are measured.
+
+Where mortgages float, existing borrowers’ rates rose about as much as new loans’; where they are fixed, they barely moved
+
+Change in the average interest rate on bank mortgages to households, December 2021 to December 2023, percentage points: on all outstanding loans, and on new loans. Countries ordered by the share of variable-rate loans in new mortgages, from each series’ start (2003 for most) to 2021, in brackets. Variable-rate group: Finland to Estonia (existing loans +2.34 to +4.07); fixed-rate group: the Netherlands to France (+0.14 to +0.67).
+
+Existing loans
+New loans
+
+Variable-rate group (85% or more)
+Finland (96%)
+3.29
+3.48
+Latvia (95%)
+3.90
+3.60
+Lithuania (94%)
+4.02
+3.57
+Portugal (90%)
+3.90
+3.34
+Cyprus (89%)
+2.34
+2.80
+Estonia (87%)
+4.07
+3.79
+Between the groups
+Malta (80%)
+−0.12
+0.12
+Slovenia (73%)
+1.57
+2.25
+Spain (68%)
+2.61
+2.40
+Ireland (68%)
+1.18
+1.48
+Luxembourg (65%)
+1.36
+3.17
+Austria (61%)
+1.80
+2.93
+Italy (56%)
+1.55
+3.02
+Fixed-rate group (25% or less)
+Netherlands (20%)
+0.21
+2.48
+Belgium (16%)
+0.35
+2.41
+Germany (14%)
+0.18
+2.73
+Slovakia (12%)
+0.67
+3.08
+France (11%)
+0.14
+2.49
+Source: ECB, MFI interest rate statistics (MIR: A22 outstanding, A2C new business) and risk assessment indicators (RAI: SVLHPHH); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+Rates on new mortgages rose by at least 1.48 points (Ireland) and up to 3.79 (Estonia) in every country but Malta (0.12), and by more in the variable-rate group (3.43 on average) than in the fixed-rate group (2.64). Rates on existing loans rose about as much as new ones, or more, in five of the six variable-rate countries and in Spain (Cyprus: 2.34 against 2.80); in the fixed-rate group they rose 0.14 to 0.67 points. The correlation between mortgage type and the rise on existing loans is 0.79 across the 18 (0.90 without Malta).
+
+On a loan of €100,000 the extra interest from January 2022 to October 2026 comes to about €10,600 at the variable-rate group’s average rate and €2,000 at the fixed-rate group’s, if the balance stays the same. The second figure is not what a fixed-rate borrower paid: one who fixed before 2022 paid nothing extra, and the group’s average rises only as new loans replace old ones.
+
+That process is still running. After the ECB began cutting in June 2024 the variable-rate group’s rate fell from its peak of 5.26% (February 2024) to 3.58% in December 2025, while the fixed-rate group’s rose in all but one month, to 2.63% in October 2026, against 3.84% on its new loans. From May to October 2026, around the ECB’s 2026 rises, the two groups’ rates went from 3.66% to 3.96% and from 2.54% to 2.63%.
+
+The squeeze on income was modest where it is measured
+
+The BIS estimates what households spend on interest and repayments as a share of income; it covers two of the six variable-rate countries.
+
+Finland’s households spent 7.3% of income on debt service at the end of 2021 and 8.6% at the 2023–24 peak; Germany’s has not risen above its end-2021 5.8% since
+
+Debt service ratio of households and non-profit institutions serving households: interest and principal repayments as a share of disposable income, per cent, as estimated by the BIS from total household debt, income and average interest rates. Quarterly, 2019 Q1 to 2026 Q2.
+
+5%
+6%
+7%
+8%
+9%
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+Q2 2026
+Finland
+7.5%
+Portugal
+6.1%
+Germany
+5.3%
+Source: BIS, debt service ratios (WS_DSR, households and NPISHs); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+Finland’s ratio rose from 7.3% at the end of 2021 to 8.6% in 2023 Q4 and 2024 Q1, a rise of 1.3 points; Portugal’s from 6.2% to 6.7%. In Spain and Italy it rose by at most 0.2 points over 2022–⁠24, and in Germany, France, Belgium and the Netherlands it stayed at or below its end-2021 level.
+
+Household spending gives no clearer signal. At constant prices it rose 3.8% on average in the variable-rate group from 2022 Q2 to 2024 Q4 and 1.7% in the fixed-rate group (medians 0.3% and 1.9%). Allowing for each country’s spending growth before 2020, each point of rise in existing-loan rates goes with −⁠0.8 points of spending growth (95% range −⁠2.4 to 0.8): too imprecise to tell from zero. Mortgage lending has since grown faster in the variable-rate group: 4.4% against 1.8% a year in December 2024, and 8.1% against 3.8% in December 2025.
+
+Across countries, house prices fell no further where loans float
+
+The fixed-rate countries’ real house prices fell further and turned later: their average was lowest in 2024 Q2 (89.8, 2022 Q2 = 100) and still 93.2 in 2026 Q2.
+
+Real house prices fell 8.1% on average in the fixed-rate countries and rose 2.3% in the variable-rate ones
+
+Change in house prices deflated by consumer prices, 2022 Q2 to 2024 Q4, per cent. Countries ordered by the share of variable-rate loans in new mortgages, from each series’ start (2003 for most) to 2021, in brackets; dark: the six variable-rate countries (top, average +2.3%) and the five fixed-rate ones (bottom, average −8.1%); grey: the seven between.
+
+Variable-rate group (85% or more)
+Finland (96%)
+−16.7%
+Latvia (95%)
+−3.7%
+Lithuania (94%)
++11.5%
+Portugal (90%)
++15.3%
+Cyprus (89%)
++11.8%
+Estonia (87%)
+−4.3%
+Between the groups
+Malta (80%)
++8.3%
+Slovenia (73%)
++7.6%
+Spain (68%)
++10.0%
+Ireland (68%)
++9.5%
+Luxembourg (65%)
+−16.7%
+Austria (61%)
+−14.6%
+Italy (56%)
+−4.0%
+Fixed-rate group (25% or less)
+Netherlands (20%)
+−0.9%
+Belgium (16%)
+−1.9%
+Germany (14%)
+−19.2%
+Slovakia (12%)
+−7.3%
+France (11%)
+−11.2%
+Source: Eurostat, house price index (prc_hpi_q, all dwellings) and harmonised consumer prices (prc_hicp_minr, all items); ECB, RAI (SVLHPHH); IDRS calculations. Read 18 Dec 2026.
+Download the data (CSV)
+
+By 2023 Q4 the fixed-rate group’s real house prices stood at 90.9 (2022 Q2 = 100) and the variable-rate group’s at 98.8. Across the 18 the correlation between mortgage type and the change in real house prices is 0.42; the change correlates −⁠0.31 with the rise in new-loan rates and +0.27 with the rise in existing-loan rates. Like quarters give the same picture (0.8% against −⁠10.2% from 2022 Q2 to 2024 Q2), and so does leaving out the Baltic states (the other three variable-rate countries rose 3.5%). Consumer prices rose by similar amounts in the two groups (10.5% and 11.2%); in nominal terms house prices rose 13.0% and 2.2%.
+
+But the comparison cannot separate mortgage type from growth. Among the five economies whose household spending grew more slowly than the euro area’s (1.7% a year) in 2015–⁠19 (Finland, Austria, Italy, Belgium, France), more variable lending went with weaker prices (correlation −⁠0.60). Allowing for 2015–⁠19 spending growth across all 18, the 85-point range of variable shares goes with prices 8.9 points higher, with a 95% range of −⁠4.9 to 22.7.
+
+A country-quarter panel
+
+A panel uses every country and quarter. For each from 2016 Q1 to 2025 Q2, it relates real house-price growth over the following year to the change over the previous year in mortgage rates (quarterly averages of the monthly rates), with an allowance for every country (its average growth) and every quarter (shocks common to all, such as the ECB’s own moves). Quarters count when all three months of both rates are published: 669 observations (Latvia 34; Malta 27; 38 quarters for the rest). With 18 countries or fewer, ordinary clustered standard errors are too narrow, so the ranges and p-values below come from a wild cluster bootstrap, which reweights each country’s residuals as a block, with the null imposed, and finds each range by inverting the test (where a standard error is given instead, it is the ordinary clustered one). With five or six countries even this is unreliable.
+
+Points of yearly house-price growth, per 1-point rise in	Alone	Together
+Rate on new mortgages	−⁠1.61 (p 0.01)	−⁠3.70 (p < 0.01)
+Rate on existing mortgages	+0.69 (p 0.23)	+2.70 (p 0.02)
+
+Prices grew more slowly after rises in what new buyers pay, and not after rises in what existing borrowers pay. Put together, the two rates pull in opposite directions, and the existing-loan rate’s estimate becomes significantly positive. With country and quarter averages across all 18 removed, the two rates correlate 0.78 within the variable-rate group. A significant rise in prices after a rise in what existing borrowers pay is not believable as an effect of the loans; like the exposure results below, it points to something left out. The new-loan link itself comes mainly from the quiet years: −⁠3.9 (s.e. 1.8) from 2016 to mid-2021, when differences between countries were mostly banks’ margins, and −⁠0.8 (0.6) from 2021 Q3.
+
+The rate on existing loans is a weak measure of exposure. In fixed-rate countries it rises as new loans at higher rates replace old ones, so it moves with turnover in the housing market. The five fixed-rate countries alone give an implausibly large +6.10 per point (p 0.11), and the six variable-rate countries alone, compared only with one another, give a range too wide to use (−⁠6.19 to +7.25).
+
+Exposure fixed in advance. The cleaner measure is each country’s variable share (2003–⁠21) times the yearly change in the ECB’s deposit rate (quarterly averages of month-end rates): it is fixed before 2022 and cannot respond to the housing market. The main version uses the window of the first version of this page, 2016–⁠25, with prices over the next year. It gives +1.28 (range −⁠0.18 to +2.44, p 0.07). The largest yearly gap in this measure between the groups was 2.88: 76.8 points of variable share (the groups average 91.66% and 14.84%) times the deposit rate’s 3.75-point rise in the year to 2023 Q2. At that gap the main version rules out a slowdown of more than 0.5 points of yearly house-price growth.
+
+It is among the most favourable versions; the chart shows the rest. Controls barely move it: with GDP growth +1.39, with past-year house-price growth (momentum) +1.01, with a separate trend for each country +0.96, and on 12-month Euribor instead of the deposit rate +1.67.
+
+Windows and timing move it more. From 2021 Q3 alone it leaves open 2.4 points; with prices over the same year as the rate change, 3.5, and 4.7 from 2021 Q3. With exposure dated a year earlier (the deposit rate’s change from two years to one year before), the estimate falls to +0.18, and from 2021 Q3 to −⁠1.33 (range −⁠3.69 to +1.06), the one negative estimate and the least favourable version: it leaves open 10.6 points.
+
+On 2006–⁠15 alone exposure gives +0.55 (range −⁠2.38 to +3.60), leaving open 6.9. A grid of 16 versions for 2008–⁠25 (four start dates, prices over the same or the next year, with or without GDP growth) is on the data page: every estimate in it is positive, and the slowdown left open runs from 0.3 to 4.7 points. These versions overlap heavily: almost all the variation in exposure comes from 2022–⁠25, so they are one episode looked at in different ways, not independent confirmations.
+
+For scale: the new-loan rate’s link with prices, −⁠1.61 per point (range −⁠2.98 to −⁠0.36), applied to the 2.69-point yearly gap between the groups’ existing-loan rates, would mean a slowdown of 4.3 points a year (1.0 to 8.0); measured from 2021 Q3 the link is −⁠0.75 (range −⁠2.12 to +0.51, not significant) and the slowdown 2.0. The main versions rule out both; the least favourable leave both open.
+
+No version finds a significant slowdown: the main one rules out more than 0.5 points a year, the widest leaves open 10.6
+
+Largest slowdown in real house-price growth over the next year that each version’s 95% range leaves open, at the largest yearly gap between the two groups: 2.88 in exposure (76.8 points of variable share × the deposit rate’s 3.75-point rise in the year to 2023 Q2, quarterly averages; 2.96 on Euribor) and 2.69 points in existing-loan rates (2023 Q3). Slowdown = −(lower end of the range) × gap, percentage points; wild cluster bootstrap by country. 18 countries to 2025 Q2 unless stated. Last two bars, for scale: the new-loan rate’s link with prices times the 2.69-point gap.
+
+Exposure fixed in advance
+Exposure, 2016–25 (main)
+0.5 pts
+Exposure + GDP
+0.3 pts
+Exposure + momentum
+0.7 pts
+Exposure + country trends
+1.3 pts
+Exposure, 11 grouped only
+0.7 pts
+Exposure on Euribor
+0.7 pts
+Exposure from 2011
+1.2 pts
+Exposure from 2021 Q3
+2.4 pts
+Exposure on Euribor from 2021 Q3
+1.7 pts
+Exposure, prices same year
+3.5 pts
+From 2021 Q3, prices same year
+4.7 pts
+Exposure a year earlier
+4.7 pts
+A year earlier, from 2021 Q3
+10.6 pts
+Rate on existing loans
+Existing rate, 2016–25
+1.4 pts
+Existing, 11 grouped only
+1.2 pts
+Existing from 2021 Q3
+2.9 pts
+For scale: the new-loan rate’s link
+New-loan link, 2016–25
+4.3 pts
+New-loan link from 2021 Q3
+2.0 pts
+Source: ECB, MIR (A22, A2C), RAI (SVLHPHH), BSI, FM (deposit rate, DFR; Euribor 12-month); Eurostat, prc_hpi_q, prc_hicp_minr and namq_10_gdp; IDRS calculations. Read 18 and 20 Dec 2026.
+Download the data (CSV)
+
+Every version: estimate, 95% range and p-value
+
+Version	Estimate	95% range	p
+Main (2016–⁠25)	+1.28	−⁠0.18 to +2.44	0.07
++ GDP	+1.39	−⁠0.11 to +2.57	0.06
++ momentum	+1.01	−⁠0.24 to +2.15	0.10
++ trends	+0.96	−⁠0.46 to +2.10	0.14
+11 grouped	+1.25	−⁠0.23 to +2.52	0.08
+Euribor	+1.67	−⁠0.25 to +3.25	0.08
+From 2011	+1.26	−⁠0.41 to +2.63	0.11
+From 2021	+0.65	−⁠0.83 to +1.91	0.32
+Euribor 2021	+1.19	−⁠0.58 to +2.84	0.16
+Same year	+1.81	−⁠1.20 to +4.55	0.20
+2021, same yr	+1.42	−⁠1.62 to +3.99	0.27
+Year earlier	+0.18	−⁠1.64 to +1.72	0.82
+Earlier, 2021	−⁠1.33	−⁠3.69 to +1.06	0.25
+Existing	+0.69	−⁠0.53 to +1.91	0.23
+Existing, 11 grouped	+0.95	−⁠0.43 to +2.18	0.14
+Existing from 2021	+0.31	−⁠1.09 to +1.56	0.62
+Not in the chart:
+Exposure, 2006–⁠15	+0.55	−⁠2.38 to +3.60	0.70
+Existing, 2006–⁠15 + GDP	−⁠1.09	−⁠3.38 to +0.62	0.23
+Six variable alone	+0.38	−⁠6.19 to +7.25	0.68
+Five fixed alone	+6.10	−⁠3.59 to +18.91	0.11
+
+Points of yearly house-price growth per point of exposure, or (rows beginning “Existing”, and the six and the five alone) per point of rise in the existing-loan rate; 18 countries, 2016–⁠25, unless stated; “11 grouped” is the six variable-rate and five fixed-rate countries. The 2006–⁠15 rows are left out of the chart because its gaps come from 2022–⁠23, outside their period; on that scale they would leave open 6.9 and 9.1 points. The six and the five alone compare countries only within one group. Bootstrap: Webb weights, every combination for six countries or fewer, otherwise 99,999 draws; the ends move by a few hundredths between draws. More versions (other windows, horizons, controls) are in the CSV files on the data page.
+
+No exposure or existing-loan version finds a significant slowdown; the new-loan rate is the only significant negative link (above). Some results lean the wrong way for a causal reading. Up to 2023 Q4 only, exposure gives +1.93 (p 0.02): prices grew significantly faster after rises where loans float, which no effect of the loans explains and which points to something left out, perhaps growth that GDP misses. A placebo, exposure dated two years later, is clean on quarters whose price windows end before the first rise (+0.05, p 0.95); on all quarters it gives −⁠0.88 (p 0.10), but those windows overlap the real rises and cuts.
+
+The argument
+
+The data show that mortgage type decided how fast the ECB’s rises reached existing borrowers. They show no clear sign that it decided how far house prices fell: the variable-rate group did better on average, and comparing countries by exposure fixed in advance, no version finds prices growing significantly more slowly where loans float, and all but one find them growing faster. What they cannot do is exclude a slowdown of several points a year: the main version rules out more than 0.5, the least favourable leaves open 10.6, and something appears to push all of them up.
+
+Hypothesis. The type of mortgage decides who pays for a rise in rates and when: existing borrowers at once where loans float, new buyers and refinancers over years where they are fixed. House prices respond mainly to what new buyers pay, which rises everywhere. A 3.59-point rise adds about €3,590 a year in interest on a €100,000 balance; on a 25-year repayment loan of that size, going from 1.65% to 5.24% raises the yearly payment by about €2,300, a real squeeze for a borrower. The BIS ratio rose by at most 1.3 points of income where it is measured, but it averages over all households, with and without a mortgage, and counts repayments as well as interest, so it understates the squeeze on those who borrow. The new-buyer half of this hypothesis rests on the quiet years; in 2022–⁠23 it is untested.
+
+The rival is that variable rates do weigh on house prices and faster growth in the variable-rate countries hid it. GDP growth does not do it: it moves the exposure estimate from +1.28 to +1.39. Growth that GDP misses, such as credit or migration, could, and the significantly positive estimate on the 2022–⁠23 rises alone suggests something of the kind is at work. That is why the claim stops at “no sign”.
+
+The test. The ECB raised its deposit rate again in June and September 2026, from 2.0% to 2.5%, and has announced a further rise, to 2.75% from 23 December 2026; existing-loan rates again rose faster where loans float. House prices to 2028 Q2 (published about October 2028) add the quarters 2025 Q3 to 2027 Q2.
+
+The claim fails if, on those eight quarters alone, exposure fixed in advance gives an estimate below −⁠0.7: house-price growth about 2.0 points a year slower at the 2022–⁠23 gap, the slowdown the new-loan rate implied over that episode. The test is weak, and the page says so. In four of the eight quarters the deposit rate is below its level a year earlier, so the window measures the end of the cuts as much as the 2026 rises, and assumes cuts and rises act alike.
+
+Its yearly changes vary about half as much as in the last eight quarters on file (0.86 against 1.75 points, standard deviations, holding the announced 2.75% to mid-2027). Those last eight quarters give a bootstrap range of −⁠1.49 to +1.21, a standard error of about 0.69 (the range’s width over 3.92); scaled by the ratio of the two spreads, the test’s standard error is about 1.4. So with no effect at all the test fails by chance about 31% of the time, and with an effect of exactly the benchmark’s size about half the time.
+
+Objections and replies
+
+Variable shares in new lending misstate what households owed in 2022. Spain and Portugal moved towards fixed rates after 2015 (41% and 78% variable in 2015–⁠21, against 68% and 90% over the whole period). Reply: the rise in rates on existing loans tracks the measure closely (0.79), and the panel uses the rates themselves.
+
+GDP is a crude control for a housing boom. Fair: it catches income growth, not credit or migration, and the bound is conditional on what it misses. Lending growth, the one credit measure on file, leaves the existing-loan estimate where it was (+0.76 against +0.69).
+
+Relief schemes, lending limits or cash buyers held prices up in the variable-rate countries. None is measured here. Each would help explain why prices did not respond to the cash-flow channel; none would show that they did.
+
+Limits
+Eighteen countries and essentially one episode; six in the group that matters most. Mortgage type is not assigned at random: it reflects how banks fund themselves, past inflation and who owns the banks.
+Variable loans follow market rates such as Euribor, which moved before the deposit rate; the deposit rate is only a common yardstick.
+House price indices differ in method between countries and swing widely in small markets.
+Mortgage type comes from new lending, not the stock of loans, and counts loans whose rate resets after more than a year as fixed.
+Household figures leave out Finnish housing corporations’ loans (Bank of Finland) and mortgages held outside banks.
+Arrears, forced sales, housing transactions, new-lending volumes, the 2022–⁠23 shift of new lending towards fixed rates in Portugal and Spain, deposit rates and valuations are not measured.
+Sources
+European Central Bank, Data Portal: MFI interest rate statistics (MIR: M.cc.B.A22.A.R.A.2250.EUR.O and M.cc.B.A2C.A.R.A.2250.EUR.N); risk assessment indicators (RAI: M.cc.SVLHPHH.EUR.MIR.Z); balance sheet items (BSI: M.cc.N.A.A22.A.1.U2.2250.Z01.E and M.cc.N.A.A22.A.I.U2.2250.Z01.A); key interest rates (FM: D.U2.EUR.4F.KR.DFR.LEV) and the key ECB interest rates page. data-api.ecb.europa.eu.
+Eurostat: house price index (prc_hpi_q), harmonised index of consumer prices (prc_hicp_minr), household final consumption expenditure (namq_10_fcs), GDP at chain-linked volumes (namq_10_gdp, B1GQ). ec.europa.eu/eurostat.
+Bank for International Settlements: debt service ratios (WS_DSR, households and NPISHs). stats.bis.org.
+Bank of Finland, “Growth of housing corporations’ loan stock has slowed down” (2024).
+Every file, with its address and the date it was read, is listed in SOURCES.md.
+Revision history
+20 December 2026: first revision. The panel now leads with exposure fixed in advance (variable share times the change in the deposit rate), with wild cluster bootstrap ranges for every version; GDP, momentum, lending and trend controls; Euribor (new file) for pass-through and exposure; other windows, horizons and timings; a chart and table of the versions; a new test on the eight new quarters, with its chance of failing by chance; “household budgets” narrowed to interest bills; the payment on a repayment loan. The house-price claim is narrowed to “no clear sign”, with a slowdown of several points a year not excluded, where the first version said a drag above 1.4 points was ruled out.
+19 December 2026: the ECB’s newly announced rise (deposit rate 2.75% from 23 December 2026, from the ECB’s key-rates page) added to the sentence on the 2026 rises; no figure changed. An AI recomputation of about 60 figures found no figure that disagrees with the data.
+18 December 2026: first published: of eight versions checked by AI reviewers, the best-scoring one in which no figure disagreed with the data; its test was re-dated and some wording corrected before publication. No figure changed.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+How fast did the ECB’s rate rises reach mortgage payments?
+Did house prices fall more in variable-rate countries?
+Recently revised
+Are bond markets judging euro-area governments by their deficits?
+20 December, first published
+Is China now making what it used to import?
+20 December, imports net of re-imports, chemicals in tonnes, the share on four pairs of deflators, and a new forward test against investment and all imports
+BYD: the gross margin of its car business abroad has stayed above 27% since late 2024
+19 December, first published
+Data for this analysis
+Rates on existing mortgages by group, and the ECB deposit rate
+monthly, 2021 to 2026, CSV
+Every country: variable share, rates, house prices, spending, lending
+18 countries, CSV
+All 21 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of the average rate on existing mortgages in variable-rate and fixed-rate euro countries and the ECB deposit rate, January 2021 to October 2026. Variable-rate countries: 1.68% in 2021-01, 3.96% in 2026-10; lowest 1.65% in 6 periods from 2021-09 to 2022-02, highest 5.26% in 2024-02. Fixed-rate countries: 1.89% in 2021-01, 2.63% in 2026-10; lowest 1.68% in 2022-04 and 2022-05, highest 2.63% in 2026-10. ECB deposit rate: −0.50% in 2021-01, 2.50% in 2026-10; lowest −0.50% in 18 periods from 2021-01 to 2022-06, highest 4.00% in 9 periods from 2023-09 to 2024-05.
+Bar chart of the rise in rates on existing and on new mortgages in 18 euro countries, December 2021 to December 2023. Bars in 3 groups: Variable-rate group (85% or more), Finland (96%) to Estonia (87%); Between the groups, Malta (80%) to Italy (56%); Fixed-rate group (25% or less), Netherlands (20%) to France (11%). Existing loans: Finland (96%) 3.29; Latvia (95%) 3.90; Lithuania (94%) 4.02; Portugal (90%) 3.90; Cyprus (89%) 2.34; Estonia (87%) 4.07; Malta (80%) −0.12; Slovenia (73%) 1.57; Spain (68%) 2.61; Ireland (68%) 1.18; Luxembourg (65%) 1.36; Austria (61%) 1.80; Italy (56%) 1.55; Netherlands (20%) 0.21; Belgium (16%) 0.35; Germany (14%) 0.18; Slovakia (12%) 0.67; France (11%) 0.14. New loans: Finland (96%) 3.48; Latvia (95%) 3.60; Lithuania (94%) 3.57; Portugal (90%) 3.34; Cyprus (89%) 2.80; Estonia (87%) 3.79; Malta (80%) 0.12; Slovenia (73%) 2.25; Spain (68%) 2.40; Ireland (68%) 1.48; Luxembourg (65%) 3.17; Austria (61%) 2.93; Italy (56%) 3.02; Netherlands (20%) 2.48; Belgium (16%) 2.41; Germany (14%) 2.73; Slovakia (12%) 3.08; France (11%) 2.49.
+Line chart of the household debt service ratio in Finland, Portugal and Germany since 2019. Finland: 7.1% in 2019-Q1, 7.5% in 2026-Q2; lowest 7.1% in 5 periods from 2019-Q1 to 2020-Q1, highest 8.6% in 2023-Q4 and 2024-Q1. Portugal: 6.3% in 2019-Q1, 6.1% in 2026-Q2; lowest 6.0% in 4 periods, the first 2020-Q1 and the last 2026-Q1, highest 6.7% in 2023-Q3 and 2023-Q4. Germany: 5.8% in 2019-Q1, 5.3% in 2026-Q2; lowest 5.2% in 2025-Q1 and 2025-Q2, highest 5.9% in 2020-Q4, 2021-Q1 and 2021-Q3.
+Bar chart of the change in real house prices in 18 euro countries from the second quarter of 2022 to the fourth quarter of 2024. Bars in 3 groups: Variable-rate group (85% or more), Finland (96%) to Estonia (87%); Between the groups, Malta (80%) to Italy (56%); Fixed-rate group (25% or less), Netherlands (20%) to France (11%). Real house prices: Finland (96%) −16.7%; Latvia (95%) −3.7%; Lithuania (94%) +11.5%; Portugal (90%) +15.3%; Cyprus (89%) +11.8%; Estonia (87%) −4.3%; Malta (80%) +8.3%; Slovenia (73%) +7.6%; Spain (68%) +10.0%; Ireland (68%) +9.5%; Luxembourg (65%) −16.7%; Austria (61%) −14.6%; Italy (56%) −4.0%; Netherlands (20%) −0.9%; Belgium (16%) −1.9%; Germany (14%) −19.2%; Slovakia (12%) −7.3%; France (11%) −11.2%.
+Horizontal bar chart of the largest slowdown in house-price growth left open by sixteen versions of the country-quarter panel, with two bars for scale from the new-loan rate’s link with prices. Bars in 3 groups: Exposure fixed in advance, Exposure, 2016–25 (main) to A year earlier, from 2021 Q3; Rate on existing loans, Existing rate, 2016–25 to Existing from 2021 Q3; For scale: the new-loan rate’s link, New-loan link, 2016–25 to New-loan link from 2021 Q3. Largest drag left open: Exposure, 2016–25 (main) 0.5 pts; Exposure + GDP 0.3 pts; Exposure + momentum 0.7 pts; Exposure + country trends 1.3 pts; Exposure, 11 grouped only 0.7 pts; Exposure on Euribor 0.7 pts; Exposure from 2011 1.2 pts; Exposure from 2021 Q3 2.4 pts; Exposure on Euribor from 2021 Q3 1.7 pts; Exposure, prices same year 3.5 pts; From 2021 Q3, prices same year 4.7 pts; Exposure a year earlier 4.7 pts; A year earlier, from 2021 Q3 10.6 pts; Existing rate, 2016–25 1.4 pts; Existing, 11 grouped only 1.2 pts; Existing from 2021 Q3 2.9 pts; New-loan link, 2016–25 4.3 pts; New-loan link from 2021 Q3 2.0 pts.
