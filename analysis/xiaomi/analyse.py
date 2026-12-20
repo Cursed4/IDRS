@@ -114,6 +114,7 @@ put("n9_gp_chg_abs", f(abs(r(b["gp"] / 1000, 1) - r(a["gp"] / 1000, 1)), 1))
 assert abs(((b["ship"] - a["ship"]) * a["gpp"] + (b["gpp"] - a["gpp"]) * b["ship"]) / 1000
            - (r(b["gp"] / 1000, 1) - r(a["gp"] / 1000, 1))) < 0.2
 for y in range(2021, 2026):
+    put("fy_gpp1_%d" % y, f(full[y]["gp"] / full[y]["ship"], 1))
     put("fy_gpp_%d" % y, f(full[y]["gpp"], 0)); put("fy_ship_%d" % y, f(full[y]["ship"], 1)); put("fy_gm_%d" % y, f(full[y]["gm"], 1))
 for y in range(2021, 2025):
     put("n9_gpp_%d" % y, f(nine[y]["gpp"], 0))
@@ -205,6 +206,13 @@ put("pp_q425_q126_gp", f(pp[("2025-Q4", "2026-Q1")]["gp"] / 1000, 2))
 l4 = agg(["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]); p4 = agg(["2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3"])
 put("l4_gpp", f(l4["gp"] / l4["ship"], 1)); put("p4_gpp", f(p4["gp"] / p4["ship"], 1))
 put("ship_q2q3_2026", f(pp[("2026-Q2", "2026-Q3")]["ship"], 1))
+# composition bound: what the phones no longer shipped must have earned a year earlier for like-for-like profit per phone to have risen
+def comp(prev, cur):
+    gp0 = sum(phone[q]["gp"] for q in prev); sh0 = sum(phone[q]["ship"] for q in prev)
+    sh1 = sum(phone[q]["ship"] for q in cur); gpp1 = sum(phone[q]["gp"] for q in cur) / sh1
+    return (gp0 - sh1 * gpp1) / (sh0 - sh1), sh0 - sh1
+b_, n_ = comp(["2025-Q2", "2025-Q3"], ["2026-Q2", "2026-Q3"]); put("comp_q2q3", f(b_, 1)); put("comp_q2q3_lost", f(n_, 1))
+b_, n_ = comp(["2025-Q3"], ["2026-Q3"]); put("comp_q3", f(b_, 1))
 put("pp_drop_needed_pct", f(100 * (TEST_B - TEST_LINE) / TEST_B, 0))
 # objection: at the Q2-Q3 2025 margin, Q2-Q3 2026 revenue per phone would carry
 g25, g26 = pp[("2025-Q2", "2025-Q3")], pp[("2026-Q2", "2026-Q3")]
@@ -323,7 +331,11 @@ seg = {row["date"]: row for row in inv}
 put("wd_2026q3", f(float(seg["2026-09-30"]["inventory_writedown_rmb_k"]) / 1e6, 2))
 put("wd_2025q3", f(float(seg["2025-09-30"]["inventory_writedown_rmb_k"]) / 1e6, 2))
 w26, w25 = r(float(seg["2026-09-30"]["inventory_writedown_9m_rmb_k"]) / 1e6, 2), r(float(seg["2025-09-30"]["inventory_writedown_9m_rmb_k"]) / 1e6, 2)
-put("wd_9m2026", f(w26, 2)); put("wd_9m2025", f(w25, 2)); put("wd_9m_chg", f(100 * (w26 - w25) / w25, 0))
+put("wd_9m2026", f(w26, 2))
+for q_, d_ in [("2026-Q2", "2026-06-30")]:
+    put("wd_" + KEY(q_), f(float(seg[d_]["inventory_writedown_rmb_k"]) / 1e6, 2))
+put("rm_q2_rise", f(float(I["2026-06-30"][2]) - float(I["2026-03-31"][2]), 1)); put("rm_q1_rise", f(float(I["2026-03-31"][2]) - float(I["2025-12-31"][2]), 1)); put("rm_q3_rise", f(float(I["2026-09-30"][2]) - float(I["2026-06-30"][2]), 1))
+put("wd_9m2025", f(w25, 2)); put("wd_9m_chg", f(100 * (w26 - w25) / w25, 0))
 put("inv_seg_201225", f(float(seg["2025-12-31"]["smartphone_aiot_segment_rmb_k"]) / 1e6, 1))
 put("inv_seg_202609", f(float(seg["2026-09-30"]["smartphone_aiot_segment_rmb_k"]) / 1e6, 1))
 # stock condition for the decisive window: raw materials over the quarter's group cost of sales

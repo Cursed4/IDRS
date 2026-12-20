@@ -25,7 +25,7 @@
   {
    "id": "pricecost",
    "type": "bar",
-   "title": "Revenue and cost per phone have moved together since 2024; the gaps between them, RMB {{v:gap_lo}}–{{v:gap_hi}} a phone, set profit per phone",
+   "title": "In 2026 revenue and cost per phone both rose by RMB 99–423 from a year earlier; only in Q3 2026 did revenue rise more",
    "sub": "Change from the same quarter a year earlier in smartphone revenue per phone and smartphone cost of sales per phone, RMB, Q1 2024 to Q3 2026. In Q3 2026 revenue per phone rose RMB {{v:drpp_2026q3}} and cost per phone RMB {{v:dcpp_2026q3}}. Each change is rounded on its own, so the difference can be RMB 1 away from the chart above.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures and changes computed here. Fetched 20 Dec 2026.",
    "alt": "Bar chart of the year-on-year change in revenue and cost per Xiaomi phone by quarter. In the fourth quarter of 2025 revenue per phone changed by {{v:drpp_2025q4}} yuan and cost per phone by {{v:dcpp_2025q4}}; in 2026 the changes were {{v:drpp_2026q1}} and {{v:dcpp_2026q1}} in the first quarter, {{v:drpp_2026q2}} and {{v:dcpp_2026q2}} in the second, and {{v:drpp_2026q3}} and {{v:dcpp_2026q3}} in the third.",
@@ -46,7 +46,8 @@
     "plus": true,
     "prefix": "RMB "
    },
-   "ymax": 500
+   "ymax": 500,
+   "ymin": -100
   },
   {
    "id": "margin",
