@@ -642,3 +642,11 @@ Opinions: every reviewer in rounds 2–6 called the data trail exceptionally str
 - Designers (rounds 5–8): the lead-chart band label sets the first group in small sans and the rest in large serif; set both alike. End markers of close series overlap at 320px (fixed-rate rate and deposit rate).
 - Designers (rounds 7, 8): bars that measure different things on one axis (range ends against central estimates) need a distinct fill; the bar code has only highlight/grey.
 - Finance and tutors (several rounds): readers value a one-screen version of the result before the detail.
+
+## Run 63 (Maersk revision, eight rounds)
+- **Length** (designers in all eight rounds; tutors and finance in rounds 6–8): company pages grow by about a paragraph per review point; Maersk is now about 6,000 words with "The view" about 3,000. Several reviewers asked for an editor who cuts: put robustness checks in one compact note or the data page, lead "The view" with the forecast. More than one reviewer: act at the next site-wide check (a length budget for company pages, or a fold for robustness notes).
+- **An h3 directly above a chart renders as the small sans kicker** (designers, rounds 1 and 8): a section heading that happens to precede a chart reads as a stray caption. Fixed on Maersk by putting a sentence between them; the shared CSS rule could check for a following paragraph instead.
+- **Tables of different widths on one page** (designers, rounds 2–8): five-year and record tables run to chart width (956px) while others stop at text width (848px), and the five-year table's year columns are unevenly spaced. More than one reviewer: fix in the shared table code at the next site-wide check.
+- **Phone lead chart x-axis skips years unevenly** (2020, 2021, 2022, 2024, Q3 2026) (designers and tutor, rounds 4, 7, 8).
+- **A scatter chart type** (designers, rounds 4 and 8; asked for a rate-against-profit scatter with a fitted line): the shared chart code has only line and bar.
+- Reviewers' view of the site: rigorous, reproducible, honest about limits; "reads more like an audit than research"; stronger than most sell-side notes on checking, weaker on length and peer coverage.

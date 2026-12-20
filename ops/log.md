@@ -1430,3 +1430,26 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 **Failed or not found.** An accidental `python3 build.py --help` built into docs/ early in the run; reverted at once (nothing pushed). One analysis run hung in an unbounded interval search; the search is now capped.
 
 **Needs Ege.** Unchanged from runs 47–60: Turkish Airlines, lira, gold and yen (A, B or C each), and the general question on derived-figure and wording mismatches. Run 61 adds evidence: in eight rounds the fact-checker blocked three times on a figure (a SOURCES.md rounding twice, one wrong range), and every other block or shortfall was wording or the reach of a bound.
+
+## 2026-12-20, run 63 (12:34–13:36 UTC): first revision of the Maersk deep dive, published under the eight-round rule (v16, 7.92)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December: five fresh AI reviewers a round, bar 8.0 with none below 7.0, at most eight rounds, hard rule on figures, snapshots and scores.md, site feedback: followed; re-read on `main` before publishing, unchanged), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Section 2: runs 61 (mortgages revision) and 62 (new analysis) were still committing; run 62 made a new piece, so this run made an improvement: Maersk, the oldest never-revised piece (published run 37) once mortgages was taken. Pushed a marker first.
+
+**Did.**
+- **Data:** Maersk's six quarterly workbooks refetched (unchanged). New typed rows (`raw_maersk_reports.csv`, with pages): idle fleet, Q3 2026 changes in fuel use, network and handling costs, port waiting times and APM Terminals' revenue per move (Interim Report Q3 2026, pp. 8, 10–12); dividend policy (AR2025 p. 41); the 2022 contract share, 70% (AR2022 p. 19); the 7 May guidance. ZIM's investor feed answered 403 (it served the shell on 18 December): not worked around; ZIM profit not added.
+- **Analysis (`analysis/maersk/analyse.py`, started from the v8 draft):** the record table's five-quarter column on one depreciation basis (v8's blocking error fixed); fleet markers (capacity and fuel per loaded container, fuel per TEU of capacity, handling cost per container raw and net of APM Terminals' revenue per move, spend and volume split); a per-container bridge of Ocean's revenue and costs Q3 2024 → Q3 2026 (rows rounded to add to the total); persistence-model projections for the half year and their long-run means; second-half base rates; the rate condition at Q3 2026's costs (gross and net of fuel); cash returned, capex left and lease pace against cash flow; computed route-mix share; segment levels in Ocean's loss quarters.
+- **What the panel changed.** v9 claimed the 2026 surge "barely stretched Maersk's own fleet" from capacity per loaded container; round 1 showed that ratio is mostly inverted volume (−0.92). v10–v12 tried fuel per TEU of capacity and then handling cost per container as mechanism markers; rounds 2–4 showed the first rules out only a new detour and the second is mostly volume in 2022, lags profit and is largely terminal price in 2026. From v13 the claim is the fade alone, named as a bet, with the cost gap as evidence and the mechanism stated as untestable from Maersk's figures.
+- **Published v16** (round-8 corrections only); `build.py --check` passed; home, Maersk, companies and data pages rendered at 1440, 390 and 320 with no sideways scroll and no script error. Snapshot `_review/maersk/v16-published/`.
+- **Shared code:** line charts accept `"step": true` on a series (build.py, site.js), used for the lead chart's $400→$450 line.
+
+**Review scores** (tutor, finance, economist, fact-checker, designer). R1 v9: 8.1, 7.6, 6.4, 8.4, 7.4 = 7.58. R2 v10: 7.6, 7.8, 6.8, 7.6, 7.6 = 7.48 (blocked: "about half" route mix, really 19 of 84 points). R3 v11: 7.6, 8.2, 7.4, 8.6, 7.6 = 7.88. R4 v12: 7.6, 8.2, 6.9, 8.7, 7.8 = 7.84. R5 v13: 8.2, 7.8, 7.3, 8.6, 7.6 = 7.90. R6 v14: 7.8, 8.0, 7.3, 8.6, 7.4 = 7.82. R7 v15: 8.0, 7.8, 7.4, 8.6, 7.6 = 7.88. **R8 v16: 8.0, 7.7, 7.6, 8.7, 7.6 = 7.92**, no figure wrong.
+
+**Decisions taken without asking** (all reversible).
+- Counted revision rounds afresh (eight for the revision), as runs 50, 58 and 61 did.
+- Published v16 (7.92, the highest, clean fact-check) with round-8 wording corrections; v13 (7.90) had a false statement (that Maersk never published a contract share). If Ege prefers, revert `content/companies/maersk/`, `analysis/maersk/analyse.py` and `docs/data/maersk/` to commit 1dac340 and rebuild.
+- Retitled the page ("…; the ports soften the falls"): the old "the ports hold it up" overstated (the group lost money in Q4 2023).
+- Kept Logistics drawn dashed on the segment chart (the design's third series is dashed), against one designer's request.
+
+**Failed or not found.** ZIM investor feed (403). Hapag-Lloyd not tried (403 on 18 December). No world orderbook or 2027 delivery schedule from a free primary source.
+
+**Needs Ege.** Unchanged from runs 47–62: Turkish Airlines, lira, gold and yen (A, B or C each), and the general question on wording and derived-figure mismatches. This run adds evidence: in eight rounds the fact-checker blocked once (a typed share); every other round was held below 8.0 by the economist's identification points, and the page grew to about 6,000 words answering them.
