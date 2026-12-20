@@ -1,0 +1,22 @@
+group,version,short,estimate_pp_per_pp,wild_bootstrap_95_low,wild_bootstrap_95_high,wild_bootstrap_p,countries,scale_pp,largest_drag_left_open_pp
+Exposure fixed in advance,"Exposure, 2016–25 (main)",Main,1.28,-0.18,2.44,0.07,18,2.88,0.5
+Exposure fixed in advance,Exposure + GDP,+ GDP,1.39,-0.11,2.57,0.06,18,2.88,0.3
+Exposure fixed in advance,Exposure + momentum,+ momentum,1.01,-0.24,2.15,0.10,18,2.88,0.7
+Exposure fixed in advance,Exposure + country trends,+ trends,0.96,-0.46,2.10,0.14,18,2.88,1.3
+Exposure fixed in advance,"Exposure, 11 grouped only",11 grouped,1.25,-0.23,2.52,0.08,11,2.88,0.7
+Exposure fixed in advance,Exposure on Euribor,Euribor,1.67,-0.25,3.25,0.08,18,2.96,0.7
+Exposure fixed in advance,Exposure weighted by mortgage debt,Debt-weighted,-0.33,-5.87,5.93,0.92,18,0.79,4.6
+Exposure fixed in advance,Exposure from 2011,From 2011,1.26,-0.41,2.63,0.11,18,2.88,1.2
+Exposure fixed in advance,Exposure from 2021 Q3,From 2021,0.65,-0.83,1.91,0.32,18,2.88,2.4
+Exposure fixed in advance,Exposure on Euribor from 2021 Q3,Euribor 2021,1.19,-0.58,2.84,0.16,18,2.96,1.7
+Exposure fixed in advance,Debt-weighted from 2021 Q3,Debt-wtd 2021,-0.86,-4.97,3.15,0.63,18,0.79,3.9
+Exposure fixed in advance,"Exposure, prices same year",Same year,1.81,-1.20,4.55,0.20,18,2.88,3.5
+Exposure fixed in advance,"From 2021 Q3, prices same year",2021 same yr,1.42,-1.62,3.99,0.27,18,2.88,4.7
+Exposure a year earlier,"A year earlier, 2016–25",Earlier,0.18,-1.64,1.72,0.82,18,2.88,4.7
+Exposure a year earlier,"A year earlier, from 2021 Q3",Earlier 2021,-1.33,-3.69,1.06,0.25,18,2.88,10.6
+Exposure a year earlier,"A year earlier, from 2021 Q3, + GDP",Earlier 2021 + GDP,-1.33,-3.75,1.14,0.27,18,2.88,10.8
+Rate on existing loans,"Existing rate, 2016–25",Existing,0.69,-0.53,1.91,0.23,18,2.69,1.4
+Rate on existing loans,"Existing rate, 11 grouped only",Existing 11,0.95,-0.43,2.18,0.14,11,2.69,1.2
+Rate on existing loans,Existing rate from 2021 Q3,Existing 2021,0.31,-1.09,1.56,0.62,18,2.69,2.9
+For scale (central estimates),"New-loan link × gap, 2016–25",New-loan 2016–25,-1.61,-2.98,-0.36,0.01,18,2.69,4.3
+For scale (central estimates),"New-loan link × gap, from 2021 Q3",New-loan 2021,-0.75,-2.12,0.51,0.19,18,2.69,2.0

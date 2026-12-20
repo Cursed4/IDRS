@@ -1,0 +1,17 @@
+start,prices,gdp_control,estimate,wild_bootstrap_95_low,wild_bootstrap_95_high,largest_slowdown_left_open_pp
+2008-Q1,same year,no,3.08,-0.59,6.89,1.7
+2008-Q1,same year,yes,2.49,-0.69,5.79,2.0
+2008-Q1,next year,no,1.16,-0.93,3.05,2.7
+2008-Q1,next year,yes,0.77,-1.30,2.61,3.7
+2011-Q1,same year,no,1.79,-0.94,4.57,2.7
+2011-Q1,same year,yes,1.89,-0.58,4.42,1.7
+2011-Q1,next year,no,1.26,-0.41,2.63,1.2
+2011-Q1,next year,yes,1.35,-0.38,2.62,1.1
+2016-Q1,same year,no,1.81,-1.20,4.55,3.5
+2016-Q1,same year,yes,1.87,-1.10,4.56,3.2
+2016-Q1,next year,no,1.28,-0.18,2.44,0.5
+2016-Q1,next year,yes,1.39,-0.11,2.57,0.3
+2021-Q3,same year,no,1.42,-1.62,3.99,4.7
+2021-Q3,same year,yes,1.45,-1.54,3.98,4.4
+2021-Q3,next year,no,0.65,-0.83,1.91,2.4
+2021-Q3,next year,yes,0.57,-0.88,1.87,2.5
