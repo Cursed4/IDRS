@@ -554,3 +554,26 @@ Main points:
 - **Fact-checker:** the claim is wider than the evidence (chemicals and machinery barely moved in dollars); strip too dense; state how the 15% is computed.
 
 v26: test at a slope of one (gap 11.4 points every two years since 2013, other imports 0.9; fail below 5.7; normal-approximation false-fail 21%; 4 of 11 past spans below, all before 2020); free-slope fits demoted to a table with the control row; chemicals in tonnes from a new Comtrade fetch (2901 +145%, 2905 +60%, 3901 +64%; 2917 −88%, 2926 −94%, 3902 −28%, 3903 −43%): substitution moves up the chain, polyethylene the exception; claim narrowed to machinery, vehicles and processed chemicals; 2019 shares printed; aircraft named; dek gives the chips-in range; bands explained.
+
+## Revision round 6 (20 December 2026, run 58, v26)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 8.0 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.6 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 8.0 |
+| **Average** | **7.92** |
+
+Below the bar, and **two false sentences (counted as mismatches; v26 is not a fallback candidate)**: "4 of 11 past spans were below the fail mark (…, 2019–21), all before 2020" (2019–21 runs into 2021; tutor, finance, economist, fact-checker); "Most of the change is phones and network gear … and 9013" (49% of the $61.1bn fall in the group's re-imports; fact-checker). No figure disagreed with the data (about 120 recomputed; live Comtrade and WDI).
+
+Main points:
+- **Finance, economist: the record is worse than "one time in five"**: 4 of 11 spans below 5.7 (36%); with the export-price reading as a second condition, 6 of 11 fail at least one. Report the record beside the approximation. The yardstick comes partly from the slump years (8.7 on spans starting 2013–17, 13.7 from 2019; half the earlier = 4.4).
+- **Economist, finance: "other imports" is a weak control** (fuels, ores and food over a manufactures index; spread 15.8). China's all-goods import volume index (TM.QTY) gives a gap of 4.4 on average, widening to 10.5 and 10.8 in 2020–22 and 2021–23: the slump held back all imports.
+- **Economist: the deflator range leans one way**: imports over China's export prices with value added over its price level gives a fall of 36.8% (37.1% unrounded); quote 37–49%. The 4.9 s.e. treats eleven overlapping spans as independent (about 6.6 on six readings; the interval then includes zero). Chemical weights are mostly Comtrade estimates.
+- **Tutor: at low investment growth the test separates the stories poorly**; the headline rests on 2019–25; "fell 15.2% to 20.8%" reads as a level.
+- **Finance: the claim is wider than the evidence for machinery** (flat in dollars; the share fell because output grew): say so.
+- **Designer:** kicker against h3 subheads; share-chart shading means a different thing from the lead chart's; labels on lines at 320; "21.6%" stands for two lines; density of the short answer; the 18 December revision line reads as internal process.
+
+v27: "all starting before 2020"; "about half"; claim narrowed (cars and processed chemicals; fewer imported machines per unit of output); a verdict rule for a split between deflators (open, not a fail) and the record on it (4 fail, 5 supported, 2 open); the gap's earlier and later averages; the all-goods volume control in the strip and the test; a table of the share on four pairs of deflators (falls 36.8% to 48.6%) replacing the bracketed alternatives; the s.e. scaled to six readings; estimated weights in the caption, Limits and Sources; share-chart shading dropped and labels moved; the 18 December line shortened.
