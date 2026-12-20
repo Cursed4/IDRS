@@ -509,3 +509,26 @@ Main points:
 - **Finance:** headline volume figure set by the deflator (lead with the share); real manufacturing output; promote the control (other imports −7.9% against −42.1%) to the strip; CIF values include freight.
 - **Designer:** a scatter of the spans for the test; family subtotals on the parts chart; horizontal desktop bars for the groups chart; round the strip to whole numbers; mark 2013 on the share chart.
 - **Fact-checker:** "before 2013" slope included the 2012–14 span (on spans ending by 2013: −0.03); "electrical gear" includes 9013; 8473 also out of chapter 84 machines.
+
+## Revision round 4 (20 December 2026, run 58, v24)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.8 |
+| Finance professional | 7.7 |
+| Sceptical academic economist | 7.6 |
+| Fact-checker | 8.3 |
+| Editorial and visual designer | 7.6 |
+| **Average** | **7.80** |
+
+Below the bar, and **figure mismatches (hard rule; v24 is not a fallback candidate)**: the twelve-part bars were differences of one-decimal levels the page never prints (organic chemicals −16.4 for −16.33, phones −2.3 for −2.36, machines −4.8 for −4.85, other vehicles −7.6 for −7.53; economist and fact-checker); "$633bn to $603bn" beside a $29.2bn fall (designer); "$954bn" machinery surplus from separately rounded rows (fact-checker; allowed by the house rule per the tutor). The raw Comtrade re-import and assembly files were refetched this run and reproduce v24's values exactly.
+
+Main points:
+- **Tutor, finance: polyethylene tonnes (+64%) kept pace with real value added (+62%)**: no substitution in plastics, and the MUV (+5.7%) overstates the constant-price fall for goods whose price fell 33%. Narrow the chemicals claim.
+- **All analysts: "roughly 15 points" is too precise**: intercept s.e. 4.9 (understated: overlapping spans), 95% interval about 4.6–26.8 with the 7.9 fail mark inside; the test is read at investment growth below every past span (min 3.0%). State the claim as "more than 7.9 points".
+- **Economist: 72% (log) of the share's fall is after 2019** (price level: −15% 2013–19, −35% 2019–25), when both rivals worked; show the split. Start-year sensitivity (current dollars −42% from 2013, −31% from 2015). GCF at constant prices (+70.0%) is on file, so "no fixed investment at constant prices" needs care.
+- **Finance: the share without cars** still falls 42.2% (price level), 46.6% (export prices), 39.6% (dollars): put it on the page. Strip's chips-and-computers variant (−27/−33) was not in the body (also designer, fact-checker).
+- **Tutor: the shortfall is a residual trend** (processing trade, investment mix, deflator drift); a pass does not single out substitution.
+- **Designer:** "2 of 11 … about 15%" reads as a contradiction (18%); refit variants into a small table; groups chart horizontal at every width; lead label 109.8 on the 100 line; rail omits the share chart's CSV; "this file" link text.
+
+v25: bars are the true changes rounded once (they add to −29.2); dollar levels at one decimal ($632.7bn → $603.5bn, −4.6%); surplus labelled as from the rounded table; claim "more than 7.9 points (15.7 on the line, with a wide margin of error)"; strip evidence leads with the 2013–19 share fall (15–21%) and gives the no-cars and chips-in ranges; short answer says most of the fall came after 2019; polyethylene paragraph says plainly it shows no substitution; hypothesis excludes plastics; start-year range 2011–16 with a CSV; fits table with the intercept's s.e. and interval; the residual caveat; 18% beside the 15%; GCF check in Limits; groups chart horizontal; rail lists the share CSV.
