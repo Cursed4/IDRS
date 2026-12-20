@@ -32,9 +32,9 @@
     {
      "from": "2021-12",
      "to": "2023-12",
-     "figLabel": "existing-loan rates",
-     "figShort": "rises",
-     "fig": "+{{v:hi_rise}} and +{{v:lo_rise}} pts",
+     "figLabel": "variable",
+     "figShort": "variable",
+     "fig": "+{{v:hi_rise}}, fixed +{{v:lo_rise}} pts",
      "label": "December 2021 to December 2023",
      "labelShort": "Dec 2021 to Dec 2023"
     }
@@ -129,6 +129,45 @@
    ]
   },
   {
+   "id": "bounds",
+   "type": "bar",
+   "horizontal": true,
+   "title": "No exposure or existing-loan version finds a significant slowdown: the main one rules out more than {{v:w_ex_drag}} points a year, the least favourable leaves open {{v:all_max}} points",
+   "sub": "Largest slowdown in real house-price growth over the next year that each version’s 95% range leaves open, at the largest yearly gap between the two groups: {{v:exgap}} in exposure ({{v:shgap}} points of variable share × the deposit rate’s {{v:ddfr}}-point rise in the year to {{v:ddfr_q}}, quarterly averages; {{v:exgap_e}} on Euribor) and {{v:gap4}} points in existing-loan rates ({{v:gap4_q}}). Slowdown = −(lower end of the range) × gap, percentage points; wild cluster bootstrap by country. 18 countries to 2025 Q2 unless stated. The last two bars, for scale, are central estimates, not range ends: the new-loan rate’s link with prices × the {{v:gap4}}-point gap. Dark: the main version.",
+   "source": "ECB, MIR (A22, A2C), RAI (SVLHPHH), BSI, FM (deposit rate, DFR; Euribor 12-month); Eurostat, prc_hpi_q, prc_hicp_minr and namq_10_gdp; IDRS calculations. Read 18 and 20 Dec 2026.",
+   "alt": "Horizontal bar chart of the largest slowdown in house-price growth left open by sixteen versions of the country-quarter panel, with two bars for scale from the new-loan rate's link with prices.",
+   "file": "chart_panel_bounds.csv",
+   "x": "version",
+   "xm": "short",
+   "series": [
+    {
+     "col": "largest_drag_left_open_pp",
+     "name": "Largest drag left open"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": " pts"
+   },
+   "highlight": [
+    0
+   ],
+   "groups": [
+    {
+     "start": 0,
+     "label": "Exposure fixed in advance"
+    },
+    {
+     "start": 13,
+     "label": "Rate on existing loans"
+    },
+    {
+     "start": 16,
+     "label": "For scale (central estimates)"
+    }
+   ]
+  },
+  {
    "id": "dsr",
    "type": "line",
    "title": "Finland’s households spent {{v:dsr0_FI}}% of income on debt service at the end of 2021 and {{v:dsrpk_FI}}% at the 2023–24 peak; Germany’s has not risen above its end-2021 {{v:dsr0_DE}}% since",
@@ -189,6 +228,16 @@
    "note": "18 countries, 2016 to 2025, CSV"
   },
   {
+   "file": "chart_panel_bounds.csv",
+   "label": "Panel versions: estimate, bootstrap range and the drag each leaves open",
+   "note": "16 versions and 2 for scale, CSV"
+  },
+  {
+   "file": "table_exposure_grid.csv",
+   "label": "Exposure fixed in advance: start date × timing × GDP control",
+   "note": "16 versions, CSV"
+  },
+  {
    "file": "chart_house_prices_by_country.csv",
    "label": "Change in real house prices, by country",
    "note": "2022 Q2 to 2024 Q4, CSV"
@@ -247,6 +296,16 @@
    "file": "raw_eurostat_consumption.csv",
    "label": "Household spending, chain-linked volumes (Eurostat)",
    "note": "quarterly from 2015, CSV"
+  },
+  {
+   "file": "raw_eurostat_gdp.csv",
+   "label": "Real GDP, chain-linked volumes (Eurostat)",
+   "note": "quarterly from 2005, CSV"
+  },
+  {
+   "file": "raw_ecb_euribor.csv",
+   "label": "Euribor, 6-month and 12-month (ECB FM)",
+   "note": "monthly from 2003, CSV"
   }
  ]
 }

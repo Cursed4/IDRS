@@ -182,6 +182,7 @@ hpi = load("raw_eurostat_hpi.csv")["hpi_2015_100"]
 hicp = load("raw_eurostat_hicp.csv")["hicp_2025_100"]
 cons = load("raw_eurostat_consumption.csv")["hh_consumption_clv10_meur"]
 dsr = load("raw_bis_dsr.csv")["dsr_households"]
+gdp = load("raw_eurostat_gdp.csv")["gdp_clv10_meur"]          # added in the first revision (growth control)
 dfr_changes = sorted(load("raw_ecb_dfr.csv")["deposit_facility_rate"]["U2"].items())
 
 
@@ -849,6 +850,7 @@ V["hp_corr_stock_rise"] = fmt(corr([cdat[c]["stock_rise"] for c in EA18], hp), 2
 
 # ---------------------------------------------------------------- the panel's bound on a drag, across specifications
 T17 = 2.110          # Student t, 97.5th percentile, 17 degrees of freedom (18 country clusters)
+TCRIT = {18: 2.110, 17: 2.120, 16: 2.131, 15: 2.145, 14: 2.160, 13: 2.179, 6: 2.571, 5: 2.776}  # t(G - 1), by clusters G
 GAP = r2(mean([cdat[c]["stock_rise"] for c in HI])) - r2(mean([cdat[c]["stock_rise"] for c in LO]))
 
 
@@ -873,7 +875,7 @@ def spec(q0, q1, countries=EA18, lead=True, col=1):
     prow = build_rows(q0, q1, countries, lead)
     (b_,), (s_,), n_, g_ = panel([col])
     prow = keep
-    t_ = {18: 2.110, 17: 2.120, 16: 2.131, 15: 2.145, 14: 2.160, 13: 2.179}[g_]     # t(G - 1), 97.5%
+    t_ = TCRIT[g_]                                                                  # t(G - 1), 97.5%
     return b_, s_, n_, g_, max(0.0, -(round(b_, 2) - t_ * round(s_, 2)) * GAP)
 
 
@@ -953,6 +955,551 @@ V["w_fi_pt_share"] = fmt(100 * (wst["FI"] + wst["PT"]) / sum(wst[c] for c in HI)
 V["infl_hi"] = fmt(mean([100 * (qcpi(c, P1) / qcpi(c, P0) - 1) for c in HI]))
 V["infl_lo"] = fmt(mean([100 * (qcpi(c, P1) / qcpi(c, P0) - 1) for c in LO]))
 V["cy_stock_rise"], V["cy_new_rise"] = V["stock_rise_CY"], V["new_rise_CY"]
+
+# ---------------------------------------------------------------- first revision (run 61): a growth control, the
+# two groups on their own, and how the estimate moved as quarters were added.
+# Growth control: real GDP growth over the four quarters before each quarter (Eurostat namq_10_gdp, chain-linked
+# volumes, seasonally adjusted). It is known at the time of the rate change, so it cannot absorb the price response.
+def gdp_g(c, q, a, b):
+    return 100 * (gdp[c][qshift(q, b)] / gdp[c][qshift(q, a)] - 1)
+
+
+def spec_x(q0, q1, countries, cols, extra=("past",)):
+    """Panel on rows with GDP growth appended: col 0 new-loan rate, 1 existing-loan rate, 2 past GDP growth,
+    3 GDP growth over the same year as the price change."""
+    global prow
+    keep = prow
+    out = []
+    for (c, q, y, xn, xo) in build_rows(q0, q1, countries):
+        out.append((c, q, y, xn, xo, gdp_g(c, q, -4, 0), gdp_g(c, q, 0, 4)))
+    prow = out
+    b_, s_, n_, g_ = panel(cols)
+    prow = keep
+    return b_, s_, n_, g_
+
+
+def bound(b_, s_, g_):
+    """The largest drag over the gap between the groups that the 95% range leaves open, from the shown figures."""
+    return max(0.0, -(round(b_, 2) - TCRIT[g_] * round(s_, 2)) * GAP)
+
+
+rev = {}
+for tag, q0, q1, cs_, cols in (
+        ("g_main", PANEL_Q0, PANEL_Q1, EA18, [1, 2]),
+        ("g_both", PANEL_Q0, PANEL_Q1, EA18, [1, 2, 3]),
+        ("g_early", "2006-Q1", "2015-Q4", EA18, [1, 2]),
+        ("g_all", "2006-Q1", PANEL_Q1, EA18, [1, 2]),
+        ("n_all", "2006-Q1", PANEL_Q1, EA18, [1]),
+        ("hi", PANEL_Q0, PANEL_Q1, HI, [1]),
+        ("hix", PANEL_Q0, PANEL_Q1, HI, [1, 2]),
+        ("lo", PANEL_Q0, PANEL_Q1, LO, [1]),
+        ("lox", PANEL_Q0, PANEL_Q1, LO, [1, 2])):
+    b_, s_, n_, g_ = spec_x(q0, q1, cs_, cols)
+    rev[tag] = (b_[0], s_[0], n_, g_)
+    V[f"r_{tag}"], V[f"r_{tag}_se"], V[f"r_{tag}_n"], V[f"r_{tag}_g"] = fmt(b_[0], 2), fmt(s_[0], 2), str(n_), str(g_)
+    V[f"r_{tag}_drag"] = fmt(bound(b_[0], s_[0], g_), 1)
+    if len(cols) > 1:
+        V[f"r_{tag}_gdp"], V[f"r_{tag}_gdp_se"] = fmt(b_[1], 2), fmt(s_[1], 2)
+# the growth control leaves the main sample unchanged
+assert rev["g_main"][2] == pn
+# the bound across every version listed in the text (2016-25 versions, with and without growth control)
+b_, s_, n_, g_, bd = spec("2021-Q3", PANEL_Q1, [c for c in EA18 if expo[c] >= 50], True)
+bounds["float21"] = bd
+V["ps_float21_2"], V["ps_float21_se2"], V["ps_float21_drag"] = fmt(b_, 2), fmt(s_, 2), fmt(bd, 1)
+bounds["gdp"] = bound(*rev["g_main"][:2], rev["g_main"][3])
+V["ps_drag_min"], V["ps_drag_max"] = fmt(min(bounds.values()), 1), fmt(max(bounds.values()), 1)
+V["ps_drag_n"] = str(len(bounds))
+# how the estimate moved as the quarters of the 2024-25 cuts were added
+for q1 in ("2024-Q3", "2024-Q4", "2025-Q1"):
+    b_, s_, n_, g_, _ = spec(PANEL_Q0, q1, EA18, True)
+    V[f"drift_{q1[:4]}{q1[-1]}"], V[f"drift_{q1[:4]}{q1[-1]}_se"] = fmt(b_, 2), fmt(s_, 2)
+# the test line: about two standard errors (t(17)) below zero, from the shown standard error
+V["test_line"] = fmt(-T17 * float(V["t_old_only_se"]), 1)
+V["t17"] = "2.11"
+
+# the chart of bounds: for each version, the estimate, its standard error and the drag it leaves open
+def num(k):
+    return float(V[k].replace("−", "-"))
+brows = [
+    ("2016–25, 18 countries", "Main: prices over the next year", "Main", num("t_old_only"), num("t_old_only_se"), 18),
+    ("2016–25, 18 countries", "With GDP growth over the year before", "GDP control", num("r_g_main"), num("r_g_main_se"), 18),
+    ("2016–25, 18 countries", "With a trend for each country", "Trends", round(bt, 2), round(st_, 2), 18),
+    ("2016–25, 18 countries", "Prices over the same year", "Same year", num("ps_sameyear_2"), num("ps_sameyear_se2"), 18),
+    ("2016–25, 18 countries", "From 2021 Q3 only", "From 2021", num("ps_from2021_2"), num("ps_from2021_se2"), 18),
+    ("Other samples", "Starting in 2011", "From 2011", num("ps_from2011_2"), num("ps_from2011_se2"), 18),
+    ("Other samples", "Without the Baltic states", "No Baltics", num("ps_nobaltic_2"), num("ps_nobaltic_se2"), 15),
+    ("Other samples", "13 countries at least half variable", "13 countries", None, None, int(V["ps_float_g"])),
+    ("Other samples", "The same 13, from 2021 Q3", "13, from 2021", num("ps_float21_2"), num("ps_float21_se2"), int(V["ps_float_g"])),
+    ("Other samples", "The six variable-rate countries alone", "Variable six", num("r_hi"), num("r_hi_se"), 6),
+    ("2006–15", "2006 Q1 to 2015 Q4", "2006–15", num("pe_old"), num("pe_old_se"), int(V["pe_g"])),
+    ("2006–15", "2006–15 with GDP growth", "2006–15, GDP", num("r_g_early"), num("r_g_early_se"), int(V["r_g_early_g"])),
+]
+b_, s_, n_, g_, bd = spec(PANEL_Q0, PANEL_Q1, [c for c in EA18 if expo[c] >= 50], True)
+V["ps_float_2"], V["ps_float_se2"] = fmt(b_, 2), fmt(s_, 2)
+V["bt_2"], V["bt_se2"] = fmt(bt, 2), fmt(st_, 2)
+out = []
+for grp_, lab, short, b0, s0, g0 in brows:
+    if b0 is None:
+        b0, s0 = round(b_, 2), round(s_, 2)
+    bd = max(0.0, -(b0 - TCRIT[g0] * s0) * GAP)
+    out.append([grp_, lab, short, f"{b0:.2f}", f"{s0:.2f}", g0, f"{bd:.1f}"])
+write_csv("chart_panel_bounds.csv", ["group", "version", "short", "estimate_pp_per_pp", "se", "countries",
+                                     "largest_drag_left_open_pp"], out)
+bvals = {r[2]: float(r[6]) for r in out}
+assert abs(bvals["Main"] - float(V["ps_main_drag"])) < 1e-9 and abs(bvals["Variable six"] - float(V["r_hi_drag"])) < 1e-9
+assert abs(bvals["2006–15"] - float(V["pe_drag"])) < 1e-9 and abs(bvals["2006–15, GDP"] - float(V["r_g_early_drag"])) < 1e-9
+V["bounds_under2"] = str(sum(1 for r in out if float(r[6]) < 2))
+V["bounds_n"] = str(len(out))
+V["bound_max_all"] = fmt(max(float(r[6]) for r in out), 1)
+
+# ---------------------------------------------------------------- first revision, round 2: wild cluster bootstrap
+# With 5 to 18 country clusters, clustered standard errors with t(G - 1) are too narrow. Each version is
+# re-run as a wild cluster restricted bootstrap (Webb's six-point weights; every combination when there are six
+# clusters or fewer, else 99,999 draws with a fixed seed), and its 95% range found by inverting the test. The
+# country and quarter dummies and any controls are partialled out first (Frisch-Waugh), so each draw is one
+# regression on one variable. numpy is used here only.
+import itertools
+import numpy as np
+
+WEBB = np.array([-math.sqrt(1.5), -1.0, -math.sqrt(0.5), math.sqrt(0.5), 1.0, math.sqrt(1.5)])
+
+
+def wcb_setup(rows_, col, ctrl_cols, trends=False):
+    cs_ = sorted(set(r[0] for r in rows_)); qs_ = sorted(set(r[1] for r in rows_))
+    Z = np.array([[r[3 + j] for j in ctrl_cols] + [1.0 if r[0] == k else 0.0 for k in cs_]
+                  + [1.0 if r[1] == k else 0.0 for k in qs_[1:]]
+                  + ([qs_.index(r[1]) if r[0] == k else 0.0 for k in cs_] if trends else []) for r in rows_])
+    x = np.array([r[3 + col] for r in rows_]); y = np.array([r[2] for r in rows_])
+    def resid(v):
+        return v - Z @ np.linalg.lstsq(Z, v, rcond=None)[0]
+    mx, my = resid(x), resid(y)
+    cl = np.array([cs_.index(r[0]) for r in rows_]); G = len(cs_)
+    n, k = len(rows_), Z.shape[1] + 1
+    ind = np.zeros((n, G)); ind[np.arange(n), cl] = 1.0
+    # columns g of M(v * 1_g), for v = My and v = Mx (the restricted residual is My - b0 Mx)
+    P = np.column_stack([resid(my * ind[:, g]) for g in range(G)])
+    Q = np.column_stack([resid(mx * ind[:, g]) for g in range(G)])
+    if G <= 6:
+        W = np.array(list(itertools.product(WEBB, repeat=G))).T
+    else:
+        W = np.random.default_rng(20261220).choice(WEBB, size=(G, 99999))
+    adj = G / (G - 1) * (n - 1) / (n - k)
+    sxx = mx @ mx
+    # Each draw's dependent variable is b0 Mx + (P - b0 Q) w, so its slope and cluster scores are linear in w:
+    # precompute the G x G pieces once (cost per draw G^2, not n x G).
+    u, v = mx @ P, mx @ Q
+    CP, CQ = ind.T @ (mx[:, None] * P), ind.T @ (mx[:, None] * Q)
+    m2 = ind.T @ (mx * mx)
+    def draws(b0):
+        b = (b0 * sxx + (u - b0 * v) @ W) / sxx
+        Sc = (CP - b0 * CQ) @ W + np.outer(m2, b0 - b)
+        se = np.sqrt(adj * (Sc ** 2).sum(axis=0)) / sxx
+        return b, se
+    b_hat = (mx @ my) / sxx
+    e_hat = my - b_hat * mx
+    se_hat = math.sqrt(adj * float(((ind.T @ (mx * e_hat)) ** 2).sum())) / sxx
+    return dict(mx=mx, my=my, draws=draws, b=float(b_hat), se=float(se_hat), G=G)
+
+
+def wcb_p(S, b0):
+    t_obs = (S["b"] - b0) / S["se"]
+    b, se = S["draws"](b0)
+    return float(np.mean(np.abs((b - b0) / se) >= abs(t_obs) - 1e-12))
+
+
+def wcb_range(S):
+    def edge(sign):
+        lo_, hi_ = S["b"], S["b"] + sign * 2.0 * S["se"]
+        k_ = 0
+        while wcb_p(S, hi_) >= 0.05:
+            hi_ = S["b"] + 2 * (hi_ - S["b"])
+            k_ += 1
+            if k_ > 6:                                 # no end within 128 standard errors: unbounded
+                return sign * float("inf")
+        for _ in range(40):
+            mid = (lo_ + hi_) / 2
+            if wcb_p(S, mid) >= 0.05:
+                lo_ = mid
+            else:
+                hi_ = mid
+        return (lo_ + hi_) / 2
+    return edge(-1), edge(1)
+
+
+def rows_gdp(q0, q1, countries, h=1, same=False):
+    out = []
+    for c in countries:
+        for q in qrange(q0, q1):
+            try:
+                if same:
+                    y = 100 * (real_hp(c, q) / real_hp(c, qshift(q, -4)) - 1)
+                else:
+                    y = 100 * (real_hp(c, qshift(q, 4 * h)) / real_hp(c, q) - 1)
+                xn = qavg(rn, c, q) - qavg(rn, c, qshift(q, -4))
+                xo = qavg(ro, c, q) - qavg(ro, c, qshift(q, -4))
+            except (KeyError, TypeError):
+                continue
+            out.append((c, q, y, xn, xo, gdp_g(c, q, -4, 0)))
+    return out
+
+
+SIX, FIVE = HI, LO
+FL13 = [c for c in EA18 if expo[c] >= 50]
+NB15 = [c for c in EA18 if c not in ("EE", "LV", "LT")]
+lgq = loans["growth_yoy_pct"]
+
+
+def add_lending(rows_):
+    """Append past-year growth of mortgage lending (quarterly average of the monthly yearly rates)."""
+    out = []
+    for r in rows_:
+        try:
+            out.append(r + (mean([lgq[r[0]][m] for m in quarter_months(r[1])]),))
+        except KeyError:
+            continue
+    return out
+
+
+def exposure_rows(rows_):
+    """Exposure measured in advance: variable share (2003-21) x yearly change in the deposit rate, in column 0."""
+    return [(c, q, y, expo[c] / 100 * (dfr_q(q) - dfr_q(qshift(q, -4))), xo) + tuple(r[5:])
+            for r in rows_ for (c, q, y, xn, xo) in [r[:5]]]
+
+
+# scales: the largest yearly gap between the groups, in the existing-loan rate and in exposure
+GAP4, GAP4_Q = max((mean([qavg(ro, c, q) - qavg(ro, c, qshift(q, -4)) for c in HI])
+                    - mean([qavg(ro, c, q) - qavg(ro, c, qshift(q, -4)) for c in LO]), q)
+                   for q in qrange("2022-Q1", "2024-Q4"))
+GAP4 = r2(GAP4)
+DDFR, DDFR_Q = max((dfr_q(q) - dfr_q(qshift(q, -4)), q) for q in qrange("2022-Q1", "2024-Q4"))
+SH_HI, SH_LO = r2(mean([expo[c] for c in HI])), r2(mean([expo[c] for c in LO]))
+SHGAP = r1(SH_HI - SH_LO)                     # from the two-decimal group means shown on the page
+V["sh_hi"], V["sh_lo"] = fmt(SH_HI, 2), fmt(SH_LO, 2)
+EXGAP = r2(SHGAP / 100 * DDFR)
+V["gap4"], V["gap4_q"] = fmt(GAP4, 2), GAP4_Q.replace("-", " ")
+V["ddfr"], V["ddfr_q"], V["shgap"], V["exgap"] = fmt(DDFR, 2), DDFR_Q.replace("-", " "), fmt(SHGAP, 1), fmt(EXGAP, 2)
+
+R18 = rows_gdp(PANEL_Q0, PANEL_Q1, EA18)
+wversions = [
+    # tag, rows, column tested, controls, scale
+    ("ex", exposure_rows(R18), 0, [], EXGAP),
+    ("exgdp", exposure_rows(R18), 0, [2], EXGAP),
+    ("ex11", exposure_rows(rows_gdp(PANEL_Q0, PANEL_Q1, SIX + FIVE)), 0, [], EXGAP),
+    ("ex21", exposure_rows(rows_gdp("2021-Q3", PANEL_Q1, EA18)), 0, [], EXGAP),
+    ("ex11s", exposure_rows(rows_gdp("2011-Q1", PANEL_Q1, EA18)), 0, [], EXGAP),
+    ("exrise", exposure_rows(rows_gdp(PANEL_Q0, "2023-Q4", EA18)), 0, [], EXGAP),
+    ("exearly", exposure_rows(rows_gdp("2006-Q1", "2015-Q4", EA18)), 0, [], EXGAP),
+    ("exh0", exposure_rows(rows_gdp(PANEL_Q0, PANEL_Q1, EA18, 1, True)), 0, [], EXGAP),
+    ("ex21h0", exposure_rows(rows_gdp("2021-Q3", PANEL_Q1, EA18, 1, True)), 0, [], EXGAP),
+    ("main", R18, 1, [], GAP4),
+    ("gdp", R18, 1, [2], GAP4),
+    ("lend", add_lending(R18), 1, [3], GAP4),
+    ("eleven", rows_gdp(PANEL_Q0, PANEL_Q1, SIX + FIVE), 1, [], GAP4),
+    ("from2021", rows_gdp("2021-Q3", PANEL_Q1, EA18), 1, [], GAP4),
+    ("from2011", rows_gdp("2011-Q1", PANEL_Q1, EA18), 1, [], GAP4),
+    ("nobaltic", rows_gdp(PANEL_Q0, PANEL_Q1, NB15), 1, [], GAP4),
+    ("early", rows_gdp("2006-Q1", "2015-Q4", EA18), 1, [], GAP4),
+    ("earlygdp", rows_gdp("2006-Q1", "2015-Q4", EA18), 1, [2], GAP4),
+    ("six", rows_gdp(PANEL_Q0, PANEL_Q1, SIX), 1, [], GAP4),
+    ("five", rows_gdp(PANEL_Q0, PANEL_Q1, FIVE), 1, [], GAP4),
+    ("fivelend", add_lending(rows_gdp(PANEL_Q0, PANEL_Q1, FIVE)), 1, [3], GAP4),
+    ("tog_old", R18, 1, [0], GAP4),
+    ("tog_new", R18, 0, [1], GAP4),
+    ("new_only", R18, 0, [], GAP4),
+]
+wcb = {}
+for tag, rows_, col, ctrl, scale in wversions:
+    S = wcb_setup(rows_, col, ctrl)
+    lo_, hi_ = wcb_range(S)
+    p0 = wcb_p(S, 0.0)
+    wcb[tag] = (S["b"], S["se"], p0, lo_, hi_, S["G"], scale)
+    V[f"w_{tag}_b"], V[f"w_{tag}_se"], V[f"w_{tag}_p"] = fmt(S["b"], 2), fmt(S["se"], 2), fmt(p0, 2)
+    V[f"w_{tag}_lo"], V[f"w_{tag}_hi"] = fmt(lo_, 2), fmt(hi_, 2)
+    V[f"w_{tag}_drag"] = fmt(max(0.0, -round(lo_, 2) * scale), 1) if math.isfinite(lo_) else "no limit"
+    V[f"w_{tag}_g"] = str(S["G"])
+# the residual spread of the existing-loan rate change among the six, after country and quarter dummies, and overall
+S6 = wcb_setup(rows_gdp(PANEL_Q0, PANEL_Q1, SIX), 1, [])
+V["six_resid_sd"] = fmt(float(np.std(S6["mx"], ddof=1)), 2)
+V["six_raw_sd"] = fmt(float(np.std([r[4] for r in rows_gdp(PANEL_Q0, PANEL_Q1, SIX)], ddof=1)), 2)
+V["six_spread"] = fmt(max(float(V[f"stock_rise_{c}"]) for c in SIX) - min(float(V[f"stock_rise_{c}"]) for c in SIX), 2)
+# the six variable-rate countries by horizon
+for tag, h, same in (("h0", 1, True), ("h1", 1, False), ("h2", 2, False), ("h3", 3, False)):
+    S = wcb_setup(rows_gdp(PANEL_Q0, PANEL_Q1, SIX, h, same), 1, [])
+    V[f"six_{tag}_b"], V[f"six_{tag}_p"] = fmt(S["b"], 2), fmt(wcb_p(S, 0.0), 2)
+# drift: the six and the five as quarters are added
+for tag, cs_ in (("six", SIX), ("five", FIVE)):
+    for q1 in ("2023-Q4", "2024-Q3", "2024-Q4", "2025-Q2"):
+        S = wcb_setup(rows_gdp(PANEL_Q0, q1, cs_), 1, [])
+        V[f"drift_{tag}_{q1[:4]}{q1[-1]}"] = fmt(S["b"], 2)
+assert float(V["drift_six_20244"]) < float(V["drift_six_20243"]) > float(V["drift_six_20234"])
+# the fixed-rate group's house prices: lowest point and latest
+fixed_path = {q: mean([real_hp(c, q) / real_hp(c, P0) * 100 for c in LO]) for q in qrange(P0, "2026-Q2")}
+fq = min(fixed_path, key=fixed_path.get)
+V["fixed_low_q"], V["fixed_low"], V["fixed_last"] = fq.replace("-", " "), fmt(fixed_path[fq], 1), fmt(fixed_path["2026-Q2"], 1)
+assert V["fixed_low"] == V["ghp_lo_" + fq] if ("ghp_lo_" + fq) in V else True
+
+# the chart and table of versions (overwrites the t-based file written above): bootstrap range and drag left open
+wlab = [("Exposure set in advance", "Exposure, 2016–25", "Exposure", "ex"),
+        ("Exposure set in advance", "Exposure + GDP", "Exp. + GDP", "exgdp"),
+        ("Exposure set in advance", "Exposure, 11 grouped only", "Exp., 11", "ex11"),
+        ("Exposure set in advance", "Exposure from 2011", "Exp. 2011", "ex11s"),
+        ("Exposure set in advance", "Exposure from 2021 Q3", "Exp. 2021", "ex21"),
+        ("Exposure set in advance", "Exposure, prices same year", "Exp. same yr", "exh0"),
+        ("Exposure set in advance", "Exposure from 2021 Q3, same year", "Exp. 2021, same yr", "ex21h0"),
+        ("Rate on existing loans", "Existing rate, 2016–25", "Existing", "main"),
+        ("Rate on existing loans", "Existing + GDP", "+ GDP", "gdp"),
+        ("Rate on existing loans", "Existing + lending", "+ lending", "lend"),
+        ("Rate on existing loans", "Existing, 11 grouped only", "11 grouped", "eleven"),
+        ("Rate on existing loans", "Existing from 2011", "From 2011", "from2011"),
+        ("Rate on existing loans", "Existing from 2021 Q3", "From 2021", "from2021"),
+        ("Rate on existing loans", "Existing, no Baltic states", "No Baltics", "nobaltic")]
+out = []
+for grp_, lab, short, tag in wlab:
+    b0, se0, p0, lo_, hi_, g0, scale = wcb[tag]
+    out.append([grp_, lab, short, f"{b0:.2f}", f"{lo_:.2f}", f"{hi_:.2f}", f"{p0:.2f}", g0, f"{scale:.2f}",
+                f"{max(0.0, -round(lo_, 2) * scale):.1f}"])
+write_csv("chart_panel_bounds.csv", ["group", "version", "short", "estimate_pp_per_pp", "wild_bootstrap_95_low",
+                                     "wild_bootstrap_95_high", "wild_bootstrap_p", "countries", "scale_pp",
+                                     "largest_drag_left_open_pp"], out)
+V["wb_n"] = str(len(out))
+V["wb_sig_n"] = str(sum(1 for r in out if float(r[6]) < 0.05))
+assert V["wb_sig_n"] == "0"
+V["wb_drag_max"] = fmt(max(float(r[9]) for r in out), 1)
+V["wb_drag_max_2016"] = fmt(max(float(r[9]) for r in out if r[0] == "Rate on existing loans"), 1)
+V["wb_drag_min_old"] = fmt(min(float(r[9]) for r in out if r[0] == "Rate on existing loans"), 1)
+V["ex_drag_max"] = fmt(max(float(r[9]) for r in out if r[0] == "Exposure set in advance"), 1)
+# a benchmark: the drag implied if existing-loan interest weighed on prices as new-loan rates appear to
+V["bench"] = fmt(-float(V["w_new_only_b"].replace("−", "-")) * GAP4, 1)
+for tag in wcb:
+    V[f"w_{tag}_ptxt"] = "< 0.01" if wcb[tag][2] < 0.01 else fmt(wcb[tag][2], 2)
+
+# exposure set in advance: leave one country out, other horizons, the 2022-23 rises alone, and a forward placebo
+loo_ex = []
+for c in EA18:
+    S = wcb_setup(exposure_rows(rows_gdp(PANEL_Q0, PANEL_Q1, [d for d in EA18 if d != c])), 0, [])
+    lo_, _ = wcb_range(S)
+    loo_ex.append((max(0.0, -round(lo_, 2) * EXGAP), c))
+V["ex_loo_max"], V["ex_loo_max_c"] = fmt(max(loo_ex)[0], 1), NAMES[max(loo_ex)[1]]
+V["ex_loo_min"], V["ex_loo_min_c"] = fmt(min(loo_ex)[0], 1), NAMES[min(loo_ex)[1]]
+for tag, h, same in (("h0", 1, True), ("h2", 2, False), ("h3", 3, False)):
+    S = wcb_setup(exposure_rows(rows_gdp(PANEL_Q0, PANEL_Q1, EA18, h, same)), 0, [])
+    lo_, hi_ = wcb_range(S)
+    V[f"ex_{tag}_b"], V[f"ex_{tag}_lo"], V[f"ex_{tag}_hi"] = fmt(S["b"], 2), fmt(lo_, 2), fmt(hi_, 2)
+    V[f"ex_{tag}_drag"] = fmt(max(0.0, -round(lo_, 2) * EXGAP), 1)
+hz = [float(V["w_ex_drag"])] + [float(V[f"ex_{t}_drag"]) for t in ("h0", "h2", "h3")] + \
+     [float(V[f"w_{t}_drag"]) for t in ("exgdp", "ex11", "ex11s", "ex21")] + [float(V["ex_loo_max"])]
+V["ex_drag_all_max"] = fmt(max(hz), 1)
+# forward placebo: exposure dated eight quarters later (it cannot cause earlier price growth)
+fwd = []
+for (c, q, y, xn, xo, g_) in R18:
+    if qshift(q, 8) > "2026-Q3":                # the deposit rate on file ends in 2026
+        continue
+    try:
+        fwd.append((c, q, y, expo[c] / 100 * (dfr_q(qshift(q, 8)) - dfr_q(qshift(q, 4))), xo, g_))
+    except (KeyError, TypeError):
+        continue
+S = wcb_setup(fwd, 0, [])
+V["ex_fwd_b"], V["ex_fwd_p"], V["ex_fwd_n"] = fmt(S["b"], 2), fmt(wcb_p(S, 0.0), 2), str(len(fwd))
+# the same on quarters whose price windows end before the first rise (to 2021 Q1): a clean placebo
+S = wcb_setup([r for r in fwd if r[1] <= "2021-Q1"], 0, [])
+V["ex_fwd_pre_b"], V["ex_fwd_pre_p"] = fmt(S["b"], 2), fmt(wcb_p(S, 0.0), 2)
+# the benchmark over the episode: the new-loan rate's link from 2021 Q3 only
+S = wcb_setup(rows_gdp("2021-Q3", PANEL_Q1, EA18), 0, [])
+V["w_new21_b"] = fmt(S["b"], 2)
+V["bench21"] = fmt(-float(V["w_new21_b"].replace("−", "-")) * GAP4, 1)
+# the test line: the exposure estimate that would mean a slowdown of the benchmark's size at the exposure gap
+V["ex_test_line"] = fmt(-float(V["bench21"]) / EXGAP, 1)
+
+
+
+S = wcb_setup(exposure_rows(R18), 0, [], trends=True)
+lo_, hi_ = wcb_range(S)
+V["w_extr_b"], V["w_extr_lo"], V["w_extr_hi"], V["w_extr_p"] = fmt(S["b"], 2), fmt(lo_, 2), fmt(hi_, 2), fmt(wcb_p(S, 0.0), 2)
+V["w_extr_drag"] = fmt(max(0.0, -round(lo_, 2) * EXGAP), 1)
+wcb["extr"] = (S["b"], S["se"], float(V["w_extr_p"]), lo_, hi_, S["G"], EXGAP)
+
+# the full grid for exposure fixed in advance: start date x horizon (same year, next year) x control (none, GDP)
+grid = []
+for q0 in ("2008-Q1", "2011-Q1", PANEL_Q0, "2021-Q3"):
+    for same in (True, False):
+        for ctrl in ([], [2]):
+            S = wcb_setup(exposure_rows(rows_gdp(q0, PANEL_Q1, EA18, 1, same)), 0, ctrl)
+            lo_, hi_ = wcb_range(S)
+            grid.append((max(0.0, -round(lo_, 2) * EXGAP), q0, same, bool(ctrl), S["b"], lo_, hi_))
+write_csv("table_exposure_grid.csv", ["start", "prices", "gdp_control", "estimate", "wild_bootstrap_95_low",
+                                      "wild_bootstrap_95_high", "largest_slowdown_left_open_pp"],
+          [[q0, "same year" if same else "next year", "yes" if g_ else "no", f"{b_:.2f}", f"{lo_:.2f}", f"{hi_:.2f}",
+            f"{d_:.1f}"] for d_, q0, same, g_, b_, lo_, hi_ in grid])
+gmax = max(grid)
+V["grid_n"], V["grid_max"] = str(len(grid)), fmt(gmax[0], 1)
+V["grid_max_start"] = gmax[1].replace("-", " ")
+V["grid_max_prices"] = "the same year" if gmax[2] else "the next year"
+V["grid_max_lo"] = fmt(gmax[5], 2)
+V["grid_min"] = fmt(min(grid)[0], 1)
+V["grid_sig_neg"] = str(sum(1 for g in grid if g[6] < 0))
+assert V["grid_sig_neg"] == "0"
+# the benchmark's own range (new-loan rate, 2016-25), at the existing-loan gap
+V["bench_lo"] = fmt(-float(V["w_new_only_hi"].replace("−", "-")) * GAP4, 1)
+V["bench_hi"] = fmt(-float(V["w_new_only_lo"].replace("−", "-")) * GAP4, 1)
+# for the test: exposure on the last eight quarters now on file (2023 Q3 to 2025 Q2), to show how noisy eight quarters are
+S = wcb_setup(exposure_rows(rows_gdp("2023-Q3", PANEL_Q1, EA18)), 0, [])
+lo_, hi_ = wcb_range(S)
+V["ex_last8_b"], V["ex_last8_lo"], V["ex_last8_hi"] = fmt(S["b"], 2), fmt(lo_, 2), fmt(hi_, 2)
+
+
+# ranges the text relies on: the new-loan link from 2021 Q3, leave-one-out
+S = wcb_setup(rows_gdp("2021-Q3", PANEL_Q1, EA18), 0, [])
+lo_, hi_ = wcb_range(S)
+V["w_new21_lo"], V["w_new21_hi"], V["w_new21_p"] = fmt(lo_, 2), fmt(hi_, 2), fmt(wcb_p(S, 0.0), 2)
+cmax = max(loo_ex)[1]
+S = wcb_setup(exposure_rows(rows_gdp(PANEL_Q0, PANEL_Q1, [d for d in EA18 if d != cmax])), 0, [])
+lo_, hi_ = wcb_range(S)
+V["ex_loo_max_b"], V["ex_loo_max_lo"] = fmt(S["b"], 2), fmt(lo_, 2)
+# the test window's leverage: yearly change in the quarterly-average deposit rate, 2025 Q3 to 2027 Q2, with the rate
+# announced for 23 December 2026 (2.75%) held unchanged after it (an assumption), against the last eight quarters on file
+_kr_rows = sorted((r["effective_date"], float(r["deposit_facility_rate"]))
+                  for r in csv.DictReader(open(os.path.join(DATA, "raw_ecb_key_rates_page.csv"), encoding="utf-8")))
+_ext = dfr_changes + [(d, v) for d, v in _kr_rows if d > dfr_changes[-1][0]]
+
+
+def dfr_q_ext(q):
+    vals = []
+    for m in quarter_months(q):
+        rate = None
+        for d, v in _ext:
+            if d[:7] <= m:
+                rate = v
+        vals.append(rate)
+    return mean(vals)
+
+
+def sd_pop(xs):
+    m_ = mean(xs); return math.sqrt(mean([(x - m_) ** 2 for x in xs]))
+test_q = qrange("2025-Q3", "2027-Q2")
+last_q = qrange("2023-Q3", "2025-Q2")
+sd_test = sd_pop([dfr_q_ext(q) - dfr_q_ext(qshift(q, -4)) for q in test_q])
+sd_last = sd_pop([dfr_q(q) - dfr_q(qshift(q, -4)) for q in last_q])
+S8 = wcb_setup(exposure_rows(rows_gdp("2023-Q3", PANEL_Q1, EA18)), 0, [])
+se_test = S8["se"] * sd_last / sd_test
+V["test_sd_dfr"], V["last_sd_dfr"], V["test_se"] = fmt(sd_test, 2), fmt(sd_last, 2), fmt(se_test, 1)
+V["test_false_fail"] = fmt(100 * 0.5 * math.erfc(-float(V["ex_test_line"].replace("−", "-")) / se_test / math.sqrt(2)), 0)
+cuts = sum(1 for q in test_q if dfr_q_ext(q) - dfr_q_ext(qshift(q, -4)) < 0)
+V["test_cut_q"] = str(cuts)
+
+
+# ---------------------------------------------------------------- round 6 additions
+# Euribor (ECB FM), the market rate most variable loans reset on: pass-through, and an exposure built on it
+eur = load("raw_ecb_euribor.csv")
+e12 = eur["euribor_12m"]["U2"]
+V["eur12_r0"], V["eur12_r1"] = fmt(e12[R0], 2), fmt(e12[R1], 2)
+V["eur12_rise"] = fmt(r2(e12[R1]) - r2(e12[R0]), 2)
+V["pass_eur"] = fmt(100 * float(V["hi_rise"]) / float(V["eur12_rise"]), 0)
+
+
+def eur_q(q):
+    return mean([e12[m] for m in quarter_months(q)])
+
+
+def exposure_rows_eur(rows_):
+    return [(c, q, y, expo[c] / 100 * (eur_q(q) - eur_q(qshift(q, -4))), xo) + tuple(r[5:])
+            for r in rows_ for (c, q, y, xn, xo) in [r[:5]]]
+
+
+DEUR, DEUR_Q = max((eur_q(q) - eur_q(qshift(q, -4)), q) for q in qrange("2022-Q1", "2024-Q4"))
+EXGAP_E = r2(SHGAP / 100 * DEUR)
+V["deur"], V["deur_q"], V["exgap_e"] = fmt(DEUR, 2), DEUR_Q.replace("-", " "), fmt(EXGAP_E, 2)
+
+
+def lagged_rows(rows_):
+    """Exposure one year earlier: variable share x the deposit rate's change from q-8 to q-4."""
+    return [(c, q, y, expo[c] / 100 * (dfr_q(qshift(q, -4)) - dfr_q(qshift(q, -8))), xo) + tuple(r[5:])
+            for r in rows_ for (c, q, y, xn, xo) in [r[:5]]]
+
+
+def momentum_rows(rows_):
+    out = []
+    for r in rows_:
+        try:
+            out.append(r[:6] + (100 * (real_hp(r[0], r[1]) / real_hp(r[0], qshift(r[1], -4)) - 1),))
+        except (KeyError, TypeError):
+            continue
+    return out
+
+
+extra = [("exeur", exposure_rows_eur(R18), 0, [], EXGAP_E),
+         ("exeur21", exposure_rows_eur(rows_gdp("2021-Q3", PANEL_Q1, EA18)), 0, [], EXGAP_E),
+         ("exlag", lagged_rows(R18), 0, [], EXGAP),
+         ("exlag21", lagged_rows(rows_gdp("2021-Q3", PANEL_Q1, EA18)), 0, [], EXGAP),
+         ("exmom", exposure_rows(momentum_rows(R18)), 0, [3], EXGAP)]
+for tag, rows_, col, ctrl, scale in extra:
+    S = wcb_setup(rows_, col, ctrl)
+    lo_, hi_ = wcb_range(S)
+    p0 = wcb_p(S, 0.0)
+    wcb[tag] = (S["b"], S["se"], p0, lo_, hi_, S["G"], scale)
+    V[f"w_{tag}_b"], V[f"w_{tag}_p"] = fmt(S["b"], 2), fmt(p0, 2)
+    V[f"w_{tag}_lo"], V[f"w_{tag}_hi"] = fmt(lo_, 2), fmt(hi_, 2)
+    V[f"w_{tag}_drag"] = fmt(max(0.0, -round(lo_, 2) * scale), 1)
+    V[f"w_{tag}_n"] = str(len(rows_))
+V["exmom_n_lost"] = str(len(R18) - len(momentum_rows(R18)))
+# the widest slowdown left open by any version on the page that compares the two groups (the six and the five
+# alone are left out: they compare countries only within one group)
+pool = {t: float(V[f"w_{t}_drag"]) for t in ("ex", "exgdp", "ex11", "ex11s", "ex21", "exh0", "ex21h0", "extr",
+                                             "exeur", "exeur21", "exlag", "exlag21", "exmom", "exearly",
+                                             "main", "gdp", "lend", "eleven", "from2011", "from2021", "nobaltic",
+                                             "early", "earlygdp")}
+tmax = max(pool, key=pool.get)
+V["all_max"], V["all_max_tag"] = fmt(pool[tmax], 1), tmax
+V["grid_or_chart_max"] = fmt(max(float(V["grid_max"]), float(V["ex_drag_max"])), 1)
+# the test's standard error from the bootstrap range of the last eight quarters on file (range width / 3.92)
+se_b8 = (float(V["ex_last8_hi"].replace("−", "-")) - float(V["ex_last8_lo"].replace("−", "-"))) / 3.92
+V["last8_se_b"] = fmt(se_b8, 2)
+se_tb = round(se_b8, 2) * round(sd_last, 2) / round(sd_test, 2)
+V["test_se_b"] = fmt(se_tb, 1)
+V["test_false_fail_b"] = fmt(100 * 0.5 * math.erfc(-float(V["ex_test_line"].replace("−", "-")) / se_tb / math.sqrt(2)), 0)
+# payment on a 25-year repayment loan of EUR 100,000 at the variable-rate group's rate in December 2021 and 2023
+def annuity(rate, years=25):
+    i = rate / 100 / 12
+    return 12 * 100000 * i / (1 - (1 + i) ** (-12 * years))
+V["pay_r0"], V["pay_r1"] = fmt(hi0, 2), fmt(hi1, 2)
+V["pay_rise"] = f"{round(annuity(r2(hi1)) - annuity(r2(hi0)), -1):,.0f}"
+
+
+# the chart and table of versions, final: the grid's and the extra versions, plus the yardstick
+wlab2 = [("Exposure fixed in advance", "Exposure, 2016–25 (main)", "Main", "ex"),
+         ("Exposure fixed in advance", "Exposure + GDP", "+ GDP", "exgdp"),
+         ("Exposure fixed in advance", "Exposure + momentum", "+ momentum", "exmom"),
+         ("Exposure fixed in advance", "Exposure + country trends", "+ trends", "extr"),
+         ("Exposure fixed in advance", "Exposure, 11 grouped only", "11 grouped", "ex11"),
+         ("Exposure fixed in advance", "Exposure on Euribor", "Euribor", "exeur"),
+         ("Exposure fixed in advance", "Exposure from 2011", "From 2011", "ex11s"),
+         ("Exposure fixed in advance", "Exposure from 2021 Q3", "From 2021", "ex21"),
+         ("Exposure fixed in advance", "Exposure on Euribor from 2021 Q3", "Euribor 2021", "exeur21"),
+         ("Exposure fixed in advance", "Exposure, prices same year", "Same year", "exh0"),
+         ("Exposure fixed in advance", "From 2021 Q3, prices same year", "2021, same yr", "ex21h0"),
+         ("Exposure fixed in advance", "Exposure a year earlier", "Year earlier", "exlag"),
+         ("Exposure fixed in advance", "A year earlier, from 2021 Q3", "Earlier, 2021", "exlag21"),
+         ("Rate on existing loans", "Existing rate, 2016–25", "Existing", "main"),
+         ("Rate on existing loans", "Existing, 11 grouped only", "11 grouped", "eleven"),
+         ("Rate on existing loans", "Existing from 2021 Q3", "From 2021", "from2021")]
+out = []
+for grp_, lab, short, tag in wlab2:
+    b0, se0, p0, lo_, hi_, g0, scale = wcb[tag]
+    out.append([grp_, lab, short, f"{b0:.2f}", f"{lo_:.2f}", f"{hi_:.2f}", f"{p0:.2f}", g0, f"{scale:.2f}",
+                f"{max(0.0, -round(lo_, 2) * scale):.1f}"])
+out.append(["For scale: the new-loan rate’s link", "New-loan link, 2016–25", "New-loan, 2016–25", V["w_new_only_b"].replace("−", "-"),
+            "", "", "", 18, f"{GAP4:.2f}", V["bench"]])
+out.append(["For scale: the new-loan rate’s link", "New-loan link from 2021 Q3", "New-loan, 2021", V["w_new21_b"].replace("−", "-"),
+            "", "", "", 18, f"{GAP4:.2f}", V["bench21"]])
+write_csv("chart_panel_bounds.csv", ["group", "version", "short", "estimate_pp_per_pp", "wild_bootstrap_95_low",
+                                     "wild_bootstrap_95_high", "wild_bootstrap_p", "countries", "scale_pp",
+                                     "largest_drag_left_open_pp"], out)
+V["chart_n"] = str(len(wlab2))
+V["chart_neg_n"] = str(sum(1 for r in out[:len(wlab2)] if float(r[3]) < 0))
+assert V["chart_neg_n"] == "1"
+
+# pass-through: the variable-rate group's rise against the deposit rate's
+V["pass_dfr"] = fmt(100 * float(V["hi_rise"]) / float(V["dfr_rise"].replace("−", "-")), 0)
+
 
 # ---------------------------------------------------------------- spark and checks
 assert abs(float(V["hi_rise"]) - (hi1 - hi0)) < 0.006
