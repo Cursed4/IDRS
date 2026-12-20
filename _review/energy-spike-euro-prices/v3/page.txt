@@ -1,0 +1,238 @@
+Analysis  Inflation
+
+Has the 2026 energy spike spread to other euro-area prices?
+
+Only a little so far. Core inflation is where it was in February and food inflation has fallen. At the factory, intermediate-goods inflation has risen half as much as in the same months of 2021, so less is on its way to the shops.
+
+IDRS research, directed by Ege Ozat. Published 20 Dec 2026.
+
+On a similar rise in producer energy inflation, intermediate-goods inflation rose half as much in 2026 as in 2021
+
+Euro area: change in each 12-month inflation rate from February to October, percentage points. Producer energy prices: +54.1 points in 2021, +48.8 in 2026. Shop prices: constant tax rates for 2021, official figures for 2026.
+
+2021
+2026
+
+−5
+0
+5
+10
+15
++13.7
++6.3
+Intermediate
+goods, producer
+prices
++1.9
++0.9
+Consumer goods
+other than food,
+producer prices
++5.4
++0.1
+Food
+manufacturing,
+producer prices
++0.2
++0.5
+Non-energy
+industrial goods,
+shop prices
++0.6
+−1.3
+Processed food,
+shop prices
++0.1
+0.0
+Services, shop
+prices
+Source: Eurostat, producer prices in industry (sts_inppd_m), HICP (prc_hicp_minr) and HICP at constant tax rates (prc_hicp_cind); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+Claim
+
+Shops will pass the 2026 factory-cost rise on to goods prices at no more than about half the pace of 2021–⁠23, so goods inflation will stay below 1.6% in the first half of 2027.
+
+Evidence
+
+February to October, producer energy inflation rose +48.8 points in 2026 and +54.1 in 2021; intermediate goods +6.3 against +13.7. On factory prices already published, goods inflation in shops would average 1.18% in January–June 2027 at the pre-2020 pace and 2.10% at the 2021–⁠23 pace.
+
+Strongest objection
+
+Shops may now reprice faster than before: goods inflation rose more from February to October 2026 than in 2021 (+0.5 points against +0.2) on half the factory push.
+
+Reply: The yardsticks already carry that rise into 2027. And over September–November goods prices rose less than in the same months of 2024 and 2025 (2.51% against 2.88% and 2.64%).
+
+What would disprove it
+
+Non-energy industrial goods inflation in the euro area averages 1.6% or more from January to June 2027 (Eurostat; final June figure in July 2027).
+
+The short answer
+
+Only a little so far. Energy prices paid by euro-area households were 17.9% higher in November 2026 than a year before, and headline inflation was 3.7% (4.0% in October). Core inflation (everything but energy, food, alcohol and tobacco) was 2.4%, as in February. Food inflation fell from 2.5% to 1.6%, though unprocessed food rose from 2.4% in July to 5.0%. Services inflation stayed between 3.0% and 3.5% from March. Goods other than food and energy did rise: their inflation went from 0.47% in the three months before the spike to 1.15% in September–November.
+
+At the factory, a similar rise in energy inflation has fed through to intermediate goods, the materials and parts firms buy from each other, only about 46% as much as in 2021. Food makers’ prices barely moved.
+
+The view here is that shops will pass that smaller push on at no more than about half the pace of 2021–⁠23. On factory prices already published, the 2021–⁠23 pace would take goods inflation to about 2.10% on average in the first half of 2027, and the pre-2020 pace to about 1.18%. An average of 1.6% or more would show the view wrong.
+
+Background
+
+Energy reaches consumer prices in two ways. Directly, through fuel, heating and electricity bills, which rose at once in 2026. Indirectly, through firms’ costs: energy raises the price of steel, chemicals, paper and transport; those raise the price of finished goods at the factory gate; and those reach shop shelves with a lag. The indirect route turns an energy shock into broad inflation. In 2021–⁠23 it was large: core inflation peaked at 5.7% in March 2023.
+
+The 2026 spike began in March. In October, Brent crude in euros was 75.9% dearer than a year earlier and EU natural gas in euros 172.8% dearer, though gas had been cheap a year before.
+
+Data and method
+
+Consumer prices are Eurostat’s harmonised index (HICP) for the euro area, to November 2026. Producer prices are Eurostat’s domestic producer prices in industry for the 20 countries of the euro area before 2026, to October 2026. Commodity prices are the IMF’s, converted to euros at the ECB’s reference rate. Every rate is a 12-month change; a change in a rate is in percentage points.
+
+Germany cut its VAT rates from 1 July to 31 December 2020 (the standard rate from 19% to 16%), which lifts official 12-month rates for July to December 2021. For 2021, shop prices are therefore shown at constant tax rates (Eurostat’s series, which stops in December 2025). For 2026 they are official figures.
+
+The two episodes are compared over the same months, February to October. In both years producer energy inflation was low or negative in February and high by October. In price levels the starts differ: in 2021 producer energy prices had already risen 18.7% from their low in May 2020; in 2026 they began rising in March.
+
+For January–June 2027 each yardstick has two parts.
+
+No new pressure. From the November 2026 price level, goods prices in shops rise each month by the average of the same month in 2024 and 2025, two years when goods inflation was at most 2.0%. The unusually large rises of February and April 2026 then drop out of the 12-month rate, and those of July and August stay in. This alone gives an average of 0.99%.
+The factory push. Add a slope times the rise in intermediate-goods inflation nine months earlier: from 1.11% (December 2025–February 2026, the months that map onto September–November 2026) to 5.89% (April–September 2026, which map onto January–June 2027). The slope is fitted over 2004–⁠2019 or over 2021–⁠2023, on goods prices at constant tax rates. Nine months gives the closest 2021–⁠23 fit of the lags whose months are all published.
+Findings
+
+The energy input was of similar size, though its make-up differed: oil products rose more in 2026, electricity and gas supply less (+78.3 and +44.1 points, against +62.9 and +56.5). At the stage nearest the shops, factory prices of consumer goods other than food rose +0.9 points against +1.9.
+
+The intermediate-goods gap holds whichever months are compared. Per point of rise in energy inflation, intermediate-goods inflation rose 0.13–⁠0.19 points in 2026 against 0.25–⁠0.39 in 2021. It narrows if energy is taken three months earlier (0.32 against 0.38), because measured from November to July energy inflation rose less in 2026. Either way, less has reached the factory.
+
+Months	2021	2026
+January–October	0.26	0.13
+February–September	0.36	0.14
+February–October	0.25	0.13
+March–October	0.26	0.17
+March–September	0.39	0.19
+February–October, energy three months earlier	0.38	0.32
+
+Rise in the 12-month rate of intermediate-goods producer prices per point of rise in that of energy producer prices. In price levels, February to October, energy rose 43.5% in 2021 and 36.5% in 2026, intermediate goods 12.4% and 5.6%.
+
+In 2021–23, goods prices in shops peaked 10 months after intermediate goods at the factory
+
+Euro area, 12-month inflation, per cent, January 2019 to November 2026 (producer prices to October 2026). Shop prices are official HICP figures, including tax changes.
+
+−10%
+0%
+10%
+20%
+30%
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+2026
+Nov 2026
+Intermediate goods
+7.5%
+Consumer goods, factory
+2.7%
+Goods in shops
+1.1%
+Source: Eurostat, producer prices in industry (sts_inppd_m) and HICP (prc_hicp_minr); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+
+In 2021–⁠23 goods inflation in shops followed the factory with a lag. Intermediate-goods inflation peaked at 24.3% in April 2022; goods inflation in shops peaked at 6.8% in February 2023, 10 months later. In October 2026 intermediate goods stood at 7.5%.
+
+At the 2021–23 pace goods inflation in shops would be above the test line in every month of January–June 2027; at the pre-2020 pace, below it
+
+Euro area, non-energy industrial goods, 12-month inflation, per cent: actual to November 2026, then two paths, each a no-new-pressure path (averaging 0.99%, in the data file) plus the factory push at one pace. Averages for January–June 2027: 1.18% and 2.10%; labels give June. Dashed line: the test, 1.6% on average.
+
+0.0%
+0.5%
+1.0%
+1.5%
+2.0%
+2.5%
+2025
+2026
+2027
+Jun 2027
+2021–23 pace
+2.3%
+Pre-2020 pace
+1.2%
+Actual
+1.1%
+Test line
+Source: Eurostat, HICP (prc_hicp_minr, prc_hicp_cind) and producer prices (sts_inppd_m); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+
+The two paces differ sixfold. Before 2020 each point of intermediate-goods inflation went with 0.039 of a point of goods inflation in shops nine months later, a weak link that explains 0.14 of the variation; in 2021–⁠23 with 0.231. On the 4.78-point rise, the pre-2020 pace lifts the no-pressure path by about a fifth of a point and the 2021–⁠23 pace by about one point.
+
+Lag (months)	Pre-2020 pace	2021–⁠23 pace
+8	1.18%	2.15%
+9	1.18%	2.10%
+10	1.16%	1.92%
+11	1.14%	1.77%
+12	1.12%	1.62%
+
+Average 12-month inflation of euro-area non-energy industrial goods in January–June 2027: no-new-pressure path plus each pace, by lag of intermediate-goods prices. The test uses nine months. Lags of six and seven months need factory prices not yet published.
+
+The argument
+
+At the factory the 2026 rise is half of 2021’s; that is a description. The forecast is about the next stage. If goods inflation averages below 1.6%, shops will have passed on less than about 0.13 of a point per point of intermediate-goods inflation: over three times the pre-2020 slope, but just over half the 2021–⁠23 one.
+
+The hypothesis here, which this page does not test, is that 2021–⁠23 was fast because energy kept rising for a year after its first eight months (producer energy inflation peaked at 106.9% in August 2022), other materials were dearer (in October 2021 metals in euros were 32.1% up on the year, against 19.4% in October 2026) and demand returned after the pandemic.
+
+The rival reading is that 2026 is 2021 again, only earlier in the story. A plain analogue, with no regression, scales the rise that actually followed in 2021: goods inflation in January–June 2022 beat its own no-pressure path by 0.20 of a point per point of intermediate-goods push. Applied to 2027 that gives 1.95%, above the line.
+
+Objections and replies
+
+“Shops now reprice faster.” This is the strongest objection. On half the factory push, goods inflation in shops rose more from February to October 2026 (+0.5 points) than in 2021 at constant tax rates (+0.2); the official 2021 figure, lifted by the German tax change, rose +1.0. The extra rises came in February, April, July and August. If they are faster repricing of energy costs, the test will catch it. The test does not separate faster repricing from other causes, such as the January 2026 change of classification or the euro’s fall (from 1.182 to 1.106 dollars between February and November).
+
+“The pre-2020 pace is just ‘no change’.” Nearly. Run from every month of 2006–⁠19, it forecasts six-month averages no better than the no-pressure path alone (root-mean-square error 0.27 points for both). So the test is a test against the 2021–⁠23 pace, as the claim says. It can catch that pace: run the same way from November 2021, the pre-2020 yardstick gave 1.8% for January–June 2022, and goods inflation averaged 3.5% (both at constant tax rates).
+
+“A fail could happen on noise.” Seldom. In 2006–⁠19 the outcome beat the pre-2020 yardstick by 0.42 points or more in 8 of 160 starting months, in 5 separate episodes. The slope was fitted over the same years.
+
+“The test depends on choices.” Partly. Of 30 versions (three factory-price measures, lags of eight to twelve months, two no-pressure paths), 15 separate the paces at 1.6%, all with intermediate-goods or energy prices. With factory prices of consumer goods both paces stay at or below 1.33%: at the last stage before the shops, little is coming either way.
+
+“Taxes could move the result.” The outcome is the official index. A change in VAT or excise on goods in a large member during the window would void the test.
+
+Limits
+The 2021–⁠23 slope is fitted to one episode in which everything rose together; its fit (0.97 of the variation) describes that episode and does not identify a cause.
+The no-pressure path depends on the months chosen: with 2025 alone it averages 0.9%; adding 2023, when goods inflation was still at least 2.47%, gives 1.6%.
+Import prices, tariffs and the yearly reweighting of the index each January are not modelled.
+Services, the largest part of core prices, depend more on wages than on energy; this page does not test them.
+Eurostat introduced a new classification of consumer spending in 2026, and the euro area gained Bulgaria, which the producer-price series do not include.
+Sources
+Eurostat, HICP monthly indices (prc_hicp_minr) and HICP at constant tax rates (prc_hicp_cind), euro area. Read 20 Dec 2026.
+Eurostat, producer prices in industry, domestic market, monthly (sts_inppd_m), euro area 20. Read 20 Dec 2026.
+IMF, Primary Commodity Prices (Brent crude, EU natural gas, metals and food indices). Read 20 Dec 2026.
+European Central Bank, euro reference exchange rate against the US dollar, monthly average (EXR). Read 20 Dec 2026.
+German Federal Government, questions and answers on the VAT reduction (dates and rates of the 2020 cut). Read 20 Dec 2026.
+Data and the script for every figure: data page, analysis/energy-spike-euro-prices/.
+Revision history
+20 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why did shop prices rise so much in 2022?
+How fast do factory prices reach the shops?
+Recently revised
+Are bond markets judging euro-area governments by their deficits?
+20 December, first published
+Is China now making what it used to import?
+20 December, imports net of re-imports, chemicals in tonnes, the share on four pairs of deflators, and a new forward test against investment and all imports
+BYD: the gross margin of its car business abroad has stayed above 27% since late 2024
+19 December, first published
+Data for this analysis
+Same months, 2021 and 2026, by stage
+6 stages, CSV
+Producer and shop inflation, monthly
+2019 to 2026, CSV
+All 11 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart, two bars per stage (2021 and 2026), of the change in the 12-month inflation rate from February to October for intermediate goods, consumer goods and food at the factory gate, and goods, processed food and services in shops. 2021: Intermediate goods, producer prices +13.7; Consumer goods other than food, producer prices +1.9; Food manufacturing, producer prices +5.4; Non-energy industrial goods, shop prices +0.2; Processed food, shop prices +0.6; Services, shop prices +0.1. 2026: Intermediate goods, producer prices +6.3; Consumer goods other than food, producer prices +0.9; Food manufacturing, producer prices +0.1; Non-energy industrial goods, shop prices +0.5; Processed food, shop prices −1.3; Services, shop prices 0.0.
+Line chart of 12-month inflation of intermediate goods and of consumer goods other than food at the factory gate, and of non-energy industrial goods in shops, in the euro area from 2019 to 2026. Intermediate goods: 1.5% in 2019-01, 7.5% in 2026-10; lowest −5.7% in 2024-01, highest 24.3% in 2022-04. Consumer goods, factory: 0.7% in 2019-01, 2.7% in 2026-10; lowest 0.5% in 2020-06 and 2020-08, highest 8.4% in 2022-12. Goods in shops: 0.3% in 2019-01, 1.1% in 2026-11; lowest −0.5% in 2020-12, highest 6.8% in 2023-02.
+Line chart of euro-area goods inflation in shops from January 2025 to November 2026, with paths for January to June 2027 at the 2021–23 and pre-2020 paces and a dashed test line. Actual: 0.5% in 2025-01, 1.1% in 2026-11; lowest 0.3% in 2025-12, highest 1.2% in 2026-08 and 2026-10. 2021–23 pace: 1.1% in 2026-11, 2.3% in 2027-06; lowest 1.1% in 2026-11, highest 2.3% in 2027-06. Pre-2020 pace: 1.1% in 2026-11, 1.2% in 2027-06; lowest 1.0% in 2027-05, highest 1.4% in 2026-12 and 2027-01. Dashed reference line at 1.6%: Test line.

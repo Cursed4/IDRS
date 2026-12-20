@@ -33,7 +33,7 @@ DATA = os.path.join(ROOT, "docs", "data", SLUG)
 
 HICP = ["TOTAL", "NRG", "ELC_GAS", "FUEL", "FOOD", "FOOD_P", "FOOD_NP", "IGD_NNRG", "SERV", "SERV_TRA",
         "TOT_X_NRG_FOOD", "CP0451", "CP0452", "CP0722", "CP0733", "CP074"]
-PPI = ["B-E36", "MIG_NRG", "MIG_ING", "MIG_CAG", "MIG_COG_X_FOOD", "MIG_NDCOG", "MIG_DCOG", "C10", "C19", "D35", "D351", "D352"]
+PPI = ["B-E36", "MIG_NRG", "MIG_ING", "MIG_CAG", "MIG_COG_X_FOOD", "MIG_NDCOG", "MIG_DCOG", "C10", "C19", "D35"]
 CT = ["CP00", "NRG", "IGD_NNRG", "SERV", "FOOD_P", "TOT_X_NRG_FOOD"]
 PCPS = ["POILBRE", "PNGASEU", "PFOOD", "PMETA"]
 
