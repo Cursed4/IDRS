@@ -1,0 +1,15 @@
+group,version,short,estimate_pp_per_pp,wild_bootstrap_95_low,wild_bootstrap_95_high,wild_bootstrap_p,countries,scale_pp,largest_drag_left_open_pp
+Exposure set in advance,"Exposure, 2016–25",Exposure,1.28,-0.18,2.44,0.07,18,2.88,0.5
+Exposure set in advance,Exposure + GDP,Exp. + GDP,1.39,-0.11,2.57,0.06,18,2.88,0.3
+Exposure set in advance,"Exposure, 11 grouped only","Exp., 11",1.25,-0.23,2.52,0.08,11,2.88,0.7
+Exposure set in advance,Exposure from 2011,Exp. 2011,1.26,-0.41,2.63,0.11,18,2.88,1.2
+Exposure set in advance,Exposure from 2021 Q3,Exp. 2021,0.65,-0.83,1.91,0.32,18,2.88,2.4
+Exposure set in advance,"Exposure, prices same year",Exp. same yr,1.81,-1.20,4.55,0.20,18,2.88,3.5
+Exposure set in advance,"Exposure from 2021 Q3, same year","Exp. 2021, same yr",1.42,-1.62,3.99,0.27,18,2.88,4.7
+Rate on existing loans,"Existing rate, 2016–25",Existing,0.69,-0.53,1.91,0.23,18,2.69,1.4
+Rate on existing loans,Existing + GDP,+ GDP,0.73,-0.55,1.98,0.22,18,2.69,1.5
+Rate on existing loans,Existing + lending,+ lending,0.76,-0.50,2.08,0.22,18,2.69,1.3
+Rate on existing loans,"Existing, 11 grouped only",11 grouped,0.95,-0.43,2.18,0.14,11,2.69,1.2
+Rate on existing loans,Existing from 2011,From 2011,0.18,-1.15,1.51,0.77,18,2.69,3.1
+Rate on existing loans,Existing from 2021 Q3,From 2021,0.31,-1.09,1.56,0.62,18,2.69,2.9
+Rate on existing loans,"Existing, no Baltic states",No Baltics,0.77,-0.98,3.24,0.39,15,2.69,2.6
