@@ -1,0 +1,260 @@
+Analysis  Bond markets
+
+Are bond markets judging euro-area governments by their deficits?
+
+Only weakly. Since spring 2024 the extra yield members pay over Germany has fallen and risen as a block, and how much each government is set to borrow explains little of who moved most. France is the exception.
+
+IDRS research, directed by Ege Ozat. Published 20 Dec 2026.
+
+France’s spread over Germany rose while the other members’ fell, then all rose together in the autumn of 2026
+
+Ten-year government bond yield less Germany’s, percentage points, monthly averages, January 2023 to November 2026. Median of the 17 members other than France and Italy (Germany and Bulgaria not included). Shaded: the three windows compared.
+
+Spring 2024
+Summer 2026
+Autumn
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+2023
+2024
+2025
+2026
+Nov 2026
+France
+1.52
+Italy
+1.20
+Median of other 17
+0.59
+Source: European Central Bank, long-term interest rates for convergence purposes (IRS); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+Claim
+
+Since spring 2024 the bond market has moved euro-area borrowing costs as a block and has barely re-ranked governments by their deficits, France aside. Over the year to October–November 2027, deficit forecasts will again explain less than a third of the differences between members.
+
+Evidence
+
+Spreads over Germany fell for 16 of 19 members from spring 2024 to summer 2026 (median −⁠45%) and rose for 16 in the autumn sell-off (median +31%). Forecast deficits explain 21% and 14% of the differences; 14% and 8% without France.
+
+Strongest objection
+
+A common swing is itself fiscal pricing: spreads already reflect each government’s finances.
+
+Reply: True of levels, so changes are measured in per cent of each spread. In 2009–⁠10 deficits explained 38% of a year’s changes; since 2024, at most 23%.
+
+What would disprove it
+
+Autumn 2026 deficit forecasts explain more than a third of members’ percentage spread changes from October–November 2026 to October–November 2027, with a slope above 10% a point of GDP. On actual deficits, 1 of the 18 years since 2008 did.
+
+The short answer
+
+Not much. Every euro-area government pays some extra yield over Germany to borrow for ten years. Between spring 2024 and summer 2026 that spread fell for 16 of the 19 members, by a median 45%. In the sell-off of autumn 2026 it rose for 16, by a median 31%. Members with big deficits mostly moved with the rest: of the 7 that the European Commission expects to borrow 4% of GDP a year or more in 2026–⁠28, 4 saw their spreads fall, by 29% to 45% against a median of 45%.
+
+The Commission’s deficit forecasts explain 21% of the differences between members in the first phase and 14% in the second. France carries much of even that. Its spread rose 54% in the first phase when the line fitted on the other members predicts −⁠24%, and since December 2025 France has at times paid more than Italy, for the first time in data back to 2007.
+
+Background
+
+The euro-area members share one central bank and one policy rate, so differences in their borrowing costs come from the market’s view of each government, from the size and liquidity of its bond market, and from the euro-wide appetite for risk. The question here is how much of the movement since 2024 reflects a judgement on public finances.
+
+Spring 2024 is the natural starting point: the European Central Bank cut its deposit rate for the first time on 12 June 2024 and made 8 cuts in all, from 4.00% to 2.00% by June 2025, before raising it to 2.50% in two steps in June and September 2026. Over the same span the ten-year yield of every member rose, by 0.25 (Croatia) to 1.91 points; Germany’s rose 0.92 points, more than all but 3 of the others. The rise sat at the long end: on the ECB’s curve for AAA-rated government bonds, the ten-year yield rose 0.89 points and the two-year 0.14.
+
+The ECB’s deposit rate is 1.50 points below spring 2024, yet the ten-year AAA yield is 0.89 points higher
+
+Per cent a year, monthly, January 2023 to November 2026. Deposit facility rate at the end of each month; two- and ten-year spot yields on the ECB’s curve for AAA-rated euro-area central-government bonds, monthly averages of business days.
+
+1.5%
+2.0%
+2.5%
+3.0%
+3.5%
+4.0%
+2023
+2024
+2025
+2026
+Nov 2026
+10-year AAA yield
+3.34%
+2-year AAA yield
+3.03%
+Deposit rate
+2.50%
+Source: European Central Bank, key interest rates (FM) and euro-area yield curves (YC); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+Data and method
+
+Ten-year yields are the ECB’s long-term interest rates for convergence purposes, monthly averages for each member, from January 2007 to November 2026. A member’s spread is its yield less Germany’s. Three windows are compared: spring 2024 (March–May, the three months before the first cut), summer 2026 (June–August, before the sell-off) and autumn 2026 (October–November, the latest months). Changes are in per cent of each member’s own spread, so that a market-wide move that scales every spread up or down by the same proportion counts as no re-ranking at all.
+
+The fiscal measures are the Commission’s Autumn 2026 forecast of each government’s deficit, averaged over 2026–⁠28 (AMECO, November 2026), and gross debt at the end of 2025 (Eurostat’s October 2026 notification). The forecasts stand in for what investors expected; the Commission’s earlier vintages could not be downloaded. The 19 members are those, other than Germany, that used the euro throughout 2024–⁠26; Bulgaria, a member since 2026, is left out. Each fit is a straight line across the 19 members, and its R² is the share of the differences between members that the line accounts for.
+
+Findings
+
+The lead chart shows the pattern: the median spread of the members other than France and Italy fell from 0.78 to 0.45 points and rose back to 0.58; Italy’s followed it down and up, while France’s rose throughout, from 0.50 to 0.77 and then 1.50 points. (The chart’s end labels are November’s monthly figures; the text uses window averages.)
+
+16 of 19 spreads fell from spring 2024 to summer 2026 (median −⁠45%) and 16 rose in the autumn (median +31%)
+
+Change in each member’s ten-year spread over Germany, per cent of the spread at the start: March–May 2024 to June–August 2026, and June–August 2026 to October–November 2026. Computed from the spreads in the table below. Sorted by the first change.
+
+Spring 2024 to summer 2026
+Summer to autumn 2026
+
+Netherlands
+−61%
+0%
+Ireland
+−59%
+−18%
+Slovenia
+−55%
++66%
+Austria
+−53%
++13%
+Luxembourg
+−50%
++23%
+Cyprus
+−48%
++32%
+Portugal
+−46%
++31%
+Estonia
+−45%
++31%
+Spain
+−45%
++38%
+Croatia
+−45%
+−52%
+Slovakia
+−45%
++32%
+Italy
+−42%
++56%
+Greece
+−33%
++38%
+Latvia
+−32%
++26%
+Finland
+−29%
++14%
+Malta
+−18%
++18%
+Belgium
+0%
++80%
+Lithuania
++48%
++71%
+France
++54%
++95%
+Source: European Central Bank, long-term interest rates for convergence purposes (IRS); IDRS calculations. Read 20 Dec 2026.
+Download the data (CSV)
+
+The bar chart gives each member’s two changes. In the first phase, three members broke from the pack: France (+54%), Lithuania (+48%) and Belgium (no change). All three are among the larger borrowers in the Commission’s forecast. But so are Estonia, Finland, Latvia and Slovakia, whose spreads fell by between 29% and 45%, while Greece, the most indebted member and forecast to run a surplus, fell by less than the median (−⁠33%).
+
+Measure	Change in spread	Slope	R², all 19	Without France	Without Baltic states
+Deficit forecast 2026–⁠28	Spring 2024 to summer 2026	+6.4	21%	14%	23%
+Deficit forecast 2026–⁠28	Summer to autumn 2026	+5.4	14%	8%	13%
+Debt 2025	Spring 2024 to summer 2026	+0.19	5%	0%	20%
+Debt 2025	Summer to autumn 2026	+0.41	19%	12%	33%
+
+Straight-line fits across members. Change in each member’s spread over Germany, per cent, on the measure shown. Slope: percentage points of change per point of GDP. The Baltic states’ ten-year markets are small, so they are also left out in turn. Full results, with standard errors: data file table_fits.csv.
+
+In the autumn sell-off the tilt was towards debt rather than deficits: Italy’s spread rose +56%, Belgium’s +80% and France’s +95%, and debt explains 19% of the differences (33% without the Baltic states). Even here, the members moved together more than apart: 16 of 19 spreads rose, and only Croatia, Ireland, Netherlands did not.
+
+Member	Spring 2024	Summer 2026	Autumn 2026	Deficit forecast	Debt 2025
+Belgium	0.56	0.56	1.01	5.5	108.1
+France	0.50	0.77	1.50	5.5	115.7
+Slovakia	1.19	0.66	0.87	4.9	60.5
+Finland	0.49	0.35	0.40	4.3	88.4
+Lithuania	0.44	0.65	1.11	4.3	39.3
+Latvia	1.00	0.68	0.86	4.2	46.2
+Estonia	1.18	0.65	0.85	4.0	24.0
+Slovenia	0.78	0.35	0.58	3.9	65.1
+Austria	0.51	0.24	0.27	3.7	80.7
+Italy	1.36	0.79	1.23	3.2	136.7
+Croatia	0.91	0.50	0.24	2.9	55.7
+Malta	1.03	0.84	0.99	2.8	46.3
+Spain	0.82	0.45	0.62	2.4	100.5
+Netherlands	0.28	0.11	0.11	2.3	44.7
+Luxembourg	0.44	0.22	0.27	1.3	26.0
+Portugal	0.67	0.36	0.47	0.1	89.2
+Greece	1.03	0.69	0.95	−⁠0.6	145.4
+Ireland	0.41	0.17	0.14	−⁠1.1	34.8
+Cyprus	0.84	0.44	0.58	−⁠3.1	52.3
+
+Spreads over Germany, percentage points, average of each window’s monthly figures. Deficit forecast: European Commission, Autumn 2026, average of 2026–⁠28, per cent of GDP. Debt: Eurostat, end-2025, per cent of GDP. Sorted by the deficit forecast.
+
+The argument
+
+What the data show: since spring 2024 the euro-area spreads have moved mostly as one, and the differences between members line up only loosely with what the Commission expects them to borrow. Two-thirds or more of the differences are left unexplained in every fit in the table, and without France the deficit forecasts never explain more than 14%.
+
+The hypothesis here is that, outside a crisis, euro-area spreads are driven by one euro-wide appetite for sovereign risk, applied to a ranking of governments that changes slowly, and that new fiscal information moves a member only when it is large and persistent and the market doubts it will be corrected. France, with a forecast deficit of 5.5% and debt of 115.7% of GDP, is the case where it did. This is an inference from the pattern, not something the data prove: why France and not Belgium, with almost the same figures, is not answered here.
+
+The main rival is that the market does price fiscal news, and the forecasts used here are a poor measure of it. That rival predicts a clear slope on any reasonable fiscal measure; the slope on forecast deficits is positive but weak (t 2.1 in the first phase, 1.6 without France), and on debt it is weaker still in the first phase (R² 5%, 20% without the Baltic states).
+
+The record since 2008 shows what re-ranking looks like. For each year from October–November to October–November, the script fits percentage spread changes on that year’s actual deficits. Only one year, 2009–⁠10, when the debt crisis began, shows a fit with an R² above a third and a slope above 10% a point (38%, 28% a point). In the latest year, October–November 2025 to October–November 2026, the R² was 1%.
+
+Objections and replies
+
+Spreads are measured against Germany, whose own borrowing plans moved its yield. Germany’s forecast deficit for 2026–⁠28 is 4.3% of GDP and its yield rose more than most. Measured instead against the median member’s change in yield, with Germany included, each point of forecast deficit came with 6.4 basis points more on the ten-year yield from spring 2024 to autumn 2026 (t 1.9, R² 16%) and 3.7 without France (t 1.3, R² 9%). The answer does not depend on the benchmark.
+
+Nineteen members are too few to find a modest effect. Partly true: a slope of a few per cent a point could exist and be missed. The claim is about size, not existence: whatever the true slope, the differences it would explain are small next to the common moves.
+
+The forecasts were made after the moves. The Commission’s November 2026 forecasts include the cost of higher yields, which pushes forecast deficits up most where yields rose most. That would make the fit look stronger, not weaker.
+
+The test uses forecasts, the record uses actual deficits. Yes; the Commission’s older forecasts could not be downloaded. Actual deficits are what forecasts aim at, so the record shows how often re-ranking of this size occurred, not exactly how the test would have scored.
+
+Limits
+
+Percentage changes are noisy where spreads are small: the Netherlands’ spread fell from 0.28 to 0.11 points, which is −⁠61%. The fits weight every member equally, whatever the size of its debt. Nothing here measures political events, ratings or the ECB’s purchases and backstop, any of which could lie behind France’s premium or the common moves. The windows are averages of monthly yields, so moves within a month are not seen.
+
+Sources
+European Central Bank, Data Portal: long-term interest rates for convergence purposes (IRS), euro-area yield curve for AAA-rated government bonds (YC), deposit facility rate (FM). Read 20 December 2026.
+Eurostat, government deficit and debt (gov_10dd_edpt1), October 2026 notification. Read 20 December 2026.
+European Commission, AMECO database, Autumn 2026 vintage (net lending under the excessive deficit procedure, UBLGE; gross debt, UDGG). Read 20 December 2026.
+European Central Bank, Which countries use the euro (Bulgaria from 2026). Read 20 December 2026.
+Data and the script for every figure: data page, analysis/euro-yields-and-deficits/.
+Revision history
+20 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why does France now pay more than Italy to borrow?
+Did euro-area yields rise while the ECB cut?
+Recently revised
+Is China now making what it used to import?
+20 December, imports net of re-imports, chemicals in tonnes, the share on four pairs of deflators, and a new forward test against investment and all imports
+BYD: the gross margin of its car business abroad has stayed above 27% since late 2024
+19 December, first published
+Have the first US jobs figures started running too high?
+19 December, first published
+Data for this analysis
+Spreads, deficits and debt by member
+19 members, CSV
+Spreads over Germany, monthly
+2023 to 2026, CSV
+All 12 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of the ten-year spreads over Germany of France, Italy and the median of the other 17 euro-area members, monthly, January 2023 to November 2026. France: 0.50 in 2023-01, 1.52 in 2026-11; lowest 0.47 in 2024-03, highest 1.52 in 2026-11. Italy: 2.05 in 2023-01, 1.20 in 2026-11; lowest 0.64 in 2026-02, highest 2.06 in 2023-10. Median of other 17: 1.01 in 2023-01, 0.59 in 2026-11; lowest 0.35 in 2025-12, highest 1.05 in 2023-03.
+Line chart of the ECB deposit facility rate and the two- and ten-year AAA euro-area government bond yields, monthly, January 2023 to November 2026. 10-year AAA yield: 2.27% in 2023-01, 3.34% in 2026-11; lowest 2.20% in 2023-12, highest 3.49% in 2026-09. Deposit rate: 2.00% in 2023-01, 2.50% in 2026-11; lowest 2.00% in 13 periods, the first 2023-01 and the last 2026-05, highest 4.00% in 9 periods from 2023-09 to 2024-05. 2-year AAA yield: 2.46% in 2023-01, 3.03% in 2026-11; lowest 1.78% in 2025-04, highest 3.11% in 2023-09.
+Bar chart of the percentage change in the ten-year spread over Germany of 19 euro-area members, in two phases: spring 2024 to summer 2026, and summer to autumn 2026. Spring 2024 to summer 2026: Netherlands −61%; Ireland −59%; Slovenia −55%; Austria −53%; Luxembourg −50%; Cyprus −48%; Portugal −46%; Estonia −45%; Spain −45%; Croatia −45%; Slovakia −45%; Italy −42%; Greece −33%; Latvia −32%; Finland −29%; Malta −18%; Belgium 0%; Lithuania +48%; France +54%. Summer to autumn 2026: Netherlands 0%; Ireland −18%; Slovenia +66%; Austria +13%; Luxembourg +23%; Cyprus +32%; Portugal +31%; Estonia +31%; Spain +38%; Croatia −52%; Slovakia +32%; Italy +56%; Greece +38%; Latvia +26%; Finland +14%; Malta +18%; Belgium +80%; Lithuania +71%; France +95%.
