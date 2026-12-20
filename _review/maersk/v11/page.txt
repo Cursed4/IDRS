@@ -1,0 +1,328 @@
+Company deep dive  Shipping
+
+Maersk: the freight rate still sets the profit, and the ports hold it up
+
+Maersk calls itself an integrated logistics company, but its profit still rises and falls with what it charges to carry a container. The forecast here, and it is a close call: the 2026 surge fades as congested ports clear and ships return to the Suez route, and by the end of 2027 Maersk’s ocean profit per container is back under $450.
+
+IDRS research, directed by Ege Ozat. Published 18 Dec 2026, revised 20 Dec.
+
+Maersk’s ocean profit per container rose above the line in two earlier disruptions and was back under it no more than a year after each peak
+
+Ocean operating profit (EBIT) per loaded forty-foot container (FFE), US dollars, each quarter from Q1 2020 to Q3 2026. Dashed: the forecast’s line, $400 before 2026 and $450 from 2026, when longer ship lives cut depreciation by about $53 a container on average. The test reads Q4 2027. Shaded: the two earlier spells at or above the line.
+
+Covid congestion
+peak$2,896
+Red Sea detour
+peak$893
+−$1,000
+$0
+$1,000
+$2,000
+$3,000
+2020
+2021
+2022
+2023
+2024
+2025
+Q3 2026
+Profit per container
+$769
+The line
+$450
+Source: A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026 (Ocean: loaded volumes, EBIT); profit per container computed here. Fetched 18 Dec 2026, workbooks again 20 Dec.
+Download the data (CSV)
+Claim
+
+The 2026 surge will fade as congestion clears and ships return to Suez: in Q4 2027 Maersk’s ocean profit per container will be under $450.
+
+Evidence
+
+No new detour: Maersk’s fuel per TEU of fleet capacity was −⁠8.3% on the year in Q3 2026 (2024: +4.1% to +16.8%). A statistical rule projects $265 fitted from 2023, $451 to $867 from 2020–⁠22.
+
+Strongest objection
+
+Contract rates lag spot: the SCFI rose 130% on the year in Q3 2026, Maersk’s average 46%; route mix closes 19 of the 84 points. Five quarters in, the Covid surge was still at $2,755.
+
+Reply: That came with booming cargo (Maersk’s volumes +15.1% on the year in Q2 2021; −⁠0.8% in Q3 2026). Early warning: a first-half 2027 rate above $3,287.
+
+What would disprove it
+
+Ocean profit per container of $450 or more in Q4 2027. A pass with volumes down on the year, or the rate above about $2,687, counts for nothing.
+
+What it sells and to whom
+
+A.P. Møller - Mærsk, based in Copenhagen, carries containers by sea, runs container terminals and sells logistics on land and in the air. Its customers are the companies whose goods fill the boxes; its annual report names fashion, industrial manufacturing and agriculture among the industries that rely on them. It reports three businesses:
+
+Ocean: container shipping. In 2025 it carried 12.9 million loaded forty-foot containers (FFE, the industry’s unit; a TEU is half of one) on an operated fleet of about 4.6 million TEU. Its main East–West routes run under the Gemini Cooperation with Hapag-Lloyd, launched in 2025. It sells on contracts and at spot rates.
+Logistics & Services: booking air and sea freight for customers, warehousing and distribution, and trucking and rail to and from ports. Since April 2026 Maersk reports it in three parts: Forwarding, Solutions and Landside.
+Terminals: APM Terminals, which runs container ports for Maersk’s ships and for other lines.
+
+Vincent Clerc is chief executive, according to the 2025 annual report.
+
+How it makes money
+
+Ocean brings most of the revenue; the ports bring a large part of the profit.
+
+In 2025, a weak year for Ocean, Terminals made 45% of Maersk’s segment profit from 10% of revenue; logistics 19% from 27%
+
+Share of the three segments’ combined revenue ($55.4bn, before eliminations) and of their combined operating profit (EBIT, $3.9bn; the group’s $3.5bn is after eliminations and unallocated costs), fiscal year 2025, per cent. Terminals’ share of the three segments’ profit, 2021 to 2025: 6% in 2021, 3% in 2022, 27% in 2023, 20% in 2024, 45% in 2025.
+
+Share of revenue
+Share of operating profit
+
+0%
+20%
+40%
+60%
+80%
+63%
+36%
+Ocean
+27%
+19%
+Logistics & Services
+10%
+45%
+Terminals
+Source: A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026 (segment revenue and EBIT; 2025 shares from the sum of the four quarters of 2025 in the Q1 2025 to Q3 2026 workbook, 2021–24 shares from the newest workbook for each year); shares computed here. Fetched 18 Dec 2026, workbooks again 20 Dec.
+Download the data (CSV)
+
+Ocean brought 63% of the three businesses’ 2025 revenue (before eliminations) and 36% of their operating profit (EBIT, earnings before interest and tax). It earns the freight rate, what customers pay to move a container, against the cost of ships, fuel and port handling. Its EBIT margin in 2025 was 4.0%.
+
+Logistics is the centre of Maersk’s strategy. Its revenue rose 54% from 2021 to 2025 and its operating profit 17%, while the capital invested in it grew from $3.1bn to $11.8bn (end 2021 to end 2025), much of it in 2022, when, its 2022 annual report says, the purchases of Pilot, Senator and LF Logistics closed. Its margin in 2025 was 4.8%, and its profit fell 45% from 2022 to 2023, when freight rates collapsed.
+
+Terminals is steadier than Ocean, though not steady: a margin of 32.7% in 2025 and operating profit up 49% since 2021 (40% without the $108m reversal described below), but a loss in the first quarter of 2022, when Maersk took the charges for leaving Russia, including its Russian port holdings. Its profit includes Maersk’s share of ports it owns jointly ($440m in 2025) and, in 2025, a $108m reversal of an earlier write-down of port concessions (against a $46m impairment elsewhere), which Maersk sets aside when it compares 2026 with 2025. About 37% of its 2025 container moves were for Maersk’s own ships.
+
+On the capital each business uses, 2025 operating profit was about 20% of average invested capital in Terminals, 6% in Logistics and 4% in Ocean (before tax; average of the end-2024 and end-2025 figures), against pre-tax discount rates of 9.3% for Logistics and 9.8% for Ocean in Maersk’s 2025 impairment tests.
+
+Five years of financials
+$ billion	2021	2022	2023	2024	2025
+Revenue	61.8	81.5	51.1	55.5	54.0
+EBITDA	24.0	36.8	9.6	12.1	9.5
+Operating profit (EBIT)	19.7	30.9	3.9	6.5	3.5
+Profit for the year	18.0	29.3	3.9	6.2	2.9
+Operating cash flow	22.0	34.5	9.6	11.4	9.8
+CAPEX	−⁠3.0	−⁠4.2	−⁠3.6	−⁠4.2	−⁠4.8
+Lease repayments	−⁠2.3	−⁠3.1	−⁠3.2	−⁠3.1	−⁠3.5
+Free cash flow	16.5	27.1	4.0	5.1	2.2
+Net debt, year end	−⁠1.5	−⁠12.6	−⁠4.7	−⁠7.4	−⁠2.9
+EBIT margin	31.9%	37.9%	7.6%	11.7%	6.5%
+
+US dollars, fiscal years ending 31 December, IFRS, from the five-year summary of Maersk’s 2025 annual report. Margins are computed from the billions shown. Free cash flow is Maersk’s own measure, which also counts asset sales, dividends received, financial payments and interest on leases: in 2025 it was $2.2bn, against $1.5bn for operating cash flow less CAPEX and lease repayments. Net debt includes lease liabilities; a negative figure means more cash than debt.
+
+The Covid years made the record: operating profit of $19.7bn in 2021 and $30.9bn in 2022, when congested ports tied up ships and rates soared. It fell to $3.9bn in 2023, rose to $6.5bn in 2024, when ships began sailing around Africa instead of through the Red Sea, and fell to $3.5bn in 2025.
+
+$ billion	9M 2025	9M 2026
+Revenue	40.7	46.8
+Operating profit (EBIT)	3.4	5.2
+Operating cash flow	7.2	7.7
+Free cash flow	1.2	2.1
+Net debt, 30 September	−⁠2.6	−⁠3.2
+
+First nine months of each year, from Maersk’s interim report for the third quarter of 2026.
+
+2026 shows how fast the result turns, and how poorly even the company saw it coming. Its guidance for underlying operating profit was −⁠⁠$1.5bn to $1.0bn in February (assuming the Red Sea would reopen gradually), $2.0bn to $4.0bn on 29 June, $4.5bn to $6.5bn on 13 August and $8.0bn to $8.5bn on 5 November, after the Strait of Hormuz closed and typhoons and congestion slowed ports in East Asia. The last range leaves $2.8bn to $3.3bn for the fourth quarter, against $3.2bn in the third. About $700m of 2026’s profit comes from an accounting change: ships are now written off over 25 years, not 20.
+
+The balance sheet is strong. At 30 September 2026 Maersk had $3.2bn more cash than debt, or $15.8bn before $12.6bn of lease liabilities, and investment-grade ratings (Baa1 from Moody’s, BBB+ from S&P). Of its 754 ships, 416 were chartered and 338 owned.
+
+Its 2025 impairment test found that Ocean’s estimated value exceeded its book value by $1.1bn, down from $4.1bn, and that a discount rate 0.2 points higher would erase the gap.
+
+Maersk’s own measure of return on invested capital after tax was 5.7% for 2025 and 8.5% for the twelve months to September 2026. It paid a $1.1bn dividend in March (its policy is to pay out 30% to 50% of the underlying net result) and had bought back $841m of a planned $1bn of shares. It guides to free cash flow above $3.0bn for 2026 and capital spending of $10bn to $11bn over 2026–⁠27, $5.0bn to $5.5bn a year against $4.8bn in 2025, when operating cash flow was $9.8bn: spending at that pace would take more than half of 2025’s operating cash flow. It has ordered 26 ships of 18,600 TEU each for delivery in 2029–⁠30.
+
+Position against competitors
+
+Container lines sell a near-identical service, and the freight rate is set across the industry. ZIM, an Israeli line listed in New York, publishes its average rate each quarter.
+
+ZIM’s freight rate rose and fell with Maersk’s, with wider swings, and peaked earlier in 2022
+
+Average freight rate, index, Q1 2021 = 100, each quarter to Q3 2026. Maersk: loaded freight rate per FFE (Ocean segment). ZIM: average freight rate per TEU. Year-on-year changes correlate at 0.90 over 19 quarters; the changes overlap, so this shows a common market more than anything particular to Maersk.
+
+50
+100
+150
+200
+2021
+2022
+2023
+2024
+2025
+2026
+Q3 2026
+ZIM
+129
+Maersk
+123
+Source: A.P. Moller - Maersk, quarterly-figures workbooks; ZIM Integrated Shipping Services, quarterly results press releases Q1 2021 to Q3 2026 (highlights table). Indices computed here. Fetched 18 Dec 2026 (Maersk’s workbooks again 20 Dec).
+Download the data (CSV)
+
+ZIM’s swings were wider: from the first quarter of 2021 its index rose to 200 and fell to 57, against 190 and 72 for Maersk, and in 2022 it peaked two quarters earlier (Q1 2022 against Q3 2022); in 2024 both peaked in Q3. A larger share of cargo on contracts that follow spot with a delay would produce that lag. The two measures differ (ZIM’s is per TEU and covers different routes), so compare direction and timing, not levels. Hapag-Lloyd, Maersk’s Gemini partner, is not covered: its reports could not be fetched; nor are other forwarders’ or port operators’ margins, which would be the fair comparison for Maersk’s other two businesses.
+
+Maersk argues that higher reliability, achieved at lower cost, creates significant value for customers: it says Gemini’s schedule reliability averaged above 90% in 2025 once fully phased in, and that congestion hurt reliability across the industry in the third quarter of 2026.
+
+What could break it
+Too many ships. Maersk’s market reviews put growth in the world container fleet at 4% in 2022, 8% in 2023, 10% in 2024 and 7.2% in 2025, and 5.1% in the year to September 2026, against container demand it expects to grow about 4% in 2026.
+Routes reopening. Detours absorb ships and their end releases them. Maersk had begun a partial return to the Suez Canal by the third quarter of 2026.
+The rate itself. Maersk’s 2025 report puts the effect on 2026 operating profit of $100 per FFE on the freight rate at $1.3bn, of 100,000 FFE of volume at $0.01bn, and of $100 a tonne on fuel, after surcharges, at $0.3bn. In November, with nine months already reported, it put the same effects on the full year at $0.3bn, $0.02bn and, for $100 per tonne of fuel-oil equivalent, $0.1bn.
+A logistics arm that does not grow into a buffer. At a 4.8% margin, logistics earned $0.7bn in 2025.
+The view
+
+Ocean decides the year; logistics and terminals decide how bad a bad year is.
+
+Ocean’s quarterly profit swung by billions; logistics and terminals together stayed between $110m and $789m
+
+Operating profit (EBIT), US$ million a quarter, Q1 2020 to Q3 2026. Logistics and terminals: the Logistics & Services and Terminals segments added together. Their low (Q1 2022) includes Terminals’ exit from Russia; their high (Q3 2025) a reversal of an earlier write-down. In 2020 Terminals includes towage, as Maersk then reported it.
+
+−$2,000m
+$0m
+$2,000m
+$4,000m
+$6,000m
+$8,000m
+$10,000m
+2020
+2021
+2022
+2023
+2024
+2025
+Q3 2026
+Ocean
+$2,591m
+Logistics and terminals
+$752m
+Source: A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026, segment EBIT (newest workbook for each quarter). Fetched 18 Dec 2026, workbooks again 20 Dec.
+Download the data (CSV)
+
+The integrator strategy has changed Maersk’s revenue more than its profit. Ocean’s quarterly operating profit ranged from a loss of $920m (Q4 2023) to $8,734m (Q3 2022). In the 5 quarters when Ocean lost money, the group still made an operating profit in 4. That floor comes mostly from the ports, though over a third of their work is for Maersk’s own ships, so part of Terminals’ profit is set by what Ocean pays them.
+
+Logistics has not yet earned its keep on the whole build-out: from 2021 to 2025 its operating profit rose $106m while the capital invested in it rose $8.7bn, a return of about 1.2% on the added capital, against the 9.3% pre-tax discount rate Maersk uses for the business. 2021 was a boom year for forwarding; from the 2023 trough, profit rose $283m on $1.0bn more capital. Its operating profit is also after amortising what it paid for the companies it bought: $172m in 2024, the last year the workbooks show it.
+
+The rate sets Ocean’s profit, mostly by arithmetic: profit is the rate less costs, and costs move less. Since 2023 each extra dollar of loaded freight rate has come with about 0.77 dollars more profit per container (0.93 over the whole record since 2020, before any adjustment), and Ocean has broken even at a loaded rate near $2,166 (a straight-line fit over 15 quarters, with 2026’s quarters put back on the depreciation basis of earlier years; the root-mean-square miss is $130, the largest $220).
+
+Congestion also pays through Ocean’s other revenue, including its hubs: $556 per loaded container in Q3 2026 against $409 a year earlier and $654 in 2022. Maersk’s own sensitivities for 2026, as published in February, point the same way: scaled to 2025’s average rate and volume, 1% on the rate is worth about $0.29bn a year, 1% more volume about $0.013bn.
+
+Hypothesis: high profits come from disruptions that take ships out of use across the market (congested ports in 2021–⁠22, the Red Sea detour in 2024, and in 2026 port congestion and typhoons in East Asia with the Strait of Hormuz closed), and fade once the ships are released (congestion clears, routes reopen) or new ships arrive. Maersk reported utilisation of 96% in the third quarter of 2026, with loaded volumes −⁠0.8% on the year while its rate rose 46%.
+
+What Maersk’s own fleet figures can and cannot show about 2026:
+
+Fuel per TEU of Maersk’s fleet capacity jumped in the Red Sea detour; in 2026 it fell, so no new detour
+
+Change on the same quarter a year earlier, per cent, Q1 2021 to Q3 2026. Fuel per TEU of capacity: tonnes of fuel burned over Maersk’s average fleet capacity (fuel-oil-equivalent tonnes for 2026 against 2025, plain tonnes before). Fleet capacity: average capacity in TEU. Fuel is in fuel-oil-equivalent tonnes from 2026 (2025 restated), so the 2026 changes compare like with like. Shaded: 2022 and 2024, the years compared in the text.
+
+2022
+2024: Red Sea detour
+−20%
+−10%
+0%
+10%
+20%
+2021
+2022
+2023
+2024
+2025
+Q3 2026
+Fleet capacity
++2.2%
+Fuel per TEU of capacity
+−8.3%
+Source: A.P. Moller - Maersk, quarterly-figures workbooks Q1 2020 to Q3 2026 (Ocean: average fleet capacity, bunker consumption); ratios and changes computed here. Fetched 20 Dec 2026.
+Download the data (CSV)
+
+A detour shows in Maersk’s own figures as more fuel burned for each unit of fleet capacity, since its ships sail further and faster to keep schedules: in the four quarters of 2024, with ships sailing around Africa, fuel per TEU of capacity was +4.1% to +16.8% on a year earlier. The 2026 surge has no such mark: −⁠8.0%, −⁠6.0% and −⁠8.3% in its first three quarters, and in Q3 2026 the level (0.534 tonnes per TEU) was −⁠10.4% below Q3 2023 (0.596), before the detour, a gap larger than the 1% to 2% difference between the two fuel units.
+
+Maersk puts part of its lower fuel use down to its partial return to the Suez Canal. So 2026 is not a second detour.
+
+That is all this measure can say. It fell on the year in 15 of 23 quarters since 2021: in 2022 (−⁠5.9% to −⁠9.6%), when ships queued at congested ports, and in 2025 (−⁠8.3% to −⁠11.1%), a year with no change of route, when Maersk rebuilt its network around Gemini and took newer ships. Slower sailing lowers it too, though its yearly changes show no relation with the change in the fuel price (correlation −⁠0.06).
+
+Fleet capacity per loaded container is no better guide: it is capacity over volume, and volume moves far more, so its yearly changes mostly mirror cargo (correlation −⁠0.92 with volume growth).
+
+Its other costs did rise: in the third quarter network costs other than fuel were up 12%, which Maersk puts down to the Strait of Hormuz and higher canal fees on the Suez route, and container handling 9.3%, which it puts down to congestion at terminals. At the end of September 1.2% of its fleet (14 ships) was idle.
+
+What the forecast needs is for ships to be released: ports to clear and the move back to Suez to finish. The world fleet’s growth (5.1% in the year to September 2026, against container demand growth of 2% to 4% in that quarter in Maersk’s market review) is background: it was already there while rates rose. The risk is a congestion spell like 2021–⁠22, which on the record can last longer than a detour.
+
+The record
+
+Every quarter at or above the line, and where it stood four and five quarters later:
+
+At or above $400	$ per container	Four quarters on	Five quarters on
+Q1 2021	$838	$2,353	$2,755
+Q2 2021	$1,072	$2,755	$2,896
+Q3 2021	$1,636	$2,896	$1,716
+Q4 2021	$1,945	$1,716	$723
+Q1 2022	$2,353	$723	$415
+Q2 2022	$2,755	$415	−⁠$9
+Q3 2022 (peak)	$2,896	−⁠$9	−⁠$296
+Q4 2022	$1,716	−⁠$296	−⁠$55
+Q1 2023	$723	−⁠$55	$152
+Q2 2023	$415	$152	$893
+Q3 2024 (peak)	$893	$167	−⁠$45
+Q4 2024	$511	−⁠$45	−⁠$113
+
+Ocean operating profit (EBIT) per loaded FFE, US dollars, from Maersk’s quarterly workbooks, all on the depreciation basis used before 2026 (Q1 2026, the last five-quarter cell, is put back on it). Q3 2026, at or above its $450 line, is left out: its fourth quarter on has not been reported. Two quarters after the Red Sea peak (Q1 2025, under the line, so not a row) profit per container was $253. The rows overlap and come from two spells only.
+
+From each peak on, all 6 quarters were back under the line four quarters later; before a peak, 0 of 6. But a peak is only known afterwards. Counting five quarters from the start of each surge, as Q4 2027 is from Q3 2026, the Covid surge was still at $2,755 and the Red Sea surge at −⁠$45: one of two. Two quarters after each peak, the Covid surge stood at $723 and the Red Sea surge at $253.
+
+A purely statistical rule, each quarter predicted from the one before (on the earlier depreciation basis), projects anything from $212 to $814 five quarters on, depending on the start year of the fit: under $400 when fitted from 2023 or later, right at it ($398) from 2022. On the test’s depreciation basis (adding the $53), that is $265 fitted from 2023 and $451 to $867 fitted from 2020–⁠22, against the $450 line. Maersk’s rate in Q3 2026 ($3,287) was close to its Red Sea peak ($3,236), and ZIM’s equal to its own ($2,480); but Maersk’s rate was at similar levels in Q2 and Q3 2021, on the way up to the Covid peak, so the level alone says little about where in a spell 2026 stands.
+
+Rival explanations, against the same data
+Contract lag. Maersk sells on contracts as well as at spot rates. In Q3 2026, according to Maersk’s interim report, the SCFI spot index for exports from Shanghai was up 130% on the year and Maersk’s average rate 46%; route mix explains under a quarter of that gap: Maersk’s East–West rate, the closest to the SCFI’s routes, rose from $2,204 to $3,631, about 65%, which closes 19 of the 84 points (23%) and leaves 65 for contract lag and other route differences. ZIM’s average rate peaked two quarters before Maersk’s in 2022, the pattern a lag would leave. Contracts signed in early 2027 at squeezed prices would keep profit per container high through 2027.
+Demand. Maersk says its higher rates were driven by demand as well as tighter capacity, and with utilisation at 96% a small rise in demand can move rates a long way; Maersk’s own volumes (−⁠0.8% on the year) cannot tell the two apart. Its market review put world container demand growth in Q3 2026 below the fleet’s, so ships were scarce because disruption tied them up: Maersk names the Strait of Hormuz, typhoons and congestion in East Asia. Not ruled out, but the market figures favour a squeeze on usable capacity.
+Fuel. Fuel is passed on through surcharges. From Q1 to Q3 2026 the loaded rate rose $1,206 per container and fuel cost per loaded container $202, about 17% of the rise. A profit measure takes fuel out.
+Fleet growth slowing. Both earlier fades came as the world fleet grew fast (8% in 2023, 10% in 2024, 7.2% in 2025). In the year to September 2026 it grew 5.1%, only a little faster than the demand Maersk expects for 2026; its 2025 report says more deliveries are scheduled over the next five years. If they come slowly, the fade could be slower than before.
+A lasting premium for reliability. Gemini ran through 2025, when profit per container was $107 (Ocean’s 2025 operating profit over its loaded containers), under the line in every quarter.
+Rising costs instead of falling rates. Ships chartered at 2026 prices could push profit under the line with rates still high; the rate reading catches that. Long charters are leases, so their cost sits in depreciation and in lease interest, which falls below operating profit ($728m paid in 2025). Maersk’s own unit cost at fixed fuel prices was $2,437 a container in Q3 2026, 4.8% more than a year earlier.
+
+What this does not show: two earlier spells are a small record, and each ended for its own reasons. The share of Maersk’s cargo on contracts is not in its quarterly figures. Each quarter is taken from Maersk’s newest workbook that contains it, so restated figures replace first reports; 2020 comes from a workbook on the segment layout of that time.
+
+The test
+The reading. Maersk’s figures for the fourth quarter of 2027, due in early February 2028, must show Ocean’s operating profit per loaded container under $450, leaving out any impairment, reversal of impairment or gain or loss on selling ships that Maersk reports for Ocean that quarter. A reading of $450 or more disproves the forecast.
+What a pass is worth. A pass alone cannot separate this hypothesis from plain reversion to the median (the statistical rule under “The record” predicts one when fitted from 2023 or later) or from a weak fourth quarter. So the mechanism is scored too, by rules set now: a pass counts as support only if Maersk’s reports by then say port congestion has eased or more of its services have gone back to the Suez route; a pass with neither counts as reversion, not support. A fail with both refutes the mechanism; a fail with neither refutes only the timing.
+How a pass is scored. A pass counts only if Maersk’s loaded volumes in Q4 2027 are not down on a year earlier (a demand slump would also cut profit) and its loaded rate is under about $2,687, the rate at which the fit above (on the earlier depreciation basis) reaches $400, the line on that basis (a rise in costs would also cut profit; fitted from other start years, $2,490 to $2,740).
+The line. $400 is about the median quarter of 2020–⁠25 ($403). From 2026 ships are written off over 25 years instead of 20, which added about $53 a container on average in 2026’s first nine months, so the line becomes $450; every quarter before 2026 is judged against $400. The after-peak pattern, every quarter back under the line within four quarters of the peak, holds for any line from $200 to $850 (tried in steps of $50, up to the lower of the two peaks).
+A weak pass. At Ocean’s 9.8% pre-tax discount rate on its average 2025 invested capital ($31.7bn), a return just covering the cost of capital is roughly $240 a container, about $290 on the depreciation basis the test reads. A reading between that and $450 passes, but weakly: Ocean would still earn more than its cost of capital.
+Why that quarter. Maersk’s full-year guidance, less its first nine months, implies $2,771m to $3,271m of group underlying operating profit in the fourth quarter of 2026, against $3,249m in the third. From the third quarter to the fourth, that profit changed by +20% in 2020, +16% in 2021, −⁠47% in 2022, from $450m to a loss of $520m in 2023, −⁠37% in 2024, −⁠81% in 2025, against −⁠15% to +1% implied for 2026. Fourth quarters level with or above the third came in 2020 and 2021, before the Covid peak, so this does not show that the peak has come. Fourth quarters are usually weaker, which helps a pass.
+Other readings. The third quarter of 2027 (November 2027) is four quarters on and not seasonally weak: the same line applies. So does the average of the second half of 2027 (Q3 and Q4 together), which takes out one quarter’s seasonality. A loaded rate in the first half of 2027 above Q3 2026’s $3,287 would point to contracts locking in the squeeze, the most likely way the test fails.
+Sources
+A.P. Moller - Maersk, quarterly-figures workbooks, Q1 2020 to Q4 2021, Q1 2021 to Q4 2022, Q1 2022 to Q4 2023, Q1 2023 to Q4 2024, Q1 2024 to Q4 2025 and Q1 2025 to Q3 2026 (income statement, segment revenue and EBIT, Ocean operating metrics).
+A.P. Moller - Maersk, Annual Report 2025 (five-year summary, page 7; strategy and the Gemini network, pages 8 to 12; dividend policy, page 41; market environment, page 15; guidance and sensitivities, page 25; impairment tests, page 139; letter from the Chair and the CEO); Annual Reports 2022, 2023 and 2024 (market environment: fleet growth; 2022: leaving Russia and the Logistics acquisitions). The 2025 report also describes the Red Sea as closed throughout 2025 and gives the impairment tests (page 139).
+A.P. Moller - Maersk, Interim Report Q3 2026, 5 November 2026 (summary figures, guidance, balance sheet, market environment, newbuilds, share buy-back; notes, page 24: the cut in depreciation), and Q3 2026 financial presentation (page 6: surcharges on contracts and spot rates).
+ZIM Integrated Shipping Services, quarterly results press releases, Q1 2021 to Q3 2026 (carried volume and average freight rate).
+
+Every file, with page references and the date fetched, is on the data page. All documents were fetched on 18 December 2026; the quarterly workbooks were fetched again on 20 December 2026 and had not changed.
+
+Revision history
+18 December 2026: first published, under the owner’s eight-round review rule (version 6, average 7.90 from five AI reviewers).
+20 December 2026: revised. New: what Maersk’s own fleet figures show about the 2026 surge (fuel per TEU of capacity, capacity per loaded container), with a chart and a data file; the forecast now rests on world fleet growth against demand, with the statistical benchmark in the argument strip; the record table gains a five-quarter column, all on one depreciation basis; the test adds the second-half 2027 average and excludes gains on ship sales; the dividend policy and the Logistics amortisation are added. The workbooks were fetched again on 20 December 2026 (unchanged).
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+What drives Maersk’s profit?
+How much do logistics and terminals earn for Maersk?
+Recently revised
+Has the 2026 energy spike spread to other euro-area prices?
+20 December, first published
+Are bond markets judging euro-area governments by their deficits?
+20 December, first published
+Is China now making what it used to import?
+20 December, imports net of re-imports, chemicals in tonnes, the share on four pairs of deflators, and a new forward test against investment and all imports
+Data for this company
+Maersk quarterly figures, every line of the summary sheet
+Q1 2020 to Q3 2026, CSV
+Profit per container and the forecast’s line
+quarterly, 2020 to 2026, CSV
+All 10 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of Maersk’s ocean operating profit per loaded container, quarterly from 2020 to the third quarter of 2026, with a dashed line at 400 dollars before 2026 and 450 dollars from 2026. Profit per container was at or above the line from Q1 2021 to Q2 2023, peaking at $2,896 in Q3 2022 and falling to −$9 four quarters later; and in Q3 and Q4 2024, peaking at $893 and falling to $253 two quarters later. It was $769 in Q3 2026. Profit per container: $114 in 2020-Q1, $769 in 2026-Q3; lowest −$296 in 2023-Q4, highest $2,896 in 2022-Q3. The line: $400 in 2020-Q1, $450 in 2026-Q3; lowest $400 in 24 periods from 2020-Q1 to 2025-Q4, highest $450 in 2026-Q1, 2026-Q2 and 2026-Q3.
+Bar chart comparing each segment’s share of Maersk’s 2025 revenue and operating profit: Ocean 63 and 36 per cent, Logistics and Services 27 and 19 per cent, Terminals 10 and 45 per cent. Share of revenue: Ocean 63%; Logistics & Services 27%; Terminals 10%. Share of operating profit: Ocean 36%; Logistics & Services 19%; Terminals 45%.
+Line chart of Maersk’s and ZIM’s average freight rates as indices with the first quarter of 2021 at 100. Both peak in 2022 (ZIM 200, Maersk 190), fall to their lows in Q4 2023 (ZIM 57, Maersk 72), rise in 2024 and again in 2026 (third quarter: ZIM 129, Maersk 123). Maersk: 100 in 2021-Q1, 123 in 2026-Q3; lowest 72 in 2023-Q4, highest 190 in 2022-Q3. ZIM: 100 in 2021-Q1, 129 in 2026-Q3; lowest 57 in 2023-Q4, highest 200 in 2022-Q1.
+Line chart of Maersk’s quarterly operating profit in Ocean and in logistics and terminals together, 2020 to 2026. Ocean swings from a loss of 920 million dollars in Q4 2023 to a profit of 8,734 million in Q3 2022; logistics and terminals together stay between 110 and 789 million. Ocean: $348m in 2020-Q1, $2,591m in 2026-Q3; lowest −$920m in 2023-Q4, highest $8,734m in 2022-Q3. Logistics and terminals: $226m in 2020-Q1, $752m in 2026-Q3; lowest $110m in 2022-Q1, highest $789m in 2025-Q3.
+Line chart of the change on a year earlier in fuel burned per TEU of Maersk’s fleet capacity and in its fleet capacity, quarterly from 2021 to the third quarter of 2026. Fuel per TEU of capacity rose +4.1 to +16.8 per cent in the quarters of 2024 and fell −5.9 to −9.6 per cent in those of 2022, −8.3 to −11.1 per cent in 2025, and −8.0, −6.0 and −8.3 per cent in the first three quarters of 2026. Fleet capacity grew +2.2 per cent in the year to Q3 2026. Fuel per TEU of capacity: +9.8% in 2021-Q1, −8.3% in 2026-Q3; lowest −11.1% in 2025-Q2, highest +16.8% in 2024-Q1. Fleet capacity: −1.4% in 2021-Q1, +2.2% in 2026-Q3; lowest −3.4% in 2023-Q2, highest +7.1% in 2025-Q2.
