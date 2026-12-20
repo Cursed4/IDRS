@@ -4,7 +4,9 @@ Sources (all fetched by this script; nothing typed by hand):
   1. HKEXnews title search (www1.hkexnews.hk/search/titleSearchServlet.do), stock id 190371 (01810 XIAOMI-W):
      the list of every document filed from 1 January 2021.
   2. The PDFs it lists: every quarterly and annual results announcement (Q1 2021 to Q3 2026), annual reports
-     FY2021 to FY2025 and the 2026 interim report.
+     FY2020 to FY2025 and interim reports 2021 to 2026.
+  3. Xiaomi's monthly return for November 2026 (shares in issue), HKEX daily quotations for 18 December 2026, and
+     Samsung Electronics' quarterly earnings presentations 2024 Q1 to 2026 Q3 (samsung.com investor relations).
 Usage:  python3 analysis/xiaomi/fetch.py [--offline]   # PDFs and text cached in analysis/xiaomi/_cache/ (not committed)
 Writes docs/data/xiaomi/raw_hkex_documents_all.csv and raw_documents_used.csv. analyse.py parses the cached text.
 """
@@ -72,7 +74,22 @@ def pick(rows):
     return want
 
 
+EXTRA = {  # documents outside Xiaomi's quarterly and annual reports
+    "mr_2026-11.pdf": BASE + "/listedco/listconews/sehk/2026/1204/2026120401850.pdf",  # monthly return, November 2026
+    "quote_2026-12-18.htm": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm",  # HKEX daily quotations
+}
+for _y in (2024, 2025, 2026):  # Samsung Electronics quarterly earnings presentations
+    for _q in (1, 2, 3, 4):
+        if (_y, _q) <= (2026, 3):
+            EXTRA["samsung_%d_%dQ.pdf" % (_y, _q)] = ("https://images.samsung.com/is/content/samsung/assets/global/ir/docs/"
+                                                    "%d_%dQ_conference_eng.pdf" % (_y, _q))
+
+
 def main():
+    for name, url in EXTRA.items():
+        p = get(url, name)
+        if p.endswith(".pdf") and not os.path.exists(p[:-4] + ".txt"):
+            subprocess.run(["pdftotext", "-layout", p, p[:-4] + ".txt"], check=True)
     rows = doc_list()
     with open(os.path.join(OUT, "raw_hkex_documents_all.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, ["date", "title", "link"]); w.writeheader(); w.writerows(rows)

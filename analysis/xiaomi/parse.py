@@ -137,7 +137,7 @@ def reasons():
                 continue
             flat = " ".join(section(open(f, encoding="utf-8", errors="replace").read(), q, y).split())
             m = re.search(r"The gross profit margin (?:from|of) our smartphones (?:segment )?(increased|decreased|remained)"
-                          r"(.{0,400}?)(?:\. [A-Z(]|\.$)", flat)
+                          r"(.{0,900}?)(?:\.(?= [A-Z(])|\.$)", flat)
             rows.append({"quarter": "%d-%s" % (y, q), "direction": m.group(1) if m else "",
                          "company_statement": (m.group(1) + m.group(2)) if m else "(no sentence on the smartphone margin in this section)",
                          "source": "ra_%d-%s, year-over-year section" % (y, q)})
@@ -162,6 +162,8 @@ def inventories():
                  "inventory_writedown_rmb_k": first_num(r"Provision for impairment of inventories\s+" + n, t),
                  "inventory_writedown_period": {"Q1": "three months", "Q2": "three months", "Q3": "three months",
                                                 "Q4": "full year"}[q],
+                 "inventory_writedown_9m_rmb_k": (first_num(r"Provision for impairment of inventories\s+[0-9,]+\s+[0-9,]+\s+" + n, t)
+                                                  if q == "Q3" else ""),
                  "source": "ra_%d-%s, balance sheet and inventory note" % (y, q)}
             rows.append(r)
     return rows
@@ -290,6 +292,11 @@ def ev_operating():
         v = float(m.group(2)) * (-1 if m.group(1) == "loss" else 1)
         rows.append({"quarter": "%d-%s" % (y, q), "operating_income_rmb_bn_as_stated": v,
                      "source": "ra_%d-%s, text (rounded to RMB 0.1bn by the company)" % (y, q)})
+    flat = " ".join(open(os.path.join(CACHE, "ra_2025-Q4.txt"), encoding="utf-8", errors="replace").read().split())
+    m = re.search(r"In 2025, our smart EV, AI and other new initiatives segment achieved positive income from "
+                  r"operations[0-9]* for the first time, of RMB([0-9.]+) billion", flat)
+    rows.append({"quarter": "FY2025", "operating_income_rmb_bn_as_stated": float(m.group(1)),
+                 "source": "ra_2025-Q4, text, full year as stated"})
     return rows
 
 
@@ -308,6 +315,32 @@ def market_statements():
             rows.append({"quarter": "%d-%s" % (y, q), "xiaomi_share_pct_as_stated": m.group(1) if m else "",
                          "market_change_yoy_pct_as_stated": ("-" + n.group(1)) if n else "",
                          "source": "ra_%d-%s, business review (company citing Omdia)" % (y, q)})
+    return rows
+
+
+def cash_and_debt():
+    """Operating cash flow (the quarter, from the management discussion's cash-flow table; year to date, from the
+    condensed statement of cash flows, RMB thousand), and cash resources and total borrowings at the quarter-end as
+    the company states them in words (rounded to RMB 0.1bn). Q1 2025 to Q3 2026."""
+    rows = []
+    for y in (2025, 2026):
+        for q in ["Q1", "Q2", "Q3", "Q4"]:
+            fp = os.path.join(CACHE, "ra_%d-%s.txt" % (y, q))
+            if not os.path.exists(fp):
+                continue
+            t = open(fp, encoding="utf-8", errors="replace").read()
+            flat = " ".join(t.split())
+            lab = r"\n\s*Net cash (?:\(used in\)/generated from|generated from/\(used in\)|generated from|used in) operating activities"
+            qm = re.search(lab + r"\(1\)\s+(%s)" % NUM, t)
+            ytd = re.findall(lab + r"\s+(\(?[0-9]{1,3}(?:,[0-9]{3}){2,}\)?)\s", t)
+            cr = re.search(r"cash resources[0-9]* of RMB([0-9.]+) billion as of", flat)
+            bo = re.search(r"total borrowings of RMB([0-9.]+) billion", flat)
+            rows.append({"quarter": "%d-%s" % (y, q),
+                         "operating_cash_flow_quarter_rmb_m": num(qm.group(1)) if qm else "",
+                         "operating_cash_flow_year_to_date_rmb_k": num(ytd[0]) if ytd else "",
+                         "cash_resources_rmb_bn_as_stated": cr.group(1) if cr else "",
+                         "total_borrowings_rmb_bn_as_stated": bo.group(1) if bo else "",
+                         "source": "ra_%d-%s: cash-flow table and statement; text on cash resources and borrowings" % (y, q)})
     return rows
 
 
@@ -330,6 +363,7 @@ def main2():
     write("raw_market_value.csv", market())
     write("raw_new_initiatives_operating.csv", ev_operating())
     write("raw_market_share_statements.csv", market_statements())
+    write("raw_cash_and_debt.csv", cash_and_debt())
 
 
 if __name__ == "__main__":

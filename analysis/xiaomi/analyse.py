@@ -98,7 +98,7 @@ for y in (2025, 2026):
     put("n9_ship_%d" % y, f(n["ship"], 1)); put("n9_gpp_%d" % y, f(n["gpp"], 0)); put("n9_cpp_%d" % y, f(n["cpp"], 0))
     put("n9_rpp_%d" % y, f(n["rpp"], 0)); put("n9_gm_%d" % y, f(n["gm"], 1))
 a, b = nine[2025], nine[2026]
-put("n9_ship_chg", f(100 * (b["ship"] - a["ship"]) / a["ship"], 1))
+put("n9_ship_chg", f(100 * (b["ship"] - a["ship"]) / a["ship"], 1)); put("n9_ship_chg_abs", f(abs(100 * (b["ship"] - a["ship"]) / a["ship"]), 1))
 put("n9_rpp_chg_rmb", f(b["rpp"] - a["rpp"], 0)); put("n9_cpp_chg_rmb", f(b["cpp"] - a["cpp"], 0))
 put("n9_gpp_chg_rmb", f(b["gpp"] - a["gpp"], 0, plus=True))
 put("n9_rpp_chg", f(100 * (b["rpp"] - a["rpp"]) / a["rpp"], 1)); put("n9_cpp_chg", f(100 * (b["cpp"] - a["cpp"]) / a["cpp"], 1))
@@ -135,6 +135,37 @@ put("pairs_n", str(len(pairs))); put("pairs_below", str(len(below))); put("pairs
 put("pairs_below_list", ", ".join("%s–%s" % (QS(p[0]), QS(p[1])) for p in below))
 wcsv("table_two_quarter_record.csv", ["first_quarter", "second_quarter", "gross_profit_per_phone_rmb"],
      [[p[0], p[1], "%.0f" % p[2]] for p in pairs])
+# last four quarters' margins against every quarter from Q1 2023 to Q3 2025
+last4 = ["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]
+lo4, hi4 = min(phone[q]["gm"] for q in last4), max(phone[q]["gm"] for q in last4)
+before = [phone[q]["gm"] for q in QS_ALL if "2023-Q1" <= q <= "2025-Q3"]
+assert hi4 < min(before), (hi4, min(before))
+put("gm_last4_lo", f(lo4, 1)); put("gm_last4_hi", f(hi4, 1)); put("gm_2023_2025_min", f(min(before), 1))
+# the margin test: phone gross margin over two neighbouring quarters (total gross profit over total revenue)
+M_HOLD, M_FAIL = full[2025]["gm"], nine[2025]["gm"]  # 10.9 (FY2025) and 11.7 (9M 2025)
+put("mt_hold", f(M_HOLD, 1)); put("mt_fail", f(M_FAIL, 1))
+mp = []
+for i in range(len(QS_ALL) - 1):
+    qa, qb = QS_ALL[i], QS_ALL[i + 1]
+    g = agg([qa, qb]); mp.append((qa, qb, g["gm"], g["gpp"]))
+wcsv("table_two_quarter_record.csv", ["first_quarter", "second_quarter", "gross_margin_pct", "gross_profit_per_phone_rmb"],
+     [[p[0], p[1], "%.1f" % p[2], "%.0f" % p[3]] for p in mp])
+lowm = [p for p in mp if p[2] < M_HOLD]; highm = [p for p in mp if p[2] >= M_FAIL]; midm = [p for p in mp if M_HOLD <= p[2] < M_FAIL]
+put("mp_n", str(len(mp))); put("mp_low", str(len(lowm))); put("mp_high", str(len(highm))); put("mp_mid", str(len(midm)))
+assert sum(1 for p in lowm if p[0] < "2024") == 5 and all(p[0] >= "2025-Q3" for p in lowm if p[0] >= "2024"), lowm
+put("mp_low_list", ", ".join("%s–%s" % (QS(p[0]), QS(p[1])) for p in lowm))
+for qa, qb in [("2024-Q4", "2025-Q1"), ("2025-Q4", "2026-Q1"), ("2025-Q2", "2025-Q3"), ("2026-Q2", "2026-Q3")]:
+    g = agg([qa, qb]); put("pm_%s_%s" % (KEY(qa), KEY(qb)), f(g["gm"], 1))
+# gross margin needed to return per-phone profit to 2025's level at 2026's revenue per phone
+put("gm_at_2025_gpp", f(100 * a["gpp"] / b["rpp"], 1))
+put("gpp_at_2025_gm", f(a["gm"] / 100 * b["rpp"], 0))
+# revenue x margin decomposition of the fall in phone gross profit (displayed bn figures)
+R25, R26 = r(a["rev"] / 1000, 1), r(b["rev"] / 1000, 1); G25, G26 = r(a["gp"] / 1000, 1), r(b["gp"] / 1000, 1)
+mpart = G26 - G25 / R25 * R26; rpart = G25 / R25 * (R26 - R25)
+put("dec_margin_part", f(abs(mpart), 1)); put("dec_revenue_part", f(abs(rpart), 1))
+assert abs(mpart + rpart - (G26 - G25)) < 1e-9
+# shipments lost: the market's fall (as Xiaomi reports it, citing Omdia) against share
+# (filled after the market statements are read below)
 # Q4 2025 + Q1 2026: the latest Q4-plus-Q1 pair, the test's window a year earlier
 g = agg(["2025-Q4", "2026-Q1"]); put("pair_q425_q126", f(g["gpp"], 0))
 g = agg(["2024-Q4", "2025-Q1"]); put("pair_q424_q125", f(g["gpp"], 0))
@@ -148,7 +179,7 @@ for k in ["smartphones", "iot", "internet", "ev_segment", "other"]:
     for y in (2025, 2026):
         qs = ["%d-Q%d" % (y, i) for i in (1, 2, 3)]
         rev = r(sum(L[q][k][0] for q in qs), 1); cost = r(sum(L[q][k][1] for q in qs), 1)
-        vals[y] = (r(rev / 1000, 1), r((rev - cost) / 1000, 1), r(100 * (rev - cost) / rev, 1))
+        vals[y] = (r(rev / 1000, 1), r((rev - cost) / 1000, 1), r(100 * (rev - cost) / rev, 1), rev)
     gpl[k] = vals
     rows.append([names[k], "%.1f" % vals[2025][1], "%.1f" % vals[2026][1], "%.1f" % (vals[2026][1] - vals[2025][1]),
                  "%.1f" % vals[2025][0], "%.1f" % vals[2026][0], "%.1f" % vals[2025][2], "%.1f" % vals[2026][2]])
@@ -160,7 +191,8 @@ for k, short in [("smartphones", "ph"), ("iot", "iot"), ("internet", "int"), ("e
     put("gp9_%s_chg" % short, f(v[2026][1] - v[2025][1], 1, plus=True))
     put("gp9_%s_chg_abs" % short, f(abs(v[2026][1] - v[2025][1]), 1))
     put("rev9_%s_2025" % short, f(v[2025][0], 1)); put("rev9_%s_2026" % short, f(v[2026][0], 1))
-    put("rev9_%s_chg" % short, f(100 * (v[2026][0] - v[2025][0]) / v[2025][0], 1, plus=True))
+    put("rev9_%s_chg" % short, f(100 * (v[2026][3] - v[2025][3]) / v[2025][3], 1, plus=True))  # unrounded millions
+    put("rev9_%s_chg_abs" % short, f(abs(100 * (v[2026][3] - v[2025][3]) / v[2025][3]), 1))
     put("gm9_%s_2025" % short, f(v[2025][2], 1)); put("gm9_%s_2026" % short, f(v[2026][2], 1))
 tot_chg = sum(r(gpl[k][2026][1] - gpl[k][2025][1], 1) for k in gpl)
 put("gp9_total_chg", f(tot_chg, 1, plus=True))
@@ -169,9 +201,16 @@ put("gp9_total_2025", f(sum(gpl[k][2025][1] for k in gpl), 1)); put("gp9_total_2
 ms = {row["quarter"]: row for row in rcsv("raw_market_share_statements.csv")}
 put("share_2025q3", ms["2025-Q3"]["xiaomi_share_pct_as_stated"]); put("share_2026q3", ms["2026-Q3"]["xiaomi_share_pct_as_stated"])
 put("mkt_chg_2026q3", ms["2026-Q3"]["market_change_yoy_pct_as_stated"].lstrip("-")); put("mkt_chg_2026q2", ms["2026-Q2"]["market_change_yoy_pct_as_stated"].lstrip("-"))
+lost_m, lost_s = 0.0, 0.0
 for q in ["2026-Q2", "2026-Q3"]:
     qa = "%d-%s" % (int(q[:4]) - 1, q[5:])
-    put("ship_chg_" + KEY(q), f(100 * (phone[q]["ship"] - phone[qa]["ship"]) / phone[qa]["ship"], 1))
+    put("ship_chg_" + KEY(q), f(abs(100 * (phone[q]["ship"] - phone[qa]["ship"]) / phone[qa]["ship"]), 1))
+    mk = float(ms[q]["market_change_yoy_pct_as_stated"]) / 100
+    at_share = r(phone[qa]["ship"] * (1 + mk), 1)  # shipments had Xiaomi moved with the market
+    lost = r(phone[qa]["ship"] - phone[q]["ship"], 1); mkt = r(phone[qa]["ship"] - at_share, 1)
+    put("atshare_" + KEY(q), f(at_share, 1)); put("lost_" + KEY(q), f(lost, 1)); put("lostmkt_" + KEY(q), f(mkt, 1))
+    lost_m += mkt; lost_s += lost
+put("lost_q2q3", f(lost_s, 1)); put("lostmkt_q2q3", f(lost_m, 1)); put("lostmkt_share_pct", f(100 * r(lost_m, 1) / r(lost_s, 1), 0))
 
 # ---------------------------------------------------------------- stated reasons (table of the company's own words)
 reasons = {row["quarter"]: row for row in rcsv("raw_margin_statements.csv")}
@@ -196,9 +235,15 @@ put("rm_prev_max", f(rm_hist[0], 1)); put("rm_prev_max_d", rm_hist[1])
 # raw materials against a quarter of phone and IoT cost of sales (Q3 2026)
 c = r((L["2026-Q3"]["smartphones"][1] + L["2026-Q3"]["iot"][1]) / 1000, 1)
 put("cost_ph_iot_q326", f(c, 1)); put("rm_over_cost_q326", f(float(I["2026-09-30"][2]) / c, 2))
+cg = r(L["2026-Q3"]["total"][1] / 1000, 1)
+put("cost_group_q326", f(cg, 1)); put("rm_over_group_cost_q326", f(float(I["2026-09-30"][2]) / cg, 1))
+put("rm_202512_over_cost_q425", f(float(I["2025-12-31"][2]) / r(L["2025-Q4"]["total"][1] / 1000, 1), 2))
+put("cost_group_q425", f(r(L["2025-Q4"]["total"][1] / 1000, 1), 1))
 seg = {row["date"]: row for row in inv}
 put("wd_2026q3", f(float(seg["2026-09-30"]["inventory_writedown_rmb_k"]) / 1e6, 2))
 put("wd_2025q3", f(float(seg["2025-09-30"]["inventory_writedown_rmb_k"]) / 1e6, 2))
+w26, w25 = r(float(seg["2026-09-30"]["inventory_writedown_9m_rmb_k"]) / 1e6, 2), r(float(seg["2025-09-30"]["inventory_writedown_9m_rmb_k"]) / 1e6, 2)
+put("wd_9m2026", f(w26, 2)); put("wd_9m2025", f(w25, 2)); put("wd_9m_chg", f(100 * (w26 - w25) / w25, 0))
 put("inv_seg_201225", f(float(seg["2025-12-31"]["smartphone_aiot_segment_rmb_k"]) / 1e6, 1))
 put("inv_seg_202609", f(float(seg["2026-09-30"]["smartphone_aiot_segment_rmb_k"]) / 1e6, 1))
 
@@ -218,7 +263,8 @@ for q in memq:
     for rep in ["Japan", "United States"]:
         d = mq[rep].get(q)
         vals.append("%.2f" % r(d[0] / d[1], 2) if d and d[2] == 3 else "")
-    rows.append([q, QS(q)] + vals)
+    if any(vals):
+        rows.append([q, QS(q)] + vals)
 wcsv("chart_memory_unit_values.csv", ["quarter", "label", "japan_usd_per_unit", "us_usd_per_unit"], rows)
 MU = {row[0]: row for row in rows}
 for rep, col, short in [("Japan", 2, "jp"), ("United States", 3, "us")]:
@@ -278,15 +324,31 @@ for y in range(2021, 2026):
     fv = r(float(ann["FY%d" % y]["fair_value_gains"]) / 1000, 1)
     put("fv_fy%d" % y, f(fv, 1))
 put("fv_share_fy2025", f(100 * float(V["fv_fy2025"]) / float(T5["FY2025"][4]), 0))
-put("adj_chg_9m", f(100 * (float(T5["9M2026"][7]) - float(T5["9M2025"][7])) / float(T5["9M2025"][7]), 1))
+put("adj_chg_9m", f(abs(100 * (float(ann["9M2026"]["adjusted_net_profit"]) - float(ann["9M2025"]["adjusted_net_profit"]))
+                     / float(ann["9M2025"]["adjusted_net_profit"])), 1))  # from the unrounded millions, as Xiaomi reports it
 put("rev_chg_9m", f(100 * (float(T5["9M2026"][1]) - float(T5["9M2025"][1])) / float(T5["9M2025"][1]), 1))
 put("gp_chg_9m_bn", f(float(T5["9M2026"][2]) - float(T5["9M2025"][2]), 1))
 assert abs((float(T5["9M2026"][2]) - float(T5["9M2025"][2])) - tot_chg) < 0.25, (tot_chg,)
 
+# ---------------------------------------------------------------- cash and debt, 2025-26
+cd = {row["quarter"]: row for row in rcsv("raw_cash_and_debt.csv")}
+put("ocf_9m2026", f(float(cd["2026-Q3"]["operating_cash_flow_year_to_date_rmb_k"]) / 1e6, 1))
+put("ocf_9m2025", f(float(cd["2025-Q3"]["operating_cash_flow_year_to_date_rmb_k"]) / 1e6, 1))
+put("ocf_q32026", f(float(cd["2026-Q3"]["operating_cash_flow_quarter_rmb_m"]) / 1000, 1))
+for q in ["2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]:
+    put("cashres_" + KEY(q), cd[q]["cash_resources_rmb_bn_as_stated"]); put("debt_" + KEY(q), cd[q]["total_borrowings_rmb_bn_as_stated"])
+put("cashres_chg_9m", f(float(cd["2026-Q3"]["cash_resources_rmb_bn_as_stated"]) - float(cd["2025-Q4"]["cash_resources_rmb_bn_as_stated"]), 1))
+put("debt_chg_9m", f(float(cd["2026-Q3"]["total_borrowings_rmb_bn_as_stated"]) - float(cd["2025-Q4"]["total_borrowings_rmb_bn_as_stated"]), 1, plus=True))
+put("ocf_9m2026_abs", f(abs(float(cd["2026-Q3"]["operating_cash_flow_year_to_date_rmb_k"]) / 1e6), 1))
+put("ocf_q32026_abs", f(abs(float(cd["2026-Q3"]["operating_cash_flow_quarter_rmb_m"]) / 1000), 1))
+put("inv_chg_q3", f(float(I["2026-09-30"][4]) - float(I["2026-06-30"][4]), 1))
+put("ocf_q3_over_cash_pct", f(100 * abs(float(cd["2026-Q3"]["operating_cash_flow_quarter_rmb_m"]) / 1000) / float(cd["2026-Q3"]["cash_resources_rmb_bn_as_stated"]), 0))
+put("inv_chg_9m", f(float(I["2026-09-30"][4]) - float(I["2025-12-31"][4]), 1))
+
 # ---------------------------------------------------------------- the car business
 evop = {row["quarter"]: float(row["operating_income_rmb_bn_as_stated"]) for row in rcsv("raw_new_initiatives_operating.csv")}
 rows = []
-for q in [q for q in QS_ALL if "ev_segment" in L[q] and L[q]["ev_segment"][0] > 0]:
+for q in [q for q in QS_ALL if "ev_segment" in L[q] and L[q]["ev_segment"][0] > 0 and q >= "2025-Q1"]:
     rev, cost = L[q]["ev_segment"]
     dl = U[q].get("deliveries") or ""
     rows.append([q, QS(q), "%.1f" % r(rev / 1000, 1), "%.1f" % r(100 * (rev - cost) / rev, 1), dl,
@@ -306,7 +368,7 @@ dlfy25 = dl25 + int(U["2025-Q4"]["deliveries"]); put("dl_fy2025", "{:,}".format(
 put("dl_target_2026", "550,000"); put("dl_needed_q4", "{:,}".format(550000 - dl26))
 put("dl_best_q", "{:,}".format(max(int(U[q]["deliveries"]) for q in U if U[q].get("deliveries"))))
 put("dl_needed_mult", f((550000 - dl26) / max(int(U[q]["deliveries"]) for q in U if U[q].get("deliveries")), 1))
-put("evop_9m2026", f(sum(evop["2026-Q%d" % i] for i in (1, 2, 3)), 1)); put("evop_fy2025q", f(sum(evop["2025-Q%d" % i] for i in (1, 2, 3, 4)), 1))
+put("evop_9m2026", f(abs(sum(evop["2026-Q%d" % i] for i in (1, 2, 3))), 1)); put("evop_fy2025", f(evop["FY2025"], 1))
 evasp = {q: int(U[q]["ev_asp_rmb"]) for q in U if U[q].get("ev_asp_rmb")}
 put("evasp_2025q3", "{:,}".format(evasp["2025-Q3"])); put("evasp_2026q2", "{:,}".format(evasp["2026-Q2"]))
 
@@ -357,7 +419,7 @@ company = {
 assert sum(m["pct"] for m in company["mix"]) == 100, company["mix"]
 for m in company["mix"]:
     put("mix25_" + m["name"].split(",")[0].replace(" ", ""), str(m["pct"]))
-put("fy2025_rev_chg", f(100 * (rev25 - rev24) / rev24, 1, plus=True))
+put("fy2025_rev_chg", f(100 * (rev25 - rev24) / rev24, 1, plus=True)); put("fy2025_rev_chg_abs", f(100 * (rev25 - rev24) / rev24, 1))
 
 json.dump(V, open(os.path.join(CONTENT, "values.json"), "w"), indent=1, ensure_ascii=False, sort_keys=True)
 json.dump(company, open(os.path.join(CONTENT, "company.json"), "w"), indent=1, ensure_ascii=False)

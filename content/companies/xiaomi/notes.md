@@ -4,7 +4,7 @@ Started run 64 (20 December 2026). Slug `xiaomi`, HKEX 01810, filings from HKEXn
 
 ## How to rebuild
 `python3 analysis/xiaomi/fetch.py && python3 analysis/xiaomi/fetch_memory.py && python3 analysis/xiaomi/parse.py && python3 analysis/xiaomi/analyse.py`
-(fetch: about 2 minutes; fetch_memory: about 40 minutes, UN Comtrade's preview API answers 429 when called fast, one period per call; parse and analyse: seconds). Samsung decks, the November 2026 monthly return and the HKEX quotation page for 18 Dec 2026 were downloaded by hand into `_cache/` in run 64 with curl (URLs in docs/data/xiaomi/SOURCES.md); **next run: fold those downloads into fetch.py** so a fresh clone can rebuild.
+(fetch: about 2 minutes; fetch_memory: about 40 minutes, UN Comtrade's preview API answers 429 when called fast, one period per call; parse and analyse: seconds). fetch.py also downloads the Samsung decks, the November 2026 monthly return and the HKEX quotation page.
 `docs/data/xiaomi/` is not committed until publication; the data of each reviewed version are in `_review/xiaomi/v<N>/data/`.
 
 ## Claim (v1)
@@ -20,5 +20,4 @@ Xiaomi is passing 2026's dearer components on to buyers rather than defending vo
 - Fair-value gains 48% of operating profit in 9M 2026.
 
 ## Open issues / next steps
-- Fold the hand downloads into fetch.py (above).
 - Possible additions: shipments by region (Xiaomi gives mainland China ASP comments only); Q4 2026 results due about March 2027 (test half 1).

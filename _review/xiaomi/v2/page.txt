@@ -1,0 +1,323 @@
+Company deep dive  Phones
+
+Xiaomi: dearer phones have not kept up with dearer memory
+
+As memory chips grew dearer in 2026, Xiaomi sold fewer, more expensive phones. That held its gross profit on each phone, but its phone margin fell to levels last seen in 2022. The next two quarters show whether its prices are catching up.
+
+IDRS research, directed by Ege Ozat. Published 20 Dec 2026.
+
+Xiaomi’s phone gross margin has been 8.3–10.1% in the last four quarters, lower than in any quarter from 2023 to mid-2025
+
+Smartphone revenue less smartphone cost of sales, per cent of smartphone revenue, each quarter, Q1 2021 to Q3 2026. Dashed lines: 10.9% (Xiaomi’s 2025 margin) and 11.7% (January–September 2025), the test’s lines, which apply to Q4 2026 and Q1 2027 combined.
+
+8%
+10%
+12%
+14%
+16%
+18%
+2021
+2022
+2023
+2024
+2025
+2026
+Q3 2026
+Phone gross margin
+9.2%
+11.7%: disproved
+10.9%: holds below
+Source: Xiaomi Corporation, quarterly and annual results announcements on HKEXnews (Q1 2021 to Q3 2026); margins computed here. Fetched 20 Dec 2026.
+Download the data (CSV)
+Claim
+
+The memory squeeze on Xiaomi’s phones is not over: its phone gross margin (9.3% in Jan–Sep 2026, 11.7% a year earlier) will stay below 10.9%, its 2025 level, over Q4 2026 and Q1 2027 combined.
+
+Evidence
+
+Jan–Sep 2026: revenue per phone +RMB 264, cost per phone +RMB 267; dearer phones held profit per phone (RMB 128, against 130) but not the margin. Japan’s memory import unit value was 2.1× a year earlier (first half).
+
+Strongest objection
+
+Prices may be catching up with new flagships; and if memory keeps rising, components stockpiled in 2026 (raw materials RMB 24.0bn to 58.9bn) will flatter costs.
+
+Reply: Either would lift the margin, which is what the test reads.
+
+What would disprove it
+
+A phone gross margin of 11.7% or more (the Jan–Sep 2025 level) over Q4 2026 and Q1 2027 combined (results around March and May 2027); below 10.9% the claim holds.
+
+What it sells and to whom
+
+Xiaomi Corporation, based in Beijing and listed in Hong Kong, sells smartphones under the Xiaomi and REDMI names; tablets, laptops, televisions, wearables and household appliances (which it calls IoT and lifestyle products); internet services, mostly advertising and games on its own devices; and, since 2024, electric cars, sold only in mainland China so far. It shipped 165.2 million phones in 2025 (the sum of its quarterly figures), through its own stores, online, and through operators and distributors in China, India, South-East Asia, Latin America, Europe and the Middle East. In September 2026 it announced that its cars will go on sale in Europe in 2027.
+
+How it makes money
+
+In 2025 revenue was RMB 457.3bn, 25.0% more than in 2024. Phones gave 41% of it, IoT and lifestyle products 27%, cars with AI and other new initiatives 23%, and internet services with other items 9%. The margins differ widely: in January–September 2026 internet services earned a gross margin of 75.5%, IoT 22.1%, the car segment 19.5% and phones 9.3%. The phones are the devices the services are sold on, and they are the line most exposed to component prices.
+
+IoT and lifestyle products lost RMB 5.1bn of gross profit in January–September 2026, phones 4.3bn and cars 3.9bn
+
+Gross profit by business line, RMB billion, January to September 2025 and 2026.
+
+Jan–Sep 2025
+Jan–Sep 2026
+
+−10
+0
+10
+20
+30
+16.6
+12.3
+Smartphones
+23.5
+18.4
+IoT and lifestyle
+21.0
+21.1
+Internet services
+17.3
+13.4
+Cars, AI and other
+new initiatives
+−1.0
+−0.1
+Other
+Source: Xiaomi Corporation, quarterly results announcements on HKEXnews (revenue and cost of sales by line); sums of quarters computed here. Fetched 20 Dec 2026.
+Download the data (CSV)
+Jan–Sep, RMB bn	Gross profit 2025	Gross profit 2026	Change	Revenue change, %
+Phones	16.6	12.3	−⁠4.3	−⁠7.1
+IoT and lifestyle	23.5	18.4	−⁠5.1	−⁠15.7
+Internet services	21.0	21.1	+0.1	+1.5
+Cars, AI and other new initiatives	17.3	13.4	−⁠3.9	−⁠0.3
+Other	−⁠1.0	−⁠0.1	+0.9	+10.9
+
+Each gross-profit cell is the sum of three quarters, rounded on its own, so the changes add to −⁠12.3 against the group’s reported fall of −⁠12.4. Revenue changes are computed from the unrounded millions.
+
+Xiaomi attributes the fall in IoT revenue in the first half of 2026 to “the reduction in national subsidies” in mainland China. The phone line is the subject of the rest of this page.
+
+Five years of financials
+
+From Xiaomi’s annual results announcements, RMB billion, years to 31 December, and the third-quarter announcement for January–September. Operating profit includes changes in the fair value of Xiaomi’s investments, shown separately. Adjusted net profit is Xiaomi’s own measure, which removes them and some other items.
+
+RMB bn	Revenue	Gross margin, %	Operating profit	of which fair-value gains
+FY2021	328.3	17.8	26.0	8.1
+FY2022	280.0	17.0	2.8	−⁠1.7
+FY2023	271.0	21.2	20.0	3.5
+FY2024	365.9	20.9	24.5	1.1
+FY2025	457.3	22.3	47.9	13.3
+Jan–Sep 2025	340.4	22.7	41.7	11.7
+Jan–Sep 2026	315.3	20.6	22.8	11.0
+RMB bn	Profit for the period	Adjusted net profit	Operating cash flow
+FY2021	19.3	22.0	9.8
+FY2022	2.5	8.5	−⁠4.4
+FY2023	17.5	19.3	41.3
+FY2024	23.6	27.2	39.3
+FY2025	41.6	39.2	34.1
+Jan–Sep 2025	35.0	32.8	33.5
+Jan–Sep 2026	18.1	17.2	−⁠21.0
+
+Revenue fell in 2022 and 2023, when phone sales shrank, then grew by more than a third in 2024 and by a quarter in 2025, with cars added from 2024. Adjusted net profit fell by 47.7% in January–September 2026, as Xiaomi reports it. Fair-value gains on investments were little changed (RMB 11.7bn to 11.0bn), so they rose from 28% to 48% of a smaller operating profit. Operating cash flow turned negative; the stockpile section below explains why.
+
+The phone margin
+
+Xiaomi reports phone revenue, phone cost of sales and phone shipments every quarter. The phone gross margin was 9.3% in January–September 2026, against 11.7% a year earlier, and it has been 8.3–⁠10.1% in each of the last four quarters, below every quarter from the start of 2023 to the third quarter of 2025 (lowest 11.1%).
+
+Shipments fell from 127.5 million to 95.7 million (24.9% fewer), while revenue per phone rose from RMB 1,115 to 1,379 and cost per phone from 984 to 1,251. Xiaomi puts the higher price per phone down to a richer mix and more sales in mainland China, and the lower shipments partly to “the reduction in shipments of our low-end smartphones globally”. Price and cost per phone rose by almost the same number of renminbi, so gross profit per phone held (RMB 128, against 130) while the margin fell.
+
+In January–September 2026 the average Xiaomi phone’s price rose RMB 264 and its cost RMB 267, so profit per phone held while the margin fell
+
+Smartphone revenue and smartphone cost of sales, each divided by shipments, RMB per phone, each quarter, Q1 2021 to Q3 2026. The gap is gross profit per phone. Revenue per phone can differ from Xiaomi’s stated average selling price by about RMB 1–5 because shipments are rounded to 0.1 million.
+
+RMB 800
+RMB 1,000
+RMB 1,200
+RMB 1,400
+RMB 1,600
+2021
+2022
+2023
+2024
+2025
+Q3 2026
+Revenue per phone
+RMB 1,485
+Cost per phone
+RMB 1,348
+Source: Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures computed here. Fetched 20 Dec 2026.
+Download the data (CSV)
+
+That is weaker than it looks. Dropping cheap phones should raise profit per phone by itself; had the 2025 margin held at 2026’s revenue per phone, profit per phone would have been RMB 161. Xiaomi’s own explanation agrees: its third-quarter margin fell “mainly due to the increased price of key components”, partly offset by the better mix.
+
+Phone gross profit fell from RMB 16.6bn to 12.3bn. Split by revenue and margin, the lower margin accounts for RMB 3.1bn of the fall and the lower revenue for 1.2bn. Split by phones and profit per phone, the phones not sold account for 4.1bn. Both splits are arithmetic, not causes; the first shows what the margin cost.
+
+Not all the lost volume was Xiaomi’s choice. Citing the research firm Omdia, Xiaomi reports that the world market shrank 6% in the second quarter and 20% in the third, against Xiaomi’s own falls of 26.4% and 29.1%. Had Xiaomi moved with the market it would have shipped 39.9 and 34.6 million phones; of the 23.8 million it lost in the two quarters, 11.2 million (47%) match the market’s fall and the rest is lost share (12.1% in the third quarter against 13.6%).
+
+Why the margin moves: the company’s own explanations
+
+Each results announcement gives a reason for the change in the phone gross margin from a year earlier. Summarised by year, with full years as sums of the four quarters as first reported:
+
+Year	Xiaomi’s main stated reasons	Phones, m	Gross margin, %	Gross profit per phone, RMB
+2021	fewer promotions while components were short; better mix; heavier promotion in Q4	190.3	11.9	131
+2022	promotions to clear stock; a stronger dollar; inventory write-downs; in Q4 a one-off cost of an after-sales policy change	150.5	9.0	99
+2023	cheaper components, “such as memory and display panels”; better mix	145.6	14.6	158
+2024	cheaper components in Q1; dearer components and competition in China from Q2	168.6	12.6	144
+2025	dearer components; competition in China; a lower-margin mix abroad	165.2	10.9	123
+2026, Jan–Sep	dearer components in every quarter, partly offset in Q3 by a better mix in China	95.7	9.3	128
+
+Every quarter’s sentence is in raw_margin_statements.csv on the data page. Xiaomi’s 2024 annual figure for shipments is 168.5m; the table’s 168.6m is the sum of its quarters.
+
+So component prices are not the whole story: the 2022 trough came with discounting, write-downs and a strong dollar. But from the second quarter of 2024 Xiaomi names dearer components in most quarters, and in every quarter of 2026.
+
+Memory prices are not published by any official source this page could use. Customs records give a rough guide: the value of memory chips imported into Japan divided by the number of chips. A unit value mixes price with the kind of chip (an AI server’s memory is worth far more than a phone’s), so it is not any one buyer’s cost. The same series for the United States lacks quantities in 14 months and is not charted.
+
+Japan’s unit value was lowest in Q2 2023, at $1.14, when Xiaomi was citing cheaper components, and ran at $1.66–⁠2.14 in the quarters of 2025 with full data. In the first half of 2026 it was $3.61, 2.1 times the $1.75 of a year earlier. Samsung, the largest memory maker, reported memory sales of KRW 140.7tn in the third quarter of 2026, 5.3 times the 26.7tn of a year earlier, and expects supply to tighten further in 2027.
+
+The memory chips Japan imported cost 2.1 times as much per unit in the first half of 2026 as a year earlier
+
+Japan’s imports of memory chips (HS 854232), customs value divided by number of units, US dollars per unit, each quarter, Q1 2021 to Q3 2026 (Q3 2025 missing: no quantity for July 2025). A unit value mixes price with the kind of chip; it is a rough guide to memory prices, not a price index.
+
+$1
+$2
+$3
+$4
+$5
+2021
+2022
+2023
+2024
+2025
+2026
+Q3 2026
+Japan, imports
+$4.07
+Source: Japan Customs import data as published by UN Comtrade (public preview API), monthly, HS 854232; quarterly unit values computed here. Fetched 20 Dec 2026.
+Download the data (CSV)
+The stockpile and the cash
+
+Xiaomi has bought ahead. Its raw materials rose from RMB 24.0bn at the end of 2025 to 58.9bn at the end of September 2026, 2.5 times as much, while finished goods fell from 50.1bn to 41.9bn. The previous high since 2021 was RMB 27.1bn, in September 2021, during the chip shortage. Part of the rise is price, not quantity, and the figure covers the whole group, cars included; the filings do not split it. It equals 0.7 of a quarter of the group’s cost of sales (RMB 85.6bn in the third quarter).
+
+Xiaomi’s stock of raw materials rose from RMB 24.0bn to 58.9bn in the first nine months of 2026
+
+Group inventories at each quarter-end, RMB billion, March 2021 to September 2026: raw materials and finished goods (work in progress, RMB 2–9bn, not shown). The filings do not split raw materials between phones, home devices and cars.
+
+RMB 10bn
+RMB 20bn
+RMB 30bn
+RMB 40bn
+RMB 50bn
+RMB 60bn
+2022
+2023
+2024
+2025
+2026
+Sep 2026
+Raw materials
+RMB 58.9bn
+Finished goods
+RMB 41.9bn
+Source: Xiaomi Corporation, quarterly and annual results announcements on HKEXnews, inventory note. Fetched 20 Dec 2026.
+Download the data (CSV)
+
+Xiaomi paid for it from its own cash. Operating cash flow was −⁠RMB 21.0bn in January–September 2026, against +33.5bn a year earlier, and −⁠23.0bn in the third quarter alone, when inventories rose RMB 23.4bn. Cash resources, as Xiaomi defines them, fell from RMB 232.6bn to 196.9bn over the nine months, and total borrowings rose from 36.1bn to 45.5bn. Provisions for inventory write-downs were RMB 6.03bn in the nine months, 28% more than the 4.71bn of a year earlier.
+
+Xiaomi values inventory at weighted average cost (2025 annual report, accounting policies), so purchases enter the average when they are made. The stock held at the end of 2025 was about a quarter of the group’s fourth-quarter cost of sales (0.26), so components bought before the 2026 rise should have been largely used by mid-year, and the second and third quarters should already carry mostly 2026 prices. If memory keeps rising into 2027, stock bought in 2026 will be cheaper than new purchases and will flatter the next two quarters, not depress them.
+
+Hypothesis. Xiaomi cannot raise prices as fast as memory costs rise, because competition caps them; Xiaomi itself names competition in mainland China in four of the seven quarters of 2025 and 2026. So it drops the cheapest models, sells dearer ones, and still loses margin. The rival reading is that the squeeze is a lag: new, dearer flagships launched in September 2026 and stock bought before further rises will restore the margin within two quarters.
+
+The test
+
+The measure is phone revenue less phone cost of sales, divided by phone revenue, over Q4 2026 and Q1 2027 combined (results due around March and May 2027). It is a ratio to revenue, so a richer mix does not raise it by itself.
+
+Two quarters	Reading on the test’s lines	Phone gross margin, %
+Q4 2024 and Q1 2025	would disprove	12.2
+Q2 and Q3 2025	undecided	11.3
+Q4 2025 and Q1 2026	holds	9.2
+Q2 and Q3 2026	holds	8.9
+Q4 2026 and Q1 2027	due May 2027	–
+
+Below 10.9% (Xiaomi’s 2025 margin) the claim holds; at 11.7% or more (January–September 2025) it is disproved; in between it is undecided. Over all 22 pairs of neighbouring quarters since 2021, 9 were below 10.9% (five in 2021–⁠23, the rest since late 2025), 11 at 11.7% or more and 2 in between (table_two_quarter_record.csv).
+
+What the test cannot show: a hold is what continued dear memory predicts, but it would also follow from a price war with steady memory costs, as in 2022; Xiaomi’s own reasons and the memory unit values will show which. A fall in memory prices in early 2027 would lift the margin and disprove the claim, which is the claim’s main risk.
+
+Position against competitors
+
+Samsung makes both phones and the memory that goes in them, so its results show the squeeze from both sides. Its phone and network unit (MX/NW) reports operating profit, after selling and research costs, so its level is not comparable with Xiaomi’s gross margin; the direction is the point.
+
+KRW tn	MX/NW sales	MX/NW operating profit	Operating margin, %	Memory sales
+Q1 2025	37.0	4.3	11.6	19.1
+Q2 2025	29.2	3.1	10.6	21.2
+Q3 2025	34.1	3.6	10.6	26.7
+Q1 2026	38.1	2.8	7.3	74.8
+Q2 2026	33.2	−⁠0.7	−⁠2.1	120.8
+Q3 2026	37.7	−⁠0.6	−⁠1.6	140.7
+
+Samsung’s phone and network sales rose (KRW 109.0tn in January–September 2026 against 100.3tn) while the unit’s operating profit fell from KRW 11.0tn to 1.5tn, with losses in the second and third quarters; Samsung cites cost pressures. Samsung kept its sales and lost its profit; Xiaomi gave up sales and kept part of its margin. Apple files with the US regulator, whose site refuses this site’s automated requests, so it is not compared here.
+
+The car business
+
+Xiaomi reports cars together with its AI work and other new businesses. In 2025 the segment made its first operating profit, RMB 0.9bn for the year as Xiaomi states it. In 2026 it went back to losses as deliveries fell from their late-2025 peak, the expensive SU7 Ultra sold less and component costs rose.
+
+Quarter	Vehicles delivered	Segment revenue, RMB bn	Segment gross margin, %	Operating result, RMB bn
+Q1 2025	75,869	18.6	23.2	−⁠0.5
+Q2 2025	81,302	21.3	26.4	−⁠0.3
+Q3 2025	108,796	29.0	25.5	+0.7
+Q4 2025	145,115	37.2	22.7	+1.1
+Q1 2026	80,856	19.9	20.1	−⁠3.1
+Q2 2026	104,199	24.9	19.2	−⁠2.6
+Q3 2026	100,975	23.9	19.2	−⁠3.4
+
+Operating result is gross profit less the segment’s operating expenses, as Xiaomi states it in words, rounded to RMB 0.1bn; the quarters of 2025 add to 1.0bn against the 0.9bn Xiaomi states for the year.
+
+In March 2026 Xiaomi set a target of 550,000 deliveries for the year. After 286,030 in January–September it would need 263,970 in the fourth quarter, 1.8 times its best quarter so far (145,115); its later 2026 announcements do not repeat the target.
+
+What could break it
+Memory prices turning. If they fall in 2027, the phone margin recovers, which disproves this page’s claim, and stock bought at 2026 prices may need writing down: write-down provisions are already 28% higher than a year earlier.
+Cash. The stockpile took operating cash flow to −⁠RMB 21.0bn in nine months. Cash resources of RMB 196.9bn against borrowings of 45.5bn leave room, but another quarter like the third would use 12% of them.
+Volume and services. Fewer cheap phones means fewer new users for internet services, which earn a 75.5% margin; their revenue still grew 1.5% in January–September 2026.
+Cars. The segment lost RMB 9.1bn at the operating level in January–September 2026, after its first yearly profit in 2025. Its gross margin fell from 25.5% to 19.2% in a year.
+Profit quality. Gains on investments were 48% of operating profit in January–September 2026, and they can reverse, as in 2022.
+The view
+
+Xiaomi’s phones have not passed the 2026 rise in memory costs on to buyers. The company sold fewer, dearer phones; that held its profit on each one, but the margin fell to 9.3% and about half the lost volume was lost share. It also spent cash building a large stock of components. The page’s reading is that competition, not timing, caps its prices; the next two quarters, which should benefit from that stock if memory keeps rising, are the fairest chance for the margin to recover. The car business, back in loss in 2026, is the larger risk to group profit, but the phone margin is the question the filings settle soonest.
+
+Sources
+Xiaomi Corporation (HKEX: 01810), results announcements for every quarter from Q1 2021 to Q3 2026, annual reports 2020 to 2025 and interim reports 2021 to 2026, all from HKEXnews (www1.hkexnews.hk), listed with links in raw_documents_used.csv. Monthly return for November 2026 (shares in issue).
+Hong Kong Exchanges and Clearing, daily quotations for 18 December 2026 (closing price of 01810).
+Samsung Electronics, quarterly earnings presentations Q1 2024 to Q3 2026 (samsung.com, investor relations).
+UN Comtrade public preview API: monthly imports of HS 854232 (memories) reported by Japan and the United States.
+Scripts: analysis/xiaomi/fetch.py, fetch_memory.py, parse.py, analyse.py.
+Revision history
+20 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Why has Xiaomi’s phone margin fallen?
+Does Xiaomi’s car business make money?
+Recently revised
+Has the 2026 energy spike spread to other euro-area prices?
+20 December, first published
+Do countries with variable-rate mortgages feel rate rises faster?
+20 December, exposure fixed in advance, bootstrap ranges, growth controls; the house-price claim narrowed
+Are bond markets judging euro-area governments by their deficits?
+20 December, first published
+Data for this company
+Smartphones by quarter: revenue, cost, shipments, per-phone figures
+Q1 2021 to Q3 2026, CSV
+Revenue and cost of sales by business line, as first reported
+Q1 2021 to Q3 2026, CSV
+All 22 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Line chart of Xiaomi’s smartphone gross margin by quarter: 12.9 per cent in the first quarter of 2021, 8.2 in the fourth quarter of 2022, 16.6 in the third quarter of 2023, 11.1 in the third quarter of 2025, then 8.3, 10.1, 8.5 and 9.2 in the four quarters to September 2026. Phone gross margin: 12.9% in Q1 21, 9.2% in Q3 26; lowest 8.2% in Q4 22, highest 16.6% in Q3 23. Dashed reference line at 11.7%: 11.7%: disproved. Dashed reference line at 10.9%: 10.9%: holds below.
+Bar chart of Xiaomi’s gross profit by business line in the first nine months of 2025 and 2026. Jan–Sep 2025: Smartphones 16.6; IoT and lifestyle 23.5; Internet services 21.0; Cars, AI and other new initiatives 17.3; Other −1.0. Jan–Sep 2026: Smartphones 12.3; IoT and lifestyle 18.4; Internet services 21.1; Cars, AI and other new initiatives 13.4; Other −0.1.
+Line chart of revenue and cost per Xiaomi phone by quarter. Revenue per phone was 1,062 yuan and cost per phone 944 in the third quarter of 2025; in the third quarter of 2026 they were 1,485 and 1,348. Revenue per phone: RMB 1,042 in Q1 21, RMB 1,485 in Q3 26; lowest RMB 996 in Q3 23, highest RMB 1,485 in Q3 26. Cost per phone: RMB 908 in Q1 21, RMB 1,348 in Q3 26; lowest RMB 831 in Q3 23, highest RMB 1,348 in Q3 26.
+Line chart of the unit value of Japan’s memory chip imports by quarter: 1.50 dollars in the first quarter of 2021, a low of 1.14 in the second quarter of 2023, 1.66 to 2.14 in the quarters of 2025 with full data, and 4.10, 3.31 and 4.07 in the first three quarters of 2026. Japan, imports: $1.50 in Q1 21, $4.07 in Q3 26; lowest $1.14 in Q2 23, highest $4.10 in Q1 26.
+Line chart of Xiaomi’s raw materials and finished goods at each quarter-end. Raw materials were 14.3 billion yuan at December 2024, 24.0 at December 2025, 29.9 at March 2026, 45.3 at June and 58.9 at September 2026; finished goods were 50.1 billion at December 2025 and 41.9 at September 2026. Raw materials: RMB 24.8bn in Mar 21, RMB 58.9bn in Sep 26; lowest RMB 11.4bn in Jun 23, highest RMB 58.9bn in Sep 26. Finished goods: RMB 15.9bn in Mar 21, RMB 41.9bn in Sep 26; lowest RMB 15.9bn in Mar 21, highest RMB 50.1bn in Dec 25.
