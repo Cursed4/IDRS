@@ -156,6 +156,8 @@ Y = {row[0]: row for row in rows}
 neg = [row for row in rows if row[0] >= "2024-Q2" and row[0] <= "2026-Q2"]
 assert all(float(row[4]) < 0 for row in neg) and float(Y["2026-Q3"][4]) > 0 and float(Y["2024-Q1"][4]) > 0
 put("neg_run_n", ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][len(neg)])
+gaps = [abs(float(row[4])) for row in rows]
+put("gap_lo", f(min(gaps), 0)); put("gap_hi", f(max(gaps), 0))
 put("drpp_2025q4_abs", f(abs(float(Y["2025-Q4"][2])), 0))
 for q in ["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]:
     put("dgpp_" + KEY(q), f(float(Y[q][4]), 0, plus=True)); put("dgpp_abs_" + KEY(q), f(abs(float(Y[q][4])), 0))
@@ -200,6 +202,9 @@ put("pp_q226_q326_gp", f(pp[("2026-Q2", "2026-Q3")]["gp"] / 1000, 2)); put("pp_q
 put("gp_q3_chg_pct", f(100 * (phone["2026-Q3"]["gp"] - phone["2025-Q3"]["gp"]) / phone["2025-Q3"]["gp"], 0))
 put("gp_q3_chg_pct_abs", f(abs(100 * (phone["2026-Q3"]["gp"] - phone["2025-Q3"]["gp"]) / phone["2025-Q3"]["gp"]), 0))
 put("pp_q425_q126_gp", f(pp[("2025-Q4", "2026-Q1")]["gp"] / 1000, 2))
+l4 = agg(["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]); p4 = agg(["2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3"])
+put("l4_gpp", f(l4["gp"] / l4["ship"], 1)); put("p4_gpp", f(p4["gp"] / p4["ship"], 1))
+put("ship_q2q3_2026", f(pp[("2026-Q2", "2026-Q3")]["ship"], 1))
 put("pp_drop_needed_pct", f(100 * (TEST_B - TEST_LINE) / TEST_B, 0))
 # objection: at the Q2-Q3 2025 margin, Q2-Q3 2026 revenue per phone would carry
 g25, g26 = pp[("2025-Q2", "2025-Q3")], pp[("2026-Q2", "2026-Q3")]
@@ -333,6 +338,8 @@ for x in inv:
 wcsv("table_segment_stock_ratio.csv", ["quarter_end", "smartphone_aiot_inventory_over_quarter_cost_of_sales"], [[q_, "%.2f" % r(v_, 2)] for q_, v_ in segr])
 SR = dict(segr)
 put("seg_line", "0.90")
+falls = [segr[i][1] - segr[i + 1][1] for i in range(len(segr) - 1)]
+put("segr_max_fall", f(max(falls), 2)); put("segr_needed_fall", f(SR["2026-Q3"] - 0.90, 2))
 pre_ = [v_ for q_, v_ in segr if "2024-Q2" <= q_ <= "2025-Q2"]
 put("segr_pre_lo", f(min(pre_), 2)); put("segr_pre_hi", f(max(pre_), 2))
 assert max(pre_) < 0.90
@@ -451,8 +458,7 @@ for y in range(2021, 2026):
     fv = r(float(ann["FY%d" % y]["fair_value_gains"]) / 1000, 1)
     put("fv_fy%d" % y, f(fv, 1))
 put("fv_share_fy2025", f(100 * float(V["fv_fy2025"]) / float(T5["FY2025"][4]), 0))
-put("adj_chg_9m", f(abs(100 * (float(ann["9M2026"]["adjusted_net_profit"]) - float(ann["9M2025"]["adjusted_net_profit"]))
-                     / float(ann["9M2025"]["adjusted_net_profit"])), 1))  # from the unrounded millions, as Xiaomi reports it
+put("adj_chg_9m", f(abs(100 * (float(T5["9M2026"][7]) - float(T5["9M2025"][7])) / float(T5["9M2025"][7])), 1))  # from the displayed figures
 put("rev_chg_9m", f(100 * (float(T5["9M2026"][1]) - float(T5["9M2025"][1])) / float(T5["9M2025"][1]), 1))
 put("gp_chg_9m_bn", f(float(T5["9M2026"][2]) - float(T5["9M2025"][2]), 1))
 assert abs((float(T5["9M2026"][2]) - float(T5["9M2025"][2])) - tot_chg) < 0.25, (tot_chg,)
@@ -469,6 +475,8 @@ put("debt_chg_9m", f(float(cd["2026-Q3"]["total_borrowings_rmb_bn_as_stated"]) -
 put("ocf_9m2026_abs", f(abs(float(cd["2026-Q3"]["operating_cash_flow_year_to_date_rmb_k"]) / 1e6), 1))
 put("ocf_q32026_abs", f(abs(float(cd["2026-Q3"]["operating_cash_flow_quarter_rmb_m"]) / 1000), 1))
 put("inv_chg_q3", f(float(I["2026-09-30"][4]) - float(I["2026-06-30"][4]), 1))
+put("ocf_ex_q32026_abs", cd["2026-Q3"]["operating_cash_flow_quarter_ex_fintech_rmb_bn_as_stated"].lstrip("-"))
+put("ocf_ex_q3_over_cash_pct", f(100 * float(cd["2026-Q3"]["operating_cash_flow_quarter_ex_fintech_rmb_bn_as_stated"].lstrip("-")) / float(cd["2026-Q3"]["cash_resources_rmb_bn_as_stated"]), 0))
 put("ocf_q3_over_cash_pct", f(100 * abs(float(cd["2026-Q3"]["operating_cash_flow_quarter_rmb_m"]) / 1000) / float(cd["2026-Q3"]["cash_resources_rmb_bn_as_stated"]), 0))
 put("cce_202609", f(float(cd["2026-Q3"]["cash_and_equivalents_rmb_k"]) / 1e6, 1))
 put("tp_202606", f(float(cd["2026-Q2"]["trade_payables_rmb_k"]) / 1e6, 1))

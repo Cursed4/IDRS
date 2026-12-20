@@ -1,0 +1,258 @@
+{
+ "lead": "gppchg",
+ "charts": [
+  {
+   "id": "gppchg",
+   "type": "bar",
+   "title": "Profit per phone: nine quarters below the year before, then +RMB {{v:dgpp_abs_2026q3}} in Q3 2026",
+   "sub": "Change in Xiaomi's smartphone gross profit per phone (gross profit divided by shipments) from the same quarter a year earlier, RMB, Q1 2024 to Q3 2026.",
+   "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures computed here. Fetched 20 Dec 2026.",
+   "alt": "Bar chart of the year-on-year change in Xiaomi's gross profit per phone by quarter: negative from the second quarter of 2024 to the second quarter of 2026, including {{v:dgpp_2025q4}} yuan in the fourth quarter of 2025, {{v:dgpp_2026q1}} in the first quarter of 2026 and {{v:dgpp_2026q2}} in the second, then {{v:dgpp_2026q3}} in the third quarter of 2026.",
+   "file": "chart_yoy_per_phone.csv",
+   "x": "label",
+   "series": [
+    {
+     "col": "gross_profit_per_phone_change_rmb",
+     "name": "Gross profit per phone"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "plus": true,
+    "prefix": "RMB "
+   }
+  },
+  {
+   "id": "pricecost",
+   "type": "bar",
+   "title": "Revenue and cost per phone have moved together since 2024; the gaps between them, RMB {{v:gap_lo}}–{{v:gap_hi}} a phone, set profit per phone",
+   "sub": "Change from the same quarter a year earlier in smartphone revenue per phone and smartphone cost of sales per phone, RMB, Q1 2024 to Q3 2026. In Q3 2026 revenue per phone rose RMB {{v:drpp_2026q3}} and cost per phone RMB {{v:dcpp_2026q3}}. Each change is rounded on its own, so the difference can be RMB 1 away from the chart above.",
+   "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures and changes computed here. Fetched 20 Dec 2026.",
+   "alt": "Bar chart of the year-on-year change in revenue and cost per Xiaomi phone by quarter. In the fourth quarter of 2025 revenue per phone changed by {{v:drpp_2025q4}} yuan and cost per phone by {{v:dcpp_2025q4}}; in 2026 the changes were {{v:drpp_2026q1}} and {{v:dcpp_2026q1}} in the first quarter, {{v:drpp_2026q2}} and {{v:dcpp_2026q2}} in the second, and {{v:drpp_2026q3}} and {{v:dcpp_2026q3}} in the third.",
+   "file": "chart_yoy_per_phone.csv",
+   "x": "label",
+   "series": [
+    {
+     "col": "revenue_per_phone_change_rmb",
+     "name": "Revenue per phone"
+    },
+    {
+     "col": "cost_per_phone_change_rmb",
+     "name": "Cost per phone"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "plus": true,
+    "prefix": "RMB "
+   },
+   "ymax": 500
+  },
+  {
+   "id": "margin",
+   "type": "line",
+   "title": "The phone margin has not recovered: between {{v:gm_last4_lo}}% and {{v:gm_last4_hi}}% in the last four quarters, below every quarter from Q1 2023 to Q3 2025",
+   "sub": "Smartphone gross profit, per cent of smartphone revenue, each quarter, Q1 2021 to Q3 2026.",
+   "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; margins computed here. Fetched 20 Dec 2026.",
+   "alt": "Line chart of Xiaomi's smartphone gross margin by quarter: {{v:gm_2021q1}} per cent in the first quarter of 2021, {{v:gm_2022q4}} in the fourth quarter of 2022, {{v:gm_2023q3}} in the third quarter of 2023, {{v:gm_2025q3}} in the third quarter of 2025, then {{v:gm_2025q4}}, {{v:gm_2026q1}}, {{v:gm_2026q2}} and {{v:gm_2026q3}} in the four quarters to September 2026.",
+   "file": "chart_phone_per_unit.csv",
+   "x": "quarter",
+   "xl": "label",
+   "marks": true,
+   "series": [
+    {
+     "col": "gross_margin_pct",
+     "name": "Phone gross margin"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   }
+  },
+  {
+   "id": "memory",
+   "type": "line",
+   "title": "Japan's memory chip imports cost ${{v:mu_jp_2026q2}}–{{v:mu_jp_2026q1}} a unit in 2026's quarters, against ${{v:mu_jp_2025_lo}}–{{v:mu_jp_2025_hi}} in 2025's",
+   "sub": "Japan's imports of memory chips (HS 854232), customs value divided by number of units, US dollars per unit, each quarter, Q1 2021 to Q3 2026. Q3 2025 is missing (no quantity for July 2025); January 2024's quantity is Comtrade's estimate. A unit value mixes price with the kind of chip.",
+   "source": "Japan Customs import data as published by UN Comtrade (public preview API), monthly, HS 854232; quarterly unit values computed here. Fetched 20 Dec 2026.",
+   "alt": "Line chart of the unit value of Japan's memory chip imports by quarter: {{v:mu_jp_2021q1}} dollars in the first quarter of 2021, a low of {{v:mu_jp_2023q2}} in the second quarter of 2023, {{v:mu_jp_2025_lo}} to {{v:mu_jp_2025_hi}} in the quarters of 2025 with full data, and {{v:mu_jp_2026q1}}, {{v:mu_jp_2026q2}} and {{v:mu_jp_2026q3}} in the first three quarters of 2026.",
+   "file": "chart_memory_unit_values.csv",
+   "x": "quarter",
+   "xl": "label",
+   "series": [
+    {
+     "col": "japan_usd_per_unit",
+     "name": "Japan, imports"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "prefix": "$"
+   }
+  },
+  {
+   "id": "stock",
+   "type": "line",
+   "title": "Xiaomi's stock of raw materials rose from RMB {{v:rm_202512}}bn to {{v:rm_202609}}bn in the first nine months of 2026",
+   "sub": "Group inventories at each quarter-end, RMB billion, March 2021 to September 2026: raw materials and finished goods (work in progress, RMB 2–9bn, not shown). The filings do not split raw materials between phones, home devices and cars.",
+   "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews, inventory note. Fetched 20 Dec 2026.",
+   "alt": "Line chart of Xiaomi's raw materials and finished goods at each quarter-end. Raw materials were {{v:rm_202412}} billion yuan at December 2024, {{v:rm_202512}} at December 2025, {{v:rm_202603}} at March 2026, {{v:rm_202606}} at June and {{v:rm_202609}} at September 2026; finished goods were {{v:fg_202512}} billion at December 2025 and {{v:fg_202609}} at September 2026.",
+   "file": "chart_inventories.csv",
+   "x": "date",
+   "xl": "label",
+   "series": [
+    {
+     "col": "raw_materials_rmb_bn",
+     "name": "Raw materials"
+    },
+    {
+     "col": "finished_goods_rmb_bn",
+     "name": "Finished goods"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "prefix": "RMB ",
+    "suffix": "bn"
+   },
+   "ymin": 0
+  }
+ ],
+ "spark": {
+  "file": "chart_phone_per_unit.csv",
+  "x": "quarter",
+  "col": "gross_profit_per_phone_rmb",
+  "name": "Gross profit per phone, RMB",
+  "fmt": {
+   "dec": 0
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_yoy_per_phone.csv",
+   "label": "Year-on-year change in revenue, cost and gross profit per phone",
+   "note": "Q1 2024 to Q3 2026, CSV"
+  },
+  {
+   "file": "chart_phone_per_unit.csv",
+   "label": "Smartphones by quarter: revenue, cost, shipments, per-phone figures",
+   "note": "Q1 2021 to Q3 2026, CSV"
+  },
+  {
+   "file": "raw_quarterly_lines.csv",
+   "label": "Revenue and cost of sales by business line, as first reported",
+   "note": "Q1 2021 to Q3 2026, CSV"
+  },
+  {
+   "file": "raw_quarterly_units.csv",
+   "label": "Phone shipments, phone ASP, vehicle deliveries and vehicle ASP",
+   "note": "quarterly, CSV"
+  },
+  {
+   "file": "raw_margin_statements.csv",
+   "label": "Xiaomi's stated reason for each quarter's change in phone margin",
+   "note": "quarterly, CSV"
+  },
+  {
+   "file": "chart_inventories.csv",
+   "label": "Inventories: raw materials, finished goods, total",
+   "note": "quarter-ends 2021 to 2026, CSV"
+  },
+  {
+   "file": "raw_inventories.csv",
+   "label": "Inventory note as reported (RMB thousands)",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_memory_unit_values.csv",
+   "label": "Memory chip import unit values, Japan and US",
+   "note": "quarterly, CSV"
+  },
+  {
+   "file": "raw_comtrade_memory_imports.csv",
+   "label": "Memory chip imports, Japan and US, value and units (US quantities missing in some months)",
+   "note": "monthly, CSV"
+  },
+  {
+   "file": "chart_gross_profit_by_line.csv",
+   "label": "Gross profit and revenue by line, nine months 2025 and 2026",
+   "note": "CSV"
+  },
+  {
+   "file": "table_five_years.csv",
+   "label": "Group results FY2021 to FY2025 and nine months",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_annual_results.csv",
+   "label": "Annual income statement items and operating cash flow",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_quarterly_results.csv",
+   "label": "Quarterly income statement items",
+   "note": "CSV"
+  },
+  {
+   "file": "table_new_initiatives.csv",
+   "label": "Cars, AI and other new initiatives by quarter",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_new_initiatives_operating.csv",
+   "label": "New initiatives' operating result as stated",
+   "note": "CSV"
+  },
+  {
+   "file": "table_samsung.csv",
+   "label": "Samsung Electronics: phones and networks, memory",
+   "note": "quarterly, CSV"
+  },
+  {
+   "file": "raw_samsung_quarterly.csv",
+   "label": "Samsung figures with the deck each came from",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_market_value.csv",
+   "label": "Share price and shares for the market value",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_documents_used.csv",
+   "label": "Filings used, with links",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_hkex_documents_all.csv",
+   "label": "All Xiaomi filings listed on HKEXnews since 2021",
+   "note": "CSV"
+  },
+  {
+   "file": "table_two_quarter_record.csv",
+   "label": "Phone gross margin and gross profit per phone over every two-quarter span",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_cash_and_debt.csv",
+   "label": "Operating cash flow, cash resources and borrowings",
+   "note": "2025 and 2026, CSV"
+  },
+  {
+   "file": "table_two_quarter_year_on_year.csv",
+   "label": "Two-quarter gross profit per phone and margin against a year earlier",
+   "note": "CSV"
+  },
+  {
+   "file": "table_segment_stock_ratio.csv",
+   "label": "Phone and home-device inventories over quarterly cost of sales",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_capex_buybacks_2026.csv",
+   "label": "Capital spending and share repurchases, 2026",
+   "note": "CSV"
+  }
+ ]
+}

@@ -4,8 +4,8 @@
   {
    "id": "gppchg",
    "type": "bar",
-   "title": "Xiaomi's gross profit per phone was below the year before for {{v:neg_run_n}} quarters running, then RMB {{v:dgpp_abs_2026q3}} above it in Q3 2026",
-   "sub": "Change in smartphone gross profit per phone (gross profit divided by shipments) from the same quarter a year earlier, RMB, Q1 2024 to Q3 2026. The test on this page uses the same measure over two quarters.",
+   "title": "Profit per phone: nine quarters below the year before, then +RMB {{v:dgpp_abs_2026q3}} in Q3 2026",
+   "sub": "Change in Xiaomi's smartphone gross profit per phone (gross profit divided by shipments) from the same quarter a year earlier, RMB, Q1 2024 to Q3 2026.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures computed here. Fetched 20 Dec 2026.",
    "alt": "Bar chart of the year-on-year change in Xiaomi's gross profit per phone by quarter: negative from the second quarter of 2024 to the second quarter of 2026, including {{v:dgpp_2025q4}} yuan in the fourth quarter of 2025, {{v:dgpp_2026q1}} in the first quarter of 2026 and {{v:dgpp_2026q2}} in the second, then {{v:dgpp_2026q3}} in the third quarter of 2026.",
    "file": "chart_yoy_per_phone.csv",
@@ -25,8 +25,8 @@
   {
    "id": "pricecost",
    "type": "bar",
-   "title": "Since 2024 revenue per phone and cost per phone have moved almost one for one; in Q3 2026 revenue rose the more",
-   "sub": "Change from the same quarter a year earlier in smartphone revenue per phone and smartphone cost of sales per phone, RMB, Q1 2024 to Q3 2026. At a margin near 10% the two move almost one for one whatever the cause, mix included. Each change is rounded on its own, so the difference can be RMB 1 away from the chart above.",
+   "title": "Revenue and cost per phone have moved together since 2024; the gaps between them, RMB {{v:gap_lo}}–{{v:gap_hi}} a phone, set profit per phone",
+   "sub": "Change from the same quarter a year earlier in smartphone revenue per phone and smartphone cost of sales per phone, RMB, Q1 2024 to Q3 2026. In Q3 2026 revenue per phone rose RMB {{v:drpp_2026q3}} and cost per phone RMB {{v:dcpp_2026q3}}. Each change is rounded on its own, so the difference can be RMB 1 away from the chart above.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures and changes computed here. Fetched 20 Dec 2026.",
    "alt": "Bar chart of the year-on-year change in revenue and cost per Xiaomi phone by quarter. In the fourth quarter of 2025 revenue per phone changed by {{v:drpp_2025q4}} yuan and cost per phone by {{v:dcpp_2025q4}}; in 2026 the changes were {{v:drpp_2026q1}} and {{v:dcpp_2026q1}} in the first quarter, {{v:drpp_2026q2}} and {{v:dcpp_2026q2}} in the second, and {{v:drpp_2026q3}} and {{v:dcpp_2026q3}} in the third.",
    "file": "chart_yoy_per_phone.csv",

@@ -348,11 +348,14 @@ def cash_and_debt():
             qm = re.search(lab + r"\(1\)\s+(%s)" % NUM, t)
             ytd = re.findall(lab + r"\s+(\(?[0-9]{1,3}(?:,[0-9]{3}){2,}\)?)\s", t)
             cr = re.search(r"cash resources[0-9]* of RMB([0-9.]+) billion as of", flat)
+            qw = {"Q1": "first", "Q2": "second", "Q3": "third", "Q4": "fourth"}[q]
+            ex = re.search(r"the net cash (used in|generated from) operating activities was RMB([0-9.]+) billion in the %s quarter of %d" % (qw, y), flat)
             bo = re.search(r"total borrowings of RMB([0-9.]+) billion", flat)
             rows.append({"quarter": "%d-%s" % (y, q),
                          "operating_cash_flow_quarter_rmb_m": num(qm.group(1)) if qm else "",
                          "operating_cash_flow_year_to_date_rmb_k": num(ytd[0]) if ytd else "",
                          "cash_resources_rmb_bn_as_stated": cr.group(1) if cr else "",
+                         "operating_cash_flow_quarter_ex_fintech_rmb_bn_as_stated": ((("-" if ex.group(1) == "used in" else "") + ex.group(2)) if ex else ""),
                          "total_borrowings_rmb_bn_as_stated": bo.group(1) if bo else "",
                          "prepayments_and_other_receivables_rmb_k": first_num(r"\n\s*Prepayments and other receivables\s+([0-9,]{9,})", t),
                          "cash_and_equivalents_rmb_k": first_num(r"\n\s*Cash and cash equivalents at the end of the period\s+([0-9,]{9,})", t),
