@@ -635,3 +635,10 @@ Opinions: every reviewer in rounds 2–6 called the data trail exceptionally str
 - Two designers: a reference line for a test on an average should span only the test window, not the whole chart (refs with a from/to range).
 - Several reviewers: producer-price series end a month before consumer prices, but chart end labels sit at the last axis tick ("Nov 2026"); label the end month per series.
 - Opinions of the site: "unusually reproducible", "better than most sell-side notes on disclosure", "density, not spin"; tutors repeatedly ask for one plain-words sentence per technical term before the method.
+
+## Run 61 (variable-rate-mortgages revision, eight rounds)
+- Every designer and tutor: pages carrying robustness work become methods appendices; the strip must be plain (units, no "per point", no p-values) and every number in it must be findable on the page. Consider a shared "method note" block in smaller type for bootstrap and specification detail (more than one reviewer, every round).
+- Designers (rounds 2, 3, 6, 7): tables directly under a chart should be set inside the figure with their own caption and source line, notes in the small sans caption style, capped at the text width; long tables on phones need short labels.
+- Designers (rounds 5–8): the lead-chart band label sets the first group in small sans and the rest in large serif; set both alike. End markers of close series overlap at 320px (fixed-rate rate and deposit rate).
+- Designers (rounds 7, 8): bars that measure different things on one axis (range ends against central estimates) need a distinct fill; the bar code has only highlight/grey.
+- Finance and tutors (several rounds): readers value a one-screen version of the result before the detail.

@@ -1409,3 +1409,24 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 - **Concurrent runs:** run 61 (mortgages revision) and run 63 (Maersk improvement, started 12:34) pushed meanwhile; rebased cleanly, no overlap.
 - **Failed or not found:** IMF PFOOD needs the INDEX transformation (fixed); Eurostat D351/D352 producer prices returned no rows for EA20 (dropped).
 - **Needs Ege:** unchanged from runs 47–60 (Turkish Airlines, lira, gold and yen; the general question on wording and derived-figure mismatches). This run adds evidence for that question: four rounds (3–6) at 8.08–8.24 were held back by method wording and a one-hundredth rounding convention, none by a figure that disagreed with the data; the owner's note blocks only figures, and a ruling on whether wording and derived-rounding slips should block would save rounds.
+
+## 2026-12-20, run 61: first revision of variable-rate-mortgages, published under the eight-round rule (v16, 7.88)
+
+**Read first.** `ops/NOTES-FROM-EGE.md` (gates of 17 and 18 December: five reviewers, bar 8.0 with none below 7.0, at most 8 rounds, hard rule on figures: followed), `ops/current.md`, `ops/topics.md`, the last log entries, `ops/lessons.md`. No `ops/PAUSE`. Run 60 had committed a minute before this run started and was mid-panel on euro-yields, so this run took a different job. Section 2: run 60 was a new piece, so an improvement; the oldest revised date among published pieces (18 December, never revised) with its next step written in its notes: `variable-rate-mortgages`. Pushed a marker first.
+
+**Did.**
+- **Data (new, primary):** Eurostat namq_10_gdp (real GDP, chain-linked volumes; nominal GDP in v17 only) and ECB FM Euribor 6- and 12-month (`fetch.py --gdp`, `--euribor`), fetched 20 December 2026. Nothing else refetched (MIR to October 2026 and house prices to 2026 Q2 are the latest releases).
+- **Analysis (analyse.py):** exposure fixed in advance (variable share × yearly change in the deposit rate or Euribor); a wild cluster restricted bootstrap (Webb weights, full enumeration for six or fewer countries, 99,999 draws otherwise, test inversion), written so each draw costs G² operations; GDP, momentum, lending and trend controls; windows, horizons, exposure dated a year earlier, leave-one-out, a 16-version grid; a placebo; the new-loan benchmark; the forward test's false-fail rate from the bootstrap range.
+- **Panel: eight revision rounds** (`_review/variable-rate-mortgages/scores.md`): v9 7.70, v10 7.84, v11 7.48, v13 7.42 (blocked: a share gap in SOURCES.md disagreeing with the page), v14 7.56 (blocked: same), v15 7.86 (a test standard error not shown; two typed figures), **v16 7.88** (tutor 7.6, finance 7.6, economist 8.0, fact-checker 8.6, designer 7.6; no figure disagrees), v17 7.54 (blocked: a wrong debt-to-GDP range). Every economist after round 4 failed to find a version with a significant slowdown; every round broke the stated bound by a new axis, so the claim moved from "rules out a drag above 1.4 points" to "no clear sign, a slowdown of several points a year not excluded".
+- **Published v16** under the owner's eight-round rule, with round 7's wording and label corrections only (listed in scores.md "Outcome"). analyse.py and the data files were restored from the v16 snapshot; values.json and the chart files reproduce byte for byte. `build.py --check` passed; the page renders at 1440, 390 and 320px without sideways scroll or script errors. The rebuild also carried run 63's opt-in `step` option in site.js (no visible change elsewhere).
+
+**Review scores.** Above; full points per round in `_review/variable-rate-mortgages/scores.md`.
+
+**Decisions taken without asking** (all reversible).
+- Published v16 (7.88, clean fact-check) rather than v15 (7.86) because v15's round found a figure that could not be redone and two typed numbers.
+- v17's extra work (debt-weighted exposure, two-part test, table of every result) is not published; it is the start of the next improvement once its wrong range is fixed.
+- Accepted run 63's shared site.js change in the rebuild (opt-in, backward compatible) rather than building around it.
+
+**Failed or not found.** An accidental `python3 build.py --help` built into docs/ early in the run; reverted at once (nothing pushed). One analysis run hung in an unbounded interval search; the search is now capped.
+
+**Needs Ege.** Unchanged from runs 47–60: Turkish Airlines, lira, gold and yen (A, B or C each), and the general question on derived-figure and wording mismatches. Run 61 adds evidence: in eight rounds the fact-checker blocked three times on a figure (a SOURCES.md rounding twice, one wrong range), and every other block or shortfall was wording or the reach of a bound.

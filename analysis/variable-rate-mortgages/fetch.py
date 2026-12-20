@@ -15,6 +15,9 @@ Writes, in docs/data/variable-rate-mortgages/ (long format: series, country, per
   raw_eurostat_consumption.csv  Eurostat namq_10_fcs: household final consumption expenditure (P31_S14), chain-linked
                             volumes (2010 EUR millions), seasonally and calendar adjusted, quarterly, from 2015
   raw_eurostat_hicp.csv     Eurostat prc_hicp_minr: harmonised consumer prices, all items (ECOICOP 2), 2025 = 100, monthly
+  raw_eurostat_gdp.csv      Eurostat namq_10_gdp: GDP (B1GQ), chain-linked volumes (2010 EUR millions), seasonally and
+                            calendar adjusted, quarterly, from 2005 (added in the first revision; `--gdp` fetches it alone)
+  raw_ecb_euribor.csv       ECB FM: Euribor 6-month and 12-month, monthly averages, % (first revision; `--euribor`)
 
 Python standard library and curl. Run from the repository root:
 
@@ -132,10 +135,27 @@ def eurostat():
     write("raw_eurostat_consumption.csv", rows)
 
 
+def gdp():
+    d = json.loads(get(ESTAT.format(ds="namq_10_gdp", q="&na_item=B1GQ&unit=CLV10_MEUR&s_adj=SCA&sinceTimePeriod=2005-Q1" + ESTAT_GEO)))
+    rows = [["gdp_clv10_meur", r["geo"], r["time"], r["value"]] for r in jsonstat_rows(d)]
+    write("raw_eurostat_gdp.csv", rows)
+
+
+def euribor():
+    """Euribor, 6-month and 12-month, monthly averages (ECB FM), from 2003: the market rates variable loans reset on."""
+    url = ("https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.RT.MM.EURIBOR1YD_+EURIBOR6MD_.HSTA"
+           "?format=csvdata&startPeriod=2003-01")
+    rows = []
+    for r in csv.DictReader(io.StringIO(get(url))):
+        if r["OBS_VALUE"] not in ("", "NaN"):
+            rows.append(["euribor_12m" if "1YD" in r["KEY"] else "euribor_6m", "U2", r["TIME_PERIOD"], r["OBS_VALUE"]])
+    write("raw_ecb_euribor.csv", rows)
+
+
 if __name__ == "__main__":
     import sys
     os.makedirs(DATA, exist_ok=True)
     only = sys.argv[1:]          # e.g. --eurostat to fetch one source again
-    for name, fn in (("--ecb", ecb), ("--bis", bis), ("--eurostat", eurostat)):
+    for name, fn in (("--ecb", ecb), ("--bis", bis), ("--eurostat", eurostat), ("--gdp", gdp), ("--euribor", euribor)):
         if not only or name in only:
             fn()
