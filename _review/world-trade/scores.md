@@ -532,3 +532,25 @@ Main points:
 - **Designer:** "2 of 11 … about 15%" reads as a contradiction (18%); refit variants into a small table; groups chart horizontal at every width; lead label 109.8 on the 100 line; rail omits the share chart's CSV; "this file" link text.
 
 v25: bars are the true changes rounded once (they add to −29.2); dollar levels at one decimal ($632.7bn → $603.5bn, −4.6%); surplus labelled as from the rounded table; claim "more than 7.9 points (15.7 on the line, with a wide margin of error)"; strip evidence leads with the 2013–19 share fall (15–21%) and gives the no-cars and chips-in ranges; short answer says most of the fall came after 2019; polyethylene paragraph says plainly it shows no substitution; hypothesis excludes plastics; start-year range 2011–16 with a CSV; fits table with the intercept's s.e. and interval; the residual caveat; 18% beside the 15%; GCF check in Limits; groups chart horizontal; rail lists the share CSV.
+
+## Revision round 5 (20 December 2026, run 58, v25)
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.9 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.8 |
+| Fact-checker | 8.4 |
+| Editorial and visual designer | 8.1 |
+| **Average** | **7.96** |
+
+Below the bar, and **two derived-figure mismatches (hard rule; v25 is not a fallback candidate)**: "fell 15.2% (or 20.8%) in 2013–19 and 34.6% (or 35.1%) in 2019–25" were computed from 2019 shares rounded to one decimal that the page never printed (unrounded 20.9% and 34.5%; fact-checker, economist). Everything else (about 120 figures; live Comtrade and WDI) matched.
+
+Main points:
+- **Economist: the free-slope constant is not specific to substitution.** The same line for other imports (everything outside the group less medicines, computing, gold, chapter 99, over the MUV) gives slope 3.23 and a constant of −22.3; at a slope of one the group's gap is 11.4 points against 0.9 for other imports. Test at a slope of one or against the control. Newey–West s.e. 4.6, so "understates" was wrong.
+- **Finance: chapter 29's dollar fall is what flat volumes look like when oil falls**; get tonnes (290243, 2901–2909). Aircraft (88: $23.1bn → $17.9bn) is in the vehicles bar. Slope 1.44 has no economic basis. Claim wording: "points of what".
+- **Tutor:** the polyethylene check argues against a general deflator; get tonnes for organic chemicals; the dek should say the headline excludes computing (27–33% with it); the claim reads like a regression constant; three "export-price" constructions confuse.
+- **Designer:** labels on lines at 768 and 320–390; shaded bands unexplained; "their share" has no referent; "imports stopped following investment before it" reads backwards; "other imports grew 41%" should be "other groups shown".
+- **Fact-checker:** the claim is wider than the evidence (chemicals and machinery barely moved in dollars); strip too dense; state how the 15% is computed.
+
+v26: test at a slope of one (gap 11.4 points every two years since 2013, other imports 0.9; fail below 5.7; normal-approximation false-fail 21%; 4 of 11 past spans below, all before 2020); free-slope fits demoted to a table with the control row; chemicals in tonnes from a new Comtrade fetch (2901 +145%, 2905 +60%, 3901 +64%; 2917 −88%, 2926 −94%, 3902 −28%, 3903 −43%): substitution moves up the chain, polyethylene the exception; claim narrowed to machinery, vehicles and processed chemicals; 2019 shares printed; aircraft named; dek gives the chips-in range; bands explained.
