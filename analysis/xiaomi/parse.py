@@ -323,7 +323,10 @@ def market_statements():
             flat = " ".join(open(fp, encoding="utf-8", errors="replace").read().split())
             m = re.search(r"global smartphone shipment ranking for the [0-9a-z]+ consecutive quarter, with a market share of ([0-9.]+)%", flat)
             n = re.search(r"global smartphone shipments (?:declined|were down|decreased) ([0-9.]+)% year-over-year", flat)
+            sc = re.search(r"Our smartphone shipments (increased|decreased) by ([0-9.]+)%% from [0-9.]+ million units in the "
+                           r"[a-z]+ quarter of %d to" % (y - 1), flat)
             rows.append({"quarter": "%d-%s" % (y, q), "xiaomi_share_pct_as_stated": m.group(1) if m else "",
+                         "xiaomi_shipments_change_yoy_pct_as_stated": (("-" if sc.group(1) == "decreased" else "") + sc.group(2)) if sc else "",
                          "market_change_yoy_pct_as_stated": ("-" + n.group(1)) if n else "",
                          "source": "ra_%d-%s, business review (company citing Omdia)" % (y, q)})
     return rows

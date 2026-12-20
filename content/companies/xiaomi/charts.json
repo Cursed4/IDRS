@@ -4,8 +4,8 @@
   {
    "id": "gppchg",
    "type": "bar",
-   "title": "Xiaomi's gross profit per phone was below the year before for {{v:neg_run_n}} quarters running, then RMB {{v:dgpp_abs_2026q3}} above it in Q3 2026",
-   "sub": "Change in smartphone gross profit per phone (gross profit divided by shipments) from the same quarter a year earlier, RMB, Q1 2024 to Q3 2026.",
+   "title": "Xiaomi's gross profit per phone was below the year before for {{v:neg_run_n}} quarters running, then RMB {{v:dgpp_abs_2026q3}} above it in Q3 2026",
+   "sub": "Change in smartphone gross profit per phone (gross profit divided by shipments) from the same quarter a year earlier, RMB, Q1 2024 to Q3 2026. The test on this page uses the same measure over two quarters.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures computed here. Fetched 20 Dec 2026.",
    "alt": "Bar chart of the year-on-year change in Xiaomi's gross profit per phone by quarter: negative from the second quarter of 2024 to the second quarter of 2026, including {{v:dgpp_2025q4}} yuan in the fourth quarter of 2025, {{v:dgpp_2026q1}} in the first quarter of 2026 and {{v:dgpp_2026q2}} in the second, then {{v:dgpp_2026q3}} in the third quarter of 2026.",
    "file": "chart_yoy_per_phone.csv",
@@ -25,7 +25,7 @@
   {
    "id": "pricecost",
    "type": "bar",
-   "title": "Revenue per phone rose RMB {{v:drpp_2026q3}} from a year earlier in Q3 2026; cost per phone rose RMB {{v:dcpp_2026q3}}",
+   "title": "Since 2024 revenue per phone and cost per phone have moved almost one for one; in Q3 2026 revenue rose the more",
    "sub": "Change from the same quarter a year earlier in smartphone revenue per phone and smartphone cost of sales per phone, RMB, Q1 2024 to Q3 2026. At a margin near 10% the two move almost one for one whatever the cause, mix included. Each change is rounded on its own, so the difference can be RMB 1 away from the chart above.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures and changes computed here. Fetched 20 Dec 2026.",
    "alt": "Bar chart of the year-on-year change in revenue and cost per Xiaomi phone by quarter. In the fourth quarter of 2025 revenue per phone changed by {{v:drpp_2025q4}} yuan and cost per phone by {{v:dcpp_2025q4}}; in 2026 the changes were {{v:drpp_2026q1}} and {{v:dcpp_2026q1}} in the first quarter, {{v:drpp_2026q2}} and {{v:dcpp_2026q2}} in the second, and {{v:drpp_2026q3}} and {{v:dcpp_2026q3}} in the third.",
@@ -45,7 +45,8 @@
     "dec": 0,
     "plus": true,
     "prefix": "RMB "
-   }
+   },
+   "ymax": 500
   },
   {
    "id": "margin",
@@ -93,7 +94,7 @@
   {
    "id": "stock",
    "type": "line",
-   "title": "Xiaomi's stock of raw materials rose from RMB {{v:rm_202512}}bn to {{v:rm_202609}}bn in the first nine months of 2026",
+   "title": "Xiaomi's stock of raw materials rose from RMB {{v:rm_202512}}bn to {{v:rm_202609}}bn in the first nine months of 2026",
    "sub": "Group inventories at each quarter-end, RMB billion, March 2021 to September 2026: raw materials and finished goods (work in progress, RMB 2–9bn, not shown). The filings do not split raw materials between phones, home devices and cars.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews, inventory note. Fetched 20 Dec 2026.",
    "alt": "Line chart of Xiaomi's raw materials and finished goods at each quarter-end. Raw materials were {{v:rm_202412}} billion yuan at December 2024, {{v:rm_202512}} at December 2025, {{v:rm_202603}} at March 2026, {{v:rm_202606}} at June and {{v:rm_202609}} at September 2026; finished goods were {{v:fg_202512}} billion at December 2025 and {{v:fg_202609}} at September 2026.",
@@ -241,6 +242,16 @@
   {
    "file": "table_two_quarter_year_on_year.csv",
    "label": "Two-quarter gross profit per phone and margin against a year earlier",
+   "note": "CSV"
+  },
+  {
+   "file": "table_segment_stock_ratio.csv",
+   "label": "Phone and home-device inventories over quarterly cost of sales",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_capex_buybacks_2026.csv",
+   "label": "Capital spending and share repurchases, 2026",
    "note": "CSV"
   }
  ]
