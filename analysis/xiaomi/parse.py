@@ -141,6 +141,17 @@ def reasons():
             rows.append({"quarter": "%d-%s" % (y, q), "direction": m.group(1) if m else "",
                          "company_statement": (m.group(1) + m.group(2)) if m else "(no sentence on the smartphone margin in this section)",
                          "source": "ra_%d-%s, year-over-year section" % (y, q)})
+    for y in range(2021, 2026):
+        t = open(os.path.join(CACHE, "ra_%d-Q4.txt" % y), encoding="utf-8", errors="replace").read()
+        m0 = re.search(r"\n\s*Year Ended December 31, %d Compared to Year Ended December 31, %d\s*\n" % (y, y - 1), t)
+        sec = t[m0.end():]
+        sec = sec[: re.search(r"\n\s*Fourth Quarter of %d Compared" % y, sec).start()]
+        flat = " ".join(sec.split())
+        m = re.search(r"The gross profit margin (?:from|of) our smartphones (?:segment )?(increased|decreased|remained)"
+                      r"(.{0,900}?)(?:\.(?= [A-Z(])|\.$)", flat)
+        rows.append({"quarter": "FY%d" % y, "direction": m.group(1) if m else "",
+                     "company_statement": (m.group(1) + m.group(2)) if m else "",
+                     "source": "ra_%d-Q4, full-year section" % y})
     return rows
 
 
@@ -347,6 +358,29 @@ def cash_and_debt():
     return rows
 
 
+def capex_and_buybacks():
+    """Capital expenditures for the quarter (management discussion table, RMB million, first column), the increase in
+    inventories in the quarter as stated in the cash-flow commentary (rounded to RMB 0.1bn), and the share repurchases
+    since 1 January as stated (HK$ billion, rounded by the company). 2026 announcements."""
+    rows = []
+    for q in ["Q1", "Q2", "Q3"]:
+        t = open(os.path.join(CACHE, "ra_2026-%s.txt" % q), encoding="utf-8", errors="replace").read()
+        flat = " ".join(t.split())
+        i = t.find("\nCapital Expenditures")
+        if i < 0:
+            i = t.find("\nCapital expenditures\n")
+        blk = t[i: i + 2500]
+        m = re.search(r"\n\s*Total\s+(%s)\s+(%s)" % (NUM, NUM), blk)
+        inc = re.search(r"increase in inventories of RMB([0-9.]+) billion", flat)
+        bb = re.search(r"repurchased approximately ([0-9.]+) million shares in the amount of approximately HK\$([0-9.]+) billion", flat)
+        rows.append({"quarter": "2026-%s" % q, "capex_quarter_rmb_m": num(m.group(1)) if m else "",
+                     "inventory_increase_cash_flow_rmb_bn_as_stated": inc.group(1) if inc else "",
+                     "repurchases_year_to_date_hkd_bn_as_stated": bb.group(2) if bb else "",
+                     "repurchased_shares_m_as_stated": bb.group(1) if bb else "",
+                     "source": "ra_2026-%s: capital expenditures table; cash-flow commentary; business review on repurchases" % q})
+    return rows
+
+
 def write(name, rows):
     with open(os.path.join(OUT, name), "w", newline="") as fh:
         keys = []
@@ -367,6 +401,7 @@ def main2():
     write("raw_new_initiatives_operating.csv", ev_operating())
     write("raw_market_share_statements.csv", market_statements())
     write("raw_cash_and_debt.csv", cash_and_debt())
+    write("raw_capex_buybacks_2026.csv", capex_and_buybacks())
 
 
 if __name__ == "__main__":
