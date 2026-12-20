@@ -599,3 +599,25 @@ Main points:
 - **Designer:** lead-chart 2019 labels collide at 768 and 390; the shares table's main column is off-screen on phones; floating "21.6% (two lines)"; prose density (fold the free-slope section).
 
 v28: wording fixed ("by between", "their share", "nearly halved", "ethylene, propylene and methanol", "every import value in dollars", read 18 to 20 December, the interval for the constant −34.0 to +2.6 with t on 4 degrees of freedom); end-year and start-year checks on the pre-2019 fall; polycarboxylic acids and nitriles in dollars, and the timing of the plastics; cars in the evidence; the reply ends on the no-cars range; the pass chance under an all-goods null; free-slope section folded; shares table with the 2013–25 column first and short row labels; lead-chart and share-chart labels cleared.
+
+## Revision round 8 (20 December 2026, run 58, v28): the last under the eight-round rule
+
+| Reviewer | Score |
+|---|---:|
+| Economics admissions tutor | 7.6 |
+| Finance professional | 7.6 |
+| Sceptical academic economist | 7.6 |
+| Fact-checker | 8.6 |
+| Editorial and visual designer | 7.8 |
+| **Average** | **7.84** |
+
+Below the bar. Fact-checker (about 150 figures; live Comtrade and WDI): **no figure or statement that disagrees with the data.** Designer: the electronic-components bar (−5.5, from unrounded values) against the table's 59.6 → 54.0 (−5.6), and Limits' "the row understates the fall" where the display row rose. Tutor, finance, economist: no mismatch.
+
+**Outcome: published under the eight-round rule.** No revision round reached 8.0 with a clean version. The highest-scoring version whose fact-checker found no figure disagreeing with the data was v27 (7.94); its four wrong statements were corrected in v28, which round 8 found clean on the fact-checker's count. v28 published with round-8 corrections only: "at constant prices mostly after 2019" (dek, short answer; current dollars about equal); "depending on the deflators, or none"; the 2013–19 range opens at 10.0% (imports over China's import unit value, economist); the lead title names the deflator ("On world manufactures prices"); shading "before Covid and the property slump"; a caption note that bars are changes in unrounded values; Limits' HS 2022 sentence ("overstates the rise"); and a disclosure that China's export unit value index jumps 9.2% in 2020 while export value over volume rises 0.8%, on which the 2023–25 gap is −2.5. Snapshot `_review/world-trade/v28-published/`.
+
+Main points (for the next improvement; see notes.md items 17–22):
+- **Economist, tutor, finance: a pass separates the stories poorly** (79% if true, 43% if the group behaves like all imports); use the group's gap minus the all-goods gap (average 7.1, 10 of 11 positive), or value added as the yardstick.
+- **Economist: TX.UVI has a 2020 break like TM.UVI's**; on export value over volume 2015–17 is −4.2 and 2023–25 −2.5.
+- **Finance: the trade war is a missing rival** (2017–19 has the largest pre-2020 gap; aircraft stay in every figure); a chemicals unit-value index would bound the deflator problem (a rough bound: share fall near 34%).
+- **Tutor: the denominator (composition) rival belongs in the list of rivals**; the lead title should lead with the deflator-free share.
+- **Designer:** one heading style under Findings; family gaps on the parts chart; the shares table on phones; the test section's density.

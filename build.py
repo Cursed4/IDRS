@@ -196,7 +196,7 @@ def chart_spec(piece, c):
         spec["xm"] = [r[c["xm"]] for r in rows]
     if c.get("xl"):  # line charts of a dozen points or fewer: a name for each point on the axis ("H1 2024")
         spec["xl"] = [r[c["xl"]] for r in rows]
-    for k in ("yfmt", "ybase", "ymin", "ymax", "highlight", "labels", "marks"):
+    for k in ("yfmt", "ybase", "ymin", "ymax", "highlight", "labels", "marks", "horizontal"):
         if k in c:
             spec[k] = c[k]
     if c.get("labels"):  # a label's own text may quote a computed value

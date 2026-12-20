@@ -16,6 +16,12 @@ Python standard library only. Run from the repository root:
     python analysis/world-trade/fetch.py --comtrade-exports  # China's exports by chapter and heading (added run 25)
     python analysis/world-trade/fetch.py --china     # extra China-only series (added run 25): raw_wdi_china_extra.csv
     python analysis/world-trade/fetch.py --muv       # World Bank MUV index of manufactures prices (added run 26): raw_wb_muv.csv
+    python analysis/world-trade/fetch.py --reimports # China's imports from China itself (re-imports), chapters and headings
+                                                     # (added run 57, revision round 1): raw_comtrade_china_reimports.csv
+    python analysis/world-trade/fetch.py --assembly  # China's imports and exports of eleven electronics and car-part headings
+                                                     # (added run 57, first revision): raw_comtrade_china_assembly.csv
+    python analysis/world-trade/fetch.py --chem-tonnes  # tonnes of 13 chemical and plastics headings, 2013-25
+                                                     # (added 20 December 2026): raw_comtrade_china_chem_tonnes.csv
 
 Then record the fetch date in docs/data/world-trade/SOURCES.md and re-run analyse.py.
 """
@@ -239,6 +245,125 @@ def muv():
     print("wrote raw_wb_muv.csv:", out[0], "to", out[-1])
 
 
+# Added run 57 (first revision): headings that separate "assembly moved abroad" from "China makes the parts".
+# Parts and components China imports for assembly, and the assembled goods it exports, both flows, 2013 to 2025.
+CT_ASSEMBLY = "8504,8507,8517,8528,8529,8532,8533,8534,8536,8541,8708"
+CT_ASSEMBLY_YEARS = range(2013, 2026)
+
+
+def assembly():
+    out = []
+    for flow in ("M", "X"):
+        for y in CT_ASSEMBLY_YEARS:
+            path = os.path.join(CACHE, f"comtrade_assembly_{flow}_{y}.json")
+            if not os.path.exists(path) or "--refresh" in sys.argv:
+                for attempt in range(4):
+                    try:
+                        url = COMTRADE.format(y=y, c=CT_ASSEMBLY).replace("flowCode=M", f"flowCode={flow}")
+                        with urllib.request.urlopen(url, timeout=120) as r:
+                            body = r.read()
+                        if json.loads(body).get("data") is not None:
+                            os.makedirs(CACHE, exist_ok=True)
+                            with open(path, "wb") as f:
+                                f.write(body)
+                            break
+                    except Exception as e:
+                        print(f"  retry comtrade assembly {flow} {y}: {e}")
+                    time.sleep(3 * (attempt + 1))
+                else:
+                    raise SystemExit(f"could not download comtrade assembly {flow} {y}")
+                time.sleep(1.5)
+            with open(path) as f:
+                for r in json.load(f)["data"]:
+                    out.append([y, flow, r["cmdCode"], r["classificationCode"], repr_value(r["primaryValue"]),
+                                repr_value(r["netWgt"]), repr_value(r["qty"]), r["qtyUnitCode"]])
+    out.sort(key=lambda r: (r[1], r[0], r[2]))
+    with open(os.path.join(DATA, "raw_comtrade_china_assembly.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["year", "flow", "hs_code", "hs_edition", "value_usd", "net_weight_kg", "qty", "qty_unit_code"])
+        w.writerows(out)
+    print("wrote raw_comtrade_china_assembly.csv", len(out), "rows")
+
+
+# Added run 57 (revision round 1): China's imports with China itself as the partner (goods made in China that come back,
+# mostly through bonded zones), every chapter and the headings the page uses, 2005 to 2025.
+CT_REIMP = ("https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period={y}"
+            "&partnerCode=156&cmdCode={c}&flowCode=M")
+CT_REIMP_HS4 = CT_HS4 + "," + CT_ASSEMBLY
+
+
+def reimports():
+    out = []
+    for y in CT_YEARS:
+        for tag, codes in (("ag2", "AG2"), ("hs4", CT_REIMP_HS4)):
+            path = os.path.join(CACHE, f"comtrade_reimp_{tag}_{y}.json")
+            if not os.path.exists(path) or "--refresh" in sys.argv:
+                for attempt in range(5):
+                    try:
+                        with urllib.request.urlopen(CT_REIMP.format(y=y, c=codes), timeout=120) as r:
+                            body = r.read()
+                        if json.loads(body).get("data") is not None:
+                            os.makedirs(CACHE, exist_ok=True)
+                            with open(path, "wb") as f:
+                                f.write(body)
+                            break
+                    except Exception as e:
+                        print(f"  retry comtrade reimports {tag} {y}: {e}")
+                    time.sleep(4 * (attempt + 1))
+                else:
+                    raise SystemExit(f"could not download comtrade reimports {tag} {y}")
+                time.sleep(1.5)
+            with open(path) as f:
+                for r in json.load(f)["data"]:
+                    out.append([y, r["cmdCode"], r["classificationCode"], repr_value(r["primaryValue"])])
+    out.sort(key=lambda r: (r[0], len(r[1]), r[1]))
+    with open(os.path.join(DATA, "raw_comtrade_china_reimports.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["year", "hs_code", "hs_edition", "value_usd"])
+        w.writerows(out)
+    print("wrote raw_comtrade_china_reimports.csv", len(out), "rows")
+
+
+# Added 20 December 2026 (revision round 5): tonnes of China's main imported organic chemicals and plastics, so the
+# chemicals case is judged on volumes, not dollars. Headings: 2901 acyclic hydrocarbons (ethylene, propylene),
+# 2902 cyclic hydrocarbons (p-xylene, benzene, styrene), 2903 halogenated hydrocarbons, 2905 acyclic alcohols (methanol,
+# ethylene glycol), 2907 phenols, 2909 ethers, 2917 polycarboxylic acids (terephthalic acid), 2926 nitriles, 290243
+# p-xylene; 3901-3903 and 3907 the main plastics in primary forms. Imports from the world (partner 0), 2013 to 2025.
+CT_CHEM = "2901,2902,2903,2905,2907,2909,2917,2926,290243,3901,3902,3903,3907"
+
+
+def chem_tonnes():
+    out = []
+    for y in range(2013, 2026):
+        path = os.path.join(CACHE, f"comtrade_chemt_{y}.json")
+        if not os.path.exists(path) or "--refresh" in sys.argv:
+            for attempt in range(5):
+                try:
+                    with urllib.request.urlopen(COMTRADE.format(y=y, c=CT_CHEM), timeout=120) as r:
+                        body = r.read()
+                    if json.loads(body).get("data") is not None:
+                        os.makedirs(CACHE, exist_ok=True)
+                        with open(path, "wb") as f:
+                            f.write(body)
+                        break
+                except Exception as e:
+                    print(f"  retry comtrade chem tonnes {y}: {e}")
+                time.sleep(4 * (attempt + 1))
+            else:
+                raise SystemExit(f"could not download comtrade chem tonnes {y}")
+            time.sleep(1.5)
+        with open(path) as f:
+            for r in json.load(f)["data"]:
+                out.append([y, r["cmdCode"], r["classificationCode"], repr_value(r["primaryValue"]),
+                            repr_value(r["netWgt"]), repr_value(r["qty"]), r["qtyUnitCode"], r.get("isNetWgtEstimated", "")])
+    out.sort(key=lambda r: (r[0], r[1]))
+    with open(os.path.join(DATA, "raw_comtrade_china_chem_tonnes.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["year", "hs_code", "hs_edition", "value_usd", "net_weight_kg", "qty", "qty_unit_code", "net_weight_estimated"])
+        w.writerows(out)
+    print("wrote raw_comtrade_china_chem_tonnes.csv", len(out), "rows")
+
+
 def repr_value(v):
     return "" if v is None else repr(v)
 
@@ -250,6 +375,12 @@ if __name__ == "__main__":
         comtrade()
     elif "--china" in sys.argv:
         china_extra()
+    elif "--reimports" in sys.argv:
+        reimports()
+    elif "--assembly" in sys.argv:
+        assembly()
+    elif "--chem-tonnes" in sys.argv:
+        chem_tonnes()
     elif "--muv" in sys.argv:
         muv()
     else:

@@ -440,9 +440,10 @@
         if (!W || (W === lastW && force !== true)) return;
         lastW = W; clear(svg);
         var named = spec.type === "bar" && spec.x.some(function (x) { return /[A-Za-z]{2}/.test(String(x)); });
-        /* named bars turn horizontal on phones, and at any width when a word or year range cannot fit under its bar */
+        /* named bars turn horizontal on phones, at any width when a word or year range cannot fit under its bar,
+           and always when the chart sets "horizontal": true */
         var crowded = named && spec.x.some(function (x) { return String(x).split(/[ |]/).some(function (w) { return textW(svg, w) > (W - 54) / spec.x.length - 6; }); });
-        (spec.type === "bar" ? ((W < 560 || crowded) && named ? drawHBar : drawBar) : drawLine)(svg, spec, key, W);
+        (spec.type === "bar" ? ((W < 560 || crowded || spec.horizontal) && named ? drawHBar : drawBar) : drawLine)(svg, spec, key, W);
       }
       draw(); all.push(draw);
       if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(svg); else window.addEventListener("resize", function () { draw(); });
