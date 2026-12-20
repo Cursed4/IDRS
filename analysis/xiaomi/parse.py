@@ -340,6 +340,8 @@ def cash_and_debt():
                          "operating_cash_flow_year_to_date_rmb_k": num(ytd[0]) if ytd else "",
                          "cash_resources_rmb_bn_as_stated": cr.group(1) if cr else "",
                          "total_borrowings_rmb_bn_as_stated": bo.group(1) if bo else "",
+                         "prepayments_and_other_receivables_rmb_k": first_num(r"\n\s*Prepayments and other receivables\s+([0-9,]{9,})", t),
+                         "trade_payables_rmb_k": first_num(r"\n\s*Trade payables\s+[0-9]+\s+([0-9,]{9,})", t),
                          "source": "ra_%d-%s: cash-flow table and statement; text on cash resources and borrowings" % (y, q)})
     return rows
 
