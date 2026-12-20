@@ -1,6 +1,6 @@
 # Notes: Has the 2026 energy spike spread to other euro-area prices?
 
-Run 62 (20 December 2026). Panel record: `_review/energy-spike-euro-prices/scores.md`. Rounds: 7.74, 7.96, 8.08 (held back: a count and a method description), 8.24 (held back: method statements), round 5 below.
+Run 62 (20 December 2026). Panel record: `_review/energy-spike-euro-prices/scores.md`. **Published at panel round 7** (owner's gate, ops/NOTES-FROM-EGE.md): v7 at 8.22 (tutor 8.3, finance 8.3, economist 7.8, fact-checker 8.9, designer 7.8; none below 7.0; no figure that disagrees with the data), with round-7 corrections only. Rounds: 7.74, 7.96, 8.08 (held back: a count and a method description), 8.24 (held back: method statements), 8.10 (held back: 2.10 not redoable from displayed inputs; a lost file writer), 8.16 (held back: 2.09 on the page against 2.10 in its CSVs), 8.22.
 
 ## How the piece changed (so a future improvement knows what was tried)
 - First idea: "the spike has not spread beyond energy". Dropped before round 1: at constant tax rates, shop prices outside energy had not moved in 2021 either at the same stage (Germany's July–December 2020 VAT cut inflates official 2021 rates). The difference is at the factory: intermediate-goods inflation rose half as much for a similar rise in producer energy inflation.

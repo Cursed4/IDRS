@@ -628,3 +628,10 @@ Opinions: every reviewer in rounds 2–6 called the data trail exceptionally str
 - Designers in rounds 5–8: body text runs 85–95 characters a line at 768 and 1440; a 66–70ch cap on prose was suggested more than once. Not changed (fixed design; for the next site-wide check to weigh).
 - Footer "author's" uses a straight apostrophe (two designers); `typo()` excludes the footer on purpose.
 - Opinions of the site: "unusually reproducible", "discipline well above typical market commentary", "prose piles up qualifications until the main point is hard to follow" (tutor, round 8).
+
+## Run 62 (energy-spike-euro-prices, seven rounds)
+- Designers in rounds 4–7: a chart title that states a fact (a 10-month gap between peaks) should mark it (dots and labels at both peaks); at 320px the x-axis of a 2019–2026 line chart shows only 2019, 2024 and the end, so the years a title names cannot be found. A shared option to force named ticks and to annotate points would help (site.js).
+- Designers rounds 2–7: the same series drawn in different styles on two charts of one page (goods in shops dashed in one, solid in the next); and the third line style is dashed like reference lines. A per-series `style` override exists in build.py; consider a solid light third style.
+- Two designers: a reference line for a test on an average should span only the test window, not the whole chart (refs with a from/to range).
+- Several reviewers: producer-price series end a month before consumer prices, but chart end labels sit at the last axis tick ("Nov 2026"); label the end month per series.
+- Opinions of the site: "unusually reproducible", "better than most sell-side notes on disclosure", "density, not spin"; tutors repeatedly ask for one plain-words sentence per technical term before the method.
