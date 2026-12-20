@@ -11,13 +11,15 @@ Method (all rates are 12-month changes of monthly indices, in per cent):
      12-month rates for July-December 2021.
   2. Yardsticks for January-June 2027 = a no-new-pressure path + a factory push.
      No new pressure: from the November 2026 index, goods prices in shops (non-energy industrial goods, official
-     HICP) move each month by the average change of that calendar month in 2024 and 2025.
+     HICP) move each month by the average change of that calendar month in the 24 months to November 2025
+     (December from 2023 and 2024).
      Factory push: slope x (average producer-price inflation of intermediate goods nine months before January-June
      2027, less its average nine months before September-November 2026). Slopes: least squares of goods inflation
      at constant tax rates on intermediate-goods inflation nine months earlier, over 2004-2019 and 2021-2023.
      Other lags, two other factory-price measures and a second no-pressure path are in table_yardsticks.csv.
   3. The test line is the midpoint of the two yardsticks' averages, each rounded to two decimals, rounded to one.
-  4. Backtests run the same method from other start months on the constant-tax index.
+  4. Backtests apply the same slopes and push rule from other start months on the constant-tax index; their
+     no-pressure path takes each month's change as the average of that month one and two years before the start.
 
 Python standard library only. Run from the repository root:
 
@@ -142,12 +144,13 @@ for key, label, short, s26, s21 in STAGES:
     a21, b21 = yoy(s21, "2021-02"), yoy(s21, "2021-10")
     a26, b26 = yoy(s26, "2026-02"), yoy(s26, "2026-10")
     o21a, o21b = yoy(s26.replace("CT_", "H_"), "2021-02"), yoy(s26, "2021-10")
-    d21 = dd(b21, a21)   # from the two-decimal rates in chart_pipeline.csv
-    d26 = dd(b26, a26)
+    d21, d26 = r(b21 - a21, 1), r(b26 - a26, 1)   # from unrounded rates
+    for x1, x0, dv in ((b21, a21, d21), (b26, a26, d26)):   # equal to the change of the three-decimal rates shown
+        assert r(r(x1, 3) - r(x0, 3), 1) == dv, (key, x1, x0)
     V[f"{key}_21a"], V[f"{key}_21b"], V[f"{key}_21d"] = f(a21), f(b21), f(d21, 1, True)
     V[f"{key}_26a"], V[f"{key}_26b"], V[f"{key}_26d"] = f(a26), f(b26), f(d26, 1, True)
-    pipe_rows.append([label, short, f"{r(a21, 2):.2f}", f"{r(b21, 2):.2f}", f(d21).replace("−", "-"),
-                      f"{r(a26, 2):.2f}", f"{r(b26, 2):.2f}", f(d26).replace("−", "-"),
+    pipe_rows.append([label, short, f"{r(a21, 3):.3f}", f"{r(b21, 3):.3f}", f(d21).replace("−", "-"),
+                      f"{r(a26, 3):.3f}", f"{r(b26, 3):.3f}", f(d26).replace("−", "-"),
                       "constant tax rates" if s21.startswith("CT_") else "producer prices"])
     if s21.startswith("CT_"):
         oa, ob = yoy(s26, "2021-02"), yoy(s26, "2021-10")
@@ -296,7 +299,7 @@ def cal_path(out_months):
 
 
 pcal = cal_path(TEST)
-V["path0_2325"] = f(sum(p2325) / 6)
+V["path0_2325"] = f(sum(p2325) / 6, 2)
 V["neig_2023_min"] = f(min(yoy(DEP_NOW, f"2023-{m:02d}") for m in range(1, 13)), 2)
 grid = []
 for reg in REGS:
@@ -314,7 +317,11 @@ for reg in REGS:
             grid.append(g)
 
 main = next(g for g in grid if g["reg"] == "P_MIG_ING" and g["k"] == 9 and g["norm"] == "2024-25")
-pre_avg, epi_avg = r(main["avg"]["pre"], 2), r(main["avg"]["epi"], 2)
+# averages as a reader would redo them from the displayed path (2 dp), slopes (3 dp) and rise (2 dp)
+_p0, _rise = r(sum(paths0["2024-25"]) / 6, 2), r(main["rise"], 2)
+pre_avg = r(_p0 + r(main["fits"]["pre"]["b"], 3) * _rise, 2)
+epi_avg = r(_p0 + r(main["fits"]["epi"]["b"], 3) * _rise, 2)
+assert abs(pre_avg - main["avg"]["pre"]) < 0.02 and abs(epi_avg - main["avg"]["epi"]) < 0.02
 line = r((pre_avg + epi_avg) / 2, 1)
 avg0 = sum(paths0["2024-25"]) / 6
 V["pre_avg"], V["epi_avg"], V["line"] = f(pre_avg, 2), f(epi_avg, 2), f(line)
@@ -334,7 +341,6 @@ V["ing_lagged_rise"] = f(main["rise"], 2)
 V["ing_lagged_avg1"], V["ing_base1"], V["ing_lagged_rise1"] = f(sum(lagged) / 6), f(main["xb"]), f(main["rise"])
 V["pre_push"] = f(main["fits"]["pre"]["b"] * main["rise"], 2)
 V["epi_push"] = f(main["fits"]["epi"]["b"] * main["rise"], 2)
-assert abs(float(V["path0_avg"]) + float(V["pre_push"]) - pre_avg) < 0.011
 assert abs(float(V["path0_avg"]) + float(V["epi_push"]) - epi_avg) < 0.011
 # the slope at which the yardstick would land on the line, and its multiple of each fitted slope
 b_star = r((line - float(V["path0_avg"])) / float(V["ing_lagged_rise"]), 2)   # from the displayed figures
@@ -345,6 +351,9 @@ for w in WINDOWS:
 V["epi_first"], V["epi_last"] = f(main["paths"]["epi"][0]), f(main["paths"]["epi"][-1])
 V["pre_first"], V["pre_last"] = f(main["paths"]["pre"][0]), f(main["paths"]["pre"][-1])
 
+_x = [yoy("P_MIG_ING", sh(t, 9)) for t in TEST]
+V["p2325_pre"] = f(sum(p + main["fits"]["pre"]["b"] * (x - main["xb"]) for p, x in zip(p2325, _x)) / 6, 2)
+assert float(V["p2325_pre"]) >= line
 # variant with calendar-2024-25 Decembers
 _xs = [yoy("P_MIG_ING", sh(t, 9)) for t in TEST]
 V["cal_path"] = f(sum(pcal) / 6, 2)
@@ -375,6 +384,18 @@ V["serv_26_max"] = f(max(yoy("H_SERV", t) for t in months("2026-03", "2026-11"))
 V["foodnp_feb"] = f(yoy("H_FOOD_NP", "2026-02"))
 assert min(yoy("H_FOOD_NP", t) for t in months("2026-02", "2026-11")) == yoy("H_FOOD_NP", "2026-07")
 V["neig_2425_max"] = f(max(yoy(DEP_NOW, t) for t in months("2024-01", "2025-12")))
+# from each year's low in producer energy prices (May 2020, May 2025) to October
+assert min(S["P_MIG_NRG"][t] for t in months("2025-01", "2026-02")) == S["P_MIG_NRG"]["2025-05"]
+_tr = {}
+for y0, y1 in ((2020, 2021), (2025, 2026)):
+    for s_ in ("P_MIG_NRG", "P_MIG_ING"):
+        _tr[(y1, s_)] = r(100 * (S[s_][f"{y1}-10"] / S[s_][f"{y0}-05"] - 1), 1)
+V["tr_nrg_21"], V["tr_ing_21"] = f(_tr[(2021, "P_MIG_NRG")]), f(_tr[(2021, "P_MIG_ING")])
+V["tr_nrg_26"], V["tr_ing_26"] = f(_tr[(2026, "P_MIG_NRG")]), f(_tr[(2026, "P_MIG_ING")])
+V["tr_ratio_21"] = f(_tr[(2021, "P_MIG_ING")] / _tr[(2021, "P_MIG_NRG")], 2)
+V["tr_ratio_26"] = f(_tr[(2026, "P_MIG_ING")] / _tr[(2026, "P_MIG_NRG")], 2)
+_rel = [float(V["tr_ratio_26"]) / float(V["tr_ratio_21"])] + [r(v[5], 2) / r(v[2], 2) for _, _, v in rob]
+V["rel_min"], V["rel_max"] = f(100 * min(_rel), 0), f(100 * max(_rel), 0)
 V["lv_nrg_pre21"] = f(100 * (S["P_MIG_NRG"]["2021-02"] / S["P_MIG_NRG"]["2020-05"] - 1))
 assert min(S["P_MIG_NRG"][t] for t in months("2020-01", "2021-02")) == S["P_MIG_NRG"]["2020-05"]
 assert all(p < line for p in main["paths"]["pre"]) and all(p > line for p in main["paths"]["epi"])
@@ -447,6 +468,9 @@ V["bt_sd"], V["bt_sd0"] = f(sd, 2), f(sd0, 2)
 comp = [g for g in grid if g["full"]]
 sep = [g for g in comp if r(g["avg"]["pre"], 2) < line <= r(g["avg"]["epi"], 2)]   # "line or more" fails
 V["grid_n"], V["grid_sep"] = str(len(comp)), str(len(sep))
+V["grid_up_n"] = str(sum(1 for g in comp if g["reg"] != "P_MIG_COG_X_FOOD"))
+V["grid_cog_n"] = str(sum(1 for g in comp if g["reg"] == "P_MIG_COG_X_FOOD"))
+V["grid_close"] = str(sum(1 for g in sep if r(g["avg"]["epi"], 2) - line < 0.1 or line - r(g["avg"]["pre"], 2) < 0.1))
 main_norm = [g for g in comp if g["norm"] == "2024-25" and g["reg"] != "P_MIG_COG_X_FOOD"]
 V["grid_main_n"] = str(len(main_norm))
 V["grid_main_sep"] = str(sum(1 for g in main_norm if g in sep))
@@ -521,8 +545,16 @@ write("table_yardsticks.csv", ["factory_price_measure", "lag_months", "no_new_pr
 tbl = ["| Lag (months) | Pre-2020 pace | 2021–23 pace |", "|---:|---:|---:|"]
 for g in grid:
     if g["reg"] == "P_MIG_ING" and g["norm"] == "2024-25" and g["full"]:
-        tbl.append(f"| {g['k']} | {f(g['avg']['pre'], 2)}% | {f(g['avg']['epi'], 2)}% |")
+        if g["k"] == 9:
+            tp, te = pre_avg, epi_avg
+        else:
+            tp, te = g["avg"]["pre"], g["avg"]["epi"]
+        tbl.append(f"| {g['k']} | {f(tp, 2)}% | {f(te, 2)}% |")
 V["table_yardsticks"] = "\n".join(tbl)
+write("table_months_check.csv", ["months", "energy_ppi_rise_2021", "intermediate_rise_2021", "ratio_2021",
+                                 "energy_ppi_rise_2026", "intermediate_rise_2026", "ratio_2026"],
+      [["energy November-July, intermediate February-October" if a_ == "lag3" else f"{MN[a_]}-{MN[b_]}"]
+       + [f"{x:.2f}" if i % 3 != 2 else f"{x:.3f}" for i, x in enumerate(v)] for a_, b_, v in rob])
 V["fetched"] = "20 Dec 2026"
 
 HL = json.load(open(os.path.join(DATA, "labels_hicp.json")))
@@ -536,7 +568,7 @@ Rates are 12-month changes of monthly indices, in per cent; changes in rates are
 
 - `raw_hicp_ea.csv`: Eurostat, HICP monthly indices, 2025 = 100 (dataset prc_hicp_minr, unit I25, geo EA, the euro
   area in its changing composition, EA21 from 2026), January 1996 to {V["hicp_last"]} (IGD_NNRG, SERV and
-  TOT_X_NRG_FOOD from January 2000).
+  TOT_X_NRG_FOOD from {min(S["H_IGD_NNRG"])}).
   https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table . Codes (coicop18):
 """ + "".join(f"  - {k}: {v}\n" for k, v in HL.items()) + f"""- `raw_hicp_ct_ea.csv`: Eurostat, HICP at constant tax rates, monthly index 2015 = 100 (prc_hicp_cind, unit I15,
   geo EA), December 2002 to December 2025 (the dataset stops there). Codes: CP00 all items, NRG energy, IGD_NNRG

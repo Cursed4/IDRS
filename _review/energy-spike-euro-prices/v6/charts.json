@@ -1,0 +1,137 @@
+{
+ "lead": "pipeline",
+ "charts": [
+  {
+   "id": "pipeline",
+   "type": "bar",
+   "title": "From February to October, intermediate-goods inflation rose {{v:ing_26d}} points in 2026 against {{v:ing_21d}} in 2021",
+   "sub": "Euro area: change in each 12-month inflation rate from February to October, percentage points. Producer energy prices: {{v:nrg_ppi_21d}} points in 2021, {{v:nrg_ppi_26d}} in 2026. Shop prices: constant tax rates for 2021, official figures for 2026.",
+   "source": "Eurostat, producer prices in industry (sts_inppd_m), HICP (prc_hicp_minr) and HICP at constant tax rates (prc_hicp_cind); IDRS calculations. Read {{v:fetched}}.",
+   "alt": "Bar chart, two bars per stage (2021 and 2026), of the change in the 12-month inflation rate from February to October for intermediate goods, consumer goods and food at the factory gate, and goods, processed food and services in shops.",
+   "file": "chart_pipeline.csv",
+   "x": "stage",
+   "xm": "short",
+   "series": [
+    {
+     "col": "change_2021",
+     "name": "2021"
+    },
+    {
+     "col": "change_2026",
+     "name": "2026"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0
+  },
+  {
+   "id": "lag",
+   "type": "line",
+   "title": "In 2021–23, goods inflation in shops peaked {{v:peak_lag}} months after intermediate goods at the factory",
+   "sub": "Euro area, 12-month inflation, per cent, January 2019 to November 2026 (producer prices to October 2026). Shop prices are official HICP figures, including tax changes.",
+   "source": "Eurostat, producer prices in industry (sts_inppd_m) and HICP (prc_hicp_minr); IDRS calculations. Read {{v:fetched}}.",
+   "alt": "Line chart of 12-month inflation of intermediate goods and of consumer goods other than food at the factory gate, and of non-energy industrial goods in shops, in the euro area from 2019 to 2026.",
+   "file": "chart_pipeline_monthly.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "intermediate_ppi",
+     "name": "Intermediate goods"
+    },
+    {
+     "col": "consumer_goods_ex_food_ppi",
+     "name": "Consumer goods, factory"
+    },
+    {
+     "col": "neig_hicp",
+     "name": "Goods in shops"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "ybase": 0
+  },
+  {
+   "id": "test",
+   "type": "line",
+   "title": "At the 2021–23 pace goods inflation in shops would be above the test line in every month of January–June 2027; at the pre-2020 pace, below it",
+   "sub": "Euro area, non-energy industrial goods, 12-month inflation, per cent: actual to November 2026, then two paths, each a no-new-pressure path (averaging {{v:path0_avg}}%, in the data file) plus the factory push at one pace. Averages for January–June 2027: {{v:pre_avg}}% and {{v:epi_avg}}%; labels give June. Dashed line: the test, {{v:line}}% on average.",
+   "source": "Eurostat, HICP (prc_hicp_minr, prc_hicp_cind) and producer prices (sts_inppd_m); IDRS calculations. Read {{v:fetched}}.",
+   "alt": "Line chart of euro-area goods inflation in shops from January 2025 to November 2026, with paths for January to June 2027 at the 2021–23 and pre-2020 paces and a dashed test line.",
+   "file": "chart_test.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "neig_actual",
+     "name": "Actual"
+    },
+    {
+     "col": "pace_2021_23",
+     "name": "2021–23 pace"
+    },
+    {
+     "col": "pre2020_pace",
+     "name": "Pre-2020 pace"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "%"
+   },
+   "refs": [
+    {
+     "y": "{{v:line}}",
+     "label": "Test line"
+    }
+   ]
+  }
+ ],
+ "spark": {
+  "file": "chart_pipeline_monthly.csv",
+  "x": "month",
+  "col": "intermediate_ppi",
+  "name": "Intermediate goods, producer prices, 12-month change, %",
+  "fmt": {
+   "dec": 1,
+   "suffix": "%"
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_pipeline.csv",
+   "label": "Same months, 2021 and 2026, by stage",
+   "note": "6 stages, CSV"
+  },
+  {
+   "file": "chart_pipeline_monthly.csv",
+   "label": "Producer and shop inflation, monthly",
+   "note": "2019 to 2026, CSV"
+  },
+  {
+   "file": "chart_test.csv",
+   "label": "Goods inflation and the two yardsticks",
+   "note": "2025 to 2027, CSV"
+  },
+  {
+   "file": "table_yardsticks.csv",
+   "label": "Yardsticks by measure and lag",
+   "note": "42 versions (30 complete), CSV"
+  },
+  {
+   "file": "table_months_check.csv",
+   "label": "Intermediate per point of energy, by window",
+   "note": "6 windows, CSV"
+  },
+  {
+   "file": "table_inputs.csv",
+   "label": "Energy and commodity inputs, 2021 and 2026",
+   "note": "8 inputs, CSV"
+  }
+ ]
+}

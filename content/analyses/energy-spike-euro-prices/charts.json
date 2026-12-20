@@ -4,7 +4,7 @@
   {
    "id": "pipeline",
    "type": "bar",
-   "title": "On a similar rise in producer energy inflation, intermediate-goods inflation rose half as much in 2026 as in 2021",
+   "title": "From February to October, intermediate-goods inflation rose {{v:ing_26d}} points in 2026 against {{v:ing_21d}} in 2021",
    "sub": "Euro area: change in each 12-month inflation rate from February to October, percentage points. Producer energy prices: {{v:nrg_ppi_21d}} points in 2021, {{v:nrg_ppi_26d}} in 2026. Shop prices: constant tax rates for 2021, official figures for 2026.",
    "source": "Eurostat, producer prices in industry (sts_inppd_m), HICP (prc_hicp_minr) and HICP at constant tax rates (prc_hicp_cind); IDRS calculations. Read {{v:fetched}}.",
    "alt": "Bar chart, two bars per stage (2021 and 2026), of the change in the 12-month inflation rate from February to October for intermediate goods, consumer goods and food at the factory gate, and goods, processed food and services in shops.",
@@ -121,12 +121,12 @@
   {
    "file": "table_yardsticks.csv",
    "label": "Yardsticks by measure and lag",
-   "note": "21 versions, CSV"
+   "note": "42 versions (30 complete), CSV"
   },
   {
    "file": "table_months_check.csv",
    "label": "Intermediate per point of energy, by window",
-   "note": "5 windows, CSV"
+   "note": "6 windows, CSV"
   },
   {
    "file": "table_inputs.csv",
