@@ -650,3 +650,11 @@ Opinions: every reviewer in rounds 2–6 called the data trail exceptionally str
 - **Phone lead chart x-axis skips years unevenly** (2020, 2021, 2022, 2024, Q3 2026) (designers and tutor, rounds 4, 7, 8).
 - **A scatter chart type** (designers, rounds 4 and 8; asked for a rate-against-profit scatter with a fitted line): the shared chart code has only line and bar.
 - Reviewers' view of the site: rigorous, reproducible, honest about limits; "reads more like an audit than research"; stronger than most sell-side notes on checking, weaker on length and peer coverage.
+
+## Run 64 (Xiaomi, eight rounds)
+- **Lead chart height at 1366×768** (designers, rounds 2, 4–8): a two-line title plus a two-line subtitle pushes the plot's x-axis below the fold on common laptops; the reference fits. Keep lead titles to one line, or reduce the lead chart's height a little in the shared code.
+- **Bar value labels vanish on phones** (designers, rounds 5–7): at 390px and 320px no bar is labelled, so a chart whose title quotes one bar cannot be read on a phone. Label at least the highlighted bar at every width.
+- **Row labels break at dashes on phones** ("Q2– / Q3 25", "Jan– / Sep 2025") (designers, rounds 2–8): the table code could set the first column to nowrap.
+- **Inline code (file and script names) renders in browser monospace, heavier than the body** (designers, rounds 6–7): give `code` the sans face at 0.9em, or avoid file names in prose.
+- **Pinned last column covers the column before it at 320px** in five- to seven-column tables (designers, rounds 1–4, 8).
+- Reviewers' view of the site: "unusually rigorous about where its figures come from"; "better than most sell-side work"; weakest on density and on test designs that can separate rival explanations.

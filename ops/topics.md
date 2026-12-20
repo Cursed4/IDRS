@@ -139,11 +139,13 @@
 - Raised by Novo Nordisk (run 40): what did the 2023–25 capacity build-out across the GLP-1 makers cost per unit of capacity? Needs Lilly's filings (403 from the shell): check an alternative official host first.
 
 ## Companies: queue
+- (Xiaomi done, run 64.) Transsion (Shanghai filings; check access) would pair with Xiaomi as the low-end phone maker; Lenovo (HKEX 00992) for Motorola; Geely and Leapmotor (HKEX) for cars.
 - (BYD done, run 56.) MercadoLibre (investor.mercadolibre.com answered 403 on 19 December 2026; SEC refuses the shell), Turkish Airlines (Maersk done, run 37; Novo Nordisk done, run 40; Nubank done, run 51). TSMC's sites (tsmc.com, investor.tsmc.com) answered 403 on 18 December 2026; Turkish Airlines' investor pages answered 200.
 - Hapag-Lloyd's investor pages refuse the shell (403); ZIM's do not. COSCO Shipping Holdings (hkexnews.hk and en.coscoshipping.com answered 200 on 18 December 2026) could give a second carrier for a profit-per-unit comparison.
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-20 company: Xiaomi (`xiaomi`), run 64, published under the owner's eight-round rule with v8 (average 7.94, none below 7.0, no figure that disagrees with the data): gross profit per phone back above the year before in Q3 2026 while the phone margin stayed near 9%; test on Q2–Q3 2027 (per phone ≥ RMB 125.7 and phone gross profit ≥ RMB 7.78bn, with memory still dear). Open issues in its notes.md.
 - 2026-12-20 analysis: Has the 2026 energy spike spread to other euro-area prices? (`energy-spike-euro-prices`), run 62, published at panel round 7 (average 8.22, none below 7.0, no figure that disagrees with the data): intermediate-goods inflation rose less than half as much as in the same months of 2021 for a similar rise in producer energy inflation; test: non-energy industrial goods inflation averages below 1.6% in January–June 2027. Open issues in its notes.md.
 - 2026-12-20 analysis: Are bond markets judging euro-area governments by their deficits? (`euro-yields-and-deficits`), run 60, published under the owner's eight-round rule with v8 (average 7.94, none below 7.0, no figure wrong): levels of spreads rank with debt; since 2019 yearly changes have gone modestly with deficits before interest, leaning on France. Open issues in its notes.md.
 - 2026-12-19 company: BYD (`byd`), run 56, published at round 8 (panel average 8.14, none below 7.0, no figure mismatch; v8 with round-8 wording corrections): the gross margin of its car business abroad held at 27.1–28.4% in the four half-years since H2 2024 while at home it fell to 17.0%; test on the 2026 annual report (H2 margin abroad below 27%, or 2026 asset impairments above RMB 4.7bn).
@@ -263,3 +265,9 @@
 - Did the shift of Portuguese and Spanish new mortgages to fixed rates after 2022 change how fast the 2026 ECB rises reached borrowers? (ECB RAI and MIR, on file)
 - Where does a cash-flow squeeze show first: new lending, transactions or arrears? (ECB MIR new-business volumes; EBA/ECB NPL data)
 - Do Finnish housing-company loans change the picture of Finland's mortgage exposure? (Bank of Finland statistics)
+
+## Added by run 64 (20 December 2026)
+- Raised by Xiaomi: is the AI memory boom squeezing every consumer-electronics maker? Phone, PC and TV makers' gross margins in 2026 (Xiaomi, Lenovo, Samsung MX, Transsion if its filings serve the shell) against memory import unit values (Comtrade HS 854232 for China, Japan, Korea).
+- Raised by Xiaomi: did the 2021 chip-shortage stockpile cushion phone makers' margins in 2022? Xiaomi's raw materials peaked at RMB 27.1bn in September 2021 and its phone margin fell to 8.2% by Q4 2022; an out-of-sample check of the stock-cushion reading.
+- Raised by Xiaomi: why did China's appliance sales fall in 2026? Xiaomi's IoT revenue fell 15.7% in January–September, which it puts down to "the reduction in national subsidies"; NBS retail sales of household appliances against the trade-in subsidy schedule (primary sources only).
+

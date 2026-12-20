@@ -4,8 +4,8 @@
   {
    "id": "gppchg",
    "type": "bar",
-   "title": "Profit per phone: nine quarters below the year before, then +RMB {{v:dgpp_abs_2026q3}} in Q3 2026",
-   "sub": "Change in Xiaomi's smartphone gross profit per phone (gross profit divided by shipments) from the same quarter a year earlier, RMB, Q1 2024 to Q3 2026.",
+   "title": "Profit per phone: below the year before for nine quarters, then +RMB {{v:dgpp_abs_2026q3}} in Q3 2026",
+   "sub": "Change from a year earlier in Xiaomi's smartphone gross profit per phone (gross profit over shipments), RMB, Q1 2024 to Q3 2026.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures computed here. Fetched 20 Dec 2026.",
    "alt": "Bar chart of the year-on-year change in Xiaomi's gross profit per phone by quarter: negative from the second quarter of 2024 to the second quarter of 2026, including {{v:dgpp_2025q4}} yuan in the fourth quarter of 2025, {{v:dgpp_2026q1}} in the first quarter of 2026 and {{v:dgpp_2026q2}} in the second, then {{v:dgpp_2026q3}} in the third quarter of 2026.",
    "file": "chart_yoy_per_phone.csv",
@@ -25,7 +25,7 @@
   {
    "id": "pricecost",
    "type": "bar",
-   "title": "In 2026 revenue and cost per phone both rose by RMB 99–423 from a year earlier; only in Q3 2026 did revenue rise more",
+   "title": "Cost per phone outran revenue per phone in Q1 and Q2 2026; in Q3 revenue rose RMB {{v:drpp_2026q3}}, cost RMB {{v:dcpp_2026q3}}",
    "sub": "Change from the same quarter a year earlier in smartphone revenue per phone and smartphone cost of sales per phone, RMB, Q1 2024 to Q3 2026. In Q3 2026 revenue per phone rose RMB {{v:drpp_2026q3}} and cost per phone RMB {{v:dcpp_2026q3}}. Each change is rounded on its own, so the difference can be RMB 1 away from the chart above.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews; per-phone figures and changes computed here. Fetched 20 Dec 2026.",
    "alt": "Bar chart of the year-on-year change in revenue and cost per Xiaomi phone by quarter. In the fourth quarter of 2025 revenue per phone changed by {{v:drpp_2025q4}} yuan and cost per phone by {{v:dcpp_2025q4}}; in 2026 the changes were {{v:drpp_2026q1}} and {{v:dcpp_2026q1}} in the first quarter, {{v:drpp_2026q2}} and {{v:dcpp_2026q2}} in the second, and {{v:drpp_2026q3}} and {{v:dcpp_2026q3}} in the third.",
@@ -45,9 +45,7 @@
     "dec": 0,
     "plus": true,
     "prefix": "RMB "
-   },
-   "ymax": 500,
-   "ymin": -100
+   }
   },
   {
    "id": "margin",
@@ -75,7 +73,7 @@
    "id": "memory",
    "type": "line",
    "title": "Japan's memory chip imports cost ${{v:mu_jp_2026q2}}–{{v:mu_jp_2026q1}} a unit in 2026's quarters, against ${{v:mu_jp_2025_lo}}–{{v:mu_jp_2025_hi}} in 2025's",
-   "sub": "Japan's imports of memory chips (HS 854232), customs value divided by number of units, US dollars per unit, each quarter, Q1 2021 to Q3 2026. Q3 2025 is missing (no quantity for July 2025); January 2024's quantity is Comtrade's estimate. A unit value mixes price with the kind of chip.",
+   "sub": "Japan's imports of memory chips (HS 854232), customs value divided by number of units, US dollars per unit, each quarter, Q1 2021 to Q3 2026. Q3 2025 is missing (no primary quantity for July 2025); January 2024's quantity is Comtrade's estimate. A unit value mixes price with the kind of chip.",
    "source": "Japan Customs import data as published by UN Comtrade (public preview API), monthly, HS 854232; quarterly unit values computed here. Fetched 20 Dec 2026.",
    "alt": "Line chart of the unit value of Japan's memory chip imports by quarter: {{v:mu_jp_2021q1}} dollars in the first quarter of 2021, a low of {{v:mu_jp_2023q2}} in the second quarter of 2023, {{v:mu_jp_2025_lo}} to {{v:mu_jp_2025_hi}} in the quarters of 2025 with full data, and {{v:mu_jp_2026q1}}, {{v:mu_jp_2026q2}} and {{v:mu_jp_2026q3}} in the first three quarters of 2026.",
    "file": "chart_memory_unit_values.csv",
@@ -96,7 +94,7 @@
    "id": "stock",
    "type": "line",
    "title": "Xiaomi's stock of raw materials rose from RMB {{v:rm_202512}}bn to {{v:rm_202609}}bn in the first nine months of 2026",
-   "sub": "Group inventories at each quarter-end, RMB billion, March 2021 to September 2026: raw materials and finished goods (work in progress, RMB 2–9bn, not shown). The filings do not split raw materials between phones, home devices and cars.",
+   "sub": "Group inventories at each quarter-end, RMB billion, March 2021 to September 2026: raw materials and finished goods, before the provision for write-downs. Work in progress (RMB 2–9bn), spare parts and other items are not shown. The filings do not split raw materials between phones, home devices and cars.",
    "source": "Xiaomi Corporation, quarterly and annual results announcements on HKEXnews, inventory note. Fetched 20 Dec 2026.",
    "alt": "Line chart of Xiaomi's raw materials and finished goods at each quarter-end. Raw materials were {{v:rm_202412}} billion yuan at December 2024, {{v:rm_202512}} at December 2025, {{v:rm_202603}} at March 2026, {{v:rm_202606}} at June and {{v:rm_202609}} at September 2026; finished goods were {{v:fg_202512}} billion at December 2025 and {{v:fg_202609}} at September 2026.",
    "file": "chart_inventories.csv",

@@ -423,3 +423,11 @@
 - **Every quantitative word in the strip must be computed.** "About half" (route mix) was typed and wrong (19 of 84 points); it blocked a round. Put the share in values.json.
 - **Search the cached reports for a "not published" claim before writing it.** Maersk gave its contract share once (70%, Annual Report 2022, p. 19).
 - **Line charts accept `"step": true` on a series** (build.py and site.js): a change of level is drawn as a vertical rise at the new point, not a ramp.
+
+## Run 64 (Xiaomi, eight rounds, published at 7.94)
+- **Per-unit profit rises when a company drops cheap units.** Any "profit per unit held" claim needs a floor on total profit (or volume) and the composition break-even (what the dropped units must have earned for like-for-like profit to rise) before round 1; reviewers found both missing for three rounds.
+- **Weighted-average costing makes stock bought early a cushion in a rising market.** A test of pricing power after a stock build must apply the same conditions to pass and fail; gating only the pass on "stock back to normal" made the test unwinnable (the ratio had to fall 0.58 against a record fall of 0.09).
+- **A memory price proxy:** UN Comtrade HS 854232 (memories) imports with quantities in units; Japan's monthly series is usable to October 2026, the US one lacks quantities in many months, Korea stops at December 2025. Unit values move with the kind of chip; say so and gate on a band, not a point. A zero quantity may have an alternative quantity (altQty) in the same unit.
+- **HKEX quarterly results announcements** give revenue and cost of sales by business line, shipments and ASP in text, and the year-ago column: parse the year-over-year section and check every restatement agrees (`analysis/xiaomi/parse.py` is a template). Q1 announcements say "Compared with", others "Compared to".
+- **Samsung's quarterly earnings decks** (images.samsung.com/is/content/samsung/assets/global/ir/docs/<year>_<n>Q_conference_eng.pdf) serve the shell; the "Sales and Operating Profit" page gives the year-ago, previous and current quarter for MX/NW and Memory.
+- **Never run `build.py --help`:** it has no help option and builds into `docs/`.
