@@ -447,6 +447,25 @@ def within_r2(years, members, with_start):
 
 put("r2_def", q(within_r2(recent, TEN, False) * 100, 0))
 put("r2_both", q(within_r2(recent, TEN, True) * 100, 0))
+
+
+def within_r2_start(years, members):
+    rows_ = [(t, float(spread(c, months(t, "octnov")) - spread(c, months(t - 1, "octnov"))), float(spread(c, months(t - 1, "octnov"))))
+             for t in years for c in members]
+    by = defaultdict(list)
+    for r_ in rows_:
+        by[r_[0]].append(r_)
+    dm = []
+    for rs in by.values():
+        m = [st.mean(r_[i] for r_ in rs) for i in (1, 2)]
+        dm += [(r_[1] - m[0], r_[2] - m[1]) for r_ in rs]
+    b = sum(x * y for y, x in dm) / sum(x * x for _, x in dm)
+    return 1 - sum((y - b * x) ** 2 for y, x in dm) / sum(y * y for y, _ in dm)
+
+
+put("r2_start", q(within_r2_start(recent, TEN) * 100, 0))
+put("pool_2023_bp", q(Decimal(V["fr_it_prim_gap"]) * Decimal(V["pool_2023_2026"]), 0))
+put("fr_it_dec25_bp", q((Y["FR"]["2025-12"] - Y["IT"]["2025-12"]) * 100, 1))
 put("fr_be_gap", q(spread("FR", AUT) - spread("BE", AUT)))
 write("chart_changes.csv", ["year", "members", "rank_corr_change_with_deficit_before_interest", "rank_corr_change_with_debt",
                             "partial_with_deficit_before_interest_given_starting_spread",

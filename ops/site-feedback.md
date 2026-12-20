@@ -621,3 +621,10 @@ Opinions: every reviewer in rounds 2–6 called the data trail exceptionally str
 - **Table notes at 828px (run 54): done** (720px, the text width).
 - **Revision-history lines must say AI reviewers (run 54): done** on every page.
 - **Still open:** interval whiskers on estimate bars; a scatter chart type; one encoding per concept across a page (use `style` per series when a piece is revised); quarter labels on short quarterly line charts; ISO dates in screen-reader descriptions; density of statistics in prose (a writing rule, every reviewer, every round). The lead chart of world-trade starts below the first screen at 1440×900 because its standfirst and subtitle are long.
+
+## Run 60 (euro-yields-and-deficits, eight rounds)
+- Several reviewers across rounds: tables on phones were clipped when the last column is pinned and five or more columns are present (rounds 3–4); fixed on this page by narrower tables. A shared fix (pin only the first column when the table has five or more numeric columns) would help other pages.
+- Two designers (rounds 7–8): year ticks skip the years a title is about (2019, 2011) at some widths and the axis jumps from 2023 to 2026; the bar chart cannot mark a period (a band or rule on bar charts would help). Not changed this run (shared site.js).
+- Designers in rounds 5–8: body text runs 85–95 characters a line at 768 and 1440; a 66–70ch cap on prose was suggested more than once. Not changed (fixed design; for the next site-wide check to weigh).
+- Footer "author's" uses a straight apostrophe (two designers); `typo()` excludes the footer on purpose.
+- Opinions of the site: "unusually reproducible", "discipline well above typical market commentary", "prose piles up qualifications until the main point is hard to follow" (tutor, round 8).

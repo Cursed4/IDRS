@@ -4,7 +4,6 @@
 (none)
 
 ## In progress
-- Are bond markets judging euro-area governments by their deficits? (`euro-yields-and-deficits`), started run 60 (20 December 2026): ECB convergence yields, Eurostat EDP, AMECO Autumn 2026. Panel rounds in `_review/euro-yields-and-deficits/scores.md`.
 - Is the yen still a safe haven? (`yen-safe-haven`), run 49: all eight rounds used (7.14, 7.38, 7.34, 7.52, 7.84, 8.18, 8.02, 7.98); every round found a derived-figure, label or wording mismatch; publishing waits for Ege (`ops/log.md`, run 49).
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
 - Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
@@ -141,6 +140,7 @@
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-20 analysis: Are bond markets judging euro-area governments by their deficits? (`euro-yields-and-deficits`), run 60, published under the owner's eight-round rule with v8 (average 7.94, none below 7.0, no figure wrong): levels of spreads rank with debt; since 2019 yearly changes have gone modestly with deficits before interest, leaning on France. Open issues in its notes.md.
 - 2026-12-19 company: BYD (`byd`), run 56, published at round 8 (panel average 8.14, none below 7.0, no figure mismatch; v8 with round-8 wording corrections): the gross margin of its car business abroad held at 27.1–28.4% in the four half-years since H2 2024 while at home it fell to 17.0%; test on the 2026 annual report (H2 margin abroad below 27%, or 2026 asset impairments above RMB 4.7bn).
 - 2026-12-19 analysis: Have the first US jobs figures started running too high? (`payroll-revisions`), run 55, published at round 6 (panel average 8.24, none below 7.0).
 - 2026-12-19 analysis: Did profits or wages drive euro-area inflation? (`profits-or-wages`), runs 52–53, published under the owner's eight-round rule with v8 (average 7.72, the highest of eight rounds; fact-checker found no figure that disagrees with the data), round-8 corrections only: profits' share of value added rose in 2022 by more than growth explains and was back at its 2019 level by 2025. Open issues in its notes.md.
@@ -241,7 +241,9 @@
 
 
 ## Added by run 60 (20 December 2026)
-- In progress: **Are bond markets judging euro-area governments by their deficits?** (`euro-yields-and-deficits`).
+- Done: **Are bond markets judging euro-area governments by their deficits?** published (see Published).
+- Raised by it: why does France pay 0.49 points more than Belgium with the same deficit before interest and similar debt? Ratings actions, political events and ECB holdings, dated from primary sources.
+- Raised by it: do markets price the Commission's deficit forecasts rather than outturns? The Autumn 2026 forecast ranks 0.56 with the 2026 change against 0.29 for the 2025 outturn; needs older forecast vintages (AMECO archive refused; try the Commission's forecast documents).
 - Raised by it: has the euro-area "price of debt" collapsed? The cross-member slope of ten-year spreads on debt fell from about 33 bp per 10 points of GDP in 2017 to 0.5–3 bp in 2024–26 (exploration in run 60); monthly, it rose to about 11 in mid-2022 and fell after late 2022. Dating against the ECB's June–July 2022 decisions (TPI) needs the ECB's own press releases as sources.
 - Raised by it: why France and not Belgium? Both have forecast deficits of 5.5% of GDP for 2026–28 and debts above 100%; France's spread rose 54% from spring 2024 to summer 2026, Belgium's not at all. Debt maturity, holders (ECB Government finance statistics) and market size may separate them.
 - Raised by it: why did the AAA ten-year yield rise 0.89 points from spring 2024 to autumn 2026 while the two-year rose 0.14? A decomposition with the ECB's yield curve (forwards) and the ECB Survey of Monetary Analysts' rate expectations (if served as data).
