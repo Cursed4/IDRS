@@ -65,7 +65,7 @@ for q in QS_ALL:
     gp = r(rev - cost, 1)
     rpp_, cpp_ = r(rev / sh, 0), r(cost / sh, 0)
     phone[q] = {"rev": rev, "cost": cost, "gp": gp, "ship": sh, "asp": asp,
-                "gm": r(100 * gp / rev, 1), "gpp": rpp_ - cpp_, "cpp": cpp_, "rpp": rpp_}  # gross profit per phone as a reader gets it
+                "gm": r(100 * gp / rev, 1), "gpp": r(gp / sh, 0), "gpp1": r(gp / sh, 1), "cpp": cpp_, "rpp": rpp_}
 
 rows = []
 for q in QS_ALL:
@@ -86,7 +86,7 @@ for q in QS_ALL:
 def agg(qs):
     rev = r(sum(phone[q]["rev"] for q in qs), 1); cost = r(sum(phone[q]["cost"] for q in qs), 1)
     sh = r(sum(phone[q]["ship"] for q in qs), 1); gp = r(rev - cost, 1)
-    return {"rev": rev, "cost": cost, "gp": gp, "ship": sh, "gpp": r(rev / sh, 0) - r(cost / sh, 0), "cpp": r(cost / sh, 0),
+    return {"rev": rev, "cost": cost, "gp": gp, "ship": sh, "gpp": r(gp / sh, 0), "gpp1": r(gp / sh, 1), "cpp": r(cost / sh, 0),
             "rpp": r(rev / sh, 0), "gm": r(100 * gp / rev, 1)}
 
 
@@ -147,12 +147,18 @@ rows = []
 for q in QS_ALL:
     qa = "%d-%s" % (int(q[:4]) - 1, q[5:])
     if q >= "2024-Q1" and qa in phone:
-        rows.append([q, QS(q), "%.0f" % (phone[q]["rpp"] - phone[qa]["rpp"]), "%.0f" % (phone[q]["cpp"] - phone[qa]["cpp"]),
-                     "%.0f" % (phone[q]["gpp"] - phone[qa]["gpp"])])
+        u = lambda x, k: x[k] / x["ship"]
+        rows.append([q, QS(q), "%.0f" % r(u(phone[q], "rev") - u(phone[qa], "rev"), 0), "%.0f" % r(u(phone[q], "cost") - u(phone[qa], "cost"), 0),
+                     "%.0f" % (phone[q]["gpp"] - phone[qa]["gpp"])])  # revenue and cost changes from unrounded figures; gross profit change from the displayed levels
 wcsv("chart_yoy_per_phone.csv", ["quarter", "label", "revenue_per_phone_change_rmb", "cost_per_phone_change_rmb",
                                  "gross_profit_per_phone_change_rmb"], rows)
 Y = {row[0]: row for row in rows}
+neg = [row for row in rows if row[0] >= "2024-Q2" and row[0] <= "2026-Q2"]
+assert all(float(row[4]) < 0 for row in neg) and float(Y["2026-Q3"][4]) > 0 and float(Y["2024-Q1"][4]) > 0
+put("neg_run_n", ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][len(neg)])
 put("drpp_2025q4_abs", f(abs(float(Y["2025-Q4"][2])), 0))
+for q in ["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]:
+    put("dgpp_" + KEY(q), f(float(Y[q][4]), 0, plus=True)); put("dgpp_abs_" + KEY(q), f(abs(float(Y[q][4])), 0))
 for q in ["2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3"]:
     put("drpp_" + KEY(q), f(float(Y[q][2]), 0)); put("dcpp_" + KEY(q), f(float(Y[q][3]), 0))
 put("gap_asp_max", f(max(abs(phone[q]["rpp"] - phone[q]["asp"]) for q in QS_ALL), 1))
@@ -165,16 +171,30 @@ yo = []
 for (qa, qb), g in sorted(pp.items()):
     ka = ("%d-%s" % (int(qa[:4]) - 1, qa[5:]), "%d-%s" % (int(qb[:4]) - 1, qb[5:]))
     if ka in pp:
-        yo.append((qa, qb, pp[ka]["gpp"], g["gpp"], pp[ka]["gm"], g["gm"]))
+        yo.append((qa, qb, pp[ka]["gpp1"], g["gpp1"], pp[ka]["gm"], g["gm"]))
 wcsv("table_two_quarter_year_on_year.csv", ["first_quarter", "second_quarter", "gpp_year_earlier_rmb", "gpp_rmb",
-                                            "gm_year_earlier_pct", "gm_pct"], [[y[0], y[1], "%.0f" % y[2], "%.0f" % y[3], "%.1f" % y[4], "%.1f" % y[5]] for y in yo])
+                                            "gm_year_earlier_pct", "gm_pct"], [[y[0], y[1], "%.1f" % y[2], "%.1f" % y[3], "%.1f" % y[4], "%.1f" % y[5]] for y in yo])
 put("yo_n", str(len(yo))); put("yo_fell", str(sum(1 for y in yo if y[3] < y[2]))); put("yo_rose", str(sum(1 for y in yo if y[3] >= y[2])))
-TEST_LINE = pp[("2025-Q4", "2026-Q1")]["gpp"]
-put("test_line", f(TEST_LINE, 0))
-for k_, qq in [("pp_q224_q324", ("2024-Q2", "2024-Q3")), ("pp_q225_q325", ("2025-Q2", "2025-Q3")), ("pp_q226_q326", ("2026-Q2", "2026-Q3")), ("pp_q424_q125", ("2024-Q4", "2025-Q1")),
+TEST_LINE = pp[("2025-Q4", "2026-Q1")]["gpp1"]; TEST_B = pp[("2026-Q2", "2026-Q3")]["gpp1"]
+put("test_line", f(TEST_LINE, 1)); put("test_b", f(TEST_B, 1))
+# no-change base rate: change from a Q2-Q3 pair to the following Q4-Q1 pair, applied to the latest Q2-Q3 pair
+chg = []
+for y_ in range(2021, 2026):
+    a2, b2 = pp[("%d-Q2" % y_, "%d-Q3" % y_)]["gpp1"], pp[("%d-Q4" % y_, "%d-Q1" % (y_ + 1))]["gpp1"]
+    chg.append((y_, b2 / a2 - 1))
+passes = sum(1 for y_, c in chg if TEST_B * (1 + c) >= TEST_LINE)
+put("nc_pass", str(passes)); put("nc_n", str(len(chg)))
+put("nc_list", ", ".join("%s%%" % f(100 * c, 1, plus=True) for y_, c in chg))
+ss = [(y_, pp[("%d-Q2" % y_, "%d-Q3" % y_)]["gpp1"], pp[("%d-Q2" % (y_ + 1), "%d-Q3" % (y_ + 1))]["gpp1"]) for y_ in range(2021, 2026)]
+put("ss_rose", str(sum(1 for y_, a3, b3 in ss if b3 >= a3))); put("ss_n", str(len(ss)))
+put("mem_band", "3.50"); put("mem_band_base", "1.75")
+for k_, qq in [("pp_q223_q323", ("2023-Q2", "2023-Q3")), ("pp_q224_q324", ("2024-Q2", "2024-Q3")), ("pp_q225_q325", ("2025-Q2", "2025-Q3")), ("pp_q226_q326", ("2026-Q2", "2026-Q3")), ("pp_q424_q125", ("2024-Q4", "2025-Q1")),
                ("pp_q425_q126", ("2025-Q4", "2026-Q1"))]:
-    put(k_, f(pp[qq]["gpp"], 0)); put(k_.replace("pp_", "ppm_"), f(pp[qq]["gm"], 1))
-put("pp_drop_needed_pct", f(100 * (pp[("2026-Q2", "2026-Q3")]["gpp"] - TEST_LINE) / pp[("2026-Q2", "2026-Q3")]["gpp"], 0))
+    put(k_, f(pp[qq]["gpp1"], 1)); put(k_.replace("pp_", "ppm_"), f(pp[qq]["gm"], 1))
+put("pp_drop_needed_pct", f(100 * (TEST_B - TEST_LINE) / TEST_B, 0))
+# objection: at the Q2-Q3 2025 margin, Q2-Q3 2026 revenue per phone would carry
+g25, g26 = pp[("2025-Q2", "2025-Q3")], pp[("2026-Q2", "2026-Q3")]
+put("rpp_q2q3_2026", f(g26["rev"] / g26["ship"], 0)); put("gpp_at_q2q3_2025_gm", f(g25["gm"] / 100 * r(g26["rev"] / g26["ship"], 0), 0))
 # the margin test: phone gross margin over two neighbouring quarters (total gross profit over total revenue)
 M_HOLD, M_FAIL = full[2025]["gm"], nine[2025]["gm"]  # 10.9 (FY2025) and 11.7 (9M 2025)
 put("mt_hold", f(M_HOLD, 1)); put("mt_fail", f(M_FAIL, 1))
@@ -198,7 +218,7 @@ for qa, qb in [("2024-Q4", "2025-Q1"), ("2025-Q4", "2026-Q1"), ("2025-Q2", "2025
 put("gm_at_2025_gpp", f(100 * a["gpp"] / b["rpp"], 1))
 put("gpp_at_2025_gm", f(a["gm"] / 100 * b["rpp"], 0)); put("gpp_at_fy2025_gm", f(full[2025]["gm"] / 100 * b["rpp"], 0))
 # revenue x margin decomposition of the fall in phone gross profit (displayed bn figures)
-R25, R26 = r(a["rev"] / 1000, 1), r(b["rev"] / 1000, 1); G25, G26 = r(a["gp"] / 1000, 1), r(b["gp"] / 1000, 1)
+R25, R26 = a["rev"] / 1000, b["rev"] / 1000; G25, G26 = a["gp"] / 1000, b["gp"] / 1000  # unrounded
 mpart = G26 - G25 / R25 * R26; rpart = G25 / R25 * (R26 - R25)
 put("dec_margin_part", f(abs(mpart), 1)); put("dec_revenue_part", f(abs(rpart), 1))
 assert abs(mpart + rpart - (G26 - G25)) < 1e-9
@@ -277,7 +297,7 @@ cg = r(L["2026-Q3"]["total"][1] / 1000, 1)
 put("cost_group_q326", f(cg, 1)); put("rm_over_group_cost_q326", f(float(I["2026-09-30"][2]) / cg, 1))
 put("rm_202512_over_cost_q425", f(float(I["2025-12-31"][2]) / r(L["2025-Q4"]["total"][1] / 1000, 1), 2))
 put("cost_group_q425", f(r(L["2025-Q4"]["total"][1] / 1000, 1), 1))
-put("inv_202512_over_cost_q425", f(float(I["2025-12-31"][4]) / r(L["2025-Q4"]["total"][1] / 1000, 1), 2))
+put("inv_202512_over_cost_q425", f(float([x for x in inv if x["date"] == "2025-12-31"][0]["inventories_rmb_k"]) / 1000 / L["2025-Q4"]["total"][1], 2))
 seg = {row["date"]: row for row in inv}
 put("wd_2026q3", f(float(seg["2026-09-30"]["inventory_writedown_rmb_k"]) / 1e6, 2))
 put("wd_2025q3", f(float(seg["2025-09-30"]["inventory_writedown_rmb_k"]) / 1e6, 2))
@@ -400,6 +420,8 @@ put("ocf_9m2026_abs", f(abs(float(cd["2026-Q3"]["operating_cash_flow_year_to_dat
 put("ocf_q32026_abs", f(abs(float(cd["2026-Q3"]["operating_cash_flow_quarter_rmb_m"]) / 1000), 1))
 put("inv_chg_q3", f(float(I["2026-09-30"][4]) - float(I["2026-06-30"][4]), 1))
 put("ocf_q3_over_cash_pct", f(100 * abs(float(cd["2026-Q3"]["operating_cash_flow_quarter_rmb_m"]) / 1000) / float(cd["2026-Q3"]["cash_resources_rmb_bn_as_stated"]), 0))
+put("cce_202609", f(float(cd["2026-Q3"]["cash_and_equivalents_rmb_k"]) / 1e6, 1))
+put("tp_202606", f(float(cd["2026-Q2"]["trade_payables_rmb_k"]) / 1e6, 1))
 put("prep_202512", f(float(cd["2025-Q4"]["prepayments_and_other_receivables_rmb_k"]) / 1e6, 1))
 put("prep_202609", f(float(cd["2026-Q3"]["prepayments_and_other_receivables_rmb_k"]) / 1e6, 1))
 put("tp_202512", f(float(cd["2025-Q4"]["trade_payables_rmb_k"]) / 1e6, 1))
