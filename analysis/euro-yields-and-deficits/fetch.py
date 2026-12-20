@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the raw series for "Did euro-area governments that borrowed more pay more after the ECB began cutting?"
+"""Download the raw series for "Are bond markets judging euro-area governments by their deficits?"
 
 Writes, in docs/data/euro-yields-and-deficits/ (long format):
   raw_ecb_irs.csv        ECB, long-term interest rates for convergence purposes (dataset IRS): 10-year government

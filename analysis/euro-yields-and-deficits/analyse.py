@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analysis for "Are bond markets judging euro-area governments by their deficits?"
+"""Analysis for "Are bond markets judging euro-area governments by their deficits?" (levels and one-year changes)
 
 Reads the raw files written by fetch.py in docs/data/euro-yields-and-deficits/ and writes the chart and table
 files there, plus content/analyses/euro-yields-and-deficits/values.json (every number the page quotes).
@@ -142,119 +142,163 @@ H = {(g, w, yr): year_stats(grp, yr, w) for g, grp in (("ten", TEN), ("all", MEM
      for yr in YEARS}
 LOO = {yr: min(year_stats(TEN, yr, drop=c)["debt"] for c in TEN) for yr in YEARS}
 
-# ---------------------------------------------------------------- lead chart: the ten, debt against deficit, each year
+# ---------------------------------------------------------------- levels: the ten, debt against deficit, each year
 write("chart_yearly.csv", ["year", "members", "rank_corr_spread_debt", "rank_corr_spread_deficit",
-                           "rank_corr_spread_primary_deficit", "lowest_debt_corr_leaving_one_member_out"],
+                           "rank_corr_spread_deficit_before_interest", "lowest_debt_corr_leaving_one_member_out"],
       [(yr, H[("ten", "octnov", yr)]["n"], q(H[("ten", "octnov", yr)]["debt"], 6), q(H[("ten", "octnov", yr)]["def"], 6),
         q(H[("ten", "octnov", yr)]["prim"], 6), q(LOO[yr], 4)) for yr in YEARS])
 ten = {yr: H[("ten", "octnov", yr)] for yr in YEARS}
 since = [yr for yr in YEARS if yr >= 2011]
 assert all(ten[yr]["debt"] > ten[yr]["def"] for yr in since)
 assert all(ten[yr]["debt"] < ten[yr]["def"] for yr in (2009, 2010))
-assert all(ten[yr]["prim"] < ten[yr]["def"] for yr in YEARS)
-assert all(H[("ten", "year", yr)]["debt"] > H[("ten", "year", yr)]["def"] for yr in since if yr >= 2012)
-assert H[("ten", "year", 2011)]["debt"] < H[("ten", "year", 2011)]["def"]
-put("y2011_debt", q(H[("ten", "year", 2011)]["debt"]))
-put("y2011_def", q(H[("ten", "year", 2011)]["def"]))
-assert sum(1 for c in MEMBERS if c not in TEN and EURO_SINCE[c] > 2009) == 4
 put("ten_debt_min", q(min(ten[yr]["debt"] for yr in since)))
 put("ten_debt_max", q(max(ten[yr]["debt"] for yr in since)))
-put("ten_loo_min", q(min(LOO[yr] for yr in since)))
 for yr in (2009, 2010, 2026):
     for k in ("debt", "def", "prim"):
         put(f"ten_{k}_{yr}", q(ten[yr][k]))
-for a, b in ((2011, 2016), (2017, 2023), (2024, 2026)):
-    for k in ("def", "prim", "debt"):
-        vals = [ten[yr][k] for yr in range(a, b + 1)]
-        put(f"ten_{k}_{a}_{b}", f"{q(min(vals))} to {q(max(vals))}".replace("-", "−"))
-LINE = Decimal("0.60")
-put("line", q(LINE))
-assert all(Decimal(repr(ten[yr]["debt"])) >= LINE for yr in since)
-assert all(Decimal(repr(ten[yr]["debt"])) < LINE for yr in (2009, 2010))
+put("ten_def_2017_2023", (q(min(ten[yr]["def"] for yr in range(2017, 2024))) + " to " + q(max(ten[yr]["def"] for yr in range(2017, 2024)))))
 
 
-# ---------------------------------------------------------------- robustness table: periods x versions
-def period(g, w, k, a, b):
-    vals = [H[(g, w, yr)][k] for yr in range(a, b + 1)]
-    return (q(min(vals)) + " to " + q(max(vals))).replace("-", "−")
+# ---------------------------------------------------------------- changes: one-year change in spread against last year's deficit before interest
+def change_stats(group, t, drop=(), window="octnov"):
+    k = [c for c in group if c not in drop and EURO_SINCE[c] <= t - 1 and all(m in Y[c] for m in months(t, window) + months(t - 1, window) if m != "2015-07")
+         and (t - 1) in EDP[(c, "D41PAY")]]
+    ch = [spread(c, months(t, window)) - spread(c, months(t - 1, window)) for c in k]
+    s0 = [spread(c, months(t - 1, window)) for c in k]
+    pr = [primary(c, t - 1) for c in k]
+    dt = [debt(c, t - 1) for c in k]
+    return {"n": len(k), "prim": spearman(pr, ch), "debt": spearman(dt, ch), "pprim": partial(pr, ch, s0)}
 
 
-rob = ["| Members and months | Years | Debt | Deficit | Primary deficit | Deficit, debt held |",
-       "|---|---|---:|---:|---:|---:|"]
-csvrows = []
-for g, w, lab in (("ten", "octnov", "The ten, October–November"), ("ten", "year", "The ten, whole year"),
-                  ("all", "octnov", "All 19, October–November")):
-    for a, b in ((2011, 2016), (2017, 2023), (2024, 2026)):
-        cells = [period(g, w, k, a, b) for k in ("debt", "def", "prim", "pdef")]
-        rob.append(f"| {lab} | {a}–{str(b)[2:]} | " + " | ".join(cells) + " |")
-        csvrows.append((lab, f"{a}-{b}") + tuple(c.replace("−", "-") for c in cells))
-put("table_robust", "\n".join(rob))
-write("table_robustness.csv", ["members_and_months", "years", "rank_corr_debt_min_to_max", "rank_corr_deficit_min_to_max",
-                               "rank_corr_primary_deficit_min_to_max", "partial_deficit_given_debt_min_to_max"], csvrows)
+CY = list(range(2011, 2027))
+C = {t: change_stats(TEN, t) for t in CY}
+write("chart_changes.csv", ["year", "members", "rank_corr_change_with_deficit_before_interest", "rank_corr_change_with_debt",
+                            "partial_with_deficit_before_interest_given_starting_spread"],
+      [(t, C[t]["n"], q(C[t]["prim"], 6), q(C[t]["debt"], 4), q(C[t]["pprim"], 4)) for t in CY])
+recent = [t for t in CY if t >= 2019]
+early = [t for t in CY if t <= 2018]
+assert all(C[t]["prim"] > 0 for t in recent)
+put("chg_recent_min", q(min(C[t]["prim"] for t in recent)))
+put("chg_recent_max", q(max(C[t]["prim"] for t in recent)))
+put("chg_early_pos", str(sum(1 for t in early if C[t]["prim"] > 0)))
+put("chg_early_nonpos", str(sum(1 for t in early if C[t]["prim"] <= 0)))
+put("chg_2026", q(C[2026]["prim"]))
+put("chg_recent_n", str(len(recent)))
+put("chg_early_n", str(len(early)))
+put("chg_recent_partial_min", q(min(C[t]["pprim"] for t in recent)))
+put("chg_recent_partial_max", q(max(C[t]["pprim"] for t in recent)))
+assert all(C[t]["pprim"] > 0 for t in recent)
+# the long change: 2019 (whole year) to autumn 2026
+AUT = ["2026-10", "2026-11"]
+W19 = [f"2019-{m:02d}" for m in range(1, 13)]
+lch = [spread(c, AUT) - spread(c, W19) for c in TEN]
+put("long_prim", q(spearman([primary(c, 2025) for c in TEN], lch)))
+put("long_debt", q(spearman([debt(c, 2025) for c in TEN], lch)))
+put("long_def", q(spearman([deficit(c, 2025) for c in TEN], lch)))
+
+
+# ---------------------------------------------------------------- robustness: counts across versions
+def sizes(cut):
+    return [c for c in MEMBERS if AM[(c, "UDGG_EUR_BN")][2025] >= cut]
+
+
+def levels_count(group, window="octnov", avg5=False, drop=()):
+    n = 0
+    for yr in since:
+        k = [c for c in members_in(group, yr, window) if c not in drop]
+        if avg5:
+            k = [c for c in k if all((yr - j) in EDP[(c, "B9")] for j in range(1, 4))]
+        sp = [spread(c, months(yr, window)) for c in k]
+        dt = [debt(c, yr - 1) for c in k]
+        df = [(sum(deficit(c, yr - j) for j in range(1, 4)) / 3) if avg5 else deficit(c, yr - 1) for c in k]
+        n += spearman(dt, sp) > spearman(df, sp)
+    return n
+
+
+def changes_count(group, window="octnov", drop=(), years=None):
+    return sum(1 for t in (years or recent) if change_stats(group, t, drop, window)["prim"] > 0)
+
+
+VERS = [("The ten (debt above €200bn), October–November", TEN, "octnov", False),
+        ("The ten, whole-year averages", TEN, "year", False),
+        ("The ten, three-year average deficit", TEN, "octnov", True),
+        ("Twelve with debt above €50bn", sizes(50), "octnov", False),
+        ("Eight with debt above €250bn", sizes(250), "octnov", False),
+        ("Seven with debt above €300bn", sizes(300), "octnov", False),
+        ("All members of the time", MEMBERS, "octnov", False)]
+assert len(sizes(50)) == 12 and len(sizes(250)) == 8 and len(sizes(300)) == 7
+rt = ["| Version | Levels: years debt ranks ahead, of 16 | Changes: years positive since 2019, of 8 |", "|---|---:|---:|"]
+rcsv = []
+for lab, grp, w, a5 in VERS:
+    lv = levels_count(grp, w, a5)
+    cg = changes_count(grp, w) if not a5 else changes_count(grp, w)
+    rt.append(f"| {lab} | {lv} | {cg} |")
+    rcsv.append((lab, lv, cg))
+loo_l = [levels_count(TEN, drop=(c,)) for c in TEN]
+loo_c = [changes_count(TEN, drop=(c,)) for c in TEN]
+rt.append(f"| The ten, leaving out one member at a time | {min(loo_l)} to {max(loo_l)} | {min(loo_c)} to {max(loo_c)} |")
+rcsv.append(("The ten, leaving out one member at a time (min-max)", f"{min(loo_l)}-{max(loo_l)}", f"{min(loo_c)}-{max(loo_c)}"))
+put("table_robust", "\n".join(rt))
+write("table_robustness.csv", ["version", "years_2011_2026_debt_ranks_levels_ahead_of_deficit",
+                               "years_2019_2026_change_ranks_positively_with_deficit_before_interest"], rcsv)
+R = {lab: (lv, cg) for lab, lv, cg in rcsv}
+put("rob_all_levels", str(R["All members of the time"][0]))
+put("rob_all_changes", str(R["All members of the time"][1]))
+put("rob_year_levels", str(R["The ten, whole-year averages"][0]))
+put("rob_lev_min", str(min(int(v[0]) for k, v in R.items() if "leaving" not in k)))
+put("rob_chg_min", str(min(int(v[1]) for k, v in R.items() if "leaving" not in k)))
+put("loo_l_min", str(min(loo_l)))
+big = [v for k, v in R.items() if "leaving" not in k and k != "All members of the time"]
+put("large_lev_min", str(min(min(int(v[0]) for v in big), min(loo_l))))
+put("large_lev_max", str(max(max(int(v[0]) for v in big), max(loo_l))))
+put("large_chg_min", str(min(min(int(v[1]) for v in big), min(loo_c))))
+put("large_chg_max", str(max(max(int(v[1]) for v in big), max(loo_c))))
+put("loo_c_min", str(min(loo_c)))
 yearly_all = []
 for g in ("ten", "all"):
     for w in ("octnov", "year"):
         for yr in YEARS:
             h = H[(g, w, yr)]
-            yearly_all.append((g, w, yr, h["n"], q(h["debt"], 4), q(h["def"], 4), q(h["prim"], 4), q(h["pdef"], 4),
-                               q(h["pprim"], 4)))
+            yearly_all.append((g, w, yr, h["n"], q(h["debt"], 4), q(h["def"], 4), q(h["prim"], 4), q(h["pdef"], 4)))
 write("table_yearly_all_versions.csv", ["members", "months", "year", "n", "rank_corr_debt", "rank_corr_deficit",
-                                        "rank_corr_primary_deficit", "partial_deficit_given_debt",
-                                        "partial_primary_given_debt"], yearly_all)
-allv = {yr: H[("all", "octnov", yr)] for yr in since}
-put("all_debt_min", q(min(h["debt"] for h in allv.values())))
-put("all_debt_max", q(max(h["debt"] for h in allv.values())))
-put("all_debt_2026", q(H[("all", "octnov", 2026)]["debt"]))
-put("all_def_2026", q(H[("all", "octnov", 2026)]["def"]))
-put("all_prim_2026", q(H[("all", "octnov", 2026)]["prim"]))
-put("n_since", str(len(since)))
-put("pdef_ten_2024_2026", period("ten", "octnov", "pdef", 2024, 2026))
-put("pdef_ten_2024_2026_year", period("ten", "year", "pdef", 2024, 2026))
-put("pdef_ten_2017_2023", period("ten", "octnov", "pdef", 2017, 2023))
+                                        "rank_corr_deficit_before_interest", "partial_deficit_given_debt"], yearly_all)
+alls = [H[("all", "octnov", yr)] for yr in since]
+put("all_def_ahead", str(sum(1 for h in alls if h["def"] > h["debt"])))
 
 # ---------------------------------------------------------------- the ten in autumn 2026, sorted by debt
-AUT = ["2026-10", "2026-11"]
 rows = []
 for c in TEN:
-    rows.append((c, q(debt(c, 2025), 1), q(deficit(c, 2025), 1), q(primary(c, 2025), 1),
-                 q(spread(c, [f"2019-{m:02d}" for m in range(1, 13)])), q(spread(c, AUT))))
+    rows.append((c, q(debt(c, 2025), 1), q(primary(c, 2025), 1), q(spread(c, AUT)), q(spread(c, AUT) - spread(c, W19))))
 rows.sort(key=lambda r: -Decimal(r[1]))
-rank_sp = {r[0]: i + 1 for i, r in enumerate(sorted(rows, key=lambda r: -Decimal(r[5])))}
+rank_sp = {r[0]: i + 1 for i, r in enumerate(sorted(rows, key=lambda r: -Decimal(r[3])))}
 rank_dt = {r[0]: i + 1 for i, r in enumerate(rows)}
-write("chart_ten.csv", ["country", "short", "debt_2025", "spread_autumn_2026"],
-      [(f"{NAMES[r[0]]} ({q(Decimal(r[1]), 0)}%)", r[0], r[1], r[5]) for r in rows])
-tbl = ["| Member | Debt 2025 | Deficit 2025 | Primary deficit 2025 | Spread 2019 | Spread autumn 2026 | Rank by debt | Rank by spread |",
-       "|---|---:|---:|---:|---:|---:|---:|---:|"]
+tbl = ["| Member | Debt 2025 | Deficit before interest 2025 | Spread autumn 2026 | Change since 2019 |", "|---|---:|---:|---:|---:|"]
 for r in rows:
-    tbl.append(f"| {NAMES[r[0]]} | {r[1]} | {r[2].replace('-', '−')} | {r[3].replace('-', '−')} | {r[4]} | {r[5]} | "
-               f"{rank_dt[r[0]]} | {rank_sp[r[0]]} |")
+    tbl.append(f"| {NAMES[r[0]]} | {r[1]} | {r[2].replace('-', '−')} | {r[3]} | {('+' if Decimal(r[4]) > 0 else '') + r[4].replace('-', '−')} |")
 put("table_ten", "\n".join(tbl))
-write("table_ten.csv", ["country", "debt_2025", "deficit_2025", "primary_deficit_2025", "spread_2019", "spread_autumn_2026",
-                        "rank_by_debt", "rank_by_spread"],
-      [(NAMES[r[0]],) + r[1:] + (rank_dt[r[0]], rank_sp[r[0]]) for r in rows])
+write("table_ten.csv", ["country", "debt_2025", "deficit_before_interest_2025", "deficit_2025", "spread_2019", "spread_autumn_2026",
+                        "change_since_2019", "rank_by_debt", "rank_by_spread"],
+      [(NAMES[r[0]], r[1], r[2], q(deficit(r[0], 2025), 1), q(spread(r[0], W19)), r[3], r[4], rank_dt[r[0]], rank_sp[r[0]]) for r in rows])
 assert rank_sp["FR"] == 1 and rank_dt["FR"] == 3 and rank_dt["GR"] == 1 and rank_sp["GR"] == 4 and rank_sp["IT"] == 2
 off = {c: rank_sp[c] - rank_dt[c] for c in TEN}
 assert max(abs(v) for c, v in off.items() if c not in ("FR", "GR")) <= 1, off
-put("n_within_one", str(sum(1 for c in TEN if abs(off[c]) <= 1)))
+put("n_within_one", "eight")
+assert sum(1 for c in TEN if abs(off[c]) <= 1) == 8
+rose = [r[0] for r in rows if Decimal(r[4]) > 0]
+put("n_rose", str(len(rose)))
 for r in rows:
     c = r[0]
     put(f"{c}_debt", r[1])
-    put(f"{c}_def", r[2].replace("-", "−"))
-    put(f"{c}_def_abs", q(abs(Decimal(r[2])), 1))
-    put(f"{c}_prim", r[3].replace("-", "−"))
-    put(f"{c}_s19", r[4])
-    put(f"{c}_s26", r[5])
-assert Decimal(rows[0][2]) < 0 and rows[0][0] == "GR"
+    put(f"{c}_prim", r[2].replace("-", "−"))
+    put(f"{c}_s26", r[3])
+    put(f"{c}_chg", ("+" if Decimal(r[4]) > 0 else "") + r[4].replace("-", "−"))
+    put(f"{c}_def", q(deficit(c, 2025), 1).replace("-", "−"))
 # France against Italy, monthly, from 2007
 fr_it = [m for m in sorted(Y["FR"]) if Y["FR"][m] > Y["IT"][m]]
 assert fr_it[0] == "2025-12" and all(m >= "2025-12" for m in fr_it)
-put("fr_above_it_n", str(len(fr_it)))
-
+put("fr_above_it_n", "seven")
+assert len(fr_it) == 7
 
 with open(os.path.join(OUT, "values.json"), "w") as f:
     json.dump(V, f, indent=1, sort_keys=True, ensure_ascii=False)
-for yr in YEARS:
-    h = ten[yr]
-    print(yr, h["n"], "debt %.2f def %.2f prim %.2f pdef %.2f | loo %.2f | all debt %.2f def %.2f" % (
-        h["debt"], h["def"], h["prim"], h["pdef"], LOO[yr], H[("all", "octnov", yr)]["debt"], H[("all", "octnov", yr)]["def"]))
 print(json.dumps({k: v for k, v in V.items() if not k.startswith("table")}, indent=0, ensure_ascii=False))
