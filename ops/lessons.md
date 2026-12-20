@@ -209,7 +209,7 @@
 - **Band notes**: `figShort`/`labelShort` are optional now; nothing is dropped on phones, so a long label simply wraps.
 
 ## Maersk (run 37)
-- **investor.maersk.com serves everything to the shell**: annual reports back to 2008, interim reports, ESEF zips and "Quarterly Figures" workbooks (two years of quarters each; take each quarter from the newest workbook). The year filter is `?<form-id>_year%5Bvalue%5D=YYYY` (the id is in the page's `<select>`). ZIM's Q4-hosted report list answers at `investors.zim.com/feed/FinancialReport.svc/GetFinancialReportList?...` (the key the site's own pages use). hapag-lloyd.com answers 403: not used.
+- **investor.maersk.com serves everything to the shell**: annual reports back to 2008, interim reports, ESEF zips and "Quarterly Figures" workbooks (two years of quarters each; take each quarter from the newest workbook). The year filter is `?<form-id>_year%5Bvalue%5D=YYYY` (the id is in the page's `<select>`). ZIM's Q4-hosted report list answered at `investors.zim.com/feed/FinancialReport.svc/GetFinancialReportList?...` on 18 December but **answered 403 on 20 December 2026 (run 63)**: zim_quarterly.csv stays as fetched; ZIM's EBIT per TEU could not be added. hapag-lloyd.com answers 403: not used.
 - **A depreciation-basis change splits a series.** From 2026 Maersk writes ships off over 25 years, not 20 (about $53 a loaded FFE). Every fit, benchmark, line and table cell must be on ONE basis: three rounds lost a version to mixed bases (a fit with 2026 unadjusted, a five-quarters-on cell from 2026). Write `epf_old` once and route every historical comparison through it, with an assertion.
 - **Prefix matching on workbook labels bites**: "Underlying EBIT" also matches "Underlying EBITDA". Match exact labels for anything quoted.
 - **A forecast of mean reversion is cheap to pass**: four economists in eight rounds said so whatever the threshold. State the base rate (here "even odds" from two spells) in the strip and score a pass on markers that separate the mechanism from its rivals (volumes for demand, the rate for costs), set before the result.
@@ -415,3 +415,11 @@
 - **An exposure measure fixed in advance** (pre-period share × common shock) is the design reviewers want for cross-country transmission questions; a realised rate (existing-loan rate) is endogenous through turnover.
 - **A forward test with little leverage cannot fail**: if the new quarters supply a small share of the variation, test on the new quarters alone and print the chance of failing by chance.
 - **Show every number a derived figure rests on** (ranges behind bounds, group means behind a gap) and keep SOURCES.md's arithmetic in step whenever a rounding rule changes (two rounds were blocked by a stale share gap in SOURCES.md).
+
+## Maersk revision (run 63)
+- **Ratios with volume as the denominator mostly measure volume.** Capacity per loaded container correlates −0.92 with volume growth; handling cost per container in 2022 rose mainly because volumes fell. Split any per-unit marker into numerator and denominator before reading it as a mechanism, and compare like stages of a spell (the first quarters of 2021 looked like 2026's).
+- **A per-unit cost can be a price index.** Deflate by a price proxy in the same workbook (APM Terminals' revenue per move) before calling a rise "congestion", and say when the proxy itself carries the effect (storage revenue).
+- **Markers lag.** In 2022–23 handling cost per container kept rising after profit had turned; a mechanism marker that lags cannot time a fade. Check the timing against the precedent before building a test on it.
+- **Every quantitative word in the strip must be computed.** "About half" (route mix) was typed and wrong (19 of 84 points); it blocked a round. Put the share in values.json.
+- **Search the cached reports for a "not published" claim before writing it.** Maersk gave its contract share once (70%, Annual Report 2022, p. 19).
+- **Line charts accept `"step": true` on a series** (build.py and site.js): a change of level is drawn as a vertical rise at the new point, not a ramp.
