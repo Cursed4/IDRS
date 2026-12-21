@@ -1465,7 +1465,7 @@ Write A, B or C in `ops/NOTES-FROM-EGE.md`. Until then the runs will take new pi
 - **Needs Ege:** unchanged from runs 47–63 (Turkish Airlines, lira, gold, yen; the general question on wording and derived-figure mismatches).
 - Pushed to `main` and the session branch `claude/zen-ritchie-o9qhpp`; fast-forwards only.
 
-## 2026-12-21, run 65 (10:31–10:55 UTC): first revision of the remittances analysis, published at revision round 1 (v10, 8.00)
+## 2026-12-21, run 65 (10:31–10:52 UTC): first revision of the remittances analysis, published at revision round 1 (v10, 8.00)
 - **Job (section 2):** run 64 was a new piece, so an improvement was due. Three published pieces tie on the oldest revised date (18 December): dollar-and-em-currencies, novo-nordisk, remittances-and-currency-falls. Chose remittances: never revised, and its open issues could be worked with data on file (Novo's next figures come only in February 2027). Marker pushed at the start.
 - **What changed:** euro test of the earning-currency hypothesis (Western Balkans outside the EU and Morocco, chosen by geography; prompted by a round-7 AI reviewer, so not out of sample; Tunisia's series starts 2018), country chart for rouble and euro with placebo medians, two-currency regression (the home currency takes the effect where it floats against the euro); household benchmark; currency path after the fall; lead test of reverse causation; BOP tails. Data not refetched (read 18 December, three days old).
 - **Review scores** (tutor, finance, economist, fact-checker, designer): revision R1 8.1, 7.8, 8.0, 8.3, 7.8 = **8.00** (meets the bar; no figure mismatch). Published as v10 with that round's wording and labelling corrections only (details in `_review/remittances-and-currency-falls/scores.md`).
