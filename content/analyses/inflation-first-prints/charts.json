@@ -4,10 +4,10 @@
   {
    "id": "updates",
    "type": "bar",
-   "title": "Every annual revision from 2001 to 2025 raised the past two years’ core PCE inflation; the 2026 revision cut it by {{v:u2026_abs}} points",
-   "sub": "Average change made by each year’s annual update of the US national accounts to the 12-month rate of the PCE price index excluding food and energy, over the 24 months before the update, percentage points. 2001–2026; no summer update in 2003.",
-   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 28 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
-   "alt": "Bar chart of the average change each annual update made to the previous 24 months of core PCE inflation, 2001 to 2026: every bar is positive until 2026, which is negative.",
+   "title": "From 2001 to 2025, 24 of 25 annual revisions raised the past two years’ core PCE inflation; the 2026 revision cut it by {{v:u2026_abs}} points",
+   "sub": "Average change each year’s annual revision of the US national accounts made to the 12-month rate of the PCE price index excluding food and energy, over the 24 months before it, percentage points, 2001–2026. 2003: the December revision.",
+   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
+   "alt": "Bar chart of the average change each annual revision made to the previous 24 months of core PCE inflation, 2001 to 2026: positive every year except 2003 (−0.01) and 2026 (−0.10).",
    "file": "chart_updates.csv",
    "x": "year",
    "xm": "short",
@@ -24,15 +24,15 @@
    },
    "ybase": 0,
    "highlight": [
-    24
+    25
    ]
   },
   {
    "id": "firstlatest",
    "type": "line",
    "title": "First prints understated core inflation by {{v:gap2123_abs}} points on average in 2021–23 and overstated it by {{v:gap26_abs}} in January–July 2026",
-   "sub": "12-month rate of the PCE price index excluding food and energy, per cent: as first published for each month, and as published on 25 November 2026. January 2019 to October 2026.",
-   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, all vintages); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
+   "sub": "12-month rate of the PCE price index excluding food and energy, per cent: as first published for each month, and as published on 25 November 2026. January 2019 to October 2026 (October’s first print is the latest figure). Shaded: average gap.",
+   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
    "alt": "Line chart of core PCE inflation as first printed and as now published, January 2019 to October 2026; the first print lies below the current figure in 2021 to 2023 and above it in the first seven months of 2026.",
    "file": "chart_first_latest.csv",
    "x": "month",
@@ -50,24 +50,18 @@
     "dec": 2,
     "suffix": "%"
    },
-   "labels": [
+   "bands": [
     {
-     "x": "2022-09",
-     "s": 0
+     "from": "2021-01",
+     "to": "2023-12",
+     "label": "first print {{v:gap2123_abs}} below",
+     "labelShort": "{{v:gap2123_abs}} below"
     },
     {
-     "x": "2022-09",
-     "s": 1,
-     "below": true
-    },
-    {
-     "x": "2026-07",
-     "s": 1
-    },
-    {
-     "x": "2026-07",
-     "s": 0,
-     "below": true
+     "from": "2026-01",
+     "to": "2026-07",
+     "label": "{{v:gap26_abs}} above",
+     "labelShort": "{{v:gap26_abs}} above"
     }
    ]
   },
@@ -75,9 +69,9 @@
    "id": "update2026",
    "type": "line",
    "title": "The 2026 revision cut most from 2026 itself: {{v:u26_2026avg}} points on average for January–July, {{v:u26_pre2026avg}} for the 17 months before",
-   "sub": "12-month rate of the PCE price index excluding food and energy, per cent, each month from August 2024 to July 2026: as published on 26 August 2026, the last release before the annual update, and on 30 September 2026, the update.",
+   "sub": "12-month rate of the PCE price index excluding food and energy, per cent, each month from August 2024 to July 2026: as published on 26 August 2026, the last release before the annual revision, and on 30 September 2026, the revision. Shaded: average change.",
    "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, vintages of 26 Aug and 30 Sep 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
-   "alt": "Line chart of core PCE inflation for August 2024 to July 2026 as published before and after the September 2026 annual update: the two lines are close until December 2025 and the updated line runs below from January 2026, by up to 0.36 points in July 2026.",
+   "alt": "Line chart of core PCE inflation for August 2024 to July 2026 as published before and after the September 2026 annual revision: the revision moved 2024–25 months both ways, by up to 0.15 points, and lowered every month of 2026, by up to 0.36 points in July 2026.",
    "file": "chart_update_2026.csv",
    "x": "month",
    "series": [
@@ -94,24 +88,27 @@
     "dec": 2,
     "suffix": "%"
    },
-   "labels": [
+   "bands": [
     {
-     "x": "2026-07",
-     "s": 0
+     "from": "2024-08",
+     "to": "2025-12",
+     "label": "average change {{v:u26_pre2026avg}}",
+     "labelShort": "{{v:u26_pre2026avg}}"
     },
     {
-     "x": "2026-07",
-     "s": 1,
-     "below": true
+     "from": "2026-01",
+     "to": "2026-07",
+     "label": "average {{v:u26_2026avg}}",
+     "labelShort": "{{v:u26_2026avg}}"
     }
    ]
   },
   {
    "id": "periods",
    "type": "bar",
-   "title": "A year after their first print, core inflation rates were revised up on average in all six periods, whether inflation was low or high",
-   "sub": "Average revision to the 12-month rate of core PCE inflation one year after its first print (rate in the first vintage at least 365 days later less the first print), percentage points; in brackets, the average first print. Months July 2000 to August 2025.",
-   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, all vintages); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
+   "title": "A year after the first print, core inflation was revised up on average in all six periods, whether inflation was low or high",
+   "sub": "Average revision to the 12-month rate of core PCE inflation a year after its first print (rate in the first vintage at least 365 days later, less the first print), percentage points; under each period, its average first print. Months July 2000 to August 2025.",
+   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
    "alt": "Bar chart of the average revision a year after the first print in six periods from 2000 to 2025: all positive, the smallest in 2020.",
    "file": "chart_periods.csv",
    "x": "label",

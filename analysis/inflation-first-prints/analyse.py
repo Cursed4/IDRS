@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analysis for "How far can the first print of US core inflation be trusted?" (inflation-first-prints).
+"""Analysis for "Does the first print of US core inflation run low?" (inflation-first-prints).
 
 Reads docs/data/inflation-first-prints/raw_alfred_*.csv (written by fetch.py) and writes the derived CSVs next to
 them, plus content/analyses/inflation-first-prints/values.json (every number quoted on the page).
@@ -12,7 +12,7 @@ Definitions
     vintage is the first vintage on file (August 2000) are left out: their real first print is older than ALFRED.
   - A year on: the rate in the first vintage dated at least 365 days after the first print's vintage.
   - Latest: the rate in the newest vintage on file (25 November 2026).
-  - Annual update: in each calendar year, the vintage dated 1 July to 15 October whose change to the 12-month rates of
+  - Annual revision: a vintage whose mean absolute change to the 12-month rates of the previous vintage's last 24 months is at least 0.03 points (exactly one a year, 2001-2026; see find_updates).
     the 24 months before it (the last 24 months both vintages carry) has the largest mean absolute size. Every one so
     found also has the largest mean absolute change of any vintage in its year.
   - Change made by an update: mean over those 24 months of (rate in the update vintage - rate in the vintage before).
@@ -128,7 +128,12 @@ def vdate(v):
 class Series:
     def __init__(self, code):
         self.code = code
-        self.vs, self.lev = load(code)
+        vs, self.lev = load(code)
+        # a vintage that holds only a few recent months cannot give 12-month rates for comparison: ALFRED's
+        # 23 December 2003 vintage holds April-November 2003 only. Such vintages are left out (assert: just that one).
+        self.short = [v for v in vs if len(self.lev[v]) < 60]
+        assert [v.split("_")[1] for v in self.short] == ["20031223"], self.short
+        self.vs = [v for v in vs if v not in self.short]
         self.latest = self.vs[-1]
         self.months = sorted(set(m for v in self.vs for m in self.lev[v]))
         self.first = {}
@@ -158,22 +163,22 @@ class Series:
         return d
 
     def find_updates(self):
-        out = {}
-        best_any = {}
+        """vintages whose mean absolute change to the last 24 months' 12-month rates is at least 0.03 points.
+        Keyed by the year of the revision: a January vintage (5 January 2004) carries the December revision."""
+        out, other = {}, []
         for i in range(1, len(self.vs)):
             d = self.change(i)
             if not d:
                 continue
-            v = self.vs[i]
-            y = vdate(v).year
             ma = st.mean(abs(x) for x in d)
-            if y not in best_any or ma > best_any[y][1]:
-                best_any[y] = (i, ma)
-            dd = vdate(v)
-            if dt.date(y, 7, 1) <= dd <= dt.date(y, 10, 15):
-                if y not in out or ma > out[y][1]:
-                    out[y] = (i, ma)
-        return out, best_any
+            dd = vdate(self.vs[i])
+            y = dd.year - 1 if dd.month == 1 else dd.year
+            if ma >= 0.03:
+                assert y not in out, (y, self.vs[i])
+                out[y] = (i, ma)
+            else:
+                other.append(ma)
+        return out, max(other)
 
     def ayear(self, m):
         v1 = self.first[m]
@@ -195,22 +200,27 @@ V["first_month"] = mname(core.fp[0])
 V["n_months"] = f(len(core.fp))
 
 # ---------------------------------------------------------------- 1. annual updates
-ups, best_any = core.updates
-UPD = {}
-for y in sorted(ups):
-    i, ma = ups[y]
-    if ma < 0.03:       # 2000 and 2003: no update of this kind found (see below)
-        continue
-    assert best_any[y][0] == i, (y, best_any[y])
-    UPD[y] = i
+ups, max_other = core.updates
+UPD = {y: ups[y][0] for y in ups}
 years_up = sorted(UPD)
-assert years_up == [2001, 2002] + list(range(2004, 2027)), years_up
+assert years_up == list(range(2001, 2027)), years_up
 V["n_updates_hist"] = str(len([y for y in years_up if y <= 2025]))
-# 2003: BEA's comprehensive revision came in December; its largest vintage change that year was small
-i03, ma03 = best_any[2003]
-V["v2003"] = "%d %s 2003" % (vdate(core.vs[i03]).day, MON[vdate(core.vs[i03]).month - 1])
-put("ma2003", ma03, 3)
-assert ma03 < 0.03
+put("max_other", max_other, 3)
+put("min_upd_ma", min(ups[y][1] for y in ups), 3)
+# 2003: the revision published in December 2003; ALFRED's December vintage is truncated, so it is measured
+# between the full vintages of 26 November 2003 and 5 January 2004
+assert vdate(core.vs[UPD[2003]]) == dt.date(2004, 1, 5) and vdate(core.vs[UPD[2003] - 1]) == dt.date(2003, 11, 26)
+V["short_vintage"] = "23 December 2003"
+# how far back did each revision reach? first month whose 12-month rate moved by 0.005 or more
+def reach(s_, i):
+    a, b = s_.vs[i - 1], s_.vs[i]
+    for m in sorted(s_.lev[a]):
+        x, y = s_.yoy(a, m), s_.yoy(b, m)
+        if x is not None and y is not None and abs(y - x) >= 0.005:
+            return m
+V["reach2003"] = mname(reach(core, UPD[2003]))
+V["reach2026"] = mname(reach(core, UPD[2026]))
+V["reach_list"] = "; ".join("%d %s" % (y, reach(core, UPD[y])) for y in years_up)
 
 rows_up = []
 U = {}
@@ -239,12 +249,21 @@ wcsv("chart_updates.csv", ["year", "short", "core_mean_change_pp"],
      [[str(y), "'" + str(y)[2:], r(U[y][("core", 24)][0], 2)] for y in years_up])
 hist = [y for y in years_up if y <= 2025]
 c24 = {y: U[y][("core", 24)][0] for y in years_up}
-assert all(c24[y] > 0 for y in hist) and c24[2026] < 0
+assert [y for y in hist if c24[y] <= 0] == [2003] and c24[2026] < 0 and c24[2026] == min(c24.values())
+put("u2003", c24[2003], 2, True)
+put("u2003_3", c24[2003], 3, True)
+put("u2003_w12", U[2003][("core", 12)][0], 2, True)
+put("u2003_w36", U[2003][("core", 36)][0], 2, True)
+V["u2003_raised"] = str(U[2003][("core", 24)][1])
+V["n_hist"] = str(len(hist))
 V["n_up_pos"] = str(sum(c24[y] > 0 for y in hist))
 for w in (12, 36):
     V["n_pos_w%d" % w] = str(sum(U[y][("core", w)][0] > 0 for y in hist))
-V["neg_w12_years"] = " and ".join(str(y) for y in hist if U[y][("core", 12)][0] <= 0)
-V["neg_w36_years"] = " and ".join(str(y) for y in hist if U[y][("core", 36)][0] <= 0)
+def andj(xs):
+    xs = [str(x) for x in xs]
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+V["neg_w12_years"] = andj(y for y in hist if U[y][("core", 12)][0] <= 0)
+V["neg_w36_years"] = andj(y for y in hist if U[y][("core", 36)][0] <= 0)
 V["n_pos_head"] = str(sum(U[y][("head", 24)][0] > 0 for y in hist))
 put("u2026", c24[2026], 2, True)
 put("u2026_abs", -c24[2026], 2)
@@ -255,7 +274,7 @@ put("u2026_head", U[2026][("head", 24)][0], 2, True)
 V["u2026_raised"] = str(U[2026][("core", 24)][1])
 V["u2026_lowered"] = str(24 - U[2026][("core", 24)][1] - sum(1 for x in core.change(UPD[2026]) if x == 0))
 hv = sorted(r(c24[y], 2) for y in hist)
-put("u_med", st.median(hv), 2, True)
+put("u_med", st.median(c24[y] for y in hist), 2, True)
 put("u_min", hv[0], 2, True)
 put("u_max", hv[-1], 2, True)
 V["u_min_years"] = " and ".join(str(y) for y in hist if r(c24[y], 2) == hv[0])
@@ -309,8 +328,8 @@ for y in years_up:
     d = core.change(UPD[y])          # d[0] is the newest month
     age.append([y, r(st.mean(d[:7]), 3), r(st.mean(d[7:]), 3)])
 wcsv("table_update_by_age.csv", ["year", "newest_7_months_mean_change_pp", "17_months_before_mean_change_pp"], age)
-put("age_new_med", st.median(a[1] for a in age if a[0] <= 2025), 2, True)
-put("age_old_med", st.median(a[2] for a in age if a[0] <= 2025), 2, True)
+put("age_new_med", st.median(core.change(UPD[y])[:7] and st.mean(core.change(UPD[y])[:7]) for y in hist), 2, True)
+put("age_old_med", st.median(st.mean(core.change(UPD[y])[7:]) for y in hist), 2, True)
 V["age_new_min"] = f(min(a[1] for a in age if a[0] <= 2025), 2, True)
 V["age_new_neg"] = ", ".join(str(a[0]) for a in age if a[0] <= 2025 and a[1] < 0) or "none"
 V["age_old_neg"] = ", ".join(str(a[0]) for a in age if a[0] <= 2025 and a[2] < 0) or "none"
@@ -323,14 +342,54 @@ def cell(y, k):
 tl = []
 cnt = lambda k: "%d of %d" % (sum(U[y][k][0] > 0 for y in hist), len(hist))
 tl.append("| Updates that raised, 2001–25 | %s | %s | %s | %s |" % (cnt(("core", 24)), cnt(("core", 12)), cnt(("core", 36)), cnt(("head", 24))))
-med = lambda k: f(st.median(r(U[y][k][0], 2) for y in hist), 2, True)
+med = lambda k: f(st.median(U[y][k][0] for y in hist), 2, True)
 tl.append("| Median, 2001–25 | %s | %s | %s | %s |" % (med(("core", 24)), med(("core", 12)), med(("core", 36)), med(("head", 24))))
 for y in range(2021, 2027):
     tl.append("| %s%d%s | %s | %s | %s | %s |" % ("**" if y == 2026 else "", y, "**" if y == 2026 else "",
               cell(y, ("core", 24)), cell(y, ("core", 12)), cell(y, ("core", 36)), cell(y, ("head", 24))))
 V["table_updates"] = "\n".join(tl)
 assert med(("core", 24)) == V["u_med"]
-assert r(r(-st.mean(h1), 2) / -r(min(a[1] for a in age if a[0] <= 2025), 2), 1) > 3
+put("ratio_2003", r(st.mean(h1), 2) / r(age[[a[0] for a in age].index(2003)][1], 2), 1)
+put("age2003_new", age[[a[0] for a in age].index(2003)][1], 2, True)
+
+# rival: the 2025 shutdown. Monthly changes revised by the 2026 update, and the 12-month rates of January-July 2026
+# recomputed with the new vintage but October and November 2025 monthly changes kept as before the update.
+def mom(v, m):
+    a, b = core.lev[v].get(m), core.lev[v].get(ym(m, -1))
+    return 100 * (a / b - 1)
+mrows = []
+for k in range(23, -1, -1):
+    m = ym(last26, -k)
+    x, y = mom(a26, m), mom(b26, m)
+    mrows.append([m, r(x, 3), r(y, 3), r(y - x, 3)])
+wcsv("table_update_2026_monthly.csv", ["month", "monthly_change_before_pct", "monthly_change_after_pct", "revision_pp"], mrows)
+SH = ("2025-10", "2025-11")
+def yoy_cf(m):
+    """12-month rate of m in the 30 September vintage with the shutdown months' monthly changes as on 26 August"""
+    g = 1.0
+    for k in range(12):
+        mm = ym(m, -k)
+        v = a26 if mm in SH else b26
+        g *= 1 + mom(v, mm) / 100
+    return 100 * (g - 1)
+cf = [yoy_cf(m) - core.yoy(a26, m) for m in core.lev[a26] if "2026-01" <= m <= "2026-07"]
+for m in [m for m in core.lev[a26] if "2026-01" <= m <= "2026-07"]:
+    assert abs(core.yoy(b26, m) - 100 * (math.prod(1 + mom(b26, ym(m, -k)) / 100 for k in range(12)) - 1)) < 1e-9
+put("sh_cut_without", st.mean(cf), 2, True)
+put("sh_share", 100 * (st.mean(h1) - st.mean(cf)) / st.mean(h1), 0)
+put("sh_oct_abs", -[x[3] for x in mrows if x[0] == "2025-10"][0], 2)
+put("sh_nov_abs", -[x[3] for x in mrows if x[0] == "2025-11"][0], 2)
+put("sh_cut_without_abs", -st.mean(cf), 2)
+put("sh_oct", [x[3] for x in mrows if x[0] == "2025-10"][0], 2, True)
+put("sh_nov", [x[3] for x in mrows if x[0] == "2025-11"][0], 2, True)
+n26neg = [x for x in mrows if x[0] >= "2026-01" and x[3] < 0]
+V["n26_mom_neg"] = str(len(n26neg))
+assert len(n26neg) == 6   # "six of 2026's seven" in the strip
+put("jul26_mom_b", [x[1] for x in mrows if x[0] == "2026-07"][0], 2)
+put("jul26_mom_a", [x[2] for x in mrows if x[0] == "2026-07"][0], 2)
+assert core.fp.index("2025-09") and vdate(core.first["2025-09"]) == dt.date(2025, 12, 5)
+V["sep25_first"] = "5 December 2025"
+V["oct25_first"] = "%d %s %d" % (vdate(core.first["2025-10"]).day, MON[vdate(core.first["2025-10"]).month - 1], vdate(core.first["2025-10"]).year)
 
 # ---------------------------------------------------------------- 3. every first print: a year on and latest
 rows = []
@@ -376,7 +435,7 @@ put("yr_head_mean", st.mean(hrev), 2, True)
 put("yr_head_pct_up", 100 * sum(x > 0 for x in hrev) / len(hrev), 0)
 
 # by period
-PER = [("2000-09", "2007-12", "2000–07"), ("2008-01", "2012-12", "2008–12"), ("2013-01", "2019-12", "2013–19"),
+PER = [("2000-07", "2007-12", "2000–07"), ("2008-01", "2012-12", "2008–12"), ("2013-01", "2019-12", "2013–19"),
        ("2020-01", "2020-12", "2020"), ("2021-01", "2023-12", "2021–23"), ("2024-01", "2025-12", "2024–25")]
 prow = []
 for lo, hi, lab in PER:
@@ -391,7 +450,7 @@ for lo, hi, lab in PER:
     V["p%s_lvl" % k] = f(lvl, 2)
     V["p%s_n" % k] = str(len(ms))
 wcsv("chart_periods.csv", ["label", "short", "average_revision_a_year_on_pp"],
-     [["%s (first print %s%%)" % (row[0], f(row[3], 2)), row[0], row[4]] for row in prow])
+     [["%s|first print %s%%" % (row[0], f(row[3], 2)), row[0], row[4]] for row in prow])
 wcsv("table_periods.csv", ["period", "first_print_months", "months", "average_first_print_pct", "average_revision_a_year_on_pp",
                            "percent_revised_up"], prow)
 assert all(row[4] > 0 for row in prow if row[0] != "2020")
@@ -428,6 +487,8 @@ rt26 = [rec[m]["p1"] - core.yoy(rec[m]["v1"], ym(m, -12)) for m in core.fp if "2
 put("rise26", st.mean(rt26), 2, True)
 pred26 = b[0] + b[1] * st.mean(rt26)
 put("pred26", pred26, 2, True)
+put("now26_abs", -st.mean(core.yoy(core.latest, m) - rec[m]["p1"] for m in core.fp if "2026-01" <= m <= "2026-07"), 2)
+put("now26", st.mean(core.yoy(core.latest, m) - rec[m]["p1"] for m in core.fp if "2026-01" <= m <= "2026-07"), 2, True)
 # the same for each update: does the size of an update follow the change in inflation over its window?
 uy, ux = [], []
 for y in hist:
@@ -483,6 +544,67 @@ assert r(st.median(hv), 2) >= 0.05
 V["n_hist_above_pass"] = str(sum(1 for y in hist if r(c24[y], 2) >= 0.05))
 V["n_hist_below_pass"] = str(sum(1 for y in hist if r(c24[y], 2) < 0.05))
 V["years_below_pass"] = ", ".join(str(y) for y in hist if r(c24[y], 2) < 0.05)
+
+# another measure: mean revision to annualised monthly rates over the same 24 months
+def mom_s(s_, v, m):
+    a, b = s_.lev[v].get(m), s_.lev[v].get(ym(m, -1))
+    return None if a is None or b is None else 100 * ((a / b) ** 12 - 1)
+mm_ch = {}
+for y in years_up:
+    i = UPD[y]
+    a_, b_ = core.vs[i - 1], core.vs[i]
+    last = max(core.lev[a_])
+    d = [mom_s(core, b_, ym(last, -k)) - mom_s(core, a_, ym(last, -k)) for k in range(24)]
+    mm_ch[y] = st.mean(d)
+V["mm_pos"] = str(sum(mm_ch[y] > 0 for y in hist))
+put("mm_med", st.median(mm_ch[y] for y in hist), 2, True)
+put("mm2026", mm_ch[2026], 2, True)
+
+# base rates for the test: under the hypothesis, the record; under the rival, a normal centred on zero with the
+# record's own spread (standard deviation of the two-decimal changes, 2001-2025 without 2003)
+sd = st.stdev([c24[y] for y in hist])
+put("sd_hist", sd, 2)
+Phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
+put("rival_pass", 100 * (1 - Phi(0.045 / sd)), 0)
+put("rival_fail", 100 * Phi(0.005 / sd), 0)
+V["hyp_fail_n"] = str(sum(1 for y in hist if r(c24[y], 2) <= 0))
+# overlap: successive updates revise the same months; correlation of their changes on the 12 months both cover
+pairs = []
+for y in years_up[1:]:
+    i0, i1 = UPD[y - 1], UPD[y]
+    a0 = core.vs[i1 - 1]
+    last = max(core.lev[a0])
+    for k in range(12, 24):
+        m = ym(last, -k)
+        x0 = core.yoy(core.vs[i0], m) - core.yoy(core.vs[i0 - 1], m) if core.yoy(core.vs[i0 - 1], m) is not None else None
+        x1 = core.yoy(core.vs[i1], m) - core.yoy(core.vs[i1 - 1], m)
+        if x0 is not None:
+            pairs.append((x0, x1))
+mx, my = st.mean(p[0] for p in pairs), st.mean(p[1] for p in pairs)
+cor = sum((a - mx) * (b - my) for a, b in pairs) / math.sqrt(sum((a - mx) ** 2 for a, b in pairs) * sum((b - my) ** 2 for a, b in pairs))
+put("overlap_corr", cor, 2, True)
+# non-overlapping counts of the revision a year on
+cy = {}
+for m in yr:
+    cy.setdefault(m[:4], []).append(rec[m]["pa"] - rec[m]["p1"])
+V["cy_n"] = str(len(cy))
+V["cy_pos"] = str(sum(st.mean(v) > 0 for v in cy.values()))
+V["cy_first"], V["cy_last"] = min(cy), max(cy)
+decs = [rec[m]["pa"] - rec[m]["p1"] for m in yr if m.endswith("-12")]
+V["dec_pos"] = str(sum(x > 0 for x in decs))
+V["dec_cnt"] = str(len(decs))
+# full-history revisions: those that moved 12-month rates back to the first year of the file (1991)
+def first_common(s_, i):
+    a, b = s_.vs[i - 1], s_.vs[i]
+    return min(m for m in s_.lev[a] if s_.yoy(a, m) is not None and s_.yoy(b, m) is not None)
+full = [y for y in years_up if reach(core, UPD[y]) == first_common(core, UPD[y])]
+V["full_years"] = ", ".join(str(y) for y in full)
+V["full_vals"] = ", ".join("%d %s" % (y, f(c24[y], 2, True)) for y in full)
+V["n_full"] = str(len(full))
+V["n_full_pos"] = str(sum(c24[y] > 0 for y in full if y <= 2025))
+V["n_full_hist"] = str(len([y for y in full if y <= 2025]))
+ordy = [y for y in hist if y not in full]
+put("ord_med", st.median(c24[y] for y in ordy), 2, True)
 
 json.dump(dict(sorted(V.items())), open(OUT, "w"), indent=1, ensure_ascii=False)
 for k in sorted(V):

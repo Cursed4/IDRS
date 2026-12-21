@@ -7,7 +7,8 @@ Writes, in docs/data/inflation-first-prints/:
                                  the whole history as it stood at that vintage date. Index levels, seasonally
                                  adjusted; the base year changes between vintages (1996, 2000, 2005, 2009, 2012,
                                  2017 = 100), so only changes within one vintage are comparable.
-Series: PCEPILFE (PCE price index excluding food and energy, "core PCE") and PCEPI (all items).
+Series: PCEPILFE (PCE price index excluding food and energy, "core PCE") and PCEPI (all items); with
+--parts, DGDSRG3M086SBEA (PCE goods) and DSERRG3M086SBEA (PCE services), whose vintages start in March 2013.
 Underlying data: US Bureau of Economic Analysis, National Income and Product Accounts, table 2.8.4 / 2.8.7.
 Source: Federal Reserve Bank of St Louis, ALFRED (archival FRED), no key needed.
 
@@ -49,8 +50,10 @@ def vintages(code):
 
 
 def main():
+    import sys
     os.makedirs(DATA, exist_ok=True)
-    for code in SERIES:
+    codes = ["DGDSRG3M086SBEA", "DSERRG3M086SBEA"] if "--parts" in sys.argv else SERIES
+    for code in codes:
         vs = vintages(code)
         with open(os.path.join(DATA, "raw_vintage_dates_%s.csv" % code), "w", newline="") as f:
             w = csv.writer(f)
