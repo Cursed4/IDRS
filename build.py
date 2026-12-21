@@ -845,6 +845,9 @@ def check(out, pieces):
 # ---------------------------------------------------------------- main
 
 def main(argv):
+    if "--help" in argv or "-h" in argv:  # print usage and stop; never build (run 64 and 65 built docs/ by accident)
+        print(__doc__)
+        return 0
     drafts = "--drafts" in argv
     if "--draft" in argv:  # one draft only (others' data files may not be on this clone)
         drafts = argv[argv.index("--draft") + 1]

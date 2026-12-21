@@ -1,0 +1,206 @@
+{
+ "lead": "groups",
+ "charts": [
+  {
+   "id": "groups",
+   "type": "bar",
+   "title": "In the year from a sharp fall, the median remittance gap was {{v:in_med}} points in former Soviet economies and {{v:out_med}} for falls elsewhere",
+   "sub": "Median gap with every other economy’s remittance growth over the same quarters, US dollars, four-quarter sums, percentage points. Falls of 20% or more in a year, {{v:first_event}} to {{v:last_event}}, where remittances were at least 2% of GDP. Year before the slide (12 and {{v:lead_pre2_out_n}} falls with data): the four quarters ending five quarters before the fall; year from the fall: its quarter and the three after; over two years: the four quarters a year later.",
+   "source": "IMF, Balance of Payments (BOP: personal transfers and compensation of employees, credit), Exchange Rates (ER) and World Economic Outlook (NGDPD); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Bar chart of the median gap in remittance growth before and after sharp currency falls, for former Soviet economies and for the others.",
+   "file": "chart_lead_groups.csv",
+   "x": "window",
+   "series": [
+    {
+     "col": "former_soviet",
+     "name": "12 former Soviet falls"
+    },
+    {
+     "col": "other_economies_whose_currency_fell",
+     "name": "34 falls elsewhere"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "",
+    "plus": true
+   }
+  },
+  {
+   "id": "rouble",
+   "type": "line",
+   "title": "Remittances to the former Soviet economies fell around each period of rouble weakness: 2009, 2014–16 and 2023–24",
+   "sub": "Index, 2013 = 100. Remittances received by nine former Soviet economies (Armenia, Azerbaijan, Belarus, Georgia, Kyrgyzstan, Moldova, Tajikistan, Ukraine, Uzbekistan), US dollars, four-quarter sums (four quarters to 2013 Q4 = 100); the rouble’s value in US dollars, from four-quarter average rates (2013 = 100). Quarterly, 2007 Q4 to {{v:fs_last_q}}. Shaded: quarters in which that rouble value was 15% or more below a year earlier.",
+   "source": "IMF, Balance of Payments (BOP) and Exchange Rates (ER); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Line chart of former Soviet economies' remittances and the rouble's dollar value, both indexed to 2013, from 2007 to 2025.",
+   "file": "chart_rouble.csv",
+   "x": "quarter",
+   "series": [
+    {
+     "col": "former_soviet_remittances_index",
+     "name": "Remittances"
+    },
+    {
+     "col": "rouble_dollar_value_index",
+     "name": "Rouble in dollars"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": ""
+   },
+   "ybase": 100,
+   "bands": [
+    {
+     "from": "2009-Q2",
+     "to": "2009-Q4",
+     "label": "2009",
+     "labelShort": "2009"
+    },
+    {
+     "from": "2014-Q4",
+     "to": "2016-Q3",
+     "label": "2014–16",
+     "labelShort": "2014–16"
+    },
+    {
+     "from": "2023-Q4",
+     "to": "2024-Q2",
+     "label": "2023–24",
+     "labelShort": "2023–24"
+    }
+   ]
+  },
+  {
+   "id": "earning",
+   "type": "bar",
+   "title": "Remittance dollars fell with the rouble in most former Soviet economies and with the euro in the Balkans and Morocco; elsewhere they did not",
+   "sub": "Per cent fewer remittance dollars, relative to other economies, for each 10% fall in the earning currency’s dollar value: each economy’s yearly gap with other economies’ remittance growth (four-quarter sums, US dollars) on the change in the rouble’s or the euro’s dollar value (four-quarter averages), 2008–2025 or the years with data (twelve or more). Others: recipients with remittances at least 5% of GDP in 2015, outside the groups shown. Dashed line: one-for-one conversion.",
+   "source": "IMF, Balance of Payments (BOP) and Exchange Rates (ER), World Economic Outlook (NGDPD); IDRS calculations. Read 18 Dec 2026.",
+   "alt": "Bar chart of each economy's estimated fall in remittance dollars per 10% fall in the rouble or the euro, with the medians for other recipients.",
+   "file": "chart_earning_currency.csv",
+   "x": "economy",
+   "series": [
+    {
+     "col": "pct_fewer_remittance_dollars_per_10pct_fall",
+     "name": "Per cent per 10% fall"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "suffix": "",
+    "plus": false
+   },
+   "groups": [
+    {
+     "start": 0,
+     "label": "Former Soviet economies, on the rouble"
+    },
+    {
+     "start": 9,
+     "label": "Western Balkans and Morocco, on the euro"
+    },
+    {
+     "start": 16,
+     "label": "Other recipients"
+    }
+   ],
+   "highlight": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "horizontal": true,
+   "refs": [
+    {
+     "y": 10,
+     "label": "One-for-one conversion"
+    }
+   ]
+  }
+ ],
+ "spark": {
+  "file": "chart_rouble.csv",
+  "x": "quarter",
+  "col": "former_soviet_remittances_index",
+  "name": "Former Soviet economies’ remittances, index 2013 = 100",
+  "fmt": {
+   "dec": 1
+  }
+ },
+ "datasets": [
+  {
+   "file": "chart_lead_groups.csv",
+   "label": "Median gaps: former Soviet economies and the others",
+   "note": "3 windows, CSV"
+  },
+  {
+   "file": "table_events.csv",
+   "label": "Every sharp fall in the sample, with remittance growth and the comparison",
+   "note": "46 cases, CSV"
+  },
+  {
+   "file": "chart_rouble.csv",
+   "label": "Former Soviet remittances and the rouble",
+   "note": "quarterly, 2007 to 2025, CSV"
+  },
+  {
+   "file": "table_rouble_record.csv",
+   "label": "Every quarter with the rouble 15% down on a year earlier",
+   "note": "14 quarters, CSV"
+  },
+  {
+   "file": "table_rouble_years.csv",
+   "label": "Former Soviet gap, the rouble and Russia’s growth, by year",
+   "note": "2008 to 2025, CSV"
+  },
+  {
+   "file": "chart_earning_currency.csv",
+   "label": "Remittance dollars and the earning currency, by economy",
+   "note": "18 rows, CSV"
+  },
+  {
+   "file": "table_panel_caps.csv",
+   "label": "Panel estimates by cut-off for extreme years",
+   "note": "4 variants, CSV"
+  },
+  {
+   "file": "table_lead_test.csv",
+   "label": "Panel with next year's change in the currency",
+   "note": "2 measures, CSV"
+  },
+  {
+   "file": "table_timing.csv",
+   "label": "The result by window",
+   "note": "4 windows, CSV"
+  },
+  {
+   "file": "table_robustness.csv",
+   "label": "The result under other thresholds",
+   "note": "12 variants, CSV"
+  },
+  {
+   "file": "chart_egypt.csv",
+   "label": "Egypt: remittances and the official rate",
+   "note": "quarterly, 2015 to 2026, CSV"
+  },
+  {
+   "file": "chart_nigeria.csv",
+   "label": "Nigeria: remittances and the parallel-rate premium",
+   "note": "quarterly, 2019 to 2026, CSV"
+  }
+ ]
+}

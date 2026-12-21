@@ -1180,6 +1180,136 @@ put("fo_now_abs", V["fo_now"].lstrip("−")); put("foq_now_abs", V["foq_now"].ls
 
 put("ven_fall", f"{-next(f for c, t, f in events() if c == 'VEN' and t == '2026-Q2') * 100:.1f}")
 
+
+# ---------- v9 (revision, run 65, 21 December 2026) ----------
+# (1) households: purchasing power in ordinary quarters for the same economies (away from any fall, as the placebo)
+ppo = []
+for c in {r["c"] for r in S1}:
+    for i in range(IX["2006-Q1"], len(Q) - 3):
+        if i in evq[c]:
+            continue
+        g_ = growth(REAL[c], i - 1, i + 3)
+        if g_ is not None:
+            ppo.append(g_ * 100)
+put("ppo_med", f1(st.median(ppo), True)); put("ppo_pos_pct", f"{100 * sum(x > 0 for x in ppo) / len(ppo):.0f}"); put("ppo_n", len(ppo))
+# (2) timing: what the currency did after the fall's quarter (falls outside the former Soviet group)
+aft4 = [(QE[r["c"]][r["t"]] / QE[r["c"]][Q[IX[r["t"]] + 4]] - 1) * 100 for r in out if Q[IX[r["t"]] + 4] in QE[r["c"]]]
+aft8 = [(QE[r["c"]][Q[IX[r["t"]] + 4]] / QE[r["c"]][Q[IX[r["t"]] + 8]] - 1) * 100 for r in out if Q[IX[r["t"]] + 8] in QE[r["c"]]]
+put("aft4_med", f1(-st.median(aft4))); put("aft4_neg", sum(x < 0 for x in aft4)); put("aft4_n", len(aft4))
+put("aft8_med", f1(-st.median(aft8))); put("aft8_neg", sum(x < 0 for x in aft8)); put("aft8_n", len(aft8))
+put("out_fall_med", f1(-st.median(r["fall"] * 100 for r in out)))
+# (3) reverse causation: does next year's change in the currency predict this year's remittances?
+def panel_lead(countries, kind, cap=0.5):
+    rows = []
+    for c in countries:
+        for i in range(IX["2006-Q4"], len(Q) - 4, 4):
+            sh = share(c, int(Q[i][:4]) - 1)
+            if sh is None or sh < MINSH:
+                continue
+            g_ = growth(REM[c], i - 4, i)
+            if kind == "avg":
+                a_ = [avg4(c, j) for j in (i + 4, i, i - 4, i - 8)]
+                if g_ is None or not all(a_):
+                    continue
+                xl, x0, x1 = math.log(a_[1] / a_[0]), math.log(a_[2] / a_[1]), math.log(a_[3] / a_[2])
+            else:
+                xl, x0, x1 = lchg(c, i, i + 4), lchg(c, i - 4, i), lchg(c, i - 8, i - 4)
+                if g_ is None or None in (xl, x0, x1):
+                    continue
+            if max(abs(xl), abs(x0), abs(x1)) >= cap:
+                continue
+            rows.append([c, Q[i], math.log(1 + g_), xl, x0, x1])
+    return rows
+LEADROWS = []
+for kind, tag in (("avg", "ld_a"), ("q4", "ld_q")):
+    R_ = panel_lead(others_c, kind)
+    bl, Vl = ols_fe_k(R_, 3)
+    put(tag, f1(p10(bl[0]), True)); put(tag + "_se", f"{s10(bl[0], math.sqrt(Vl[0][0])):.1f}")
+    put(tag + "_now", f1(p10(bl[1]), True)); put(tag + "_now_se", f"{s10(bl[1], math.sqrt(Vl[1][1])):.1f}")
+    put(tag + "_n", len(R_)); put(tag + "_c", len({r[0] for r in R_}))
+    RS_ = [[r[0], r[1], r[2], min(r[3], 0.0), max(r[3], 0.0), min(r[4], 0.0), max(r[4], 0.0), min(r[5], 0.0), max(r[5], 0.0)] for r in R_]
+    bf, Vf = ols_fe_k(RS_, 6)
+    put(tag + "_fo", f1(p10(bf[0]), True)); put(tag + "_fo_se", f"{s10(bf[0], math.sqrt(Vf[0][0])):.1f}")
+    LEADROWS.append((kind, len(R_), V[tag], V[tag + "_se"], V[tag + "_now"], V[tag + "_now_se"], V[tag + "_fo"], V[tag + "_fo_se"]))
+write_csv("table_lead_test.csv", ["currency_measure", "country_years", "next_year_change_pct_per_10pct_fall", "se",
+                                  "same_year_pct", "se_same", "next_year_falls_only_pct", "se_falls_only"],
+          [(("four-quarter averages" if k == "avg" else "fourth-quarter rates"), *rest) for k, *rest in LEADROWS])
+# (4) a second earning currency: the euro for the Western Balkans outside the EU and the Maghreb (chosen by geography;
+# Tunisia's quarterly series starts in 2018, too short for twelve yearly steps). The euro's dollar rate is Kosovo's.
+QE["EUR"] = EURQ
+EUG = ["ALB", "BIH", "KOS", "MNE", "MKD", "SRB", "MAR"]
+assert all(c in REM for c in EUG + ["TUN"]) and min(REM["TUN"]) >= "2018-Q1"
+def avg4h(h, i):
+    v = [QE[h].get(Q[j]) for j in range(i - 3, i + 1)]
+    return sum(v) / 4 if all(v) else None
+def gap_h(c, h, excl):
+    o = []
+    for i in range(IX["2008-Q4"], IX["2025-Q4"] + 1, 4):
+        g_ = growth(REM[c], i - 4, i)
+        if g_ is None or g_ <= -1:
+            continue
+        m_ = st.median(x for x in (growth(REM[c2], i - 4, i) for c2 in REM if c2 not in excl and c2 != c) if x is not None)
+        o.append((math.log(1 + g_) - math.log(1 + m_), math.log(avg4h(h, i - 4) / avg4h(h, i))))
+    return o
+per_e = {}
+for c in EUG:
+    gs = gap_h(c, "EUR", set(EUG))
+    assert len(gs) >= 12, c
+    b_, se_ = ols([x for x, _ in gs], [[1.0, z] for _, z in gs])
+    per_e[c] = (-p10(b_[1]), s10(b_[1], se_[1]), len(gs))
+put("eu_per", "; ".join(f"{SHORT.get(c, NAMES.get(c, c))} {f1(v)}" for c, (v, _, _) in sorted(per_e.items(), key=lambda kv: -kv[1][0])))
+put("eu_med_c", f"{st.median(v for v, _, _ in per_e.values()):.1f}")
+put("eu_pos", sum(v > 0 for v, _, _ in per_e.values())); put("eu_nc", len(per_e))
+# the group's combined yearly gap on the euro (years in which all seven report)
+eyr = []
+for i in range(IX["2008-Q4"], IX["2025-Q4"] + 1, 4):
+    a_ = [s4(REM[c], i) for c in EUG]; b0 = [s4(REM[c], i - 4) for c in EUG]
+    if None in a_ or None in b0:
+        continue
+    g_ = sum(a_) / sum(b0) - 1
+    m_ = st.median(x for x in (growth(REM[c], i - 4, i) for c in REM if c not in EUG) if x is not None)
+    eyr.append((int(Q[i][:4]), math.log(1 + g_) - math.log(1 + m_), math.log(avg4h("EUR", i - 4) / avg4h("EUR", i))))
+be, see = ols([r[1] for r in eyr], [[1.0, r[2]] for r in eyr])
+put("eyr_n", len(eyr)); put("eyr_first", eyr[0][0]); put("eyr_last", eyr[-1][0])
+put("eyr_eur", f"{-p10(be[1]):.1f}"); put("eyr_eur_se", f"{s10(be[1], see[1]):.1f}")
+# placebo: other recipients (not former Soviet, not the seven) with remittances at least 5% of GDP in 2015
+ple = []
+for c in REM:
+    if c in FSU or c in EUG or (share(c, 2015) or 0) < 5:
+        continue
+    gs = gap_h(c, "EUR", set(EUG))
+    if len(gs) >= 12:
+        b_, se_ = ols([x for x, _ in gs], [[1.0, z] for _, z in gs])
+        ple.append(-p10(b_[1]))
+put("ple_n", len(ple)); put("ple_med", f1(st.median(ple), True))
+put("ple_above", sum(x >= float(V["eu_med_c"]) for x in ple))
+# can the euro be told apart from the home currency? correlation of the two yearly changes, and both in one regression
+def two_ccy(G, h):
+    R_ = panel_rows(G, host=h)
+    b_, se_, nn_, nc_ = ols_fe(R_, 2, False)
+    a_ = [r[3] for r in R_]; hh = [r[4] for r in R_]; ma, mh = st.mean(a_), st.mean(hh)
+    cor = sum((x - ma) * (y - mh) for x, y in zip(a_, hh)) / math.sqrt(sum((x - ma) ** 2 for x in a_) * sum((y - mh) ** 2 for y in hh))
+    return -p10(b_[0]), s10(b_[0], se_[0]), -p10(b_[1]), s10(b_[1], se_[1]), cor, nn_
+FLOATERS = [c for c in EUG if not tied(c, EURQ)]
+assert len(EUG) - len(FLOATERS) == 4, "the text says four of the seven are tied"
+put("eu_floaters", ", ".join(SHORT.get(c, NAMES.get(c, c)) for c in FLOATERS)); put("eu_tied_n", len(EUG) - len(FLOATERS))
+for tag, G, h in (("tf", FLOATERS, "EUR"), ("tr", FSU, "RUS")):
+    o_, os_, h_, hs_, cr, nn_ = two_ccy(G, h)
+    put(tag + "_own", f1(o_)); put(tag + "_own_se", f"{os_:.1f}"); put(tag + "_host", f1(h_)); put(tag + "_host_se", f"{hs_:.1f}")
+    put(tag + "_cor", f"{cr:.2f}"); put(tag + "_n", nn_)
+# chart: each economy's estimate per 10% fall in the earning currency, with the placebo medians
+erows = [(SHORT.get(c, NAMES.get(c, c)), f"{v:.1f}") for c, (v, _) in sorted(per.items(), key=lambda kv: -kv[1][0])]
+erows += [(SHORT.get(c, NAMES.get(c, c)), f"{v:.1f}") for c, (v, _, _) in sorted(per_e.items(), key=lambda kv: -kv[1][0])]
+erows += [(f"Median of {V['plac_n']} others|rouble", f"{float(V['plac_med'].replace('−', '-')):.1f}"),
+          (f"Median of {V['ple_n']} others|euro", f"{float(V['ple_med'].replace('−', '-')):.1f}")]
+write_csv("chart_earning_currency.csv", ["economy", "pct_fewer_remittance_dollars_per_10pct_fall"], erows)
+assert erows[0][1] == V["per_c"].split("; ")[0].split()[-1]
+# (5) balance-of-payments tails: the largest shortfalls as a share of GDP (displayed gap times displayed share)
+tails = sorted(((disp(r["ex"] * 100) * disp(r["sh"]) / 100, r) for r in out), key=lambda x: x[0])[:3]
+put("bop_tails_fsu", "; ".join(f"{SHORT.get(r['c'], NAMES.get(r['c'], r['c']))} {r['t'][:4]} ({f1(x)}%)" for x, r in sorted(((disp(r["ex"] * 100) * disp(r["sh"]) / 100, r) for r in ins), key=lambda x: x[0])[:2]))
+put("bop_tails", "; ".join(f"{SHORT.get(r['c'], NAMES.get(r['c'], r['c']))} {r['t'][:4]} ({f1(x)}%)" for x, r in tails))
+put("bop_pos_max", f1(max(disp(r["ex"] * 100) * disp(r["sh"]) / 100 for r in out), True))
+
 # headline checks
 assert k1 < n / 2, "the claim needs fewer than half rising faster"
 with open(OUT, "w") as f:
