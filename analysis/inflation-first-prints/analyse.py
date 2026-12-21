@@ -337,6 +337,8 @@ wcsv("table_update_by_age.csv", ["year", "newest_7_months_mean_change_pp", "17_m
 put("age_new_med", st.median(core.change(UPD[y])[:7] and st.mean(core.change(UPD[y])[:7]) for y in hist), 2, True)
 put("age_old_med", st.median(st.mean(core.change(UPD[y])[7:]) for y in hist), 2, True)
 V["age_new_min"] = f(min(a[1] for a in age if a[0] <= 2025), 2, True)
+V["n_age_new_neg"] = str(sum(1 for a in age if a[0] <= 2025 and a[1] < 0))
+V["n_age_old_neg"] = str(sum(1 for a in age if a[0] <= 2025 and a[2] < 0))
 V["age_new_neg"] = ", ".join(str(a[0]) for a in age if a[0] <= 2025 and a[1] < 0) or "none"
 V["age_old_neg"] = ", ".join(str(a[0]) for a in age if a[0] <= 2025 and a[2] < 0) or "none"
 put("age_new26", age[-1][1], 2, True)
@@ -392,6 +394,14 @@ put("sh_oct", [x[3] for x in mrows if x[0] == "2025-10"][0], 2, True)
 put("sh_nov", [x[3] for x in mrows if x[0] == "2025-11"][0], 2, True)
 n26neg = [x for x in mrows if x[0] >= "2026-01" and x[3] < 0]
 V["n26_mom_neg"] = str(len(n26neg))
+SH2 = ("2025-10", "2025-11")
+def yoy_cf2(m):
+    g = 1.0
+    for k in range(12):
+        mm = ym(m, -k)
+        g *= 1 + mom(a26 if mm in SH2 else b26, mm) / 100
+    return 100 * (g - 1)
+put("sh2_cut_abs", -st.mean(yoy_cf2(m) - core.yoy(a26, m) for m in core.lev[a26] if "2026-01" <= m <= "2026-07"), 2)
 assert len(n26neg) == 6   # "six of 2026's seven" in the strip
 put("jul26_mom_b", [x[1] for x in mrows if x[0] == "2026-07"][0], 2)
 put("jul26_mom_a", [x[2] for x in mrows if x[0] == "2026-07"][0], 2)
@@ -620,6 +630,7 @@ put("mean_h3", mean_h, 3, True)
 put("z2026_abs", -(c24[2026] - mean_h) / sd, 1)
 put("z2026_0_abs", -c24[2026] / sd, 1)
 put("hyp_fail_norm", 100 * Phi((0.005 - mean_h) / sd), 0)
+put("hyp_pass_norm", 100 * (1 - Phi((0.045 - mean_h) / sd)), 0)
 put("half_pass", 100 * (1 - Phi((0.045 - mean_h / 2) / sd)), 0)
 put("rival_pass_lo", 100 * (1 - Phi(0.045 / sd_mad)), 0)
 put("rival_pass_mid", 100 * (1 - Phi(0.045 / sd_no05)), 0)
