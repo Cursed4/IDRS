@@ -17,3 +17,15 @@ ALFRED, every vintage of PCEPILFE and PCEPI (318 vintages, 1 August 2000 to 25 N
 ## Open issues
 - Components: which PCE components carry the lean (BEA underlying detail tables by vintage are not on ALFRED; check ALFRED for PCE services and goods price indexes, e.g. DSERRG3M086SBEA, DGDSRG3M086SBEA, and market-based core).
 - CPI comparison: CPI is not revised (NSA); a rival is that PCE's lean comes from non-CPI source data.
+
+## Review history (run 66)
+Rounds 1–4: 7.34, 8.00 (blocked: vintage count, a share from displayed figures), 8.16 (blocked: 27% beside a displayed 0.07; SOURCES.md shutdown description), 8.24 (held back: 2004 called below the median when it is the median; "as far back as both vintages go"; a SOURCES date range). Details in `_review/inflation-first-prints/scores.md`.
+
+## Open issues for the first improvement (from the panels)
+- **Where the lean sits in time** (round-4 economist): split each revision's change to monthly price changes by age at the revision. The lean sits in months 12–23 old (21 of 25 raised, about +0.12 cumulative); the newest 6 months show none (12 of 25); 2026's cut sits almost wholly in the newest 6 months (z about −3) while the 12–23-month group was −0.02. A secondary pre-set test on that group for 2027 would separate "one bad year" from a lost lean better.
+- **Q4/Q4 core PCE** (finance, rounds 3–4): the Fed's projection basis; what each revision did to the last full Q4/Q4 rate, and what 2026 did to Q4/Q4 2024 and 2025. Also 3- and 6-month annualised rates.
+- **A second test on first prints made under the new methods**: year-on revision of months first printed August 2026 – July 2027 against the historical +0.13.
+- **Components by vintage** (every panel): BEA's PCE price tables by vintage (2.4.4U) to see whether the lean sits in non-CPI inputs (PPI health care, portfolio management, imputed financial services) and whether the three re-deflated lines carry the 2026 cut. ALFRED holds goods (DGDSRG3M086SBEA) and services (DSERRG3M086SBEA) vintages from March 2013 (fetched to `analysis/inflation-first-prints/_cache/`, not used yet).
+- **July 2026's own monthly change** was cut by 0.119 points, beyond any routine revision of a newest month in 290 non-annual vintages (finance, round 4): separate the routine first revision from the annual update inside the revision vintage.
+- monthly_first_prints.csv at three decimals shows three months as 0.000 that are tiny positives (251 v 254): publish four decimals.
+- FOMC statement history: a reviewer recalled an August 2025 amendment; the PDF read on 21 December says "Adopted effective January 24, 2012; as reaffirmed effective January 27, 2026". Check the Fed's page before citing anything further.

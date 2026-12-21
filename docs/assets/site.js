@@ -406,7 +406,9 @@
     /* a label under a negative bar must not run into the category labels: add the room it needs */
     var pad = 0, minV = 0;
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null && v < minV) minV = v; }); });
-    if (labelVals && minV < 0) pad = Math.max(0, Math.ceil(Y(minV) + 22 - (T + PH)));
+    /* "labelBars": [indices] labels those bars even when the others are too narrow for labels */
+    var lb = spec.labelBars || [], onlyLb = !labelVals && lb.length > 0;
+    if ((labelVals || onlyLb) && minV < 0) pad = Math.max(0, Math.ceil(Y(minV) + 22 - (T + PH)));
     H += pad;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.style.height = H + "px";
@@ -417,7 +419,7 @@
         var hl = S === 1 ? (spec.highlight == null ? j === n - 1 : (spec.highlight === j || (spec.highlight.indexOf && spec.highlight.indexOf(j) >= 0))) : i === 0;
         var a = { x: gx + bw * i + (S > 1 ? 1 : 0), y: Math.min(Y(val), Y(0)), width: Math.max(1, bw - (S > 1 ? 2 : 0)), height: Math.max(1, Math.abs(Y(val) - Y(0))), fill: hl ? INK : BAR2 };
         svg.appendChild(el("rect", a));
-        if (labelVals) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, lf)));
+        if (labelVals || (onlyLb && lb.indexOf(j) >= 0)) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, lf)));
       });
       if (wrapped) {
         wrapped[j].forEach(function (ln, k) {

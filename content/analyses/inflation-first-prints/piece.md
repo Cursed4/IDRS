@@ -7,11 +7,11 @@ description: Every vintage of the US core PCE price index since 2000 (ALFRED): f
 claim: The 2026 cut was one bad year: the next annual revision, due around September 2027, will again raise core PCE inflation over the 24 months before it, by **{{v:test_pass}} points or more** on average (to two decimals).
 evidence: **{{v:n_up_pos}} of {{v:n_hist}}** annual revisions from 2001 to 2025 raised the past 24 months’ core rate (median {{v:u_med}}); the other was {{v:u2003}}. A year on, first prints had gained {{v:yr_mean}} on average, whether inflation was falling ({{v:fall_mean}}) or rising ({{v:rise_mean}}).
 objection: The 2026 revision changed methods, three deflators among them, and also lowered the older months (by {{v:age_old26_abs}} points): the lean may have lived in the old methods.
-reply: Possible, and the test is set to show it: if the lean has gone, a rise of +0.05 or more comes about one time in four ({{v:rival_pass}}%), a fall to zero or below about one in two.
+reply: Possible; the test is set to show it. If the lean has gone, a rise of +0.05 or more comes about one time in four ({{v:rival_pass}}%), a fall to zero or below about one in two.
 disproof: The 2027 annual revision changes core PCE’s 12-month rates over its 24-month window by **{{v:test_fail}} or less** on average (+0.01 to +0.04: undecided).
 disproof_short: The 2027 annual revision lowers (or leaves unchanged) core PCE inflation over the previous 24 months on average.
 questions: Is US inflation revised up after it is first published? | What did the September 2026 revision do to core PCE inflation?
-status: draft
+status: published
 published: 2026-12-21
 run: 66
 ---
@@ -40,7 +40,7 @@ An **annual revision** is a vintage that changes the 12-month rates of the previ
 
 ## Findings
 
-{{v:n_up_pos}} of {{v:n_hist}} annual revisions from 2001 to 2025 raised core inflation over the previous 24 months (lead chart): median {{v:u_med}} points, largest {{v:u_max}} ({{v:u_max_year}}). The exception was December 2003 ({{v:u2003}}), one of {{v:n_full}} revisions that moved 12-month rates (by 0.005 points or more) as far back as this file goes: to 1991, or 1996 for 2009, whose ALFRED vintage starts in 1995. They gave {{v:full_vals}}. If up and down were equally likely, 24 or more rises in 25 would happen about {{v:p_sign}} times.
+{{v:n_up_pos}} of {{v:n_hist}} annual revisions from 2001 to 2025 raised core inflation over the previous 24 months (lead chart): median {{v:u_med}} points, largest {{v:u_max}} ({{v:u_max_year}}). The exception was December 2003 ({{v:u2003}}), one of {{v:n_full}} revisions that moved 12-month rates (by 0.005 points or more) as far back as this file goes: to 1991, or 1996 for 2009, whose ALFRED vintage starts in 1995. They gave {{v:full_vals}}. If up and down were equally likely and the revisions independent, 24 or more rises in 25 would happen about {{v:p_sign}} times; that is on the 24-month window, which was picked after looking, and other windows give longer odds.
 
 | Revision | Core, 24 months | Core, 12 months | Core, 36 months | All items, 24 months |
 |---|---:|---:|---:|---:|
@@ -72,9 +72,9 @@ In a regression of each month’s revision a year on against the real-time chang
 
 **Rival 2: the 2025 government shutdown.** The shutdown delayed the figures for September to November 2025: September was first printed on {{v:sep25_first}}, October and November together on {{v:oct25_first}}. If thin source data for those months caused the cut, it would sit in their monthly price changes. The revision changed them by {{v:sh_sep}} (September), {{v:sh_oct}} (October) and {{v:sh_nov}} (November) points.
 
-Keeping all three as they were before the revision still leaves January–July 2026 cut by {{v:sh_cut_without_abs}} on average, against {{v:u26_2026avg_abs}}: the shutdown months’ own price changes carry about {{v:sh_share}}% of the cut, and {{v:n26_mom_neg}} of 2026’s seven monthly changes were revised down. Restoring only October and November, the two months released together in January, leaves a cut of {{v:sh2_cut_abs}}, because September’s change had been revised up. Either way the direct effect through those months is the smaller part; an effect that ran on into 2026 cannot be excluded.
+Keeping all three as they were before the revision still leaves January–July 2026 cut by {{v:sh_cut_without_abs}} on average, against {{v:u26_2026avg_abs}}: the shutdown months’ own price changes carry about {{v:sh_share}}% of the cut, and {{v:n26_mom_neg}} of 2026’s seven monthly changes were revised down. Restoring only October and November, the two months released together in January, leaves a cut of {{v:sh2_cut_abs}}, because September’s change had been revised up. Either way the direct effect through those months is under a third of the cut; an effect that ran on into 2026 cannot be excluded.
 
-**Rival 3: the lean lived in methods BEA has now changed.** Among its changes of method, the 2026 revision changed how BEA deflates spending on portfolio management and investment advice and on legal services (two services) and on computer software (a good). If those methods carried the lean, the 2027 revision should be centred near zero. The record gives one check: after each earlier revision that rewrote the whole history, the next revision still raised the rates ({{v:after_full}}), 2004 at the median and the other three below it.
+**Rival 3: the lean lived in methods BEA has now changed.** Among its changes of method, the 2026 revision changed how BEA deflates spending on portfolio management and investment advice and on legal services (two services) and on computer software (a good). If those methods carried the lean, the 2027 revision should be centred near zero. The record offers context rather than a test: after each earlier revision that rewrote the whole history, the next revision still raised the rates ({{v:after_full}}, 2004 at the median and the other three below it). But those revisions reached back to 1991 or 1996, the 2026 one only to 2021, and they changed other methods, so the analogy is loose.
 
 > **Hypothesis (not tested here).** First prints lean low because the fuller data that arrive later have tended to show prices rising faster than the monthly stand-ins used first. On this reading, in 2026 the new data happened to point the other way, and the lean returns in 2027. BEA’s own account, of the quarter-to-quarter revisions since 2020, names “updated BLS CPIs” as the main source; it does not say what moved the 12-month rates, and the cause of the 2026 cut is unexplained here.
 
