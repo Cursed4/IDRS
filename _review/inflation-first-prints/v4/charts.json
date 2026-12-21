@@ -1,0 +1,199 @@
+{
+ "lead": "updates",
+ "charts": [
+  {
+   "id": "updates",
+   "type": "bar",
+   "title": "From 2001 to 2025, 24 of 25 annual revisions raised core PCE’s 12-month rates over the past two years; the 2026 revision cut them by {{v:u2026_abs}} points",
+   "sub": "Average change each year’s annual revision of the US national accounts made to the 12-month rate of the PCE price index excluding food and energy, over the 24 months before it, percentage points, 2001–2026 (bars below zero: 2003 and 2026). 2003: the December revision.",
+   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
+   "alt": "Bar chart of the average change each annual revision made to the previous 24 months of core PCE inflation, 2001 to 2026: positive every year except 2003 (−0.01) and 2026 (−0.10).",
+   "file": "chart_updates.csv",
+   "x": "year",
+   "xm": "short",
+   "series": [
+    {
+     "col": "core_mean_change_pp",
+     "name": "Average change"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0,
+   "highlight": [
+    25
+   ],
+   "labelBars": [
+    2,
+    25
+   ]
+  },
+  {
+   "id": "firstlatest",
+   "type": "line",
+   "title": "First prints understated core inflation by {{v:gap2123_abs}} points on average in 2021–23 and overstated it by {{v:gap26_abs}} in January–July 2026",
+   "sub": "12-month rate of the PCE price index excluding food and energy, per cent: as first published for each month, and as published on 25 November 2026. January 2019 to July 2026. Shaded: periods in the title, labelled with the average gap.",
+   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
+   "alt": "Line chart of core PCE inflation as first printed and as now published, January 2019 to July 2026; the first print lies below the current figure in most months of 2021 to 2023 and above it in January to July 2026.",
+   "file": "chart_first_latest.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "first_print_pct",
+     "name": "First print"
+    },
+    {
+     "col": "latest_nov2026_pct",
+     "name": "Now published"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "%"
+   },
+   "bands": [
+    {
+     "from": "2021-01",
+     "to": "2023-12",
+     "label": "2021–23: first print {{v:gap2123_abs}} below",
+     "labelShort": "{{v:gap2123_abs}} below"
+    },
+    {
+     "from": "2026-01",
+     "to": "2026-07",
+     "label": "Jan–Jul 2026: {{v:gap26_abs}} above",
+     "labelShort": "{{v:gap26_abs}} above"
+    }
+   ]
+  },
+  {
+   "id": "update2026",
+   "type": "line",
+   "title": "The 2026 revision cut most from 2026 itself: {{v:u26_2026avg}} points on average for January–July, {{v:u26_pre2026avg}} for the 17 months before",
+   "sub": "12-month rate of the PCE price index excluding food and energy, per cent, each month from August 2024 to July 2026: as published on 26 August 2026, the last release before the annual revision, and on 30 September 2026, the revision. Shaded: the two periods, each labelled with its average change.",
+   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, vintages of 26 Aug and 30 Sep 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
+   "alt": "Line chart of core PCE inflation for August 2024 to July 2026 as published before and after the September 2026 annual revision: the revision moved 2024–25 months both ways, by up to 0.15 points, and lowered every month of 2026, by up to 0.36 points in July 2026.",
+   "file": "chart_update_2026.csv",
+   "x": "month",
+   "series": [
+    {
+     "col": "before_update_pct",
+     "name": "26 August 2026"
+    },
+    {
+     "col": "after_update_pct",
+     "name": "30 September 2026"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "%"
+   },
+   "bands": [
+    {
+     "from": "2024-08",
+     "to": "2025-12",
+     "label": "Aug 2024–Dec 2025: {{v:u26_pre2026avg}}",
+     "labelShort": "{{v:u26_pre2026avg}}"
+    },
+    {
+     "from": "2026-01",
+     "to": "2026-07",
+     "label": "Jan–Jul 2026: {{v:u26_2026avg}}",
+     "labelShort": "{{v:u26_2026avg}}"
+    }
+   ]
+  },
+  {
+   "id": "periods",
+   "type": "bar",
+   "title": "A year after the first print, core inflation was revised up on average in all six periods, whether inflation was low or high",
+   "sub": "Average revision to the 12-month rate of core PCE inflation a year after its first print (rate in the first vintage at least 365 days later, less the first print), percentage points; under each period, its average first print. Months July 2000 to August 2025.",
+   "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
+   "alt": "Bar chart of the average revision a year after the first print in six periods from 2000 to 2025: all positive, the smallest in 2020.",
+   "file": "chart_periods.csv",
+   "x": "label",
+   "xm": "short",
+   "series": [
+    {
+     "col": "average_revision_a_year_on_pp",
+     "name": "Average revision"
+    }
+   ],
+   "yfmt": {
+    "dec": 2,
+    "suffix": "",
+    "plus": true
+   },
+   "ybase": 0,
+   "highlight": [
+    99
+   ]
+  }
+ ],
+ "spark": {
+  "file": "chart_updates.csv",
+  "x": "year",
+  "col": "core_mean_change_pp",
+  "name": "Change made by each annual revision, pp",
+  "fmt": {
+   "dec": 2,
+   "plus": true
+  }
+ },
+ "datasets": [
+  {
+   "file": "table_annual_updates.csv",
+   "label": "Every annual revision, 2001–2026",
+   "note": "core and headline PCE, three windows, CSV"
+  },
+  {
+   "file": "monthly_first_prints.csv",
+   "label": "Every first print and its revisions",
+   "note": "July 2000 to October 2026, CSV"
+  },
+  {
+   "file": "chart_updates.csv",
+   "label": "Lead chart: change made by each revision",
+   "note": "2001 to 2026, CSV"
+  },
+  {
+   "file": "chart_first_latest.csv",
+   "label": "First print and now published",
+   "note": "January 2019 to July 2026, CSV"
+  },
+  {
+   "file": "chart_update_2026.csv",
+   "label": "The 2026 revision month by month",
+   "note": "August 2024 to July 2026, CSV"
+  },
+  {
+   "file": "table_update_2026_monthly.csv",
+   "label": "The 2026 revision: monthly changes",
+   "note": "August 2024 to July 2026, CSV"
+  },
+  {
+   "file": "chart_periods.csv",
+   "label": "Revision a year on, by period",
+   "note": "2000 to 2025, CSV"
+  },
+  {
+   "file": "table_periods.csv",
+   "label": "Revision a year on, by period (detail)",
+   "note": "CSV"
+  },
+  {
+   "file": "raw_alfred_PCEPILFE.csv",
+   "label": "Raw: every vintage of core PCE prices",
+   "note": "318 vintages, CSV"
+  },
+  {
+   "file": "raw_alfred_PCEPI.csv",
+   "label": "Raw: every vintage of PCE prices",
+   "note": "318 vintages, CSV"
+  }
+ ]
+}

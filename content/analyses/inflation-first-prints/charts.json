@@ -4,8 +4,8 @@
   {
    "id": "updates",
    "type": "bar",
-   "title": "From 2001 to 2025, 24 of 25 annual revisions raised the past two years’ core PCE inflation; the 2026 revision cut it by {{v:u2026_abs}} points",
-   "sub": "Average change each year’s annual revision of the US national accounts made to the 12-month rate of the PCE price index excluding food and energy, over the 24 months before it, percentage points, 2001–2026. 2003: the December revision.",
+   "title": "From 2001 to 2025, 24 of 25 annual revisions raised core PCE’s 12-month rates over the past two years; the 2026 revision cut them by {{v:u2026_abs}} points",
+   "sub": "Average change each year’s annual revision of the US national accounts made to the 12-month rate of the PCE price index excluding food and energy, over the 24 months before it, percentage points, 2001–2026 (bars below zero: 2003 and 2026). 2003: the December revision.",
    "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
    "alt": "Bar chart of the average change each annual revision made to the previous 24 months of core PCE inflation, 2001 to 2026: positive every year except 2003 (−0.01) and 2026 (−0.10).",
    "file": "chart_updates.csv",
@@ -37,17 +37,17 @@
    "title": "First prints understated core inflation by {{v:gap2123_abs}} points on average in 2021–23 and overstated it by {{v:gap26_abs}} in January–July 2026",
    "sub": "12-month rate of the PCE price index excluding food and energy, per cent: as first published for each month, and as published on 25 November 2026. January 2019 to July 2026. Shaded: periods in the title, labelled with the average gap.",
    "source": "Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.",
-   "alt": "Line chart of core PCE inflation as first printed and as now published, January 2019 to July 2026; the first print lies below the current figure in 2021 to 2023 and above it in January to July 2026.",
+   "alt": "Line chart of core PCE inflation as first printed and as now published, January 2019 to July 2026; the first print lies below the current figure in most months of 2021 to 2023 and above it in January to July 2026.",
    "file": "chart_first_latest.csv",
    "x": "month",
    "series": [
     {
-     "col": "latest_nov2026_pct",
-     "name": "Now published"
-    },
-    {
      "col": "first_print_pct",
      "name": "First print"
+    },
+    {
+     "col": "latest_nov2026_pct",
+     "name": "Now published"
     }
    ],
    "yfmt": {

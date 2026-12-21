@@ -341,6 +341,7 @@ V["age_new_neg"] = ", ".join(str(a[0]) for a in age if a[0] <= 2025 and a[1] < 0
 V["age_old_neg"] = ", ".join(str(a[0]) for a in age if a[0] <= 2025 and a[2] < 0) or "none"
 put("age_new26", age[-1][1], 2, True)
 put("age_old26", age[-1][2], 2, True)
+put("age_old26_abs", -age[-1][2], 2)
 
 # the table on the page: count row, median row, then 2021-2026
 def cell(y, k):
@@ -359,7 +360,7 @@ put("ratio_2003", r(st.mean(h1), 2) / r(age[[a[0] for a in age].index(2003)][1],
 put("age2003_new", age[[a[0] for a in age].index(2003)][1], 2, True)
 
 # rival: the 2025 shutdown. Monthly changes revised by the 2026 update, and the 12-month rates of January-July 2026
-# recomputed with the new vintage but October and November 2025 monthly changes kept as before the update.
+# recomputed with the new vintage but September-November 2025 monthly changes kept as before the update.
 def mom(v, m):
     a, b = core.lev[v].get(m), core.lev[v].get(ym(m, -1))
     return 100 * (a / b - 1)
@@ -611,6 +612,15 @@ put("sd_hist", sd, 2)
 Phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
 put("rival_pass", 100 * (1 - Phi(0.045 / sd)), 0)
 put("rival_fail", 100 * Phi(0.005 / sd), 0)
+put("sd_hist3", sd, 3)
+mean_h = st.mean(c24[y] for y in hist)
+put("z2026", (c24[2026] - mean_h) / sd, 1, True)
+put("z2026_0", c24[2026] / sd, 1, True)
+put("mean_h3", mean_h, 3, True)
+put("z2026_abs", -(c24[2026] - mean_h) / sd, 1)
+put("z2026_0_abs", -c24[2026] / sd, 1)
+put("hyp_fail_norm", 100 * Phi((0.005 - mean_h) / sd), 0)
+put("half_pass", 100 * (1 - Phi((0.045 - mean_h / 2) / sd)), 0)
 put("rival_pass_lo", 100 * (1 - Phi(0.045 / sd_mad)), 0)
 put("rival_pass_mid", 100 * (1 - Phi(0.045 / sd_no05)), 0)
 V["hyp_fail_n"] = str(sum(1 for y in hist if r(c24[y], 2) <= 0))
@@ -650,6 +660,8 @@ V["n_full"] = str(len(full))
 V["n_full_pos"] = str(sum(c24[y] > 0 for y in full if y <= 2025))
 V["n_full_hist"] = str(len([y for y in full if y <= 2025]))
 ordy = [y for y in hist if y not in full]
+V["after_full"] = ", ".join("%d %s" % (y + 1, f(c24[y + 1], 2, True)) for y in full if y + 1 <= 2025)
+assert all(c24[y + 1] > 0 for y in full if y + 1 <= 2025)
 put("ord_med", st.median(c24[y] for y in ordy), 2, True)
 
 json.dump(dict(sorted(V.items())), open(OUT, "w"), indent=1, ensure_ascii=False)
