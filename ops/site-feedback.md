@@ -665,3 +665,10 @@ Opinions: every reviewer in rounds 2–6 called the data trail exceptionally str
 - **Uncertainty on country bar charts** (finance, tutor, economist): the shared chart code cannot draw error whiskers; standard errors went into the CSV.
 - **Horizontal bars with a reference line** (designer): the dashed line crossed value labels at 390px. Shared code could stop the line short of labels or knock them out.
 - Reviewers' view of the site: "reproducible to the byte"; "rigorous in a way most economics writing isn't"; "I would show a colleague its method, not yet its writing".
+
+## Run 66 (inflation-first-prints, five rounds)
+- **Density** (designers in rounds 2–5, tutors in 4–5): every sentence carries two or three numbers; regression statistics belong in notes, not body text; the same headline fact repeated in standfirst, chart title, strip and short answer.
+- **Lead bar charts with many bars** (designers, rounds 1–5): 25+ year bars at 320px give touching two-row year labels; label every fifth year on phones. Value labels drop for narrow bars: `labelBars` now labels chosen bars; a median reference line was also asked for.
+- **Bands on line charts leave a white strip between adjacent periods** (designers, rounds 2–5): bands end on month points; adjacent bands should meet halfway. Band labels lose their period names on phones (`labelShort`).
+- **Same colour for the same idea across charts** (designer, round 3): old against new vintage swapped colours between two charts; fixed on this page.
+- Reviewers' view of the site: rigorous, reproducible, "closer to a central-bank staff note than sell-side research"; should say "so what" more often.
