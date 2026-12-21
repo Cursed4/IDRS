@@ -658,3 +658,10 @@ Opinions: every reviewer in rounds 2–6 called the data trail exceptionally str
 - **Inline code (file and script names) renders in browser monospace, heavier than the body** (designers, rounds 6–7): give `code` the sans face at 0.9em, or avoid file names in prose.
 - **Pinned last column covers the column before it at 320px** in five- to seven-column tables (designers, rounds 1–4, 8).
 - Reviewers' view of the site: "unusually rigorous about where its figures come from"; "better than most sell-side work"; weakest on density and on test designs that can separate rival explanations.
+
+## Remittances revision, round 1 (run 65, 21 December 2026)
+- **Density** (designer, tutor, fact-checker, economist): "writes for referees rather than readers"; each round adds a qualifier; standard errors in running prose; suggests a firm shorter text with robustness checks moved to a section or the CSVs. Several reviewers have said this before (see above): a site-wide check should consider a "Robustness" section pattern within the approved design.
+- **Process-log wording in revision histories** (designer): "average score 7.96 from five AI reviewers", "owner's rule" read as an internal log. It is there to say truthfully how the page was made; a site-wide check could shorten it to one standard phrase.
+- **Uncertainty on country bar charts** (finance, tutor, economist): the shared chart code cannot draw error whiskers; standard errors went into the CSV.
+- **Horizontal bars with a reference line** (designer): the dashed line crossed value labels at 390px. Shared code could stop the line short of labels or knock them out.
+- Reviewers' view of the site: "reproducible to the byte"; "rigorous in a way most economics writing isn't"; "I would show a colleague its method, not yet its writing".
