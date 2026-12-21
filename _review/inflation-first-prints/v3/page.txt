@@ -1,0 +1,246 @@
+Analysis  Inflation
+
+Does the first print of US core inflation run low?
+
+For 25 years it did: 24 of 25 annual revisions from 2001 to 2025 raised past core PCE inflation. The September 2026 revision cut it by 0.10 points, and by 0.23 for January–July 2026. A break, or one bad year?
+
+IDRS research, directed by Ege Ozat. Published 21 Dec 2026.
+
+From 2001 to 2025, 24 of 25 annual revisions raised the past two years’ core PCE inflation; the 2026 revision cut it by 0.10 points
+
+Average change each year’s annual revision of the US national accounts made to the 12-month rate of the PCE price index excluding food and energy, over the 24 months before it, percentage points, 2001–2026. 2003: the December revision.
+
+−0.2
+0.0
+0.2
+0.4
+2001
+−0.01
+2004
+2007
+2010
+2013
+2016
+2019
+2022
+−0.10
+2026
+Source: Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.
+Download the data (CSV)
+Claim
+
+The 2026 cut was one bad year: the next annual revision, due around September 2027, will again raise core PCE inflation over the 24 months before it, by +0.05 points or more on average (to two decimals).
+
+Evidence
+
+24 of 25 annual revisions from 2001 to 2025 raised the past 24 months’ core rate (median +0.07); the other was −⁠0.01. A year on, first prints had gained +0.13 on average, whether inflation was falling (+0.13) or rising (+0.14).
+
+Strongest objection
+
+The 2026 revision changed three deflators and lowered the older months too (−⁠0.04): the lean may have lived in the old methods.
+
+Reply: Possible, and the test is built to catch it: if the lean has gone, a pass comes at most about one time in four and a fail about one in two.
+
+What would disprove it
+
+The 2027 annual revision changes core PCE’s 12-month rates over its 24-month window by 0.00 or less on average (+0.01 to +0.04: undecided).
+
+The short answer
+
+Yes, until this year. Core PCE inflation is the 12-month rise in US consumer prices excluding food and energy. A year after its first print it had been revised up in 254 of the 302 months from July 2000 to August 2025, by +0.13 points on average. Counting monthly price changes instead, which do not overlap, 178 were revised up and 124 down. Nearly all of that (+0.12 of the +0.13) came at the annual revision each summer or autumn. From 2001 to 2025, 24 of 25 annual revisions raised the past two years’ inflation on average; the other, in December 2003, was flat (−⁠0.01).
+
+The revision of 30 September 2026 cut it by 0.10 points over August 2024 to July 2026, the largest cut on record over that window, and by 0.23 for January to July 2026; July’s rate fell from 3.34% to 2.98%. For January–July as a whole, the monthly releases had first added +0.05 points to the first prints; the revision took off 0.23, so they now stand 0.18 below them. This page argues that 2026 was one bad year, not a new pattern, and sets a test the next revision, around September 2027, can fail.
+
+Background
+
+The Bureau of Economic Analysis (BEA) publishes the PCE price index near the end of the following month. The Federal Reserve defines its 2% goal on it: inflation “measured by the annual change in the price index for personal consumption expenditures” (statement of longer-run goals, reaffirmed in January 2026). The core index is often read as the underlying trend.
+
+A first print uses the source data available at the time. Later monthly releases revise the recent past a little; once a year BEA’s annual revision (it calls it the annual update) brings in fuller data and, in some years, new methods, and reaches several years back (the 2026 revision went back to January 2021).
+
+If first prints were only noisy, revisions would be up as often as down. They are not: Dean Croushore of the University of Richmond, in a 2008 Philadelphia Fed working paper, found that the first PCE inflation figures tended to be too low and were likely to be revised up. This page asks whether that still held up to 2025, and what the 2026 revision did to it.
+
+Data and method
+
+The Federal Reserve Bank of St Louis keeps every published version (vintage) of the PCE price indexes in its ALFRED archive: 318 vintages from August 2000 to 25 November 2026. One, dated 23 December 2003, holds only eight months and is left out (317 are used); the December 2003 revision is measured between the full vintages either side of it. For each month the script takes the 12-month rate in the first vintage that carries it (the first print), in the first vintage at least a year later (a year on), and in the newest (now published).
+
+An annual revision is a vintage that changes the 12-month rates of the previous 24 months by at least 0.03 points on average, ignoring sign. Exactly one such vintage falls in each year from 2001 to 2026 (the smallest 0.031); no other vintage moved them by more than 0.023. The change a revision makes is the average, over those 24 months, of the new rate less the old.
+
+Findings
+
+24 of 25 annual revisions from 2001 to 2025 raised core inflation over the previous 24 months (lead chart): median +0.07 points, largest +0.37 (2005). The exception was December 2003 (−⁠0.01), one of 4 revisions that rewrote the history as far back as both vintages go, to 1991 (1996 for 2009) (2003 −⁠0.01, 2009 +0.15, 2013 +0.11, 2018 +0.04). If up and down were equally likely, 24 or more rises in 25 would happen about 1 in 1,300,000 times.
+
+Revision	Core, 24 months	Core, 12 months	Core, 36 months	All items, 24 months
+Revisions that raised, 2001–⁠25	24 of 25	23 of 25	22 of 25	23 of 25
+Median, 2001–⁠25	+0.07	+0.10	+0.05	+0.06
+2021	+0.02	+0.04	+0.01	+0.01
+2022	+0.10	+0.16	+0.04	+0.11
+2023	+0.19	+0.20	+0.16	+0.18
+2024	+0.08	+0.08	+0.07	+0.05
+2025	+0.08	+0.07	+0.06	+0.08
+2026	−⁠0.10	−⁠0.16	−⁠0.05	−⁠0.09
+
+Average change to the 12-month rate over the months before each revision, percentage points; medians from unrounded values. Full record, 2001–⁠2026, in table_annual_updates.csv.
+
+Other windows show the same lean, less uniformly: over the past 6, 12, 36, 48 and 60 months, 19, 23, 22, 20 and 21 of the 25 revisions raised the rates (24 months gives the cleanest record; all are in table_windows.csv).
+
+The 2026 cut is the largest on record for windows up to 36 months; over 48 and 60 months, 2013’s was larger. Counted on monthly price changes rather than 12-month rates, 348 of the 600 inside the 24-month windows were raised (58%), and 21 of 25 revisions raised the average annualised monthly rate (median +0.06). The 2026 revision was negative on every measure: −⁠0.16 over 12 months, −⁠0.05 over 36, −⁠0.19 on monthly rates, and −⁠0.09 for all-items PCE.
+
+The 2026 revision cut most from 2026 itself: −0.23 points on average for January–July, −0.04 for the 17 months before
+
+12-month rate of the PCE price index excluding food and energy, per cent, each month from August 2024 to July 2026: as published on 26 August 2026, the last release before the annual revision, and on 30 September 2026, the revision. Shaded: the two periods, each labelled with its average change.
+
+Aug 2024–Dec 2025: −0.04
+Jan–Jul 2026: −0.23
+2.4%
+2.6%
+2.8%
+3.0%
+3.2%
+3.4%
+3.6%
+2025
+2026
+Jul 2026
+26 August 2026
+3.34%
+30 September 2026
+2.98%
+Source: Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, vintages of 26 Aug and 30 Sep 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.
+Download the data (CSV)
+
+In earlier revisions the newest seven months were usually raised most (median +0.10 points, against +0.06 for the 17 before). In 2026 they were cut by 0.23, about twice the deepest earlier cut (2003, −⁠0.12), and the 17 older months fell too (−⁠0.04), as before only in 2010.
+
+A year after the first print, core inflation was revised up on average in all six periods, whether inflation was low or high
+
+Average revision to the 12-month rate of core PCE inflation a year after its first print (rate in the first vintage at least 365 days later, less the first print), percentage points; under each period, its average first print. Months July 2000 to August 2025.
+
+0.00
+0.05
+0.10
+0.15
+0.20
++0.19
+2000–07
+first print 1.68%
++0.12
+2008–12
+first print 1.59%
++0.09
+2013–19
+first print 1.50%
++0.02
+2020
+first print 1.40%
++0.15
+2021–23
+first print 4.08%
++0.12
+2024–25
+first print 2.73%
+Source: Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.
+Download the data (CSV)
+
+The lean held in every era, from the low inflation of 2013–⁠19 to the surge of 2021–⁠23. In 2021–⁠23 the first prints were 0.28 points below today’s figures on average; September 2022 was first printed at 5.15% and now stands at 5.64%. In January–July 2026 they were 0.18 above.
+
+First prints understated core inflation by 0.28 points on average in 2021–23 and overstated it by 0.18 in January–July 2026
+
+12-month rate of the PCE price index excluding food and energy, per cent: as first published for each month, and as published on 25 November 2026. January 2019 to July 2026. Shaded: periods in the title, labelled with the average gap.
+
+2021–23: first print 0.28 below
+Jan–Jul 2026: 0.18 above
+0%
+1%
+2%
+3%
+4%
+5%
+6%
+2019
+2020
+2021
+2022
+2023
+2024
+2025
+Jul 2026
+First print
+3.34%
+Now published
+3.00%
+Source: Federal Reserve Bank of St Louis, ALFRED (PCEPILFE, every vintage from 1 Aug 2000 to 25 Nov 2026); data from the US Bureau of Economic Analysis; IDRS calculations. Read 21 Dec 2026.
+Download the data (CSV)
+The argument
+
+What the data show. For 25 years the first print of US core inflation was, on average, too low, and the correction came at the annual revision. In 2026 the revision cut instead, by more than any before over windows up to 36 months. Three rival readings can be checked.
+
+Rival 1: revisions follow the direction of inflation. If first prints lagged turning points, rising inflation would be revised up and falling inflation down. It was not. Call a month falling if, at its first print, its 12-month rate was below the rate twelve months earlier: the 177 falling months were revised up by +0.13 a year on, the 125 rising months by +0.14. How fast inflation had moved made no measurable difference to the later revision.
+
+In a regression of each month’s revision a year on on the real-time change in inflation, the slope is −⁠0.001 (t −⁠0.1, Newey–West errors); on Decembers only, −⁠0.010 (t −⁠0.3, ordinary errors); and each revision’s size on the change in inflation over its window gives +0.007 (t +0.5). Nor does it fit 2026: inflation was rising on average when January–July 2026 were first printed (+0.44 points on the year), and so far they have lost 0.18 against their first prints, where the average month gained +0.13 a year on.
+
+Rival 2: the 2025 government shutdown. The shutdown delayed the figures for September to November 2025: September was first printed on 5 December 2025, October and November together on 22 January 2026. If thin source data for those months caused the cut, it would sit in their monthly price changes. The revision changed them by +0.04 (September), −⁠0.05 (October) and −⁠0.02 (November) points.
+
+Keeping all three as they were before the revision still leaves January–July 2026 cut by 0.20 on average, against 0.23: the shutdown months’ own price changes carry about 13% of the cut, and 6 of 2026’s seven monthly changes were revised down. This rules out a direct effect through those three months; an effect that ran on into 2026 cannot be excluded.
+
+Rival 3: the lean lived in methods BEA has now changed. The 2026 revision changed how BEA deflates spending on portfolio management and investment advice and on legal services (two services) and on computer software (a good). If those methods carried the lean, the 2027 revision should be centred near zero.
+
+Hypothesis (not tested here). First prints lean low because the fuller data that arrive later have tended to show prices rising faster than the monthly stand-ins used first. On this reading, in 2026 the new data happened to point the other way, and the lean returns in 2027. BEA’s own account, of the quarter-to-quarter revisions since 2020, names “updated BLS CPIs” as the main source; it does not say what moved the 12-month rates, and the cause of the 2026 cut is unexplained here.
+
+The test. The 2027 annual revision separates hypothesis and rival 3. Compare the vintage of the BEA release that carries the 2027 annual update with the vintage just before it, over the last 24 months of the earlier one (on the recent timetable, August 2025 to July 2027). The statistic is the average change to their 12-month rates, rounded to two decimals.
+
+At +0.05 or more the claim survives: 20 of 25 earlier revisions reached it, and 1 was at or below zero. At 0.00 or below the lean has gone. From +0.01 to +0.04 the test is undecided.
+
+If rival 3 is right and the revision is centred on zero with the record’s own spread (0.07 points), it passes about 27% of the time and fails about 53%; with the spread of the record without 2005 (0.047) or a robust measure (0.037), it passes only 17% or 11% of the time. So a fail would be strong evidence against the claim, and a pass fair support for it. There is no sign of a mechanical rebound: on the 12 months that two successive revisions both revise, their changes are uncorrelated (−⁠0.08).
+
+Objections and replies
+
+“The methods changed, so the lean is gone.” The strongest case, and the older months’ fall supports it. Past revisions that rewrote the whole history were mixed (2003 −⁠0.01, 2009 +0.15, 2013 +0.11, 2018 +0.04). The 2027 revision is the test.
+
+“The 24-month average flatters the record.” Partly: it is the cleanest window, and on monthly price changes the lean is modest (58% raised). But every window from 6 to 60 months has at least 19 of 25 revisions raising, and the 25 revisions, not the overlapping months, are the real sample.
+
+“A tenth of a point does not matter.” For one month it rarely does. But it is one-sided: to 2025, anyone forecasting the figure a year later would have done better by adding about +0.13 to the first print. In 2021–⁠23 the first prints showed core inflation 0.28 points below today’s figures on average. After 2026 that rule of thumb is in doubt, which is why the test matters.
+
+Limits
+The record starts with ALFRED’s first vintage in August 2000.
+Revisions came in late July or early August until 2021 and in late September since 2022, so their 24-month windows end in different calendar months. The 12- and 36-month windows and the monthly rates show the lean does not depend on the window chosen.
+The page measures the index, not its components; BEA’s component tables by vintage would show where the lean lives.
+The months first printed in or since the 2026 revision (August 2026 to October 2026: 3.01%, 3.12%, 3.26%, now 3.05%, 3.14%, 3.26%) say little yet.
+One revision cannot settle a pattern that took 25 years to form: a pass keeps the claim, it does not prove the hypothesis.
+Sources
+Federal Reserve Bank of St Louis, ALFRED: PCEPILFE and PCEPI, every vintage from August 2000 to 25 November 2026. Underlying data: US Bureau of Economic Analysis, National Income and Product Accounts. Read 21 December 2026.
+Dean Croushore, “Revisions to PCE Inflation Measures: Implications for Monetary Policy”, Federal Reserve Bank of Philadelphia Working Paper 08-8, May 2008.
+BEA, Lisa Mataloni, “The 2026 Annual Update of the National Economic Accounts”, Survey of Current Business, 30 September 2026.
+BEA, Personal Income and Outlays, August 2026 (the release that carried the 2026 annual update).
+Federal Open Market Committee, Statement on Longer-Run Goals and Monetary Policy Strategy, reaffirmed effective 27 January 2026.
+Data files and definitions: data for this piece.
+Revision history
+21 December 2026: first published.
+Ask about this research
+Ask
+
+Answers come only from the research on this site.
+
+Is US inflation revised up after it is first published?
+What did the September 2026 revision do to core PCE inflation?
+Recently revised
+Do remittances cushion a country when its currency falls?
+21 December, a euro test of the earning-currency idea, a household benchmark, the currency after the fall, a lead test
+Xiaomi: profit per phone rose above last year in Q3; its margin did not
+20 December, first published
+Has the 2026 energy spike spread to other euro-area prices?
+20 December, first published
+Data for this analysis
+Every annual revision, 2001–2026
+core and headline PCE, three windows, CSV
+Every first print and its revisions
+July 2000 to October 2026, CSV
+All 14 files and their sources
+On the data page
+About
+
+IDRS is the independent research of Ege Ozat on the world economy and the companies in it. Read the method
+
+[CHART DESCRIPTIONS FOR SCREEN READERS]
+Bar chart of the average change each annual revision made to the previous 24 months of core PCE inflation, 2001 to 2026: positive every year except 2003 (−0.01) and 2026 (−0.10). Average change: 2001 +0.17; 2002 +0.09; 2003 −0.01; 2004 +0.07; 2005 +0.37; 2006 +0.07; 2007 +0.07; 2008 +0.06; 2009 +0.15; 2010 +0.05; 2011 +0.08; 2012 +0.04; 2013 +0.11; 2014 +0.05; 2015 +0.12; 2016 +0.06; 2017 +0.06; 2018 +0.04; 2019 +0.02; 2020 +0.06; 2021 +0.02; 2022 +0.10; 2023 +0.19; 2024 +0.08; 2025 +0.08; 2026 −0.10.
+Line chart of core PCE inflation for August 2024 to July 2026 as published before and after the September 2026 annual revision: the revision moved 2024–25 months both ways, by up to 0.15 points, and lowered every month of 2026, by up to 0.36 points in July 2026. 26 August 2026: 2.87% in 2024-08, 3.34% in 2026-07; lowest 2.61% in 2025-04, highest 3.46% in 2026-05. 30 September 2026: 2.90% in 2024-08, 2.98% in 2026-07; lowest 2.56% in 2025-03, highest 3.16% in 2026-05.
+Bar chart of the average revision a year after the first print in six periods from 2000 to 2025: all positive, the smallest in 2020. Average revision: 2000–07, first print 1.68% +0.19; 2008–12, first print 1.59% +0.12; 2013–19, first print 1.50% +0.09; 2020, first print 1.40% +0.02; 2021–23, first print 4.08% +0.15; 2024–25, first print 2.73% +0.12.
+Line chart of core PCE inflation as first printed and as now published, January 2019 to July 2026; the first print lies below the current figure in 2021 to 2023 and above it in January to July 2026. Now published: 1.84% in 2019-01, 3.00% in 2026-07; lowest 0.97% in 2020-06, highest 5.64% in 2022-09. First print: 1.79% in 2019-01, 3.34% in 2026-07; lowest 0.95% in 2020-06, highest 5.40% in 2022-02.

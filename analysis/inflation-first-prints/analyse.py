@@ -191,7 +191,9 @@ class Series:
 core = Series("PCEPILFE")
 head = Series("PCEPI")
 assert [v.split("_")[1] for v in core.vs] == [v.split("_")[1] for v in head.vs]
-V["n_vintages"] = f(len(core.vs))
+V["n_vintages"] = f(len(core.vs) + len(core.short))
+assert V["n_vintages"] == "318"
+V["n_used"] = f(len(core.vs))
 V["first_vintage"] = "%d %s %d" % (vdate(core.vs[1]).day, MON[vdate(core.vs[1]).month - 1], vdate(core.vs[1]).year)
 V["latest_vintage"] = "%d %s %d" % (vdate(core.latest).day, MON[vdate(core.latest).month - 1], vdate(core.latest).year)
 assert core.latest == "PCEPILFE_20261125"
@@ -256,6 +258,10 @@ put("u2003_w12", U[2003][("core", 12)][0], 2, True)
 put("u2003_w36", U[2003][("core", 36)][0], 2, True)
 V["u2003_raised"] = str(U[2003][("core", 24)][1])
 V["n_hist"] = str(len(hist))
+# sign test: chance of at least this many positive revisions out of 25 if up and down were equally likely
+k_pos = sum(c24[y] > 0 for y in hist)
+p_sign = sum(math.comb(len(hist), k) for k in range(k_pos, len(hist) + 1)) / 2 ** len(hist)
+V["p_sign"] = "1 in %s" % f(r(1 / p_sign, -5))
 V["n_up_pos"] = str(sum(c24[y] > 0 for y in hist))
 for w in (12, 36):
     V["n_pos_w%d" % w] = str(sum(U[y][("core", w)][0] > 0 for y in hist))
@@ -341,7 +347,7 @@ def cell(y, k):
     return f(U[y][k][0], 2, True)
 tl = []
 cnt = lambda k: "%d of %d" % (sum(U[y][k][0] > 0 for y in hist), len(hist))
-tl.append("| Updates that raised, 2001–25 | %s | %s | %s | %s |" % (cnt(("core", 24)), cnt(("core", 12)), cnt(("core", 36)), cnt(("head", 24))))
+tl.append("| Revisions that raised, 2001–25 | %s | %s | %s | %s |" % (cnt(("core", 24)), cnt(("core", 12)), cnt(("core", 36)), cnt(("head", 24))))
 med = lambda k: f(st.median(U[y][k][0] for y in hist), 2, True)
 tl.append("| Median, 2001–25 | %s | %s | %s | %s |" % (med(("core", 24)), med(("core", 12)), med(("core", 36)), med(("head", 24))))
 for y in range(2021, 2027):
@@ -363,7 +369,7 @@ for k in range(23, -1, -1):
     x, y = mom(a26, m), mom(b26, m)
     mrows.append([m, r(x, 3), r(y, 3), r(y - x, 3)])
 wcsv("table_update_2026_monthly.csv", ["month", "monthly_change_before_pct", "monthly_change_after_pct", "revision_pp"], mrows)
-SH = ("2025-10", "2025-11")
+SH = ("2025-09", "2025-10", "2025-11")
 def yoy_cf(m):
     """12-month rate of m in the 30 September vintage with the shutdown months' monthly changes as on 26 August"""
     g = 1.0
@@ -376,7 +382,8 @@ cf = [yoy_cf(m) - core.yoy(a26, m) for m in core.lev[a26] if "2026-01" <= m <= "
 for m in [m for m in core.lev[a26] if "2026-01" <= m <= "2026-07"]:
     assert abs(core.yoy(b26, m) - 100 * (math.prod(1 + mom(b26, ym(m, -k)) / 100 for k in range(12)) - 1)) < 1e-9
 put("sh_cut_without", st.mean(cf), 2, True)
-put("sh_share", 100 * (st.mean(h1) - st.mean(cf)) / st.mean(h1), 0)
+put("sh_share", 100 * (1 - r(st.mean(cf), 2) / r(st.mean(h1), 2)), 0)   # from the displayed figures
+put("sh_sep", [x[3] for x in mrows if x[0] == "2025-09"][0], 2, True)
 put("sh_oct_abs", -[x[3] for x in mrows if x[0] == "2025-10"][0], 2)
 put("sh_nov_abs", -[x[3] for x in mrows if x[0] == "2025-11"][0], 2)
 put("sh_cut_without_abs", -st.mean(cf), 2)
@@ -487,6 +494,10 @@ rt26 = [rec[m]["p1"] - core.yoy(rec[m]["v1"], ym(m, -12)) for m in core.fp if "2
 put("rise26", st.mean(rt26), 2, True)
 pred26 = b[0] + b[1] * st.mean(rt26)
 put("pred26", pred26, 2, True)
+j26 = [m for m in core.fp if "2026-01" <= m <= "2026-07"]
+put("br_monthly", st.mean(core.yoy(a26, m) - rec[m]["p1"] for m in j26), 2, True)
+put("br_after", st.mean(core.yoy(core.latest, m) - core.yoy(b26, m) for m in j26), 2, True)
+assert r(st.mean(core.yoy(core.latest, m) - rec[m]["p1"] for m in j26), 2) == r(r(st.mean(core.yoy(a26, m) - rec[m]["p1"] for m in j26), 2) + r(st.mean(h1), 2) + r(st.mean(core.yoy(core.latest, m) - core.yoy(b26, m) for m in j26), 2), 2)
 put("now26_abs", -st.mean(core.yoy(core.latest, m) - rec[m]["p1"] for m in core.fp if "2026-01" <= m <= "2026-07"), 2)
 put("now26", st.mean(core.yoy(core.latest, m) - rec[m]["p1"] for m in core.fp if "2026-01" <= m <= "2026-07"), 2, True)
 # the same for each update: does the size of an update follow the change in inflation over its window?
@@ -508,11 +519,11 @@ put("upd_pred26", bu[0] + bu[1] * (core.yoy(a, last) - core.yoy(a, ym(last, -24)
 # ---------------------------------------------------------------- 5. first prints against latest, lead-up to 2026
 rows = []
 for m in core.fp:
-    if m >= "2019-01":
+    if "2019-01" <= m <= "2026-07":
         rows.append([m, r(rec[m]["p1"], 2), r(rec[m]["pl"], 2)])
 wcsv("chart_first_latest.csv", ["month", "first_print_pct", "latest_nov2026_pct"], rows)
 dd = {row[0]: row for row in rows}
-for m in ("2022-09", "2026-07", "2026-10"):
+for m in ("2022-09", "2026-07"):
     k = m.replace("-", "")
     V["f" + k] = f(dd[m][1], 2)
     V["l" + k] = f(dd[m][2], 2)
@@ -560,13 +571,48 @@ V["mm_pos"] = str(sum(mm_ch[y] > 0 for y in hist))
 put("mm_med", st.median(mm_ch[y] for y in hist), 2, True)
 put("mm2026", mm_ch[2026], 2, True)
 
+# monthly changes (not 12-month rates): share raised inside the 2001-2025 windows, and a year on
+up_m = tot_m = 0
+for y in hist:
+    i = UPD[y]
+    a_, b_ = core.vs[i - 1], core.vs[i]
+    last = max(core.lev[a_])
+    for k in range(24):
+        d = mom_s(core, b_, ym(last, -k)) - mom_s(core, a_, ym(last, -k))
+        tot_m += 1
+        up_m += d > 0
+V["mm_up"], V["mm_tot"] = f(up_m), f(tot_m)
+put("mm_up_pct", 100 * up_m / tot_m, 0)
+ya = [mom_s(core, core.ayear(m), m) - mom_s(core, core.first[m], m) for m in yr]
+V["ya_m_up"], V["ya_m_down"] = f(sum(x > 0 for x in ya)), f(sum(x < 0 for x in ya))
+put("ya_m_pct", 100 * sum(x > 0 for x in ya) / len(ya), 0)
+put("ya_m_mean", st.mean(ya), 2, True)
+# other windows: number of 2001-2025 revisions that raised the window, and whether 2026 is the largest cut
+wrow = []
+for w in (6, 12, 24, 36, 48, 60):
+    ch_ = {y: st.mean(core.change(UPD[y], w)) for y in years_up}
+    lowest = min(ch_, key=ch_.get)
+    wrow.append([w, sum(ch_[y] > 0 for y in hist), r(st.median(ch_[y] for y in hist), 3), r(ch_[2026], 3), lowest])
+    V["w%d_pos" % w] = str(sum(ch_[y] > 0 for y in hist))
+    V["w%d_low" % w] = str(lowest)
+wcsv("table_windows.csv", ["window_months", "revisions_2001_2025_raising", "median_change_pp", "change_2026_pp", "year_of_largest_cut"], wrow)
+V["largest_upto"] = str(max(w[0] for w in wrow if all(x[4] == 2026 for x in wrow if x[0] <= w[0])))
+
 # base rates for the test: under the hypothesis, the record; under the rival, a normal centred on zero with the
-# record's own spread (standard deviation of the two-decimal changes, 2001-2025 without 2003)
+# record's own spread (standard deviation of the unrounded changes, 2001-2025, 2003 included); and two smaller
+# spreads as checks (without 2005; 1.4826 x median absolute deviation)
 sd = st.stdev([c24[y] for y in hist])
+sd_no05 = st.stdev([c24[y] for y in hist if y != 2005])
+medc = st.median(c24[y] for y in hist)
+sd_mad = 1.4826 * st.median(abs(c24[y] - medc) for y in hist)
+put("sd_no05", sd_no05, 3)
+put("sd_mad", sd_mad, 3)
 put("sd_hist", sd, 2)
 Phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
 put("rival_pass", 100 * (1 - Phi(0.045 / sd)), 0)
 put("rival_fail", 100 * Phi(0.005 / sd), 0)
+put("rival_pass_lo", 100 * (1 - Phi(0.045 / sd_mad)), 0)
+put("rival_pass_mid", 100 * (1 - Phi(0.045 / sd_no05)), 0)
 V["hyp_fail_n"] = str(sum(1 for y in hist if r(c24[y], 2) <= 0))
 # overlap: successive updates revise the same months; correlation of their changes on the 12 months both cover
 pairs = []
