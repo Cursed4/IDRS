@@ -459,6 +459,9 @@
  "ple_n": 28,
  "ple_med": "−2.3",
  "ple_above": 3,
+ "ple_above_eu_n": 2,
+ "ple_above_eu": "Croatia and Latvia",
+ "ple_above_names": "Croatia, Latvia, São Tomé and Príncipe",
  "eu_floaters": "Albania, Serbia, Morocco",
  "eu_tied_n": 4,
  "tf_own": "8.4",
@@ -473,6 +476,8 @@
  "tr_host_se": "1.4",
  "tr_cor": "0.35",
  "tr_n": 158,
+ "eu_se_lo": "2.4",
+ "eu_se_hi": "5.6",
  "bop_tails_fsu": "Tajikistan 2015 (−9.4%); Tajikistan 2009 (−7.5%)",
  "bop_tails": "Lesotho 2008 (−4.2%); Egypt 2022 (−2.9%); Haiti 2021 (−2.5%)",
  "bop_pos_max": "+2.5"

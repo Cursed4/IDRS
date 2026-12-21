@@ -1273,16 +1273,22 @@ be, see = ols([r[1] for r in eyr], [[1.0, r[2]] for r in eyr])
 put("eyr_n", len(eyr)); put("eyr_first", eyr[0][0]); put("eyr_last", eyr[-1][0])
 put("eyr_eur", f"{-p10(be[1]):.1f}"); put("eyr_eur_se", f"{s10(be[1], see[1]):.1f}")
 # placebo: other recipients (not former Soviet, not the seven) with remittances at least 5% of GDP in 2015
-ple = []
+ple, ple_c = [], []
 for c in REM:
     if c in FSU or c in EUG or (share(c, 2015) or 0) < 5:
         continue
     gs = gap_h(c, "EUR", set(EUG))
     if len(gs) >= 12:
         b_, se_ = ols([x for x, _ in gs], [[1.0, z] for _, z in gs])
-        ple.append(-p10(b_[1]))
+        ple.append(-p10(b_[1])); ple_c.append(c)
 put("ple_n", len(ple)); put("ple_med", f1(st.median(ple), True))
 put("ple_above", sum(x >= float(V["eu_med_c"]) for x in ple))
+ab = [c for x, c in zip(ple, ple_c) if x >= float(V["eu_med_c"])]
+# euro-area members among them (Latvia adopted the euro in January 2014, Croatia in January 2023); the IMF rate
+# file does not chain-link their old currencies, so tied() cannot be used for them
+EUROAREA = {"HRV", "LVA", "LTU", "SVK", "MLT", "EST", "SVN", "CYP"}
+abe = sorted(c for c in ab if c in EUROAREA)
+put("ple_above_eu_n", len(abe)); put("ple_above_eu", " and ".join(SHORT.get(c, NAMES.get(c, c)).split(",")[0] for c in abe)); put("ple_above_names", ", ".join(SHORT.get(c, NAMES.get(c, c)).split(",")[0] for c in ab))
 # can the euro be told apart from the home currency? correlation of the two yearly changes, and both in one regression
 def two_ccy(G, h):
     R_ = panel_rows(G, host=h)
@@ -1298,11 +1304,12 @@ for tag, G, h in (("tf", FLOATERS, "EUR"), ("tr", FSU, "RUS")):
     put(tag + "_own", f1(o_)); put(tag + "_own_se", f"{os_:.1f}"); put(tag + "_host", f1(h_)); put(tag + "_host_se", f"{hs_:.1f}")
     put(tag + "_cor", f"{cr:.2f}"); put(tag + "_n", nn_)
 # chart: each economy's estimate per 10% fall in the earning currency, with the placebo medians
-erows = [(SHORT.get(c, NAMES.get(c, c)), f"{v:.1f}") for c, (v, _) in sorted(per.items(), key=lambda kv: -kv[1][0])]
-erows += [(SHORT.get(c, NAMES.get(c, c)), f"{v:.1f}") for c, (v, _, _) in sorted(per_e.items(), key=lambda kv: -kv[1][0])]
-erows += [(f"Median of {V['plac_n']} others|rouble", f"{float(V['plac_med'].replace('−', '-')):.1f}"),
-          (f"Median of {V['ple_n']} others|euro", f"{float(V['ple_med'].replace('−', '-')):.1f}")]
-write_csv("chart_earning_currency.csv", ["economy", "pct_fewer_remittance_dollars_per_10pct_fall"], erows)
+erows = [(SHORT.get(c, NAMES.get(c, c)), f"{v:.1f}", f"{se_:.1f}") for c, (v, se_) in sorted(per.items(), key=lambda kv: -kv[1][0])]
+erows += [(SHORT.get(c, NAMES.get(c, c)), f"{v:.1f}", f"{se_:.1f}") for c, (v, se_, _) in sorted(per_e.items(), key=lambda kv: -kv[1][0])]
+erows += [(f"Median of {V['plac_n']} others (rouble)", f"{float(V['plac_med'].replace('−', '-')):.1f}", ""),
+          (f"Median of {V['ple_n']} others (euro)", f"{float(V['ple_med'].replace('−', '-')):.1f}", "")]
+write_csv("chart_earning_currency.csv", ["economy", "pct_fewer_remittance_dollars_per_10pct_fall", "standard_error"], erows)
+put("eu_se_lo", f"{min(se_ for _, se_, _ in per_e.values()):.1f}"); put("eu_se_hi", f"{max(se_ for _, se_, _ in per_e.values()):.1f}")
 assert erows[0][1] == V["per_c"].split("; ")[0].split()[-1]
 # (5) balance-of-payments tails: the largest shortfalls as a share of GDP (displayed gap times displayed share)
 tails = sorted(((disp(r["ex"] * 100) * disp(r["sh"]) / 100, r) for r in out), key=lambda x: x[0])[:3]

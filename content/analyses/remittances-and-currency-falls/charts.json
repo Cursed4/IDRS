@@ -74,8 +74,8 @@
   {
    "id": "earning",
    "type": "bar",
-   "title": "Remittance dollars fell with the rouble in most former Soviet economies and with the euro in the Balkans and Morocco; elsewhere they did not",
-   "sub": "Per cent fewer remittance dollars, relative to other economies, for each 10% fall in the earning currency’s dollar value: each economy’s yearly gap with other economies’ remittance growth (four-quarter sums, US dollars) on the change in the rouble’s or the euro’s dollar value (four-quarter averages), 2008–2025 or the years with data (twelve or more). Others: recipients with remittances at least 5% of GDP in 2015, outside the groups shown. Dashed line: one-for-one conversion.",
+   "title": "Remittance dollars moved with the rouble in most former Soviet economies, and with the euro (or a home currency tied to it) in six of seven Balkan and Moroccan economies; elsewhere the medians were below zero",
+   "sub": "Per cent fewer remittance dollars, relative to other economies, for each 10% fall in the earning currency’s dollar value (positive = fewer dollars; one-for-one conversion would be 10): each economy’s yearly gap with other economies’ remittance growth (four-quarter sums, US dollars) on the change in the rouble’s or the euro’s dollar value (four-quarter averages). Former Soviet economies 2008–2025; euro group 2010–2025 or the years with data (twelve or more). Others: recipients with remittances at least 5% of GDP in 2015; for the rouble, outside the former Soviet group; for the euro, outside both groups. Standard errors are in the CSV.",
    "source": "IMF, Balance of Payments (BOP) and Exchange Rates (ER), World Economic Outlook (NGDPD); IDRS calculations. Read 18 Dec 2026.",
    "alt": "Bar chart of each economy's estimated fall in remittance dollars per 10% fall in the rouble or the euro, with the medians for other recipients.",
    "file": "chart_earning_currency.csv",
@@ -123,13 +123,7 @@
     14,
     15
    ],
-   "horizontal": true,
-   "refs": [
-    {
-     "y": 10,
-     "label": "One-for-one conversion"
-    }
-   ]
+   "horizontal": true
   }
  ],
  "spark": {
