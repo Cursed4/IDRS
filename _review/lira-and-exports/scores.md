@@ -263,3 +263,23 @@ Main points:
 - **Designer (8.1):** weight/value colours swap between the group and line charts (use one mapping); lead-chart year labels collide with the 2022 band edge; phone callouts drop the second number; home card's sparkline note "from 12.74 in 2005" not on the page (use 2022); 18 phone screens, claim arrives at screen 7.6; band sales shares add to 101%; % dropped on bar labels at 768.
 
 Lesson: splitting a residual ("everywhere else") is lesson 27 again: the non-EU total hid the UK (Europe-like) and an embargo (Israel). Split every comparison group before reading it as evidence.
+
+## Final fact-check (22 December 2026, run 67, v13): option A, published
+
+Ege's note of 22 December 2026 asked for the lira piece to be finished before the feature queue. Run 67 took option A from run 34 (the option that keeps the hard rule): one fresh fact-checker on v13, publish if it finds no figure that disagrees with the data. No further panel rounds (the 18 December note allowed at most two more after round 10; rounds 11 and 12 were those).
+
+| Reviewer | Score |
+|---|---:|
+| Fact-checker | 8.7 |
+
+About 75 figures recomputed from the raw files with the fact-checker's own scripts; analyse.py rerun in scratch reproduced all 16 derived CSVs byte for byte and values.json on all 822 keys. **Figure mismatches: none found.**
+
+Fixes applied before publishing (documentation and wording only, no figure changed):
+- SOURCES.md described an older layout: "the lead chart" for chart_share_and_real_lira.csv (now the first chart under Findings; the lead is the clothing chart), "the bar chart" (three bar charts), table_large_real_moves.csv "linked from the text" (it is not), a lira-only part of chart_rule_since_2022.csv "quoted" (it is not), Russia's share "used" (it is not); "the 16" fits corrected to 15.
+- "Without 2018 and 2021, the two currency crises" implied there were only two (2001 had the largest real move in the sample): now "Without the 2018 and 2021 currency crises".
+- Product-line chart band labels added to 101% of sales: now one decimal (6.0, 10.5, 20.1, 37.5, 25.8), as in the CSV.
+- Sources line: Comtrade totals 2019 and 2021–25, by partner 2021–25.
+
+Not added (would be unreviewed figures): the fit without 2001, 2018 and 2021 (fact-checker: 3.4%, t 1.6) and without 2001 alone (4.3%, t 2.4). First in the notes for the first improvement.
+
+Fact-checker's opinion: the pipeline reproduces exactly and every figure reachable from the raw files is right; documentation lagged the restructured page. Next: buyer-side evidence (EU retailers' sourcing disclosures) to test "orders moving" directly.

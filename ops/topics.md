@@ -6,7 +6,6 @@
 ## In progress
 - Is the yen still a safe haven? (`yen-safe-haven`), run 49: all eight rounds used (7.14, 7.38, 7.34, 7.52, 7.84, 8.18, 8.02, 7.98); every round found a derived-figure, label or wording mismatch; publishing waits for Ege (`ops/log.md`, run 49).
 - Why have central banks been buying so much gold since 2022? (`central-bank-gold`), started run 35 (18 December 2026); eight rounds used (runs 35–36; best 7.84, v5; v8 7.70 with no number disagreeing with the data); publishing waits for Ege (`ops/log.md`, run 36). See `_review/central-bank-gold/scores.md` and `ops/current.md`.
-- Does a weaker lira lift Turkish exports? (`lira-and-exports`), started run 29 (18 December 2026); panel rounds 1 to 12 done (7.56, 7.56, 7.96, 7.90, 8.04, 7.66, 7.48, 7.70, 7.76, 7.82, 7.72, round 12 in ops/log.md); Eurostat Comext on file since run 33, clothing by supplier and six-digit line since run 34. See `ops/current.md`.
 
 - Turkish Airlines company deep dive (`turkish-airlines`), runs 46–47: all eight rounds used (6.94, 7.60, 7.50, 8.06, 8.02, 8.00, 7.94, 8.04); every round found a figure mismatch; publishing waits for Ege (`ops/log.md`, run 47).
 
@@ -148,6 +147,7 @@
 - TSMC would pair with ASML: ASML's largest customer took 23.9% of its FY2025 sales and customers in Taiwan 25.5%.
 
 ## Published
+- 2026-12-22 analysis: Does a weaker lira lift Turkish exports? (`lira-and-exports`), runs 29–34 and 67: twelve panel rounds (best 8.04 at v5; 7.92 at v12), then published as v13 in run 67 after a final fact-check (8.7, no figure mismatch) under Ege's notes of 18 and 22 December: a 10% real fall in the lira has come with about 4% more export share within two years; since 2022 Turkish clothing has lost 37.3% of its EU share by weight, beyond the 3.0–22.7% its relative price predicts on its own record; test on 2026's full-year Comext figures (February 2027).
 - 2026-12-21 analysis: Does the first print of US core inflation run low? (`inflation-first-prints`), run 66, published at panel round 5 (average 8.30, none below 7.0, no figure that disagrees with the data): 24 of 25 annual revisions from 2001 to 2025 raised the past two years' 12-month core PCE rates; the September 2026 revision cut them by 0.10 (0.23 for January–July 2026); test on the 2027 annual revision. Open issues in its notes.md.
 - 2026-12-20 company: Xiaomi (`xiaomi`), run 64, published under the owner's eight-round rule with v8 (average 7.94, none below 7.0, no figure that disagrees with the data): gross profit per phone back above the year before in Q3 2026 while the phone margin stayed near 9%; test on Q2–Q3 2027 (per phone ≥ RMB 125.7 and phone gross profit ≥ RMB 7.78bn, with memory still dear). Open issues in its notes.md.
 - 2026-12-20 analysis: Has the 2026 energy spike spread to other euro-area prices? (`energy-spike-euro-prices`), run 62, published at panel round 7 (average 8.22, none below 7.0, no figure that disagrees with the data): intermediate-goods inflation rose less than half as much as in the same months of 2021 for a similar rise in producer energy inflation; test: non-energy industrial goods inflation averages below 1.6% in January–June 2027. Open issues in its notes.md.
@@ -282,3 +282,8 @@
 - Raised by it: does the Fed's projection measure (Q4/Q4 core PCE) carry the same lean? A finance reviewer counted 22 of 25 revisions raising the last full year's Q4/Q4; the 2026 revision cut 2024 and 2025 by about 0.09 each. Improvement of the piece.
 - Raised by it: which PCE components carry the revisions? BEA's PCE price tables by vintage (if served as data) or ALFRED's goods and services vintages (from 2013, on file in `_cache/`): CPI-based against PPI-based and imputed prices; portfolio management's link to equity prices.
 - Raised by it: are first prints of other US price measures biased too? GDP deflator and PPI vintages on ALFRED; the CPI is not revised (seasonally adjusted series only), which a reviewer noted is why market contracts settle on it.
+
+## Added by run 67 (22 December 2026)
+- Raised by the lira piece's final fact-check: does the lira's export effect survive without any crisis year? Dropping 2001, 2018 and 2021 gives 3.4% (t 1.6): a page on how much of the exchange-rate literature's effect sits in crisis years, across several emerging economies (OECD XPERF and BIS real rates).
+- Raised by the lira piece: are EU retailers moving clothing orders away from Turkey? Buyer-side evidence from listed retailers' supplier-country disclosures (where large listed retailers publish them; check which do), set against Comext shares.
+- Replication candidate (new prompt): rebuild a well-known BIS or IMF chart on the dollar's effect on emerging-market trade (the "dominant currency" result) with the site's Comext and BIS data.

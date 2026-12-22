@@ -11,8 +11,9 @@ reply: The data cannot rule that out. But in January–October 2026 Turkey’s r
 disproof: In 2026’s full-year figures (February 2027), a common loss by value within two standard errors of zero (on January–October’s error, under {{v:test_line}}%). January–October reading: {{v:m26_vconst_abs}}%.
 disproof_short: In 2026’s full-year figures, Turkey’s EU clothing share by value no longer falling, beyond chance, in product lines where its price relative to rivals did not change.
 questions: Does a weaker lira help Turkish exporters? | Why is Turkey losing the EU’s clothing market?
-status: draft
-published: 2026-12-18
+status: published
+published: 2026-12-22
+run: 67
 ---
 ## The short answer
 
@@ -36,7 +37,7 @@ From 2009 to 2025 the correlation of their yearly changes is {{v:corr_chg_0925}}
 
 ### A 10% real fall: about 4% more share within two years
 
-The main estimate, {{v:sp_main}}%, has a t-statistic of {{v:sp_main_t}}. The {{v:n_specs_w}} methods in the chart give {{v:spec_lo}}% to {{v:spec_hi}}%; they share most of their data. Fits starting in each year from 1996 to 2010 give {{v:sw_eff_lo}}% to {{v:sw_eff_hi}}%. The effect belongs to the later years: fitted to 1998–2008 the estimate is {{v:sp_p1}}% (t {{v:sp_p1_t}}), to 2009–2025 {{v:sp_p2}}% (t {{v:sp_p2_t}}). Without 2018 and 2021, the two currency crises, it is {{v:eff_no1821}}% (t {{v:eff_no1821_t}}), so its strength rests on those years.
+The main estimate, {{v:sp_main}}%, has a t-statistic of {{v:sp_main_t}}. The {{v:n_specs_w}} methods in the chart give {{v:spec_lo}}% to {{v:spec_hi}}%; they share most of their data. Fits starting in each year from 1996 to 2010 give {{v:sw_eff_lo}}% to {{v:sw_eff_hi}}%. The effect belongs to the later years: fitted to 1998–2008 the estimate is {{v:sp_p1}}% (t {{v:sp_p1_t}}), to 2009–2025 {{v:sp_p2}}% (t {{v:sp_p2_t}}). Without the 2018 and 2021 currency crises it is {{v:eff_no1821}}% (t {{v:eff_no1821_t}}), so its strength rests on those years.
 
 {{chart:effect}}
 
@@ -120,10 +121,10 @@ For the overall effect only a slow test exists: after each of the next two real 
 - OECD, *Economic Outlook* No 120, via the [OECD data API](https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,/TUR.XPERF.A): Türkiye, XPERF, XMKT, XGSV, TDDV and others; XPERF for Poland, Czechia, Hungary, Mexico, Korea, Italy and Spain. Read 18 December 2026.
 - Eurostat, [Comext](https://ec.europa.eu/eurostat/comext/newxtweb/) dataset DS-045409 (EU trade by HS2, HS4 and HS6), via its [dissemination API](https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&freq=A&reporter=EU&partner=TR&product=61&flow=1&indicators=QUANTITY_IN_100KG&time=2025): imports of the 27 EU members by chapter from Türkiye, China and all countries outside the EU (2005 to {{v:cx_lastm}} 2026), clothing by fourteen suppliers (2005–2025) and by six-digit line (2019–2025, and January to {{v:cx_lastm}} of 2025 and 2026). Read 18 December 2026.
 - Bank for International Settlements, broad effective exchange rates via FRED: the lira, real and nominal ([RBTRBIS](https://fred.stlouisfed.org/series/RBTRBIS), [NBTRBIS](https://fred.stlouisfed.org/series/NBTRBIS)), and the seven peers’ real rates (RBPLBIS and others), monthly to {{v:bis_last_month}}. Read 18 December 2026.
-- United Nations, [UN Comtrade](https://comtradeplus.un.org/), Türkiye’s exports in total and by partner (2019 and 2021 to 2025) and of clothing (chapters 61 to 63) by partner (2019 and 2022 to 2025), public preview API. Read 18 December 2026.
+- United Nations, [UN Comtrade](https://comtradeplus.un.org/), Türkiye’s exports in total (2019 and 2021 to 2025) and by partner (2021 to 2025) and of clothing (chapters 61 to 63) by partner (2019 and 2022 to 2025), public preview API. Read 18 December 2026.
 - Eurostat, [industrial production](https://ec.europa.eu/eurostat/databrowser/view/sts_inpr_a/default/table) (sts_inpr_a), Türkiye, manufacturing, textiles and wearing apparel, 2021 = 100. Read 18 December 2026.
 - Every file, with its series codes and the date it was read, is listed in [SOURCES.md](../../data/lira-and-exports/SOURCES.md).
 
 ## Revision history
 
-- Draft, 18 December 2026.
+- 22 December 2026: first published (drafted 18 December 2026; published after a final fact-check, under the owner's notes of 18 and 22 December).

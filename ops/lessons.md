@@ -436,3 +436,5 @@
 - **HKEX quarterly results announcements** give revenue and cost of sales by business line, shipments and ASP in text, and the year-ago column: parse the year-over-year section and check every restatement agrees (`analysis/xiaomi/parse.py` is a template). Q1 announcements say "Compared with", others "Compared to".
 - **Samsung's quarterly earnings decks** (images.samsung.com/is/content/samsung/assets/global/ir/docs/<year>_<n>Q_conference_eng.pdf) serve the shell; the "Sales and Operating Profit" page gives the year-ago, previous and current quarter for MX/NW and Memory.
 - **Never run `build.py --help`:** it has no help option and builds into `docs/`.
+
+- **Finishing a piece that has used its rounds** (run 67, lira): a single fresh fact-checker on the last unreviewed version is quick (about five minutes, 130,000 tokens) and found no figure wrong but six stale SOURCES.md descriptions left from earlier layouts. When a page is restructured (a new lead chart, charts dropped), rewrite SOURCES.md's derived-file descriptions in the same commit.

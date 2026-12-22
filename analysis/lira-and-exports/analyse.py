@@ -1640,7 +1640,7 @@ for i_, r_ in enumerate(rows1925):
     V[f"bin19_{i_}_n"], V[f"bin19_{i_}_w"], V[f"bin19_{i_}_k"], V[f"bin19_{i_}_v"] = r_[1], r_[2], r_[3], r_[4]
 write_csv("chart_eu_clothing_lines.csv", ["relative_price_change_2022_2025", "short", "lines", "share_of_2022_sales_pct",
           "share_by_weight_change_pct", "share_by_value_change_pct"],
-          [["%s|%s lines, %s%% of sales" % (r_[0], r_[1], fmt(float(r_[2]), 0)), r_[0]] + r_[1:] for r_ in rows2225])
+          [["%s|%s lines, %s%% of sales" % (r_[0], r_[1], fmt(float(r_[2]), 1)), r_[0]] + r_[1:] for r_ in rows2225])
 for i_ in range(5):
     V[f"bin{i_}_v_abs"] = fmt(-float(V[f"bin{i_}_v"]))
     V[f"bin19_{i_}_v_abs"] = fmt(-float(V[f"bin19_{i_}_v"]))
