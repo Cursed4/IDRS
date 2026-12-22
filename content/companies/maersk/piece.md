@@ -12,6 +12,11 @@ reply: Partly conceded: the record is one of two. The early warning is a first-h
 disproof: Ocean profit per container of **${{v:pline}} or more** over Q3 and Q4 2027 together (reported February 2028).
 disproof_short: Maersk's ocean operating profit per loaded container at ${{v:pline}} or more over the second half of 2027.
 questions: What drives Maersk's profit? | How much do logistics and terminals earn for Maersk?
+headline_number: ${{v:epf_old_26q3}}
+headline_label: Maersk’s ocean profit per container in Q3 2026 on its pre-2026 depreciation basis, against ${{v:epf_24q3}} in Q3 2024
+findings: Maersk’s profit still rises and falls with its ocean freight rate; in 2021–25 logistics and terminals added a steadier ${{v:nonoc_min}}bn to ${{v:nonoc_max}}bn a year, most of it from the ports. | At a freight rate just above its Red Sea peak, Q3 2026 earned ${{v:epf_old_26q3}} a container on the old depreciation basis (${{v:epf_2026q3}} as reported), against ${{v:epf_24q3}} in Q3 2024, because costs are higher. | So a rate {{v:rate_fall_pct_1}}% to {{v:rate_fall_pct}}% lower would take ocean profit per container under the ${{v:pline}} line set for the second half of 2027.
+confidence: low
+confidence_reason: The piece calls its forecast a close call: past base rates are roughly even, and Maersk’s figures cannot show what is holding rates up.
 status: published
 revised: 2026-12-20
 published: 2026-12-18
@@ -183,3 +188,4 @@ Every file, with page references and the date fetched, is on the [data page](../
 
 - 18 December 2026: first published.
 - 20 December 2026: revised. New: what Maersk's own figures can and cannot say about the 2026 surge (fuel per TEU of capacity shows no new detour; handling cost per container is at its highest in workbooks that start in 2020, and APM Terminals' revenue per move cannot split that rise between price and congestion), with a chart and data files; the test now reads the second half of 2027, against $450 and, because the depreciation adjustment is an upper bound, $425; the strip's evidence is the cost gap at the same rate, with a per-container bridge of Ocean's revenue and costs from Q3 2024 to Q3 2026; route mix is shown to explain under a quarter of the gap between spot and Maersk's rates; the record table gains a five-quarter column, all on one depreciation basis; cash returned, capital spending and lease repayments against cash flow, the dividend policy and the order as a share of the fleet are added. The workbooks were fetched again on 20 December 2026 (unchanged). Published under the owner's eight-round review rule: no version reached the bar (an average of 8.0 from five AI reviewers, none below 7.0) in eight rounds; this is version 16, average 7.92, the highest of the eight, whose fact-check found no figure that disagrees with the data. Wording corrections from that round were made before publishing.
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

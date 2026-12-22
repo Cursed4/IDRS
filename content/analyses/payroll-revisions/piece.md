@@ -11,6 +11,11 @@ reply: Partly. Three 1985–2015 slowdowns of similar size ({{v:comp_years}}) we
 disproof: If the pace of hiring is unchanged: the first two revisions to September 2026 – August 2027, summed over the twelve months, come in above {{v:w_line0}} thousand (about {{v:w_line0_m}} a month). The line rises {{v:w_b}} thousand for every 100,000 by which that year’s first estimates beat the year before (the relation fitted on September–August windows).
 disproof_short: First two revisions to September 2026 – August 2027 above {{v:w_line0}} thousand summed over the year (at an unchanged pace of hiring).
 questions: Why are US jobs numbers revised so much? | Were the 2025 payroll revisions unusual?
+headline_number: {{v:p4_mean}} thousand
+headline_label: jobs a month: the first two revisions to US payroll growth, January 2023 to August 2026 ({{v:p2_mean}} thousand in 2000–15)
+findings: From January 2023 to August 2026 the first two revisions took {{v:p4_mean_abs}} thousand jobs a month off US payroll growth, and {{v:p4_down}}% of months were revised down; in 2000–15 they added {{v:p2_mean_abs}} thousand. | Allowing for slower hiring with the 1985–2015 relation, the years to March 2023–26 fell short of it by {{v:r23_mean_abs}} thousand a year. | A break this clear (t {{v:brk_best_t}}) arises by chance in {{v:brk_p1}}% of simulated histories, and the yearly data cannot say when the change began.
+confidence: low
+confidence_reason: The shortfall is plain in the averages, but if misses persist as they did in 1985–2015, a break this clear arises by chance in {{v:brk_p_ar}}% of simulated histories.
 status: published
 published: 2026-12-19
 run: 55
@@ -114,5 +119,6 @@ The test is weak. If nothing had changed since 2015, revisions would fall below 
 
 ## Revision history
 
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.
 - 20 December 2026: a sentence added to say that the Bureau of Labor Statistics published September 2026’s third estimate on 4 December, after the vintage this page uses; it is not yet counted in the test. No figure changed.
 - 19 December 2026: first published (review round 6 of the owner’s eight; five AI reviewers averaged 8.24, none below 7.0; round-6 corrections only).

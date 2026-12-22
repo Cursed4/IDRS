@@ -57,6 +57,23 @@ figcaption a,.sec-h a{display:inline-block;padding:12px 0}
 
 .more{grid-column:1/-1;grid-row:2}
 aside{grid-column:2;grid-row:1}
+/* key findings box, under the headline of every piece: headline number, three findings, confidence */
+.findings{margin:4px 0 24px;border-top:1px solid var(--ink);padding:12px 0 0}
+.findings h2{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--oxblood);margin:0 0 8px}
+.kf-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 24px}
+.kf-num{margin:0;padding-right:20px;border-right:1px solid var(--rule)}
+.kf-num b{display:block;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 6px}
+.kf-num span{display:block;font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--slate)}
+.findings ol{margin:0;padding:0 0 0 20px;font-size:16px;line-height:1.5}
+.findings li+li{margin-top:6px}
+.findings li::marker{font-family:var(--sans);font-size:14px;color:var(--slate)}
+.kf-conf{margin:10px 0 0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--soft)}
+.kf-conf b{font-weight:500;color:var(--ink)}
+@media (max-width:620px){
+  .kf-body{grid-template-columns:minmax(0,1fr)}
+  .kf-num{border-right:0;padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid var(--rule)}
+  .kf-num b{font-size:26px}
+}
 .position{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 300px;border-top:1px solid var(--ink)}
 .position div{padding:16px 18px 4px 0;display:flex;flex-direction:column;align-items:flex-start}
 .position div+div{border-left:1px solid var(--rule);padding-left:18px}

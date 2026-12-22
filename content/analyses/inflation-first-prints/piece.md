@@ -11,6 +11,11 @@ reply: Possible; the test is set to show it. If the lean has gone, a rise of +0.
 disproof: The 2027 annual revision changes core PCE’s 12-month rates over its 24-month window by **{{v:test_fail}} or less** on average (+0.01 to +0.04: undecided).
 disproof_short: The 2027 annual revision lowers (or leaves unchanged) core PCE inflation over the previous 24 months on average.
 questions: Is US inflation revised up after it is first published? | What did the September 2026 revision do to core PCE inflation?
+headline_number: {{v:n_up_pos}} of {{v:n_hist}}
+headline_label: annual revisions from 2001 to 2025 that raised US core PCE inflation over the 24 months before them
+findings: From 2001 to 2025, {{v:n_up_pos}} of {{v:n_hist}} annual revisions raised the past 24 months’ 12-month core PCE rates, by a median {{v:u_med}} points; the other, in December 2003, was {{v:u2003}}. | A year after its first print, core PCE inflation had been revised up in {{v:yr_n_up}} of {{v:n_yr}} months, by {{v:yr_mean}} points on average, whether inflation was falling or rising. | The revision of 30 September 2026 cut the window by {{v:u2026_abs}} points and January–July 2026 by {{v:u26_2026avg_abs}}, taking July’s rate from {{v:b202607}}% to {{v:a202607}}%.
+confidence: medium
+confidence_reason: The record is long and one-sided, but the 2026 cut came with new methods, and one more revision is needed to tell whether the lean survives them.
 status: published
 published: 2026-12-21
 run: 66
@@ -114,3 +119,4 @@ If the lean has only halved, a pass comes about half the time. If the claim is r
 ## Revision history
 
 - 21 December 2026: first published.
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

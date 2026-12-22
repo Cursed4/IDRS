@@ -12,6 +12,11 @@ reply: The floor on total phone gross profit stops a pass that comes only from d
 disproof: Gross profit per phone more than RMB 1 below RMB {{v:test_b}}, or phone gross profit below RMB {{v:pp_q226_q326_gp}}bn, over Q2–Q3 2027 (results about November 2027), with Japan's memory import unit value at $3.30 or more.
 disproof_short: Xiaomi's gross profit per phone below RMB {{v:test_b}}, or phone gross profit below RMB {{v:pp_q226_q326_gp}}bn, over Q2–Q3 2027, with memory still dear.
 questions: Why has Xiaomi's phone margin fallen? | Does Xiaomi's car business make money?
+headline_number: RMB {{v:gpp_2026q3}}
+headline_label: Xiaomi’s gross profit per phone in Q3 2026, against RMB {{v:gpp_2025q3}} a year earlier
+findings: Xiaomi’s gross profit per phone rose to RMB {{v:gpp_2026q3}} in Q3 2026 from {{v:gpp_2025q3}} a year earlier, after nine quarters below the year before. | Its phone gross margin was {{v:gm_2026q3}}% in Q3 2026 against {{v:gm_2025q3}}%, and its phone gross profit was still {{v:gp_q3_chg_pct_abs}}% lower, as it sold fewer, dearer phones. | Over Q2–Q3 together gross profit per phone was RMB {{v:pp_q226_q326}} against {{v:pp_q225_q325}} a year earlier, with Q2 alone below.
+confidence: low
+confidence_reason: One quarter above the year before, and profit per phone rises mechanically when cheap phones are dropped.
 status: published
 published: 2026-12-20
 run: 64
@@ -219,3 +224,4 @@ Xiaomi's gross profit per phone rose above the year before in the third quarter 
 ## Revision history
 
 - 20 December 2026: first published. Eight rounds of review by five AI reviewers each; none reached the owner's bar of 8.0, so under the eight-round rule this is the highest-scoring version (the eighth round, average 7.94, none below 7.0, no figure that disagrees with the filings), with that round's wording and caption corrections only. The claim changed during review, from passing component costs on to buyers, to the phone margin, to gross profit per phone with a floor on total phone gross profit and a memory condition, as reviewers showed what the per-phone figures can and cannot separate.
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

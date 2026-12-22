@@ -11,6 +11,11 @@ reply: In 2013–19 investment at constant prices grew {{v:rinv_g1319}}% and wor
 disproof: With investment up 3% over 2025–27, the claim fails if these imports at constant prices fall by less than {{v:thr3_3_abs}}%, or rise (a gap under {{v:mid1_s}} points; other paths in the test table). One fail would be weak evidence: if the claim is true a reading still fails about one time in five, and {{v:n_v_fail}} of {{v:n_post_all}} past spans did.
 disproof_short: With China’s fixed investment up 3% over 2025–27, its imports of chemicals, machinery and vehicles at constant prices falling by less than {{v:thr3_3_abs}}%.
 questions: Is China importing fewer machines? | Why have China’s car imports fallen?
+headline_number: {{v:rq_fall_d}}%
+headline_label: fall, 2013–2025, in China’s imports of industrial chemicals, machinery and vehicles as a share of its factory value added, at constant prices
+findings: These imports fell from {{v:rq_2013}}% of China’s manufacturing value added in 2013 to {{v:rq_2025}}% in 2025 at constant prices; other deflators give falls of {{v:sh_min_f}}% to {{v:sh_max_f}}%. | From 2013 to 2025 China’s car imports fell from {{v:q_car_13}} million to {{v:q_car_25}} million as its car exports rose to {{v:carxq_25}} million. | Since 2013 these imports have grown {{v:gap_m}} points more slowly than investment every two years on average at constant prices, against {{v:gapq_m}} points for all goods imports by volume.
+confidence: low
+confidence_reason: The fall shows on every deflator, but at constant prices most of it came after 2019, when weak demand was also at work; substitution is a hypothesis.
 status: published
 published: 2026-12-18
 revised: 2026-12-20
@@ -160,5 +165,6 @@ Deflated by China’s own export unit value, these imports rose {{v:rimpx_g1325}
 
 ## Revision history
 
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.
 - 20 December 2026: revised. Imports are now imports from abroad: goods China re-imports from itself are taken out of every import value in dollars (tonnes and car numbers still include them). They had made the group’s fall look larger (${{v:gross_13}}bn to ${{v:gross_25}}bn in dollars, against ${{v:cmv_13_1}}bn to ${{v:cmv_25_1}}bn without them) and put it in phones and displays; most of the dollar fall is now cars, and the claim rests on the share of factory output, which still nearly halves. New: where the fall sits, in twelve parts; parts against assembled goods (the assembly rival); deflator bounds; the share without cars and from other start years; chemicals in tonnes (feedstocks up, products made from them down, polyethylene the exception); the share on four pairs of deflators. Reviewed by a panel of AI reviewers over eight rounds; none reached the site’s bar (an average of 8.0), so this version went out under the owner’s eight-round rule, with corrections from the last round. The forward test is replaced: the first rule (imports growing more than half as fast as investment, when investment grows 5% or more) could fail only with investment growth of about {{v:fit_break}}% or more on the post-2013 line, and left slower growth to a share rule that a slump passes; the new rule asks whether these imports keep growing more slowly than investment, by at least half the 2013–25 average gap.
 - 18 December 2026: first published, after twenty rounds of review by a panel of AI reviewers. Wording and source lines corrected from the twentieth round.

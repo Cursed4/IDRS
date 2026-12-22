@@ -32,6 +32,37 @@
   {
    "title": "Does a weaker lira lift Turkish exports?",
    "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/lira-and-exports/#kf-h",
+   "text": "Headline number: +4.2%, Turkey’s export market share within two years of a 10% fall in the real lira, 1998–2025 (95% range 0.6% to 8.0%). From 1998 to 2025 a 10% fall in the real lira came with a 4.2% higher share of Turkey’s export markets within two years (t-statistic 2.4), mainly in the years since 2009. From 2022 to 2025 Turkey’s share of the EU’s clothing imports from outside the EU fell from 9.83% to 6.16% by weight, a fall of 37.3%, against 3.0% to 22.7% predicted from its rising relative price. Across 262 product lines, Turkey lost a common 28.1% of its EU share by value where its relative price did not change, and the loss went on in January–October 2026 (6.5%). Confidence: medium. The export effect clears the usual bar against chance but leans on the 2018 and 2021 crises; that buyers are moving orders away is a hypothesis.",
+   "figures": [
+    "+4.2%",
+    "0.6%",
+    "10%",
+    "1998",
+    "2.4",
+    "2009",
+    "2018",
+    "2021",
+    "2022",
+    "2025",
+    "2026",
+    "22.7%",
+    "262",
+    "28.1%",
+    "3.0%",
+    "37.3%",
+    "4.2%",
+    "6.16%",
+    "6.5%",
+    "8.0%",
+    "9.83%",
+    "95%"
+   ]
+  },
+  {
+   "title": "Does a weaker lira lift Turkish exports?",
+   "kind": "Analysis",
    "section": "Summary",
    "url": "analyses/lira-and-exports/",
    "text": "Modestly. A 10% fall in the real lira has come with about 4% more export share within two years. Since 2022 Turkey has lost more than a third, by weight, of its share of the clothing the EU buys from outside the EU: far more than its rising prices predict on its own record. A 10% fall in the real lira has come with 4.2% more export share within two years. Since 2022 Turkey’s share of the EU’s clothing imports by weight has fallen 37.3%, against 3.0% to 22.7% predicted from its rising relative price on its own record.",
@@ -276,6 +307,34 @@
     "24",
     "25",
     "27%",
+    "−0.01"
+   ]
+  },
+  {
+   "title": "Does the first print of US core inflation run low?",
+   "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/inflation-first-prints/#kf-h",
+   "text": "Headline number: 24 of 25, annual revisions from 2001 to 2025 that raised US core PCE inflation over the 24 months before them. From 2001 to 2025, 24 of 25 annual revisions raised the past 24 months’ 12-month core PCE rates, by a median +0.07 points; the other, in December 2003, was −0.01. A year after its first print, core PCE inflation had been revised up in 254 of 302 months, by +0.13 points on average, whether inflation was falling or rising. The revision of 30 September 2026 cut the window by 0.10 points and January–July 2026 by 0.23, taking July’s rate from 3.34% to 2.98%. Confidence: medium. The record is long and one-sided, but the 2026 cut came with new methods, and one more revision is needed to tell whether the lean survives them.",
+   "figures": [
+    "+0.07",
+    "+0.13",
+    "0.10",
+    "0.23",
+    "12",
+    "2.98%",
+    "2001",
+    "2003,",
+    "2025",
+    "2025,",
+    "2026",
+    "24",
+    "25",
+    "25,",
+    "254",
+    "3.34%",
+    "30",
+    "302",
     "−0.01"
    ]
   },
@@ -541,6 +600,24 @@
     "−15.3",
     "−18.6",
     "−2.7%"
+   ]
+  },
+  {
+   "title": "Do remittances cushion a country when its currency falls?",
+   "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/remittances-and-currency-falls/#kf-h",
+   "text": "Headline number: −1.1 points, median gap with other economies’ remittance growth in the year after 34 sharp currency falls outside the former Soviet economies. In the year from a sharp fall, the purchasing power of remittances at home rose a median +9.6% in the 43 cases with price data, and rose in 33, because each dollar buys more, not because migrants send more. Recorded remittance dollars did not grow reliably faster than other economies’: after 34 falls outside the former Soviet economies the median gap was −1.1 points, and 16 of 34 grew faster. In the former Soviet economies remittance dollars moved with the rouble: after their 12 sharp falls the median gap was −15.3 points, a result resting on three rouble episodes. Confidence: medium. No extra dollars shows in both the event study and a panel of 76 economies; the former Soviet result rests on three rouble episodes.",
+   "figures": [
+    "+9.6%",
+    "12",
+    "16",
+    "33,",
+    "34",
+    "43",
+    "76",
+    "−1.1",
+    "−15.3"
    ]
   },
   {
@@ -822,6 +899,24 @@
     "2027",
     "7.78bn",
     "8.9%"
+   ]
+  },
+  {
+   "title": "Xiaomi",
+   "kind": "Company deep dive",
+   "section": "Key findings",
+   "url": "companies/xiaomi/#kf-h",
+   "text": "Headline number: RMB 136.2, Xiaomi’s gross profit per phone in Q3 2026, against RMB 117.7 a year earlier. Xiaomi’s gross profit per phone rose to RMB 136.2 in Q3 2026 from 117.7 a year earlier, after nine quarters below the year before. Its phone gross margin was 9.2% in Q3 2026 against 11.1%, and its phone gross profit was still 18% lower, as it sold fewer, dearer phones. Over Q2–Q3 together gross profit per phone was RMB 125.7 against 120.4 a year earlier, with Q2 alone below. Confidence: low. One quarter above the year before, and profit per phone rises mechanically when cheap phones are dropped.",
+   "figures": [
+    "11.1%",
+    "117.7",
+    "120.4",
+    "125.7",
+    "136.2",
+    "18%",
+    "2026",
+    "2026,",
+    "9.2%"
    ]
   },
   {
@@ -1296,6 +1391,32 @@
   {
    "title": "Has the 2026 energy spike spread to other euro-area prices?",
    "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/energy-spike-euro-prices/#kf-h",
+   "text": "Headline number: 46%, of 2021’s rise: how far euro-area producer inflation of intermediate goods rose from February to October 2026. In November 2026 euro-area household energy prices were 17.9% higher than a year before, but core inflation was 2.4%, as in February, and food inflation had fallen from 2.5% to 1.6%. From February to October, producer energy inflation rose +48.8 points in 2026 and +54.1 in 2021, but intermediate-goods inflation rose +6.3 against +13.7. On factory prices already published, shop inflation of goods other than food and energy would average 2.10% in January–June 2027 at the 2021–23 pace of pass-through and 1.18% at the pre-2020 pace; the call is that it stays below 1.6%. Confidence: medium. The comparison rests on one earlier episode, 2021, and shops may pass costs on faster this time; the dated test settles it in July 2027.",
+   "figures": [
+    "+13.7",
+    "+48.8",
+    "+54.1",
+    "+6.3",
+    "-2020",
+    "1.18%",
+    "1.6%",
+    "17.9%",
+    "2.10%",
+    "2.4%",
+    "2.5%",
+    "2021",
+    "2021,",
+    "2026",
+    "2027",
+    "23",
+    "46%"
+   ]
+  },
+  {
+   "title": "Has the 2026 energy spike spread to other euro-area prices?",
+   "kind": "Analysis",
    "section": "Summary",
    "url": "analyses/energy-spike-euro-prices/",
    "text": "Only a little so far. Core inflation is where it was in February and food inflation has fallen. At the factory, intermediate-goods inflation has risen less than half as much as in the same months of 2021, which suggests less is on its way to the shops. From February to October 2026 euro-area producer energy inflation rose about as much as in the same months of 2021, but intermediate-goods inflation rose +6.3 points against +13.7; core inflation was unchanged by November.",
@@ -1554,6 +1675,24 @@
   {
    "title": "Do countries with variable-rate mortgages feel rate rises faster?",
    "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/variable-rate-mortgages/#kf-h",
+   "text": "Headline number: 3.59 against 0.31, points: rise in rates on existing mortgages, December 2021 to December 2023, where most loans float against where most are fixed. From December 2021 to December 2023 the rate on existing mortgages rose 3.59 points in the six euro countries where most loans float and 0.31 in the five where most are fixed. Borrowers in the variable-rate group saw about 86% of the rise in 12-month Euribor over the same two years. House prices show no clear sign that mortgage type set how far they fell: no version of the test finds significantly slower growth where loans float; the main version rules out a slowdown above 0.5 points a year, the least favourable leaves open 10.6. Confidence: medium. The pass-through to interest bills is measured directly and is large; the house-price result is a null across eleven countries with wide bounds.",
+   "figures": [
+    "0.31",
+    "0.5",
+    "10.6",
+    "12",
+    "2021",
+    "2023",
+    "2023,",
+    "3.59",
+    "86%"
+   ]
+  },
+  {
+   "title": "Do countries with variable-rate mortgages feel rate rises faster?",
+   "kind": "Analysis",
    "section": "Summary",
    "url": "analyses/variable-rate-mortgages/",
    "text": "In interest bills, yes: where mortgages float, the ECB’s 2022–23 rises reached borrowers within months; where they are fixed, the rise is still arriving. In house prices, no clear sign of it, though a slowdown of several points a year cannot be excluded. From December 2021 to December 2023 the rate on existing mortgages rose 3.59 points in six variable-rate euro countries and 0.31 in five fixed-rate ones, yet real house prices fell 8.1% on average in the fixed-rate group and rose 2.3% in the variable-rate one.",
@@ -1797,6 +1936,25 @@
   {
    "title": "Are bond markets judging euro-area governments by their deficits?",
    "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/euro-yields-and-deficits/#kf-h",
+   "text": "Headline number: 3.8 basis points, of spread a year for each point of GDP of deficit before interest, ten large euro-area borrowers, since 2019. Among the ten large euro-area borrowers other than Germany, the order of spreads over Germany has ranked closely with the order of debt every year since 2011 (rank correlation 0.77 to 0.94). Since 2019 spreads have risen more, or fallen less, where governments borrowed more before paying interest, by about 3.8 basis points a year per point of GDP, explaining about 6% of the differences between members. France has paid more than Italy in every month since August 2026 (0.31 points in November) and 0.49 points more than Belgium, with the same deficit before interest and similar debt, so something beyond these two measures prices France. Confidence: low. The link is small, positive in only 4 of 8 years once market-wide moves are taken out, and since 2023 it rests on France.",
+   "figures": [
+    "0.31",
+    "0.49",
+    "0.77",
+    "0.94",
+    "2011",
+    "2019",
+    "2023",
+    "2026",
+    "3.8",
+    "6%"
+   ]
+  },
+  {
+   "title": "Are bond markets judging euro-area governments by their deficits?",
+   "kind": "Analysis",
    "section": "Summary",
    "url": "analyses/euro-yields-and-deficits/",
    "text": "Only at the margin. Among the large euro-area borrowers, debt ranks closely with spreads over Germany. Since 2019, spreads have tended to rise more, or fall less, where governments borrowed more before paying interest, but the link is modest and leans on France. Among the ten euro-area members other than Germany with debt above €200bn, spreads have ranked with debt in every year since 2011; since 2019 their yearly changes have gone with deficits before interest (about 3.8 basis points per point of GDP), a modest link that leans on France.",
@@ -1979,6 +2137,29 @@
     "47%",
     "48.6%",
     "5.7",
+    "8.44"
+   ]
+  },
+  {
+   "title": "Is China now making what it used to import?",
+   "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/world-trade/#kf-h",
+   "text": "Headline number: 44.5%, fall, 2013–2025, in China’s imports of industrial chemicals, machinery and vehicles as a share of its factory value added, at constant prices. These imports fell from 19.1% of China’s manufacturing value added in 2013 to 10.6% in 2025 at constant prices; other deflators give falls of 36.8% to 48.6%. From 2013 to 2025 China’s car imports fell from 1.18 million to 0.47 million as its car exports rose to 8.44 million. Since 2013 these imports have grown 11.4 points more slowly than investment every two years on average at constant prices, against 4.4 points for all goods imports by volume. Confidence: low. The fall shows on every deflator, but at constant prices most of it came after 2019, when weak demand was also at work; substitution is a hypothesis.",
+   "figures": [
+    "0.47",
+    "1.18",
+    "10.6%",
+    "11.4",
+    "19.1%",
+    "2013",
+    "2019,",
+    "2025",
+    "2025,",
+    "36.8%",
+    "4.4",
+    "44.5%",
+    "48.6%",
     "8.44"
    ]
   },
@@ -2294,6 +2475,31 @@
   {
    "title": "Maersk",
    "kind": "Company deep dive",
+   "section": "Key findings",
+   "url": "companies/maersk/#kf-h",
+   "text": "Headline number: $716, Maersk’s ocean profit per container in Q3 2026 on its pre-2026 depreciation basis, against $893 in Q3 2024. Maersk’s profit still rises and falls with its ocean freight rate; in 2021–25 logistics and terminals added a steadier $1.4bn to $2.5bn a year, most of it from the ports. At a freight rate just above its Red Sea peak, Q3 2026 earned $716 a container on the old depreciation basis ($769 as reported), against $893 in Q3 2024, because costs are higher. So a rate 10% to 13% lower would take ocean profit per container under the $450 line set for the second half of 2027. Confidence: low. The piece calls its forecast a close call: past base rates are roughly even, and Maersk’s figures cannot show what is holding rates up.",
+   "figures": [
+    "$1.4bn",
+    "$2.5bn",
+    "$450",
+    "$716",
+    "$716,",
+    "$769",
+    "$893",
+    "-2026",
+    "10%",
+    "13%",
+    "2021",
+    "2024",
+    "2024,",
+    "2026",
+    "2027",
+    "25"
+   ]
+  },
+  {
+   "title": "Maersk",
+   "kind": "Company deep dive",
    "section": "Summary",
    "url": "companies/maersk/",
    "text": "Maersk calls itself an integrated logistics company, but its profit still rises and falls with what it charges to carry a container. The forecast here is a close call: the 2026 surge fades, and over the second half of 2027 Maersk's ocean profit per container averages under $450. Its own figures cannot say what is holding rates up; its higher costs mean a smaller fall in rates would do it. A Danish container line building a logistics business around its ships. Its ocean profit moves with the freight rate, not with volumes; in 2021–25 logistics and terminals added a steadier $1.4bn to $2.5bn a year, most of it from the ports.",
@@ -2580,6 +2786,24 @@
     "59.8%",
     "63.5bn",
     "9.8%"
+   ]
+  },
+  {
+   "title": "BYD",
+   "kind": "Company deep dive",
+   "section": "Key findings",
+   "url": "companies/byd/#kf-h",
+   "text": "Headline number: 28.4%, gross margin of BYD’s car business abroad in the first half of 2026, against 17.0% at home. BYD’s car business abroad earned a gross margin of 27.1–28.4% in each half-year since the second half of 2024, while its revenue abroad per half doubled from RMB 63.5bn to 129.5bn. At home its car-business gross margin had fallen to 17.0% by the first half of 2026. In that half the business abroad booked 59.8% of BYD’s car gross profit. Confidence: medium. Four steady half-years in BYD’s own reports, but a pass cannot tell pricing from mix, and the stock shipped abroad has yet to be sold.",
+   "figures": [
+    "129.5bn",
+    "17.0%",
+    "2024,",
+    "2026",
+    "2026,",
+    "27.1",
+    "28.4%",
+    "59.8%",
+    "63.5bn"
    ]
   },
   {
@@ -2874,6 +3098,32 @@
   {
    "title": "Have the first US jobs figures started running too high?",
    "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/payroll-revisions/#kf-h",
+   "text": "Headline number: −30.4 thousand, jobs a month: the first two revisions to US payroll growth, January 2023 to August 2026 (+11.9 thousand in 2000–15). From January 2023 to August 2026 the first two revisions took 30.4 thousand jobs a month off US payroll growth, and 70% of months were revised down; in 2000–15 they added 11.9 thousand. Allowing for slower hiring with the 1985–2015 relation, the years to March 2023–26 fell short of it by 389 thousand a year. A break this clear (t −3.0) arises by chance in 5.6% of simulated histories, and the yearly data cannot say when the change began. Confidence: low. The shortfall is plain in the averages, but if misses persist as they did in 1985–2015, a break this clear arises by chance in 17% of simulated histories.",
+   "figures": [
+    "+11.9",
+    "11.9",
+    "15",
+    "17%",
+    "1985",
+    "2000",
+    "2015",
+    "2015,",
+    "2023",
+    "2026",
+    "26",
+    "30.4",
+    "389",
+    "5.6%",
+    "70%",
+    "−3.0",
+    "−30.4"
+   ]
+  },
+  {
+   "title": "Have the first US jobs figures started running too high?",
+   "kind": "Analysis",
    "section": "Summary",
    "url": "analyses/payroll-revisions/",
    "text": "Since 2023 at least, yes, though 2026 so far is mixed. The two revisions that follow each monthly estimate took off 30.4 thousand jobs a month on average from January 2023 to August 2026, where in 2000–15 they added 11.9 thousand. March–August 2026 averaged −4.8 thousand. From January 2023 to August 2026 the first two revisions to US payroll growth averaged −30.4 thousand jobs a month, against +11.9 thousand in 2000–15; each year to March 2023–26 fell short of the 1985–2015 relation with the pace of hiring, by 389 thousand a year on average.",
@@ -3109,6 +3359,26 @@
     "€2,672m",
     "€3,489m",
     "€715m"
+   ]
+  },
+  {
+   "title": "ASML",
+   "kind": "Company deep dive",
+   "section": "Key findings",
+   "url": "companies/asml/#kf-h",
+   "text": "Headline number: 77%, South Korea’s part of the €3,489m rise in ASML’s first-half 2026 sales outside China. South Korea supplied €2,672m of the €3,489m rise in ASML’s first-half 2026 sales outside China, while its sales to China fell. Memory chips took 49.8% of ASML’s machine sales in the first half of 2026, against 41.8% at best in 2023–25. Rivals reported no sale in the machine classes that brought nine-tenths of ASML’s FY2025 machine sales. Confidence: medium. The split comes from ASML’s own reports, but it is one half-year, and Taiwan took 22% of the same rise.",
+   "figures": [
+    "2023",
+    "2025",
+    "2026",
+    "2026,",
+    "22%",
+    "25",
+    "41.8%",
+    "49.8%",
+    "77%",
+    "€2,672m",
+    "€3,489m"
    ]
   },
   {
@@ -3368,6 +3638,31 @@
   {
    "title": "Did profits or wages drive euro-area inflation?",
    "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/profits-or-wages/#kf-h",
+   "text": "Headline number: 46.07%, profits’ share of euro-area value added before production subsidies in 2025, against 46.13% in 2019 and 47.38% in 2022. Counted per unit of real GDP, profits supplied 2.49 points of the 5.10% rise in the euro area’s GDP deflator in 2022, about half, but that split is an accounting identity, not a cause. Before production subsidies, profits’ share within industries gained +0.55 points of output in 2022 against +0.18 predicted from growth, a miss 2.3 times the typical one and the largest of 2000–2025. The rise did not last: profits’ share of value added went from 46.13% in 2019 to 47.38% in 2022 and 46.07% in 2025, about the 2019 level, the lowest of 1999–2019. Confidence: medium. The rise and its reversal are in the national accounts, but margins on sales were lower in 2022 than in 2019, and the 2022 miss is a single year.",
+   "figures": [
+    "+0.18",
+    "+0.55",
+    "1999",
+    "2.3",
+    "2.49",
+    "2000",
+    "2019",
+    "2019,",
+    "2022",
+    "2022,",
+    "2025",
+    "2025,",
+    "46.07%",
+    "46.13%",
+    "47.38%",
+    "5.10%"
+   ]
+  },
+  {
+   "title": "Did profits or wages drive euro-area inflation?",
+   "kind": "Analysis",
    "section": "Summary",
    "url": "analyses/profits-or-wages/",
    "text": "Profits’ share of euro-area value added rose in 2022 by more than the year’s growth explains, consistent with prices outrunning pay. It did not last: by 2025 the share was back at its 2019 level, the lowest of 1999–2019. Before production subsidies, profits’ share of euro-area value added went from 46.13% in 2019 to 47.38% in 2022 and 46.07% in 2025; within industries the 2022 rise was +0.55 points of output against +0.18 that growth predicts.",
@@ -3583,6 +3878,25 @@
     "2027",
     "27%",
     "43.2%",
+    "60%"
+   ]
+  },
+  {
+   "title": "Nubank",
+   "kind": "Company deep dive",
+   "section": "Key findings",
+   "url": "companies/nubank/#kf-h",
+   "text": "Headline number: R$5.01bn, more Brazilian loans written off by Nubank in the first half of 2026 than in the half before. Nubank’s Brazilian problem loans fell from R$27.34bn to R$24.05bn in the first half of 2026, after rising the half before. Against the half before, write-offs were R$5.01bn larger, new problem loans R$2.29bn fewer and cures R$1.06bn more. Of that R$8.36bn swing in flows, larger write-offs make up 60% and fewer new problem loans 27%, so the fall is no evidence that Nubank lends more safely than other banks. Confidence: high. The split comes from Nubank’s own regulatory flows, which add up; it covers one half-year, and later lending may still improve.",
+   "figures": [
+    "$1.06bn",
+    "$2.29bn",
+    "$24.05bn",
+    "$27.34bn",
+    "$5.01bn",
+    "$8.36bn",
+    "2026",
+    "2026,",
+    "27%",
     "60%"
    ]
   },
@@ -3986,6 +4300,28 @@
   {
    "title": "Who paid for the euro area’s rate rises: borrowers, savers or banks?",
    "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/who-paid-for-rate-rises/#kf-h",
+   "text": "Headline number: €51bn, a year more kept by euro-area banks from customers by May 2024, of the extra €191bn borrowers paid. Between June 2022 and May 2024 interest charged on euro-area loans to households and firms rose €191bn a year and interest paid on their deposits €140bn, 73% as much. Banks’ margin on households widened 2.27 points during the rises where mortgages float and narrowed 0.38 where they are fixed, then widened 0.68 there during the cuts and pause as old fixed loans were replaced. Across countries in 2022–26, each point by which new mortgages cost more than the book went with a loan-rate rise of +0.28 points and a deposit-rate rise of +0.03. Confidence: medium. The euro totals come straight from ECB interest statistics; the margin pattern compares a few countries of each mortgage type, and the deposit lag behind it is a hypothesis.",
+   "figures": [
+    "+0.03",
+    "+0.28",
+    "0.38",
+    "0.68",
+    "2.27",
+    "2022",
+    "2024",
+    "2024,",
+    "26,",
+    "73%",
+    "€140bn",
+    "€191bn",
+    "€51bn"
+   ]
+  },
+  {
+   "title": "Who paid for the euro area’s rate rises: borrowers, savers or banks?",
+   "kind": "Analysis",
    "section": "Summary",
    "url": "analyses/who-paid-for-rate-rises/",
    "text": "Customers’ interest bill rose €191bn a year by May 2024 and their interest income €140bn, so banks kept €51bn more from customers; separately, the ECB’s deposit facility paid them about €132bn a year more (gross of their other dealings with the ECB). Banks’ margin on households widened during the rises where mortgages float and during the cuts where they are fixed; countries’ reported bank margins partly followed, though in the cuts they ran below what customer margins imply. Banks’ margin on household business widened 2.27 points during the ECB’s rises in six variable-rate euro countries and 0.68 during the cuts and pause in five fixed-rate ones, as each country’s mortgage book repriced faster than its deposits; across countries, banks’ reported net interest margins partly followed.",
@@ -4216,6 +4552,31 @@
     "37.8%",
     "47%",
     "69%"
+   ]
+  },
+  {
+   "title": "Why did food prices stay high after energy prices fell?",
+   "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/food-prices-after-energy/#kf-h",
+   "text": "Headline number: 16–36%, of the rise in US grocery prices since 2019 attributed to world food commodities by models fitted before 2020. Between March 2022 and December 2025 the UN’s index of world food commodity prices fell 22% while US grocery prices rose 14%. Before 2020 commodity moves reached US grocery prices mostly within a year and only about a seventh as large, so the 2022–25 fall was worth about 3.7 log points off grocery prices. By November 2026 grocery prices were 33.7% above December 2019, against 37.8% for the pay of production and non-supervisory workers and 28.1% for core prices. Confidence: medium. The commodity share holds on every model fitted before 2020, but whether the rest is a lasting rise depends on what counts as normal in December 2019, and the test uses US data only.",
+   "figures": [
+    "14%",
+    "16",
+    "2019",
+    "2019,",
+    "2020",
+    "2020,",
+    "2022",
+    "2025",
+    "2026",
+    "22%",
+    "25",
+    "28.1%",
+    "3.7",
+    "33.7%",
+    "36%",
+    "37.8%"
    ]
   },
   {
@@ -4454,6 +4815,29 @@
   {
    "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
    "kind": "Analysis",
+   "section": "Key findings",
+   "url": "analyses/dollar-and-em-currencies/#kf-h",
+   "text": "Headline number: 32–48%, of seven emerging-market currencies’ shared movement accounted for by the dollar’s own move, 2006–2026 (monthly averages, then month-end rates). In the 29 months since 2006 when the dollar gained more than 2% against the euro, yen and pound, it gained 1.9% on average against seven emerging-market currencies, and 86% of their individual moves were falls. The dollar’s own move accounts for 32% of the seven currencies’ shared movement on monthly averages and 48% on month-end rates; the Australian dollar’s rate against the euro, yen and pound, with no US dollar in it, adds 43 and 31 points. Since 2020 the dollar’s part has grown to 58% to 67% and the second factor has shrunk. Confidence: medium. The split holds on both kinds of rate, but its size depends on how rates are sampled, and the second factor is measured, not explained.",
+   "figures": [
+    "1.9%",
+    "2%",
+    "2006",
+    "2020",
+    "2026",
+    "29",
+    "31",
+    "32",
+    "32%",
+    "43",
+    "48%",
+    "58%",
+    "67%",
+    "86%"
+   ]
+  },
+  {
+   "title": "When the dollar strengthens, why do emerging-market currencies fall together?",
+   "kind": "Analysis",
    "section": "Summary",
    "url": "analyses/dollar-and-em-currencies/",
    "text": "Over twenty years the dollar's own move is a third to a half of the answer, depending on how rates are sampled; a second factor, shared with the Australian dollar, is most of the rest. Since 2020 the dollar's part is larger and the second factor smaller. From 2006 to 2026 the dollar's move against the euro, yen and pound accounts for 32% (monthly averages) to 48% (month-end rates) of what seven emerging-market currencies share; a second factor, shared with the Australian dollar, adds 31 to 43 points, and has shrunk since 2020.",
@@ -4658,6 +5042,26 @@
     "43%",
     "6%",
     "60%"
+   ]
+  },
+  {
+   "title": "Novo Nordisk",
+   "kind": "Company deep dive",
+   "section": "Key findings",
+   "url": "companies/novo-nordisk/#kf-h",
+   "text": "Headline number: −35%, change in Novo Nordisk’s obesity sales per patient-year, in kroner, in the year to September 2026. In the year to September 2026 Novo supplied 75% more patient-years of its obesity medicines than a year earlier but sold only 14% more in kroner. Obesity sales per patient-year fell 20% in 2025 at constant exchange rates, and in Q3 2026 a US Wegovy pill prescription brought in 43% of an injection’s sales. Return on capital fell from 88.5% in 2023 to 39.3% in 2025, mostly because of plant not yet running and the price paid for plants Novo bought. Confidence: medium. The fall in sales per patient-year is in Novo’s own figures; that prices keep falling within each form and market is a hypothesis.",
+   "figures": [
+    "14%",
+    "20%",
+    "2023",
+    "2025",
+    "2025,",
+    "2026",
+    "39.3%",
+    "43%",
+    "75%",
+    "88.5%",
+    "−35%"
    ]
   },
   {

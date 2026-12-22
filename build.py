@@ -525,6 +525,47 @@ def position(p, root, read_link):
     )
 
 
+CONFIDENCE = ("high", "medium", "low")
+
+
+def findings_of(p):
+    """The key findings box: three one-sentence findings (front matter "findings", separated by |)."""
+    return [f.strip() for f in p.m("findings").split("|") if f.strip()]
+
+
+def findings_problems(p):
+    """What a published piece's key findings box lacks (checked by --check)."""
+    probs = []
+    if len(findings_of(p)) != 3:
+        probs.append(f"{p.slug}: key findings box needs three findings (has {len(findings_of(p))})")
+    for k in ("headline_number", "headline_label", "confidence", "confidence_reason"):
+        if not p.meta.get(k):
+            probs.append(f"{p.slug}: key findings box is missing '{k}'")
+    if p.meta.get("confidence") and p.meta["confidence"] not in CONFIDENCE:
+        probs.append(f"{p.slug}: confidence must be high, medium or low")
+    return probs
+
+
+def findings_box(p):
+    """Under the headline: the headline number, three findings and a confidence rating with its reason.
+    Every figure comes from values.json through {{v:key}}, so it matches the page."""
+    fs = findings_of(p)
+    if not fs:
+        return ""
+    items = "".join(f"<li>{inline(f)}</li>" for f in fs)
+    conf = p.meta.get("confidence", "")
+    return (
+        f'<section class="findings" aria-labelledby="kf-h">\n'
+        f'  <h2 id="kf-h">Key findings</h2>\n'
+        f'  <div class="kf-body">\n'
+        f'    <p class="kf-num"><b>{inline(p.m("headline_number"))}</b><span>{inline(p.m("headline_label"))}</span></p>\n'
+        f'    <ol>{items}</ol>\n'
+        f'  </div>\n'
+        f'  <p class="kf-conf"><b>Confidence: {esc(conf)}.</b> {inline(p.m("confidence_reason"))}</p>\n'
+        '</section>'
+    )
+
+
 def row(p, root):
     return (
         f'<li><div><p class="meta">{esc(p.m("topic"))}, {fmt_date(p.last_change, year=False)}</p>'
@@ -582,7 +623,7 @@ def build_piece(out, p, pieces):
     main = (
         '<div class="grid">\n<article class="lead">\n'
         f'<p class="tag">{esc(SITE["long_name"])}</p>\n{kind_line(p)}\n<h1>{esc(p.m("title"))}</h1>\n'
-        f'<p class="standfirst">{inline(p.m("standfirst"))}</p>\n{byline(p)}\n{fig}\n</article>\n'
+        f'<p class="standfirst">{inline(p.m("standfirst"))}</p>\n{byline(p)}\n{findings_box(p)}\n{fig}\n</article>\n'
         f'<div class="more">\n{position(p, root, False)}\n{markdown(body, p, root)}\n</div>\n'
         f'{rail(root, pieces, p, questions_of(p))}\n</div>'
     )
@@ -705,7 +746,12 @@ def build_index(out, pieces):
         title = p.m("short_title") or p.m("title")
         arg = (f'Claim: {p.m("claim")} Evidence: {p.m("evidence")} Strongest objection: {p.m("objection")} '
                f'Reply: {p.m("reply")} What would disprove it: {p.m("disproof")}')
-        secs = [("The argument in brief", plain(arg)), ("Summary", plain(p.m("standfirst") + " " + p.m("summary")))]
+        secs = [("The argument in brief", plain(arg))]
+        if findings_of(p):
+            kf = (f'Headline number: {p.m("headline_number")}, {p.m("headline_label")}. ' + " ".join(findings_of(p))
+                  + f' Confidence: {p.meta.get("confidence", "")}. {p.m("confidence_reason")}')
+            secs.append(("Key findings", plain(kf)))
+        secs += [("Summary", plain(p.m("standfirst") + " " + p.m("summary")))]
         cur, buf = "Introduction", []
         for block in re.split(r"\n\s*\n", p.fill(p.body)):
             if block.startswith("## "):
@@ -720,7 +766,7 @@ def build_index(out, pieces):
             if not text or name.lower() in ("sources", "revision history"):
                 continue
             figs = re.findall(r"[−\-+]?[$€£]?\d[\d,]*(?:\.\d+)?(?:%|bn|m| pp| percentage points| per cent)?", text)
-            anchor = "" if name in ("The argument in brief", "Summary", "Introduction") else "#" + slugify(name)
+            anchor = "#kf-h" if name == "Key findings" else "" if name in ("The argument in brief", "Summary", "Introduction") else "#" + slugify(name)
             passages.append({"title": title, "kind": p.kind, "section": name, "url": p.url + anchor,
                              "text": text, "figures": sorted(set(f for f in figs if len(f) > 1))[:40]})
     write(os.path.join(out, "search-index.json"),
@@ -772,6 +818,9 @@ def length_notes(pieces):
 
 def check(out, pieces):
     problems = []
+    for p in pieces:
+        if p.is_published:
+            problems += findings_problems(p)
     for dirpath, _, files in os.walk(out):
         for name in files:
             path = os.path.join(dirpath, name)

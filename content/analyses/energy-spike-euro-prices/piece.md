@@ -11,6 +11,11 @@ reply: Both yardsticks start from the November price level, and 2026’s July an
 disproof: Non-energy industrial goods inflation in the euro area averages **{{v:line}}% or more** from January to June 2027 (Eurostat; final June figure in July 2027).
 disproof_short: Euro-area inflation of non-energy industrial goods averages {{v:line}}% or more in January–June 2027.
 questions: Why did shop prices rise so much in 2022? | How fast do factory prices reach the shops?
+headline_number: {{v:ing_ratio_26_21}}%
+headline_label: of 2021’s rise: how far euro-area producer inflation of intermediate goods rose from February to October 2026
+findings: In November 2026 euro-area household energy prices were {{v:nrg_now}}% higher than a year before, but core inflation was {{v:core_now}}%, as in February, and food inflation had fallen from {{v:food_26a}}% to {{v:food_now}}%. | From February to October, producer energy inflation rose {{v:nrg_ppi_26d}} points in 2026 and {{v:nrg_ppi_21d}} in 2021, but intermediate-goods inflation rose {{v:ing_26d}} against {{v:ing_21d}}. | On factory prices already published, shop inflation of goods other than food and energy would average {{v:epi_avg}}% in January–June 2027 at the 2021–23 pace of pass-through and {{v:pre_avg}}% at the pre-2020 pace; the call is that it stays below {{v:line}}%.
+confidence: medium
+confidence_reason: The comparison rests on one earlier episode, 2021, and shops may pass costs on faster this time; the dated test settles it in July 2027.
 status: published
 published: 2026-12-20
 run: 62
@@ -108,3 +113,4 @@ The rival reading is that 2026 is 2021 again, only earlier in the story. A plain
 ## Revision history
 
 - 20 December 2026: first published.
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

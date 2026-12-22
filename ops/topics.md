@@ -287,3 +287,8 @@
 - Raised by the lira piece's final fact-check: does the lira's export effect survive without any crisis year? Dropping 2001, 2018 and 2021 gives 3.4% (t 1.6): a page on how much of the exchange-rate literature's effect sits in crisis years, across several emerging economies (OECD XPERF and BIS real rates).
 - Raised by the lira piece: are EU retailers moving clothing orders away from Turkey? Buyer-side evidence from listed retailers' supplier-country disclosures (where large listed retailers publish them; check which do), set against Comext shares.
 - Replication candidate (new prompt): rebuild a well-known BIS or IMF chart on the dollar's effect on emerging-market trade (the "dominant currency" result) with the site's Comext and BIS data.
+
+## Added by run 68 (22 December 2026)
+- Writing the findings boxes side by side raised two links between published pieces: do the upward lean in first prints of US core PCE and the 2023–26 shortfall in payroll revisions share a cause (falling survey response, late reporters), or do they run in opposite directions by chance? (Data: ALFRED vintages of both, BLS response rates.)
+- Do euro-area deposit rates lag more where mortgages are fixed, and does that show in households' interest income by country? (Data: ECB MIR by country, already used by who-paid-for-rate-rises; national accounts property income, Eurostat nasq_10_nf_tr.)
+

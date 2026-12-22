@@ -12,6 +12,11 @@ reply: The first half went the other way: Taiwan took {{v:g10_taiwan_gross_pct}}
 disproof: ASML's FY2026 reports (January to March 2027) showing, for the second half, South Korea under **{{v:test_k_lo}}%** of the rise in sales outside China, or memory at **{{v:test_m_level}}%** of machine sales or less. Holds above **{{v:test_k_hi}}%** and **{{v:test_m_hi}}%**; between, undecided.
 disproof_short: ASML's FY2026 reports showing, for the second half of 2026, South Korea with under {{v:test_k_lo}}% of the rise in sales outside China, or memory at {{v:test_m_level}}% of machine sales or less.
 questions: Where has ASML's 2026 growth gone? | Who competes with ASML?
+headline_number: {{v:g10_korea_gross_pct}}%
+headline_label: South Korea’s part of the €{{v:g10_exc_rise_m}}m rise in ASML’s first-half 2026 sales outside China
+findings: South Korea supplied €{{v:h1_korea_rise_m}}m of the €{{v:g10_exc_rise_m}}m rise in ASML’s first-half 2026 sales outside China, while its sales to China fell. | Memory chips took {{v:msh_h1_2026}}% of ASML’s machine sales in the first half of 2026, against {{v:test_m_level}}% at best in 2023–25. | Rivals reported no sale in the machine classes that brought nine-tenths of ASML’s FY2025 machine sales.
+confidence: medium
+confidence_reason: The split comes from ASML’s own reports, but it is one half-year, and Taiwan took {{v:g10_taiwan_gross_pct}}% of the same rise.
 status: published
 published: 2026-12-17
 revised: 2026-12-19
@@ -201,6 +206,7 @@ Every file, with page references and the date fetched, is on the [data page](../
 
 ## Revision history
 
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.
 - 20 December 2026: correction: the Limits section said no presentation for the third quarter of 2026 had been found; ASML filed it with the SEC on 14 October 2026. It is not yet used on this page; no figure changed.
 - 19 December 2026 (revision): rivals compared on the same months, January to June 2025 and 2026, from Canon's and Nikon's quarterly documents (new table): no gain by the rivals in KrF, on counts too small to show more, and Canon's 2026 projection (more KrF, fewer in all) with its statements on memory; Nikon's immersion sales checked against its November report (none since March 2025; it forecasts 3 again, as it did in August 2025 before cutting that forecast to 0); what test 2 turns on stated, and a dated condition on a pass through China's fall; share price and market value updated to 18 December. Where the tests stand: no reading yet. ASML's third-quarter release gives no sales by place or end use, and the presentation that does was not reachable from the sources used, so both tests wait for the FY2026 reports.
 - 17 December 2026: first published, under the owner's 20-round review rule: no version reached the bar (an average of 9.0 from five AI reviewers, none below 8.0) in twenty rounds, and this is the version with the highest average, 8.1 (8.12). Wording and figure corrections from the last two rounds were applied before publishing; no new material was added.

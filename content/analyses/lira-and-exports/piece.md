@@ -11,6 +11,11 @@ reply: The data cannot rule that out. But in January–October 2026 Turkey’s r
 disproof: In 2026’s full-year figures (February 2027), a common loss by value within two standard errors of zero (on January–October’s error, under {{v:test_line}}%). January–October reading: {{v:m26_vconst_abs}}%.
 disproof_short: In 2026’s full-year figures, Turkey’s EU clothing share by value no longer falling, beyond chance, in product lines where its price relative to rivals did not change.
 questions: Does a weaker lira help Turkish exporters? | Why is Turkey losing the EU’s clothing market?
+headline_number: +{{v:sp_main}}%
+headline_label: Turkey’s export market share within two years of a 10% fall in the real lira, 1998–2025 (95% range {{v:eff_real_lo}}% to {{v:eff_real_hi}}%)
+findings: From 1998 to 2025 a 10% fall in the real lira came with a {{v:sp_main}}% higher share of Turkey’s export markets within two years (t-statistic {{v:sp_main_t}}), mainly in the years since 2009. | From 2022 to 2025 Turkey’s share of the EU’s clothing imports from outside the EU fell from {{v:eu_cloth_2022}}% to {{v:eu_cloth_2025}}% by weight, a fall of {{v:eu_cloth_g2225_abs}}%, against {{v:el_pred_lo}}% to {{v:el_pred_hi}}% predicted from its rising relative price. | Across {{v:h6_n_2225}} product lines, Turkey lost a common {{v:h6_vconst_abs}}% of its EU share by value where its relative price did not change, and the loss went on in January–October 2026 ({{v:m26_vconst_abs}}%).
+confidence: medium
+confidence_reason: The export effect clears the usual bar against chance but leans on the 2018 and 2021 crises; that buyers are moving orders away is a hypothesis.
 status: published
 published: 2026-12-22
 run: 67
@@ -128,3 +133,4 @@ For the overall effect only a slow test exists: after each of the next two real 
 ## Revision history
 
 - 22 December 2026: first published (drafted 18 December 2026; published after a final fact-check, under the owner's notes of 18 and 22 December).
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

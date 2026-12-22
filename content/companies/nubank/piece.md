@@ -12,6 +12,11 @@ reply: Some improvement is real, but it is the smaller part ({{v:p3_share_new}}%
 disproof: Nubank's Pillar 3 report for the second half of 2026 (about March 2027) showing new problem loans below R${{v:p3_became_problem_assets_h126}}bn again and write-offs at or below {{v:p3_wo_rate_h225}}% of the opening stock: a falling stock from fewer bad loans, not larger write-offs.
 disproof_short: Nubank's Pillar 3 report for the second half of 2026 showing new problem loans below R${{v:p3_became_problem_assets_h126}}bn with write-offs at or below {{v:p3_wo_rate_h225}}% of the opening stock.
 questions: Where does Nubank's growth come from? | Why did Nubank's Brazilian arrears fall in 2026?
+headline_number: R${{v:p3_d_wo}}bn
+headline_label: more Brazilian loans written off by Nubank in the first half of 2026 than in the half before
+findings: Nubank’s Brazilian problem loans fell from R${{v:p3_problem_assets_start_h126}}bn to R${{v:p3_problem_assets_end_h126}}bn in the first half of 2026, after rising the half before. | Against the half before, write-offs were R${{v:p3_d_wo}}bn larger, new problem loans R${{v:p3_d_new}}bn fewer and cures R${{v:p3_d_cure}}bn more. | Of that R${{v:p3_sum3}}bn swing in flows, larger write-offs make up {{v:p3_share_wo}}% and fewer new problem loans {{v:p3_share_new}}%, so the fall is no evidence that Nubank lends more safely than other banks.
+confidence: high
+confidence_reason: The split comes from Nubank’s own regulatory flows, which add up; it covers one half-year, and later lending may still improve.
 status: published
 published: 2026-12-19
 run: 51
@@ -150,3 +155,4 @@ Nubank has become one of Brazil's largest consumer lenders, and its growth now d
 ## Revision history
 
 - 19 December 2026: first published after five rounds of review by five AI reviewers each; the fifth averaged 8.10 with no figure that disagrees with the data, and this version carries that round's corrections only. The claim changed twice during review, as quarterly central-bank data and Nubank's Pillar 3 disclosures overturned the first reading (that its Brazilian arrears had genuinely fallen).
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

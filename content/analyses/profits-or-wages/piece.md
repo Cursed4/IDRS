@@ -11,6 +11,11 @@ reply: Partly conceded: after subsidies 2022 was {{v:ha_u_2022}} against the yar
 disproof: The 2026 accounts by industry (due 2027) show profits before production subsidies gaining **{{v:t6}} points of output or more** (to two decimals). Growth predicts **{{v:g_pred_2026}}**; the chance of that gain is about {{v:t6_fa_pct}}% if the claim is right.
 disproof_short: The 2026 accounts by industry (due 2027) showing euro-area profits before production subsidies gaining 0.20 points of output or more in value added.
 questions: Did greedflation happen in the euro area? | Why did profits rise in 2022 if margins did not?
+headline_number: {{v:pre_va_2025}}%
+headline_label: profits’ share of euro-area value added before production subsidies in 2025, against {{v:pre_va_2019}}% in 2019 and {{v:pre_va_2022}}% in 2022
+findings: Counted per unit of real GDP, profits supplied {{v:a_profits_2022}} points of the {{v:a_deflator_2022}}% rise in the euro area’s GDP deflator in 2022, about half, but that split is an accounting identity, not a cause. | Before production subsidies, profits’ share within industries gained {{v:p_2022}} points of output in 2022 against {{v:f_2022}} predicted from growth, a miss {{v:u_sd_n_2022}} times the typical one and the largest of 2000–2025. | The rise did not last: profits’ share of value added went from {{v:pre_va_2019}}% in 2019 to {{v:pre_va_2022}}% in 2022 and {{v:pre_va_2025}}% in 2025, about the 2019 level, the lowest of 1999–2019.
+confidence: medium
+confidence_reason: The rise and its reversal are in the national accounts, but margins on sales were lower in 2022 than in 2019, and the 2022 miss is a single year.
 status: published
 published: 2026-12-19
 run: 53
@@ -130,3 +135,4 @@ The test is 2026. Growth in the first three quarters was {{v:gr_2026_ytd}}% and 
 ## Revision history
 
 - 19 December 2026: first published after eight rounds of review by a panel of five AI reviewers, under the owner’s eight-round rule, with corrections from the eighth round.
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

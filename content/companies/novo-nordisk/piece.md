@@ -12,6 +12,11 @@ reply: Mix is real but small: the pill's share of US Wegovy prescriptions rising
 disproof: Novo's Annual Report 2027 (early 2028) showing obesity sales per patient-year down less than {{v:test_line}}% on 2026 at constant rates. Early sign: the same measure in kroner over the 12 months to June 2027, from its Q2 2027 report, down less than {{v:test_line}}% on June 2026's DKK {{v:mat_ppy_q2_26}}.
 disproof_short: Novo's 2027 annual report showing obesity sales per patient-year down less than {{v:test_line}}% on 2026 at constant rates (2025: −{{v:obpp_25_abs}}%).
 questions: Why has Novo Nordisk's return on capital fallen? | How much does Novo earn per patient-year of Wegovy?
+headline_number: −{{v:mat_yoy}}%
+headline_label: change in Novo Nordisk’s obesity sales per patient-year, in kroner, in the year to September 2026
+findings: In the year to September 2026 Novo supplied {{v:mat_pat_g}}% more patient-years of its obesity medicines than a year earlier but sold only {{v:mat_sales_g}}% more in kroner. | Obesity sales per patient-year fell {{v:obpp_25_abs}}% in 2025 at constant exchange rates, and in Q3 2026 a US Wegovy pill prescription brought in {{v:pill_vs_sc_pct}}% of an injection’s sales. | Return on capital fell from {{v:roic_2023}}% in 2023 to {{v:roic_2025}}% in 2025, mostly because of plant not yet running and the price paid for plants Novo bought.
+confidence: medium
+confidence_reason: The fall in sales per patient-year is in Novo’s own figures; that prices keep falling within each form and market is a hypothesis.
 status: published
 published: 2026-12-18
 ---
@@ -114,6 +119,7 @@ Novo is still very profitable, but it paid for capacity before the sales arrived
 
 ## Revision history
 
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.
 - 20 December 2026: correction of a sentence that had gone out of date: CagriSema no longer “depends on approval”; the FDA approved it on 17 December 2026 (Novo Nordisk company announcement No 74/2026). No figure changed.
 - 19 December 2026: correction after an AI recomputation of the page’s figures found none that disagrees with the data: the lead chart’s note gave “about DKK 0.2bn” for the obesity part of the Q2 2025 provision reversal, a figure that is in none of the data files; it now gives the reversal’s total across all products (DKK {{v:prov_q2_25}}bn), which is.
 - 18 December 2026: first published. No version reached the bar of its panel of five AI reviewers in the eight rounds allowed; this is version 6 (panel average 7.86), the highest-scoring version whose fact-check found no figure that disagrees with the data, with wording and label corrections from its review.

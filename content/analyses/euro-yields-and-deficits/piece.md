@@ -11,6 +11,11 @@ reply: Partly. Without France the plain link since 2023 is near zero. Reassignin
 disproof: From October–November 2026 to 2027, the ten’s spread changes rank at zero or below with 2026 deficits before interest (Eurostat, April 2027), plainly or holding starting spreads fixed. Both were positive every year since 2019, together in {{v:both_early_pos}} of 8 in 2011–18.
 disproof_short: The ten’s spread changes to October–November 2027 rank at zero or below with 2026 deficits before interest, plainly or holding starting spreads fixed.
 questions: Why does France now pay more than Italy to borrow? | Which euro-area governments pay most to borrow?
+headline_number: {{v:pool_recent}} basis points
+headline_label: of spread a year for each point of GDP of deficit before interest, ten large euro-area borrowers, since 2019
+findings: Among the ten large euro-area borrowers other than Germany, the order of spreads over Germany has ranked closely with the order of debt every year since 2011 (rank correlation {{v:ten_debt_min}} to {{v:ten_debt_max}}). | Since 2019 spreads have risen more, or fallen less, where governments borrowed more before paying interest, by about {{v:pool_recent}} basis points a year per point of GDP, explaining about {{v:r2_def}}% of the differences between members. | France has paid more than Italy in every month since August 2026 ({{v:FR_IT_nov}} points in November) and {{v:fr_be_gap}} points more than Belgium, with the same deficit before interest and similar debt, so something beyond these two measures prices France.
+confidence: low
+confidence_reason: The link is small, positive in only {{v:adj_recent_pos}} of 8 years once market-wide moves are taken out, and since 2023 it rests on France.
 status: published
 published: 2026-12-20
 run: 60
@@ -97,3 +102,4 @@ The sample is ten members, chosen by the size of their debt today, and the resul
 ## Revision history
 
 - 20 December 2026: first published.
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

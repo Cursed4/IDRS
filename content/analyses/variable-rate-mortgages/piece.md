@@ -11,6 +11,11 @@ reply: Agreed that something pushes the estimates up, so the claim stops at “n
 disproof: When house prices for mid-2028 are out (about October 2028), the same comparison on the eight new quarters alone shows house prices growing {{v:bench21}} points a year or more slower where most loans float than where they are fixed, at the 2022–23 gap (an estimate below {{v:ex_test_line}} per point of exposure).
 disproof_short: With house prices to mid-2028, prices growing {{v:bench21}} points a year or more slower where loans float, on the new quarters alone.
 questions: How fast did the ECB’s rate rises reach mortgage payments? | Did house prices fall more in variable-rate countries?
+headline_number: {{v:hi_rise}} against {{v:lo_rise}}
+headline_label: points: rise in rates on existing mortgages, December 2021 to December 2023, where most loans float against where most are fixed
+findings: From December 2021 to December 2023 the rate on existing mortgages rose {{v:hi_rise}} points in the six euro countries where most loans float and {{v:lo_rise}} in the five where most are fixed. | Borrowers in the variable-rate group saw about {{v:pass_eur}}% of the rise in 12-month Euribor over the same two years. | House prices show no clear sign that mortgage type set how far they fell: no version of the test finds significantly slower growth where loans float; the main version rules out a slowdown above {{v:w_ex_drag}} points a year, the least favourable leaves open {{v:all_max}}.
+confidence: medium
+confidence_reason: The pass-through to interest bills is measured directly and is large; the house-price result is a null across eleven countries with wide bounds.
 status: published
 published: 2026-12-18
 revised: 2026-12-20
@@ -169,6 +174,7 @@ Its yearly changes vary about half as much as in the last eight quarters on file
 
 ## Revision history
 
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.
 - 20 December 2026: first revision. The panel now leads with exposure fixed in advance (variable share times the change in the deposit rate), with wild cluster bootstrap ranges for every version; GDP, momentum, lending and trend controls; Euribor (new file) for pass-through and exposure; other windows, horizons and timings; a chart and table of the versions; a new test on the eight new quarters, with its chance of failing by chance; “household budgets” narrowed to interest bills; the payment on a repayment loan. The house-price claim is narrowed to “no clear sign”, with a slowdown of several points a year not excluded, where the first version said a drag above {{v:panel_old_only_drag}} points was ruled out. Published under the owner’s rule for revisions that reach no publishable round in eight: this is the seventh version of the revision (average score 7.88 from five AI reviewers, none below 7.0, no figure that disagrees with the data), with that round’s wording and label corrections only.
 - 19 December 2026: the ECB’s newly announced rise (deposit rate {{v:dfr_announced}}% from {{v:dfr_announced_date}}, from the ECB’s key-rates page) added to the sentence on the 2026 rises; no figure changed. An AI recomputation of about 60 figures found no figure that disagrees with the data.
 - 18 December 2026: first published: of eight versions checked by AI reviewers, the best-scoring one in which no figure disagreed with the data; its test was re-dated and some wording corrected before publication. No figure changed.

@@ -12,6 +12,11 @@ reply: Agreed: the claim is only about gross margin abroad, and a pass cannot te
 disproof: BYD's 2026 annual report (about March 2027) giving a second-half gross margin abroad below {{v:h2_line_abroad}}% (H1 2026: {{v:gm_o_h12026}}%), or 2026 impairment losses on assets above RMB {{v:imp_line_2026}}bn, that is, a fourth quarter above {{v:imp_q4_line}}bn.
 disproof_short: BYD's 2026 annual report giving a second-half gross margin abroad below {{v:h2_line_abroad}}%, or impairment losses above RMB {{v:imp_line_2026}}bn.
 questions: Where does BYD make its profit now? | Why did BYD's inventories rise so much in 2026?
+headline_number: {{v:gm_o_h12026}}%
+headline_label: gross margin of BYD’s car business abroad in the first half of 2026, against {{v:gm_h_h12026}}% at home
+findings: BYD’s car business abroad earned a gross margin of {{v:gm_o_min_h2}}–{{v:gm_o_max_h2}}% in each half-year since the second half of 2024, while its revenue abroad per half doubled from RMB {{v:rev_o_h22024}}bn to {{v:rev_o_h12026}}bn. | At home its car-business gross margin had fallen to {{v:gm_h_h12026}}% by the first half of 2026. | In that half the business abroad booked {{v:share_o_h12026}}% of BYD’s car gross profit.
+confidence: medium
+confidence_reason: Four steady half-years in BYD’s own reports, but a pass cannot tell pricing from mix, and the stock shipped abroad has yet to be sold.
 status: published
 published: 2026-12-19
 run: 56
@@ -144,3 +149,4 @@ The test is the second half of 2026. A margin abroad below {{v:h2_line_abroad}}%
 ## Revision history
 
 - 19 December 2026: first published. Eight rounds of review by five AI reviewers each; the eighth averaged 8.14 with none below 7.0 and no figure that disagrees with the filings, and this version carries that round's wording corrections only. The claim changed during review, from the share of car gross profit booked abroad to whether the gross margin abroad holds, as reviewers showed what the split by place can and cannot show.
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

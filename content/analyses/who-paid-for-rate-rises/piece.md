@@ -11,6 +11,11 @@ reply: Deposit rates are not: in 2004–14 they rose {{v:sp_p1_dd}} per point of
 disproof: Allowing for the starting margin and variable-rate share, the household margin’s change to October 2027 does not rise with the October 2026 gap (**slope zero or below**: deposits kept up). 0.10 or more supports it.
 disproof_short: Across euro countries, allowing for the starting margin and mortgage type, the household margin’s change to October 2027 not rising with the October 2026 gap between new and existing mortgage rates (slope zero or below).
 questions: Did banks pass the ECB’s rate rises on to savers? | Do higher customer margins reach banks’ reported profits?
+headline_number: €{{v:acct_net_01_abs}}bn
+headline_label: a year more kept by euro-area banks from customers by May 2024, of the extra €{{v:acct_li_01_abs}}bn borrowers paid
+findings: Between June 2022 and May 2024 interest charged on euro-area loans to households and firms rose €{{v:acct_li_01_abs}}bn a year and interest paid on their deposits €{{v:acct_di_01_abs}}bn, {{v:acct_save_share01}}% as much. | Banks’ margin on households widened {{v:rob_hh_hi01_abs}} points during the rises where mortgages float and narrowed {{v:rob_hh_lo01_abs}} where they are fixed, then widened {{v:rob_hh_lo12_abs}} there during the cuts and pause as old fixed loans were replaced. | Across countries in 2022–26, each point by which new mortgages cost more than the book went with a loan-rate rise of {{v:sp_p3_dl}} points and a deposit-rate rise of {{v:sp_p3_dd}}.
+confidence: medium
+confidence_reason: The euro totals come straight from ECB interest statistics; the margin pattern compares a few countries of each mortgage type, and the deposit lag behind it is a hypothesis.
 status: published
 published: 2026-12-18
 revised: 2026-12-19
@@ -165,6 +170,7 @@ Hedges work in both directions. Banks that invest stable deposits in rolling lad
 
 ## Revision history
 
+- 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.
 - 19 December 2026 (revision, later the same day): reported net interest margins by country from the ECB’s supervisory statistics, set against the customer margin (new section and chart); a deposit-market control in the panel; the year-by-year slopes charted; the 2027 test given an undecided band and error rates from the October 2026 design; margin slopes shown as the loan slope less the deposit slope, so the figures add up; Austria and Italy noted; the monthly euro-flow chart replaced by a chart of reported against customer margins by group (its data remain on the data page).
 - 19 December 2026 (corrections): changes after an AI recomputation, which found no figure that disagrees with the data: the ECB’s newly announced rise (to {{v:dfr_announced}}% from {{v:dfr_announced_date}}) added; a comparison of savers and borrowers reworded (“as much” to “almost as much”; that passage has since been rewritten); a note that the downloadable panel tables add controls that the quoted regressions did not.
 - 18 December 2026: first published.
