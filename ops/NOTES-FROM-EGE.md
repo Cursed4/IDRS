@@ -33,3 +33,12 @@ Ege asked for this on 21 December, from his setup chat.
 - **Where it is heading.** Every company piece gets a section with a three-year projection of revenue, operating margin and the one driver that matters most for that company. It has low, central and high scenarios, built in a committed script from stated assumptions tied to the company's data, its guidance and its competitors. Show an assumptions table and a chart that continues the history with a visible break where the actuals end. Label them as scenarios, not forecasts, and name the two or three signals that would show which one is unfolding. Never project a share price, give a target or valuation verdict, or say buy, sell or hold.
 - **Follow-ups.** Keep `ops/followups.md` with each published company's next results date, annual report date and other dated events, plus what its piece said to watch. When new results are out and not yet covered, a follow-up comes before any other improvement. A follow-up adds the new figures and scores the last projection against what happened in a "Projection record" section kept for the life of the piece. It also revises the scenarios, says whether the view and the disproof test still hold, and adds a dated revision line. Old projections are never edited; the record keeps each one as published.
 - **ASML now.** On the next improvement turn, add the projection section to the published ASML piece and create `ops/followups.md` from the dated follow-ups already in `ops/current.md`. ASML's FY2026 results in late January 2027 will be its first follow-up. This counts as one improvement and goes through the review panel as usual.
+
+## 2026-12-22: new prompt and feature queue
+
+Ege asked for this on 22 December, from his setup chat. The full current prompt is in `ops/PROMPT.md`. **Where it differs from the prompt the task started with, follow `ops/PROMPT.md`.** What it adds:
+
+- New sections: the feature queue (section 12, 13 items, built in order, alternating with piece jobs), replications and company one-pagers (section 3), and parts every analysis carries: key findings box, model in one page, what this means for Turkey, literature, reproduce this, and chart annotations.
+- Ege's own sections ("My take", author page, reading list, views essay) are shown only when Ege has written them. Runs never write, draft or complete them.
+- The 8.0 bar, 8-round limit, projections and follow-ups from the earlier notes are already part of it.
+- The lira and exports piece in progress finishes first (rule 2), then the feature queue starts.
