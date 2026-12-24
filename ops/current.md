@@ -1,3 +1,5 @@
+**Run 70 in progress (from 19:50 UTC 24 December 2026): feature 2, the corrections log. Another run starting meanwhile should not take this job.**
+
 # Current state
 
 **Run 69 (14:20–14:45 UTC 24 December 2026) was the tenth-run SITE-WIDE CHECK.** Build and checks pass; all 18 published pieces' scripts reproduce their files exactly; a layout sweep of 24 pages at 1440, 1024, 390 and 320px is clean after two fixes (data page sideways at 320px; a clipped bar label on inflation-first-prints). Two live corrections (variable-rate-mortgages and who-paid-for-rate-rises: the ECB's 2.75% took effect on 23 December, no longer "announced"), with dated revision lines and the first two rows of the new `ops/corrections.csv`. Shared fixes asked for by more than one reviewer (bar labels on phones, thinned year labels, adjacent bands, end-month labels, table row labels and pinning, inline code); see `ops/site-feedback.md`. Current-facts checkers: nothing false elsewhere; no company results since any piece was revised; results dates under "Dated follow-ups". **Feature queue: 1 done; next is 2.**
