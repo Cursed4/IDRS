@@ -579,3 +579,13 @@ Tutor 8.3, finance 7.5, economist 7.8, fact-checker 8.7, designer 7.6.
 - Designer: signals as a table; case paragraphs long; fold-out announced three times; units mixed.
 
 v30 (applied): every wording point corrected; the 12% unassigned share and FY2028 sales with the rest held at the central reading up front; operating income against sales in the low case (−28% against −50%); the alternative splits computed from the ratios shown (×1.393, ×1.088, 93.6 machines); signals as a table (first-half 2027 low-NA EUV on FY2025's 55%, immersion on 2025's 43%, the rest, quarterly service) with cut-offs; the January range demoted to context with its method shown; FY2027 ranking stated; fold-out announced once; units "€bn" throughout.
+
+### Round 7 (v30): 7.98, no figure mismatch (bar not met: average below 8.0)
+Tutor 8.2, finance 7.7, economist 7.4, fact-checker 8.8, designer 7.8.
+- Fact-checker: "no material mismatch"; every figure reproduces from the raw files; record-keeping and wording points only (Sources should name page 10 and the 24 December fetch; "put down to upgrades" should say "above guidance because of upgrade sales"; "rose with demand" should be "came in above guidance"; the alternative-split range on a rounding boundary).
+- Economist and finance: the signals change verdict with the first-half pattern (2025 against 2026 shares); no gross-margin signal; the rest is a residual carried flat and holds High NA; the low case's cost behaviour is assumed.
+- Tutor: lead with the four lines and the driver; the rest never grows.
+- Designer: section long; two sets of FY2028 numbers before the chart; signal cut-off column; fold-out table total.
+- **v30 is the best version so far whose round found no figure mismatch (7.98).**
+
+v31 (applied): signals shown on both first-half patterns (undecided where they disagree) and a gross-margin signal in place of the rest; the driver named in the opening; the rest-held-central figures moved into the fold-out; "assumed, not observed" for cost behaviour in a fall; High NA not grown in any case, stated; round-7 wording and Sources corrections; margin chart title "about FY2020's level".
