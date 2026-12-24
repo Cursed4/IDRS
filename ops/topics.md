@@ -302,3 +302,8 @@
 - Reading the 34 changes side by side: the disproof tests were rewritten at six of the first revisions, usually because the first test could be passed or failed for reasons unrelated to the claim. A methods note (for the methods notebook, feature 12) on what makes a forward test informative: its chance of failing if the claim is true, and of passing if a rival is.
 - Seven of the 34 changes were sentences that went out of date (an announced rate rise, an approval, a premium). Which of the site's present-tense statements depend on a scheduled event? Keep the "Dated follow-ups" list in `ops/current.md` complete so that none goes stale unnoticed.
 
+
+## Added by run 71 (24 December 2026)
+- Raised by ASML's scenarios: how cautious is ASML's January guidance? Its January 2026 range (€34–39bn) centred €8.0bn below the €44.5bn now expected. ASML's January ranges against outturns for 2022–26 (results press releases on Euronext) would calibrate the first reading of every year's scenarios; useful for other companies' guidance too (Novo, Maersk).
+- Raised by ASML's scenarios: what happens to an equipment maker's costs when sales fall? ASML's FY2009 and FY2012–13 (and Applied Materials, Lam, Tokyo Electron in the same years) from their annual reports: R&D and SG&A against sales in a downturn, to replace an assumed cost path in every company's low case.
+- Raised by ASML's scenarios: how much of ASML's 2026 jump is High NA? First-half 2026: 3 machines, €1,188.9m. The FY2026 report's class split, and the price per High NA machine over time, would say whether the €5.3bn unexplained in the second half is High NA, EUV prices or the older classes.

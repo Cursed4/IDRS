@@ -127,6 +127,97 @@
      "s": 0
     }
    ]
+  },
+  {
+   "id": "projrev",
+   "type": "line",
+   "title": "The three cases give FY2028 sales of €{{v:pj_l28_sales}}bn, €{{v:pj_c28_sales}}bn and €{{v:pj_h28_sales}}bn",
+   "sub": "Total net sales, € billion, fiscal years. Dark line: reported, FY2020 to FY2025 (€{{v:pj_s25}}bn in FY2025). FY2026 is nine months reported plus ASML's fourth-quarter guidance; FY2027 and FY2028 follow the assumptions in the table below. Scenarios, not forecasts.",
+   "source": "ASML annual figures and quarterly statements (US GAAP); press releases of 28 Jan, 15 Jul and 14 Oct 2026 (guidance, capacity); press conference presentation of 28 Jan 2026, page 10 (2030 ranges); Statutory Interim Report 2026 (machines and sales by class). Scenarios computed here by analysis/asml/projection.py. Fetched 17 to 24 Dec 2026.",
+   "alt": "Line chart of ASML's total net sales, reported from FY2020 to FY2025 and in three scenarios to FY2028. Reported: {{v:pj_s20}} billion euros in FY2020 and {{v:pj_s25}} billion in FY2025. FY2026: {{v:pj_l26_sales}}, {{v:pj_c26_sales}} and {{v:pj_h26_sales}} billion in the low, central and high cases. FY2027: {{v:pj_l27_sales}}, {{v:pj_c27_sales}} and {{v:pj_h27_sales}} billion. FY2028: {{v:pj_l28_sales}}, {{v:pj_c28_sales}} and {{v:pj_h28_sales}} billion.",
+   "file": "chart_projection_revenue.csv",
+   "x": "fiscal_year",
+   "series": [
+    {
+     "col": "actual",
+     "name": "Reported",
+     "noEnd": true
+    },
+    {
+     "col": "central",
+     "name": "Central"
+    },
+    {
+     "col": "low",
+     "name": "Low"
+    },
+    {
+     "col": "high",
+     "name": "High"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "prefix": "€",
+    "suffix": "bn"
+   },
+   "bands": [
+    {
+     "from": "2025",
+     "to": "2026",
+     "label": "Guidance"
+    },
+    {
+     "from": "2026",
+     "to": "2028",
+     "label": "Scenarios"
+    }
+   ]
+  },
+  {
+   "id": "projmargin",
+   "type": "line",
+   "title": "Operating margin would edge up to {{v:pj_c28_margin}}% in the central case and reach {{v:pj_h28_margin}}% in the high; in the low case it would fall to {{v:pj_l28_margin}}%, about FY2020's level",
+   "sub": "Income from operations as a share of total net sales, per cent, fiscal years, whole per cent. Dark line: reported, FY2020 to FY2025 ({{v:pj_m25}}% in FY2025). FY2026 nine months reported plus fourth-quarter guidance; FY2027 and FY2028 scenarios.",
+   "source": "As the chart above; margins from table_projection.csv (whole € millions).",
+   "alt": "Line chart of ASML's operating margin, reported from FY2020 to FY2025 and in three scenarios to FY2028. Reported: {{v:pj_m20}} per cent in FY2020 and {{v:pj_m25}} in FY2025. FY2026: 42 per cent in every case. FY2027: {{v:pj_l27_margin}}, {{v:pj_c27_margin}} and {{v:pj_h27_margin}} per cent in the low, central and high cases. FY2028: {{v:pj_l28_margin}}, {{v:pj_c28_margin}} and {{v:pj_h28_margin}} per cent.",
+   "file": "chart_projection_margin.csv",
+   "x": "fiscal_year",
+   "series": [
+    {
+     "col": "actual",
+     "name": "Reported",
+     "noEnd": true
+    },
+    {
+     "col": "central",
+     "name": "Central"
+    },
+    {
+     "col": "low",
+     "name": "Low"
+    },
+    {
+     "col": "high",
+     "name": "High"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   },
+   "bands": [
+    {
+     "from": "2025",
+     "to": "2026",
+     "label": "Guidance"
+    },
+    {
+     "from": "2026",
+     "to": "2028",
+     "label": "Scenarios"
+    }
+   ]
   }
  ],
  "datasets": [
@@ -309,6 +400,21 @@
    "file": "table_nine_months.csv",
    "label": "Table: the first nine months, 2025 and 2026",
    "note": "2025 and 2026, € million and per cent, CSV"
+  },
+  {
+   "file": "chart_projection_revenue.csv",
+   "label": "Scenarios: total net sales",
+   "note": "FY2020 to FY2028, € billion, CSV"
+  },
+  {
+   "file": "chart_projection_margin.csv",
+   "label": "Scenarios: operating margin",
+   "note": "FY2020 to FY2028, %, CSV"
+  },
+  {
+   "file": "table_projection.csv",
+   "label": "Scenarios: every figure and assumption",
+   "note": "FY2026 to FY2028, low, central, high, CSV"
   }
  ]
 }

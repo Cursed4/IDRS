@@ -193,6 +193,8 @@ def chart_spec(piece, c):
             item["step"] = True
         if "fmt" in s:  # a series' own number format for its labels (two decimals for a share beside a premium)
             item["fmt"] = s["fmt"]
+        if s.get("noEnd"):  # no end label on wide screens: the series ends where others begin (reported years before scenarios)
+            item["noEnd"] = True
         spec["series"].append(item)
     if c.get("xm"):  # shorter category labels for phones
         spec["xm"] = [r[c["xm"]] for r in rows]

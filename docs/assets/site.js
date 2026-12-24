@@ -298,7 +298,7 @@
       if (k < 0) return;
       if (pm) s.values.forEach(function (val, j) { if (val != null && j !== k) svg.appendChild(marker(st.marker, X(xs[j]), Y(val), st.color, true)); });
       svg.appendChild(marker(st.marker, X(xs[k]), Y(s.values[k]), st.color));
-      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: endName(s), val: fmt(s.values[k], s.fmt ? Object.assign({}, spec.yfmt, s.fmt) : spec.yfmt), color: st.text || st.color });
+      if (!s.noEnd) ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: endName(s), val: fmt(s.values[k], s.fmt ? Object.assign({}, spec.yfmt, s.fmt) : spec.yfmt), color: st.text || st.color });
     });
     /* chosen points may carry their value ("labels": [{"x": "2024-Q4", "s": 1}]), so that a number in the title can be found on the chart */
     (spec.labels || []).forEach(function (l) {

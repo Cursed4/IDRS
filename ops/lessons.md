@@ -453,3 +453,13 @@
 - **First-person wording**: the prompt calls the page "What I got wrong"; it is titled "What this site got wrong" because runs must not write in Ege's voice. If Ege wants "I", he can change the title in `build_corrections()`.
 - **No AI or process wording on public pages** (Ege, 24 December 2026). Write revision lines and correction causes without an agent: "first published", "after a recomputation of about 60 figures from the data files". Never "AI", "run 57", "reviewers", "round 6", "score 8.1", "the owner's rule". `--check` catches most of it; "panel of" alone is an econometric term and allowed.
 
+
+## Company scenarios ("Where it is heading"; run 71, ASML)
+- **Build every line in whole € millions and use rates and prices exactly as the page shows them** (rounded to the shown decimals inside the script). Rounds 1–4 each lost to a sum a reader could not redo (85 × €231m ≠ €19.7bn; 26.2% against 26.16%). From round 5 on, no figure failed.
+- **A residual line ("the rest") draws every panel's fire.** If guidance fixes a total and the page assumes a split, the leftover becomes the main driver of the spread. Say early how big the unexplained part is, state each case's reading of it, and show the result with it held equal. Better: get the class split first (ASML's quarterly presentation is on sec.gov only, which refuses automated requests).
+- **Signals need cut-offs halfway between cases, computed from the displayed figures, and must survive seasonality** (first-half shares differ by year); say which cases a signal cannot separate. Guidance-based signals are weak when guidance is known to be cautious: show the bias and demote them to context.
+- **Words beside scenario figures are claims** ("as low as FY2020", "at the upper cut-off", "midway", "inside the range"): assert each in the script. Every one of these was caught by a fact-checker.
+- **Reviewers pull in opposite directions on judgement calls** (central gross margin: "cap it at the guide" against "use the volume line"; low case: "too harsh" against "not a real low"). State the choice and why once, then stop changing it.
+- Scores for an eight-round revision: 7.58, 7.64, 7.80, 7.76, 7.80, 7.98, 7.98, 7.98. Readability, not accuracy, held it below 8.0 from round 6.
+- `h3` directly followed by a table or chart renders as a small caption (by design); put a lead sentence under each subhead.
+- Shell commands with `rm` on paths built from variables, and some heredocs containing JavaScript arrows, are blocked by a safety check: write scripts with the file tool and avoid `rm -rf` on scratch folders (use a new folder name instead).

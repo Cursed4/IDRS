@@ -19,9 +19,9 @@ confidence: medium
 confidence_reason: The split comes from ASML’s own reports, but it is one half-year, and Taiwan took {{v:g10_taiwan_gross_pct}}% of the same rise.
 status: published
 published: 2026-12-17
-revised: 2026-12-19
-run: 54
-revised_note: the rivals compared on the same months of 2025 and 2026, from Canon's and Nikon's quarterly reports
+revised: 2026-12-24
+run: 71
+revised_note: three business scenarios to FY2028 (sales, operating margin, EUV machines)
 ---
 
 ## What it sells and to whom
@@ -116,6 +116,82 @@ The largest destination changed {{v:q_lead_changes_all_word}} times in ten quart
 
 **One supplier.** ASML names Carl Zeiss SMT as its sole supplier of optical parts and says that supplier's capacity limits how many machines ASML can build.
 
+## Where it is heading
+
+These are scenarios, not forecasts: three sets of stated assumptions carried through a small model in a committed script, to show what ASML's business looks like if each holds. No probability is attached to any of them; "central" is the middle set of assumptions, not the most likely outcome. They cover sales and margins only, never the share price or what the company is worth. Two mechanisms drive what follows. Research, selling and administrative costs move slowly, so operating income moves proportionally more than sales: in the low case sales fall {{v:pj_l_sales_fall}}% from FY2026 to FY2028 and operating income {{v:pj_l_op_fall}}%. In the high case most of the margin's rise comes from its assumed gross margin, which climbs with volume.
+
+The model in one line: sales = low-NA EUV machines × €{{v:pj_price2}}m + immersion machines × €{{v:pj_price_i2}}m + service and upgrades + the rest (High NA, older DUV classes, metrology); operating income = gross margin × sales − research, selling and administrative costs. One caution runs through every case: in this page's split of ASML's guided 2026 sales, {{v:pj_rest_share_26}}% falls in "the rest", and about {{v:pj_gap_share_26}}% (€{{v:pj_m_gap}}m) is more than the rest's first-half rate would give. How each case reads that gap drives much of the spread between them (see the fold-out below). Held at the central case's reading in every case, FY2028 sales would be €{{v:pj_l28_sales_restc}}bn, €{{v:pj_c28_sales}}bn and €{{v:pj_h28_sales_restc}}bn.
+
+### Results
+
+The three cases, with the reported years before them:
+
+{{chart:projrev}}
+
+{{chart:projmargin}}
+
+ASML's guidance for 2026 already reaches the bottom of the €{{v:pj_opp30_lo}}bn to €{{v:pj_opp30_hi}}bn it gives as its 2030 opportunity, so that range, set in 2024 and due to be updated on 10 June 2027, no longer brackets the cases: the low case sits just under its bottom in FY2026 (€{{v:pj_m_l26_sales}}m) and falls below it from FY2027, and the high case passes its top in FY2028. The central case's FY2027 sales (€{{v:pj_c27_sales}}bn) are below the yearly rate of the second half of 2026 (€{{v:pj_h2_annual}}bn on guidance), mainly because its rest falls from a yearly rate of €{{v:pj_m_rest_h2_rate_bn}}bn in that half to €{{v:pj_c27_rest}}bn (see below). In the low case the operating margin falls to {{v:pj_l28_margin_exact}}% in FY2028, below FY2020's {{v:pj_m20_exact}}%, the lowest year in the data. Margins rise in the central and high cases because sales grow faster than costs, and in the high case also because its gross margin is tied to volume; that is built into the assumptions, not found. Every figure is in the projection record at the end of this section and, year by year and line by line, in the downloadable table.
+
+### The three cases
+
+Each row is tied to something ASML has said or done; the paragraphs under the table give the ties.
+
+{{v:pj_table_assumptions}}
+
+**Low: orders fall back.** What would cause it is the risk named above: memory makers cutting spending, which this case assumes against ASML's October statement that its supply as currently planned for 2027 and 2028 will not fully meet demand, and which would mean customers pushing out part of an order book that stood at €{{v:pj_backlog_25}}bn at the end of 2025. Low-NA EUV machines run at twice the first half of 2026 ({{v:pj_l27_nxe}}) in 2027, then fall {{v:pj_euv_fall_24}}%, as all EUV machines, High NA included, did from {{v:pj_euv_23}} in FY2023 to {{v:pj_euv_24}} in FY2024. Immersion stays at the {{v:pj_l27_arfi}} a year assumed for 2026 (ASML sold {{v:pj_arfi_h1_26}} in the first half of 2026 against {{v:pj_arfi_h1_25}} a year earlier). Service and upgrades, which ASML says came in above its guidance in 2026 because of demand for upgrades that add output, fall halfway back to FY2025's €{{v:pj_m_srv_25}}m in 2027 and to it in 2028, on the view that upgrades are the first thing cut. That is harsher than any year in the data used here, so it is a stress on this line, not a repeat of the past. The rest goes back to twice its first half. The gross margin is {{v:pj_gm_2324}}%, the level of FY2023 and FY2024 and inside the {{v:pj_gm_jan26_lo}}% to {{v:pj_gm_jan26_hi}}% ASML expected in January 2026 for €{{v:pj_jan26_lo}}bn to €{{v:pj_jan26_hi}}bn of sales, close to this case's FY2027 sales. Costs (R&D plus SG&A) grow {{v:pj_opex_g_24}}% a year, as in FY2024 (€{{v:pj_m_opex_23}}m to €{{v:pj_m_opex_24}}m).
+
+Sales fall {{v:pj_l27_fall}}% in 2027 in the low case, and {{v:pj_lfall_rest_share}}% of that fall (€{{v:pj_m_lfall_rest}}m of €{{v:pj_m_lfall_all}}m) is the rest going back to twice its first half: much of this case is a reading of the 2026 gap, not a fall in machine counts. The data used here start in FY2020 and hold no year in which ASML's sales fell, so there is no worse year to copy.
+
+**Central: EUV capacity sold, immersion recovering.** Low-NA EUV machines reach the planned 2027 capacity (65 × 1.3 = {{v:pj_cap27}}, taken as 85) and, in 2028, half of the further {{v:pj_cap_up28}}% ASML is investigating (84.5 × 1.15 = {{v:pj_c28_nxe}}). Immersion recovers halfway to FY2025's {{v:pj_arfi_25}} in 2027 ({{v:pj_c27_arfi}}) and reaches it in 2028. ASML's October statement covers immersion too, so its planned immersion capacity (about {{v:pj_cap26_i}} in 2026, {{v:pj_cap27_i}} in 2027) implies more than this case sells; the case follows the first half of 2026 ({{v:pj_arfi_h1_26}} sold) instead. Service and upgrades grow {{v:pj_g24_2}}% a year, as in FY2024. The rest is midway between the low case's reading of the 2026 gap and its own FY2026 figure. The gross margin is the {{v:pj_gm_26}}% ASML guides for the whole of 2026, so this case assumes the margin falls back from the third quarter's 57.5%, which ASML said was above guidance because of upgrade sales, and the fourth quarter's guided {{v:pj_q4_gm}}%: it treats the margin as set by the mix of what is sold, not by volume. The high case's line would give {{v:pj_gm_c28_line}}% at this case's FY2028 sales. Costs grow {{v:pj_g25_ox2}}% a year, as in FY2025 (€{{v:pj_m_opex_24}}m to €{{v:pj_m_opex_25}}m).
+
+**High: EUV capacity sold, immersion back to its record.** Low-NA EUV machines at planned capacity in 2027 and with the further {{v:pj_cap_up28}}% in 2028 ({{v:pj_h28_nxe}}); immersion back to FY2025's {{v:pj_h27_arfi}} in 2027 and at planned 2027 capacity ({{v:pj_h28_arfi}}) in 2028; service and upgrades growing {{v:pj_srv_g25}}% a year, as in FY2025; the rest held at its FY2026 level. For the gross margin this case joins the ends of ASML's two separate ranges for 2030 (sales of €{{v:pj_opp30_lo}}bn to €{{v:pj_opp30_hi}}bn, gross margin of {{v:pj_gm30_lo}}% to {{v:pj_gm30_hi}}%) into a straight line, {{v:pj_gm30_lo}}% at €{{v:pj_opp30_lo}}bn of sales and {{v:pj_gm30_hi}}% at €{{v:pj_opp30_hi}}bn, held at {{v:pj_gm30_hi}}% above €{{v:pj_opp30_hi}}bn; the pairing is this page's assumption, not ASML's. Costs grow {{v:pj_opex_g_2125}}% a year, their compound growth from FY2021 to FY2025 (€{{v:pj_m_opex_21}}m to €{{v:pj_m_opex_25}}m). It is not a ceiling: in October ASML said it is investigating ways to increase capacity for 2028 beyond the 30% increase it had communicated.
+
+Costs are paired with activity: they grow fastest in the case where sales grow fastest. On guidance they would grow only {{v:pj_opex_g_26_shown}}% in FY2026 (to €{{v:pj_m_opex_26}}m), less than in any of the three cases, so on this evidence all three may overstate costs. No case gives sales to rivals: neither Canon nor Nikon reported an EUV machine, and Nikon forecasts {{v:nikon_arfi_forecast}} immersion machines for the year to March 2027.
+
+### What moves the result
+
+Each row moves one assumption from its low-case to its high-case value for FY2028 (for the price, 10% either way) and keeps every other at its central value:
+
+{{v:pj_table_sens}}
+
+^ Machine counts are those of FY2028 only. The gross margin's high-case value is the line at the central case's sales. A higher cost case lowers the margin, so its row runs downwards. The ranking depends on the ranges chosen here, not on anything in the data.
+
+With these ranges, the driver that matters most for FY2028 sales is the number of low-NA EUV machines, then service and upgrades; in FY2027 the rest comes close behind the EUV count (€{{v:pj_sw27_rest}}bn against €{{v:pj_sw27_nxe}}bn between the low and high cases); for the operating margin it is the gross margin, which moves it {{v:pj_sens_mtop_pts}} points on its own. Of the €{{v:pj_m_ch_gap}}m between the central and high cases' FY2027 sales, €{{v:pj_m_ch_gap_rest}}m is the rest.
+
++++ How the model works: the four lines, the 2026 split and a worked example
+
+Sales are the sum of four lines. *Low-NA EUV machines*, ASML's standard EUV class, are a count times €{{v:pj_price2}}m, their average price in the first half of 2026 (€{{v:pj_nxe_sales_h1_26}}m for {{v:pj_nxe_h1_26}}; €{{v:pj_price_h1_25}}m a year earlier). *Immersion machines*, the best of the older DUV family, are a count times €{{v:pj_price_i2}}m, also the first-half 2026 average (€{{v:pj_arfi_sales_h1_26}}m for {{v:pj_arfi_h1_26}}; €{{v:pj_price_i_h1_25}}m a year earlier). *Service and upgrades* are ASML's sales to machines already installed. *The rest* is High NA (ASML's newer, larger EUV machine, about €{{v:pj_exe_price}}m each in the first half of 2026), older DUV classes and metrology. Prices are held at their first-half 2026 level in every case. The gross margin is sales less the cost of what was sold, as a share of sales; operating income is gross profit less research and development and selling and administrative costs (R&D and SG&A); the operating margin is operating income as a share of sales.
+
+FY2026 is nine months reported plus ASML's fourth-quarter guidance (€{{v:pj_q4_lo}}bn to €{{v:pj_q4_hi}}bn of sales, a gross margin of about {{v:pj_q4_gm}}%, about €{{v:pj_q4_opex}}bn of R&D and SG&A); the low, central and high cases take the low end, midpoint and high end. The split by line is assumed: {{v:pj_cap26}} low-NA EUV machines (ASML's stated 2026 capacity), immersion at twice the first half, and a fourth quarter of service equal to the third.
+
+{{v:pj_table_fy26}}
+
+^ The other cases differ only in the fourth quarter's sales (€{{v:pj_q4_lo}}bn or €{{v:pj_q4_hi}}bn), which changes the rest; every case has a 42% operating margin in FY2026.
+
+That split leaves €{{v:pj_m_rest_26}}m for the rest, against €{{v:pj_m_rest_h1x2}}m at twice its first half. Put another way, the guidance, with a fourth quarter of service equal to the third, implies €{{v:pj_m_h2_sys}}m of machine sales in the second half of 2026 against €{{v:pj_m_h1_sys}}m in the first. The €{{v:pj_m_gap}}m difference in the rest would be about {{v:pj_gap_units}} more low-NA EUV machines at the first-half price, on top of the 65 already assumed, more than ASML's stated 2026 capacity unless machines built earlier are recognised now. Part of it may come from this page's own split: if the fourth quarter's service ran above the third (€{{v:pj_m_srv_q3}}m) as it did in 2024 (×{{v:pj_q4q3_24}}) and 2025 (×{{v:pj_q4q3_25}}), and immersion followed 2025's pattern ({{v:pj_arfi_h1_25}} of {{v:pj_arfi_25}} in the first half, so 40 × {{v:pj_arfi_25}} ÷ {{v:pj_arfi_h1_25}} = {{v:pj_arfi_alt26}} machines in 2026), the gap would be about €2.9bn to €3.9bn. The rest could be higher EUV prices, more High NA machines, a jump in the older classes or more immersion than assumed; if it is immersion, the high case, which also raises immersion, counts part of it twice. ASML's FY2026 report will show which. Holding prices and putting the gap in the rest is a choice: it does not change any total, only which line carries the gap. The low case reads it as a one-off (twice the first half, €{{v:pj_m_rest_h1x2}}m), the high case as lasting (€{{v:pj_m_rest_h26}}m at the high end of guidance), and the central case takes the midpoint of €{{v:pj_m_rest_h1x2}}m and its own €{{v:pj_m_rest_26}}m, rounded to €{{v:pj_m_rest_c27}}m.
+
+A worked example, the central case in FY2027, in € million: 85 × {{v:pj_price2}} = {{v:pj_m_c27_nxe}} for low-NA EUV; {{v:pj_c27_arfi}} × {{v:pj_price_i2}} = {{v:pj_m_c27_arfi}} for immersion; {{v:pj_m_srv_26}} grown {{v:pj_g24_2}}% = {{v:pj_m_c27_srv}} for service and upgrades; {{v:pj_m_rest_c27}} for the rest; {{v:pj_m_c27_sales}} of sales in all. {{v:pj_gm_26}}% of that is {{v:pj_m_c27_gp}} of gross profit; less {{v:pj_m_c27_opex}} of R&D and SG&A ({{v:pj_m_opex_26}} grown {{v:pj_g25_ox2}}%), operating income is {{v:pj_m_c27_op}}, {{v:pj_c27_margin}}% of sales. Each line is rounded to whole millions, year by year.
+
++++
+
+### Signals to watch
+
+Each case gives a figure for each signal below; a reading below the cut-off between the low and central cases points to the low case, one above the cut-off between the central and high cases to the high. Each cut-off is halfway between the two cases' figures.
+
+{{v:pj_table_signals}}
+
+^ All four from ASML's interim report of mid-July 2027, except service, which comes each quarter. First-half shares are those of 2025: {{v:pj_nxe_h1_25}} of {{v:pj_nxe_25}} low-NA EUV machines ({{v:pj_nxe_sh25}}%) and {{v:pj_arfi_h1_25}} of {{v:pj_arfi_25}} immersion machines ({{v:pj_arfi_sh25}}%). The rest is half of each case's yearly figure. The EUV count cannot separate the central and high cases, which both sell 85 in 2027. The third quarter of 2026 had €{{v:pj_srv_q3}}bn of service; the central and high service levels are only €0.3bn apart, so it takes most of the year to settle.
+
+Two dated events come before the interim report. ASML's FY2026 results (late January 2027) give sales and machines by class for 2026, which show what the gap in the rest was. Its first range for 2027 is context, not a signal: the midpoint of its January 2026 range (€{{v:pj_jan26_mid}}bn) was €{{v:pj_jan26_mid_gap}}bn below the €{{v:pj_c26_sales}}bn now expected, and a range as cautious for the central case (€{{v:pj_c27_sales}}bn less €{{v:pj_jan26_mid_gap}}bn) would centre on about €{{v:pj_jan_bias_c27}}bn, nearer the low case's €{{v:pj_l27_sales}}bn than its own €{{v:pj_c27_sales}}bn. The Capital Markets Day of 10 June 2027 will show whether the further capacity for 2028 is committed (the high case needs it) and what ASML now says about 2030.
+
+### Projection record
+
+Each version adds its cases here and scores the earlier ones against what ASML reports; none is changed after publication.
+
+{{v:pj_table_record}}
+
+^ Made on 24 December 2026. FY2026 sales are ASML's own guidance in every case, so the first real reading is the FY2026 split by line and ASML's 2027 guidance (late January 2027); FY2027 is scored in early 2028 and FY2028 in early 2029.
+
 ## The view
 
 In EUV and immersion no rival reported selling a machine in its latest year (Canon's table has no immersion class), so the exposure is to a few places, end uses and buyers rather than to competitors. The forecast is descriptive: the boom of 2026 goes to South Korea and to memory. The reason offered is a hypothesis; the tests check the forecast, not the reason.
@@ -187,13 +263,19 @@ Each statistic on its own record:
 - End use and place are separate splits: no document used gives memory sales by place.
 - The gap between five years of free cash flow and net income is not split into its causes here.
 
+## Follow-ups
+
+- ASML's FY2026 results, late January 2027, and its Annual Report 2026 about a month later: the first reading of the scenarios (see "Signals to watch") and of both tests.
+- Canon's FY2026 results, late January 2027, and Nikon's year to March 2027, in May 2027: rivals' machine counts.
+- ASML's Capital Markets Day, 10 June 2027, and its interim report, mid-July 2027.
+
 ## Sources
 
 - ASML Holding N.V., [third-quarter 2026 results presentation](https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/a2026_10x14xpresentation.htm), exhibit 99.2 to form 6-K, SEC EDGAR, 14 October 2026, read 20 December 2026 (not yet used for any figure on this page).
 - ASML Holding N.V., [results press releases and "Financial statements US GAAP"](https://live.euronext.com/en/product/equities/NL0010273215-XAMS), Q4 2023 to Q3 2026, from Euronext's regulated-news archive.
 - ASML, Statutory Interim Reports [2026](https://ourbrand.asml.com/asset/468514ab-2a25-42be-a284-1560ebebcb6a/Statutory-Interim-Report-2026.pdf), [2025](https://ourbrand.asml.com/m/784b926ec79db1d4/original/asml-2025-statutory-interim-report.pdf) and [2024](https://ourbrand.asml.com/m/6da40511fe722a23/original/Statutory-Interim-Report-2024.pdf) (first-half net sales by region, machine sales by class and by end use).
 - ASML, quarterly investor presentations, slide "Net system sales breakdown": [Q2 2024](https://ourbrand.asml.com/m/47f7fb0b4fabfc6d/original/Presentation-Investor-Relations-Q2-2024.pdf), [Q3 2024](https://ourbrand.asml.com/m/53b8b4761032208c/original/Presentation-Investor-Relations-Q3-2024.pdf), [Q4 2024](https://ourbrand.asml.com/m/62a213cac2117ee6/original/2025_01_29-Presentation-Investor-Relations-Q4-FY-2024.pdf), [Q1 2025](https://ourbrand.asml.com/m/4911d1a455422b3f/original/Presentation-Investor-Relations-Q1-2025.pdf), [Q2 2025](https://ourbrand.asml.com/m/39670b708ea03976/original/2025_07_16_Presentation-Investor-Relations-Q2-2025.pdf), [Q3 2025](https://ourbrand.asml.com/m/4beae8fbfeefabee/original/2025_10_15_Presentation-Investor-Relations-Q3-2025.pdf), [Q1 2026](https://ourbrand.asml.com/asset/d7b914e6-fdd1-4262-b805-d80f3efcb39a/2026_04_15_Presentation-Investor-Relations-Q1-2026.pdf) and [Q2 2026](https://ourbrand.asml.com/asset/9078cf4d-91fd-4dd9-a5d5-d1caab6dc046/2026_07_15_Presentation-Investor-Relations-Q2-2026.pdf) (machine sales by ship-to location, by class and by end use, each quarter).
-- ASML, [press conference presentation, fourth-quarter and full-year results 2025](https://ourbrand.asml.com/m/e333f07a490e187a/original/2026_01_28-Presentation-ASML-Press-Conference-Q4FY2025.pdf), 28 January 2026 (five-year table, sales by end use, machine sales by class and region).
+- ASML, [press conference presentation, fourth-quarter and full-year results 2025](https://ourbrand.asml.com/m/e333f07a490e187a/original/2026_01_28-Presentation-ASML-Press-Conference-Q4FY2025.pdf), 28 January 2026 (five-year table, sales by end use, machine sales by class and region; page 10: the 2030 sales and gross-margin ranges).
 - ASML, Tax Reports [2024](https://ourbrand.asml.com/m/44f4524a27c502a9/original/2024-Tax-Report.pdf) and [2025](https://ourbrand.asml.com/m/642da1f825f36c01/original/asml-2025-tax-report.pdf) (sales by country, used as a cross-check).
 - ASML, Annual Report 2025 (US GAAP), [strategic report](https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf) and [financial performance](https://ourbrand.asml.com/m/419103cb23dfeaa4/original/asml-2025-annual-report-financial-performance-section.pdf) sections (customer and regional shares, cost of sales by line, export rules, suppliers, competitors); Annual Report 2024, [strategic report](https://ourbrand.asml.com/m/5f0bf644f7e26c9a/original/2024-Strategic-report-section.pdf) section.
 - Canon Inc., [results presentation material](https://global.canon/en/ir/library/results.html), FY2022 to FY2025 (machines sold).
@@ -202,10 +284,11 @@ Each statistic on its own record:
 - Nikon Corporation, [Consolidated Financial and Business Data](https://www.nikon.com/company/ir/ir_library/result/), years ended March 2022 to March 2026, and the quarterly editions for the third quarters ended December 2024 and December 2025 and the first halves ended September 2025 and September 2026.
 - Euronext Amsterdam, [ASML Holding](https://live.euronext.com/en/product/equities/NL0010273215-XAMS): daily closing prices.
 
-Every file, with page references and the date fetched, is on the [data page](../../data/#asml). Documents were fetched on 17 December 2026; Canon's and Nikon's quarterly documents and the share price on 19 December 2026.
+Every file, with page references and the date fetched, is on the [data page](../../data/#asml). Documents were fetched on 17 December 2026; Canon's and Nikon's quarterly documents and the share price on 19 December 2026; ASML's press releases of 28 January, 15 July and 14 October 2026 and the January 2026 presentation again on 24 December 2026.
 
 ## Revision history
 
+- 24 December 2026 (revision): new section "Where it is heading": low, central and high scenarios for FY2026 to FY2028 (sales and operating margin, built from low-NA EUV and immersion machines, service and upgrades, and the rest) from stated assumptions tied to ASML’s guidance, capacity statements and its own past years, with a worked example, an assumptions table, two charts, a sensitivity table, the signals to watch and a projection record; new "Follow-ups" section. No earlier claim or figure changed.
 - 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.
 - 20 December 2026: correction: the Limits section said no presentation for the third quarter of 2026 had been found; ASML filed it with the SEC on 14 October 2026. It is not yet used on this page; no figure changed.
 - 19 December 2026 (revision): rivals compared on the same months, January to June 2025 and 2026, from Canon's and Nikon's quarterly documents (new table): no gain by the rivals in KrF, on counts too small to show more, and Canon's 2026 projection (more KrF, fewer in all) with its statements on memory; Nikon's immersion sales checked against its November report (none since March 2025; it forecasts 3 again, as it did in August 2025 before cutting that forecast to 0); what test 2 turns on stated, and a dated condition on a pass through China's fall; share price and market value updated to 18 December. Where the tests stand: no reading yet. ASML's third-quarter release gives no sales by place or end use, and the presentation that does was not reachable from the sources used, so both tests wait for the FY2026 reports.

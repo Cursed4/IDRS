@@ -589,3 +589,11 @@ Tutor 8.2, finance 7.7, economist 7.4, fact-checker 8.8, designer 7.8.
 - **v30 is the best version so far whose round found no figure mismatch (7.98).**
 
 v31 (applied): signals shown on both first-half patterns (undecided where they disagree) and a gross-margin signal in place of the rest; the driver named in the opening; the rest-held-central figures moved into the fold-out; "assumed, not observed" for cost behaviour in a fall; High NA not grown in any case, stated; round-7 wording and Sources corrections; margin chart title "about FY2020's level".
+
+### Round 8 (v31): 7.98, not eligible (two mismatches)
+Tutor 8.2, finance 7.8, economist 7.6, fact-checker 8.7, designer 7.6.
+- Fact-checker: "the third quarter's 57.5% gross margin and the fourth quarter's guided 57% already sit at the upper cut-off" (both below 57.6%). Designer: the immersion row on 2026's share shows an upper cut-off of 59 where the displayed 53 and 66 give 59.5, so 60.
+- Points for the next revision: one gross-margin rule across cases; High NA as its own line; the rest held at one reading with the residual shown as a band; the FY2026 class split as the first signal; an observed downturn (FY2009, older annual reports) for the low case; non-current contract liabilities as an order signal; shorter prose (the gap is explained several times).
+
+## Outcome (run 71)
+Eight rounds used: 7.58, 7.64, 7.80, 7.76, 7.80, 7.98, 7.98, 7.98. No version reached the bar (8.0, none below 7.0). Under the eight-round rule the version published is **v30** (round 7: 7.98, no figure mismatch; lowest score 7.4), with round 7's wording and Sources corrections only (the Q3 margin "above guidance because of upgrade sales"; service "came in above its guidance"; the alternative-split range as "about €2.9bn to €3.9bn"; immersion "the 80 a year assumed for 2026"; the margin chart title "about FY2020's level"; Sources name page 10 of the January 2026 presentation and the 24 December fetch). Every figure on the published page was checked against the v30 snapshot's values.json: all 331 keys used are identical. v31 (round 8 tied at 7.98) had two mismatches and is not eligible. Snapshot of what went live: `_review/asml/v30-published/`.

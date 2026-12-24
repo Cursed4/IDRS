@@ -2490,6 +2490,12 @@ v["nikon_arfi_forecast_nov"] = str(NQ[("year to March 2027", "forecast of 5 Nove
 assert v["nikon_arfi_forecast_nov"] == v["nikon_arfi_forecast"]
 assert NQ[("year to March 2027", "forecast of 6 August 2026", "arf_immersion")] == int(v["nikon_arfi_forecast"])   # "in August and again in November 2026"
 
+# "Where it is heading": three business scenarios for FY2026 to FY2028 (projection.py, added 24 December 2026)
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import projection
+projection.run(v)
+
 os.makedirs(PIECE, exist_ok=True)
 with open(os.path.join(PIECE, "values.json"), "w", encoding="utf-8") as f:
     json.dump(v, f, indent=1, sort_keys=True, ensure_ascii=False)
