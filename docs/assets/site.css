@@ -282,3 +282,27 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
    year, the change or the share the text argues from) stays in place too, at the right edge */
 .tbl.pin th:last-child,.tbl.pin td:last-child{position:sticky;right:0;background:var(--paper);z-index:1;box-shadow:inset 1px 0 0 var(--rule)}
 .tbl.pin tr.grp th{right:auto;box-shadow:none}
+
+/* corrections log ("What this site got wrong"): one section per piece, each change as published and now */
+.corr-piece{max-width:828px;margin-top:40px}
+.corr-piece h2{font-weight:500;font-size:28px;line-height:1.2;margin:0;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.corr-piece h2 a{color:inherit;text-decoration:none}
+.corr-piece h2 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.corr-n{font-family:var(--sans);font-size:13px;color:var(--slate);margin:6px 0 0}
+.corrs{list-style:none;margin:0;padding:0}
+.corr{border-bottom:1px solid var(--rule);padding:16px 0 10px}
+.corr-h{font-family:var(--sans);font-size:14px;color:var(--slate);margin:0 0 10px}
+.corr-h b{font-weight:500;color:var(--oxblood);margin-left:10px}
+.corr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.corr-pair>div+div{border-left:1px solid var(--rule);padding-left:24px}
+.corr-lbl{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--slate);margin:0 0 4px}
+.corr-pair p:not(.corr-lbl){font-size:16px;line-height:1.5;margin:0 0 10px;overflow-wrap:break-word}
+.corr-pair>div:first-child p:not(.corr-lbl){color:var(--soft)}
+.corr-why{font-size:16px;line-height:1.5;margin:4px 0 6px;overflow-wrap:break-word}
+.corr-why b{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink)}
+.corr-links{font-family:var(--sans);font-size:14px;margin:0;display:flex;flex-wrap:wrap;gap:0 18px}
+.corr-links a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--slate)}
+@media (max-width:620px){
+  .corr-pair{grid-template-columns:minmax(0,1fr)}
+  .corr-pair>div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}

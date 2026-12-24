@@ -445,3 +445,10 @@
 - **The layout sweep** (scratch script: every page at 1440/1024/390/320, sideways scroll, script errors, empty charts, SVG text clipped against the chart or overlapping other text) takes about a minute a width and found every fault in this check; keep its logic for the next check (24 pages, 96 renders).
 - **Words that describe a future event go stale on a date**: "has announced a rise from 23 December" was wrong on 24 December. When writing such a sentence, add the date it turns false to `ops/current.md` "Dated follow-ups" so the next run past it rewrites the sentence.
 - **The key findings box puts every piece's lead plot below the first screen at 1440×900.** In each improvement, keep the lead chart title to one or two lines and the standfirst to about 40 words.
+
+## Corrections log (run 70)
+- **The session clone is shallow** (59 commits on 24 December 2026). `git fetch --unshallow origin main` gives the full history (381 commits), which the page-history tools need.
+- **Every page is rebuilt on every publish**, so the commit that changed a sentence is not the one that touched the page: use `tools/page_text_history.py` (changed blocks per commit, quotes and minus signs normalised) or `tools/page_fields_history.py` (title, standfirst and strip at each change) to find it.
+- **Edit CSV files with the csv module, never with a string replace**: a replaced cause containing a comma shifted a row's columns (caught by reading the rows back). `build.py --check` now validates every row of `ops/corrections.csv`.
+- **First-person wording**: the prompt calls the page "What I got wrong"; it is titled "What this site got wrong" because runs must not write in Ege's voice. If Ege wants "I", he can change the title in `build_corrections()`.
+

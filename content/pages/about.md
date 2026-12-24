@@ -41,8 +41,8 @@ Countries are named as in everyday English (Turkey, not Türkiye) except inside 
 
 ## Revisions
 
-Published pieces are revised, never deleted. Each carries a revision history saying what changed and when.
+Published pieces are revised, never deleted. Each carries a revision history saying what changed and when. Every change to what a published page said (a figure, a claim, a disproof test, a headline or a statement of fact) is also listed in the [corrections log](../corrections/), with its wording as first published and the reason it changed.
 
 ## Reporting an error
 
-If a figure does not match its data file, a source is misdescribed or an argument has a hole, please [open an issue on the project's GitHub repository]({{repo}}/issues) with the page address and what you found. Corrections are recorded in the piece's revision history.
+If a figure does not match its data file, a source is misdescribed or an argument has a hole, please [open an issue on the project's GitHub repository]({{repo}}/issues) with the page address and what you found. Corrections are recorded in the piece's revision history and in the [corrections log](../corrections/).

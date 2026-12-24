@@ -622,6 +622,9 @@ def build_piece(out, p, pieces):
     fig = figure_html(p, lead, root) if lead else ""
     lead_id = lead["id"] if lead else None
     body = re.sub(r"\{\{chart:" + re.escape(lead_id) + r"\}\}\s*", "", p.body) if lead_id else p.body
+    note = corrections_note(p, load_corrections(), root)
+    if note:  # each piece with entries in the corrections log points to them from its revision history
+        body = re.sub(r"(^## Revision history[ \t]*\n)", lambda m: m.group(1) + "\n" + note + "\n", body, count=1, flags=re.M)
     main = (
         '<div class="grid">\n<article class="lead">\n'
         f'<p class="tag">{esc(SITE["long_name"])}</p>\n{kind_line(p)}\n<h1>{esc(p.m("title"))}</h1>\n'
@@ -776,7 +779,7 @@ def build_index(out, pieces):
 
 
 def build_sitemap(out, pieces):
-    urls = [("", None), ("analyses/", None), ("companies/", None), ("data/", None), ("about/", None)] + [(p.url, p.last_change) for p in pieces]
+    urls = [("", None), ("analyses/", None), ("companies/", None), ("data/", None), ("about/", None), ("corrections/", None)] + [(p.url, p.last_change) for p in pieces]
     body = "".join(f"  <url><loc>{esc(SITE['base_url'] + u)}</loc>" + (f"<lastmod>{d.isoformat()}</lastmod>" if d else "") + "</url>\n" for u, d in urls)
     write(os.path.join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
     write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: {SITE['base_url']}sitemap.xml\n")
@@ -793,6 +796,118 @@ def copy_assets(out):
     write(os.path.join(out, ".nojekyll"), "")
     if os.path.abspath(out) != os.path.join(ROOT, "docs") and os.path.isdir(DATA_DIR):
         shutil.copytree(DATA_DIR, os.path.join(out, "data"), dirs_exist_ok=True)
+
+
+# ---------------------------------------------------------------- corrections log
+
+CORRECTIONS = os.path.join(ROOT, "ops", "corrections.csv")
+CORR_KINDS = [  # (kind, what it means), in the order the page explains them
+    ("Correction", "wrong when published: a figure, a description of the data, or a word that said more than the data show"),
+    ("Out of date", "true when written, overtaken by events since"),
+    ("Clarification", "a statement made more exact, without changing what it claims"),
+    ("Revised claim", "a claim changed at a revision, on new data or a stronger test"),
+    ("Revised test", "a disproof test replaced at a revision; the old test is kept here as it was published"),
+    ("Revised wording", "a headline or standfirst narrowed to what the evidence carries; the claim itself unchanged"),
+]
+
+
+def load_corrections():
+    """ops/corrections.csv: date, piece, original_wording, new_wording, cause, link, kind, earlier_version.
+    One row for every change to what a published page said; never edited after the fact."""
+    if not os.path.exists(CORRECTIONS):
+        return []
+    with open(CORRECTIONS, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r["d"] = parse_date(r["date"])
+    return rows
+
+
+def corrections_for(p, rows):
+    return [r for r in rows if r["piece"] == p.slug]
+
+
+def corrections_problems(rows, pieces):
+    probs = []
+    names = {k for k, _ in CORR_KINDS}
+    by_slug = {p.slug: p for p in pieces}
+    for i, r in enumerate(rows, 2):
+        where = f"ops/corrections.csv line {i}"
+        if r["piece"] not in by_slug or not by_slug[r["piece"]].is_published:
+            probs.append(f"{where}: '{r['piece']}' is not a published piece")
+        if r["kind"] not in names:
+            probs.append(f"{where}: kind '{r['kind']}' is not one of {sorted(names)}")
+        if not r["d"] or not r["original_wording"].strip() or not r["new_wording"].strip() or not r["cause"].strip():
+            probs.append(f"{where}: date, original wording, new wording and cause are all required")
+        p = by_slug.get(r["piece"])
+        if p and r["link"].split("#")[0] != p.url:
+            probs.append(f"{where}: link '{r['link']}' does not point at {p.url}")
+    return probs
+
+
+def corrections_note(p, rows, root):
+    """A line under a piece's revision history heading pointing to its entries in the corrections log."""
+    n = len(corrections_for(p, rows))
+    if not n:
+        return ""
+    what = "change" if n == 1 else "changes"
+    return (f"{n} {what} to what this page said after it was published, each with its wording as first published, "
+            f"{'is' if n == 1 else 'are'} listed in the [corrections log]({root}corrections/#{p.slug}).")
+
+
+def build_corrections(out, pieces, rows):
+    by_slug = {p.slug: p for p in pieces}
+    rows = [r for r in rows if r["piece"] in by_slug]
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["piece"], []).append(r)
+    order = sorted(groups, key=lambda s: (max(r["d"] for r in groups[s]), by_slug[s].m("title")), reverse=True)
+    counts = {k: sum(r["kind"] == k for r in rows) for k, _ in CORR_KINDS}
+    first = min((r["d"] for r in rows), default=None)
+    kinds = "".join(f"<li><b>{esc(k)}</b> ({counts[k]}): {esc(m)}.</li>" for k, m in CORR_KINDS)
+    if rows:
+        plural = {"Correction": "corrections", "Out of date": "out of date", "Clarification": "clarifications",
+                  "Revised claim": "revised claims", "Revised test": "revised tests", "Revised wording": "revised wordings"}
+        tally = (f"<p>{len(rows)} changes on {len(groups)} pieces since {fmt_date_long(first)} {first.year}: "
+                 + ", ".join(f"{counts[k]} {plural[k] if counts[k] != 1 else k.lower()}" for k, _ in CORR_KINDS if counts[k]) + ".</p>")
+    else:
+        tally = "<p>No published page has been changed yet.</p>"
+    inner = (
+        '<div class="prose first">\n'
+        "<p>A change is listed here when it altered what a published page said: a figure, a claim, a disproof test, "
+        "a headline or a statement of fact. The wording marked “As published” is exactly as it appeared on the page, and stays here "
+        "whatever happens to the page later. New material that changed nothing already said is recorded only in the "
+        "piece's own revision history; versions changed during review, before a piece was first published, are not listed.</p>\n"
+        f"{tally}\n<ul>{kinds}</ul>\n"
+        "<p>Each entry links to the piece's revision history and to the full source text of the page as it stood "
+        "before the change, kept in the project's repository (figures there are written as named values, filled in from "
+        "the piece's values file of the same version). To report an error, see the "
+        '<a href="../about/#reporting-an-error">method page</a>.</p>\n</div>\n'
+    )
+    for slug in order:
+        p = by_slug[slug]
+        items = ""
+        for i, r in enumerate(sorted(groups[slug], key=lambda r: r["d"], reverse=True)):
+            src = (f'{esc(SITE["repo_url"])}/blob/{esc(r["earlier_version"])}/content/{p.section}/{p.slug}/piece.md'
+                   if r.get("earlier_version") else "")
+            src_link = f' <a href="{src}">The page before this change (source text)</a>' if src else ""
+            items += (
+                f'<li class="corr" id="{p.slug}-{r["date"]}-{i + 1}">\n'
+                f'<p class="corr-h"><time datetime="{r["date"]}">{fmt_date_long(r["d"])} {r["d"].year}</time> <b>{esc(r["kind"])}</b></p>\n'
+                f'<div class="corr-pair"><div><p class="corr-lbl">As published</p><p>{inline(r["original_wording"])}</p></div>'
+                f'<div><p class="corr-lbl">Now</p><p>{inline(r["new_wording"])}</p></div></div>\n'
+                f'<p class="corr-why"><b>Why:</b> {inline(r["cause"])}</p>\n'
+                f'<p class="corr-links"><a href="../{esc(r["link"])}">Revision history</a>{src_link}</p>\n</li>\n'
+            )
+        n = len(groups[slug])
+        inner += (f'<section class="corr-piece" id="{p.slug}" aria-labelledby="h-{p.slug}">\n'
+                  f'<h2 id="h-{p.slug}"><a href="../{p.url}">{esc(p.m("short_title") or p.m("title"))}</a></h2>\n'
+                  f'<p class="corr-n">{esc(p.kind)}, {n} {"change" if n == 1 else "changes"}</p>\n'
+                  f'<ol class="corrs">\n{items}</ol>\n</section>\n')
+    simple_page(out, "corrections/index.html", pieces, "Corrections log", "What this site got wrong",
+                "Every figure, claim, test or statement of fact changed after publication, with the wording as first published and the reason it changed.",
+                inner, "Corrections log: what this site got wrong | IDRS",
+                "Every change to a published IDRS page, with the original wording kept, what replaced it and why.", "corrections")
 
 
 # ---------------------------------------------------------------- checks
@@ -920,18 +1035,20 @@ def main(argv):
     build_data(out, pieces)
     build_about(out, pieces)
     build_404(out, pieces)
+    corrections = load_corrections()
+    build_corrections(out, pieces, corrections)
     build_index(out, pieces)
     build_sitemap(out, pieces)
     print(f"Built {len(pieces)} piece(s) into {os.path.relpath(out, ROOT)}/")
     if "--check" in argv:
-        problems = check(out, pieces)
+        problems = check(out, pieces) + corrections_problems(corrections, pieces)
         for pr in problems:
             print("CHECK FAILED:", pr)
         for note in length_notes(pieces):
             print("NOTE:", note)
         if problems:
             return 1
-        print("Checks passed: links, assets, data files, sources, leftover text, titles and footer.")
+        print("Checks passed: links, assets, data files, sources, leftover text, titles, footer and the corrections log.")
     return 0
 
 

@@ -297,3 +297,8 @@
 - How much do the first annual revisions of US core PCE move the latest months? BEA's November 2026 release raised the 12-month rate for October 2026 from 3.26% to 3.32% (ALFRED, 23 December vintage): a monthly-revision companion to `inflation-first-prints`, extend that piece rather than start a new one. (Data: ALFRED PCEPILFE vintages, already fetched by its script.)
 - Did the ECB's 2026 rises (June, September, December) pass to new mortgage rates faster than the 2022–23 rises did, country by country? (Data: ECB MIR new business, already used by `variable-rate-mortgages`; first readable with December 2026 data in about February 2027.) Extend that piece, not a new one.
 - Maersk's Capital Markets Day (25 February 2027) and 2027 calendar: what targets does a container line set when freight rates are falling, and how did its 2022 targets turn out? (Data: Maersk's own 2022 Capital Markets Day material and annual reports; a follow-up for the Maersk piece.)
+
+## Added by run 70 (24 December 2026, feature 2: corrections log)
+- Reading the 34 changes side by side: the disproof tests were rewritten at six of the first revisions, usually because the first test could be passed or failed for reasons unrelated to the claim. A methods note (for the methods notebook, feature 12) on what makes a forward test informative: its chance of failing if the claim is true, and of passing if a rival is.
+- Seven of the 34 changes were sentences that went out of date (an announced rate rise, an approval, a premium). Which of the site's present-tense statements depend on a scheduled event? Keep the "Dated follow-ups" list in `ops/current.md` complete so that none goes stale unnoticed.
+
