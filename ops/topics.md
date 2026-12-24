@@ -292,3 +292,8 @@
 - Writing the findings boxes side by side raised two links between published pieces: do the upward lean in first prints of US core PCE and the 2023–26 shortfall in payroll revisions share a cause (falling survey response, late reporters), or do they run in opposite directions by chance? (Data: ALFRED vintages of both, BLS response rates.)
 - Do euro-area deposit rates lag more where mortgages are fixed, and does that show in households' interest income by country? (Data: ECB MIR by country, already used by who-paid-for-rate-rises; national accounts property income, Eurostat nasq_10_nf_tr.)
 
+
+## Added by run 69 (24 December 2026, site-wide check)
+- How much do the first annual revisions of US core PCE move the latest months? BEA's November 2026 release raised the 12-month rate for October 2026 from 3.26% to 3.32% (ALFRED, 23 December vintage): a monthly-revision companion to `inflation-first-prints`, extend that piece rather than start a new one. (Data: ALFRED PCEPILFE vintages, already fetched by its script.)
+- Did the ECB's 2026 rises (June, September, December) pass to new mortgage rates faster than the 2022–23 rises did, country by country? (Data: ECB MIR new business, already used by `variable-rate-mortgages`; first readable with December 2026 data in about February 2027.) Extend that piece, not a new one.
+- Maersk's Capital Markets Day (25 February 2027) and 2027 calendar: what targets does a container line set when freight rates are falling, and how did its 2022 targets turn out? (Data: Maersk's own 2022 Capital Markets Day material and annual reports; a follow-up for the Maersk piece.)

@@ -399,7 +399,9 @@ def markdown(text, piece=None, root=""):
                 cs = cells(l)
                 if len(cs) > 1 and cs[0] and not any(cs[1:]):  # a label with every other cell empty is a group heading
                     return f'<tr class="grp"><th colspan="{len(head)}" scope="rowgroup">{inline(cs[0].strip("*"))}</th></tr>'
-                return "<tr>" + "".join(f"<td{cls[i] if i < len(cls) else ''}>{inline(c)}</td>" for i, c in enumerate(cs)) + "</tr>"
+                # a short row label ("Q2–Q3 25", "Jan–Sep 2025") is kept on one line: on phones it broke at the dash
+                cell = lambda i, c: f'<span class="nb">{inline(c)}</span>' if i == 0 and len(c) <= 16 and "[" not in c else inline(c)
+                return "<tr>" + "".join(f"<td{cls[i] if i < len(cls) else ''}>{cell(i, c)}</td>" for i, c in enumerate(cs)) + "</tr>"
             rows = "".join(tr(l) for l in lines[2:])
             narrow = " narrow" if len(head) <= 3 and all(a.endswith(":") for a in align[1:]) else ""  # few numeric columns: keep to the text width
             # five or more year columns ("FY21" or "2021"): the narrowest phones leave out the second-earliest year and say so (site.css)

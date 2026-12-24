@@ -188,6 +188,11 @@ aside{padding:0}
 .prose a{text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--slate)}
 .prose a:hover{text-decoration-color:var(--ink)}
 .prose strong{font-weight:600}
+/* file and script names are set in the site's sans face, not the browser's monospace, and a long name or address
+   may break anywhere rather than push the page sideways on a phone */
+code{font-family:var(--sans);font-size:.9em;overflow-wrap:anywhere}
+.prose p,.prose li,.dl li,.tnote{overflow-wrap:break-word}
+.prose a,.dl a{overflow-wrap:anywhere}
 .prose .hyp{border-left:2px solid var(--oxblood);padding-left:16px;color:var(--soft)}
 .body-fig{max-width:828px;margin:28px 0}
 /* fold-out block for derivations ("+++ Summary" in piece.md): closed by default, the summary is a 40px tap target */

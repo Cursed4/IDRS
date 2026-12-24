@@ -29,3 +29,6 @@ Rounds 1–4: 7.34, 8.00 (blocked: vintage count, a share from displayed figures
 - **July 2026's own monthly change** was cut by 0.119 points, beyond any routine revision of a newest month in 290 non-annual vintages (finance, round 4): separate the routine first revision from the annual update inside the revision vintage.
 - monthly_first_prints.csv at three decimals shows three months as 0.000 that are tiny positives (251 v 254): publish four decimals.
 - FOMC statement history: a reviewer recalled an August 2025 amendment; the PDF read on 21 December says "Adopted effective January 24, 2012; as reaffirmed effective January 27, 2026". Check the Fed's page before citing anything further.
+
+## Site-wide check, run 69 (24 December 2026)
+- BEA's Personal Income and Outlays for November 2026 (23 December 2026) revised July–October 2026. On ALFRED's 23 December vintage the 12-month core rates move: July 2.995 → 2.999, August 3.047 → 3.056, September 3.142 → 3.180, October 3.261 → 3.320 (January–June unchanged), read by a fact-checker, not yet through `analysis/inflation-first-prints/analyse.py`. The page states the 25 November 2026 vintage it reads, so nothing on it is false; the first improvement should fetch the newer vintage and re-run.

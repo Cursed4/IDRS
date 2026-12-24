@@ -439,3 +439,9 @@
 - **Never run `build.py --help`:** it has no help option and builds into `docs/`.
 
 - **Finishing a piece that has used its rounds** (run 67, lira): a single fresh fact-checker on the last unreviewed version is quick (about five minutes, 130,000 tokens) and found no figure wrong but six stale SOURCES.md descriptions left from earlier layouts. When a page is restructured (a new lead chart, charts dropped), rewrite SOURCES.md's derived-file descriptions in the same commit.
+
+## Site-wide check (run 69)
+- **A shared fallback must respect how pages use an option**: "highlight" marks one bar on some charts and a class of bars on others (who-paid's yearly chart marks ten). A label fallback keyed on "highlighted" labelled all ten and they collided on phones; it now applies only when one bar is singled out. Run the layout sweep after every shared change, not only before.
+- **The layout sweep** (scratch script: every page at 1440/1024/390/320, sideways scroll, script errors, empty charts, SVG text clipped against the chart or overlapping other text) takes about a minute a width and found every fault in this check; keep its logic for the next check (24 pages, 96 renders).
+- **Words that describe a future event go stale on a date**: "has announced a rise from 23 December" was wrong on 24 December. When writing such a sentence, add the date it turns false to `ops/current.md` "Dated follow-ups" so the next run past it rewrites the sentence.
+- **The key findings box puts every piece's lead plot below the first screen at 1440×900.** In each improvement, keep the lead chart title to one or two lines and the standfirst to about 40 words.

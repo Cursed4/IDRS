@@ -128,7 +128,13 @@
     var H = m ? 270 : Math.round(Math.min(320, Math.max(240, W * 0.41)));
     var L = 44, R = m ? 18 : 150, T = 14, B = 28;
     /* on wider screens the right margin holds the end labels: it widens for a long series name */
-    if (!m) spec.series.forEach(function (s) { R = Math.max(R, Math.ceil(textW(svg, s.name, "font-weight:500;font-size:14px")) + 22); });
+    /* a series that stops a point or three before the axis ends (producer prices a month behind consumer prices)
+       says so in its end label: "Producer prices (Oct 2026)" */
+    var endName = function (s) {
+      var k = lastIdx(s.values), n0 = spec.x.length;
+      return k >= 0 && k < n0 - 1 && k >= n0 - 4 && /^\d{4}-/.test(String(spec.x[k])) ? s.name + " (" + xEnd(spec.x[k]) + ")" : s.name;
+    };
+    if (!m) spec.series.forEach(function (s) { R = Math.max(R, Math.ceil(textW(svg, endName(s), "font-weight:500;font-size:14px")) + 22); });
     /* band notes are laid out before the plot: every band keeps its figure and its label at every width.
        A line too wide for the chart wraps at spaces (phones use "figShort" and "labelShort" first when given);
        notes of bands that would touch sideways are stacked one above the other. The plot keeps its height on phones. */
@@ -193,8 +199,19 @@
     var minPlot = m ? 190 : 200;
     if (H - T - B < minPlot) H = T + B + minPlot;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.height = H + "px";
+    /* a band that starts at the point after another band ends meets it halfway between the two points,
+       so two shaded periods next to each other leave no white strip between them */
+    var bandX = function (b, side) {
+      var t = tnum(side ? b.to : b.from), q = X(t), j = spec.x.indexOf(side ? b.to : b.from);
+      (spec.bands || []).forEach(function (o) {
+        if (o === b || j < 0) return;
+        if (side && spec.x.indexOf(o.from) === j + 1) q = (X(t) + X(xs[j + 1])) / 2;
+        if (!side && spec.x.indexOf(o.to) === j - 1) q = (X(t) + X(xs[j - 1])) / 2;
+      });
+      return q;
+    };
     (spec.bands || []).forEach(function (b) {
-      var a = X(tnum(b.from)), z = X(tnum(b.to));
+      var a = bandX(b, 0), z = bandX(b, 1);
       svg.appendChild(el("rect", { x: a, y: T, width: Math.max(1, z - a), height: H - T - B, fill: BAND }));
       [a, z].forEach(function (q) { svg.appendChild(el("line", { x1: q, x2: q, y1: T, y2: H - B, stroke: SLATE, "stroke-width": 0.75 })); });
     });
@@ -281,7 +298,7 @@
       if (k < 0) return;
       if (pm) s.values.forEach(function (val, j) { if (val != null && j !== k) svg.appendChild(marker(st.marker, X(xs[j]), Y(val), st.color, true)); });
       svg.appendChild(marker(st.marker, X(xs[k]), Y(s.values[k]), st.color));
-      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: s.name, val: fmt(s.values[k], s.fmt ? Object.assign({}, spec.yfmt, s.fmt) : spec.yfmt), color: st.text || st.color });
+      ends.push({ y: Y(s.values[k]), x: X(xs[k]), name: endName(s), val: fmt(s.values[k], s.fmt ? Object.assign({}, spec.yfmt, s.fmt) : spec.yfmt), color: st.text || st.color });
     });
     /* chosen points may carry their value ("labels": [{"x": "2024-Q4", "s": 1}]), so that a number in the title can be found on the chart */
     (spec.labels || []).forEach(function (l) {
@@ -364,7 +381,13 @@
     }
     /* short labels (years, codes) that would touch on a phone are set on two rows, alternately */
     var every = (m && spec.xm) ? 1 : Math.ceil(n / Math.max(1, Math.floor((W - L - R) / 58))), stag2 = false;
-    if (!words && m && labs.some(function (x) { return textW(svg, String(x)) > (W - L - R) / n * every - 6; })) { stag2 = true; B += 16; H += 16; }
+    if (!words && m && labs.some(function (x) { return textW(svg, String(x)) > (W - L - R) / n * every - 6; })) {
+      /* short phone labels ("xm") that would still touch on two rows (25 or more yearly bars) are thinned instead:
+         one row, every k-th label, with k the fewest that leaves a gap, and the last bar always named */
+      var wx = 0; labs.forEach(function (x) { wx = Math.max(wx, textW(svg, String(x))); });
+      if (spec.xm && wx > (W - L - R) / n * 2 - 6) every = Math.ceil((wx + 8) / ((W - L - R) / n));
+      else { stag2 = true; B += 16; H += 16; }
+    }
     /* groups ("groups": [{"start": 0, "label": "…"}]): a thin rule between groups and each group's name above
        its bars, wrapped to the group's width */
     var groups = (spec.groups || []).map(function (g, i, a) { return { start: g.start, end: i + 1 < a.length ? a[i + 1].start : n, label: g.label }; });
@@ -407,7 +430,10 @@
     var pad = 0, minV = 0;
     spec.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null && v < minV) minV = v; }); });
     /* "labelBars": [indices] labels those bars even when the others are too narrow for labels */
-    var lb = spec.labelBars || [], onlyLb = !labelVals && lb.length > 0;
+    /* when the other labels are left out, the highlighted bar keeps its value (readers on phones could not find
+       the number a title quotes); "labelBars" chooses other bars instead */
+    var hlOne = spec.highlight == null || typeof spec.highlight === "number" || spec.highlight.length === 1;   /* one bar singled out, not a class of bars */
+    var lb = spec.labelBars || [], onlyLb = !labelVals && (lb.length > 0 || (S === 1 && hlOne));
     if ((labelVals || onlyLb) && minV < 0) pad = Math.max(0, Math.ceil(Y(minV) + 22 - (T + PH)));
     H += pad;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -419,7 +445,11 @@
         var hl = S === 1 ? (spec.highlight == null ? j === n - 1 : (spec.highlight === j || (spec.highlight.indexOf && spec.highlight.indexOf(j) >= 0))) : i === 0;
         var a = { x: gx + bw * i + (S > 1 ? 1 : 0), y: Math.min(Y(val), Y(0)), width: Math.max(1, bw - (S > 1 ? 2 : 0)), height: Math.max(1, Math.abs(Y(val) - Y(0))), fill: hl ? INK : BAR2 };
         svg.appendChild(el("rect", a));
-        if (labelVals || (onlyLb && lb.indexOf(j) >= 0)) svg.appendChild(el("text", { x: gx + bw * i + bw / 2, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, fmt(val, lf)));
+        if (labelVals || (onlyLb && (lb.length ? lb.indexOf(j) >= 0 : hl))) {
+          /* a label wider than its slot is moved in so it never passes the chart's left or right edge */
+          var vt = fmt(val, lf), vw = textW(svg, vt, "font-weight:500"), vx = Math.max(L + vw / 2 + 1, Math.min(W - vw / 2 - 1, gx + bw * i + bw / 2));
+          svg.appendChild(el("text", { x: vx, y: val >= 0 ? Y(val) - 6 : Y(val) + 16, "text-anchor": "middle", style: "fill:" + INK + ";font-weight:500" }, vt));
+        }
       });
       if (wrapped) {
         wrapped[j].forEach(function (ln, k) {
@@ -616,7 +646,8 @@
       Array.prototype.forEach.call(boxes, function (b) {
         var more = b.scrollWidth > b.clientWidth + 1, pin = false, hr = b.querySelector("thead tr");
         b.classList.toggle("more", more);
-        if (more && hr && hr.cells.length >= 3) pin = hr.cells[0].getBoundingClientRect().width + hr.cells[hr.cells.length - 1].getBoundingClientRect().width <= b.clientWidth * 0.6;
+        /* with five or more columns on a phone, a pinned last column hides the one before it: only the first stays */
+        if (more && hr && hr.cells.length >= 3 && (hr.cells.length <= 4 || b.clientWidth >= 560)) pin = hr.cells[0].getBoundingClientRect().width + hr.cells[hr.cells.length - 1].getBoundingClientRect().width <= b.clientWidth * 0.6;
         b.classList.toggle("pin", pin);
       });
     }
