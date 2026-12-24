@@ -1,0 +1,408 @@
+{
+ "lead": "growth",
+ "charts": [
+  {
+   "id": "growth",
+   "type": "bar",
+   "title": "South Korea supplied {{v:g10_korea_gross_pct}}% of the rise in ASML's first-half sales outside China, as sales to China fell €{{v:h_d25_26_china_m}}m",
+   "sub": "Change in net sales by the place of the customer's factory, first half of 2026 against first half of 2025, € million. Elsewhere: outside Taiwan, South Korea and China.",
+   "source": "ASML Statutory Interim Report 2026, net sales by region (PDF page 19). Each bar is the difference of two rounded figures: they add to €{{v:g10_bar_sum_m}}m, the exact total is €{{v:h_d25_26_total_m}}m. Fetched 17 Dec 2026.",
+   "alt": "Bar chart of the change in ASML's first-half net sales from 2025 to 2026 by place: South Korea up {{v:h_d25_26_korea_m}} million euros, Taiwan up {{v:h_d25_26_taiwan_m}} million, China down {{v:h_d25_26_china_m}} million, elsewhere up {{v:h_d25_26_rest_m}} million. South Korea's rise is {{v:g10_korea_gross_pct}} per cent of the {{v:g10_exc_rise_m}} million euros by which sales outside China rose (the rounded bars add to {{v:g10_gains_m}}).",
+   "file": "chart_growth_h1_2026.csv",
+   "x": "label",
+   "series": [
+    {
+     "col": "change_in_net_sales_eur_m",
+     "name": "Change in net sales"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "prefix": "€",
+    "suffix": "m",
+    "thousands": true
+   },
+   "highlight": [
+    0
+   ]
+  },
+  {
+   "id": "classes",
+   "type": "bar",
+   "title": "EUV and ArF immersion were {{v:top_two_share_25}}% of ASML's machine sales in FY2025; rivals reported selling neither in their latest year",
+   "sub": "Share of ASML's FY2025 machine sales by class of machine, in per cent, from newest (EUV) to oldest (i-line). Under each class: the number of machines of that class its rivals reported selling (Canon in 2025 and Nikon in its year to March 2026, together). Measuring and inspection machines are the other {{v:mi_share_25}}%.",
+   "source": "ASML press conference presentation, 28 Jan 2026, page 25; Canon FY2025 results presentation, lithography units table; Nikon financial and business data, year to March 2026, section 6. Fetched 17 Dec 2026.",
+   "alt": "Bar chart of the share of ASML's fiscal 2025 machine sales that came from each of five classes of lithography machine, labelled with the number of machines of that class that Canon and Nikon reported selling.",
+   "file": "chart_classes_2025.csv",
+   "x": "label",
+   "xm": "short",
+   "series": [
+    {
+     "col": "share_of_asml_system_sales_pct",
+     "name": "Share of ASML's machine sales"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   },
+   "highlight": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "turns",
+   "type": "line",
+   "title": "In two years China's share of ASML's machine sales fell from {{v:q_china_2024q2}}% to {{v:q_china_2026q2}}%; South Korea's rose from {{v:q_korea_2024q2}}% to {{v:q_korea_2026q2}}%",
+   "sub": "Share of ASML's machine sales by the place they are shipped to, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The United States, not drawn, was the largest once, with {{v:q_us_2024q4}}% in the fourth quarter of 2024.",
+   "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide \"Net system sales breakdown\" (pages in the data file). Fetched 17 Dec 2026.",
+   "alt": "Line chart of the share of ASML's quarterly machine sales shipped to Taiwan, to South Korea and to China, from the first quarter of 2024 to the second quarter of 2026. China's share falls from {{v:q_china_2024q2}} per cent in the second quarter of 2024 to {{v:q_china_2026q2}} per cent two years later; South Korea's rises from {{v:q_korea_2024q2}} to {{v:q_korea_2026q2}} per cent.",
+   "file": "chart_quarterly_places.csv",
+   "x": "quarter",
+   "xl": "label",
+   "series": [
+    {
+     "col": "taiwan_pct",
+     "name": "Taiwan",
+     "style": 3
+    },
+    {
+     "col": "south_korea_pct",
+     "name": "South Korea",
+     "style": 0
+    },
+    {
+     "col": "china_pct",
+     "name": "China",
+     "style": 1
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   },
+   "ymin": 0,
+   "labels": [
+    {
+     "x": "2024-Q2",
+     "s": 2
+    },
+    {
+     "x": "2024-Q2",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "id": "koreamemory",
+   "type": "line",
+   "title": "South Korea's share of ASML's machine sales has mostly moved with memory chips' share",
+   "sub": "Share of ASML's machine sales shipped to South Korea, and share sold for making memory chips, per cent, each quarter from the first quarter of 2024 to the second quarter of 2026. The two moved in opposite directions in {{v:koreamemory_opposite_n}} of the nine changes.",
+   "source": "ASML quarterly investor presentations, Q2 2024 to Q2 2026, slide \"Net system sales breakdown\" (pages in the data file). Fetched 17 Dec 2026.",
+   "alt": "Line chart of two quarterly shares of ASML's machine sales from the first quarter of 2024 to the second quarter of 2026: South Korea's share, between {{v:q_korea_min}} and {{v:q_korea_max}} per cent, and memory chips' share, between {{v:q_memory_min}} and {{v:q_memory_max}} per cent. Both are at their highest in the first quarter of 2026: South Korea {{v:q_korea_2026q1}} per cent, memory chips {{v:q_memory_26_hi}} per cent. In the second quarter of 2026 they are {{v:q_korea_2026q2}} and {{v:q_memory_26_lo}} per cent. Memory's share was {{v:gap_mk_2024_lo}} to {{v:gap_mk_2024_hi}} points above South Korea's in 2024, {{v:gap_mk_2025_lo}} to {{v:gap_mk_2025_hi}} points in 2025 and {{v:gap_mk_2026q1}} points in both quarters of 2026.",
+   "file": "chart_korea_memory.csv",
+   "x": "quarter",
+   "xl": "label",
+   "series": [
+    {
+     "col": "memory_chips_pct_of_machine_sales",
+     "name": "Memory chips",
+     "style": 2
+    },
+    {
+     "col": "south_korea_pct_of_machine_sales",
+     "name": "South Korea",
+     "style": 0
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   },
+   "ymin": 0,
+   "labels": [
+    {
+     "x": "2026-Q1",
+     "s": 0
+    }
+   ]
+  },
+  {
+   "id": "projrev",
+   "type": "line",
+   "title": "FY2028 sales would range from €{{v:pj_l28_sales}}bn to €{{v:pj_h28_sales}}bn across the three cases, with €{{v:pj_c28_sales}}bn in the central case",
+   "sub": "Total net sales, € billion, fiscal years. FY2020 to FY2025 reported; FY2026 is nine months reported plus ASML's fourth-quarter guidance; FY2027 and FY2028 follow the assumptions in the table above. Scenarios, not forecasts.",
+   "source": "ASML annual figures and quarterly statements (US GAAP); press releases of 28 Jan, 15 Jul and 14 Oct 2026 (guidance, capacity); press conference presentation of 28 Jan 2026, page 10 (2030 ranges); Statutory Interim Report 2026 (machines and sales by class). Scenarios computed here by analysis/asml/projection.py. Fetched 17 to 24 Dec 2026.",
+   "alt": "Line chart of ASML's total net sales, reported from FY2020 to FY2025 and in three scenarios to FY2028. Reported: {{v:pj_s20}} billion euros in FY2020 and {{v:pj_s25}} billion in FY2025. FY2026: {{v:pj_l26_sales}}, {{v:pj_c26_sales}} and {{v:pj_h26_sales}} billion in the low, central and high cases. FY2027: {{v:pj_l27_sales}}, {{v:pj_c27_sales}} and {{v:pj_h27_sales}} billion. FY2028: {{v:pj_l28_sales}}, {{v:pj_c28_sales}} and {{v:pj_h28_sales}} billion.",
+   "file": "chart_projection_revenue.csv",
+   "x": "fiscal_year",
+   "series": [
+    {
+     "col": "actual",
+     "name": "Reported"
+    },
+    {
+     "col": "central",
+     "name": "Central"
+    },
+    {
+     "col": "low",
+     "name": "Low"
+    },
+    {
+     "col": "high",
+     "name": "High"
+    }
+   ],
+   "yfmt": {
+    "dec": 1,
+    "prefix": "€",
+    "suffix": "bn"
+   },
+   "bands": [
+    {
+     "from": "2025",
+     "to": "2028",
+     "label": "Guidance, then scenarios"
+    }
+   ]
+  },
+  {
+   "id": "projmargin",
+   "type": "line",
+   "title": "Operating margin would hold at {{v:pj_c28_margin}}% in the central case and reach {{v:pj_h28_margin}}% in the high; in the low case it would fall to {{v:pj_l28_margin}}%, as low as in FY2020",
+   "sub": "Income from operations as a share of total net sales, per cent, fiscal years, whole per cent. FY2020 to FY2025 reported; FY2026 nine months reported plus fourth-quarter guidance; FY2027 and FY2028 scenarios.",
+   "source": "As the chart above; margins from table_projection.csv (whole € millions).",
+   "alt": "Line chart of ASML's operating margin, reported from FY2020 to FY2025 and in three scenarios to FY2028. Reported: {{v:pj_m20}} per cent in FY2020 and {{v:pj_m25}} in FY2025. FY2026: 42 per cent in every case. FY2028: {{v:pj_l28_margin}}, {{v:pj_c28_margin}} and {{v:pj_h28_margin}} per cent in the low, central and high cases.",
+   "file": "chart_projection_margin.csv",
+   "x": "fiscal_year",
+   "series": [
+    {
+     "col": "actual",
+     "name": "Reported"
+    },
+    {
+     "col": "central",
+     "name": "Central"
+    },
+    {
+     "col": "low",
+     "name": "Low"
+    },
+    {
+     "col": "high",
+     "name": "High"
+    }
+   ],
+   "yfmt": {
+    "dec": 0,
+    "suffix": "%"
+   },
+   "bands": [
+    {
+     "from": "2025",
+     "to": "2028",
+     "label": "Guidance, then scenarios"
+    }
+   ]
+  }
+ ],
+ "datasets": [
+  {
+   "file": "raw_asml_halfyear_regions.csv",
+   "label": "First-half sales by region",
+   "note": "2023 to 2026, € million, CSV"
+  },
+  {
+   "file": "chart_growth_h1_2026.csv",
+   "label": "Chart data: change in first-half sales by place",
+   "note": "2025 to 2026, € million, CSV"
+  },
+  {
+   "file": "table_tests_record.csv",
+   "label": "Table: the two test statistics on their own past",
+   "note": "2023 to 2026, per cent, CSV"
+  },
+  {
+   "file": "financials_five_years.csv",
+   "label": "Five years of financials",
+   "note": "FY2021 to FY2025, € million, CSV"
+  },
+  {
+   "file": "raw_asml_quarterly_regions.csv",
+   "label": "Quarterly machine sales by place, class and end use",
+   "note": "Q1 2024 to Q2 2026, % shares, CSV"
+  },
+  {
+   "file": "chart_korea_memory.csv",
+   "label": "Chart data: South Korea, memory and EUV shares by quarter",
+   "note": "Q1 2024 to Q2 2026, % of machine sales, CSV"
+  },
+  {
+   "file": "chart_quarterly_places.csv",
+   "label": "Chart data: machine sales by quarter and place",
+   "note": "Shares and € million, CSV"
+  },
+  {
+   "file": "raw_asml_halfyear_mix.csv",
+   "label": "First-half machine sales by class and end use",
+   "note": "2025 and 2026, CSV"
+  },
+  {
+   "file": "chart_units_2025.csv",
+   "label": "Machines sold by ASML, Canon and Nikon",
+   "note": "2025, by class, CSV"
+  },
+  {
+   "file": "chart_classes_2025.csv",
+   "label": "Chart data: machine sales by class",
+   "note": "FY2025, with rivals' machine counts, CSV"
+  },
+  {
+   "file": "raw_asml_quarterly.csv",
+   "label": "ASML quarterly statements",
+   "note": "Q4 2022 to Q3 2026, € million, CSV"
+  },
+  {
+   "file": "raw_asml_annual.csv",
+   "label": "ASML five-year tables as published",
+   "note": "FY2020 to FY2025, CSV"
+  },
+  {
+   "file": "raw_asml_other.csv",
+   "label": "Backlog, guidance, capacity and other stated figures",
+   "note": "With document and page, CSV"
+  },
+  {
+   "file": "raw_asml_tax_report.csv",
+   "label": "Full-year sales by country, ASML tax reports",
+   "note": "FY2024 and FY2025, € million, CSV"
+  },
+  {
+   "file": "chart_elsewhere_years.csv",
+   "label": "Chart data: machine sales outside the three, by year",
+   "note": "FY2023 to the year to June 2026, with parts, CSV"
+  },
+  {
+   "file": "chart_elsewhere_share.csv",
+   "label": "Chart data: share of machine sales outside the three",
+   "note": "By quarter and over four quarters, CSV"
+  },
+  {
+   "file": "chart_everywhere_else_record.csv",
+   "label": "Share of sales outside the three economies",
+   "note": "Twelve-month windows, both measures, CSV"
+  },
+  {
+   "file": "chart_euv_and_places.csv",
+   "label": "EUV's share and each place's share, by quarter",
+   "note": "Q1 2024 to Q2 2026, CSV"
+  },
+  {
+   "file": "chart_halfyear_places.csv",
+   "label": "Chart data: sales by half-year and place",
+   "note": "Taiwan, South Korea, China, everywhere else, € billion, CSV"
+  },
+  {
+   "file": "chart_halfyear_three_and_rest.csv",
+   "label": "Chart data: three economies and everywhere else",
+   "note": "By half-year, € billion, CSV"
+  },
+  {
+   "file": "chart_growth_by_customer.csv",
+   "label": "Sales growth by customer, FY2025",
+   "note": "Largest, second largest, all others, CSV"
+  },
+  {
+   "file": "chart_cover_fy2024.csv",
+   "label": "Who bought less and more in FY2024",
+   "note": "Change in sales by region, € billion, CSV"
+  },
+  {
+   "file": "raw_asml_enduse.csv",
+   "label": "ASML net sales by end use",
+   "note": "FY2021 to FY2025, € million, CSV"
+  },
+  {
+   "file": "raw_asml_breakdown.csv",
+   "label": "ASML system sales by class, end use and region",
+   "note": "FY2023 to FY2025, CSV"
+  },
+  {
+   "file": "raw_asml_concentration.csv",
+   "label": "ASML customer and regional shares",
+   "note": "FY2023 to FY2025, CSV"
+  },
+  {
+   "file": "raw_canon_units.csv",
+   "label": "Canon lithography machines sold",
+   "note": "FY2021 to FY2025, CSV"
+  },
+  {
+   "file": "raw_nikon_units.csv",
+   "label": "Nikon lithography machines sold",
+   "note": "Years to March 2022 to 2026, CSV"
+  },
+  {
+   "file": "raw_asml_share_price.csv",
+   "label": "ASML closing share price, Euronext Amsterdam",
+   "note": "Daily to {{v:price_date_short}}, CSV"
+  },
+  {
+   "file": "raw_asml_shares_admitted.csv",
+   "label": "ASML shares admitted to trading, Euronext",
+   "note": "Read 17 Dec 2026, CSV"
+  },
+  {
+   "file": "chart_sales_by_end_use.csv",
+   "label": "Chart data: sales by end use",
+   "note": "€ billion, CSV"
+  },
+  {
+   "file": "chart_quarterly.csv",
+   "label": "Chart data: quarterly sales, margin, units, orders",
+   "note": "CSV"
+  },
+  {
+   "file": "chart_concentration.csv",
+   "label": "Chart data: concentration",
+   "note": "% of net sales, CSV"
+  },
+  {
+   "file": "chart_older_machines.csv",
+   "label": "KrF and i-line machines sold, three makers",
+   "note": "2023 to 2025, CSV"
+  },
+  {
+   "file": "chart_orders_and_sales.csv",
+   "label": "Orders and sales by year",
+   "note": "FY2021 to FY2025, € billion, CSV"
+  },
+  {
+   "file": "chart_halfyear_regions.csv",
+   "label": "First-half sales in three groups of regions",
+   "note": "2023 to 2026, € billion and shares, CSV"
+  },
+  {
+   "file": "table_nine_months.csv",
+   "label": "Table: the first nine months, 2025 and 2026",
+   "note": "2025 and 2026, € million and per cent, CSV"
+  },
+  {
+   "file": "chart_projection_revenue.csv",
+   "label": "Scenarios: total net sales",
+   "note": "FY2020 to FY2028, € billion, CSV"
+  },
+  {
+   "file": "chart_projection_margin.csv",
+   "label": "Scenarios: operating margin",
+   "note": "FY2020 to FY2028, %, CSV"
+  },
+  {
+   "file": "table_projection.csv",
+   "label": "Scenarios: every figure and assumption",
+   "note": "FY2026 to FY2028, low, central, high, CSV"
+  }
+ ]
+}
