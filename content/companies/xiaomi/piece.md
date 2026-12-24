@@ -223,5 +223,5 @@ Xiaomi's gross profit per phone rose above the year before in the third quarter 
 
 ## Revision history
 
-- 20 December 2026: first published. Eight rounds of review by five AI reviewers each; none reached the owner's bar of 8.0, so under the eight-round rule this is the highest-scoring version (the eighth round, average 7.94, none below 7.0, no figure that disagrees with the filings), with that round's wording and caption corrections only. The claim changed during review, from passing component costs on to buyers, to the phone margin, to gross profit per phone with a floor on total phone gross profit and a memory condition, as reviewers showed what the per-phone figures can and cannot separate.
+- 20 December 2026: first published. Before publication the claim was narrowed, from passing component costs on to buyers, to the phone margin, to gross profit per phone with a floor on total phone gross profit and a memory condition, because of what the per-phone figures can and cannot separate.
 - 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

@@ -451,4 +451,5 @@
 - **Every page is rebuilt on every publish**, so the commit that changed a sentence is not the one that touched the page: use `tools/page_text_history.py` (changed blocks per commit, quotes and minus signs normalised) or `tools/page_fields_history.py` (title, standfirst and strip at each change) to find it.
 - **Edit CSV files with the csv module, never with a string replace**: a replaced cause containing a comma shifted a row's columns (caught by reading the rows back). `build.py --check` now validates every row of `ops/corrections.csv`.
 - **First-person wording**: the prompt calls the page "What I got wrong"; it is titled "What this site got wrong" because runs must not write in Ege's voice. If Ege wants "I", he can change the title in `build_corrections()`.
+- **No AI or process wording on public pages** (Ege, 24 December 2026). Write revision lines and correction causes without an agent: "first published", "after a recomputation of about 60 figures from the data files". Never "AI", "run 57", "reviewers", "round 6", "score 8.1", "the owner's rule". `--check` catches most of it; "panel of" alone is an econometric term and allowed.
 

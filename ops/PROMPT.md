@@ -92,7 +92,7 @@ Take a position. Where the data supports one, propose your own explanation and s
 - **Write it yourself.** Paraphrase sources and link them. Never copy passages. Quote at most one short phrase per source.
 - **No investment advice.** No buy, sell or hold. No price targets or share-price projections. No "undervalued". Business projections are allowed only as the labelled scenarios in section 3. Analysis of how things work and what the data shows.
 - **Contested politics.** Stick to the data and describe positions neutrally.
-- **Honest about how it is made.** Every page footer carries this line, unchanged: "Research produced with AI tools under the author's direction." Never state or imply that a person wrote, reviewed or checked something unless `ops/NOTES-FROM-EGE.md` says so for that piece.
+- **No AI or process wording on public pages** (owner's instruction, 24 December 2026; replaces the footer-line rule). Public pages (everything under `docs/`, including revision histories, captions, the corrections log and `docs/data/*/SOURCES.md`) never mention AI, automated tools, scheduled runs, review panels, reviewers, review rounds, scores, version numbers or the owner's rules. Never state or imply that a person wrote, reviewed, checked or recomputed something unless `ops/NOTES-FROM-EGE.md` says so for that piece: write revision lines without an agent ("after a recomputation of about 70 figures from the data files", "first published"). AI as an economic subject (chips, demand, a company's AI segment) is fine. `build.py --check` fails on process wording. Internal files (`ops/`, `_review/`, notes) are unaffected.
 - **If a source will not load,** try another official source for the same series. If none works, log it and change topic. Do not fill the gap.
 
 ## 5. Repository layout
@@ -119,7 +119,7 @@ Pages to maintain: home, all analyses, all companies, one page per piece, data (
 
 **Home page.** The lead is the most recently published or substantially revised analysis, shown as in the reference. Below it: the latest analyses as rows, then the latest company deep dives as cards.
 
-**About and method page.** Says truthfully: the topics, standards and argument format are set by the author; data gathering, analysis, drafting and charts are produced with AI tools working to those standards; every figure is computed from the published data files; how to report an error.
+**About and method page.** Says truthfully, without naming AI or how runs work: the topics, standards and argument format are set by the author; every figure is computed from the published data files by a committed script; the checks before publication; how to report an error. It never says or implies that a person drafted, reviewed or checked the pieces.
 
 ## 6. Design (already decided, do not redesign)
 

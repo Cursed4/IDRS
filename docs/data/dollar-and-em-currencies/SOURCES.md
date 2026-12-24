@@ -10,7 +10,7 @@ The analysis uses January 2006 to November 2026. The IMF commodity index ends in
 
 ## Check of the first version's transcriptions
 
-The first version of this piece (16 December 2026) could not download from FRED. Its 14 raw files were transcribed from FRED table pages by AI page-reading tools, twice each, and kept where the two readings agreed. On 17 December 2026 those files were compared with direct downloads:
+The first version of this piece (16 December 2026) could not download from FRED. Its 14 raw files were read from FRED's table pages twice each and kept where the two readings agreed. On 17 December 2026 those files were compared with direct downloads:
 
 - 13 of the 14 are identical to the direct download in every value (EXBZUS, EXSFUS, EXKOUS, EXINUS, EXMAUS, EXTHUS, EXTAUS, EXUSEU, EXJPUS, EXUSUK, TWEXEMEGSMTH, GS2, PALLFNFINDEXM).
 - The fourteenth, KCFSI, is re-estimated by its publisher every month, so today's download differs slightly from the page read in November. The transcription is identical in all 250 values to the 7 November 2026 vintage of the series held in ALFRED, FRED's archive (`https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=KCFSI&vintage_date=2026-11-07`). The file here now holds the current vintage; the change altered no published figure at the precision shown.

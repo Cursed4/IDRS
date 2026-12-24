@@ -2,13 +2,10 @@
 
 IDRS, Independent Research on World Economics, is the independent research project of Ege Ozat. It publishes two kinds of work: analyses, each of which asks one question about the world economy, finance or business and answers it from published data; and company deep dives, each of which takes one listed company and sets out what it sells, how it makes money and what could break it.
 
-## Who does what
-
-The site is honest about how it is made.
+## How it is made
 
 - **Set by the author.** Ege Ozat chooses the topics, sets the standards on this page and fixes the argument format that every piece must follow.
-- **Produced with AI tools.** Data gathering, analysis, drafting and charts are produced with AI tools working to those standards. Unless a piece says otherwise, it should not be read as hand-written or as individually checked by a person.
-- **Computed, not recalled.** Every figure is computed from the published data files by a script kept in the project's repository. Nothing is quoted from memory.
+- **Computed, not recalled.** Every figure is computed from the published data files by a script kept in the project's repository, and every chart is drawn from those files. Nothing is quoted from memory.
 
 ## The argument format
 
@@ -31,9 +28,7 @@ A piece takes a position where the data supports one. Where it offers its own ex
 
 ## Checks before publication
 
-Before a piece is published the site is rebuilt, every link and data file is tested, and every number in the text is recomputed from the data files. A panel of five automated reviewers then reads the built page and its data: one takes the part of an economics admissions tutor, one a finance professional, one a sceptical economist whose job is to break the claim, one a fact-checker who redoes at least five figures from the raw files, and one an editorial designer who judges the page on a wide screen and a phone. Each gives a score out of ten and a list of fixes; the fixes are applied and a fresh panel reads the next version.
-
-A version is published when the five scores average 8.0 or more and none is below 7.0. If no version gets there within the set number of rounds, the best-scoring version is published and its revision history says so, with its score. A version in which the fact-checker finds a figure that does not match the data is never published. These reviews are carried out by AI tools, not by people.
+Before a piece is published the site is rebuilt, every link and data file is tested, and every number in the text is recomputed from the data files. Each version is then tested against the questions five readers would ask: an economics admissions tutor, a finance professional, a sceptical economist trying to break the claim, a fact-checker redoing figures from the raw files, and an editorial designer looking at the page on a wide screen and a phone. The fixes are made and the next version is tested the same way. A version in which any figure does not match its data is never published.
 
 ## Names
 

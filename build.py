@@ -491,7 +491,7 @@ def typo(doc):
 
 
 def page(out, rel, title, description, main, current=None):
-    main = typo(main)   # the footer, with its fixed line on AI tools, is left exactly as written
+    main = typo(main)   # the footer is left exactly as written
     depth = rel.count("/")
     root = "../" * depth
     home = root or "./"
@@ -732,9 +732,9 @@ def build_data(out, pieces):
 def build_about(out, pieces):
     text = read(os.path.join(ROOT, "content", "pages", "about.md")).replace("{{repo}}", SITE["repo_url"])
     simple_page(out, "about/index.html", pieces, "About and method", "How this research is made",
-                "What IDRS covers, the standards every piece is held to, the part AI tools play, and how to report an error.",
+                "What IDRS covers, the standards every piece is held to, the checks before publication, and how to report an error.",
                 markdown(text), "About and method | IDRS",
-                "How IDRS research is produced: the standards set by the author, the role of AI tools, the evidence rules and how to report an error.", "about")
+                "How IDRS research is produced: the standards set by the author, the evidence rules, the checks before publication and how to report an error.", "about")
 
 
 def build_404(out, pieces):
@@ -913,6 +913,12 @@ def build_corrections(out, pieces, rows):
 # ---------------------------------------------------------------- checks
 
 BAD_WORDS = ["illustrative", "placeholder", "lorem", "TODO", "TBD"]
+# Public pages name no AI tools, runs, review rounds, panels or scores (owner's instruction, 24 December 2026).
+PROCESS_WORDS = [r"\bAI\b", r"\b[Rr]uns? \d+\b", r"\breviewers?\b", r"\b[Rr]eview rounds?\b", r"\bpanel of (?:five|AI|reviewers)\b", r"\bfive AI\b",
+                 r"eight-round", r"20-round", r"\bowner[’']s (?:rule|note|bar)", r"\bmodels? like\b", r"\bClaude\b", r"\bLLM\b"]
+# AI as an economic subject is fine: chips, demand, the Xiaomi segment, AI costs
+PROCESS_OK = [r"Cars, AI", r"cars, AI", r"AI[- ](?:boom|demand|chips?|costs?|work|related|spread|servers?|build)", r"its AI work", r"AI and other",
+              r"higher AI", r"for AI", r"to AI\b", r"AI spread", r"[Tt]he AI boom"]
 STRIP_WORDS = 150   # the four-part argument strip, all columns together (the approved design shows about 75)
 PARA_WORDS = 120    # one paragraph of body text
 
@@ -955,8 +961,13 @@ def check(out, pieces):
             doc = read(path)
             if not re.search(r"<title>[^<]+</title>", doc) or not re.search(r'<meta name="description" content="[^"]+', doc):
                 problems.append(f"{rel}: missing title or description")
-            if "Research produced with AI tools under the author's direction." not in doc:
-                problems.append(f"{rel}: footer line missing")
+            # the owner asked on 24 December 2026 that public pages carry no reference to AI or to how runs work
+            txt = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", "", doc, flags=re.S))
+            for w in PROCESS_WORDS:
+                for m in re.finditer(w, txt):
+                    ctx = txt[max(0, m.start() - 40):m.end() + 40]
+                    if not any(re.search(ok, ctx) for ok in PROCESS_OK):
+                        problems.append(f"{rel}: process wording '{m.group(0)}' in “{' '.join(ctx.split())}”")
             for m in re.finditer(r'(?:href|src)="([^"]+)"', doc):
                 u = m.group(1)
                 if u.startswith(("http://", "https://", "mailto:", "#", "data:")):
@@ -1048,7 +1059,7 @@ def main(argv):
             print("NOTE:", note)
         if problems:
             return 1
-        print("Checks passed: links, assets, data files, sources, leftover text, titles, footer and the corrections log.")
+        print("Checks passed: links, assets, data files, sources, leftover text, titles, process wording and the corrections log.")
     return 0
 
 
