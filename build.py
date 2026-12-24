@@ -20,6 +20,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -624,8 +625,8 @@ def build_piece(out, p, pieces):
     fig = figure_html(p, lead, root) if lead else ""
     lead_id = lead["id"] if lead else None
     body = re.sub(r"\{\{chart:" + re.escape(lead_id) + r"\}\}\s*", "", p.body) if lead_id else p.body
-    note = corrections_note(p, load_corrections(), root)
-    if note:  # each piece with entries in the corrections log points to them from its revision history
+    note = "\n\n".join(n for n in (corrections_note(p, load_corrections(), root), forecasts_note(p, load_forecasts(), root)) if n)
+    if note:  # each piece points from its revision history to its entries in the corrections log and the track record
         body = re.sub(r"(^## Revision history[ \t]*\n)", lambda m: m.group(1) + "\n" + note + "\n", body, count=1, flags=re.M)
     main = (
         '<div class="grid">\n<article class="lead">\n'
@@ -781,7 +782,7 @@ def build_index(out, pieces):
 
 
 def build_sitemap(out, pieces):
-    urls = [("", None), ("analyses/", None), ("companies/", None), ("data/", None), ("about/", None), ("corrections/", None)] + [(p.url, p.last_change) for p in pieces]
+    urls = [("", None), ("analyses/", None), ("companies/", None), ("data/", None), ("about/", None), ("corrections/", None), ("track-record/", None)] + [(p.url, p.last_change) for p in pieces]
     body = "".join(f"  <url><loc>{esc(SITE['base_url'] + u)}</loc>" + (f"<lastmod>{d.isoformat()}</lastmod>" if d else "") + "</url>\n" for u, d in urls)
     write(os.path.join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
     write(os.path.join(out, "robots.txt"), f"User-agent: *\nAllow: /\nSitemap: {SITE['base_url']}sitemap.xml\n")
@@ -910,6 +911,164 @@ def build_corrections(out, pieces, rows):
                 "Every figure, claim, test or statement of fact changed after publication, with the wording as first published and the reason it changed.",
                 inner, "Corrections log: what this site got wrong | IDRS",
                 "Every change to a published IDRS page, with the original wording kept, what replaced it and why.", "corrections")
+
+
+# ---------------------------------------------------------------- track record
+
+FORECASTS = os.path.join(ROOT, "ops", "forecasts.csv")
+FC_KINDS = ["Disproof test", "Business scenario"]
+FC_STATUS = {  # status: (label on the page, what it means)
+    "pending": ("Pending", "not yet resolved"),
+    "hit": ("Hit", "a disproof test the claim survived, or a business outcome inside the scenarios' low-to-high range"),
+    "miss": ("Miss", "a disproof test that was met, so the claim failed, or a business outcome outside the scenarios' range"),
+    "undecided": ("Undecided", "a reading inside a band the page said would settle nothing; resolved but not scored"),
+    "replaced": ("Replaced", "a test replaced at a revision before it could resolve; kept as first published and not scored"),
+}
+FC_FIELDS = ("date_made", "piece", "call", "confidence_or_range")  # never edited once made
+
+
+def load_forecasts():
+    """ops/forecasts.csv: date_made, piece, call, confidence_or_range, resolution_date, outcome, status, note, kind, wording.
+    One row per dated, checkable call; the first four fields never change after the row is made. wording is "page" when
+    the call is the page's own words as first published, "summary" when it was written for this log on the day it was made."""
+    if not os.path.exists(FORECASTS):
+        return []
+    with open(FORECASTS, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for i, r in enumerate(rows):
+        r["made"], r["due"], r["n"] = parse_date(r["date_made"]), parse_date(r["resolution_date"]), i
+    return rows
+
+
+def forecasts_problems(rows, pieces):
+    probs = []
+    by_slug = {p.slug: p for p in pieces}
+    for i, r in enumerate(rows, 2):
+        where = f"ops/forecasts.csv line {i}"
+        if r["piece"] not in by_slug or not by_slug[r["piece"]].is_published:
+            probs.append(f"{where}: '{r['piece']}' is not a published piece")
+        if r.get("kind") not in FC_KINDS:
+            probs.append(f"{where}: kind '{r.get('kind')}' is not one of {FC_KINDS}")
+        if r["status"] not in FC_STATUS:
+            probs.append(f"{where}: status '{r['status']}' is not one of {sorted(FC_STATUS)}")
+        if not r["made"] or not r["due"] or not r["call"].strip() or not r["confidence_or_range"].strip():
+            probs.append(f"{where}: date made, resolution date, call and stated range are all required")
+        if r.get("wording") not in ("page", "summary"):
+            probs.append(f"{where}: wording must be 'page' or 'summary'")
+        if r["status"] != "pending" and not r["outcome"].strip():
+            probs.append(f"{where}: a {r['status']} call needs its outcome")
+    # a call is never edited after it is made: every row committed at HEAD must still be there, word for word
+    try:
+        old = subprocess.run(["git", "-C", ROOT, "show", "HEAD:ops/forecasts.csv"], capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        old = ""
+    now = {tuple(r[k] for k in FC_FIELDS) for r in rows}
+    for r in csv.DictReader(old.splitlines()) if old else []:
+        if tuple(r[k] for k in FC_FIELDS) not in now:
+            probs.append(f"ops/forecasts.csv: the call of {r['date_made']} on {r['piece']} was edited or removed; calls are never changed after they are made")
+    return probs
+
+
+def forecasts_for(p, rows):
+    return [r for r in rows if r["piece"] == p.slug]
+
+
+def forecasts_note(p, rows, root):
+    """A line under a piece's revision history heading pointing to its dated calls in the track record."""
+    mine = forecasts_for(p, rows)
+    if not mine:
+        return ""
+    n = len(mine)
+    what = "dated test is" if n == 1 and mine[0]["kind"] == "Disproof test" else ("dated call is" if n == 1 else f"{n} dated tests and scenarios are")
+    return (f"This page’s {what} listed in the [track record]({root}track-record/#{p.slug}), as first made, with the date "
+            f"{'it resolves' if n == 1 else 'each resolves'} and, once {'it has' if n == 1 else 'they have'}, the outcome.")
+
+
+def fc_id(r):
+    return f'call-{r["piece"]}-{r["date_made"]}-{r["n"] + 1}'
+
+
+def fc_month(d):
+    return f"{d.strftime('%B')} {d.year}"
+
+
+def fc_item(r, p, closed=False):
+    lbl = FC_STATUS[r["status"]][0]
+    title = esc(p.m("short_title") or p.m("title"))
+    out = (f'<p class="corr-why"><b>Outcome:</b> {inline(r["outcome"])}</p>\n' if r["outcome"].strip() else "")
+    links = (f'<p class="corr-links"><a href="../corrections/#{p.slug}">Why it was replaced (corrections log)</a></p>\n'
+             if r["status"] == "replaced" else "")
+    how = "as first published" if r.get("wording") == "page" else "as recorded"
+    return (
+        f'<li class="corr fc" id="{fc_id(r)}">\n'
+        f'<p class="corr-h"><span class="fc-due">{"Was to resolve" if closed else "Resolves"} {fc_month(r["due"])}</span>'
+        f'<b>{esc(r["kind"])}</b><span class="fc-st fc-{r["status"]}">{lbl}</span></p>\n'
+        f'<p class="fc-piece"><a href="../{p.url}">{title}</a></p>\n'
+        f'<div class="corr-pair"><div><p class="corr-lbl">{"The scenario" if r["kind"] == "Business scenario" else "The test"}, {how} '
+        f'on <time datetime="{r["date_made"]}">{fmt_date_long(r["made"])} {r["made"].year}</time></p><p>{inline(r["call"])}</p></div>'
+        f'<div><p class="corr-lbl">{"Range stated" if r["kind"] == "Business scenario" else "Stated line or range"}</p><p>{inline(r["confidence_or_range"])}</p></div></div>\n'
+        f'{out}<p class="corr-why"><b>Note:</b> {inline(r["note"])}</p>\n{links}</li>\n')
+
+
+def build_track_record(out, pieces, rows):
+    by_slug = {p.slug: p for p in pieces if p.is_published}
+    rows = [r for r in rows if r["piece"] in by_slug]
+    pending = sorted((r for r in rows if r["status"] == "pending"), key=lambda r: (r["due"], r["made"], r["n"]))
+    resolved = sorted((r for r in rows if r["status"] in ("hit", "miss", "undecided")), key=lambda r: (r["due"], r["n"]), reverse=True)
+    replaced = sorted((r for r in rows if r["status"] == "replaced"), key=lambda r: (r["made"], r["n"]))
+    n_pieces = len({r["piece"] for r in rows})
+    kinds = {k: sum(r["kind"] == k for r in rows) for k in FC_KINDS}
+    hits = sum(r["status"] == "hit" for r in resolved)
+    scored = sum(r["status"] in ("hit", "miss") for r in resolved)
+    undated = [p for p in by_slug.values() if not forecasts_for(p, rows)]
+    status_li = "".join(f"<li><b>{esc(l)}</b>: {esc(m)}.</li>" for l, m in FC_STATUS.values())
+    if pending:
+        nxt = pending[0]
+        same = [r for r in pending if r["due"] == nxt["due"]]
+        nxt_txt = (f" The first to resolve, by {fc_month(nxt['due'])}, "
+                   + ("is " if len(same) == 1 else f"are {len(same)}: ")
+                   + ", ".join(f'<a href="#{fc_id(r)}">{esc(by_slug[r["piece"]].m("short_title") or by_slug[r["piece"]].m("title"))}</a>' for r in same) + ".")
+    else:
+        nxt_txt = ""
+    tally = (f"<p>{len(rows)} calls from {n_pieces} pieces: {kinds['Disproof test']} disproof tests and {kinds['Business scenario']} business scenarios. "
+             f"{len(pending)} pending, {len(resolved)} resolved, {len(replaced)} replaced before they could resolve.{nxt_txt}</p>")
+    calib = ("<p>A chart of stated confidence against the hit rate is added once ten calls have resolved as a hit or a miss. "
+             + (f"{scored} {'has' if scored == 1 else 'have'} so far ({hits} {'hit' if hits == 1 else 'hits'})." if scored else "None has yet.") + "</p>")
+    und = ""
+    if undated:
+        names = ", ".join(f'<a href="../{p.url}">{esc(p.m("short_title") or p.m("title"))}</a>' for p in sorted(undated, key=lambda p: p.m("title")))
+        und = (f"<p>Not listed, because {'its test has' if len(undated) == 1 else 'their tests have'} no fixed date: {names}. "
+               f"{'Its disproof test waits' if len(undated) == 1 else 'Their disproof tests wait'} for events whose timing is unknown, and {'is' if len(undated) == 1 else 'are'} added here when {'it resolves' if len(undated) == 1 else 'they resolve'}.</p>")
+    inner = (
+        '<div class="prose first">\n'
+        "<p>Every published piece ends its argument with a test that would prove it wrong. Where that test has a date, it is listed here "
+        "with the date it was made and the date it resolves, in the words of the page when it was first published. Company deep dives also "
+        "carry low, central and high business scenarios; those are listed too, summarised with their ranges on the day they were made. They are scenarios built from stated "
+        "assumptions, not forecasts to act on, and they never cover a share price.</p>\n"
+        "<p>A call is never edited after it is made. When a reading arrives, the outcome is added beside the call and the call stays as it was. "
+        "A test replaced at a revision stays listed, as first published, marked replaced and not scored; the reason is in the "
+        '<a href="../corrections/">corrections log</a>. A test with an undecided band is marked undecided, not scored, if the reading lands in it.</p>\n'
+        f"{tally}\n<ul>{status_li}</ul>\n{calib}\n{und}\n</div>\n")
+    def section(sid, h, items, empty, closed=False):
+        body = (f'<ol class="corrs">\n' + "".join(fc_item(r, by_slug[r["piece"]], closed) for r in items) + "</ol>\n") if items else f'<p class="corr-n">{empty}</p>\n'
+        return f'<section class="corr-piece" id="{sid}" aria-labelledby="h-{sid}">\n<h2 id="h-{sid}">{h}</h2>\n{body}</section>\n'
+    first_due = fc_month(pending[0]["due"]) if pending else ""
+    inner += section("pending", "Pending, soonest first", pending, "Nothing is pending.")
+    inner += section("resolved", "Resolved", resolved, f"None yet. The first call resolves by {first_due}." if first_due else "None yet.", closed=True)
+    inner += section("replaced", "Replaced before they could resolve", replaced, "No test has been replaced.", closed=True)
+    # by piece: each piece's own anchor, so a page can link to its calls
+    idx = ""
+    for p in sorted({by_slug[r["piece"]] for r in rows}, key=lambda p: (p.section, p.m("title"))):
+        mine = sorted(forecasts_for(p, rows), key=lambda r: (r["made"], r["n"]))
+        lis = "".join(f'<li><a href="#{fc_id(r)}">{esc(r["kind"])} of {fmt_date_long(r["made"])} {r["made"].year}</a>: {FC_STATUS[r["status"]][0].lower()}, '
+                      f'{"due" if r["status"] == "pending" else "was due"} {fc_month(r["due"])}</li>' for r in mine)
+        idx += f'<li id="{p.slug}"><a href="../{p.url}">{esc(p.m("short_title") or p.m("title"))}</a><ul>{lis}</ul></li>\n'
+    inner += (f'<section class="corr-piece" id="by-piece" aria-labelledby="h-by-piece">\n<h2 id="h-by-piece">By piece</h2>\n'
+              f'<div class="prose"><ul class="fc-idx">\n{idx}</ul></div>\n</section>\n')
+    simple_page(out, "track-record/index.html", pieces, "Track record", "Every dated call, and how it turned out",
+                "Each test that could prove a published claim wrong, and each company scenario, with the date it was made and the date it resolves.",
+                inner, "Track record: every dated call | IDRS",
+                "Every dated, checkable call on IDRS: disproof tests and company scenarios as first published, when they resolve, and the outcome.", "track-record")
 
 
 # ---------------------------------------------------------------- checks
@@ -1050,18 +1209,20 @@ def main(argv):
     build_404(out, pieces)
     corrections = load_corrections()
     build_corrections(out, pieces, corrections)
+    forecasts = load_forecasts()
+    build_track_record(out, pieces, forecasts)
     build_index(out, pieces)
     build_sitemap(out, pieces)
     print(f"Built {len(pieces)} piece(s) into {os.path.relpath(out, ROOT)}/")
     if "--check" in argv:
-        problems = check(out, pieces) + corrections_problems(corrections, pieces)
+        problems = check(out, pieces) + corrections_problems(corrections, pieces) + forecasts_problems(forecasts, pieces)
         for pr in problems:
             print("CHECK FAILED:", pr)
         for note in length_notes(pieces):
             print("NOTE:", note)
         if problems:
             return 1
-        print("Checks passed: links, assets, data files, sources, leftover text, titles, process wording and the corrections log.")
+        print("Checks passed: links, assets, data files, sources, leftover text, titles, process wording, the corrections log and the track record.")
     return 0
 
 

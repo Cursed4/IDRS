@@ -302,6 +302,19 @@ footer a{display:inline-block;padding:11px 0;margin:-11px 0}
 .corr-why b{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink)}
 .corr-links{font-family:var(--sans);font-size:14px;margin:0;display:flex;flex-wrap:wrap;gap:0 18px}
 .corr-links a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--slate)}
+/* track record: the same card as the corrections log, with when it resolves, its kind and its status */
+.fc .corr-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fc .corr-h b{margin-left:0}
+.fc-due{color:var(--ink);font-weight:500}
+.fc-st{font-weight:500;border:1px solid var(--slate);padding:0 6px;line-height:22px;color:var(--ink)}
+.fc-st.fc-replaced{color:var(--slate);border-style:dashed}
+.fc-st.fc-miss{color:var(--oxblood);border-color:var(--oxblood)}
+.fc-st.fc-hit{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fc-piece{font-size:20px;line-height:1.3;margin:0 0 10px}
+.fc-piece a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--rule)}
+.fc .corr-pair>div:first-child p:not(.corr-lbl){color:var(--ink)}
+.fc-idx>li{margin-bottom:10px}
+.fc-idx ul{font-family:var(--sans);font-size:14px;margin:4px 0 0}
 @media (max-width:620px){
   .corr-pair{grid-template-columns:minmax(0,1fr)}
   .corr-pair>div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}

@@ -36,7 +36,7 @@ Countries are named as in everyday English (Turkey, not Türkiye) except inside 
 
 ## Revisions
 
-Published pieces are revised, never deleted. Each carries a revision history saying what changed and when. Every change to what a published page said (a figure, a claim, a disproof test, a headline or a statement of fact) is also listed in the [corrections log](../corrections/), with its wording as first published and the reason it changed.
+Published pieces are revised, never deleted. Each carries a revision history saying what changed and when. Every change to what a published page said (a figure, a claim, a disproof test, a headline or a statement of fact) is also listed in the [corrections log](../corrections/), with its wording as first published and the reason it changed. Every dated test and every company scenario is listed in the [track record](../track-record/), as first published, with the date it resolves and, once it has, the outcome; a call is never edited after it is made.
 
 ## Reporting an error
 

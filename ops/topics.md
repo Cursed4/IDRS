@@ -307,3 +307,9 @@
 - Raised by ASML's scenarios: how cautious is ASML's January guidance? Its January 2026 range (€34–39bn) centred €8.0bn below the €44.5bn now expected. ASML's January ranges against outturns for 2022–26 (results press releases on Euronext) would calibrate the first reading of every year's scenarios; useful for other companies' guidance too (Novo, Maersk).
 - Raised by ASML's scenarios: what happens to an equipment maker's costs when sales fall? ASML's FY2009 and FY2012–13 (and Applied Materials, Lam, Tokyo Electron in the same years) from their annual reports: R&D and SG&A against sales in a downturn, to replace an assumed cost path in every company's low case.
 - Raised by ASML's scenarios: how much of ASML's 2026 jump is High NA? First-half 2026: 3 machines, €1,188.9m. The FY2026 report's class split, and the price per High NA machine over time, would say whether the €5.3bn unexplained in the second half is High NA, EUV prices or the older classes.
+
+## Added by run 72 (24 December 2026, track record)
+- Replication: the Federal Reserve's table of historical forecast errors in the Summary of Economic Projections (root mean squared errors for growth, unemployment and inflation). Rebuild it from ALFRED vintages and published forecasts, extend to 2026, and ask whether the error bands the Fed publishes still cover what happened. Free data: ALFRED, the Fed's SEP archive.
+- Do IMF World Economic Outlook growth forecasts for emerging markets miss in one direction, and is Turkey's error larger than its peers'? Free data: the IMF's WEO vintages archive.
+- Company guidance as a forecast: how often has each covered company's full-year guidance range contained the outcome (ASML, Maersk, Novo Nordisk)? It would give the scenarios' central cases a measured anchor.
+

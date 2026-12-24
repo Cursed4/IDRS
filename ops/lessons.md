@@ -463,3 +463,9 @@
 - Scores for an eight-round revision: 7.58, 7.64, 7.80, 7.76, 7.80, 7.98, 7.98, 7.98. Readability, not accuracy, held it below 8.0 from round 6.
 - `h3` directly followed by a table or chart renders as a small caption (by design); put a lead sentence under each subhead.
 - Shell commands with `rm` on paths built from variables, and some heredocs containing JavaScript arrows, are blocked by a safety check: write scripts with the file tool and avoid `rm -rf` on scratch folders (use a new folder name instead).
+
+## Track record (run 72)
+- Every dated test as first published: git history of `docs/<section>/<slug>/index.html`, reading the "What would disprove it" column of the argument strip (`tools/page_fields_history.py` normalises quotes; for verbatim text strip tags, unescape and drop U+2060 only). Needs `git fetch --unshallow origin main` in a fresh clone. Commits `cb3252f` (curly quotes) and `f849d3d` (word joiners) changed typography only: not a new call.
+- `build.py --check` compares `ops/forecasts.csv` with the copy at HEAD: an edited or removed call fails the check. Never "fix" an old call; add a new row.
+- When the stated range of a test is summarised, check that every figure in it appears in the call's own text (a set difference of the numbers does it).
+
