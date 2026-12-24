@@ -121,4 +121,4 @@ The test is weak. If nothing had changed since 2015, revisions would fall below 
 
 - 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.
 - 20 December 2026: a sentence added to say that the Bureau of Labor Statistics published September 2026’s third estimate on 4 December, after the vintage this page uses; it is not yet counted in the test. No figure changed.
-- 19 December 2026: first published (review round 6 of the owner’s eight; five AI reviewers averaged 8.24, none below 7.0; round-6 corrections only).
+- 19 December 2026: first published.

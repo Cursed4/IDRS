@@ -154,5 +154,5 @@ Nubank has become one of Brazil's largest consumer lenders, and its growth now d
 
 ## Revision history
 
-- 19 December 2026: first published after five rounds of review by five AI reviewers each; the fifth averaged 8.10 with no figure that disagrees with the data, and this version carries that round's corrections only. The claim changed twice during review, as quarterly central-bank data and Nubank's Pillar 3 disclosures overturned the first reading (that its Brazilian arrears had genuinely fallen).
+- 19 December 2026: first published. Before publication the claim was revised twice, as quarterly central-bank data and Nubank's Pillar 3 disclosures overturned the first reading (that its Brazilian arrears had genuinely fallen).
 - 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

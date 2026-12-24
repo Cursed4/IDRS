@@ -42,3 +42,13 @@ Ege asked for this on 22 December, from his setup chat. The full current prompt 
 - Ege's own sections ("My take", author page, reading list, views essay) are shown only when Ege has written them. Runs never write, draft or complete them.
 - The 8.0 bar, 8-round limit, projections and follow-ups from the earlier notes are already part of it.
 - The lira and exports piece in progress finishes first (rule 2), then the feature queue starts.
+
+## 2026-12-24: no resemblance to AI on the website (changes section 4 of the prompt)
+
+Ege asked for this on 24 December 2026, live in a session ("remove any resemblance to AI from the website"). Done in that session; keep it that way.
+
+- **Public pages** (`docs/`, including revision histories, captions, the corrections log and `docs/data/*/SOURCES.md`) carry no mention of AI, automated tools, scheduled runs, review panels, reviewers, review rounds, scores, version numbers or the owner's rules. The footer line "Research produced with AI tools under the author's direction." is removed and no longer required. `build.py --check` fails on such wording (`PROCESS_WORDS`).
+- **Still in force:** never state or imply that a person wrote, reviewed, checked or recomputed anything. Write revision lines and correction causes without an agent: "after a recomputation of about 70 figures from the data files", "first published".
+- AI as an economic subject (AI chips, AI demand, Xiaomi's "Cars, AI and other new initiatives") stays.
+- `ops/PROMPT.md` section 4 and the About-page line in section 5 are updated to match. Internal files (`ops/`, `_review/`, notes.md) are unaffected.
+

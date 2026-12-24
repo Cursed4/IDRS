@@ -132,5 +132,5 @@ For the overall effect only a slow test exists: after each of the next two real 
 
 ## Revision history
 
-- 22 December 2026: first published (drafted 18 December 2026; published after a final fact-check, under the owner's notes of 18 and 22 December).
+- 22 December 2026: first published (drafted 18 December 2026).
 - 22 December 2026: key findings box added under the headline (three findings, the headline number and a confidence rating with its reason, every figure drawn from the page’s own data); no claim or figure changed.

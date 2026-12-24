@@ -45,4 +45,4 @@ Notes on particular files:
 
 ## Earlier versions
 
-The page was first published on 17 December 2026 from copies of the same series read from FRED's "Table Data" pages and the FAO file (copies dated 20 November to 16 December 2026, transcribed twice and compared, then checked against direct downloads the same day). Two independent recomputations, on 17 and 18 December 2026, found two last-digit errors and a wording error, corrected on the page (see its revision history). The files of that version are in the repository's history.
+The page was first published on 17 December 2026 from copies of the same series read from FRED's "Table Data" pages and the FAO file (copies dated 20 November to 16 December 2026, each read twice and the two readings compared, then compared with direct downloads the same day). Recomputations of the page's figures on 17 and 18 December 2026 found two last-digit errors and a wording error, corrected on the page (see its revision history). The files of that version are in the repository's history.
