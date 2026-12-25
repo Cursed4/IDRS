@@ -52,3 +52,12 @@ Ege asked for this on 24 December 2026, live in a session ("remove any resemblan
 - AI as an economic subject (AI chips, AI demand, Xiaomi's "Cars, AI and other new initiatives") stays.
 - `ops/PROMPT.md` section 4 and the About-page line in section 5 are updated to match. Internal files (`ops/`, `_review/`, notes.md) are unaffected.
 
+## 2026-12-25: choices for the three waiting pieces
+
+Chosen on 25 December 2026 from the hub chat.
+
+- `central-bank-gold`: A. One fresh fact-check on v9.
+- `yen-safe-haven`: A. One fresh fact-check on v9.
+- `turkish-airlines`: A. One fresh fact-check on v9.
+
+Publish each only if its fact-check finds no figure that disagrees with the data. The hard rule is unchanged.
