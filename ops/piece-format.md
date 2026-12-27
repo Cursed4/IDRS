@@ -51,7 +51,7 @@ Companies: What it sells and to whom, How it makes money, Five years of financia
 }
 ```
 (JSON does not allow comments; they are here for explanation only.)
-Up to three line series: 1 ink solid with square marker, 2 oxblood solid with circle, 3 dashed with diamond. Bars: one or two series.
+Up to three line series: 1 dark brown solid with square marker, 2 deep blue solid with circle, 3 dashed with diamond. Bars: one or two series.
 
 ## company.json
 

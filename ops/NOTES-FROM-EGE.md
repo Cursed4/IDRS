@@ -61,3 +61,11 @@ Chosen on 25 December 2026 from the hub chat.
 - `turkish-airlines`: A. One fresh fact-check on v9.
 
 Publish each only if its fact-check finds no figure that disagrees with the data. The hard rule is unchanged.
+
+## 2026-12-27: warm brown design and assertive tone
+
+Ege asked for this on 27 December 2026, from his setup chat. `ops/PROMPT.md` is updated (sections 2, 3, 6 and 8); follow it over any older copy of the prompt.
+
+- **Design.** Warm brown on a light page with one deep blue accent. Ege chose the lighter page and the blue from mock-ups. The recolour is the next job, done in one run across the whole site (section 6). It replaces the navy and oxblood look; do not go back to it.
+- **Tone.** Assertive, with the evidence rules unchanged (section 3, "Voice"). Titles state the answer.
+- **Published pieces** get a tone pass, one per run, with two reviewers. Figures, dated tests and forecasts do not change.

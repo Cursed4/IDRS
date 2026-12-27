@@ -25,12 +25,15 @@ Take the first rule that applies:
 1. **Something is broken** (build fails, a page is missing, a link is dead, a chart is empty): fix it.
 2. **A piece is in progress** in `ops/current.md`: do its next stage.
 3. **A topic under "Requested by Ege"** in `ops/topics.md`: start it.
-4. **An unbuilt item in the feature queue** (section 12): build the next one. Until the queue is done, alternate: one feature, then one piece job by rule 5.
-5. **Otherwise alternate.** Until the site has 12 published pieces, do two new pieces for every one improvement. After that, one for one. Every tenth run is a site-wide check (section 8) instead. Every fourth new piece is a replication, and every third company piece is a one-pager (section 3). The Turkey desk is refreshed on the first run of each month (section 12).
+4. **The brown redesign** (section 6), if `ops/current.md` does not say it is done: do the whole recolour as one job, before any new piece or feature.
+5. **An unbuilt item in the feature queue** (section 12): build the next one. Until the queue is done, alternate: one feature, then one piece job by rule 6.
+6. **Otherwise alternate.** Until the site has 12 published pieces, do two new pieces for every one improvement. After that, one for one. Every tenth run is a site-wide check (section 8) instead. Every fourth new piece is a replication, and every third company piece is a one-pager (section 3). The Turkey desk is refreshed on the first run of each month (section 12).
 
 Before choosing a new piece or an improvement, check `ops/followups.md`: a company whose new results are out and not yet covered is due a follow-up (section 3), and that comes first.
 
 For new pieces, keep roughly two analyses for every company deep dive. For improvements, pick the published piece with the oldest "revised" date, or one with open issues listed in its notes file. An improvement must change substance: newer data, a stronger test of the claim, a better answer to the strongest objection, a clearer chart. Rewording alone is not an improvement.
+
+**Tone pass.** Once the redesign is done, bring the published pieces into the voice in section 3, one piece per run, taking the place of every second piece job until all are done. Start with the home page lead, then newest first. Keep the list of done and waiting pieces in `ops/current.md`. A due follow-up still comes first. The rule that rewording alone is not an improvement does not apply to the tone pass.
 
 Never start a topic that overlaps a published one. Extend the existing piece.
 
@@ -45,7 +48,7 @@ A piece moves through four stages. Do as many stages in one run as you can do we
 
 ### Two kinds of piece
 
-**Analysis.** The headline is a real question about the world economy, finance or business. 1,200 to 2,500 words. Sections: the short answer, background, data and method, findings (two to five charts), the argument, objections and replies, limits, sources, revision history.
+**Analysis.** It answers a real question about the world economy, finance or business, and the headline states the answer; the question goes in the `questions` field. 1,200 to 2,500 words. Sections: the short answer, background, data and method, findings (two to five charts), the argument, objections and replies, limits, sources, revision history.
 
 **Replication.** Pick one well-known published chart or headline result from the IMF, BIS, a central bank or a widely cited paper. Rebuild it from public data, report where the rebuild matches and where it does not and why, then extend it to the latest data and say whether the result still holds. Same length and sections as an analysis, with "The original" before "Data and method".
 
@@ -56,6 +59,23 @@ A piece moves through four stages. Do as many stages in one run as you can do we
 **Where it is heading (every company piece).** A projection of revenue, operating margin and one driver that matters most for this company (for example units shipped, users, order backlog), for the next three fiscal years. Give three scenarios (low, central, high), each built in a committed script from stated assumptions that are tied to the company's own data, its guidance and its competitors. Show the assumptions in a small table and the projection as a chart that continues the history with a visible break where actuals end. Say plainly that these are scenarios, not forecasts to act on. Name the two or three signals that would show which scenario is unfolding. Projections cover the business only: never a share price, a target, a valuation verdict or any buy, sell or hold.
 
 **Follow-ups (every company piece).** `ops/followups.md` lists each published company with the dates of its next results, annual report and other scheduled events, and what the piece said to watch. When a company has released new results since its piece was last revised, a follow-up comes before any other improvement (section 2). A follow-up adds the new figures, scores the last projection against what happened (which scenario came closest, and by how much each figure missed) in a "Projection record" section kept for the life of the piece, revises the scenarios, says whether the view and the disproof test still hold, and adds a dated revision line. Never quietly change an old projection: the record keeps every earlier one as it was published.
+
+### Voice: assertive, never overclaiming
+
+Be firm in how sentences are built and exact about how sure the evidence is. Section 4 outranks every rule here.
+
+- **Title:** the finding, not the question. At most 12 words, no figures (a company title may keep one).
+- **Standfirst:** at most 45 words, two sentences and two figures. The first sentence is the finding, with no qualifier before its main verb.
+- **Claim:** one sentence, at most 30 words and one figure, which the disproof test could prove wrong. A mechanism goes in a separate sentence beginning "Hypothesis:".
+- **Doubt is stated once,** after the finding, in its own sentence and with its number (range, standard error or chance).
+- **Figures:** at most two in a sentence of prose, four in the evidence cell. Three or more of a kind go in a table or chart. A range counts as part of its estimate.
+- **Verbs:** "came with" and "went with" for associations. "Caused", "drove" and "led to" only where the method identifies a cause.
+- **Concessions are whole sentences** that say what is conceded ("After subsidies, 2022 is ordinary."), never "Partly." or "Granted." alone.
+- **Forecasts** use "will" with a dated threshold. Scenarios stay labelled as scenarios.
+- **Cut:** "arguably", "somewhat", "appears to", "if anything", "suggestive", and "may" or "consistent with" where a number can say it.
+- **Never cut:** ranges, standard errors, chance figures, the "Hypothesis" label, the confidence rating and its reason, dependence on one year or episode, "the data cannot say why". Never write "proves" or "clearly".
+
+**In a tone pass,** no figure, `{{v:...}}` value, confidence rating, disproof test, threshold, date, scenario, projection record, slug or past revision line changes, and nothing in `ops/forecasts.csv` changes. A changed title, standfirst, claim or finding gets a "Revised wording" row in `ops/corrections.csv` and a dated revision line. Before the first one, widen that kind's public description in `build.py` to "a headline, standfirst, claim or finding reworded for clarity or narrowed to what the evidence carries; the evidence and the test unchanged". A tone pass changes no evidence, so it needs two fresh reviewers, not the full panel: the fact-checker, who confirms that no figure changed, and the sceptical economist, who confirms that no sentence says more than its evidence. Any sentence either one rejects is fixed before publishing.
 
 ### Parts every analysis and replication carries
 
@@ -121,17 +141,27 @@ Pages to maintain: home, all analyses, all companies, one page per piece, data (
 
 **About and method page.** Says truthfully, without naming AI or how runs work: the topics, standards and argument format are set by the author; every figure is computed from the published data files by a committed script; the checks before publication; how to report an error. It never says or implies that a person drafted, reviewed or checked the pieces.
 
-## 6. Design (already decided, do not redesign)
+## 6. Design (decided by Ege, 27 December 2026: warm brown, assertive)
 
-`design/reference.html` is the approved home page. Match its look, layout and components exactly, and build every other page from the same parts. **Everything in that file is placeholder content: every number, date, headline and company figure is invented. Copy the design. Never copy the content.** If the file is missing, follow the description below and log that it was missing.
+`design/reference.html` is the reference home page. The redesign job recolours it first; after that, match its look, layout and components exactly, and build every other page from the same parts. Until then, this section outranks that file. **Everything in that file is placeholder content: every number, date, headline and company figure is invented. Copy the design. Never copy the content.**
 
-**Feel.** A research journal. Off-white page, serif headlines, restrained charts, no decoration.
+**Feel.** A confident research journal in warm brown. Light warm page, solid dark brown for structure, heavy serif headlines, one deep blue accent. Flat colour, square corners, no decoration.
 
-**Colours.** Page `#F1F3EE`. Chart and input background `#FBFCF9`. Ink (text, top bar, primary line) `#14213D`. Oxblood (accent, second series, argument labels) `#7A1F2B`. Slate (captions, axes) `#55636B`. Rules `#C8CEC6`. Chart bands `#E4E8E1`. Secondary body text `#3A4763`. Third series `#8E5560`, dashed. Secondary bars `#7A869F`. No other colours.
+**Colours.** Page `#F3EBDF`. Chart and input background `#FBF7F0`. Ink (text, top bar, buttons, claim block, primary line, dark bars) `#3B2314`. Blue (accent, second series, kind label, focus ring) `#1D5C8C`. Slate (captions, axes) `#685140`. Rules `#CDBBA2`. Chart bands `#EADFCF`. Secondary body text `#55392A`. Third series `#924E0F`, dashed. Secondary bars and fourth series `#8F7253`. Standfirst `#4A2E1D`. Button hover `#56331D`. Ask-box answer text `#4F3323`. No other colours.
 
-**Type.** Spectral (400, 500, 600, italic 400) for headlines and reading text. IBM Plex Sans (400, 500) for navigation, labels, captions and all text inside charts. Headline up to 46px. Chart titles and section headings 28px. Row and card titles 22px. Standfirst 20px. Body 18px (17px on phones). Sans text is 14px for labels and navigation, 13px for captions. Nothing below 13px.
+**Type.** Spectral (400, 500, 600, 700, italic 400) for headlines and reading text. IBM Plex Sans (400, 500, 600) for navigation, labels, captions and all text inside charts. Load Spectral 700 and Plex 600 in the fonts link. Headline 700, 33 to 56px, line height 1.04. Section headings 34px, 700 (28px on phones). Chart titles 26px, 600. Row and card titles 22px, 600. Headline number in the key findings box 48px, 700 (40px on phones). Standfirst 20px. Body 18px (17px on phones). Argument and key-findings labels 16px, 600, ink. Other sans text is 14px for labels and navigation, 13px for captions. Nothing below 13px.
 
-**Layout.** Content width 1240px. A thin full-width ink bar at the very top: site name on the left, Analyses, Companies, Data, About on the right. Main column plus a 300px right rail with a 56px gap. The rail starts with the compact ask box, then example questions, recently revised, data for this piece, about. The four-part argument strip spans the full width under the chart, its fourth column 300px so it lines up with the rail. Under 980px the rail drops below the content. Under 620px everything is one column.
+**Where the boldness goes.** The Claim cell of the argument strip is a solid ink block with page-coloured text at 18px, 500. It is the one loud element on a page. The other three cells stay on the page colour. The key findings box, charts, argument strip and section headings start with a 4px ink rule; lines inside components stay 1px. The top bar keeps its height, and the rail, standfirst, body text, tables, captions and footer stay quiet. The main line in a chart is 3px wide.
+
+**The redesign job (one run, one commit).**
+1. Change `design/reference.html`, `templates/assets/site.css`, `templates/assets/site.js`, the fonts link in `templates/` and the colours written in `build.py` (phone legends, bar keys, sparklines, card bars), then rebuild every page. The CSS variable `--oxblood` becomes `--accent` everywhere.
+2. Check that none of the old colours is left in `design/`, `templates/`, `build.py` or `docs/`: `#F1F3EE #FBFCF9 #14213D #7A1F2B #55636B #C8CEC6 #E4E8E1 #3A4763 #8E5560 #7A869F #263352 #22335C #2C3A56 #6F7F9E`.
+3. Compute the contrast of every text and chart colour on the page, chart and band backgrounds (text 4.5:1, chart marks 3:1).
+4. Look at the home page, a line chart, a bar chart, a company page, the track record and the corrections log at 1440, 800, 390 and 320px. Each legend matches its chart. Chart notes that say "dark line" or "dark bars" are still true. No sideways scrolling.
+5. `python build.py --check` passes, and nothing in `content/`, `ops/forecasts.csv` or `ops/corrections.csv` changed.
+6. Write "brown redesign done" with the date in `ops/current.md`.
+
+**Layout.** Content width 1240px. A thin full-width ink bar at the very top: site name on the left, Analyses, Companies, Data, About on the right. Main column plus a 300px right rail with a 56px gap. The rail starts with the compact ask box, then example questions, recently revised, data for this piece, about. The four-part argument strip spans the full width under the chart, its fourth column 300px so it lines up with the rail. The claim block runs edge to edge on phones. Under 980px the rail drops below the content. Under 620px everything is one column.
 
 **Charts.** One shared script draws every chart as inline SVG from the piece's data, at the element's real pixel width, and redraws on resize.
 - The title states the finding, not the topic. The line under it gives units, base and period.
@@ -171,6 +201,7 @@ Run all of these. Fix what fails. If something cannot be fixed this run, do not 
    - **The panel (five reviewers):** an economics admissions tutor at a selective university; a finance professional who reads sell-side research daily; a sceptical academic economist whose job is to break the claim; a fact-checker who recomputes at least five figures from the raw data files; and an editorial and visual designer who judges the page as a reader sees it (rendered screenshots at 1440px and 390px if a headless browser is available, otherwise the built HTML).
    - **What each reviewer returns:** a score out of 10 (one decimal), up to five concrete fixes in order of importance, and a short paragraph of their own opinion: what they think of the argument, what they would want to see next, and anything about the site as a whole. Tell each reviewer that 9 means "I would show this to a colleague as an example of good work" and that they should score strictly.
    - **The overall score** for a version is the average of the five scores. A version can be published only if its overall score is 8.0 or higher and no reviewer scored it below 7.0.
+   - **Tone** is judged only after accuracy. A sentence firmer than its evidence is a fault to fix, never a strength, and a hedge may be cut only if its number stays on the page.
    - **Rounds.** After each round, apply the fixes that would most raise the score, rebuild, and run a new round with fresh reviewers. Keep every version: save a snapshot of the piece, its charts and its build to `_review/<slug>/v<N>/` (not under `docs/`), and record each round's scores and the reviewers' main points in `_review/<slug>/scores.md`.
    - **Stopping.** Stop as soon as a version reaches the bar, and publish it. If no version reaches the bar after 8 rounds, publish the version with the highest overall score whose round found no figure mismatch, and say in the piece's notes file and in `ops/log.md` that it was published under the 8-round rule with its score.
    - **Hard rule.** Whatever the scores, a version in which the fact-checker finds a figure that does not match the data is never published. Fix the figure first. The rules in section 4 always come before the panel.
@@ -230,7 +261,7 @@ Companies
 
 ### The feature queue
 
-Build these in order, one per feature job (section 2, rule 4). Each goes through checks 1 to 5 and 7 of section 8. The review panel applies only to research pieces, not features. Mark each one done in `ops/current.md`.
+Build these in order, one per feature job (section 2, rule 5). Each goes through checks 1 to 5 and 7 of section 8. The review panel applies only to research pieces, not features. Mark each one done in `ops/current.md`.
 
 1. **Key findings box** on every published piece (section 3), with its confidence rating.
 2. **Corrections log ("What I got wrong").** A page listing every changed claim, built from `ops/corrections.csv` (date, piece, original wording, new wording, what caused it, link). Fill it from the revision histories already on the site. Each affected piece links to its entries. Older versions stay readable in the log.
