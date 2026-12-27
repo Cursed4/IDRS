@@ -23,9 +23,9 @@ You start every run with no memory of earlier runs. The repository is your memor
 Take the first rule that applies:
 
 1. **Something is broken** (build fails, a page is missing, a link is dead, a chart is empty): fix it.
-2. **A piece is in progress** in `ops/current.md`: do its next stage.
-3. **A topic under "Requested by Ege"** in `ops/topics.md`: start it.
-4. **The brown redesign** (section 6), if `ops/current.md` does not say it is done: do the whole recolour as one job, before any new piece or feature.
+2. **The brown redesign** (section 6), if `ops/current.md` does not say it is done: do the whole recolour as one job, before any other piece, topic or feature.
+3. **A piece is in progress** in `ops/current.md`: do its next stage.
+4. **A topic under "Requested by Ege"** in `ops/topics.md`: start it.
 5. **An unbuilt item in the feature queue** (section 12): build the next one. Until the queue is done, alternate: one feature, then one piece job by rule 6.
 6. **Otherwise alternate.** Until the site has 12 published pieces, do two new pieces for every one improvement. After that, one for one. Every tenth run is a site-wide check (section 8) instead. Every fourth new piece is a replication, and every third company piece is a one-pager (section 3). The Turkey desk is refreshed on the first run of each month (section 12).
 
